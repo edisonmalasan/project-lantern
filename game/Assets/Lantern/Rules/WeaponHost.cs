@@ -75,7 +75,7 @@ namespace Lantern.Rules
             public Blow Blow;
             public double Arrived;
             public HitRefusal Refusal;
-            public bool Stopped, Stuck, Planted, Pulled;
+            public bool Stopped, Stuck, Planted, Pulled, Paid;
             // Where the thread ends that it runs along, once that is settled, and whether they let go of it meanwhile.
             public Body? End;
             public bool HasLetGo;
@@ -344,6 +344,16 @@ namespace Lantern.Rules
             // Their PC may have seen a Block there that is gone.
             attackers[player].Pond.Take(PondShape.HeadOf(world, objects, spot) ?? PondHead.Pond, made.Blow.Time);
             return HitRefusal.None;
+        }
+
+        /// <summary>For a weapon that pays only for health taken: the Light of this hit, which took so much. Once for each use.</summary>
+        internal int Pays(int player, int use, int damage)
+        {
+            Made made = Find(player, use);
+            if (made.Paid)
+                return 0;
+            made.Paid = true;
+            return 1;
         }
 
         /// <summary>The use as it was accepted; null if there is no such use.</summary>

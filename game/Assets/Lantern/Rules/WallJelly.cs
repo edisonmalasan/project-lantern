@@ -25,6 +25,13 @@ namespace Lantern.Rules
             Since = since;
         }
 
+        /// <summary>Whether it gets anywhere: there may be a wall beside it.</summary>
+        internal bool Moves => (Right ? ToX - FromX : FromX - ToX) > Body.Touch;
+
+        /// <summary>The same, and no further than this.</summary>
+        internal MobPush AtMost(float far) =>
+            new MobPush(FromX, Right ? Math.Min(ToX, FromX + far) : Math.Max(ToX, FromX - far), Right, Since);
+
         public bool IsOver(double now) => now >= Since + Lasts;
 
         /// <summary>Where its middle is then.</summary>
@@ -80,11 +87,24 @@ namespace Lantern.Rules
             Jelly jelly = all[mob];
             // Its warning shows where the attack will be.
             if (jelly.Hanging != null || it.Act == MobAct.Warns || it.Act == MobAct.Strikes || it.Act == MobAct.Slides
-                || Camel.IsAttack(it.Act) || now < jelly.PushedAt + PushEvery
+                || Camel.IsAttack(it.Act) || !MayPush(mob, now)
                 || Math.Abs(dirY) > Math.Abs(dirX) * Math.Tan(Steepest * Math.PI / 180))
                 return null;
+            var push = new MobPush(it.X, FarthestX(world, objects, it, dirX > 0), dirX > 0, now);
+            if (push.Moves)
+                Pushed(mob, now);
+            return push;
+        }
+
+        /// <summary>Whether its last push is long enough ago, whoever's that was and with whichever weapon.</summary>
+        public bool MayPush(int mob, double now) => !all.TryGetValue(mob, out Jelly jelly) || now >= jelly.PushedAt + PushEvery;
+
+        /// <summary>It is pushed. No wall holds it for that: only Hit puts jelly on.</summary>
+        public void Pushed(int mob, double now)
+        {
+            if (!all.TryGetValue(mob, out Jelly jelly))
+                all.Add(mob, jelly = new Jelly());
             jelly.PushedAt = now;
-            return new MobPush(it.X, FarthestX(world, objects, it, dirX > 0), dirX > 0, now);
         }
 
         /// <summary>

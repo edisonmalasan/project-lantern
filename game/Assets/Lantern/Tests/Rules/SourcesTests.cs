@@ -21,7 +21,9 @@ namespace Lantern.Tests.Rules
             ItemKind.PaintPot,
             ItemKind.Brush,
             ItemKind.PaintRoller,
-            ItemKind.Scraper
+            ItemKind.Scraper,
+            // #98's cross twin and its stall give it: 2S-4 and 2S-5 of docs/sandbox/ticket-boot.md.
+            ItemKind.OtherBoot
         };
 
         [Test]
