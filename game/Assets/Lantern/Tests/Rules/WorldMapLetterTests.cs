@@ -42,10 +42,13 @@ namespace Lantern.Tests.Rules
             Spot nearest = Buried(166, 7);
             Pc reed = isTheHosts ? JoinedHere(1, 160.5f, WithLetters()) : Joined(1, character: WithLetters()), friend = Joined(2, 163.5f);
             Assert.IsNull(reed.Guest.NamedChest);
+            var told = new List<Spot>();
+            reed.Guest.ChestNamed += told.Add;
             Assert.AreEqual(Refusal.None, reed.Guest.UseUp(10, reed.Body));
             Play(0.5);
             Assert.AreEqual((Spot?)nearest, reed.Guest.NamedChest);
             Assert.AreEqual((Spot?)nearest, harbour.Named.Of(reed.Character.Id));
+            CollectionAssert.AreEqual(new[] { nearest }, told, "letter.named");
             Assert.AreEqual((2, 2), (LettersOf(reed), reed.Character.Bag.CountOf(ItemKind.MapLetter)));
             Assert.IsNull(friend.Guest.NamedChest);
             Assert.IsFalse(friend.ToGuest.Sent.Any(message => message[0] == TellsChestNamed), "it is nobody else's");
@@ -171,6 +174,8 @@ namespace Lantern.Tests.Rules
             // With another number.
             Pc again = isTheHosts ? JoinedHere(3, 160.5f, AsTheyWere(reed)) : Joined(3, character: AsTheyWere(reed));
             Assert.AreEqual((Spot?)chest, again.Guest.NamedChest);
+            if (!isTheHosts)
+                Assert.AreEqual(1, again.ToGuest.Sent.Single(message => message[0] == TellsChestNamed)[1], "no news");
             again.Guest.OpenChest(chest, again.Body);
             Play(0.5);
             Assert.IsNull(again.Guest.NamedChest);
@@ -203,10 +208,22 @@ namespace Lantern.Tests.Rules
                     Assert.AreEqual((Spot?)chest, reed.Guest.NamedChest, $"{length} bytes");
                 }
             byte[] neither = whole.ToArray();
-            (neither[1], neither[2]) = (2, (byte)(neither[2] ^ 1));
+            (neither[1], neither[2]) = (3, (byte)(neither[2] ^ 1));
             reed.Guest.Hear(neither);
             reed.Guest.Hear(new byte[] { TellsChestNamed, 0, 0 });
             Assert.AreEqual((Spot?)chest, reed.Guest.NamedChest);
+
+            // Whoever comes back hears the name without the news.
+            var told = new List<Spot>();
+            reed.Guest.ChestNamed += told.Add;
+            byte[] again = whole.ToArray();
+            again[1] = 1;
+            reed.Guest.Hear(again);
+            reed.Guest.Hear(new byte[] { TellsChestNamed, 0 });
+            Assert.IsEmpty(told);
+            Assert.IsNull(reed.Guest.NamedChest);
+            reed.Guest.Hear(whole);
+            CollectionAssert.AreEqual(new[] { chest }, told);
         }
 
         [Test]

@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 
 namespace Lantern.Rules
@@ -11,6 +12,11 @@ namespace Lantern.Rules
         /// this is null and none is left (refuse.letter_none); the letter is still in the bag.
         /// </summary>
         public Spot? NamedChest { get; private set; }
+
+        /// <summary>
+        /// A letter was read just now and names this chest: letter.named. Whoever comes back only finds NamedChest as it was.
+        /// </summary>
+        public event Action<Spot> ChestNamed;
 
         private bool HearOfMapLetters(MessageKind kind, BinaryReader reader)
         {
