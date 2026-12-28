@@ -5,16 +5,20 @@ import { fileURLToPath } from 'node:url';
 import { drawn } from './drawn.mjs';
 import { readPng, writePng } from './sheet.mjs';
 import { Picture, lay, move, sized, chain } from './painted.mjs';
-import { minDanger66, nearestDanger } from './painted-light.mjs';
+import { minDanger66, nearestDanger, signal, dangers } from './painted-light.mjs';
 import { parts } from './night-twin-parts.mjs';
-import { light, proof } from './night-twin-view.mjs';
+import { light, proof, lane } from './night-twin-view.mjs';
 
 const path=name=>fileURLToPath(new URL('../'+name,import.meta.url));
 const file=path('art/first-world/night-twins');
 const width=1024, height=512, pixelsPerUnit=160;
-const bodies=['glove-walk-1','glove-walk-2','glove-wait','hat-walk','hat-hop','odd-key','boot-calm','umbrella-open'];
+const bodies=['glove-walk-1','glove-walk-2','glove-wait','hat-walk','hat-hop','odd-key','boot-calm','umbrella-open',
+  'boot-cross','boot-calmed','umbrella-cross-cone','umbrella-shut-dart','umbrella-stuck'];
 const stitches=Array.from({length:5},(_,i)=>'stitch-'+i);
-const names=[...bodies,'odd-key-tag','odd-key-glint',...stitches];
+const masks=['boot-sole-warn','umbrella-nose-warn'];
+const attacks=['boot-kick','umbrella-dive'];
+const names=[...bodies,'odd-key-tag','odd-key-glint',...stitches,...masks,...attacks,
+  'boot-lace-taut','boot-lace-glint','wait-glow'];
 
 function build() {
   const png={width,height,data:Buffer.alloc(width*height*4)}, list=[];
@@ -90,6 +94,76 @@ function checkMarks(cuts) {
   console.log(wearers.length+' anchors. Closest two stitches differ over '+(100*closest).toFixed(1)+'% of the marked area.');
 }
 
+function checkWarnings(cuts) {
+  const boot=cuts.get('boot-cross'), dart=cuts.get('umbrella-shut-dart');
+  const glow=cuts.get('wait-glow'), star=cuts.get('boot-lace-glint');
+  assert(glow.ownLight && star.ownLight);
+  const centre=p=>{
+    const i=4*(p.width*p.hingeY+p.hingeX);
+    return [...p.q.bytes().data.subarray(i,i+4)];
+  };
+  const [r,g,b,a]=centre(glow);
+  assert(Math.abs(r-223)<=1 && Math.abs(g-212)<=1 && Math.abs(b-156)<=1 && a>120 && a<200,
+    'Wait glow must be translucent ivory');
+  for (let x=glow.hingeX+1;x<glow.width;x++) {
+    const i=4*(glow.width*glow.hingeY+x)+3;
+    assert(glow.q.p[i]<=glow.q.p[i-4],'Hard rim on the wait glow');
+  }
+  const catchLight=star.q.bytes().data;
+  assert(catchLight.some((v,i)=>i%4===0 && v===99 && catchLight[i+1]===226 && catchLight[i+2]===255 &&
+    catchLight[i+3]===255),'Missing cyan catch glint');
+  for (const [base,id,place] of [[boot,'boot-sole-warn',[80,152]],[boot,'boot-lace-taut',boot.lace],
+    [dart,'umbrella-nose-warn',dart.nose]]) {
+    const p=cuts.get(id);
+    let join=0, bottom=-1;
+    for (let y=0;y<p.height;y++) for (let x=0;x<p.width;x++) {
+      if (p.q.p[4*(y*p.width+x)+3]<.5) continue;
+      const u=x+place[0]-p.hingeX, v=y+place[1]-p.hingeY;
+      assert(u>=8 && v>=8 && u<152 && v<152,id+' off body');
+      if (base.q.p[4*(v*160+u)+3]>.5) join++;
+      bottom=Math.max(bottom,v);
+    }
+    assert(join>15,id+' detached');
+    if (id==='boot-sole-warn') assert.equal(bottom,151,'Heel off floor');
+  }
+  // Compare premultiplied RGBA with and without the shared shader rule.
+  for (const name of masks) {
+    const p=cuts.get(name);
+    assert(p.signal==='slam' && !p.ownLight);
+    for (const rgb of [[1,1,1],light('city',true,0,1),light('meadow',true,1,0)]) {
+      const a=p.q.p, b=signal(p.q,rgb,dangers.slam).p;
+      let red=0, kept=0;
+      for (let i=0;i<a.length;i+=4) {
+        assert.equal(b[i+3],a[i+3],'Coverage changed');
+        const alpha=a[i+3];
+        if (alpha===0 || .2126*a[i]+.7152*a[i+1]+.0722*a[i+2]<=.015*alpha) {
+          for (let k=0;k<3;k++) assert(Math.abs(b[i+k]-a[i+k]*rgb[k])<1e-6,'Ink or transparent pixel tinted');
+          if (alpha>.9) kept++;
+        }
+        if (alpha>.9 && b[i]>.8 && b[i+1]<.09) red++;
+      }
+      assert(kept>40 && red>60,'Missing dark ink or Slam in '+name);
+    }
+  }
+  const kick=cuts.get('boot-kick');
+  assert.deepEqual([kick.hingeX,kick.hingeY],[4,164]);
+  for (let y=0;y<kick.height;y++) for (let x=0;x<kick.width;x++) {
+    const covered=kick.q.p[4*(y*kick.width+x)+3]>.08;
+    assert.equal(covered,x>=4 && x<324 && y>=4 && y<164,'Kick misses its 2 x 1 box');
+  }
+  // The swept area is the original square plus its projected width times travel.
+  for (const dx of [-6,0,6]) for (const dy of [-1.05,0,5]) {
+    const poly=lane(dx,dy,.45);
+    let twice=0;
+    poly.forEach(([x,y],i)=>{
+      const [u,v]=poly[(i+1)%poly.length];
+      twice+=x*v-y*u;
+    });
+    assert(Math.abs(Math.abs(twice)/2-.81-.9*(Math.abs(dx)+Math.abs(dy)))<1e-6,'Dive misses swept area');
+  }
+  console.log('Both Slam tints keep coverage and ink. Kick and dive cover the rules geometry.');
+}
+
 function check({png,json}) {
   const list=JSON.parse(readFileSync(file+'.json')), saved=readPng(file+'.png');
   assert.deepEqual(list,json,'Stale list');
@@ -111,17 +185,23 @@ function check({png,json}) {
     assert(right>left && bottom>top,name+' empty');
     if (bodies.includes(name)) {
       assert(w===160 && h===160 && left>=8 && top>=8 && right<152 && bottom<=151,name+' outside 0.9 Block body');
-      if (!name.startsWith('umbrella-')) assert.deepEqual([hingeX,hingeY],[80,152],name+' foot pivot');
-      assert.equal(bottom,151,name+' contact');
+      if (name.startsWith('umbrella-')) {
+        assert(hingeX===80 && hingeY>=50 && hingeY<=90 && q.p[4*(hingeY*w+hingeX)+3]>.99,name+' canopy pivot');
+      } else assert.deepEqual([hingeX,hingeY],[80,152],name+' foot pivot');
+      if (name!=='boot-cross') assert.equal(bottom,151,name+' contact');
     }
     if (p.stitch) {
       const [cx,cy]=p.stitch;
       for (let y=cy-11;y<cy+11;y++) for (let x=cx-11;x<cx+11;x++)
         assert(q.p[(y*w+x)*4+3]>.99,name+' stitch crosses the edge');
     }
+    if (attacks.includes(name)) {
+      assert(p.ownLight && p.signal==='slam' && nearestDanger(q,[[1,1,1]]).best<1,name+' lost its Slam red');
+      continue;
+    }
     const tests=[...[[1,1,1],[1/3,1/3,1/3],[1.21,.97,.73]].map(rgb=>nearestDanger(q,[rgb])),
       minDanger66(q),...sweeps.map(levels=>nearestDanger(q,levels))];
-    assert.equal(tests[0].brightEdge,0,name+' bright fringe');
+    if (name!=='wait-glow') assert.equal(tests[0].brightEdge,0,name+' bright fringe');
     tests.forEach(({best,of},i)=>{
       assert(best>=8,name+' within '+best.toFixed(2)+' of '+of+' under light test '+i);
       lows[i]=Math.min(lows[i],best);
@@ -130,6 +210,7 @@ function check({png,json}) {
   console.log(cuts.size+' cuts, 160 px/Block. Nearest danger (raw, third, lamp, 66, City 132, Meadow 132): '+
     lows.map(n=>n.toFixed(2)).join(' / '));
   checkMarks(cuts);
+  checkWarnings(cuts);
   return cuts;
 }
 

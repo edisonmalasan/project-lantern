@@ -84,6 +84,75 @@ const umbrella=handle+cord('M80 29V16',brass,6)+
   L('M16 79Q29 65 48 81Q78 65 111 81Q126 65 144 79',trim,5)+
   E(80,25,8,5,brass,out(3));
 
+// The boot hinges up at the heel. These two parts meet under the toe.
+// Keep the leather and sole separate so that only the striking edge warns.
+const reared=mass('M25 72L54 43L57 23L78 26L74 52L86 81Q99 79 109 62L133 91L86 127L57 142Q32 135 35 109Z',leather)+
+  P('M36 91L62 72L74 94L101 84L94 111L49 135Q31 126 39 114Z',dark)+
+  P('M57 33L72 30L68 56L58 49Z',seam)+
+  P('M33 108Q49 101 68 121L41 131Z',seam)+
+  L('M65 54L80 48M71 65L85 57M76 76L92 68',ink,10)+
+  L('M65 54L80 48M71 65L85 57M76 76L92 68',oat,4.6)+
+  mass('M12 49Q34 47 54 22L69 56Q57 76 26 87Z','#947c62')+
+  P('M31 79Q50 70 64 53Q59 70 31 79Z',leather);
+const tread=shape('M96 100C89 74 113 48 133 57L145 71L126 99Z','#765c49')+
+  P('M98 92L132 62L139 73L119 96Z',leather)+
+  mass('M39 126Q95 104 138 60L147 78C141 103 109 126 90 134L80 130L75 144L52 147Z',sole)+
+  P('M44 127Q101 103 139 64L144 76Q111 112 48 136Z','#655342')+
+  L('M97 130L92 120M114 120L107 111M131 106L122 98M70 144L65 136',ink,3);
+const bristle=cord('M9 42L30 21L49 11M12 42L50 34L76 35',oat,4.7)+
+  shape('M42 10L55 7L49 16ZM68 29L84 36L68 40Z',brass,3);
+// Sleeping on its side, with the loose end pooled on the floor.
+const flat=mass('M26 101Q25 74 41 64Q71 86 101 83L124 72Q144 78 146 106Q145 131 124 141L25 141Z',leather)+
+  P('M38 97Q63 122 104 94L136 125L34 139Z',dark)+
+  shape('M98 86Q108 66 128 73Q144 80 141 107L106 118Z',seam,4)+
+  mass('M48 134Q66 104 110 108L140 99Q149 120 133 138Q101 151 55 146Z',sole)+
+  P('M60 137Q76 114 113 114L139 107L132 127Q102 143 60 137Z',hem)+
+  L('M91 121L98 132M105 119L112 129M120 116L126 124',ink,3)+
+  mass('M35 60Q54 67 63 73L45 137L13 128Z','#947c62')+
+  cord('M66 89Q90 128 43 141Q20 147 16 139',oat,4);
+
+// A pointed canopy seen edge on. Draw the nose up and turn to the target.
+const hook=cord('M80 74V128C80 149 109 149 109 128',seam,10)+L('M84 109V128Q86 139 96 139',leather,3);
+const cone=hook+cord('M80 36V16',brass,6)+
+  mass('M80 21Q121 64 138 111Q124 100 109 116Q80 104 54 116Q40 98 22 111Q37 64 80 21Z',blue)+
+  P('M80 24Q101 67 108 112Q121 96 134 106Q108 53 80 24Z',deep)+
+  P('M78 27Q56 54 46 99L27 105Q42 62 78 27Z','#627f91')+
+  L('M55 111Q61 56 80 24Q103 76 109 111',ink,3.6)+
+  L('M28 103Q42 95 55 108Q82 96 109 108Q121 94 132 102',trim,6)+
+  shape('M71 29L80 15L89 29Q81 35 71 29Z',brass,3);
+const dart=hook+
+  mass('M80 29Q102 54 107 119L96 112L80 121L65 113L51 120Q55 63 80 29Z',blue)+
+  P('M81 32Q98 60 104 113L95 107L87 112Z',deep)+
+  P('M77 40Q62 76 64 106L55 112Q58 72 77 40Z','#7892a2')+
+  L('M64 110L78 39M95 110L84 39',ink,3)+
+  L('M55 110L65 105L80 113L96 104L103 109',trim,5);
+const ferrule=shape('M23 10L39 42Q24 49 8 42Z','#675647',4)+
+  P('M23 15L26 37L18 40Z',sole);
+const stuck=cord('M79 71L75 38C74 11 44 12 44 32',seam,10)+
+  mass('M80 139Q51 121 40 53L58 60L76 46L96 56L116 42Q118 101 80 139Z',blue)+
+  P('M83 132L93 66L113 51Q116 90 83 132Z',deep)+
+  P('M77 130L45 60L60 68Z','#627f91')+
+  L('M59 64L80 133L95 62',ink,3)+L('M45 61L60 68L76 55L95 65L111 54',trim,6)+
+  mass('M66 132Q76 124 94 131L86 147H75Z',brass);
+
+// CrossBoot.Kick. The rectangle starts at the boot's middle and reaches
+// two Blocks ahead. Keep the teeth inside its far edge.
+const slam='#f3443b', core='#fff4d8';
+const kick=P('M4 4H324V164H4Z',slam,'fill-opacity=".13"')+
+  L('M10 158H318V10H10Z',ink,11)+L('M10 158H318V10H10Z',slam,5.5)+
+  shape('M32 148Q237 145 273 14Q300 78 242 115Q167 160 32 148Z',slam,6)+
+  P('M137 140Q249 112 273 40Q256 120 137 140Z',core)+
+  [35,83,131].map(y=>G(shape('M-1 -18L-28 0L-1 18Z',slam,5)+P('M-5-7L-16 0L-5 7Z',core),
+    `translate(316 ${y})`)).join('');
+const dive=cord('M10 20H150',slam,9)+L('M11 20H149',core,3.5)+
+  [46,114].map(x=>G(shape('M-10-15L13 0L-10 15L-5 0Z',slam,4)+P('M-3-6L6 0L-3 6Z',core),
+    `translate(${x} 20)`)).join('');
+const glow='<defs><radialGradient id="wait" gradientUnits="userSpaceOnUse" cx="80" cy="24" r="75">'+
+  '<stop offset="0" stop-color="#dfd49c" stop-opacity=".72"/>'+
+  '<stop offset=".54" stop-color="#dfd49c" stop-opacity=".36"/>'+
+  '<stop offset="1" stop-color="#dfd49c" stop-opacity="0"/></radialGradient></defs>'+
+  G(E(80,24,75,75,'url(#wait)'),'translate(0 17.28) scale(1 .28)');
+
 // 22 px of dark backing inside a 24 px cell. The running dots need a
 // whole pixel of air between stitches at play size.
 const thread='#e3dec8';
@@ -116,5 +185,18 @@ export const parts=[
     svg:G(tag,'translate(64 0) scale(-1 1)')},
   {name:'odd-key-glint',x:920,y:344,width:32,height:32,hingeX:16,hingeY:16,ownLight:true,
     svg:P('M16 4L19 13L28 16L19 19L16 28L13 19L4 16L13 13Z','#bfd1dc',out(2))},
-  ...marks
+  ...marks,
+  cut('boot-cross',8,reared,[41,56],undefined,{lace:[71,48]}),
+  cut('boot-sole-warn',9,tread,null,undefined,{signal:'slam'}),
+  cut('boot-calmed',10,flat,[39,99]),
+  cut('umbrella-cross-cone',11,cone,[80,75],[80,74]),
+  cut('umbrella-shut-dart',12,dart,[80,82],[80,80],{nose:[80,31]}),
+  cut('umbrella-stuck',13,stuck,[79,88],[80,87]),
+  {name:'boot-lace-taut',x:344,y:344,width:92,height:56,hingeX:9,hingeY:42,glint:[79,36],svg:bristle},
+  {name:'umbrella-nose-warn',x:956,y:344,width:48,height:52,hingeX:23,hingeY:31,signal:'slam',svg:ferrule},
+  {name:'boot-lace-glint',x:448,y:344,width:48,height:48,hingeX:24,hingeY:24,ownLight:true,
+    svg:shape('M24 4L29 18L44 24L29 29L24 44L19 29L4 24L19 18Z','#63e2ff',4)+E(24,24,4,4,core)},
+  {name:'boot-kick',x:512,y:340,width:328,height:168,hingeX:4,hingeY:164,ownLight:true,signal:'slam',svg:kick},
+  {name:'umbrella-dive',x:344,y:416,width:160,height:40,hingeX:80,hingeY:20,ownLight:true,signal:'slam',svg:dive},
+  {name:'wait-glow',x:848,y:460,width:160,height:48,hingeX:80,hingeY:24,ownLight:true,svg:glow}
 ];
