@@ -107,7 +107,11 @@ namespace Lantern.Rules
             House(ItemKind.HouseDoor), House(ItemKind.HouseTable), House(ItemKind.HouseChair),
             House(ItemKind.HouseBed), House(ItemKind.HouseChest), House(ItemKind.HouseLamp),
             Make(Bench, 1, ItemKind.TurnipLamp, 1, (ItemKind.TurnipLantern, 1), (ItemKind.Timber, 2), (ItemKind.LampOil, 1)),
-            Make(Bench, 1, ItemKind.HardHead, 1, (ItemKind.RootHorn, 1), (ItemKind.MossWool, 4), (ItemKind.PatchCloth, 2)));
+            Make(Bench, 1, ItemKind.HardHead, 1, (ItemKind.RootHorn, 1), (ItemKind.MossWool, 4), (ItemKind.PatchCloth, 2)),
+            Make(Bench, 2, ItemKind.ConeLamp, 1, (ItemKind.FirCone, 2), (ItemKind.Ice, 3), (ItemKind.LampOil, 1)),
+            Make(Bench, 2, ItemKind.ShadeLamp, 1, (ItemKind.LongBone, 1), (ItemKind.Sacking, 2), (ItemKind.Bandage, 2), (ItemKind.LampOil, 1)),
+            Make(Bench, 2, ItemKind.ThumbSkates, 1, (ItemKind.Ice, 6), (ItemKind.Fur, 4), (ItemKind.SummerGem, 1)),
+            Make(Bench, 2, ItemKind.ParasolHat, 1, (ItemKind.StripedSkin, 4), (ItemKind.Sacking, 2), (ItemKind.Bandage, 2)));
 
         private static Recipe House(ItemKind piece) =>
             Make(Bench, 2, piece, 1, (ItemKind.HouseNail, 1), (ItemKind.Timber, 6));

@@ -256,6 +256,12 @@ namespace Lantern.Tests.Rules
             WhatFor cone = Card(ItemKind.FirCone, Who(Kinds(ItemKind.FirCone)));
             CollectionAssert.AreEqual(Kinds(ItemKind.ConeLamp), cone.Makes);
 
+            WhatFor ice = Card(ItemKind.Ice, Who(Kinds(ItemKind.Ice)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ConeLamp, ItemKind.ThumbSkates), ice.Makes);
+
+            WhatFor fur = Card(ItemKind.Fur, Who(Kinds(ItemKind.Fur)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ThumbSkates), fur.Makes);
+
             WhatFor gem = Card(ItemKind.SummerGem, Who(Kinds(ItemKind.SummerGem)));
             CollectionAssert.AreEqual(Kinds(ItemKind.ThumbSkates), gem.Makes);
 
@@ -264,6 +270,9 @@ namespace Lantern.Tests.Rules
 
             WhatFor skin = Card(ItemKind.StripedSkin, Who(Kinds(ItemKind.StripedSkin)));
             CollectionAssert.AreEqual(Kinds(ItemKind.ParasolHat), skin.Makes);
+
+            WhatFor bandage = Card(ItemKind.Bandage, Who(Kinds(ItemKind.Bandage)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ShadeLamp, ItemKind.ParasolHat), bandage.Makes);
 
             WhatFor sacking = Card(ItemKind.Sacking, Who(Kinds(ItemKind.Sacking)));
             CollectionAssert.AreEqual(Kinds(ItemKind.ShadeLamp, ItemKind.ParasolHat), sacking.Makes);

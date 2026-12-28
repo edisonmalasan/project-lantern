@@ -597,7 +597,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 **Stage 2**
 
 - *Forge 2:* **Lamplighter brow plate** (10 brass bars, 20 silt pearls); **Lamplighter coat** (10 brass bars, 10 paper wings); **Lamplighter boots** (10 brass bars, 10 snipper iron).
-- *Workbench:* **Conker** (1 chestnut, 6 brass bars, 1 thread wax).
+- *Workbench:* **Conker** (1 chestnut, 6 brass bars, 1 thread wax); **Cone lamp** (2 fir cones, 3 ice, 1 lamp oil); **Shade lamp** (1 long bone, 2 sacking, 2 bandages, 1 lamp oil); **Thumb Skates** (6 ice, 4 fur, 1 summer gem); **Parasol Hat** (4 striped skin, 2 sacking, 2 bandages).
 - *Workbench:* **Big Spoon** (6 cactus, 8 raw sandstone, 2 timber); **Sewing Table** (10 timber, 4 snipper iron, 2 thread wax); **Stove** (12 bricks, 2 lead pipes, 2 brass bars); **Brewing Shelf** (6 glass, 4 lead pipes, 2 brass bars); **Chime shot** → 10 (1 glass, 1 brass bar); **Water shot** → 10 (1 lead pipe, 1 glass); **House furniture (each piece)** (1 house nail, 6 timber); **Tuning bell (cleans sick ground)** (4 Hush glass or green bronze, 4 brass bars); **Trapdoor** → 2 (1 stiff hinge, 4 timber); **Jar for a small animal** (2 glass); **Bucket** (3 brass bars); **Shell and sea glass lamp** (3 shells, 2 sea glass, 1 lamp oil); **Hour hand (time)** (2 brass bars, 1 glass); **Plumb line (depth)** (1 lead pipe, 1 thread wax).
 - *Sewing Table:* **Rug, curtain or flag** (3 felt, 2 moth thread).
 - *Later, step 4, Sewing Table:* **Dye** → 2 (1 thread wax, 1 siltweed); **Dark green dye** → 2 (1 patina, 1 thread wax).
@@ -751,7 +751,8 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Chestnut | 1 | Fell a round tree at the foot in the Long Meadow, 1 in 5, step 2 | Conker |
 | Flat stone | 1 | Sunk City, in old stream beds; any shore | Nine Skips |
 | Glowbud | 1 | Sunk City, near lit lamps | Rest potion, Glow potion, Calm potion and 22 more |
-| Lamp oil | 1 | pots, street lamps; Moth Lamp | Lamp, Walking Kettle, Forge 2 and 17 more |
+| Ice | 1 | Whitewood; step 2 | Cone lamp, Thumb Skates |
+| Lamp oil | 1 | pots, street lamps; Moth Lamp | Lamp, Walking Kettle, Forge 2 and 19 more |
 | Lampcap | 1 | Lampcaps | Candle wax, Pocket Candle, Singing Tower and 16 more |
 | Moss wool | 1 | Hill Ram; step 2 | Hard Head |
 | Patch cloth | 1 | Crowcoat; step 2 | Hard Head |
@@ -763,6 +764,13 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 9 more |
 | Timber | 1 | beams and street trees | Workbench, Platform, Bench and 51 more |
 | Turnip lantern | 1 | Crowcoat; step 2 | Turnip lamp |
+| Bandage | 2 | Loose End | Shade lamp, Parasol Hat |
+| Fir cone | 2 | Whitewood firs | Cone lamp |
+| Fur | 2 | Seven Coats | Thumb Skates |
+| Long bone | 2 | Kind Shade | Shade lamp |
+| Sacking | 2 | Pantomime Camel | Shade lamp, Parasol Hat |
+| Striped skin | 2 | Kind Shade | Parasol Hat |
+| Summer gem | 2 | Summer Beetle | Thumb Skates |
 | Brass ore | 2 | Sunk City and Caverns | Brass bar |
 | Button | 2 | Button Thief | Bed, Toymaker brow plate, Shot Box and 9 more |
 | Cactus | 2 | Singing Dunes | Big Spoon |

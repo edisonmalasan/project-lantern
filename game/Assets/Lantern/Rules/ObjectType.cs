@@ -66,7 +66,9 @@ namespace Lantern.Rules
         MemoryLamp = 39,
         /// <summary>A Forge 2 that was given Old Hush's bell bronze. It grew where it stood.</summary>
         Forge3 = 40,
-        TurnipLamp = 41
+        TurnipLamp = 41,
+        ConeLamp = 42,
+        ShadeLamp = 43
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>
@@ -133,7 +135,9 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.Saltwort, 1, 1, Hold.Ground, isUsedUp: true),
             new ObjectType(ObjectKind.MemoryLamp, 1, 1, Hold.Ground, shines: 12) { Head = PondHead.Shining },
             new ObjectType(ObjectKind.Forge3, 2, 2, Hold.Ground, ItemKind.Forge3, isStation: true) { Head = PondHead.Heavy, GrownFrom = ObjectKind.Forge2 },
-            new ObjectType(ObjectKind.TurnipLamp, 1, 1, Hold.Ground, ItemKind.TurnipLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true }
+            new ObjectType(ObjectKind.TurnipLamp, 1, 1, Hold.Ground, ItemKind.TurnipLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true },
+            new ObjectType(ObjectKind.ConeLamp, 1, 1, Hold.Ground, ItemKind.ConeLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true },
+            new ObjectType(ObjectKind.ShadeLamp, 1, 1, Hold.Ground, ItemKind.ShadeLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true }
         };
 
         public readonly ObjectKind Kind;

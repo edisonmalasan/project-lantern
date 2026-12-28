@@ -78,6 +78,10 @@ namespace Lantern.Rules
             !hasThumbSkates && Ground(world, stands) is (Spot ground, float at)
             && (world[ground].Kind is BlockKind.Ice or BlockKind.ClearIce || HasStrip(strips, ground, at));
 
+        /// <summary>Whether the ice under this body is slippery, taking worn Thumb Skates into account.</summary>
+        public static bool IsUnder(World world, IEnumerable<IceStrip> strips, Body stands, Bag bag) =>
+            IsUnder(world, strips, stands, bag?.IsWearing(ItemKind.ThumbSkates) ?? false);
+
         /// <summary>The same for what grows on ice and snow, whatever they wear: Ice, Clear Ice, Snow or a strip.</summary>
         public static bool IsInTheCold(World world, IEnumerable<IceStrip> strips, Body stands) =>
             Ground(world, stands) is (Spot ground, float at)

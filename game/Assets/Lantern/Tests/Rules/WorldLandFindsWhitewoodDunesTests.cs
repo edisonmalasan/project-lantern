@@ -51,22 +51,24 @@ namespace Lantern.Tests.Rules
 
         [TestCase(ItemKind.ConeLamp)]
         [TestCase(ItemKind.ShadeLamp)]
+        [TestCase(ItemKind.ThumbSkates)]
+        [TestCase(ItemKind.ParasolHat)]
         public void CraftingWhitewoodAndDunesFindsCoversMissingExactFavouriteFullBagFreedAndTwoPlayers(ItemKind made)
         {
             Recipe recipe = BenchRecipe(made);
-            ItemCount[] needs = recipe.Needs.Select(group => group[0]).ToArray();
+            ItemCount[] needs = recipe.Needs.ToArray();
             Stands(ItemKind.Workbench, 158);
 
             // 1. One ingredient short.
             var shortStacks = needs.Select((need, index) => new Stack(need.Kind, index == 0 ? need.Count - 1 : need.Count))
                 .Where(stack => stack.Count > 0).ToArray();
             Pc tooShort = Joined(1, 158.5f, With(shortStacks));
-            Assert.AreEqual(Refusal.NotEnough, tooShort.Guest.Make(recipe, tooShort.Body));
+            Assert.AreEqual(Refusal.NotEnough, tooShort.Guest.Make(recipe.Number, tooShort.Body));
             Assert.AreEqual(0, HostsBag(tooShort).CountOf(made));
 
             // 2. Exact ingredients succeed cleanly.
             Pc reed = JoinedHere(2, 158.5f, WithExactStacks(needs));
-            Assert.AreEqual(Refusal.None, reed.Guest.Make(recipe, reed.Body));
+            Assert.AreEqual(Refusal.None, reed.Guest.Make(recipe.Number, reed.Body));
             Play(0.1);
             Assert.AreEqual(1, HostsBag(reed).CountOf(made));
             foreach (ItemCount need in needs)
@@ -77,7 +79,7 @@ namespace Lantern.Tests.Rules
             for (int i = 0; i < needs.Length; i++)
                 favWho.Bag.Put(i + 1, new Stack(needs[i].Kind, needs[i].Count), favourite: true);
             Pc almost = Joined(3, 158.5f, favWho);
-            Assert.AreEqual(Refusal.None, almost.Guest.Make(recipe, almost.Body));
+            Assert.AreEqual(Refusal.None, almost.Guest.Make(recipe.Number, almost.Body));
             Play(0.3);
             Assert.AreEqual(1, HostsBag(almost).CountOf(made));
             foreach (ItemCount need in needs)
@@ -86,7 +88,7 @@ namespace Lantern.Tests.Rules
             // 4. Full bag where spending exact ingredients frees room for the crafted item.
             Stack[] exactBag = needs.Select(need => new Stack(need.Kind, need.Count)).ToArray();
             Pc full = Joined(4, 158.5f, FullBag(0, exactBag));
-            Assert.AreEqual(Refusal.None, full.Guest.Make(recipe, full.Body));
+            Assert.AreEqual(Refusal.None, full.Guest.Make(recipe.Number, full.Body));
             Play(0.3);
             Assert.AreEqual(1, HostsBag(full).CountOf(made));
             Assert.IsEmpty(HostsBag(full).Owed);
@@ -98,8 +100,8 @@ namespace Lantern.Tests.Rules
             objects.Put(chestObj);
             Pc a = Joined(5, 158.5f, NewCharacter("A"));
             Pc b = Joined(6, 159.5f, NewCharacter("B"));
-            Assert.AreEqual(Refusal.None, a.Guest.Make(recipe, a.Body));
-            Assert.AreEqual(Refusal.None, b.Guest.Make(recipe, b.Body));
+            Assert.AreEqual(Refusal.None, a.Guest.Make(recipe.Number, a.Body));
+            Assert.AreEqual(Refusal.None, b.Guest.Make(recipe.Number, b.Body));
             Play(0.3);
             Assert.AreEqual(1, HostsBag(a).CountOf(made) + HostsBag(b).CountOf(made));
             foreach (ItemCount need in needs)
@@ -162,8 +164,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(room.Report.HasLight);
 
             // Waking sends player to spot.X + 1.5f beside the lamp.
-            reed.Guest.TouchesLamp(spot);
-            Play(0.1);
+            harbour.Lamps.Touch(reed.Character.Id, truth, objects[spot]);
             host.Hurt(reed.Player, 100, HurtFrom.Boss);
             Play(Falling.MaySkipAfter + 0.1);
             reed.Guest.ToLamp(reed.Body);
