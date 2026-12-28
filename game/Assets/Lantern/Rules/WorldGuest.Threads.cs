@@ -41,7 +41,8 @@ namespace Lantern.Rules
         {
             if (knot is not { } point)
                 return null;
-            if (now >= point.Until - KnotSeconds && now < point.Until && input.Held && !input.Pressed
+            // Add the duration as the Host did. Subtracting it from 0.8 would discard a swing at 0.3.
+            if (now + KnotSeconds >= point.Until && now < point.Until && input.Held && !input.Pressed
                 && !input.Jump && !input.Dash && !input.Off && !input.Unable && !input.Controlled
                 && character.Bag.IsWearing(ItemKind.SecondKnot)
                 && CellCast.First(World, player.X, player.Y, point.X, point.Y, 0, false, Ground, Objects) == null)

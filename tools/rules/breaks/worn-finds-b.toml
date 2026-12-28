@@ -269,3 +269,9 @@ name = "Knot survives when support disappears on the last tick"
 file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
 old = "OpenedNaturally = !isLoose;"
 new = "OpenedNaturally = since >= Its.Rest - 1e-6;"
+
+[[break]]
+name = "Knot loses the opening instant to rounding"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "now + KnotSeconds >= point.Until"
+new = "now >= point.Until - KnotSeconds"
