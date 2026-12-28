@@ -179,3 +179,27 @@ name = "leaving keeps the nut"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = "RemoveConker(player);"
 new = ""
+
+[[break]]
+name = "let the player start another turn too soon"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "Math.Abs(said.Time - last.Until) > 0.00001"
+new = "Math.Abs(said.Time - last.Until) > 1"
+
+[[break]]
+name = "change aim halfway through the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "said.Towards(last.Blow.DirX, last.Blow.DirY)"
+new = "said.Towards(said.DirX, said.DirY)"
+
+[[break]]
+name = "a Guest can claim a hit across a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "|| CellCast.First(world, x, y, point.X, point.Y,"
+new = "|| nut.Flying && CellCast.First(world, x, y, point.X, point.Y,"
+
+[[break]]
+name = "an early impact frees the hand"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "last.Flying && !(Math.Min"
+new = "last.Flying && !current.Hidden && !(Math.Min"

@@ -22,6 +22,7 @@ namespace Lantern.Rules
             public readonly List<DirectTurn> Direct = new List<DirectTurn>();
             public ObjectKind Around;
             public double Looked;
+            public int Completed;
             public readonly HashSet<int> Struck = new HashSet<int>();
         }
 
@@ -32,21 +33,16 @@ namespace Lantern.Rules
             accepted = said;
             var history = new ThreadHistory(asked.Guest.Thread, asked.Guest.ThreadBefore, asked.Guest.ThreadEnded);
             bool nut = said.Weapon == ItemKind.Conker;
-            if (cast && !nut || nut && (said.Time > clock + WeaponHost.Ahead || said.Time < clock - WeaponHost.Late))
+            if (cast && !nut || nut && !(said.Time <= clock + WeaponHost.Ahead && said.Time >= clock - WeaponHost.Late))
                 return HitRefusal.UnknownUse;
             if (conkers.TryGetValue(asked.Player, out Turning current))
             {
                 Conker last = current.Now;
-                if (last.Flying && Math.Min(said.Time, clock + WeaponHost.Ahead) < last.At + Conker.Lock)
+                if (last.Flying && !(Math.Min(said.Time, clock + WeaponHost.Ahead) >= last.At + Conker.Lock))
                     return HitRefusal.TooOften;
-                if (nut && !current.Held)
-                {
-                    if (!last.Flying && clock < last.Until)
-                        return HitRefusal.TooOften;
-                    RemoveConker(asked.Player);
-                    return Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted, asked.Guest.Life.Light, history);
-                }
-                if (nut)
+                if (nut && last.Anchor.HasValue && clock < last.Until)
+                    return HitRefusal.TooOften;
+                if (nut && current.Held)
                 {
                     if (last.Blow.Use != said.Use || said.Time < last.At || !cast && Math.Abs(said.Time - last.Until) > 0.00001)
                         return HitRefusal.TooOften;
@@ -61,8 +57,8 @@ namespace Lantern.Rules
 
         private void StartConker(Blow blow, bool cast)
         {
-            if (!conkers.TryGetValue(blow.Player, out Turning one))
-                conkers.Add(blow.Player, one = new Turning());
+            if (!conkers.TryGetValue(blow.Player, out Turning one) || !one.Held)
+                conkers[blow.Player] = one = new Turning();
             else
                 one.Direct.Last().Until = Math.Min(blow.Time, one.Now.Until);
             one.Direct.RemoveAll(turn => turn.Until < clock - WeaponHost.Late);
@@ -148,8 +144,7 @@ namespace Lantern.Rules
             // Split a long step at every turn boundary. A linked part and its boss share the enemy number.
             while (one.Looked < end)
             {
-                int turn = (int)Math.Floor((one.Looked - nut.At) / Conker.Turn + 1e-8);
-                double boundary = nut.At + (turn + 1) * Conker.Turn;
+                double boundary = nut.At + (one.Completed + 1) * Conker.Turn;
                 double to = Math.Min(end, boundary);
                 foreach ((HitTarget target, int enemy, Body body) in WhatHelpersSee(pivot))
                 {
@@ -161,7 +156,10 @@ namespace Lantern.Rules
                         pivot.X, fromY: pivot.Y, origin: pivot);
                 }
                 if (to == boundary)
+                {
+                    one.Completed++;
                     one.Struck.Clear();
+                }
                 one.Looked = to;
             }
         }

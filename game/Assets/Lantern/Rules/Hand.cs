@@ -287,9 +287,7 @@ namespace Lantern.Rules
                     struck = true;
                     Say(HandEventKind.Blow, blowAt);
                     if (weapon.Style == HandStyle.Orbit)
-                    {
                         blowAt += Conker.Turn;
-                    }
                     if (weapon.Style == HandStyle.Candle && sticky)
                         glowAt = blowAt + StickHold;
                     if (weapon.Style == HandStyle.Hang && sticky)

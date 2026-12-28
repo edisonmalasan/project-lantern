@@ -152,6 +152,8 @@ namespace Lantern.Tests.Rules
                 hits++;
                 return damage;
             };
+            int won = 0;
+            host.LightWon += (player, light) => won += light;
             host.GiveLight(9, -3);
             reed.Guest.CastConker(Nut(reed, ++lastUse), reed.Body);
             Assert.AreEqual(new Spot(160, Ground), reed.Guest.Conkers[9].Anchor);
@@ -161,7 +163,8 @@ namespace Lantern.Tests.Rules
             Fight(5);
             Assert.AreEqual(fall ? 1 : 10, hits);
             Assert.IsEmpty(reed.Guest.Conkers);
-            Assert.AreEqual(0, Life(9).Light);
+            Assert.AreEqual(0, won);
+            Assert.AreEqual(fall ? Vitals.HealCosts : 0, Life(9).Light);
         }
 
         [Test]
@@ -260,6 +263,41 @@ namespace Lantern.Tests.Rules
             Leave(reed);
             Fight(0.5);
             Assert.IsEmpty(friend.Guest.Conkers);
+        }
+
+        [Test]
+        public void AConkerCannotRestartATurnEarlyOrChangeAimUntilTheThrow()
+        {
+            Pc reed = JoinedHere(9, 150, Armed(ItemKind.Conker));
+            int left = Dummy(147.5f);
+            var refused = RefusedOf(reed);
+            var answers = AnswersOf(reed);
+            Blow first = Swing(reed, ItemKind.Conker);
+            Fight(0.1);
+            reed.Guest.Use(Nut(reed, first.Use, -1), reed.Body);
+            Assert.AreEqual(HitRefusal.TooOften, refused.Single().Item3);
+            Fight(0.4);
+            reed.Guest.Use(Nut(reed, first.Use, -1, at: first.Time + 0.5), reed.Body);
+            Assert.AreEqual(1, reed.Guest.Conkers[9].Blow.DirX);
+            Fight(0.1);
+            reed.Guest.CastConker(Nut(reed, first.Use, -1), reed.Body);
+            Assert.AreEqual(-1, reed.Guest.Conkers[9].Blow.DirX);
+            Fight(0.18);
+            Hit(reed, first, HitTarget.Mob(left));
+            Assert.AreEqual(19, answers.Single().Answer.Damage);
+        }
+
+        [Test]
+        public void TheHostAlsoChecksCoverOnAHeldConker()
+        {
+            Wall(151);
+            Pc reed = JoinedHere(9, 150, Armed(ItemKind.Conker));
+            int mob = Dummy(152.5f);
+            var answers = AnswersOf(reed);
+            Blow first = Swing(reed, ItemKind.Conker);
+            Hit(reed, first, HitTarget.Mob(mob));
+            Assert.AreEqual(HitRefusal.TooFar, answers.Single().Answer.Refusal);
+            Assert.AreEqual(60000, Mobs[mob].Health);
         }
     }
 }
