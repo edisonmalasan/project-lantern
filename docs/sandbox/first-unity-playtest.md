@@ -32,7 +32,7 @@
 8. Have the pulled friend jump or dash to break free.
 
 - *Look for:* Crisp stops, no Bell music, and both players moving smoothly.
-- *How did it feel?* Did moving, jumping, and pulling your friend feel quick and responsive?
+- *How did it feel?* How did moving, jumping and pulling your friend feel — anything sluggish, slippery or surprising?
 - *Write down if this happens:* _______________________________________________________________________
 
 ### 2. Steps, low stone roof, Platforms, and the high ledge
@@ -46,7 +46,7 @@
 8. Try swinging from the Hook above the ledge too.
 
 - *Look for:* Steps climb smoothly, fire clears the rock, and nobody jumps up from below.
-- *How did it feel?* Did dropping through Platforms and pulling your friend up feel smooth?
+- *How did it feel?* How did dropping through Platforms and pulling your friend up feel?
 - *Write down if this happens:* _______________________________________________________________________
 
 ### 3. Three tall trees and the wide chasm
@@ -55,7 +55,7 @@
 3. Drop to the bottom once and climb the three left-wall Platforms out.
 
 - *Look for:* A ring highlights the Hook ahead cleanly, and you can climb out.
-- *How did it feel?* Did chaining swings across the trees and chasm keep your speed naturally?
+- *How did it feel?* How did chaining swings across the trees and chasm feel — where did speed carry or drop?
 - *Write down if this happens:* _______________________________________________________________________
 
 ### 4. Digging, loose ground, and building back out
@@ -67,13 +67,13 @@
 6. Hold Use below you to stack Blocks and climb back out.
 
 - *Look for:* Soft earth breaks fast, loose Rubble falls, and pickups land in your bar.
-- *How did it feel?* Did digging feel instant, with soft ground clearly faster than stone?
+- *How did it feel?* How did digging soft ground versus stone feel, and what stood out when placing Blocks?
 - *Write down if this happens:* _______________________________________________________________________
 
 ### 5. Dark cave, houses, deep room, and swinging home
 1. Drop down the Platform shaft into the dark cave.
 2. Choose slot 3 and Use to set a Lamp in the middle.
-3. Swing from the cave Hook and dig the Brass ore.
+3. Jump to grab the cave Hook and swing, then dig the Brass ore.
 4. Take your Lamp back with slot 1, then climb back out.
 5. Walk past the first timber house and fill the second roof gap.
 6. Cross the patio and climb down the far right shaft.
@@ -83,7 +83,7 @@
 10. Finish with **`Leave`** and **`Save and leave`**, then reopen **`Play your World`**.
 
 - *Look for:* Warm light pulls you below the cellar, sky Hooks reach home, and edits save.
-- *How did it feel?* Did the cave and lower room invite exploring, and was swinging home fun?
+- *How did it feel?* What drew you into the cave and lower room, and how did the trip back home feel?
 - *Write down if this happens:* _______________________________________________________________________
 
 **Not in tonight's build yet (do not hunt for these):** Steam invitations for Worlds, the full Bag screen, crafting, opening chests or doors, sleeping in beds, naming characters or worlds, random Worlds, enemies, bosses, Stray Hand combat, townsfolk, day and night, falling hurt, Ghost revives, active cellar traps, music, and painted Meadow art.
@@ -112,18 +112,15 @@ See [Waiting for a running Unity](../agents/waiting-for-unity.md) for the full c
 | Dash | `Left Shift` or `K` | `RB` or `B` (East) | `RT` removed from Dash in World; refreshes on ground or Tether swing |
 | Use (dig, cut, place, take back) | Hold or press `Left mouse` or `H` | `RT` | Aim with Mouse or Right stick (`WorldAimView` frame) |
 | Tether (hold to swing, tap to pull friend) | `Right mouse` or `L` | `LT` | `LB` removed from Tether in World; aim shows cyan `hook-ring`; Jump/Dash breaks pull |
-| Give Light (while Tether holds a friend) | Hold `F` | `Y` (North) | Still active via `DeviceInput.heal` + `LanternTether.ReadWorldLight`, though omitted from `# World:` in `Controls.txt` |
+| Give Light (while Tether holds a friend) | Hold `F` | `Y` (North) | Active via `DeviceInput.heal` + `LanternTether.ReadWorldLight` (listed under `# World:` in `Controls.txt`) |
 | Quick bar (`8` slots) | Keys `1`..`8` or Mouse wheel | D-pad Left / Right | `D-pad` removed from Move in World; `1` = auto tool, `2` = Stray Hand, `3` = `2` Lamps, `4..8` = empty (`Q` / tap `LB` swaps weapon) |
 | Menu | `Escape` | `Start` | `Resume`, `Controls`, `Settings`, Host: `Save and leave` / Guest: `Leave` (`Alt + Enter` full screen) |
 
 *Note on the quick bar:* `WorldBarView.cs` draws two letters per slot until item art lands (e.g. `La` for `Lamp`, `SH` for `Stray Hand`) and shows the full name + count (`Lamp × 2`) above the bar.
 
-#### Page-vs-code contradictions checked against `origin/feat/unity-world` (`bde28584`)
+#### Page-vs-code contradictions checked against `origin/feat/unity-world` (`cd558e8a`)
 
-- `docs/sandbox/words-step-1.md:30` (`block.platform`) says *"Hold down and jump to drop through"*, whereas `LanternMovement.cs` + `GridMover.cs` drop through on holding **Down alone** (`input.Vertical < -stickThreshold`) without Jump.
 - `docs/sandbox/first-world-ui.md:13` lists `Invite (Steam Host)` in `PauseMenu.cs` and Stage 1–2 bindings (`B`, `X`, `Z`, `Tab`, `R`, `G`), whereas `GameSession.cs` + `PauseMenu.cs` hide `Invite` in `Play your World` (home network / `127.0.0.1` only) and `WorldControls.cs` only binds `1`–`8`, wheel, D-pad, `Q`/`LB`, and `Use`.
-- `game/Assets/Lantern/Resources/Controls.txt` omits `Heal` / `Give Light` (`F` / `Y`) from its `# World:` list even though `DeviceInput.cs` + `LanternTether.ReadWorldLight` keep it active in the World.
-- `docs/sandbox/words-step-1.md` §1 omits `Meadow soil` (`ItemKind.MeadowSoil` in `Item.cs`), even though players dig and place it in `FeelWorld`.
 
 ---
 
