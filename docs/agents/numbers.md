@@ -35,6 +35,8 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `PackedChunk.Version` | **2** | 1 base 6-row Chunk, 2 adds Block & wall paint, **3** reserved for liquids |
 | `Saves.KnownKinds` | **5** | Shared across all new kinds since the last game with players (`WithHammers = 5` in `SaveFile.cs`) |
 
+**Recipes are numbered too**, by their place in `Recipe.All`, and that number is sent. New ones go at the very end, never in between, and the "never change" test in `RecipeTests` only ever grows. 0–38 up to the Conker, 39–44 the House pieces, 45 Cold Nose, 46 Long Sting. Whoever joins next starts at 47: that will be the finds of the lands, whose own branch says 45.
+
 ## `ItemKind` (`game/Assets/Lantern/Rules/Item.cs`)
 
 | Range | Status | Items |
