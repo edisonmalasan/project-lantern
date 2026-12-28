@@ -120,21 +120,61 @@ namespace Lantern.Rules
             return steps;
         }
 
-        internal static Spot? ByLamp(WorldPlan plan, WorldObjects objects, Func<Spot, bool> canStand)
+        // Only Peg's first trip may end at an intermediate footing. A reachable exit anywhere
+        // in the cellar counts. Keeping both choices here lets the Host reuse one search.
+        internal (Spot? Walk, bool Wait, Spot? Arrival) PegRoute(World world, WorldPlan plan, WorldObjects objects,
+            Func<Spot, bool> free)
+        {
+            bool Available(Spot at) => Stands(world, at) && free(at);
+            Spot? whole = ByLamp(plan, objects, at => Available(at) && reached.ContainsKey(at), true, out Spot lamp);
+            if (whole.HasValue)
+                return (whole, false, whole);
+            Spot? stop = null;
+            var best = (int.MaxValue, int.MaxValue, int.MaxValue, int.MaxValue);
+            foreach (Find find in plan.Finds)
+            {
+                if (find.Kind != FindKind.Peg)
+                    continue;
+                Area cellar = plan.Reserved.Find(area => area.Contains(find.Spot));
+                foreach (var pair in reached)
+                {
+                    Spot at = pair.Key;
+                    if (cellar.Contains(at) || !Available(at))
+                        continue;
+                    var rank = (Math.Abs(at.X - lamp.X) + Math.Abs(at.Y - lamp.Y), pair.Value.Steps, at.X, at.Y);
+                    if (rank.CompareTo(best) >= 0)
+                        continue;
+                    best = rank;
+                    stop = at;
+                }
+                break;
+            }
+            return (stop, stop.HasValue, ByLamp(plan, objects, Available, true, out _));
+        }
+
+        internal static Spot? ByLamp(WorldPlan plan, WorldObjects objects, Func<Spot, bool> canStand) =>
+            ByLamp(plan, objects, canStand, false, out _);
+
+        private static Spot? ByLamp(WorldPlan plan, WorldObjects objects, Func<Spot, bool> canStand, bool onlyBeside,
+            out Spot lamp)
         {
             Spot aim = plan.Start;
+            lamp = aim;
             foreach (Find find in plan.Finds)
             {
                 int away = plan.Start.X - find.Spot.X;
                 if (find.Kind != FindKind.Lamp || find.Spot.Y != plan.Start.Y || Math.Abs(away) < 3 || Math.Abs(away) > 6
                     || objects[find.Spot] is not { Kind: ObjectKind.Lamp, IsOfTheWorld: true })
                     continue;
+                lamp = find.Spot;
                 aim = Beside(find.Spot, Math.Sign(away));
                 if (canStand(aim))
                     return aim;
                 Spot other = Beside(find.Spot, -Math.Sign(away));
                 if (canStand(other))
                     return other;
+                if (onlyBeside)
+                    return null;
                 break;
             }
             for (int d = 0; d <= 6; d++)
