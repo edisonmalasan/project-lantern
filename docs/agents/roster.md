@@ -10,22 +10,22 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 3. **No Unity, no `dotnet` on this PC** (tests on GitHub with `-f only`); **never `git fetch --depth`**; **no subagents**; docs/pictures carry `[skip ci]`.
 4. **Merged since 14:18 (`9103a643`):** `#94` Crumb's live stall (`5adb0730`, closed), `#81` cactus pricks (`42ccffca`, `HurtOf 7`, closed), `#91` Conker (`9103a643`, `Messages 59`), `3H.1` accessory-places spec (`546f9c0f`), `2I` review (`e0d9c812`, `#100` opened), `screens-two-night` (`6ba2daea`), `art-bag2-and-npcs` (`2516d6b5`), Night pacing & five cures (`ec3ac943`, `fb427527`), Hammer shape words (`6161da50`) & Peg words (`22977346`).
 
-## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
+## All roles — one line each (2026-12-29, 02:55, Asia/Manila)
 
-Working now: Producer, Item Programmer, Level Designer, Writer Designer and two helpers of the Producer (review of #74; Peg's drawing). That is six, the most at one time.
+Working now: Producer, Item Programmer, Level Designer, Writer Designer and two helpers of the Producer (mends of #74; reading the ticket for the Small World's plan). That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`going-home`, `paint-tools`, `camel-spit`, `cold-nose`; next `falling-news`, `cold-nose-fetch`, `long-sting`), merges (`merge/paint`, `merge/sand`, `merge/home`), reviews | Counts finishing |
+| **Producer** | Working | Counts (`going-home`, `falling-news`, `cold-nose-fetch`, `long-sting`), merges (`merge/sand`, `merge/home`, `merge/weapons`), reviews | Counts finishing |
 | **Gameplay Programmer** | Paused | The Boot is whole and joined (`merge/boot-2` `4f511503`) | — |
-| **Level Designer** | Working | Reads the ticket for the worn finds (`docs/ticket-worn-finds`) | Builds the Small World's plan, once `docs/ticket-small-world` is read |
+| **Level Designer** | Working | Builds the worn finds, slices 1 to 5 (`feat/worn-finds`); the ticket is READY | Builds the Small World's plan, once `docs/ticket-small-world` is read |
 | **Game Designer** | Paused | The ticket `3H.2` is written | What its review asks |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Paused | The Lost Postman PASS, merged | Peg, once drawn |
+| **Art Director** | Paused | The Lost Postman PASS, merged | The things without a picture, once drawn (Peg is drawn and merged, judged by the Producer) |
 | **Writer Designer** | Working | Joins the letters onto The Boot (`merge/letters`, Messages 78, Save 21) | Review |
 | **Lead Programmer** | Paused | Three reviews waiting were given to others | `feat/unity-world` up to date after the merges |
-| **Item Programmer** | Working | Last look at The Boot (`merge/boot-2`), then `fix/cover-by-real-bodies` | Builds the worn finds (`3H.2`) |
-| **Artist and Animator** | Paused | A helper draws Peg (`art/peg`, #99) | The things without a picture ([brief](briefs.md)) |
+| **Item Programmer** | Working | Mends the fault they found in The Boot (`merge/boot-2`), then `fix/cover-by-real-bodies` | The worn finds, slices 6 to 11 (`3H.2`) |
+| **Artist and Animator** | Paused | Peg is drawn by a helper and merged (#99) | The things without a picture ([brief](briefs.md)) |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
