@@ -529,3 +529,9 @@ name = "move the message of the marks"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = "LineMarks = 157"
 new = "LineMarks = 158"
+
+[[break]]
+name = "a mark that ran out still leads a walking Helper"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = "helper.Unmark();"
+new = "helper.ToString();"

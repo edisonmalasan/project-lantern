@@ -148,7 +148,8 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(kettle.SentTo);
             Assert.IsEmpty(pc.Guest.LineMarks);
             Assert.AreEqual(20, host.Weapons.HelperHit(9, far, 20, now).Damage);
-            PlayUntil(() => kettle.Target == near, 1.5);
+            // Five hits made it boil, and then it whistles for 8 seconds.
+            PlayUntil(() => kettle.Target == near, 10);
             Assert.AreEqual(near, kettle.Target);
         }
 
