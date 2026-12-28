@@ -140,32 +140,82 @@ The Night of Lost Things comes in step 2, before this bar. It has the plain form
 
 ### The plain Event bar: the Night of Lost Things (step 2)
 
-**A face, a name, a count. Nothing else.** It stands in the bar's place.
+Follow [ticket 2R, including the ten decisions](ticket-night-of-lost-things.md#settled-by-the-producer-2026-12-28), [the plot](night-stall.md) and [the Writer's lines](words-step-2.md#the-night-of-lost-things-on-the-plain-bar). A friend joins at twelve pairs and looks to the right.
 
 ```
-   .--.   THE NIGHT OF LOST THINGS
-  ( () )  12 of 20 pairs                         Tickets 14
-   '--'   Bring twins together. The stall stands to the right.
+   .--.   The Night of Lost Things
+  ( () )  12 of 30 pairs                         Tickets 14
+   '--'
+          Bring twins together. The stall stands to the right.
 ```
 
-- **The face** shows an open umbrella. No hours, no bar that fills, no arrow: those come in step 3.
-- **The count** is the pairs of all together. "Tickets" is your own number, and it keeps after the night.
+The open umbrella and `night.lost_things` sit in the boss bar's place. No clock, filling bar, arrow or button. Read the shared count on the left from `NightState` and `night.tickets` on the right from **your own Bag**. The tickets keep from Night to Night.
 
-| When | What stands there |
+**A minute before the Dim**
+
+On `Warning` show just the umbrella. A glove walks past and a ticket drifts down. The plot stays open for repairs. On `BlockedAtWarning` use the bar and the line below for these three lines together for 10 seconds. At the Dim the Host checks again. Only this check decides. On `BlockedAtDim` show the current reason for 10 seconds, then clear it. The Night waits for a later Dim.
+
+```
+   The stall to the right cannot open like this.
+   Something is built too near, above or below.
+   Take it away: 10 deep below, 16 high above.
+```
+
+Each PC picks `night.no_stall_here` **inside the 30 × 15 plot**, otherwise `night.no_stall_left` or `night.no_stall_right` towards the counter. Below it show the Host's **first** failure and its `.do` line. Keep the order even if the player can see two problems.
+
+| Host reason | Second and third lines |
 |---|---|
-| **The warning:** a glove walks past, a ticket drifts down | Only the face, without words |
-| **It begins** | Face, name, "0 of 20 pairs". For the first 10 seconds the line under it, with the side on which the stall stands |
-| **A pair** | The number changes with one short beat of the face. No flash |
-| **A thing is cross for the first time** | The line: *"It is cross. Beat it, and it calms down."* 10 seconds, once a night |
-| **A friend comes** | "12 of 30 pairs". Their line under the bar as for everybody at the start |
-| **A friend leaves** | The second number stays. It never goes down |
-| **All pairs done** | "All 20 pairs, and 3 more". New ones go on coming until dawn, so the bar stays |
-| **Dawn** | *"Everything wanders home. 23 pairs."* for 5 seconds, then it goes. The same words after a poor night, no blame |
-| **You are further than 100 Blocks from the stall** | Only the face |
-| **You are in a boss's fight** | The boss has the bar, for those in that fight only. Afterwards the night's comes back |
-| **You join in the middle of it** | At once as it stands now, with the line for 10 seconds |
+| 1. `WaitFloor` | `night.wait_floor` and `night.wait_floor.do` for gaps, loose ground or a floor that is not full |
+| 2. `WaitAir` | `night.wait_air` and `night.wait_air.do` for a Block or object in the 14 rows above. A built back wall inside the plot is fine |
+| 3. `WaitBuilt` | `night.wait_built` and `night.wait_built.do` as drawn above. Check a player's work outside the plot against the stall itself, above or below. 10 Blocks holds it up, 11 clears it |
+| 4. `WaitBoss` | `night.wait_boss` and `night.wait_boss.do`. “A boss is awake.” / “The Night waits for another Dim.” This can happen at either check |
 
-There is no button for it, and nothing to choose. At the stall, a shop like [Crumb's](#crumbs-shop-as-step-2-has-it) counts in tickets: The Other Boot, 10. The Outfit piece and the *Odd Glove* hang there pale, with "soon".
+**From opening to dawn**
+
+| When | What each player sees |
+|---|---|
+| `Opened` | For 10 seconds under the bar, `night.start_here` **within 3 Blocks of the counter**, otherwise `night.start_left` or `night.start_right` towards it. Pick the side on this PC, also in a mirrored World |
+| Joining late | Draw the current snapshot at once, including the matching stitches on both twins, even a cross one. Give the new arrival their own 10 seconds of directions. Never replay old notices or restart a friend's line |
+| A pair scores | One short beat of the umbrella, no flash. Compare `PairsScored` with `Goal`. Below it use `night.pairs` (“19 of 20 pairs”), exactly there `night.pairs_reached` (“All 20 pairs”), beyond it `night.pairs_all` (“All 20 pairs, and 3 more”). Pass only the **extra** count as `{number}`. Pairs keep coming until dawn |
+| Friends come or go | The goal rises with the largest party so far, 20, 30, 40 or 50. A new goal can turn “All 20 pairs” into “20 of 30 pairs”. Leaving never lowers it |
+| Tickets arrive | Every connected player gets one, or two when different players moved the two mates. Use the Host's Bag update. A reward in `Owed` shows `quest.reward_owed` with the pickup and counts towards spending only once in the Bag |
+| `FirstCross` | `night.cross`, “It is cross. Beat it, and it calms down.” Once per Night for 10 seconds. If a newcomer still has directions, put this below them until each expires |
+| Over 100 Blocks from the counter | Collapse the bar to the umbrella. Timed notices, including directions, still have their own line. At 100 or nearer restore the current figures |
+| A boss fight | Fighters keep the boss bar and its help. Put a timed Night notice below both, including a blocked notice. A boss woken after opening leaves the Night running for everyone. Restore the current Night bar after the fight if still open |
+| `Dawn` | Clear the stall, twins, bar and old hints. For 5 seconds use `night.dawn.none` at zero, `night.dawn.one` at one or `night.dawn` with the **total** (“Everything wanders home. 23 pairs.”) |
+
+**While playing**, show `refuse.twin_held` (“A friend is holding this one.”) in the help line when aiming the thread at a twin whose `HeldBy` names a friend. Check that same twin on a `NotYet` answer. For a dig, build, wall or object change on the reserved plot, `StallProtected` gives `refuse.protected.stall` (“Not while the stall is here.”). The reservation lasts only from opening to dawn.
+
+**The Night's stall**
+
+Tap E or D-pad up at either half of the counter, standing within 3 Blocks and free to act. Show `shop.stall` beside that binding. The right half opens directly. Move the umbrella, title, pair count and any live hint into the header so the page never cuts the bar in two. The balance replaces “Tickets 9”. Each friend shops independently while play continues.
+
+```
++--------------------------------------------------------------+
+|  The stall                              You have 9 tickets   |
+|  (umbrella) The Night of Lost Things          12 of 30 pairs |
+|--------------------------------------------------------------|
+|        (coat)            [ boot ]             (glove)        |
+|         soon          The Other Boot            soon         |
+|                         10 tickets                           |
+|                                                              |
+|                        1 ticket short                        |
+|                                                    [B] Close |
++--------------------------------------------------------------+
+```
+
+- **Top.** `shop.stall` and `shop.tickets_own`, or `shop.tickets_own.one` for “You have 1 ticket”. Count Claim tickets across your Bag. There are no coin, Sell or Swap tabs.
+- **Middle.** Frame `item.other_boot` when [the Boot](ticket-boot.md#6-ten-tickets-at-the-stall) is on sale. Keep its `shop.tickets` price of 10 visible. The pale Outfit piece and Odd Glove have only `shop.soon` under their pictures. Skip them when moving focus. They have no button or price, even on `NotForSale`.
+- **Buy.** Click, Enter or A on `shop.buy` sends one `BuyStall`. Keep the button pressed until the Host answers. Update from the buyer's Bag only, even when all four press together. A repeated request never spends again.
+- **In place of Buy.** At 0–8 tickets use `refuse.tickets` with the shortfall, at 9 use `refuse.tickets.one` as drawn (`TooFewTickets`). At 10 or more allow for the place payment can free. Only if the Boot still cannot fit show `refuse.bag_full`. Every refusal leaves the tickets in place.
+- **Out of reach.** Above 3 through 5 Blocks keep the page with `refuse.too_far` in place of Buy. Restore the action on return. While healing or waiting out a press (`NotYet`, `TooFast`), keep Buy inactive. Never repeat the press on recovery.
+- **Close.** Escape, Tab, E or B (`help.close`), a hit or fall as at [Crumb's shop](#crumbs-shop-as-step-2-has-it) (`refuse.shop_hit`), going past 5 Blocks, or dawn. If dawn beats an outstanding purchase (`ShopShut`), put `refuse.stall_gone` in the help line after closing, “Dawn came first. You keep your tickets.” The dawn total stays at the top.
+
+**At Crumb's.** The Bag card uses `item.claim_ticket` and `item.claim_ticket.card`. Sell and Swap show `refuse.sell_ticket` (“Keep these. The stall takes them.”) in place of the action, even for a single ticket. Never offer tickets in return. On [What is this for?](#ask-crumb-step-2-ticket-2i) show `for.stall_takes` in row 3 and `for.pairs` in row 4. Both have answers, so omit `crumb.for_nothing`.
+
+**Fit at 1920 × 1080 and 1280 × 720.** Checked Segoe UI, Arial and Verdana at 27 and 18 pixels. The longest notice, `night.start_right`, takes at most 683 of 816 and 455 of 544. The two counts fit side by side even with five digits each. Allow 24 pixels between them, 16 on the smaller screen. If words outgrow the row, move the right-hand count to the next line, also in the stall header.
+
+With a third more width for words, break the directions between sentences and `night.wait_built.do` after the comma. Grow the notice down by 36 pixels per extra line (24 at 720), keeping the bar in place. Allow two lines for the Boot in each 276-wide slot, two for the Claim ticket card across 880, and two for each answer in Crumb's 580-wide column. Keep the price and action on separate rows. The help line can grow upwards to two lines.
 
 ### The Lost Postman (step 2, ticket 2T)
 
