@@ -192,7 +192,7 @@ namespace Lantern.Tests.Rules
             LostLetter letter = LetterOf(id).Value;
             Wall(200);
             Move(reed, letter.At.X + 0.5f);
-            Mobs.Set(id, Mobs[id].At(199.4f, Ground + 0.9f, false));
+            Mobs.Set(id, Mobs[id].At(199.5f, Ground + 0.9f, false));
             Fight(0.2);
             Shoot(wick, id);
             Assert.AreEqual((1, MobAct.OnWall), (hung.Count, Mobs[id].Act));

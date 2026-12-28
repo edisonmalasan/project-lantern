@@ -111,7 +111,7 @@ His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's 
 **While somebody carries it**
 
 - He attacks nobody. He follows at 8, no nearer than 2, with the act *Follows*.
-- **Nothing that fights by itself attacks him:** Helpers, moths, bells, boxes, fire that leaps. Today that is asked of the Mob's line (`IsLeftAlone`, in `WhatHelpersSee`). Here it depends on his act. Without this your own Kettle breaks the peace.
+- **Nothing that fights by itself attacks him:** Helpers, moths, bells, boxes, fire that leaps. Today that is asked of the Mob's line (`IsLeftAlone`, in `WhatHelpersSee`). Here it depends on his act. Without this your own Kettle breaks the peace. *The Other Boot*'s big boot falls by itself too: it passes him and hits the others, while a kick at him ends the peace. *Long Sting*'s mark does not jump to him.
 - A player who hits him ends it: he snatches the letter back and fights. No other letter comes from him. Beaten, he drops as usual.
 - The carrier may dash, swing, fight and be hit. The letter is no Item, takes no place in the bag and cannot be thrown.
 - **Friends are told not to hit him:** `letter.friend` for 5 s, when a friend first sees him follow, also after a late join. It goes at once when he stops.
@@ -126,7 +126,7 @@ His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's 
 
 **What the PCs hear:** `LostLetter` for him: where it lies or who carries it, where the door is, until when; or that there is none, **and then how it ended:** handed in, or lost. A PC never guesses that from the clock or the bow. It goes to all who know this Mob, always to the carrier, and to whoever comes near him or the door later. Whoever gets the gift hears *handed in* in the same step, even if they never saw him. Whoever joins afterwards hears nothing of it.
 
-**As built (slice 3):** the 12 to 20 Blocks count from middle to middle. He looks for the way no further than every walking Mob does. A letter falls with the ground under it, and is lost under a Block that is put on it. Whoever gets the gift counts as having met him. His own `Beaten` drops keep the odds of any hour until slice 6.
+**As built (slice 3):** the 12 to 20 Blocks count from middle to middle. He looks for the way no further than every walking Mob does. A letter falls with the ground under it, and is lost under a Block that is put on it. Loose ground that comes down on it lifts it on top, as every loose thing. Whoever carries one stays here: going home says `home.letter`, also after the morning. His bow takes him off a wall and out of the mouth of a *Cold Nose*. Whoever gets the gift counts as having met him. His own `Beaten` drops keep the odds of any hour until slice 6.
 
 **Plant:** the door stands behind a wall that nobody can pass · the Kettle bites him while he follows · a carrier who falls keeps the letter · friends 20 Blocks away get nothing · the gift comes again when the carrier walks into the door a second time · at dawn the carried letter goes with him · a lost letter is thanked for.
 
@@ -185,7 +185,7 @@ An ordinary shot, `HandStyle.Shoot`. New is only the address.
 1. 0.1 s straight on as aimed. So a shot over the shoulder leaves over the shoulder, and then thinks again.
 2. If nothing stands between it and the middle of its target: straight there. Else to the middle of the next Spot on the way; if even that is not free, first to the middle of its own. "Nothing between" is always asked for the shot with its width, so it cuts no corner.
 3. **Where the search has no step for it,** more than 24 steps away or shut in, it flies on as it flies, until one of the two in point 2 is true again.
-4. **Every step is swept through the World as it is now,** also while the search is up to 0.1 s old. A Block that has just come ends it, as every shot.
+4. **Every step is swept through the World as it is now,** also while the search is up to 0.1 s old. A Block that has just come ends it, as every shot, and so does a door that has just shut.
 5. Its speed stays what it was at the start. While it follows, it does not fall. **At the start** means with what the thread gave: a *Springbow* leaves at 28, and at up to 45 from a thread. The ordinary end of a shot (`Shot.Gone`) does not count while it follows, only point 7.
 6. It hits only whom it follows, and passes the others.
 7. **It is gone after 24 Blocks truly flown, the first 0.1 s included.** So a *Returned Post* thrown away from a target 24 far does not reach it: at 20 a second it has a way of 26. That is right; a target 20 far it reaches. A faster shot loses more in its first 0.1 s.
@@ -195,7 +195,7 @@ An ordinary shot, `HandStyle.Shoot`. New is only the address.
 
 `FreeWay.Towards` looks at up to 2,665 Spots and gives **one** step. Four players may have 32 shots in the air at 20 to 28 Spots a second. That would be 640 searches or more each second, over a million Spots.
 
-**So search once from the target outwards,** 24 steps in four directions: at most about 1,200 Spots, each with its number of steps. Every shot at that target reads its next Spot there. Search again when the target is in another Spot or a Block in the area changed, at most 10 times a second. One class of its own, for this and for whatever turns later. A solid Block of any shape is closed; a Platform is open.
+**So search once from the target outwards,** 24 steps in four directions: at most about 1,200 Spots, each with its number of steps. Every shot at that target reads its next Spot there. Search again when the target is in another Spot or a Block in the area changed, at most 10 times a second. One class of its own, for this and for whatever turns later. A solid Block of any shape and a shut door are closed; a Platform is open.
 
 **As built (slice 5):** `ShotWays` is the search and picks the aim, `Shot.Follow.cs` flies, `HitMarks.Write` keeps the address. Not in the text above, settled here:
 
