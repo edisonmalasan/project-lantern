@@ -35,7 +35,7 @@ namespace Lantern.Tests.Rules
         public void WhichThingIsWornWhereAndItsArmour()
         {
             Assert.AreEqual("SnipperAxe Axe 0, SnipperHammer Hammer 0, BellPick Pick 0, ScrapPick Pick 0, Axe Axe 0, LamplighterCage Cage 3, LamplighterCoat Coat 4, LamplighterBoots Boots 3, Hammer Hammer 0",
-                string.Join(", ", Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => Item.Of(kind).Worn != WearKind.None)
+                string.Join(", ", Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => Item.Of(kind).Worn is not (WearKind.None or WearKind.Accessory))
                     .Select(kind => $"{kind} {Item.Of(kind).Worn} {Armour.Of(kind)}")));
             Assert.AreEqual((0, 0), (Armour.Of(null), Armour.Of(ItemKind.Stone)));
         }
@@ -51,10 +51,10 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheNumbersOfThePlacesNeverChange()
         {
-            Assert.AreEqual("None=0 Cage=1 Coat=2 Boots=3 Pick=4 Axe=5 Hammer=6",
+            Assert.AreEqual("None=0 Cage=1 Coat=2 Boots=3 Pick=4 Axe=5 Hammer=6 Accessory=7",
                 string.Join(" ", Enum.GetValues(typeof(WearKind)).Cast<WearKind>().Select(kind => $"{kind}={(int)kind}")));
             Assert.IsFalse(new WearPlace(WearKind.None).IsOpen);
-            Assert.IsFalse(new WearPlace(WearKind.Hammer + 1).IsOpen);
+            Assert.IsFalse(new WearPlace(WearKind.Accessory + 1).IsOpen);
             Assert.IsFalse(new WearPlace(WearKind.Coat, 1).IsOpen);
             Assert.IsFalse(new WearPlace(WearKind.Coat, -1).IsOpen);
         }
@@ -210,7 +210,8 @@ namespace Lantern.Tests.Rules
         [TestCase("1 0 60 4 0 47 5 0 51", ExpectedResult = true)]
         [TestCase("4 0 60", ExpectedResult = false, Description = "a cage is no pick")]
         [TestCase("4 0 51", ExpectedResult = false, Description = "an axe is no pick")]
-        [TestCase("7 0 60", ExpectedResult = false, Description = "a place of a newer game")]
+        [TestCase("7 0 55", ExpectedResult = false, Description = "an Accessory place in version 3")]
+        [TestCase("8 0 60", ExpectedResult = false, Description = "a place of a newer game")]
         [TestCase("0 0 1", ExpectedResult = false, Description = "no place")]
         [TestCase("0 1 1", ExpectedResult = false, Description = "no place")]
         [TestCase("1 0 1", ExpectedResult = false, Description = "stone")]

@@ -62,7 +62,7 @@ Keep the chosen route (lamp, own bed or fallback), object kind and origin Spot o
 
 ## 4. Host, Guests and saves (Trial)
 
-**[Allocated by the Producer](../agents/numbers.md).** Request `Home = 205`, Host message `HomeAnswer = 155`, `MovedWhy.Home = 3` (extend the reader), `SaveFile.Version = 21` for 7a. `Messages.Version` is 67 here. The Producer sets it at each wire merge. Keep reasons inside HomeAnswer. No new shared `Refusal` (29 stays free).
+**[Allocated by the Producer](../agents/numbers.md).** Request `Home = 205`, Host message `HomeAnswer = 155`, `MovedWhy.Home = 3` (extend the reader), `SaveFile.Version = 22` for 7a. `Messages.Version` is 67 here. The Producer sets it at each wire merge. Keep reasons inside HomeAnswer. No new shared `Refusal` (29 stays free).
 
 - **Ask.** Use ordered requests through `Decide`. One byte action. Begin uses its request number as hold id. Cancel and Held echo that id (int). Rest carries the bed Spot. Take player and stay from the connection and checked header. Use current `Seen`, never a claimed destination, key, cost or duration. Rate limit Begin and Rest. Always admit Cancel and Held for the matching live hold.
 - **Answer.** Register before sending for the Host's immediate local reply. One hold per player and stay. Tag HomeAnswer as private reply or friend sign. Private echoes stay and initial request number, then one byte result (preview or arrival by each §3 route, rested, cancelled or specific §5 refusal). For a hit append seconds left rounded up, one byte. Answer even rate refusals here. A second Begin cannot replace the first. Ignore stale replies and repeats. Reject bad tags, actions and trailing bytes before mutation.

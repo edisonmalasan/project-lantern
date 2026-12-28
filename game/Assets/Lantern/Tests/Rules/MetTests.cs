@@ -112,7 +112,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void MetAndBeenSaveAtVersion18AndSurviveReloadAndAnotherWorld()
+        public void MetAndBeenSurviveReloadAndAnotherWorld()
         {
             SavedCharacter before = NewCharacter();
             before.Met.Unpack(MetRecord(new[] { (byte)MobKind.Trundler, (byte)MobKind.Gulp }, new[] { (ushort)Hush.Number }));

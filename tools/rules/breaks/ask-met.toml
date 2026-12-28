@@ -24,9 +24,11 @@ new = '{ }'
 name = "GivePrize records the boss after TellCharacter so Guests miss it"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
 old = '''                    guest.Who.Met.AddBoss(prize.Boss);
-                    prize.GiveTo(guest.Who, rolls);
+                    if (prize.GiveTo(guest.Who, rolls))
+                        newlyOwed?.Add(player);
                     TellCharacter(guest);'''
-new = '''                    prize.GiveTo(guest.Who, rolls);
+new = '''                    if (prize.GiveTo(guest.Who, rolls))
+                        newlyOwed?.Add(player);
                     TellCharacter(guest);
                     guest.Who.Met.AddBoss(prize.Boss);'''
 

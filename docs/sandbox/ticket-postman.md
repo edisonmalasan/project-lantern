@@ -205,7 +205,7 @@ An ordinary shot, `HandStyle.Shoot`. New is only the address.
 - If the next Spot has been closed since the search, the shot flies into that Block.
 - It is over after 4 s at the latest: a thread can take almost all of its speed.
 - It passes a letter, a stuck flame and a ball of the Snow Roller too: the Host refuses such a hit.
-- A Gulp's gate, a weak back and the push of *Stay There* still go by where and which way the shot was thrown, also when it came from behind.
+- A Gulp's gate, a weak back and the push of *Stay There* still go by where and which way the shot was thrown, also when it came from behind. That is easy to understand, and the Host can check it. **Question for the first playtest:** does that feel wrong to anybody?
 
 ### What the Host asks
 

@@ -39,11 +39,17 @@ namespace Lantern.Tests.Rules
                 ParasolHat.FallLimit(bag, 20, up, dash, forced);
             Assert.AreEqual(20, Limit());
             bag.Put(9, new Stack(ItemKind.ParasolHat, 1), favourite: true);
+            Assert.AreEqual(20, Limit());
+            var place = new WearPlace(WearKind.Accessory, 1);
+            Assert.IsTrue(bag.Wear(9, ItemKind.ParasolHat, place));
+            Assert.AreEqual(10, Limit());
+            bag.SetHidden(place, true);
             Assert.AreEqual(10, Limit());
             Assert.AreEqual(20, Limit(up: false));
             Assert.AreEqual(20, Limit(dash: true));
             Assert.AreEqual(20, Limit(forced: true));
             bag.Put(10, new Stack(ItemKind.ParasolHat, 1));
+            Assert.IsTrue(bag.Wear(10, ItemKind.ParasolHat));
             Assert.AreEqual(10, Limit());
             Assert.AreEqual(8, ParasolHat.FallLimit(bag, 16, true, false, false));
         }

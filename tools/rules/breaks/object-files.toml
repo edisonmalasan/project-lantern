@@ -465,8 +465,8 @@ new = ''
 [[break]]
 name = "one that is not there is put on"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = '=> Holds(place, seen) && where.Fits'
-new = '=> where.Fits'
+old = 'Holds(place, seen) && IsOpen(where)'
+new = 'IsOpen(where)'
 
 [[break]]
 name = "they change into the same"

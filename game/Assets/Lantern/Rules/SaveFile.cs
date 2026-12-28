@@ -39,8 +39,8 @@ namespace Lantern.Rules
     /// No game that was given to anybody wrote 16 or 17; read here, they bring nothing new. A file of version 18 has nothing
     /// of theirs, so a part that comes after this one needs a number above 18.
     /// NightVersion appends, in a World, the Night of Lost Things schedule and phase. Older Worlds have none.
-    /// MapVersion (21) appends, in a World, the chests that map letters have named. Older Worlds have none. 20 is the number of
-    /// another part and changes nothing here.
+    /// MapVersion (21) appends, in a World, the chests that map letters have named. Older Worlds have none. Version 20
+    /// is the accessory places, in the bag.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
@@ -55,6 +55,7 @@ namespace Lantern.Rules
         private const byte QuestVersion = 17;
         private const byte AskVersion = 18;
         private const byte NightVersion = 19;
+        // Version 20 introduces PackedBag v4.
         private const byte MapVersion = 21;
         private const byte Version = MapVersion;
         private const int HeadBytes = 40, CheckBytes = 4;

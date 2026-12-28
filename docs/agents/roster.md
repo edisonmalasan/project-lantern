@@ -10,23 +10,23 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 3. **No Unity, no `dotnet` on this PC** (tests on GitHub with `-f only`); **never `git fetch --depth`**; **no subagents**; docs/pictures carry `[skip ci]`.
 4. **Merged since 14:18 (`9103a643`):** `#94` Crumb's live stall (`5adb0730`, closed), `#81` cactus pricks (`42ccffca`, `HurtOf 7`, closed), `#91` Conker (`9103a643`, `Messages 59`), `3H.1` accessory-places spec (`546f9c0f`), `2I` review (`e0d9c812`, `#100` opened), `screens-two-night` (`6ba2daea`), `art-bag2-and-npcs` (`2516d6b5`), Night pacing & five cures (`ec3ac943`, `fb427527`), Hammer shape words (`6161da50`) & Peg words (`22977346`).
 
-## All roles — one line each (2026-12-28, 20:45, Asia/Manila)
+## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Six roles work right now, the most we allow: Producer, Writer Designer, Level Designer, Item Programmer, Gameplay Programmer and Game Designer. The others wait for a place or are paused.
+Working now: Producer, Writer Designer, Level Designer and three helpers of the Producer (your own bed, `#101` slice 7; falling sand, `#75` slice 3; the fifth set of bag icons). The others are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`night-pairs`, `night-stall`, `nobody-house-won`; next `nobody-gifts`, `night-whole`, `accessory-places`, `camel-spit`, `cold-nose`, `boot-shadow`), merges (`merge/night-cross`), reviews | Counts finishing |
-| **Gameplay Programmer** | Working | Going home, slices 1, 2+3 and 5a+5b (`feat/going-home`). `3H.1` waits for its count | Producer review & count |
-| **Level Designer** | Working | `#99` slice 5, the door in Peg's room (`feat/peg-door`) | Producer review & count |
-| **Game Designer** | Working | Reviews The Other Boot, `2S-1` and `2S-2` (`feat/boot-shadow`) | Producer |
+| **Producer** | Working | Counts (`accessory-places`, `boot-shadow`, `nobody-gifts`; next `peg-door`, the rest of the Boot, `camel-spit`, `cold-nose`, `cold-nose-fetch`), merges (`merge/night-whole`: Nobody Home and the whole Night), reviews | Counts finishing |
+| **Gameplay Programmer** | Paused | Going home: slices 1 to 5 passed (`feat/going-home-2` `ba33ae4a`), count to come; a helper builds slice 7, your own bed | Resume |
+| **Level Designer** | Working | `#95` slice 4 with `#99` slice 6: the painter's tools and Peg's pot in the shop (`feat/paint-tools`). The door in Peg's room (`feat/peg-door` `6e1b3dac`) passed its review and waits for its count | Producer review & count |
+| **Game Designer** | Paused | Its review of The Other Boot was done by a helper: passed | Resume |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Waits for a free place | All four step-3 traps PASS (merged `32455d30`) | Next: the House furniture |
-| **Writer Designer** | Working | `2S-3`, the big boot falls (`feat/boot-fall`). `2S-1` and `2S-2` are done and in review | Producer review & count |
+| **Art Director** | Paused | Next: a second look at the House furniture; weakest are the lamp when it is out and the door icon at 32 px | Resume |
+| **Writer Designer** | Working | `#96` slice 5, Returned Post (`feat/returned-post`). Slices 3 and 4 passed their review (`feat/postman-carry` `e8e559e0`) | Producer review & count |
 | **Lead Programmer** | Paused | `feat/unity-world` is up to date with `45eccc78`, rules green; [what to check at the first compile](waiting-for-unity.md) is written on that branch. Next: reviews | Resume |
-| **Item Programmer** | Working | `#91` Cold Nose, second slice: carrying and fetching (`feat/cold-nose-fetch`). Next: Long Sting | Producer review & count |
-| **Artist and Animator** | Paused | Wick's four tones are done (`art/house-furniture` `9033e649`). Next: the six House pieces and eight icons on that branch | Resume; then Art Director |
-| **UI/UX Designer** | Waits for a free place | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | Next brief |
+| **Item Programmer** | Paused | Helpers finished its work: Cold Nose (`feat/cold-nose-mend` `8f70d7eb`) and Long Sting (`feat/long-sting-2` `388d8e86`) passed their reviews and wait for their counts | Resume |
+| **Artist and Animator** | Paused | A helper brought Wick's new tones to the 21 pictures in `game/Assets` (merged). A helper drew the third and fourth sets of [bag icons](../design-system/bag-icons-4.md) (merged) and draws the fifth | Resume |
+| **UI/UX Designer** | Paused | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | Resume |
 | **Game Director** | Paused | Review of going home is written: mend, then build (`docs/review-going-home`) | Resume |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
 | **QA Tester** | Paused | [No unfinished branch](briefs.md#paused--qa-tester) (independent code reviews & Unity `D1–D2` playtests) | Resume |
@@ -37,4 +37,4 @@ Six roles work right now, the most we allow: Producer, Writer Designer, Level De
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
 
-*Next code pickup for a free programmer:* `#96` slices 3–5, `#95` slice 4, `#75` slice 3.
+*Next code pickup for a free programmer:* `#96` slices 5 and 6.

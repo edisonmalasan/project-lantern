@@ -977,7 +977,7 @@ namespace Lantern.Tests.Rules
                 + " MossWool:1:999 RootHorn:1:999 HardHead:1:99 PatchCloth:1:999 TurnipLantern:1:999 TurnipGrin:1:99 Velvet:1:999 DirtyFingernails:1:99 Acorn:1:999"
                 + " SoftLanding:2:99 PondOnAStick:2:99 StayThere:2:99 TenDrops:2:99 LittleUncle:2:99 Boat:2:99 AppleTree:2:99 LamplighterCoat:2:99"
                 + " LamplighterBoots:2:99 RestPotion:1:99 SleepyBells:2:99 Reel:2:99 Hammer:1:99 Snow:1:999 FrozenSoil:1:999 Ice:1:999 Sand:1:999 Sandstone:1:999 CutSandstone:1:999"
-                + " FirCone:2:999 Cactus:2:999 FrostMint:3:999 Saltwort:3:999 DandelionDown:1:999 RoundEyes:1:99 Fur:2:999 OneMoreCoat:2:99 SnowRoller:2:99 WhiteHide:2:999 Claw:2:999 HoldYourBreath:2:99 SummerGem:2:999 ThumbSkates:2:99 Icicle:2:99 BucketAndSpade:2:99 Bandage:2:999 ShoppingList:2:99 StoneWall:1:999 TimberWall:1:999 BrickWall:1:999 GlassWall:1:999 Bone:2:999 ThighBone:2:99 StripedSkin:2:999 LongBone:2:999 ParasolHat:2:99 BellPull:2:99 UnderGlass:2:99 Sacking:2:999 WoodenHead:2:99 CamelSpit:2:99 Bun:2:1 ColdBun:2:1 PaintPot:2:99 Brush:2:1 PaintRoller:2:1 Scraper:2:1 Stamp:3:999 MapLetter:3:99 ReturnedPost:3:99 OtherBoot:3:99 Forge3:3:99 ColdIronBar:3:999 Chestnut:1:999 Conker:2:99 ClaimTicket:3:999; "
+                + " FirCone:2:999 Cactus:2:999 FrostMint:3:999 Saltwort:3:999 DandelionDown:1:999 RoundEyes:1:99 Fur:2:999 OneMoreCoat:2:99 SnowRoller:2:99 WhiteHide:2:999 Claw:2:999 HoldYourBreath:2:99 SummerGem:2:999 ThumbSkates:2:99 Icicle:2:99 BucketAndSpade:2:99 Bandage:2:999 ShoppingList:2:99 StoneWall:1:999 TimberWall:1:999 BrickWall:1:999 GlassWall:1:999 Bone:2:999 ThighBone:2:99 StripedSkin:2:999 LongBone:2:999 ParasolHat:2:99 BellPull:2:99 UnderGlass:2:99 Sacking:2:999 WoodenHead:2:99 CamelSpit:2:99 Bun:2:1 ColdBun:2:1 PaintPot:2:99 Brush:2:1 PaintRoller:2:1 Scraper:2:1 Stamp:3:999 MapLetter:3:99 ReturnedPost:3:99 OtherBoot:3:99 Forge3:3:99 ColdIronBar:3:999 Chestnut:1:999 Conker:2:99 ClaimTicket:3:999 HouseNail:2:999 Latchkey:2:99 HouseDoor:2:99 HouseTable:2:99 HouseChair:2:99 HouseBed:2:99 HouseChest:2:99 HouseLamp:2:99; "
                 + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding"
                 + " Beaming Muffled Generous; "
                 + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre HouseTimber Brick Glass MeadowSoil Snow"
@@ -997,7 +997,7 @@ namespace Lantern.Tests.Rules
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb"
                 + " EmptyPlot UnlitLamp Signpost Peg Fir Palm Cactus FrostMint Saltwort; "
                 + "LandKind None Caverns LongMeadow SunkCity OpenSky Whitewood SingingDunes; "
-                + "WearKind None Cage Coat Boots Pick Axe Hammer; "
+                + "WearKind None Cage Coat Boots Pick Axe Hammer Accessory; "
                 + "MaskShape Wick Reed Tallow Glim; "
                 + "FlameShape Wick Reed Tallow Glim; "
                 + "FlameColour Gold Green CandleWhite Blue; "
@@ -1481,6 +1481,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NobodyPrizeAnOlderCharacterAndWorldCanSaveTheNewItems()
+        {
+            var disk = new PretendDisk(new Dictionary<string, byte[]>
+            {
+                [Main] = Convert.FromBase64String(FirstCharacter),
+                [Id.ToString("N") + ".world"] = Convert.FromBase64String(FirstWorld)
+            });
+            var saves = new Saves(disk);
+            SavedCharacter character = saves.OpenCharacter(Id).It;
+            SavedWorld world = saves.OpenWorld(Id).It;
+            character.Bag.Add(new Stack(ItemKind.Latchkey, 1));
+            world.Loose.Add(new Stack(ItemKind.HouseNail, 12), new Spot(3, 4));
+            saves.Save(character, Evening.AddDays(1));
+            saves.Save(world, Evening.AddDays(1));
+            var again = new Saves(new PretendDisk(disk.Files));
+            Assert.AreEqual(1, again.OpenCharacter(Id).It.Bag.CountOf(ItemKind.Latchkey));
+            LooseItems loose = again.OpenWorld(Id).It.Loose;
+            Assert.IsTrue(loose.Ids.Any(id => loose[id].Kind == ItemKind.HouseNail && loose[id].Count == 12));
+        }
+
+        [Test]
         public void FilesOfTheFirstVersionStillOpen()
         {
             var disk = new PretendDisk(new Dictionary<string, byte[]>
@@ -1651,6 +1672,30 @@ namespace Lantern.Tests.Rules
             // Their own PC writes them, whichever World they are in.
             new Saves(guests).Save(own, Evening);
             Assert.AreEqual(5, new Saves(guests).OpenCharacter(Id).It.Bag[1].Count);
+        }
+
+        [Test]
+        public void AccessoryPlacesOpenACharacterFromVersion17AndMigrateOnlyOnce()
+        {
+            // Version 17 fixture with a v3 bag. Soles, Soft Landing, Parasol Hat and Second Knot.
+            const string old = "TE5UTgIRBQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCARXcmVuOwAAAAAAAAAwAAAAQgMECgABADcAAQAAABQAAQBNAAIAAAAZAAEAgwACAAAAHgABADgAAgAAAAB7ZcyTAAAAAAAAAAAAAAAAAAAAABMAAABIAQgAAABNAQAAU6HxbwBACHMWCAAAAEcBAADtJuiODgAAAFMBAAAAAAAAAAA5aqggOQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIAAABLAQQAAAA3ADgATQCDAFxZbfwzYFU4";
+            var disk = new PretendDisk(new Dictionary<string, byte[]> { [Main] = Convert.FromBase64String(old) });
+            var saves = new Saves(disk);
+            var who = saves.OpenCharacter(Id).It;
+            var bag = who.Bag;
+            CollectionAssert.AreEqual(new[] { ItemKind.SoftLanding, ItemKind.ParasolHat, ItemKind.FeltSoles },
+                bag.Gear.Select(p => p.Value.Kind));
+            Assert.AreEqual(ItemKind.SecondKnot, bag[30].Kind);
+            Assert.IsTrue(bag.IsWearing(ItemKind.SoftLanding));
+            Assert.AreEqual(10, ParasolHat.FallLimit(bag, 20, true, false, false));
+            var first = new WearPlace(WearKind.Accessory);
+            Assert.IsTrue(bag.TakeOff(first, ItemKind.SoftLanding));
+            bag.SetHidden(first, true);
+            saves.Save(who, Evening);
+            Bag again = new Saves(disk).OpenCharacter(Id).It.Bag;
+            Assert.IsNull(again.Worn(first));
+            Assert.IsTrue(again.IsHidden(first));
+            Assert.AreEqual(1, again.CountOf(ItemKind.SoftLanding));
         }
     }
 }

@@ -1,36 +1,6 @@
 # Briefs: ready to send in queue order
 
-Kept by the **Assistant Producer** with [roster.md](roster.md). Finished briefs (`U2`, `A1`, `G1`, `W1`, `D1`) are removed. Holds ready Step-1–3 briefs for free roles and next code pickups, exact cold-pickup handoffs for every paused role (all 8), and Sound Composer's two briefs for `2026-12-30`. Every brief stands alone, is at most 25 lines, uses 0 extra helpers, and follows the Producer's rule: **report to the Producer only**.
-
-## A2. Art Director: review Hill Ram, Crowcoat and Dandelion Owlet motion sheets
-
-- **Priority:** Unblocked now (free `14:30`), ~20 min. **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `docs/art-meadow-mobs-verdict` from `origin/next-playtest` (`9103a643`, docs only, `[skip ci]`).
-- **Sources:** [hill-ram-parts.md](../design-system/hill-ram-parts.md) (`pictures/hill-ram-parts.png`, `pictures/hill-ram-charge.png`), [meadow-mob-moves.md](../design-system/meadow-mob-moves.md) (`pictures/crowcoat-parts.png`, `pictures/crowcoat-swing.png`, `pictures/dandelion-owlet-parts.png`, `pictures/dandelion-owlet-swoop.png`), [style.md](../design-system/style.md), [painted.md](../design-system/painted.md#tint-the-part-keep-the-ink).
-- **Build:** visually inspect all three merged Pass-2 Meadow Mob motion sheets (still without an Art Director verdict) against `style.md` at game size, greyscale, and warning-on vs warning-off poses: Hill Ram (horns, stamp vs charge read, oak/birds), Crowcoat (hayfork Sweep coverage, frozen vs thing pose, bird count), and Dandelion Owlet (claws + eye-rim Slam tint, seedless `bare` read, sleep vs glide). Append an Art Director verdict (PASS or ranked mends) to `hill-ram-parts.md` and `meadow-mob-moves.md`.
-- **Do not do:** no raster painting, no copying into `game/Assets/Lantern/Resources/`, no edits to `docs/design.md`.
-- **Reviewed by:** Producer.
-- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit and verdict), then end your turn.
-
-## P1. Next free programmer: finish Camel Spit (`#91`, `feat/camel-spit`)
-
-- **Priority:** Next code pickup once an active programmer finishes (reclaims paused work before it rots), ~30 min. **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** check out `origin/feat/camel-spit` (`751ee148`, `#91` Camel Spit, `Messages 65`, `rules` `52240458417` red).
-- **Sources:** [ticket-land-weapons.md](../sandbox/ticket-land-weapons.md), [numbers.md](numbers.md) (merge-version rule: bump `Messages.Version` higher than live at merge in `Messages.cs` & `WorldMessagesTests.cs`), `git log -6 origin/feat/camel-spit`.
-- **Build:** inspect failing `rules` run `52240458417` on `751ee148`, merge `origin/next-playtest` (`9103a643`), fix the failing test(s), add any missing Camel Spit slices and planted mistakes (`tools/rules/breaks/`), verify `python tools/break_rules.py --fits` and clean `.meta` files, and turn `rules.yml` green on Linux & Windows.
-- **Do not do:** do not start a mutation count yourself; do not edit `docs/design.md` or merge.
-- **Reviewed by:** Producer.
-- **Standing rules:** no Unity, no `dotnet` on this PC (test via `gh workflow run rules.yml --ref feat/camel-spit -f only=...`); never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, run ID and breaks list), then end your turn.
-
-## P2. Next free programmer: finish Nobody Home `2L-7` and `2L-8` (`#93`, `feat/nobody-house-won`)
-
-- **Priority:** Next code pickup after `feat/nobody-fetch-sit` (`93fbc0ae`, `#93` s6) merges, ~40 min. **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** check out `origin/feat/nobody-house-won` (`534f62a7`, `#93` `2L-7`, green `52236691820`, branched off `feat/nobody-fetch-sit` `93fbc0ae`).
-- **Sources:** [ticket-nobody-home.md](../sandbox/ticket-nobody-home.md) (`2L-7`, `2L-8`), [numbers.md](numbers.md) (`Items 154–161`, `Messages.Version` merge rule), [later-slices.md](later-slices.md) (`rooms.AllChanged` & `checkWay`).
-- **Build:** once `feat/nobody-fetch-sit` merges, merge `origin/next-playtest` into `feat/nobody-house-won`, confirm `2L-7` planted mistakes are complete and pass `rules.yml` on Linux & Windows for review/count; then build `2L-8` (gifts, `HouseNail`, `Latchkey`, House furniture `Items 154–161`, closing `#93`).
-- **Do not do:** do not start a mutation count yourself; do not edit `docs/design.md` or merge.
-- **Reviewed by:** Producer.
-- **Standing rules:** no Unity, no `dotnet` on this PC; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, run ID and breaks list), then end your turn.
+Kept by the **Assistant Producer** with [roster.md](roster.md). Finished briefs (`U2`, `A1`, `A2`, `P1`, `P2`, `G1`, `W1`, `D1`) are removed. Holds ready Step-1–3 briefs for free roles and next code pickups, exact cold-pickup handoffs for every paused role (all 8), and Sound Composer's two briefs for `2026-12-30`. Every brief stands alone, is at most 25 lines, uses 0 extra helpers, and follows the Producer's rule: **report to the Producer only**.
 
 ## P3. Next free programmer: Accessory places `3H.1` (`HideWear` 204)
 

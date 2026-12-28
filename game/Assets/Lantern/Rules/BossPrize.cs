@@ -12,7 +12,7 @@ namespace Lantern.Rules
 
         private static class Known
         {
-            public static readonly IReadOnlyList<BossPrize> All = Array.AsReadOnly(new[] { Hush.Prize, Uncle.Prize });
+            public static readonly IReadOnlyList<BossPrize> All = Array.AsReadOnly(new[] { Hush.Prize, Uncle.Prize, NobodyHome.Prize });
         }
 
         /// <summary>The boss's number, as in Hush.Number and Uncle.Number.</summary>
@@ -47,16 +47,19 @@ namespace Lantern.Rules
         /// Into the bag, or owed if there is no room, and the cards lie open. In one step, so that they are saved together.
         /// Only the Host.
         /// </summary>
-        internal void GiveTo(SavedCharacter who, Rolls rolls)
+        internal bool GiveTo(SavedCharacter who, Rolls rolls)
         {
-            BossGift gift = who.Gifts.Offer(Weapons, who.Has, rolls);
+            // A prize without cards leaves even an earlier, unchosen pair alone.
+            BossGift gift = Weapons.Count == 0 ? default : who.Gifts.Offer(Weapons, who.Has, rolls);
+            bool owed = false;
             if (gift.Settled != ItemKind.None)
-                who.Receives(new Stack(gift.Settled, 1));
+                owed |= who.Receives(new Stack(gift.Settled, 1));
             if (First != ItemKind.None && who.Gifts.GivesOnce(First))
-                who.Receives(new Stack(First, 1));
+                owed |= who.Receives(new Stack(First, 1));
             if (Remembered != ItemKind.None)
                 who.Gifts.GivesOnce(Remembered);
-            who.Receives(Material.With(Material.Count + gift.Material));
+            owed |= who.Receives(Material.With(Material.Count + gift.Material));
+            return owed;
         }
     }
 }

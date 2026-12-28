@@ -663,12 +663,23 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void NoSpecialThingOfAChestCanBeWornYet()
+        public void AnAccessoryAlreadyWornIsSkippedInAFoundChest([Values] bool worn)
         {
-            // The Host looks at what they wear too, which nothing can show so far. When this fails, take it out, add what they
-            // wear to Owned, and a planted mistake to gathering.toml.
-            Assert.IsEmpty(Finds.Places.Concat(Finds.Lands.Select(one => one.Place)).SelectMany(place => place.Specials)
-                .Concat(new[] { ItemKind.GrumpyBox, ItemKind.LowNote }).Where(kind => Item.Of(kind).Worn != WearKind.None));
+            truth.LowestGround = Ground;
+            truth.Fix(LandKind.LongMeadow, new Area(0, 0, 320, 320));
+            host.Rolls = new Rolls(below => 0);
+            Spot spot = Stands(ObjectKind.Chest, 162);
+            SavedCharacter who = With();
+            if (worn)
+            {
+                who.Bag.Put(10, new Stack(ItemKind.BouncingBoots, 1));
+                Assert.IsTrue(who.Bag.Wear(10, ItemKind.BouncingBoots));
+            }
+            Pc reed = Joined(1, character: who);
+            reed.Guest.OpenChest(spot, reed.Body);
+            Play(1);
+            Chest found = reed.Guest.ChestAt(spot);
+            Assert.AreEqual(!worn, Enumerable.Range(0, Chest.Places).Any(place => found[place].Kind == ItemKind.BouncingBoots));
         }
 
         [Test]
