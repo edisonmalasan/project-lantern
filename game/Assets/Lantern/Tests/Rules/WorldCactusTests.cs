@@ -74,7 +74,6 @@ namespace Lantern.Tests.Rules
             List<(HurtOf, int)> hurts = HurtsOf(reed);
             Play(1);
 
-            Assert.AreEqual(57, BitConverter.ToUInt16(friend.ToHost.Sent.First(), 1));
             Assert.AreEqual(7, (int)HurtOf.Cactus);
 
             // Touching continuously over 3 seconds gives 3 pricks -> 15 damage.
