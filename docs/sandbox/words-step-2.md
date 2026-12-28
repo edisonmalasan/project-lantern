@@ -860,12 +860,12 @@ For [ticket 2j](ticket-land-weapons.md). They need no change when a slice is bui
 
 **The *Parasol Hat* does not speak of heat yet,** because no heat hurts anybody yet. When it does, `item.parasol_hat.more` is *Heat does not hurt you.*
 
-**On the card of the *Shopping List*,** for whoever wears it alone:
+**On the card of the *Shopping List*,** for whoever wears it alone. How it looks is in [its own sheet](screens-worn-finds.md):
 
 | Key | Text | When |
 |---|---|---|
 | `shopping.here` | Still to meet in this land: | Over one to three names, each the Mob's own `mob.` name, one to a line |
-| `shopping.none` | You have met everybody here. They remember you. | Nobody is left. Before the first land there is no line |
+| `shopping.none` | You have met everybody here. They remember you. | Nobody of this land's list is left. No line at all before the land is known, and none in a land without a list, today the Caverns |
 
 ## 6. Which names nobody has searched
 

@@ -91,6 +91,8 @@ Choose another burning [Great Lamp](crafting-and-home.md#great-lamps) from a bur
 
 [![After The Last Bite, hide the skates while keeping their grip, 1280 × 720](look/step-3/looks-1280.png)](look/step-3/looks-1280.png)
 
+What the *Shopping List* writes on its card, and the line that *Round Eyes* draw, are in [a sheet of their own](screens-worn-finds.md).
+
 ### Picking a place
 
 Tab or tap View opens Bag. Page Down or RB takes you to Gear. Click a tab, press Z/X or LT/RT for Worn, Looks and Strength in a loop. Open on Worn at the last valid place, brow first. Use mouse or arrows, left stick or D-pad. Across stays in a row. Up or down takes the nearest column, left on a tie. Keep the same place between tabs where possible. From Tools go to the nearest Armour place. Return to the tool you left. Click, Enter or A chooses. Escape or B backs out one choice, then closes.
