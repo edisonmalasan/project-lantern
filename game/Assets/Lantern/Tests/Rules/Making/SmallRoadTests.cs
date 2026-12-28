@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -163,6 +164,8 @@ namespace Lantern.Tests.Rules
         }
 
         [TestCase(1100, 280, 4, BlockKind.None, "S1", "shaft_1100")]
+        [TestCase(1100, 280, 4, BlockKind.None, "S4", "shaft_1100")]
+        [TestCase(1602, 424, 1, BlockKind.Silt, "S4", "big_green_rare_2_shaft")]
         [TestCase(1100, 252, 1, BlockKind.Stone, "S1", "road_upper_caverns_east")]
         [TestCase(1863, 351, 1, BlockKind.Stone, "S1", "road_street")]
         [TestCase(1612, 400, 1, BlockKind.Stone, "S1", "big_green_rare_2_landing")]
@@ -186,6 +189,79 @@ namespace Lantern.Tests.Rules
             {
                 for (int i = 0; i < spots.Length; i++)
                     made.World[spots[i]] = old[i];
+            }
+        }
+
+        // Silt over the street, with a gap under it and then with a Platform in the gap.
+        [TestCase(1, BlockShape.Full)]
+        [TestCase(2, BlockShape.Platform)]
+        public void LooseGroundHighOverARoadFallsOnItToo(int gap, BlockShape lowest)
+        {
+            var changes = new List<(Spot, Block)> { (new Spot(635, 357 + gap), new Block(BlockKind.Silt, wall: WallKind.Stone)) };
+            for (int up = 0; up < gap; up++)
+                changes.Add((new Spot(635, 357 + up), up == 0 && lowest == BlockShape.Platform
+                    ? new Block(BlockKind.Timber, lowest, WallKind.Stone) : new Block(BlockKind.None, wall: WallKind.Stone)));
+            string[] errors = With(changes);
+            Assert.IsTrue(errors.Any(error => error.StartsWith("S4 road_street")), string.Join("\n", errors));
+        }
+
+        // From row 410 up to the grass, one column wide.
+        private static IEnumerable<(Spot, Block)> Pit(int top) =>
+            Enumerable.Range(410, top - 409).Select(y => (new Spot(640, y), new Block(BlockKind.None, wall: WallKind.Stone)));
+
+        [Test]
+        public void WhoeverWalksIntoAPitIsCaught()
+        {
+            string[] errors = With(Pit(420));
+            // With a pick one gets out of it.
+            Assert.AreEqual(1, errors.Length, string.Join("\n", errors));
+            Assert.That(errors[0], Does.StartWith("C09").And.Contain("(640, 410)"));
+        }
+
+        [Test]
+        public void WhoeverDigsIntoAPitOfHardStoneIsCaught()
+        {
+            var hard = new Block(BlockKind.HardStone, wall: WallKind.Stone);
+            // Nobody who only walks comes into it: its lid is whole.
+            var changes = Pit(419).Append((new Spot(640, 409), hard))
+                .Concat(Enumerable.Range(409, 12).SelectMany(y => new[] { (new Spot(639, y), hard), (new Spot(641, y), hard) }));
+            string[] errors = With(changes);
+            Assert.IsTrue(errors.Any(error => error.StartsWith("C09")), string.Join("\n", errors));
+        }
+
+        [Test]
+        public void AWorldWithoutItsStartIsRefused()
+        {
+            int at = made.Plan.Finds.FindIndex(find => find.Kind == FindKind.Start);
+            Find start = made.Plan.Finds[at];
+            made.Plan.Finds.RemoveAt(at);
+            try
+            {
+                string[] errors = With(Array.Empty<(Spot, Block)>());
+                Assert.IsTrue(errors.Any(error => error.StartsWith("C02")), string.Join("\n", errors));
+            }
+            finally
+            {
+                made.Plan.Finds.Insert(at, start);
+            }
+        }
+
+        private string[] With(IEnumerable<(Spot Spot, Block Block)> changes)
+        {
+            var old = new List<(Spot Spot, Block Block)>();
+            try
+            {
+                foreach ((Spot spot, Block block) in changes)
+                {
+                    old.Add((spot, made.World[spot]));
+                    made.World[spot] = block;
+                }
+                return WorldCheck.Failures(made.World, made.Plan, WorldRecipe.Small).ToArray();
+            }
+            finally
+            {
+                foreach ((Spot spot, Block block) in old)
+                    made.World[spot] = block;
             }
         }
 
