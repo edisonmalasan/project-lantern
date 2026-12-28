@@ -84,7 +84,7 @@ Choose a thing from your bag, and Crumb tells you what you can make from it, wha
 |---|---|---|
 | **You make from it** | What every recipe makes that needs it. For the recipe that makes a weapon stronger: `for.stronger` | As in `Recipe.All`, each thing once |
 | **You can swap it for** | Every known material that 2H would give for it: another kind, the same stage or lower | Higher stage first, then by number |
-| **Somebody wants it** | What `Prices` says that Crumb pays for one. Nothing: "nobody" | |
+| **Somebody wants it** | What `Prices` says that Crumb pays for one. A Claim ticket: the stall takes it, `for.stall_takes` (`WhatFor.StallTakes`). Nothing: "nobody" | |
 | **It comes from** | [Section 5](#5-where-a-thing-comes-from) | As there |
 
 - **"It wakes" is left out in step 2.** Only Great-Uncle Gulp is woken by things, and he takes nearly every material and Block: the line would stand on about 80 cards and give his secret away. The row comes with the first thing that wakes one certain boss.
@@ -102,7 +102,9 @@ In this order, the surest first:
 
 | # | From | Read in | Text |
 |---:|---|---|---|
-| 1 | Crumb sells it | `Prices` | `for.crumb_sells` |
+| 1 | Crumb or Peg sells it | `Prices` | `for.crumb_sells`, `for.peg_sells` |
+| 1b | The stall of the Night sells it, for tickets | `Stall.Stock` | `for.stall` |
+| 1c | **Own lines:** the Claim ticket, for pairs of twins. The bun, warm or cold, which Crumb gives you for Peg | | `for.pairs`, `for.quest_bun` |
 | 2 | You make it | `Recipe.All`: what makes it, with the station | `for.made` |
 | 3 | A tree, a heap, an old bed | `Gather.All`, also what falls at its foot | the name, `object.*` |
 | 4 | It lies or grows there | `Gather.All`, where the object is the thing itself: flat stone, lampcap, glowbud, cactus, frost mint, saltwort, Street Lamp | `for.wild` |
@@ -115,12 +117,12 @@ In this order, the surest first:
 | 11 | You had it from the start | `Bag.ToStartWith`, what is worn too. The Snipper hammer needs no line: since 2C it is made together with the axe | `for.start` |
 
 - **A Mob stands there once for each thing,** with its best chance. Within a row: by the Mob's number.
-- **Own line:** the acorns of the Hill Ram (`OwnOak`), often. And the Thigh Bone of Nobody's Tracks, with luck: `LinesOf` leaves it out, because only the third of a pack rolls it (`AddPackReward`). It lies in chests too, so no test for "at least one source" would miss it.
+- **Own line:** the acorns of the Hill Ram (`OwnOak`), often. The Other Boot of a Cross Boot, with luck (`MobDrops.CalmedBoot`): it comes once in a Night. And the Thigh Bone of Nobody's Tracks, with luck: `LinesOf` leaves it out, because only the third of a pack rolls it (`AddPackReward`). It lies in chests too, so no test for "at least one source" would miss it.
 - **Later tickets add their lines:** [2J (`#99`)](ticket-peg.md#11-new-items) what Peg sells and the bun, [2K (`#95`)](ticket-paint.md#5-the-pot-and-the-tools) brush, roller and scraper, [2R (`#98`)](ticket-night-of-lost-things.md) Claim ticket and stall stock, [2T (`#96`)](ticket-postman.md) Lost Postman drops.
 - **No birch:** birch is cut from `#81` ([lands-table.md](lands-table.md#what-grows-in-the-whitewood-and-the-singing-dunes-exactly)), so Timber lists only Meadow tree, fir and palm.
 - **Left out on purpose (kept):** what falls out of a lost pot in a Gulp or a Loose End, the glass of a Summer Beetle's case, what you take back after building it, and that Crumb swaps for it.
 - **Chests and pots name no land (kept).** The Mob beside it says more, and a land you have not seen would be a secret again.
-- **A test holds that every Item has at least one source.** Whoever adds an Item and forgets where it comes from hears it there. *(Temporary allowlist until their source slices merge: `PaintPot` 139 waits for `#99`, `Brush`/`PaintRoller`/`Scraper` 140–142 wait for `#95` s4, and `Stamp`/`MapLetter`/`ReturnedPost` 143–145 wait for `#96` s3+; remove each entry as those land.)*
+- **A test holds that every Item has at least one source.** Whoever adds an Item and forgets where it comes from hears it there. *(Temporary allowlist until their source slices merge: `PaintPot` 139 and `Brush`/`PaintRoller`/`Scraper` 140–142 wait for `#95` s4; remove them when it lands.)*
 
 ## Exact rules: "What now?"
 

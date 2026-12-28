@@ -226,8 +226,8 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 `docs/sandbox/ticket-ask-crumb.md`, sections 1 to 5. In `Lantern/Rules`; the game does not use it yet.
 
 - `WorldGuest.WhatIsFor(thing, body)` gives the card, a `WhatFor`: numbers and kinds, never words. Each PC makes it alone and nothing is sent. Make it anew when the bag, a chest near, `Known` or `Met` has changed. For a card reached by a name give the `ItemKind`.
-- It names only what this character knows; the rest is `Unknown`. `WhatFor.Stronger` in `Makes` is `for.stronger`. `IsForNothing`: Crumb says `crumb.for_nothing`.
-- Where a thing comes from is `Sources.Of`, read from the tables. A new recipe, Mob or find is on the cards by itself.
+- It names only what this character knows; the rest is `Unknown`. `WhatFor.Stronger` in `Makes` is `for.stronger`. `IsForNothing`: Crumb says `crumb.for_nothing`. `StallTakes` (a Claim ticket) is `for.stall_takes` in the row "Somebody wants it".
+- Where a thing comes from is `Sources.Of`, read from the tables. A new recipe, Mob, find or thing at the stall is on the cards by itself.
 
 **"What now?"** (the same sheet, sections 6 and 8) is `WorldGuest.Advice`: one `AdviceLine` for the whole World and the open `Rumours`, numbers and never words. The Host works it out once a second and sends it with the welcome and at each change; nobody asks for it.
 
@@ -274,7 +274,7 @@ Moving them (slice 3): tell a blow on a calm one as a hit on `HitTarget.LostThin
 
 Cross ones (slice 4): a Boot or Umbrella whose time is up is a Mob. `NightTwin.Mood` says so and `MobId` names it in `WorldGuest.Mobs`: draw that Mob, with the twin's `Stitch`. In the last 8 seconds before `CrossAt` show the sign. After each `Tick` call `StepCross` with the shared `AttackTurns`; the Host moves them, so leave them out of whatever else moves Mobs or takes far ones away (`IsCrossTwin`). On a player's own PC ask `CrossBoot.Hits` or `CrossUmbrella.Hits` in every step, say `BeHit` once, and move a kicked player by `CrossBoot.Push`. Draw the dive with `CrossUmbrella.At`. A tap of the thread in the boot's warning trips it. A beaten one leaves `Mobs` and lies there until `CalmedUntil` (`TwinMood.Calmed`); nothing touches it. The Host itself rolls The Other Boot at a Cross Boot's first defeat in the Night (`MobDrops.CalmedBoot`), once for each who took part; a win comes as `WorldGuest.Got` with its Mob number. `WorldHost.CrossBootCalmed` says it to the game afterwards. Their pictures are still to be written.
 
-The stall (slice 5): show its page while `Night.Phase` is `Open`, from `Stall.IsNear` until `Stall.HasLeft` or dawn; the Host has no open page. `Stall.Stock` has its three places; one that is not `IsOnSale` is "soon". Buy with `WorldGuest.BuyStall(kind, body)`. Claim tickets are counted in the bag alone, favourites too. The line with the stall's side shows while `Night.ShowsStart(now)` (Host time), also for whoever joins; not in a World that was opened again.
+The stall (slice 5): show its page while `Night.Phase` is `Open`, from `Stall.IsNear` until `Stall.HasLeft` or dawn; the Host has no open page. `Stall.Stock` has its three places, with The Other Boot in the middle; one that is not `IsOnSale` is "soon". Buy with `WorldGuest.BuyStall(kind, body)`. Claim tickets are counted in the bag alone, favourites too. The line with the stall's side shows while `Night.ShowsStart(now)` (Host time), also for whoever joins; not in a World that was opened again.
 
 ### Light in the World
 

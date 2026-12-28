@@ -120,6 +120,17 @@ namespace Lantern.Rules
                 if (offer.Thing.Kind == kind)
                     Add(Source.Sold(offer.Seller, offer.Coins));
 
+            // 1b. At the stall of the Night.
+            foreach (StallGood good in Stall.Stock)
+                if (good.Kind == kind)
+                    Add(Source.Stall(good.Tickets));
+
+            // 1c. Own lines: what is given for a pair of twins, and what Crumb gives for Peg.
+            if (kind == ItemKind.ClaimTicket)
+                Add(Source.Pairs);
+            if (Item.IsBun(kind))
+                Add(Source.Quest);
+
             // 2. Made by a recipe.
             foreach (Recipe recipe in Recipe.All)
                 if (recipe.Makes.Any(one => one.Kind == kind))

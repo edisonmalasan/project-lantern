@@ -30,7 +30,7 @@ namespace Lantern.Rules
         /// <summary>"Somebody wants it": the coins that Crumb pays for exactly this one. 0: nobody.</summary>
         public readonly int CrumbPays;
         /// <summary>"Somebody wants it" too: the stall of the Night takes it, and Crumb does not (for.stall_takes).</summary>
-        public bool StallTakes => false;
+        public bool StallTakes => Prices.Pays(About).Why == NoSale.Ticket;
         /// <summary>"It comes from", in the order of Sources.Of.</summary>
         public readonly IReadOnlyList<Source> From;
 
