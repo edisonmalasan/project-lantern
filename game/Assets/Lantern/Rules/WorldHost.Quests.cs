@@ -173,8 +173,6 @@ namespace Lantern.Rules
             if (bunUntil is double until)
             {
                 bool warm = clock <= until;
-                if (!warm && !bunConvertedCold)
-                    TurnBunCold();
                 if (warm && bunCarrier.HasValue)
                     return ChangedQuest(asked);
                 bool replacesOwn = !warm && FindBunPlace(asked.Bag) > 0;
@@ -195,14 +193,9 @@ namespace Lantern.Rules
 
         private Refusal GiveBun(Asked asked)
         {
-            if (quests.BunDone || !(bunUntil is double until))
+            if (quests.BunDone || !bunUntil.HasValue)
                 return ChangedQuest(asked);
-            if (clock > until)
-            {
-                if (!bunConvertedCold)
-                    TurnBunCold();
-                return ChangedQuest(asked);
-            }
+            // The clock moves only in Tick, and there StepQuests turns a late one cold.
             int place = FindBunPlace(asked.Bag, ItemKind.Bun);
             if (place == 0)
                 return ChangedQuest(asked);
