@@ -63,7 +63,7 @@ const scenes={
   }
 };
 
-function background(w,h,floor,night,lamps,pits=[]) {
+export function background(w,h,floor,night,lamps,pits=[]) {
   const page=new Picture(w,h);
   const top=real(night?'#111d34':'#588099'), bottom=real(night?'#364255':'#c4d3cc');
   const rock=real(night?'#192434':'#303e48'), lip=real(night?'#596170':'#8b9b9b');
