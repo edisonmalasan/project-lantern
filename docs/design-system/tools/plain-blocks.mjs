@@ -1015,6 +1015,33 @@ export function runDraw(worldFile = DEFAULT_WORLD_FILE) {
   });
   writePng(join(outDir, 'plain-blocks-pocket.png'), pocket.bytes());
   console.log('wrote docs/design-system/pictures/plain-blocks-pocket.png (1920 x 1080)');
+
+  // 7. Cut-out 6: Dug bare soil (bareTop in hole & under Platform) and Half Blocks (grown, bare, Stone beside full)
+  const digOverrides = new Map();
+  for (let x = 13; x <= 20; x++) digOverrides.set(`${x},50`, '.');
+  for (let x = 14; x <= 19; x++) digOverrides.set(`${x},49`, '.');
+  for (let x = 15; x <= 18; x++) digOverrides.set(`${x},48`, '.');
+  digOverrides.set('12,51', '-'); // Platform over MeadowSoil -> bareTop underneath
+  digOverrides.set('22,51', 'd'); // Grown MeadowSoil Half Block on surface
+  digOverrides.set('24,51', '#'); // Stone Half Block beside full Stone
+  digOverrides.set('25,51', '#'); // Full Stone Block beside Stone Half Block
+  const digShapes = new Map([
+    ['19,48', 'Half'], // Bare MeadowSoil Half Block step inside dug hole
+    ['22,51', 'Half'], // Grown MeadowSoil Half Block on surface
+    ['24,51', 'Half'], // Stone Half Block beside full Stone
+  ]);
+  const dig = renderRegion(world, spec, lk, {
+    W, H, x0: 8.5, y0: 43.2, ppb: PPB, daylightOn: true,
+    extraLamps: [[18, 48]],
+    overrides: digOverrides,
+    shapes: digShapes,
+    players: [
+      { who: 'wick', x: 16.5, y: 48, pose: 'idle' },
+      { who: 'reed', x: 22.5, y: 51.5, pose: 'idle', flip: true }
+    ]
+  });
+  writePng(join(outDir, 'plain-blocks-dig.png'), dig.bytes());
+  console.log('wrote docs/design-system/pictures/plain-blocks-dig.png (1920 x 1080)');
 }
 
 // ---------------------------------------------------------------- CLI
