@@ -206,7 +206,7 @@ namespace Lantern.Tests.Rules
             Fight(0.1);
             Shoot(wick, mob);
             Assert.AreNotEqual(MobAct.OnWall, Mobs[mob].Act);
-            pushes.Clear();
+            Assert.IsEmpty(pushes);
             for (int y = Ground; y < Ground + 10; y++)
                 truth[new Spot(163, y)] = default;
             Kicks(wick, mob);
