@@ -71,7 +71,8 @@ function check() {
   // The soles, right at the ground.
   for (const [name, n] of [['other-boot-small', 4], ['other-boot-large', 8]]) { const { q } = cuts.get(name), y = q.h - 10; let l = 0, r = q.w - 1; while (q.p[(y * q.w + l) * 4 + 3] < .5) l++; while (q.p[(y * q.w + r) * 4 + 3] < .5) r--; say.push(`${name} ` + near((r + 1 - l) / 160, 2 + 3 * (n - 1) / 7, .04, name)); need(box(name).d === 0 || Math.abs(box(name).d) < .02, name + ' is not on the ground'); }
   say.push('glob ' + atLeast(Math.min(box('spit-1').h, box('spit-2').h), .36, 'The glob'), 'cone ' + near(box('spit-ray').r, 5, .02, 'The cone'));
-  say.push('sting ' + near(box('sting-tip').r, 1, .02, 'The sting')); say.push('drop ' + atLeast(Math.min(box('drop-edge').h, box('drop-edge').w), .5, 'A drop'));
+  say.push('sting ' + near(box('sting-tip').r, 1, .02, 'The sting')); say.push('drop ' + near(box('drop-edge').h, .35, .015, 'A drop'));
+  { const { q, hingeX, hingeY } = cuts.get('drop-edge'), at = d => q.p[(Math.round(hingeY - d * 160) * q.w + hingeX) * 4 + 3], soft = [.2, .225, .245, .256].map(at); need(soft.every((v, i) => !i || v < soft[i - 1]) && soft[0] > .1 && soft[2] < .06 && soft[3] < .01, 'The glow of a drop does not end softly at 0.5 Blocks: ' + soft.map(v => v.toFixed(2))); say.push('its glow fades to nothing at 0.5'); }
   for (const p of made.list.parts.filter(p => p.name.startsWith('pond-') && p.name !== 'pond-round')) atLeast(box(p.name).h, 1.12, p.name + ', across its swing');
   say.push('plank ' + near(box('pond-plank').r, 1.75, .06, 'The plank'), 'pond ' + near(box('pond-pond').r, 1.1, .06, 'The pond'), 'wheel ' + near(box('pond-round').h, 1, .06, 'The wheel'), 'letter ' + atLeast(box('post-card-edge-1').w, .5, 'The letter'));
   for (const name of Object.keys(mouths)) if (name !== 'nose-come') { need(Math.abs(box(name).d) <= .02 || /run-[23]/.test(name), name + ' does not stand on the floor'); atLeast(box(name).w, .8, name); }
