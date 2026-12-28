@@ -56,6 +56,7 @@ As of **2026-12-28, 22:08** on `next-playtest` (`Messages 68`, `Save 19`; the ru
 | `merge/boot` (`d17fa6b0`) → `feat/boot-mend` | The Other Boot, `2S-1` to `2S-5`. The Game Designer found places where a kick goes through a wall; the Gameplay Programmer mends them | next | `rules` `52315666501` green; `boot-shadow` all noticed | The mend, its review, then the counts `boot-fall`, `boot-twin`, `boot-stall` |
 | `feat/postman-carry` (`e8e559e0`) | `#96` slice 3, a letter is carried to its door, and slice 4, the letter that is a map. By the Writer Designer, on top of `feat/boot-stall`. Request 62, messages 143 and 144 | next number, `Save 21` (after the Accessory places' 20) | Green (`52313001801`), Producer PASS for both | The counts `postman-carry` (72) and `postman-map` (32) |
 | `feat/land-finds` (`aa4c22b1`) | `#91` the finds of the lands, slice A: the Turnip lamp, and Hard Head's recipe and push. By the Level Designer, on top of The Other Boot | next | Green (`52345188480`), PASS | Slice B, The Other Boot, then its count (`land-finds`) |
+| `feat/returned-post` (`0cb23b13`) | `#96` slice 5, *Returned Post*: shots that find an address. By the Writer Designer, on top of `feat/postman-carry`. The Marks message (132) is longer | next | Green (`52345910187`), PASS | The letters first, then its count (58 mistakes) |
 | `feat/own-bed` (`9e929be0`) | `#101` slice 7, a bed of one's own; on top of `feat/going-home-2` | next (Save 22) | Green (`52315192734`), PASS | Going home and the map letter first, then its count (24 mistakes) |
 | `feat/unity-world` (`d1bc101b`) | Full evening-1 shell, up to date with `45eccc78` | 66 | `rules` `52282850977` green | A real Unity compile (never merge uncompiled) |
 
@@ -64,7 +65,7 @@ As of **2026-12-28, 22:08** on `next-playtest` (`Messages 68`, `Save 19`; the ru
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
 - **Working now:** see [roster.md](agents/roster.md).
-- **In work, not in the table yet:** `#96` slice 5 (`feat/returned-post`), `#91` the finds of the lands (`feat/land-finds`), `#101` slice 8, the *Latchkey* (`feat/latchkey`).
+- **In work, not in the table yet:** `#96` slice 6, he comes in the Night (`feat/postman-night`), `#91` the finds of the lands (`feat/land-finds`), `#101` slice 8, the *Latchkey* (`feat/latchkey`).
 - **Paused until 2026-12-31, 19:00:** Assistant Producer.
 - **Free, waiting for a place:** Lead Programmer, Artist, Art Director, Game Director, Game Designer, UI/UX Designer.
 - **Paused:** QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).

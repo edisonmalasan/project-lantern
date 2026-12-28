@@ -22,7 +22,7 @@ Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Wri
 | **Game Designer** | Free | Reviewed The Other Boot: mend. Next: a second look at the mend | A free place |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | Next: a second look at the House furniture, the [lamps of the lands](../design-system/land-lamps.md) and the new icon sheets | A free place |
-| **Writer Designer** | Working | `#96` slice 5, Returned Post (`feat/returned-post`). Slices 3 and 4 passed their review (`feat/postman-carry` `e8e559e0`) | Producer review & count |
+| **Writer Designer** | Working | `#96` slice 6, the Lost Postman comes in the Night (`feat/postman-night`). Slices 3 to 5 passed their reviews (`feat/returned-post` `0cb23b13`) | Producer review & count |
 | **Lead Programmer** | Free | `feat/unity-world` is up to date with `45eccc78`, rules green; [what to check at the first compile](waiting-for-unity.md) is written on that branch. Next: bring that branch up to date again, after the merges | A free place |
 | **Item Programmer** | Working | Joins Camel Spit, Cold Nose and Long Sting (`merge/weapons`) | Counts |
 | **Artist and Animator** | Free | Helpers drew every bag icon ([sixth sheet](../design-system/bag-icons-6.md)) and the [lamps of the lands](../design-system/land-lamps.md) (merged). Their own second drawing of the House furniture (`art/house-furniture`) is not used: the thatched set was merged first | A free place |
