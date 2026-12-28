@@ -14,9 +14,9 @@ Each PC has its own selection. Only the front screen takes presses. Opening, cha
 
 [![Wick chooses a pin to remove when both limits are full, controller, 1280 × 720](look/step-3/pins-1280.png)](look/step-3/pins-1280.png)
 
-[![Wick has opened the map again two seconds after a hit, keyboard, 1280 × 720](look/step-3/lamp-1280.png)](look/step-3/lamp-1280.png)
+[![Wick chooses the Long Meadow from the Sunk City two seconds after a hit, keyboard, 1280 × 720](look/step-3/lamp-1280.png)](look/step-3/lamp-1280.png)
 
-[![Live waiting cue at the origin Great Lamp while destination ground loads, controller, 1280 × 720](look/step-3/travel-1280.png)](look/step-3/travel-1280.png)
+[![Waiting at the Sunk City lamp for the Long Meadow, controller, 1280 × 720](look/step-3/travel-1280.png)](look/step-3/travel-1280.png)
 
 ### Finding a place
 
@@ -41,6 +41,10 @@ Each PC has its own selection. Only the front screen takes presses. Opening, cha
 
 Use round portraits for people, an arch for a landmark and a pennant for a pin. Keep the four bright corners on the selection. Read down from the terrain to the filters, the chosen mark and the buttons. The clock tower, mill and trees in these drawings illustrate known land. Never add an object to the map from the World seed or suggest a path through unseen ground.
 
+The map shows [Small, west first](places-step-3.md#1-where-the-walk-begins--3a-3b-3c). Snow marks Whitewood to the west and sand marks the Singing Dunes to the east. Between them the mill stands in the Long Meadow. Its burning Great Lamp at (1024, 421) is the destination in both the lock and the live wait. The clock and the arched street are **underground** in the Sunk City (x 682–1107, y 270–410). Wick stands at (792, 351), two Blocks from its burning lamp at (790, 351). Only the signs fan apart. The separate chest pocket on the right was seen on an earlier Visit.
+
+The open-air bridge in the [travel](look/step-3/travel-1280.png) and [delivery](look/postman/carried-1920.png) drawings is a stand-in for testing the display. In play the City has a roof and the [Lost Postman’s stall](ticket-postman.md) stands on the Meadow surface.
+
 The hatch is unseen. Plain air, solid ground and the open cuts through it come only from Spots this character has seen lit in this World. From the start of a Visit, each lit Spot whose centre is within 12 Blocks of **any** standing player’s centre appears at once for everybody then present, even with the map shut or far away. Add it to each present character's record. Draw held Chunks directly, and draw unheld land seen earlier from the character's bounded seen-picture plus its changes (one byte per Spot, up to 1.2 MB before run packing). A discovered bit alone never draws unheld land. On rejoining, keep your own record and get all current pins, then share new light. Never copy another player's earlier exploration or fill in the route to a friend.
 
 | Sign | When the frame reaches it |
@@ -52,7 +56,15 @@ The hatch is unseen. Plain air, solid ground and the open cuts through it come o
 | Pennant | The owner's name and distance. Show their current face if here. Keep the name when they leave |
 | Tied bundle | Only when that rule is in play. Keep the day with each of yours |
 
-Use the same distance and singular as the [edge arrow](screens-two.md#arrows-to-friends-and-pings-at-the-edge-step-1). In plain sight or on hatch, press to put down a pin. Each owner may keep at most **8 pins** in a World, and **32 in all** across all owners including absent ones. Re-pinning your own `(owner, Spot)` updates that pin in place even at either limit without changing either count. Trying to place a 9th personal or 33rd World pin on a new Spot is refused (`map.pins_full`, `map.world_full`) without replacing anything. On **your** pin press again to explicitly take it out (`map.remove`), freeing a place in both counts. On another person's the line explains whose it is. You can place your own there too. Your pin takes priority on that Spot next time. On a lamp use the ground in the stack to pin it. A successful pin shows its pennant to everyone, even if the owner goes, the World closes or the next player has never been here. The Host checks the owner by character, never by name, player number or colour. No deletion from a double click or from holding A. Wait for the answer before another change.
+Use the same distance and singular as the [edge arrow](screens-two.md#arrows-to-friends-and-pings-at-the-edge-step-1). Pin on seen ground or hatch. The Host checks the owner by character, even after a rename. Count absent owners too. Check the existing `(owner, Spot)` **first**. Updating it changes neither count and works even at both limits.
+
+| New Spot, checked in order | What appears below the counts |
+|---|---|
+| 8 of 8 personal, including 32 of 32 World | `map.pins_full`. This player owns a pin they can remove. The drawing shows Wick choosing one after the refusal. |
+| 0–7 of 8 personal and 32 of 32 World | [`map.world_full`](words-step-3.md#1-the-world-map). At **0 of 8**, never suggest taking one out or offer Remove on a friend's pin. |
+| Otherwise | Add the pin. Everyone sees the pennant, including late arrivals who have never seen the ground. |
+
+A refusal replaces nothing. On **your** pin, explicitly choose `map.remove` to free one place in both counts. A friend's pin shows its owner. You may put yours there too, subject to the limits above. Yours takes priority next time. On a lamp, choose ground in the stack to pin it. Wait for the answer and a fresh press. Holding A or double-clicking never deletes a pin.
 
 ### Travelling
 
@@ -215,7 +227,9 @@ Use [Peg's reward panel](screens-two.md#peg-and-the-two-first-quests-step-2-tick
 
 Run `node docs/sandbox/look/step-3/map.mjs` from the root. Use the same command with `gear.mjs`, `potions.mjs`, `dot.mjs` and `jobs.mjs` in turn. Each measures the labels it draws, checks for type under 27 and closes the renderer between pictures. [The common drawing code](look/step-3/screen.mjs) uses greyscale edges for type. Subpixel text put orange on gold letters.
 
-The [delivery](look/postman/carried-1920.png) and travel studies use [one street display](look/street-hud.mjs). Run `node docs/sandbox/look/postman/make.mjs` for delivery. Across the three map views and the two street views the nearest pixel to a danger measured 9.09 in OKLab × 100, above the required 8.
+The [delivery](look/postman/carried-1920.png) and travel studies use [one street display](look/street-hud.mjs). Run `node docs/sandbox/look/postman/make.mjs` for delivery. The four redrawn pictures stayed at least 10.62 from a danger in OKLab × 100. Including delivery the minimum stayed above 9.09. The required distance is 8.
+
+For the two pin refusals, use the [current map words](words-step-3.md#1-the-world-map). The longer line needed 1147 of 1490 reference pixels across Segoe UI, Arial and Verdana at 150% type with a third added to its width. Check both 8 of 8 and 0 of 8 with the World full.
 
 The separate `python tools/screens_check.py` checks the buttons, display rectangles and text sketches in [the second sheet](screens-two.md). It does not see these pictures. On 26 December the longest of the drafts below was measured across Segoe UI, Arial and Verdana with a third more room needed, up to 150% type, a 16-letter name and a 22-letter item.
 

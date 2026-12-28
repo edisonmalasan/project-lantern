@@ -49,10 +49,10 @@ function lamp() {
     +repeat(7,i=>star(Math.sin(i*7)*24,-178-i*14,.24+.25*(i%2),gold)));
 }
 
-export function travelWait(great) {
+export function travelWait(great,place) {
   const cue = group(1326,882,
-    group(0,0,great,.94)+label(48,11,'To the Long Meadow',415,36,gold)
-    + label(48,57,'Finding a safe spot',339,29,paper)
+    group(0,0,great,.94)+label(48,11,'To: '+place,475,36,gold)
+    + label(48,57,'Lighting the way',339,29,paper)
     + label(533,57,'7 s left',136,31,gold,'end',true)
     + line('M48 79H533','#3b535f',3)+line('M48 79H388',gold,4)+star(388,79,.95,gold)
     + label(48,132,'Stay within 3 Blocks',274,27,paper)
