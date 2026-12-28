@@ -290,6 +290,15 @@ namespace Lantern.Rules
                         if (isBossFighting)
                             return (false, null);
                     }
+                    else if (dimSeconds > BossWaitSeconds)
+                    {
+                        dimLookedDay = clock.Day;
+                        bool wasNotNone = Phase != NightPhase.None;
+                        Phase = NightPhase.None;
+                        NightPending = true;
+                        TonightHasNight = false;
+                        return (wasNotNone, null);
+                    }
                     NightWaitReason reason = PlotProblem(world, objects, plot, isBossFighting);
                     if (reason == NightWaitReason.None)
                     {

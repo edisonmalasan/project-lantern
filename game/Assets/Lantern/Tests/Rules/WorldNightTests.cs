@@ -815,5 +815,68 @@ namespace Lantern.Tests.Rules
             JumpTo(1, WorldClock.BrightLasts + 80);
             Assert.AreEqual(NightPhase.Open, host.Night.Phase);
         }
+
+        [Test]
+        public void MeetingOldHushBeforeDimWinKeepsHasMetAndStartsFirstNightOnDayPlusTwo()
+        {
+            SetupWorld();
+            JumpTo(2, WorldClock.BrightLasts + 120);
+            saved.Bosses.Met(Hush.Number);
+            Assert.IsTrue(saved.Bosses.HasMet(Hush.Number));
+            Assert.IsTrue(saved.Bosses.IsBeaten(Hush.Number));
+            Assert.IsTrue(saved.Bosses.HasMet(Hush.Number));
+
+            SavedWorld reopened = Reopen(saved, out _);
+            Assert.IsTrue(reopened.Bosses.HasMet(Hush.Number));
+            AttachHostFrom(reopened);
+            host.Tick(0.1);
+            Assert.AreEqual(4, host.Night.FirstNightDay);
+            Assert.IsTrue(reopened.Bosses.HasMet(Hush.Number));
+        }
+
+        [Test]
+        public void OldFileOpenedIntoDimOpensUpToThreeMinutesAndHoldsLaterWithWarning()
+        {
+            // Beat Old Hush on Day 0 Bright in a Version 15 file, then reopen on Day 3 Dim at 2:59.9 vs 3:00.1.
+            foreach (bool beforeThreeMinutes in new[] { true, false })
+            {
+                SetupWorld();
+                saved.Clock.Passes(100);
+                saved.Bosses.IsBeaten(Hush.Number);
+                double intoDim = beforeThreeMinutes ? 179.9 : 180.1;
+                saved.Clock.Passes(3 * WorldClock.DayLasts + WorldClock.BrightLasts + intoDim - saved.Clock.Time);
+                byte[] v16 = SaveBytes(saved);
+                byte[] stripped = v16.SkipLast(4 + 4 + saved.Night.Pack().Length).ToArray();
+                stripped[5] = 15;
+                SavedWorld fromV15 = new Saves(new PretendDisk(new Dictionary<string, byte[]>
+                {
+                    [saved.Id.ToString("N") + ".world"] = Closed(stripped)
+                })).OpenWorld(saved.Id).It;
+
+                AttachHostFrom(fromV15);
+                Pc reed = JoinedHere(1);
+                Step(0.05);
+
+                if (beforeThreeMinutes)
+                {
+                    Assert.AreEqual(NightPhase.Open, host.Night.Phase);
+                    Assert.AreEqual(NightNoticeKind.Opened, reed.Notices.Single().Kind);
+                }
+                else
+                {
+                    Assert.AreEqual(NightPhase.None, host.Night.Phase);
+                    Assert.IsTrue(host.Night.NightPending);
+                    Assert.IsEmpty(reed.Notices, "no notice sent when Dim first look is past 3:00");
+
+                    // Next day: Warning goes out and Dim opens!
+                    JumpTo(4, WorldClock.BrightLasts - WorldNight.WarningSeconds);
+                    Assert.AreEqual(NightPhase.Warning, host.Night.Phase);
+                    Assert.AreEqual(NightNoticeKind.Warning, reed.Notices.Single().Kind);
+                    JumpTo(4, WorldClock.BrightLasts);
+                    Assert.AreEqual(NightPhase.Open, host.Night.Phase);
+                    Assert.AreEqual(NightNoticeKind.Opened, reed.Notices.Last().Kind);
+                }
+            }
+        }
     }
 }

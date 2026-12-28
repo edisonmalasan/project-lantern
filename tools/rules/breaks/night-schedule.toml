@@ -85,6 +85,18 @@ old = "bool grew = night.GrowPeakPlayers(StandingPlayersCount());"
 new = "bool grew = false;"
 
 [[break]]
+name = "night: wipes Own[0] when Old Hush first falls in the Dim"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = "it.Own = new byte[] { it.Own.Length > 0 ? it.Own[0] : (byte)0, 1 };"
+new = "it.Own = new byte[] { 0, 1 };"
+
+[[break]]
+name = "night: late first look past 3:00 into Dim still opens at once"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "else if (dimSeconds > BossWaitSeconds)"
+new = "else if (false)"
+
+[[break]]
 name = "night: skips reading saved Night state from Version 16 files"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
 old = "if (version >= NightVersion)"

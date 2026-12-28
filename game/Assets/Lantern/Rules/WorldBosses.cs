@@ -43,7 +43,7 @@ namespace Lantern.Rules
             bool isFirst = it.BeatenOn == null;
             it.BeatenOn = clock.Day;
             if (isFirst && boss == Hush.Number && clock.IsDim)
-                it.Own = new byte[] { 0, 1 };
+                it.Own = new byte[] { it.Own.Length > 0 ? it.Own[0] : (byte)0, 1 };
             return isFirst;
         }
 
@@ -75,9 +75,9 @@ namespace Lantern.Rules
         /// <summary>
         /// Whether somebody has had a fight with this one here: then it wakes at any hour. The first byte of its own part.
         /// </summary>
-        internal bool HasMet(int boss) => bosses.TryGetValue(boss, out Lasting it) && it.Own.Length > 0 && it.Own[0] != 0;
+        public bool HasMet(int boss) => bosses.TryGetValue(boss, out Lasting it) && it.Own.Length > 0 && it.Own[0] != 0;
 
-        internal void Met(int boss)
+        public void Met(int boss)
         {
             if (HasMet(boss))
                 return;
