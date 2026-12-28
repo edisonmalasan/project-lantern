@@ -99,7 +99,8 @@ namespace Lantern.Tests.Rules
             wick.Guest.WeaponUsed += blow => seen = blow;
             Toss(reed, 11);
             Fight(0.5);
-            Assert.AreEqual(10, seen?.Aims.Count);
+            // Who has fallen throws nothing at all.
+            Assert.AreEqual(why == "fall" ? (int?)null : 10, seen?.Aims.Count);
         }
 
         [Test]
@@ -228,8 +229,10 @@ namespace Lantern.Tests.Rules
         public void LitDropsComeBackIfTheHostKnowsOfNoHit()
         {
             (Pc reed, _) = HangsWithDrops();
+            Fight(3);
             reed.Guest.LetGo(reed.Body);
             Fight(0.5);
+            Assert.AreEqual(5, reed.Guest.LitDrops);
             reed.Guest.BeHit(HurtBy.Cactus(new Spot(164, Ground)), now, reed.Body);
             Assert.AreEqual(0, reed.Guest.LitDrops);
             Fight(0.5);

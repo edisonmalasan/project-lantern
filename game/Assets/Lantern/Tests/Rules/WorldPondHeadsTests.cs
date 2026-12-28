@@ -263,7 +263,7 @@ namespace Lantern.Tests.Rules
             ThrowsAt(wick, jar);
             StandsAt(wick, 156, Ground + 0.4f);
             Assert.AreEqual(Refusal.None, wick.Guest.Hold(ThreadEnd.OnMob(jar), wick.Body));
-            for (double end = now + 3; Mobs[jar].X > 160.6f && now < end;)
+            for (double end = now + 3; Mobs[jar].X > 160.9f && now < end;)
                 PlayATick();
             Assert.AreEqual(0, Lost(friend));
             Hit(reed, SwingPond(reed, Springy, -1), HitTarget.Mob(friend));
