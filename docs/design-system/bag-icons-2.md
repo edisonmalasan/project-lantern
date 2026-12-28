@@ -21,3 +21,11 @@ The sample shows Pond. Read `paint-pot.tint` from the cell list. Starting at the
 Run `node docs/design-system/tools/bag-icons-2.mjs --check` from the project root. It reads the exported pixels, checks the margins and warning colours, compares the five weapon outlines at 32 px and checks every sample in the comparison. Omit `--check` on Windows to redraw the sheet, cell list and comparison.
 
 At 32 px the loop and brass band separate Conker from Chestnut. Long Sting has an open hook. Camel Spit faces sideways and Cold Nose faces forward. Check these shapes and the paint colours again after BC7 compression in Unity.
+
+## Art Director verdict (2026-12-28)
+
+**PASS — all 14 icons, zero mends needed.**
+
+- **Style match (`style.md`):** Every cell sits cleanly in the same flat two-fill dark-ink language as the redrawn first sheet (`Bell pick`, `Icicle`, `Walking Kettle` in [the comparison](pictures/bag-icons-2-compare.png)), with confident `#0b111b` outer lines, matte fills and zero candy gloss.
+- **Readability at 44 px, 32 px and 32 px greyscale:** Every icon reads at one glance without colour. Close pairs separate cleanly by silhouette at 32 px: `brush` (scalloped paint-dipped bristle tip) vs `scraper` (wide straight metal chisel blade); `chestnut` (plain round nut) vs `conker` (raised coiled string loop and brass band); `camel-spit` (side profile with two droplets) vs `cold-nose` (front-facing winter muzzle, `46.2%` union difference); `pond-on-a-stick` (slim diagonal handle with top leaves) vs `stay-there` (chunky grip and iron barrel with jelly muzzle); and `little-uncle`'s bowler hat and moustache hold cleanly at 32 px greyscale. All 15 tinted paint pots read apart cleanly in the 32 px strip.
+- **Colour safety & packing:** `bag-icons-2.mjs --check` passes (`392 × 112` BC7-aligned sheet, `6 px` clear margins, `66` matched comparison samples, nearest danger colour `12.10` OKLab × 100 on `#111c28` for `camel-spit` vs Snare — well above `8`). Re-check small silhouettes and the 15 tinted pots once compressed to BC7 in Unity.
