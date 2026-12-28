@@ -363,6 +363,65 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, ways.Searches);
         }
 
+        // ---- Shut doors
+
+        private static WorldObject Door(int x, int y) => new WorldObject(ObjectKind.Door, new Spot(x, y));
+
+        // A wall with a doorway in line with the throw, and higher up a way round it.
+        private WorldObjects ADoorway(bool hasAWayRound)
+        {
+            Wall(27, 0, 19);
+            Wall(27, 23, 59);
+            if (hasAWayRound)
+                world[new Spot(27, 24)] = world[new Spot(27, 25)] = default;
+            return new WorldObjects(world);
+        }
+
+        [Test]
+        public void LettersMeetAShutDoorAndGoRoundItOrNotAtAll([Values] bool hasAWayRound)
+        {
+            WorldObjects objects = ADoorway(hasAWayRound);
+            marks.Write(It, 1, 105);
+            var seen = Seen(30.5f);
+            CollectionAssert.AreEqual(new[] { It }, ways.Aim(world, marks, Throw(1), seen, objects).Aims);
+            objects.Put(Door(27, 20));
+            Blow blow = ways.Aim(world, marks, Throw(1), seen, objects);
+            Assert.AreEqual(hasAWayRound ? 1 : 0, blow.Aims.Count);
+            if (!hasAWayRound)
+                return;
+            var shot = new Shot(blow);
+            for (int step = 1; step <= 300 && !shot.Gone; step++)
+                shot.FlyTo(world, step * 0.02, seen, ways, objects);
+            Assert.AreEqual((It, (CellHit?)null), (shot.Struck, shot.Stuck));
+            Assert.Greater(shot.Flown, 14, "over the door");
+        }
+
+        [Test]
+        public void LettersMeetADoorThatShutsBeforeThemOnTheWay([Values] bool hasAWayRound)
+        {
+            WorldObjects objects = ADoorway(hasAWayRound);
+            // Behind a second wall, so that they ask for the way.
+            Wall(30, 0, 21);
+            var air = new ShotsInTheAir();
+            var seen = Seen(31.5f);
+            air.Add(new Shot(Throw(1, aims: It)));
+            var ended = new List<Shot>();
+            for (int step = 1; step < 200 && ended.Count == 0; step++)
+            {
+                if (step == 10)
+                {
+                    Assert.Less(air.Flying.Single().X, 26);
+                    objects.Put(Door(27, 20));
+                }
+                ended.AddRange(air.Advance(world, Fired + step * 0.02, seen, objects));
+            }
+            Shot shot = ended.Single();
+            Assert.AreEqual(hasAWayRound ? It : (HitTarget?)null, shot.Struck);
+            Assert.AreEqual(hasAWayRound, shot.Stuck == null, "it sticks in the door");
+            if (!hasAWayRound)
+                Assert.Less(shot.X, 27);
+        }
+
         // ---- In the air
 
         [Test]

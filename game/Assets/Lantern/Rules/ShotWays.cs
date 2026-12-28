@@ -35,9 +35,11 @@ namespace Lantern.Rules
 
         /// <summary>
         /// This blow with whom its shot follows, if anybody: own address first, else that of the friend whose target has the
-        /// shortest way. Fly that one and give it to Use. seen is all that can be hit, where this PC has it.
+        /// shortest way. Fly that one and give it to Use. seen is all that can be hit, where this PC has it. objects:
+        /// WorldGuest.Objects, for a shut door is in the way.
         /// </summary>
-        public Blow Aim(World world, HitMarks marks, Blow blow, IEnumerable<(HitTarget Target, Body Body)> seen)
+        public Blow Aim(World world, HitMarks marks, Blow blow, IEnumerable<(HitTarget Target, Body Body)> seen,
+            WorldObjects objects = null)
         {
             if (Weapon.Find(blow.Weapon)?.Turns != true)
                 return blow;

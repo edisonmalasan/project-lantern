@@ -323,6 +323,67 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void LettersMeetTheMorningWhileHeBurnsAndTheBootIsOnItsWay([Values] bool isCarried)
+        {
+            Opens(114, 116);
+            host.Rolls = Highest;
+            UntilLeft(12);
+            int id = There.Single();
+            host.MobsThere.Set(id, Him.At(150.5f, Ground + 1.9f, true).Doing(MobAct.Strikes, now, 160.5f, Ground + 1.9f));
+            Play(0.2);
+            host.MobsThere.Set(id, Him.Doing(MobAct.Goes, now));
+            Play(2);
+            LostLetter letter = host.LostLetters.Single();
+
+            UntilLeft(3);
+            Pc reed = pcs[0], friend = pcs[1];
+            reed.Character.Bag.Add(new Stack(ItemKind.OtherBoot, 1));
+            Move(reed, 148);
+            Play(0.1);
+            host.GiveLight(1, 3);
+            var flame = new Blow(1, 1, ItemKind.PocketCandle, ItemKind.PocketCandle, reed.Body.X, reed.Body.Y, 1, 0, now, isBig: true);
+            reed.Guest.Use(flame, reed.Body);
+            reed.Guest.Hit(new WeaponHit(1, 1, HitTarget.Mob(id), now, 0), now, reed.Body);
+            for (int i = 0; i < 6; i++)
+            {
+                Step(Tick);
+                reed.Guest.SendHits(now, reed.Body);
+            }
+            if (isCarried)
+            {
+                Move(friend, letter.At.X + 0.5f);
+                Play(0.3);
+                Assert.AreEqual(Refusal.None, friend.Guest.TakeLetter(id, friend.Body));
+            }
+            UntilLeft(0.65);
+            // A kick at him would end the peace. The boot of one that met nobody comes down on him either way.
+            Move(reed, Him.X - 1.4f);
+            var kick = new Blow(1, 2, ItemKind.OtherBoot, ItemKind.OtherBoot, reed.Body.X, reed.Body.Y, 1, 0, now);
+            reed.Guest.Use(kick, reed.Body);
+            int pushed = 0;
+            host.MobPushed += (mob, push) => pushed++;
+            if (!isCarried)
+                reed.Guest.Hit(new WeaponHit(1, 2, HitTarget.Mob(id), now, 0), now, reed.Body);
+            reed.Guest.SendHits(now, reed.Body);
+            Step(Tick);
+            Assert.AreEqual(isCarried ? 0 : 1, pushed);
+            Assert.AreEqual(isCarried ? MobAct.Follows : MobAct.Goes, Him.Act);
+            Assert.IsTrue(Him.Lasting.Burns(now + 0.7), "a part of it is due in the next step");
+            host.MobsThere.Set(id, Him.With(1));
+            var gone = new List<MobEnd>();
+            reed.Guest.MobGone += (mob, last, how) => { if (mob == id) gone.Add(how); };
+            int got = 0;
+            reed.Guest.Got += (mob, coins, things) => got++;
+
+            Step(0.7);
+            Play(1);
+            Assert.IsFalse(host.IsNightRunning);
+            CollectionAssert.AreEqual(new[] { MobEnd.TakenAway }, gone);
+            Assert.AreEqual(0, got);
+            Assert.AreEqual(isCarried ? 1 : 0, host.LostLetters.Count);
+        }
+
+        [Test]
         public void ADimWithoutTheNightBringsNoPostman()
         {
             Evenings(114);
