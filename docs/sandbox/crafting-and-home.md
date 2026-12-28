@@ -588,7 +588,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 **Stage 1**
 
 - *By hand:* **Stone back wall** → 4 (1 stone); **Timber back wall** → 4 (1 timber); **Brick back wall** → 4 (1 brick); **Glass back wall** → 4 (1 glass).
-- *Workbench:* **Planter** (4 timber, 1 seed, 2 rubble).
+- *Workbench:* **Turnip lamp** (1 turnip lantern, 2 timber, 1 lamp oil); **Hard Head** (1 root horn, 4 moss wool, 2 patch cloth); **Planter** (4 timber, 1 seed, 2 rubble).
 - *Later, step 5, By hand:* **Handful of silt** (1 silt).
 - *Later, step 5, Workbench:* **Shelf** (6 timber); **Bench (to sit on)** (6 timber); **Desk** (10 timber); **Wardrobe** (14 timber); **Candle** → 2 (2 candle wax); **Timber lamp** (1 lamp, 4 timber); **Wax furniture (each piece)** (4 candle wax).
 - *Later, step 5, Workbench:* **Glow reed** → 6 (1 glowbud, 1 glass); **Tin Pot brow plate** (6 Scrap); **Tin Pot coat** (10 Scrap, 2 felt); **Tin Pot boots** (6 Scrap); **Street Fire** (6 timber, 2 Scrap, 1 lamp oil); **Lit Window** (4 glass, 1 lamp, 4 glowbuds); **Sun Pot** (1 planter, 3 glowbuds).
@@ -751,14 +751,18 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Chestnut | 1 | Fell a round tree at the foot in the Long Meadow, 1 in 5, step 2 | Conker |
 | Flat stone | 1 | Sunk City, in old stream beds; any shore | Nine Skips |
 | Glowbud | 1 | Sunk City, near lit lamps | Rest potion, Glow potion, Calm potion and 22 more |
-| Lamp oil | 1 | pots, street lamps; Moth Lamp | Lamp, Walking Kettle, Forge 2 and 16 more |
+| Lamp oil | 1 | pots, street lamps; Moth Lamp | Lamp, Walking Kettle, Forge 2 and 17 more |
 | Lampcap | 1 | Lampcaps | Candle wax, Pocket Candle, Singing Tower and 16 more |
+| Moss wool | 1 | Hill Ram; step 2 | Hard Head |
+| Patch cloth | 1 | Crowcoat; step 2 | Hard Head |
+| Root horn | 1 | Hill Ram; step 2 | Hard Head |
 | Rubble | 1 | everywhere | Brick, Planter, Ash dye |
 | Scrap | 1 | Trundler; heaps in the Sunk City | Lamp, Stray Hand, Springbow and 10 more |
 | Seed | 1 | any ripe plant; Angry Gardener | Planter, Pear dye, Egg in a Cup and 3 more |
 | Silt | 1 | Sunk City | Glass, Handful of silt, Pot of paint and 1 more |
 | Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 9 more |
-| Timber | 1 | beams and street trees | Workbench, Platform, Bench and 50 more |
+| Timber | 1 | beams and street trees | Workbench, Platform, Bench and 51 more |
+| Turnip lantern | 1 | Crowcoat; step 2 | Turnip lamp |
 | Brass ore | 2 | Sunk City and Caverns | Brass bar |
 | Button | 2 | Button Thief | Bed, Toymaker brow plate, Shot Box and 9 more |
 | Cactus | 2 | Singing Dunes | Big Spoon |

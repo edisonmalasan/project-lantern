@@ -182,7 +182,7 @@ namespace Lantern.Tests.Rules
             pushes.Clear();
             nextDash = 0;
             host.MobPushed += (mob, push) => pushes.Add((mob, push));
-            Pc unworn = isTheHosts ? JoinedHere(2, 160.5f, inBagOnly) : Joined(2, 160.5f, inBagOnly);
+            Pc unworn = Joined(2, 160.5f, inBagOnly);
             int mob = Dummy(162.5f);
             Play(0.1);
             DashHead(unworn);
@@ -190,7 +190,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.NotInTheBag, AnswerTo(unworn));
             Assert.IsEmpty(pushes);
 
-            // 2. Worn (including hidden) -> succeeds; replay dash number -> AlreadyAnswered; far place -> TooFar.
+            // 2. Worn (including hidden) -> succeeds; replay dash number -> AlreadyAnswered; far place -> TooFar; rejoin resets dash number.
             Pc reed = HardHeadDasher(isTheHosts, hidden: hidden);
             Play(0.1);
             DashHead(reed, dash: 1);
@@ -198,18 +198,36 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, AnswerTo(reed));
             Assert.AreEqual(1, pushes.Count);
 
+            // Rejoin allows dash 1 again.
+            if (!isTheHosts)
+            {
+                Play(2.0);
+                Leave(reed);
+                Pc back = Joined(3, 160.5f, WearingHead(hidden));
+                DashHead(back, dash: 1);
+                Play(0.3);
+                Assert.AreEqual(Refusal.None, AnswerTo(back));
+                Assert.AreEqual(2, pushes.Count);
+                Leave(back);
+                reed = Joined(1, 160.5f, WearingHead(hidden));
+                DashHead(reed, dash: 1);
+                Play(0.3);
+                Assert.AreEqual(Refusal.None, AnswerTo(reed));
+            }
+            int expectedPushes = pushes.Count;
+
             // Same dash number rejected even after cooldown.
             Play(0.5);
             DashHead(reed, dash: 1);
             Play(0.3);
             Assert.AreEqual(Refusal.AlreadyAnswered, AnswerTo(reed));
-            Assert.AreEqual(1, pushes.Count);
+            Assert.AreEqual(expectedPushes, pushes.Count);
 
             // Place beyond PlaceSlack (4f) refused.
             DashHead(reed, x: reed.Body.X + 4.5f, dash: 2);
             Play(0.3);
             Assert.AreEqual(Refusal.TooFar, AnswerTo(reed));
-            Assert.AreEqual(1, pushes.Count);
+            Assert.AreEqual(expectedPushes, pushes.Count);
 
             // Standing required: fallen player refused (TooFast).
             Play(2.0);
@@ -217,7 +235,7 @@ namespace Lantern.Tests.Rules
             DashHead(reed, dash: 3);
             Play(0.3);
             Assert.AreEqual(Refusal.TooFast, AnswerTo(reed));
-            Assert.AreEqual(1, pushes.Count);
+            Assert.AreEqual(expectedPushes, pushes.Count);
         }
 
         [Test]
@@ -281,54 +299,57 @@ namespace Lantern.Tests.Rules
             float dir = facesLeft ? -1f : 1f;
             float x = reed.Body.X, y = reed.Body.Y;
 
-            // Place cover wall at 3 Blocks away in dash direction (column 163 if right, column 157 if left): stops sweep before x + 3.52 * dir!
-            int wallCol = facesLeft ? 157 : 163;
-            Wall(wallCol, Ground, Ground + 4);
-
-            // Mob 1: eligible small Mob inside swept [x, stopX] pushed 3 that way (stops before another wall at 167 / 153!).
-            int behindWallCol = facesLeft ? 153 : 167;
-            // Give Mob 1 clear ground, and verify push is 3 Blocks horizontally with no damage.
-            int mobInPath = Dummy(x + dir * 2.1f);
-            // Mob 2: behind the cover wall at wallCol -> NOT reached!
-            int mobBehindWall = Dummy(x + dir * 3.8f);
-            // Mob 3: warning small Mob inside sweep -> skipped as Wall Jelly does!
+            // 1. Open sweep of 3.52 (with 0.4 half-width -> 3.92 from x): hits mobInPath (2.5 away) and secondInPath (1.2 away) once each,
+            // misses mobTooFar (5.0 away), skips warning Mob, large HillRam, and glass-jarred Mob.
+            int mobInPath = Dummy(x + dir * 2.5f);
+            int secondInPath = Dummy(x + dir * 1.2f);
+            int mobTooFar = Dummy(x + dir * 5.0f);
             int mobWarning = Dummy(x + dir * 1.5f);
             Mobs.Set(mobWarning, Mobs[mobWarning].Doing(MobAct.Warns, now, x, Ground));
-            // Mob 4: large Mob (Hill Ram, width 2.4) inside sweep -> not small, not pushed!
             int ram = Mobs.Add(new MobState(MobKind.HillRam, x + dir * 1.8f, Ground + 1f, !facesLeft));
-            // Mob 5: caught in a glass jar -> skipped!
             int inJar = Dummy(x + dir * 1.9f);
-            Mobs.Set(inJar, Mobs[inJar].Doing(MobAct.InJar, now));
-            host.CaughtInJar(inJar);
-
+            Pc glazier = Joined(3, x, Armed(ItemKind.UnderGlass));
             Play(0.1);
+            Shoot(glazier, inJar, weapon: ItemKind.UnderGlass);
+
             int lightBefore = Life(reed.Player).Light;
             DashHead(reed, x: x, y: y, facesLeft: facesLeft);
             Play(0.2);
 
-            Assert.AreEqual(1, pushes.Count, "only the eligible small Mob before cover is pushed");
-            (int pushedMob, MobPush push) = pushes.Single();
-            Assert.AreEqual(mobInPath, pushedMob);
+            Assert.AreEqual(2, pushes.Count, "both eligible small Mobs touched are pushed once each");
+            CollectionAssert.AreEquivalent(new[] { mobInPath, secondInPath }, pushes.Select(p => p.Mob));
+            MobPush push = pushes.Single(p => p.Mob == mobInPath).Push;
             Assert.AreEqual(!facesLeft, push.Right);
             Assert.AreEqual(dir * 3f, push.ToX - push.FromX, 1e-4f);
             Assert.AreEqual(60_000, Mobs[mobInPath].Health, "Hard Head deals no damage");
             Assert.AreEqual(lightBefore, Life(reed.Player).Light, "no Light earned");
-            Assert.AreEqual(x + dir * 2.1f + dir * 3f, push.At(push.Since + MobPush.Lasts), 1e-4f);
+            Assert.AreEqual(x + dir * 2.5f + dir * 3f, push.At(push.Since + MobPush.Lasts), 1e-4f);
 
-            // Also verify push clips at cover: place a Mob right 1 Block away from cover wall so its 3-Block push clips.
-            int closeToWall = Dummy(behindWallCol + (facesLeft ? 1f : 0f) - dir * 1.5f);
-            Wall(behindWallCol, Ground, Ground + 4);
-            // Move player near closeToWall and wait > 2s.
+            // 2. Cover wall stops the sweep before mobBehindWall (which an unclipped sweep would overlap) and clips push to cover.
+            int wallCol = facesLeft ? 157 : 163;
+            Wall(wallCol, Ground, Ground + 4);
+            int mobBehindWall = Dummy(facesLeft ? 156.0f : 165.0f);
+            int mobBeforeWall = Dummy(facesLeft ? 159.5f : 161.5f);
             Play(2.1);
-            WalkTo(reed, closeToWallX(closeToWall));
+            pushes.Clear();
+            DashHead(reed, x: x, y: y, facesLeft: facesLeft);
+            Play(0.2);
+            MobPush clipped = pushes.Single(p => p.Mob == mobBeforeWall).Push;
+            Assert.AreEqual(1, pushes.Count, "mobBehindWall is shielded by cover");
+            float wallEdge = facesLeft ? wallCol + 1f : wallCol;
+            Assert.AreEqual(wallEdge - dir * (Mob.Of(MobKind.Trundler).Width / 2f), clipped.ToX, 1e-4f);
+
+            // 3. Mob already flush against cover in push direction moves nothing and invokes no MobPushed.
+            int flushCol = facesLeft ? 140 : 180;
+            Wall(flushCol, Ground, Ground + 4);
+            float flushEdge = facesLeft ? flushCol + 1f : flushCol;
+            int flushMob = Dummy(flushEdge - dir * (Mob.Of(MobKind.Trundler).Width / 2f));
+            WalkTo(reed, flushEdge - dir * 2.5f);
+            Play(2.1);
             pushes.Clear();
             DashHead(reed, x: reed.Body.X, y: reed.Body.Y, facesLeft: facesLeft);
             Play(0.2);
-            MobPush clipped = pushes.Single(p => p.Mob == closeToWall).Push;
-            float wallEdge = facesLeft ? behindWallCol + 1f : behindWallCol;
-            Assert.AreEqual(wallEdge - dir * (Mob.Of(MobKind.Trundler).Width / 2f), clipped.ToX, 1e-4f);
-
-            float closeToWallX(int mobNumber) => Mobs[mobNumber].X - dir * 1.5f;
+            Assert.IsEmpty(pushes, "zero-distance push fires nothing");
         }
 
         [Test]

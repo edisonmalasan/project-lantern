@@ -74,6 +74,8 @@ namespace Lantern.Rules
             // Where the Host has seen them, and from when on. Oldest first.
             private readonly List<(double From, Body Body)> seen = new List<(double, Body)>();
             public int LastRequest;
+            public int LastDash = int.MinValue;
+            public double LastDashAt = double.NegativeInfinity;
             public double HandChanges = SavedUp * PressesASecond;
             public HandMotion Swing;
             public readonly Dictionary<Guest, HandMotion> WatchingHand = new Dictionary<Guest, HandMotion>();
@@ -1107,6 +1109,14 @@ namespace Lantern.Rules
                     int use = r.ReadInt32();
                     Spot spot = Messages.ReadSpot(r);
                     return asked => TakeShape(asked, use, spot);
+                }
+                case MessageKind.DashHead:
+                {
+                    int dash = r.ReadInt32();
+                    double start = Messages.ReadTime(r);
+                    float dashX = Messages.ReadNumber(r), dashY = Messages.ReadNumber(r);
+                    bool facesLeft = PackedRecord.ReadYesOrNo(r);
+                    return asked => DashHead(asked, dash, start, dashX, dashY, facesLeft);
                 }
                 default:
                     throw new InvalidDataException("There is no such request.");

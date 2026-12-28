@@ -101,7 +101,7 @@ namespace Lantern.Rules
                 ItemKind.StripedSkin, ItemKind.Sacking, ItemKind.PaintPot,
                 ItemKind.ColdIronBar }),
             (3, new[] { ItemKind.HouseDoor, ItemKind.HouseTable, ItemKind.HouseChair,
-                ItemKind.HouseBed, ItemKind.HouseChest, ItemKind.HouseLamp }),
+                ItemKind.HouseBed, ItemKind.HouseChest, ItemKind.HouseLamp, ItemKind.TurnipLamp }),
             (2, new[] { ItemKind.FlatStone, ItemKind.CandleWax, ItemKind.BedSpring, ItemKind.LampOil, ItemKind.Scrap,
                 ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
                 ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
