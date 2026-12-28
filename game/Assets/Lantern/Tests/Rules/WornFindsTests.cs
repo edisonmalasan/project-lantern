@@ -82,6 +82,35 @@ namespace Lantern.Tests.Rules
                 ShoppingList.Of(new LandHere(LandKind.LongMeadow), MetOf(MobKind.Gulp, MobKind.HillRam, MobKind.ChimneyMole), custom));
         }
 
+        [TestCase(LandKind.Caverns)]
+        [TestCase(LandKind.OpenSky)]
+        public void ShoppingListHasNoListWhereNoMobLives(LandKind land)
+        {
+            Assert.AreEqual(ShoppingSays.NoListHere, ShoppingList.Says(new LandHere(land), MetOf()));
+            Assert.AreEqual(ShoppingSays.NotKnownYet, ShoppingList.Says(null, MetOf()));
+        }
+
+        // Each of the five parts of a list alone makes it one, and only whoever has met all of it has met everybody.
+        [Test]
+        public void ShoppingListTellsNamesFromEverybodyInEachPartOfAList()
+        {
+            MobShare one = (MobKind.Gulp, 50);
+            foreach (MobList list in new[]
+            {
+                new MobList { Day = new[] { one } },
+                new MobList { Night = new[] { one } },
+                new MobList { Below = new[] { one } },
+                new MobList { InWeather = new[] { (Weather.SootFog, one) } },
+                new MobList { Rare = new[] { (MobKind.Gulp, new[] { MobTime.Day }) } }
+            })
+            {
+                var lists = new MobLists(new Dictionary<LandKind, MobList> { [LandKind.LongMeadow] = list }, new Dictionary<Sickness, MobList>());
+                var here = new LandHere(LandKind.LongMeadow);
+                Assert.AreEqual(ShoppingSays.Names, ShoppingList.Says(here, MetOf(), lists));
+                Assert.AreEqual(ShoppingSays.MetEverybody, ShoppingList.Says(here, MetOf(MobKind.Gulp), lists));
+            }
+        }
+
         // Slice 3: Dirty Fingernails (#3H.2).
 
         [Test]

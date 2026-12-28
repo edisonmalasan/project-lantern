@@ -3,6 +3,19 @@ using System.Collections.Generic;
 
 namespace Lantern.Rules
 {
+    /// <summary>What the Shopping List's Gear card has to say: names, or why there are none.</summary>
+    public enum ShoppingSays
+    {
+        /// <summary>It is not worn, or its player has fallen: no card.</summary>
+        Nothing,
+        /// <summary>The first land is not counted yet.</summary>
+        NotKnownYet,
+        /// <summary>No Mob comes by itself in this land.</summary>
+        NoListHere,
+        Names,
+        MetEverybody
+    }
+
     /// <summary>
     /// Up to three Mobs of the player's current base land that this character has not met yet, shown privately on the
     /// Shopping List's Gear card (ticket-worn-finds.md, slice 2).
@@ -41,5 +54,8 @@ namespace Lantern.Rules
                 Take(kind);
             return remaining;
         }
+
+        /// <summary>Whether Of has names in this land, and if not, why.</summary>
+        public static ShoppingSays Says(LandHere? here, Met met, MobLists lists = null) => ShoppingSays.Nothing;
     }
 }

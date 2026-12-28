@@ -278,6 +278,7 @@ namespace Lantern.Tests.Rules
             yield return Asks("StopWatching", 55);
             yield return Asks("CrossLine", 200, NoSuch, 160.5f, 150.4f, 160.6f, 150.4f);
             yield return Asks("SwingHand", 201, No);
+            yield return Asks("DropHand", 206, true);
         }
 
         // Only the Host's side: this PC never says that it stopped, whatever else it asks for.

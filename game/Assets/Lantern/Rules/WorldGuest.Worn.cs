@@ -28,6 +28,11 @@ namespace Lantern.Rules
             lives.TryGetValue(Player, out LifeNow life) && life.State == LifeState.Stands && character.Bag.IsWearing(ItemKind.ShoppingList)
                 ? ShoppingList.Of(shown.Now, character.Met) : System.Array.Empty<MobKind>();
 
+        /// <summary>What the same card says instead of names, with the same LandShown.</summary>
+        public ShoppingSays ShoppingSays(LandShown shown) =>
+            lives.TryGetValue(Player, out LifeNow life) && life.State == LifeState.Stands && character.Bag.IsWearing(ItemKind.ShoppingList)
+                ? ShoppingList.Says(shown.Now, character.Met) : Rules.ShoppingSays.Nothing;
+
         /// <summary>
         /// Puts on what lies in this place of the bag, as Bag.Wear. With no choice, an Accessory needs a free place.
         /// </summary>
