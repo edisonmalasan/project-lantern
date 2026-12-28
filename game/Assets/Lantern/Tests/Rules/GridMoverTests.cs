@@ -64,7 +64,7 @@ namespace Lantern.Tests.Rules
             Fill(19, Floor, 19, Floor + 3);
             Fill(26, Floor, 26, Floor + 3);
             Body? wide = mover.Widened(new Body(x, Floor + 0.5f, 0.8f, 1), 1);
-            Assert.AreEqual((1f, 1f, Floor + 0.5f), (wide?.Width, wide?.Height, wide?.Y));
+            Assert.AreEqual((1f, 1f, Floor + 0.5f), (wide.Value.Width, wide.Value.Height, wide.Value.Y));
             Assert.AreEqual(becomes, wide.Value.X, 0.011f);
             Assert.IsTrue(mover.IsFree(wide.Value));
         }
