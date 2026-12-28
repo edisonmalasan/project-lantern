@@ -103,13 +103,15 @@ namespace Lantern.Tests.Rules
         public void ANewCharacterHasTheFirstOfEach() =>
             Assert.AreEqual(new Face(MaskShape.Wick, FlameShape.Wick, FlameColour.Gold), new SavedCharacter(Id, "Reed", new Bag()).Face);
 
-        // Behind the face of a character who was never in a World: that they have held nothing.
+        // Behind the face of a character who was never in a World: that they have held nothing and met nobody.
         private static byte[] NothingHeld
         {
             get
             {
-                byte[] known = new SavedCharacter(Id, "Reed", new Bag()).PackKnown();
-                return BitConverter.GetBytes(known.Length).Concat(known).ToArray();
+                var who = new SavedCharacter(Id, "Reed", new Bag());
+                byte[] known = who.PackKnown(), met = who.Met.Pack();
+                return BitConverter.GetBytes(known.Length).Concat(known)
+                    .Concat(BitConverter.GetBytes(met.Length)).Concat(met).ToArray();
             }
         }
 

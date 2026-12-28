@@ -469,6 +469,9 @@ namespace Lantern.Rules
             special: ItemKind.ShoppingList, moves: MobMoves.Hops,
             hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f, step: 1));
 
+        /// <summary>Whether this game has such a Mob.</summary>
+        internal static bool IsKnown(MobKind kind) => ByKind.ContainsKey(kind);
+
         public static Mob Of(MobKind kind) => ByKind.TryGetValue(kind, out Mob mob)
             ? mob
             : throw new ArgumentOutOfRangeException(nameof(kind), kind, "There is no such Mob.");
