@@ -25,10 +25,22 @@ namespace Lantern.Rules
         // From this hardness on, a Block is slower to dig until the pick is stronger than the Block.
         private const int Hard = 3;
 
+        /// <summary>Added digging speed in percent from wearing Dirty Fingernails on loose ground and soil.</summary>
+        public const int FingernailsFaster = 25;
+
         public static Ground GroundOf(BlockKind kind) => BlockType.Of(kind).Ground;
 
         /// <summary>The power a pick needs for a natural Block of this kind, or null if no pick opens it.</summary>
         public static int? HardnessOf(BlockKind kind) => BlockType.Of(kind).Hardness;
+
+        /// <summary>Whether Dirty Fingernails speeds up digging this kind of Block, natural or placed.</summary>
+        public static bool CountsForFingernails(BlockKind kind) =>
+            kind is BlockKind.Rubble or BlockKind.Silt or BlockKind.Snow or BlockKind.Sand or BlockKind.PackedSand
+                or BlockKind.MeadowSoil or BlockKind.FrozenSoil;
+
+        /// <summary>Total percentage faster for this bag and Block, adding Dirty Fingernails once when eligible.</summary>
+        public static int Faster(Bag bag, BlockKind kind, int extraFaster = 0) =>
+            Math.Max(extraFaster, 0) + (bag != null && bag.IsWearing(ItemKind.DirtyFingernails) && CountsForFingernails(kind) ? FingernailsFaster : 0);
 
         /// <summary>
         /// How long a pick of this power works on one Block, or null if it never gets through. One swing cuts a whole

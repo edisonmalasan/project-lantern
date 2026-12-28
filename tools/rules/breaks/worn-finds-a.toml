@@ -51,3 +51,64 @@ file = "game/Assets/Lantern/Rules/ShoppingList.cs"
 old = '''            foreach ((MobKind kind, MobTime[] _) in list.Rare)
                 Take(kind);'''
 new = ""
+
+[[break]]
+name = "3 · multiplies bonuses instead of adding"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = "Math.Max(extraFaster, 0) + (bag != null && bag.IsWearing(ItemKind.DirtyFingernails) && CountsForFingernails(kind) ? FingernailsFaster : 0);"
+new = "bag != null && bag.IsWearing(ItemKind.DirtyFingernails) && CountsForFingernails(kind) ? ((100 + Math.Max(extraFaster, 0)) * (100 + FingernailsFaster) / 100) - 100 : Math.Max(extraFaster, 0);"
+
+[[break]]
+name = "3 · treats all Firm Blocks alike"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = "kind is BlockKind.Rubble or BlockKind.Silt or BlockKind.Snow or BlockKind.Sand or BlockKind.PackedSand"
+new = "GroundOf(kind) == Ground.Firm || kind is BlockKind.Rubble or BlockKind.Silt or BlockKind.Snow or BlockKind.Sand or BlockKind.PackedSand"
+
+[[break]]
+name = "3 · counts Dirty Fingernails in a bag cell"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = "bag.IsWearing(ItemKind.DirtyFingernails)"
+new = "(bag.IsWearing(ItemKind.DirtyFingernails) || bag.CountOf(ItemKind.DirtyFingernails) > 0)"
+
+[[break]]
+name = "3 · omits MeadowSoil from Dirty Fingernails"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = "or BlockKind.MeadowSoil or BlockKind.FrozenSoil;"
+new = "or BlockKind.FrozenSoil;"
+
+[[break]]
+name = "3 · omits FrozenSoil from Dirty Fingernails"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = "or BlockKind.MeadowSoil or BlockKind.FrozenSoil;"
+new = "or BlockKind.MeadowSoil;"
+
+[[break]]
+name = "3 · WorldHand ignores Dirty Fingernails"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = '''Digging.SecondsFor(guest.World[spot], character.Bag.PowerOf(Tool.Pick),
+                Digging.Faster(character.Bag, guest.World[spot].Kind)).Value;'''
+new = "Digging.SecondsFor(guest.World[spot], character.Bag.PowerOf(Tool.Pick)).Value;"
+
+[[break]]
+name = "3 · WorldHand keeps unfinished swing progress when rate changes"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (working != spot || takes != workingTakes)"
+new = "if (working != spot)"
+
+[[break]]
+name = "3 · WorldHost.SwingHand ignores Dirty Fingernails"
+file = "game/Assets/Lantern/Rules/WorldHost.Hands.cs"
+old = "Digging.SecondsFor(world[spot], pick, Digging.Faster(asked.Bag, world[spot].Kind))"
+new = "Digging.SecondsFor(world[spot], pick)"
+
+[[break]]
+name = "3 · Host Dig gives only 75% to Fingernails wearer"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "Digging.Faster(asked.Bag, world[spot].Kind, MostFaster)"
+new = "MostFaster"
+
+[[break]]
+name = "3 · Host Dig gives 100% even without Fingernails"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "Digging.Faster(asked.Bag, world[spot].Kind, MostFaster)"
+new = "MostFaster + (Digging.CountsForFingernails(world[spot].Kind) ? Digging.FingernailsFaster : 0)"

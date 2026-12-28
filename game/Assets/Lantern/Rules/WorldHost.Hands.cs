@@ -37,7 +37,7 @@ namespace Lantern.Rules
                 int pick = asked.Bag.PowerOf(Tool.Pick);
                 double? TimeAt(Spot spot) =>
                     Digging.MayDig(world, spot, pick, asked.There, objects.IsProtected) == Refusal.None
-                        ? Digging.SecondsFor(world[spot], pick) : null;
+                        ? Digging.SecondsFor(world[spot], pick, Digging.Faster(asked.Bag, world[spot].Kind)) : null;
                 takes = TimeAt(swing.Target);
                 if (swing.Second is Spot second)
                 {

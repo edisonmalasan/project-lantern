@@ -1150,7 +1150,8 @@ namespace Lantern.Rules
             // The message does not say which pick: the Host knows which one they wear.
             int pick = asked.Bag.PowerOf(Tool.Pick);
             // Null if it cannot be dug at all: then the rules say why.
-            double takes = (Digging.SecondsFor(world[spot], pick, MostFaster) ?? 0) / MostInASwing;
+            double takes = (Digging.SecondsFor(world[spot], pick, Digging.Faster(asked.Bag, world[spot].Kind, MostFaster)) ?? 0)
+                / MostInASwing;
             BlockAnswer answer = asked.IsTooFast || takes > asked.Guest.Digging
                 ? new BlockAnswer(asked.Number, spot, Refusal.TooFast, world[spot])
                 : IsStallProtected(spot) ? new BlockAnswer(asked.Number, spot, Refusal.StallProtected, world[spot])

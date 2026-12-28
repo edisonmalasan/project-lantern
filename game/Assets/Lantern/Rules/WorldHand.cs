@@ -44,9 +44,9 @@ namespace Lantern.Rules
         private const double PushSeconds = 0.16;
         private double sincePlacement;
         private bool placing;
-        // For how long the button has been held on this Spot.
+        // For how long the button has been held on this Spot, and its expected duration.
         private Spot? working;
-        private double worked;
+        private double worked, workingTakes;
 
         public WorldHand(WorldGuest guest, SavedCharacter character)
         {
@@ -308,14 +308,15 @@ namespace Lantern.Rules
                 return Refusal.None;
             }
 
-            if (working != spot)
+            double takes = deed == Deed.Cut ? Gather.SecondsToCut(character.Bag.PowerOf(Tool.Axe)).Value
+                : Math.Max(SwingAt(spot), Second is Spot other ? SwingAt(other) : 0);
+            if (working != spot || takes != workingTakes)
             {
                 working = spot;
                 worked = 0;
+                workingTakes = takes;
             }
             worked += seconds;
-            double takes = deed == Deed.Cut ? Gather.SecondsToCut(character.Bag.PowerOf(Tool.Axe)).Value
-                : Math.Max(SwingAt(spot), Second is Spot other ? SwingAt(other) : 0);
             Action = deed;
             Duration = takes;
             Progress = Math.Min(1, worked / takes);
@@ -332,7 +333,8 @@ namespace Lantern.Rules
         }
 
         private double SwingAt(Spot spot) =>
-            Digging.SecondsFor(guest.World[spot], character.Bag.PowerOf(Tool.Pick)).Value;
+            Digging.SecondsFor(guest.World[spot], character.Bag.PowerOf(Tool.Pick),
+                Digging.Faster(character.Bag, guest.World[spot].Kind)).Value;
 
         // The other of the two rows that somebody passes through; above or below them, the next further from them.
         private Spot? Beside(Spot spot, Body player)
