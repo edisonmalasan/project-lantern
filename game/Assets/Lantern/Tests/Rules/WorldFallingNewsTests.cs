@@ -154,14 +154,17 @@ namespace Lantern.Tests.Rules
         {
             PileOnStone(162, Ground + 60, 1);
             PileOnStone(162, Ground + 40, 3);
+            // Lower down in the next column, and in nobody's way.
+            PileOnStone(163, Ground + 25, 1);
             Pc reed = Joined(1);
+            Undercut(163, Ground + 24);
             Undercut(162, Ground + 59);
             Undercut(162, Ground + 39);
             Play(0.9);
             truth[new Spot(162, Ground + 45)] = new Block(BlockKind.Stone);
             host.Changed(new Spot(162, Ground + 45));
             Play(0.2);
-            CollectionAssert.AreEquivalent(new[] { Ground + 46, Ground }, reed.Guest.LooseFalls.Values.Select(fall => fall.Landing));
+            CollectionAssert.AreEquivalent(new[] { Ground + 46, Ground, Ground }, reed.Guest.LooseFalls.Values.Select(fall => fall.Landing));
             Play(4);
             Assert.AreEqual($"{Rows(Ground, 3)} {Ground + 46}", RubbleIn(truth, 162));
             AssertTheSame(reed);

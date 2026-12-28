@@ -226,8 +226,8 @@ namespace Lantern.Tests.Rules
         [Test]
         public void InASealedPocketTheBlocksAreThingsAndNobodyIsBuried([Values] bool save)
         {
-            Pc reed = Joined(1, 158.5f);
             (int one, int other) = TwoInAPocket();
+            Pc reed = Joined(1, 158.5f);
             List<int> lifted = Lifted();
             Drops(162, Ground + 5, 3);
             Play(0.6);
