@@ -281,6 +281,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(166, old.Doing(MobAct.Strikes, now + 0.6, 166, Ground + 1).AimX);
             MobState warns = old.Doing(MobAct.Goes, now + 1).Doing(MobAct.Warns, now + 1.9, 166, Ground);
             MobState rush = warns.Doing(MobAct.Strikes, now + 2.5, 166, Ground);
+            Assert.AreEqual(161, rush.AimX);
             Assert.IsFalse(rush.FacesRight);
             var rolling = new Rush(rush.Line, rush.Room, rush.FacesRight);
             rolling.Passes(truth, 0.1);
@@ -292,24 +293,25 @@ namespace Lantern.Tests.Rules
         public void MisledLocksTheHoppersLeanAndTheLandingToOneSide()
         {
             int id = Mobs.Add(new MobState(MobKind.FrostGulp, 165, Ground + 0.5f, true));
+            host.Tick(now = 7);
             var gulp = new FrostGulp();
             var intended = new Body(167, Ground + 1, 1, 2);
             host.Mislead(id, new Body(162, Ground + 1, 1, 2), 2, 8);
-            MobState warns = gulp.Warns(Mobs[id], intended, 1.9);
+            MobState warns = gulp.Warns(Mobs[id], intended, now + 1.9);
             Assert.AreEqual(-1, Lantern.Rules.FrostGulp.LeansTo(warns));
-            Assert.AreEqual(162, gulp.Leaps(truth, warns, intended, 2.6).Value.AimX);
+            Assert.AreEqual(162, gulp.Leaps(truth, warns, intended, now + 2.6).Value.AimX);
         }
 
         [Test]
-        public void MisledClipsAnOwletsSwoopAndTurnsThePostmansLetters()
+        public void MisledClipsAnOwletsSwoopAndTurnsThePostmansLetters([Values(1.0, 1.99)] double after)
         {
             int owl = Mobs.Add(new MobState(MobKind.DandelionOwlet, 165, Ground + 6, true));
             int post = Mobs.Add(new MobState(MobKind.LostPostman, 165, Ground + 1, true));
             foreach (int id in new[] { owl, post })
             {
                 host.Mislead(id, new Body(140, Ground + 1, 1, 1), 2, 8);
-                MobState warns = Mobs[id].Doing(MobAct.Warns, 1, 170, Ground);
-                MobState hit = warns.Doing(MobAct.Strikes, 1 + warns.Line.Warning, 170, Ground);
+                MobState warns = Mobs[id].Doing(MobAct.Warns, now + after, 170, Ground);
+                MobState hit = warns.Doing(MobAct.Strikes, warns.Since + warns.Line.Warning, 170, Ground);
                 if (id == owl)
                 {
                     Assert.AreEqual(165 - ((SwoopShape)hit.Line.Attack).Far, hit.AimX);
