@@ -253,5 +253,64 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(reed.Guest.Outlines(far, reed.Body, view, picture, 18.5));
             Assert.IsFalse(reed.Guest.Outlines(near, reed.Body, view, picture, 19));
         }
+
+        [Test]
+        public void HoldYourBreathHidesOnlyBeyondSixAndBeforeChoosing([Values] bool local)
+        {
+            Pc reed = WearingFinds(local, ItemKind.HoldYourBreath);
+            Joined(2, 174.51f);
+            host.See(1, reed.Body, jumped: true);
+            double start = now;
+            int? Chosen(float x) => MothLamp.Brightest(truth, new Body(x, reed.Body.Y, 1, 1),
+                host.PlayersForMobs(), Array.Empty<Spot>(), false)?.Player;
+            TickAt(start + 0.49);
+            Assert.AreEqual(1, Chosen(166.51f));
+            TickAt(start + 0.5);
+            Assert.AreEqual(1, Chosen(166.5f));
+            Assert.AreEqual(2, Chosen(166.51f));
+            Move(reed, 160.53f);
+            Assert.AreEqual(2, Chosen(166.54f));
+            Move(reed, 160.56f);
+            Assert.AreEqual(1, Chosen(166.57f));
+        }
+
+        [Test]
+        public void HoldYourBreathLeavesLampWarmthAndIgnoresAStationaryHeal()
+        {
+            Pc reed = ReadyToHeal(true, ItemKind.HoldYourBreath);
+            var nose = new NineBreaths();
+            var body = new Body(162.5f, Ground + 0.4f, 1, 1);
+            Warm? Feels(params Warm[] lamps) => nose.Nearest(body, host.PlayersForMobs(), lamps);
+            reed.Guest.Heal(reed.Body);
+            Assert.IsTrue(Feels().Value.IsHot);
+            TickAt(0.5);
+            Assert.IsNull(Feels());
+            Assert.AreEqual(170f, Feels(Warm.Lamp(170, Ground)).Value.X);
+            Move(reed, 160.56f);
+            Assert.AreEqual(160.56f, Feels().Value.X);
+        }
+
+        [Test]
+        public void HoldYourBreathStartsOverOnLandingOrLosingTheLastCopy()
+        {
+            Pc reed = WearingFinds(true, ItemKind.HoldYourBreath, ItemKind.HoldYourBreath);
+            var floor = new Spot(160, Ground - 1);
+            truth[floor] = default;
+            bool Hidden() => host.PlayersForMobs().Single().HoldingBreath;
+            TickAt(1);
+            Assert.IsFalse(Hidden());
+            truth[floor] = new Block(BlockKind.Stone, BlockShape.Platform);
+            TickAt(1.1);
+            TickAt(1.6);
+            Assert.IsTrue(Hidden());
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(1), reed.Body));
+            Assert.IsTrue(Hidden());
+            host.See(1, reed.Body, jumped: true);
+            Assert.IsFalse(Hidden());
+            TickAt(2.1);
+            Assert.IsTrue(Hidden());
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+            Assert.IsFalse(Hidden());
+        }
     }
 }
