@@ -73,13 +73,6 @@ namespace Lantern.Rules
         Paint = 60,
         ReturnLetter = 61,
         Sit = 63,
-        // With 63 the row is full: 64 is the Host's Welcome.
-        CrossLine = 200,
-        SwingHand = 201,
-        BuyStall = 202,
-        CastConker = 203,
-        HideWear = 204,
-        Home = 205,
 
         // From the Host.
         Welcome = 64,
@@ -172,7 +165,15 @@ namespace Lantern.Rules
         HomeAnswer = 155,
         Line = 156,
         LineMarks = 157,
-        LooseFall = 158
+        LooseFall = 158,
+
+        // More requests from a Guest, now that 63 is taken.
+        CrossLine = 200,
+        SwingHand = 201,
+        BuyStall = 202,
+        CastConker = 203,
+        HideWear = 204,
+        Home = 205
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
