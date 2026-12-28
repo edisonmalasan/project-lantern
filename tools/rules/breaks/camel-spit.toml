@@ -69,7 +69,7 @@ new = "next = now + Idle"
 [[break]]
 name = "a friend can claim a hit behind a closer Mob"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = "!FirstInSpit(spit, hit, room)"
+old = "!FirstInSpit(spit, hit, room, trail)"
 new = "spit.IsBig"
 
 [[break]]

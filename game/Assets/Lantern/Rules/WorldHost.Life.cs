@@ -120,6 +120,7 @@ namespace Lantern.Rules
             if (Weapons.Helpers.Of(player)?.Nose != null)
                 Weapons.Helpers.Remove(player);
             RemoveConker(player);
+            EndBoots(player);
             LetGoOfTakenBy(player);
             RemoveBonesOf(player);
             RemoveLinesOf(player);

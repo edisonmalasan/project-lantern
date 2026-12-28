@@ -29,11 +29,11 @@ namespace Lantern.Rules
         public const float Reach = 3, LeavesAt = 5;
 
         /// <summary>
-        /// From left to right: an Outfit piece (step 3), The Other Boot (2S puts its item here), the Odd Glove (step 4).
+        /// From left to right: an Outfit piece (step 3), The Other Boot, the Odd Glove (step 4).
         /// </summary>
         public static readonly IReadOnlyList<StallGood> Stock = Array.AsReadOnly(new[]
         {
-            new StallGood(ItemKind.None, 5), new StallGood(ItemKind.None, 10), new StallGood(ItemKind.None, 15)
+            new StallGood(ItemKind.None, 5), new StallGood(ItemKind.OtherBoot, 10), new StallGood(ItemKind.None, 15)
         });
 
         /// <summary>The middle of the counter, a body without a size.</summary>

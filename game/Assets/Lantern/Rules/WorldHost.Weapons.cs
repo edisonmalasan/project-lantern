@@ -28,6 +28,26 @@ namespace Lantern.Rules
                     places.RemoveAt(0);
             }
 
+            // Cover needs the actual bodies. The box for reach can have corners it never occupied.
+            public IEnumerable<Body> Bodies
+            {
+                get
+                {
+                    // Try the latest first. A stationary target needs only one cover check.
+                    for (int i = places.Count - 1; i >= 0; i--)
+                    {
+                        Body body = places[i].Body;
+                        if (i + 1 < places.Count)
+                        {
+                            Body newer = places[i + 1].Body;
+                            if (body.X == newer.X && body.Y == newer.Y && body.Width == newer.Width && body.Height == newer.Height)
+                                continue;
+                        }
+                        yield return body;
+                    }
+                }
+            }
+
             /// <summary>All the room it was in, as one box.</summary>
             public Body Room()
             {
@@ -96,6 +116,7 @@ namespace Lantern.Rules
         private void Use(Asked asked, Blow said, bool cast)
         {
             int discount = said.IsBig ? Math.Max(0, SparkDiscount?.Invoke(asked.Player) ?? 0) : 0;
+            StepBoots();
             Blow accepted = said;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : said.IsBig && IsHeldFast(asked.Player) ? HitRefusal.HeldFast
@@ -119,6 +140,7 @@ namespace Lantern.Rules
                 RemoveConker(asked.Player);
             if (accepted.Weapon == ItemKind.SnowRoller)
                 SendsRoller(accepted);
+            CastsShadow(accepted);
             // A hook is kept with the use from now on.
             Weapons.EndOf(asked.Player, accepted.Use, WhereIs);
             if (accepted.Weapon == ItemKind.CamelSpit && ThreadSpark.Runs(accepted))
@@ -185,16 +207,22 @@ namespace Lantern.Rules
         {
             StoneBat accepted = said;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.Bat(asked.Player, use, thrower, throwUse, flight,
-                said.X, said.Y, said.DirX, said.DirY, said.FacesLeft, said.Leaves, said.Skips, world, clock, out accepted);
+                said.X, said.Y, said.DirX, said.DirY, said.FacesLeft, said.Leaves, said.Skips, world, clock, out accepted, objects);
             if (IsRefused(asked, WeaponAsk.Turn, use, refusal))
                 return;
-            TellOthers(asked.Guest, Messages.Write(MessageKind.Turned, writer =>
+            byte[] Turned(bool correction) => Messages.Write(MessageKind.Turned, writer =>
             {
                 writer.Write(thrower);
                 writer.Write(throwUse);
                 writer.Write(asked.Player);
                 Messages.Write(writer, accepted);
-            }));
+                if (correction)
+                    writer.Write(flight + 1);
+            });
+            TellOthers(asked.Guest, Turned(false));
+            // Only the batter has already started this flight.
+            if (said.X != accepted.X || said.Y != accepted.Y)
+                asked.Guest.Send(Turned(true));
         }
 
         private void Leave(Asked asked, LeftThing what, int use, Spot spot, CellSide side)
@@ -288,13 +316,14 @@ namespace Lantern.Rules
             }
         }
 
-        private bool FirstInSpit(Blow blow, WeaponHit hit, Body room)
+        private bool FirstInSpit(Blow blow, WeaponHit hit, Body room, Trail trail)
         {
             if (ThreadSpark.Runs(blow))
                 return false;
             if (blow.IsBig)
                 return hit.Time >= blow.Time && hit.Time < blow.Time + Weapon.CamelSpit.Big.Hit
-                    && hit.Time <= clock + WeaponHost.Ahead && CamelSpit.InCone(world, objects, blow, room);
+                    && hit.Time <= clock + WeaponHost.Ahead
+                    && WeaponHost.BodiesForCover(room, trail?.Bodies).Any(body => CamelSpit.InCone(world, objects, blow, body));
             if (!(hit.Time >= blow.Time && hit.Time < blow.Time + CamelSpit.Life && hit.Time <= clock + 0.1))
                 return false;
             ThreadEnd tied = Weapons.SpitOn(blow);
@@ -302,7 +331,8 @@ namespace Lantern.Rules
                 return ThreadSpark.IsTiedTo(tied, hit.Target);
             var targets = WhatHelpersSee(new Body(blow.X, blow.Y, 0, 0))
                 .Where(one => !one.Target.Equals(hit.Target)).Select(one => (one.Target, one.Body)).ToList();
-            targets.Add((hit.Target, room));
+            foreach (Body body in WeaponHost.BodiesForCover(room, trail?.Bodies))
+                targets.Add((hit.Target, body));
             return CamelSpit.First(world, objects, blow, targets, hit.Time + 1e-6) is WeaponHit first
                 && first.Target.Equals(hit.Target);
         }
@@ -315,10 +345,10 @@ namespace Lantern.Rules
             if (target.On == HitOn.Mob && target.Part == Camel.Rope && MobsThere.Has(target.Number)
                 && MobsThere[target.Number].Kind == MobKind.PantomimeCamel)
                 return CutNoose(asked, hit);
-            if (!(RoomOf(target, asked.Player) is Body room))
+            if (!(RoomOf(target, asked.Player, out Trail trail) is Body room))
                 return new HitAnswer(HitRefusal.NothingThere);
             if (target.On == HitOn.LostThing)
-                return Shoves(asked, hit, room);
+                return Shoves(asked, hit, room, trail);
             // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
             // below. What leaps or rings at the end of a thread comes from there, but to whom is tied to it along the thread.
             Body? end = hit.Player == asked.Player ? Weapons.EndOf(asked.Player, hit.Use, WhereIs) : null;
@@ -329,17 +359,21 @@ namespace Lantern.Rules
             if (origin is Body blowFrom && Stopped(target, blowFrom))
                 return new HitAnswer(HitRefusal.Guarded);
             Blow? own = hit.Player == asked.Player ? Weapons.BlowOf(asked.Player, hit.Use) : null;
-            if (own is Blow spit && spit.Weapon == ItemKind.CamelSpit && !FirstInSpit(spit, hit, room))
+            if (own is Blow spit && spit.Weapon == ItemKind.CamelSpit && !FirstInSpit(spit, hit, room, trail))
                 return new HitAnswer(HitRefusal.TooFar);
-            if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
+            if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room, trail?.Bodies))
+                return new HitAnswer(HitRefusal.NothingThere);
+            bool boot = own?.Weapon == ItemKind.OtherBoot;
+            if (boot && !OtherBoot.IsInView(world, objects, own.Value, room, trail?.Bodies))
                 return new HitAnswer(HitRefusal.NothingThere);
             bool bone = own?.Weapon == ItemKind.ThighBone;
             bool small = bone && target.On == HitOn.Mob && target.Part == 0 && MobsThere[target.Number].Line.IsSmall;
             bool conker = own?.Weapon == ItemKind.Conker;
             HitAnswer answer = own?.Weapon == ItemKind.LongSting ? LineHit(asked, hit, EnemyOf(target))
-                : bone ? BoneHit(asked, hit, room, EnemyOf(target))
+                : bone ? BoneHit(asked, hit, room, EnemyOf(target), trail)
                 : conker ? ConkerHit(asked, hit, room, EnemyOf(target))
-                : Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end);
+                : Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end,
+                    own?.Weapon == ItemKind.LowNote && target.IsBoss ? trail?.Bodies : null);
             if (answer.Refusal != HitRefusal.None)
                 return answer;
             if (target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump)
@@ -386,7 +420,8 @@ namespace Lantern.Rules
                 nut.Paid = true;
                 answer = new HitAnswer(HitRefusal.None, damage, 1);
             }
-            if (lines.TryGetValue((asked.Player, hit.Use), out Sweep line))
+            // A batted stone keeps its thrower's use number. It cannot confirm the batter's sweep.
+            if (own?.Weapon == ItemKind.LongSting && lines.TryGetValue((asked.Player, hit.Use), out Sweep line))
             {
                 if (damage > 0 && !line.Paid)
                 {
@@ -398,6 +433,10 @@ namespace Lantern.Rules
                     line.Bodies[body.Enemy] = body;
                 MarkTip(line);
             }
+            if (boot)
+                answer = new HitAnswer(HitRefusal.None, damage, Weapons.Pays(asked.Player, hit.Use, damage), answer.Opens);
+            if (boot && damage > 0 && !(newBody || ranApart) && target.On == HitOn.Mob)
+                KickPushes(target.Number, own.Value);
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);
@@ -407,14 +446,15 @@ namespace Lantern.Rules
         }
 
         // Where a hit may be on it: wherever it was a moment ago. Null if there is nothing to hit.
-        private Body? RoomOf(HitTarget target, int attacker)
+        private Body? RoomOf(HitTarget target, int attacker, out Trail trail)
         {
+            trail = null;
             if (!(BodyOf(target, attacker) is Body body))
                 return null;
             // A head that went down must not leave a hittable trail through the skin.
             if (target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.KindShade)
                 return body;
-            if (!trails.TryGetValue((target.On, target.Number, target.Part), out Trail trail))
+            if (!trails.TryGetValue((target.On, target.Number, target.Part), out trail))
                 return body;
             trail.Add(body, clock);
             return trail.Room();
@@ -641,6 +681,7 @@ namespace Lantern.Rules
             TellAllLines(guest);
             if (Weapons.Stings.All.Count > 0)
                 guest.Send(AboutLineMarks());
+            TellAllBoots(guest);
             TellAllMarks(guest);
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)

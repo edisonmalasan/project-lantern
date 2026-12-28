@@ -261,6 +261,15 @@ namespace Lantern.Tests.Rules
 
         // ---- Selling
 
+        [Test]
+        public void CrumbPaysCoinsForTheOtherBootAndNeverTickets()
+        {
+            Pc reed = AtCrumb(Customer(5, new Stack(ItemKind.OtherBoot, 1)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 1));
+            Assert.AreEqual((113, 0, 0), (Coins(reed), HostsBag(reed).CountOf(ItemKind.OtherBoot), HostsBag(reed).CountOf(ItemKind.ClaimTicket)));
+            AssertAsTold(reed);
+        }
+
         [TestCase(1, 44, 11)]
         [TestCase(12, 77, 0)]
         public void OneButtonOrTheWholePileIsSold(int count, int coins, int left)

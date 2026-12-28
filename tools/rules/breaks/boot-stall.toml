@@ -1,0 +1,103 @@
+# The Other Boot, slice 2S-5 (the stall, and what Crumb says of it), docs/sandbox/ticket-boot.md. The counter itself is in
+# night-stall.toml. How: the top of tools/break_rules.py.
+
+[[break]]
+name = "The Other Boot is not on sale yet"
+file = "game/Assets/Lantern/Rules/Stall.cs"
+old = '''
+new StallGood(ItemKind.OtherBoot, 10)'''
+new = '''
+new StallGood(ItemKind.None, 10)'''
+
+[[break]]
+name = "The Other Boot costs nine"
+file = "game/Assets/Lantern/Rules/Stall.cs"
+old = '''
+new StallGood(ItemKind.OtherBoot, 10)'''
+new = '''
+new StallGood(ItemKind.OtherBoot, 9)'''
+
+[[break]]
+name = "The Other Boot hangs in the place of the Outfit piece"
+file = "game/Assets/Lantern/Rules/Stall.cs"
+old = '''
+new StallGood(ItemKind.None, 5), new StallGood(ItemKind.OtherBoot, 10)'''
+new = '''
+new StallGood(ItemKind.OtherBoot, 10), new StallGood(ItemKind.None, 5)'''
+
+[[break]]
+name = "Crumb does not name the stall"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''
+                if (good.Kind == kind)
+'''
+new = '''
+                if (good.Kind == kind && !good.IsOnSale)
+'''
+
+[[break]]
+name = "the card has a price of its own"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''
+Source.Stall(good.Tickets)'''
+new = '''
+Source.Stall(15)'''
+
+[[break]]
+name = "two prices at the stall are the same source"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''
+
+            && Tickets == other.Tickets;'''
+new = '''
+;'''
+
+[[break]]
+name = "a ticket comes from nowhere"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''
+if (kind == ItemKind.ClaimTicket)'''
+new = '''
+if (kind == ItemKind.None)'''
+
+[[break]]
+name = "a cold bun comes from nowhere"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''
+if (Item.IsBun(kind))'''
+new = '''
+if (kind == ItemKind.Bun)'''
+
+[[break]]
+name = "nobody wants a ticket"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = '''
+Why == NoSale.Ticket'''
+new = '''
+Why == NoSale.None'''
+
+[[break]]
+name = "the stall takes the bun as well"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = '''
+Prices.Pays(About).Why == NoSale.Ticket'''
+new = '''
+Prices.Pays(About).Why is NoSale.Ticket or NoSale.Quest'''
+
+[[break]]
+name = "Crumb pays for the Boot as for a weapon of step 2"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''
+(108, new[] { ItemKind.ReturnedPost, ItemKind.OtherBoot }),
+            (72, new[] { '''
+new = '''
+(108, new[] { ItemKind.ReturnedPost }),
+            (72, new[] { ItemKind.OtherBoot, '''
+
+[[break]]
+name = "buying clears the misses of another weapon"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''
+Counter.Mob(good.Kind)'''
+new = '''
+Counter.Mob(ItemKind.ReturnedPost)'''

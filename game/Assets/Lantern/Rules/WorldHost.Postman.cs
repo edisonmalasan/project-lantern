@@ -60,7 +60,7 @@ namespace Lantern.Rules
                 if (!asked.IsTooFast && thrown != null && thrown.Free(shot)
                     && thrown.Fan.AtTime(shot, touched - by.Which) is Body at)
                 {
-                    action = Weapons.MeetsLetter(asked.Player, use, at, touched, clock);
+                    action = Weapons.MeetsLetter(asked.Player, use, at, touched, clock, world, objects);
                     if (action == LetterAction.Turned)
                     {
                         thrown.Decide(shot, LetterEnd.Turned, clock, asked.Player);

@@ -75,7 +75,7 @@ namespace Lantern.Rules
             public Blow Blow;
             public double Arrived;
             public HitRefusal Refusal;
-            public bool Stopped, Stuck, Planted, Pulled;
+            public bool Stopped, Stuck, Planted, Pulled, Paid;
             // Where the thread ends that it runs along, once that is settled, and whether they let go of it meanwhile.
             public Body? End;
             public bool HasLetGo;
@@ -163,8 +163,10 @@ namespace Lantern.Rules
         /// A player's PC tells of a hit, of whatever kind. target is where the Host has what it is on. The answer is that
         /// of the rule for this kind of attack. known: the number it goes by here, if that is not the target's own: a bulge has
         /// that of the body it is in. objects: for the lamps of a Bell Pull. end: EndOf this use.
+        /// places: the real bodies within the target box for Low Note's check of cover.
         /// </summary>
-        public HitAnswer Hit(int player, WeaponHit hit, Body target, World world, double now, int? known = null, WorldObjects objects = null, Body? end = null)
+        public HitAnswer Hit(int player, WeaponHit hit, Body target, World world, double now, int? known = null, WorldObjects objects = null,
+            Body? end = null, IEnumerable<Body> places = null)
         {
             int enemy = known ?? hit.Target.Enemy;
             if (hit.Piece == 0 && StoneOf(hit.Player, hit.Use) != null)
@@ -185,7 +187,7 @@ namespace Lantern.Rules
             if (style == HandStyle.Scatter && made.Landed.TryGetValue(allowance, out landed) && landed >= TenDrops.MostOnOne)
                 return new HitAnswer(HitRefusal.AlreadyHit);
             HitAnswer answer = style == HandStyle.Once && (hit.Piece == 0 || made.Blow.IsBig)
-                ? HitNote(player, hit.Use, enemy, target, hit.Target.IsBoss, world, now, hit.Piece)
+                ? HitNote(player, hit.Use, enemy, target, hit.Target.IsBoss, world, now, hit.Piece, places)
                 : Hit(player, hit.Use, enemy, target, now, hit.Target.IsBoss, hit.Piece, hit.Target.On != HitOn.Snare && hit.Target.On != HitOn.LostThing);
             if (style == HandStyle.Scatter && answer.Refusal == HitRefusal.None)
                 made.Landed[allowance] = landed + 1;
@@ -353,11 +355,21 @@ namespace Lantern.Rules
             return HitRefusal.None;
         }
 
+        /// <summary>For a weapon that pays only for health taken: the Light of this hit, which took so much. Once for each use.</summary>
+        internal int Pays(int player, int use, int damage)
+        {
+            Made made = Find(player, use);
+            if (damage <= 0 || made.Paid)
+                return 0;
+            made.Paid = true;
+            return 1;
+        }
+
         /// <summary>The use as it was accepted; null if there is no such use.</summary>
         internal Blow? BlowOf(int player, int use) => Find(player, use)?.Blow;
 
         // A letter has no health, hit allowance or Light. Check the accepted blow without spending a hit on it.
-        internal LetterAction MeetsLetter(int player, int use, Body letter, double touched, double now)
+        internal LetterAction MeetsLetter(int player, int use, Body letter, double touched, double now, World world, WorldObjects objects)
         {
             Made made = Find(player, use);
             if (made == null || made.Refusal != HitRefusal.None || made.Stopped || made.Arrived <= now - Keep)
@@ -382,6 +394,8 @@ namespace Lantern.Rules
                 return LetterAction.Refused;
             double hits = blow.IsBig ? weapon.Big.Hit : weapon.Hit;
             if (age > hits || !(Gap(letter, blow.X, blow.Y) <= power.Reach * blow.Size + Beyond))
+                return LetterAction.Refused;
+            if (blow.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, blow, letter))
                 return LetterAction.Refused;
             return bats ? LetterAction.Turned : LetterAction.Down;
         }
@@ -447,7 +461,7 @@ namespace Lantern.Rules
                 strength = Possible(attacker, said.Player, weapon, strength, time);
             // Nothing makes a blow larger than it is yet.
             float size = said.Size >= 0f && said.Size <= 1f ? said.Size : 1f;
-            (float wayX, float wayY) = ShotPath.Way(said.DirX, said.DirY);
+            (float wayX, float wayY) = weapon.Kind == ItemKind.OtherBoot ? OtherBoot.Way(said.DirX, said.DirY) : ShotPath.Way(said.DirX, said.DirY);
             var blow = new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size,
                 said.FacesLeft, said.IsBig, weapon.Style == HandStyle.Scatter ? said.Aims : null, said.Thread, said.MovesX, said.MovesY);
             return ThreadMoves.Allowed(blow, weapon.Class, thread.IsLive(said.Thread, time), thread.IsLately(said.Thread, time));
@@ -482,6 +496,10 @@ namespace Lantern.Rules
                     return strength == 3 && !third ? 1 : strength;
             }
         }
+
+        // Reach uses the whole room. Cover can only be tested where the target actually was.
+        // Without a trail the room is the current body.
+        internal static IEnumerable<Body> BodiesForCover(Body room, IEnumerable<Body> places) => places ?? new[] { room };
 
         // From the target to the nearest side of its box.
         internal static float Gap(Body box, float x, float y)

@@ -356,11 +356,14 @@ namespace Lantern.Rules
             if (!body.IsWithin(MobsThere[id].Line.Sight, mouth.X, mouth.Y))
                 return new HitAnswer(HitRefusal.TooFar);
             Body? end = Weapons.EndOf(asked.Player, hit.Use, WhereIs);
+            Blow? blow = Weapons.BlowOf(asked.Player, hit.Use);
             float dx = body.X - mouth.X, dy = body.Y - mouth.Y;
             int count = Math.Max(1, (int)Math.Ceiling(Math.Sqrt(dx * dx + dy * dy) / 0.15));
             for (int i = 0; i <= count; i++)
             {
                 var knot = new Body(mouth.X + dx * i / count, mouth.Y + dy * i / count, 0.3f, 0.3f);
+                if (blow is Blow kick && kick.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, kick, knot))
+                    continue;
                 HitAnswer answer = Weapons.Hit(asked.Player, hit, knot, world, clock, EnemyOf(hit.Target), objects, end);
                 if (answer.Refusal == HitRefusal.TooFar)
                     continue;

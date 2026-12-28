@@ -7,7 +7,7 @@ namespace Lantern.Rules
         /// A player's PC says that a use hit the flame on this side of this Block, anybody's. If the answer is None, it may leap;
         /// if it does, say UseUp.
         /// </summary>
-        public HitRefusal HitFlame(int player, int use, World world, Spot spot, CellSide side, double now)
+        public HitRefusal HitFlame(int player, int use, World world, Spot spot, CellSide side, double now, WorldObjects objects = null)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -23,7 +23,7 @@ namespace Lantern.Rules
             if (made.Flames.Contains((spot, side)) || shot && (made.Struck.Count > 0 || made.Stuck))
                 return HitRefusal.AlreadyHit;
             (float x, float y) = flame.Middle(world);
-            if (!CanReach(player, made, new Body(x, y, 2 * Shot.Radius, 2 * Shot.Radius), world, now))
+            if (!CanReach(player, made, new Body(x, y, 2 * Shot.Radius, 2 * Shot.Radius), world, now, objects))
                 return HitRefusal.TooFar;
             // A hit of a pull-out is its blow.
             if (made.Blow.Weapon == ItemKind.StreetLamp && made.Blow.Strength >= 2 && !TakeUp(made))

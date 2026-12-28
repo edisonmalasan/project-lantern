@@ -8,6 +8,12 @@ namespace Lantern.Rules
     public enum SourceKind
     {
         Sold,
+        /// <summary>For Claim tickets, on a Night of Lost Things.</summary>
+        Stall,
+        /// <summary>For bringing lost twins together on such a Night.</summary>
+        Pairs,
+        /// <summary>Crumb gives it to you, for Peg.</summary>
+        Quest,
         Made,
         Gather,
         Wild,
@@ -27,6 +33,8 @@ namespace Lantern.Rules
         public readonly SourceKind Kind;
         public readonly ResidentKind Seller;
         public readonly int Coins;
+        /// <summary>For Stall: its price.</summary>
+        public readonly int Tickets;
         /// <summary>For Made: the station, or None if made by hand.</summary>
         public readonly ItemKind Station;
         public readonly ObjectKind Object;
@@ -34,7 +42,7 @@ namespace Lantern.Rules
         public readonly int Boss;
 
         private Source(SourceKind kind, ResidentKind seller = ResidentKind.None, int coins = 0,
-            ItemKind station = ItemKind.None, ObjectKind obj = ObjectKind.None, MobKind mob = MobKind.None, int boss = 0)
+            ItemKind station = ItemKind.None, ObjectKind obj = ObjectKind.None, MobKind mob = MobKind.None, int boss = 0, int tickets = 0)
         {
             Kind = kind;
             Seller = seller;
@@ -43,9 +51,13 @@ namespace Lantern.Rules
             Object = obj;
             Mob = mob;
             Boss = boss;
+            Tickets = tickets;
         }
 
         public static Source Sold(ResidentKind seller, int coins) => new Source(SourceKind.Sold, seller: seller, coins: coins);
+        public static Source Stall(int tickets) => new Source(SourceKind.Stall, tickets: tickets);
+        public static readonly Source Pairs = new Source(SourceKind.Pairs);
+        public static readonly Source Quest = new Source(SourceKind.Quest);
         public static Source Made(ItemKind station) => new Source(SourceKind.Made, station: station);
         public static Source Gather(ObjectKind kind) => new Source(SourceKind.Gather, obj: kind);
         public static readonly Source Wild = new Source(SourceKind.Wild);
@@ -59,11 +71,12 @@ namespace Lantern.Rules
         public static readonly Source PaintPot = new Source(SourceKind.PaintPot);
 
         public bool Equals(Source other) => Kind == other.Kind && Seller == other.Seller && Coins == other.Coins
-            && Station == other.Station && Object == other.Object && Mob == other.Mob && Boss == other.Boss;
+            && Station == other.Station && Object == other.Object && Mob == other.Mob && Boss == other.Boss
+            && Tickets == other.Tickets;
 
         public override bool Equals(object other) => other is Source source && Equals(source);
 
-        public override int GetHashCode() => HashCode.Combine(Kind, Seller, Coins, Station, Object, Mob, Boss);
+        public override int GetHashCode() => HashCode.Combine(Kind, Seller, Coins, Station, Object, Mob, Boss, Tickets);
 
         public static bool operator ==(Source left, Source right) => left.Equals(right);
         public static bool operator !=(Source left, Source right) => !left.Equals(right);
@@ -71,6 +84,7 @@ namespace Lantern.Rules
         public override string ToString() => Kind switch
         {
             SourceKind.Sold => $"Sold({Seller}, {Coins})",
+            SourceKind.Stall => $"Stall({Tickets})",
             SourceKind.Made => $"Made({Station})",
             SourceKind.Gather => $"Gather({Object})",
             SourceKind.MobOften => $"MobOften({Mob})",
@@ -107,6 +121,17 @@ namespace Lantern.Rules
             foreach (Offer offer in Prices.Sold)
                 if (offer.Thing.Kind == kind)
                     Add(Source.Sold(offer.Seller, offer.Coins));
+
+            // 1b. At the stall of the Night.
+            foreach (StallGood good in Stall.Stock)
+                if (good.Kind == kind)
+                    Add(Source.Stall(good.Tickets));
+
+            // 1c. Own lines: what is given for a pair of twins, and what Crumb gives for Peg.
+            if (kind == ItemKind.ClaimTicket)
+                Add(Source.Pairs);
+            if (Item.IsBun(kind))
+                Add(Source.Quest);
 
             // 2. Made by a recipe.
             foreach (Recipe recipe in Recipe.All)
@@ -195,9 +220,12 @@ namespace Lantern.Rules
                 foreach (GulpInside inside in GulpInside.All)
                     if (!inside.Gives.IsNothing && inside.Gives.Thing.Kind == kind)
                         rank = Math.Max(rank, IsOften(inside.Share, 100) ? 2 : 1);
-            // Own lines: no table lists the Hill Ram's acorns (OwnOak) or the pack's third-defeat Thigh Bone (AddPackReward).
+            // Own lines: no table lists the Hill Ram's acorns (OwnOak), the pack's third-defeat Thigh Bone (AddPackReward) or
+            // what a Cross Boot gives once in a Night.
             if (mob == MobKind.HillRam && kind == ItemKind.Acorn)
                 rank = 2;
+            if (mob == MobKind.CrossBoot && kind == MobDrops.CalmedBoot.Item)
+                rank = 1;
             if (mob == MobKind.NobodysTracks && kind == ItemKind.ThighBone)
                 rank = Math.Max(rank, 1);
             return rank;
