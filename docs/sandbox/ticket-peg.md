@@ -66,7 +66,7 @@ As in 2G and 2F. One room for each. `ResidentKind.Peg` = 2 is there already.
 
 ### 4. Talking to Peg
 
-Opening, distances and closing are those of [2I, section 9](ticket-ask-crumb.md#9-opening-and-closing). The greetings are `peg.hello_1` to `peg.hello_4`, never the same twice in a row, and `peg.no_room` at the lamp.
+Opening, distances and closing are those of [2I, section 9](ticket-ask-crumb.md#9-opening-and-closing). The greetings are `peg.hello_1` to `peg.hello_4`, never the same twice in a row, and `peg.no_room` at the lamp. If Peg came to the lamp [their own way](#2-the-way-home), the first talk after it begins with `peg.own_way` instead, once, to whoever talks first. The Host remembers it only while the World is open; it is not saved.
 
 | Peg's list | When |
 |---|---|
