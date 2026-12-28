@@ -1,0 +1,13 @@
+# The two mistakes put right in peg-bun-quest.toml, counted by themselves.
+
+[[break]]
+name = "another player keeps their cold bun when Crumb bakes a new one"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "bag.Put(place, default);\n                        changed = true;"
+new = "changed = true;"
+
+[[break]]
+name = "handing the bun over does not finish the Quest"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "quests.BunDone = true;"
+new = ""
