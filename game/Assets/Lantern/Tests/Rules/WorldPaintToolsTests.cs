@@ -259,5 +259,22 @@ namespace Lantern.Tests.Rules
             if (!isTheHosts)
                 AssertAsTold(pc);
         }
+
+        [Test]
+        public void AButtonMouseBringingAPotIntoABagWithOneFreeSlotOwesToolsAndTellsTheRemotePc()
+        {
+            SavedCharacter almostFull = FullBag(0, new Stack(ItemKind.ButtonMice, 1));
+            almostFull.Bag.Put(12, default);
+            Pc pc = Joined(1, 160.5f, almostFull);
+            CallMice(pc);
+            int id = loose.Add(new Stack(new Thing(ItemKind.PaintPot, colour: 8), 1), OnGround(165));
+            for (double end = now + 5; !loose[id].IsNothing && now < end;)
+                PlayATick();
+            Play(0.5);
+            Assert.AreEqual(1, HostsBag(pc).CountOf(ItemKind.PaintPot));
+            AssertToolCounts(HostsBag(pc), 0, 0, 0);
+            CollectionAssert.AreEquivalent(PaintTools, pc.Character.Owed.Things.Select(s => s.Kind));
+            AssertAsTold(pc);
+        }
     }
 }

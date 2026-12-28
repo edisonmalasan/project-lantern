@@ -95,6 +95,14 @@ old = '''            if (loose.Bring(load.Id, whom.Who.Bag) > 0 && kind == ItemK
 new = '            loose.Bring(load.Id, whom.Who.Bag);'
 
 [[break]]
+name = "a Button Mouse bringing a pot when tools go into Owed never tells the Guest"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = '''            if (loose.Bring(load.Id, whom.Who.Bag) > 0 && kind == ItemKind.PaintPot && GivePaintTools(whom.Who))
+                TellCharacter(whom);'''
+new = '''            if (loose.Bring(load.Id, whom.Who.Bag) > 0 && kind == ItemKind.PaintPot)
+                GivePaintTools(whom.Who);'''
+
+[[break]]
 name = "Crumb buys a painter's tool instead of refusing it"
 file = "game/Assets/Lantern/Rules/Prices.cs"
 old = '''ItemKind.GlassWall,
