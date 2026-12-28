@@ -27,14 +27,14 @@ new = 'if (false)'
 [[break]]
 name = "a shut shop says nothing of why"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
-old = 'ShopWhy = ShopClosed.Chose;'
-new = 'ShopWhy = ShopClosed.None;'
+old = 'Shut(asked.Guest, ShopClosed.Chose);'
+new = 'Shut(asked.Guest, ShopClosed.None);'
 
 [[break]]
 name = "closing does not close"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
-old = 'asked.Guest.ShopIsOpen = false;'
-new = 'asked.Guest.ShopIsOpen = true;'
+old = 'guest.ShopIsOpen = false;'
+new = 'guest.ShopIsOpen = true;'
 
 [[break]]
 name = "closing counts as a press"

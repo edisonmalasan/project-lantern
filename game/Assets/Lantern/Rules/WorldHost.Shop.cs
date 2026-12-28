@@ -84,7 +84,9 @@ namespace Lantern.Rules
 
         private Refusal OpenShop(Asked asked, ResidentKind with)
         {
-            if (!(Counters(with) is Body there) || asked.IsFarFromThere || !asked.There.IsWithin(CounterReach, there.X, there.Y))
+            // The request may have been in reach, but a pull since then can already have shut the shop.
+            if (!(Counters(with) is Body there) || asked.IsFarFromThere || !asked.There.IsWithin(CounterReach, there.X, there.Y)
+                || HasLeftCounter(asked.Guest, there))
                 return Refusal.TooFar;
             if (asked.Guest.Life.HealsAt.HasValue)
                 return Refusal.NotYet;
@@ -122,6 +124,9 @@ namespace Lantern.Rules
                     TellCounter(guest);
         }
 
+        private static bool HasLeftCounter(Guest guest, Body there) =>
+            guest.Seen is Body here && !here.IsWithin(LeaveCounter, there.X, there.Y);
+
         private bool CheckCounter(Guest guest)
         {
             if (guest.KeepSalesUntil is double until && clock > until)
@@ -129,8 +134,8 @@ namespace Lantern.Rules
                 guest.Sold.Rows.Clear();
                 guest.KeepSalesUntil = null;
             }
-            return guest.ShopIsOpen && guest.Seen is Body here && Counters(guest.ShopWith) is Body there
-                && !here.IsWithin(LeaveCounter, there.X, there.Y) && Shut(guest, ShopClosed.Away);
+            return guest.ShopIsOpen && Counters(guest.ShopWith) is Body there
+                && HasLeftCounter(guest, there) && Shut(guest, ShopClosed.Away);
         }
 
         private Refusal CanTrade(Guest guest)

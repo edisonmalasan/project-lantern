@@ -593,6 +593,36 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void CrumbTakesBackTheExactPickAndTheOldOneGoesIntoTheBag()
+        {
+            var pick = new Thing(ItemKind.BellPick, colour: 3);
+            Pc reed = AtCrumb(Customer(0, new Stack(pick, 1)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 1));
+            SoldRow row = reed.Guest.Counter.Rows.Single();
+            Assert.AreEqual(4, row.Coins);
+            Assert.AreEqual(Refusal.None, TakesBack(reed, row));
+            Assert.AreEqual(pick, HostsBag(reed).Worn(Tool.Pick));
+            Assert.AreEqual((0, 1, 0), (Coins(reed), HostsBag(reed).CountOf(ItemKind.ScrapPick), HostsBag(reed).CountOf(ItemKind.BellPick)));
+            AssertAsTold(reed);
+        }
+
+        [Test]
+        public void CrumbAddsToTheMatchingColourAndMakesThatSaleTheNewest()
+        {
+            var red = new Thing(ItemKind.PaintPot, colour: 3);
+            var blue = new Thing(ItemKind.PaintPot, colour: 4);
+            Pc reed = AtCrumb(Customer(0, new Stack(red, 2), new Stack(blue, 1)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 1));
+            int first = reed.Guest.Counter.Rows.Single().Number;
+            Assert.AreEqual(Refusal.None, Sells(reed, 11, 1));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 1));
+            var rows = reed.Guest.Counter.Rows;
+            Assert.AreEqual(2, rows.Count);
+            Assert.AreEqual((first, new Stack(red, 2), 6), (rows[0].Number, rows[0].Things, rows[0].Coins));
+            Assert.AreEqual(new Stack(blue, 1), rows[1].Things);
+        }
+
+        [Test]
         public void CrumbKeepsTheRowWhenTheCoinsHaveBeenSpent()
         {
             Pc reed = AtCrumb(Customer(0, new Stack(ItemKind.Button, 12)));
@@ -682,6 +712,25 @@ namespace Lantern.Tests.Rules
             Pc back = AtCrumb(new SavedCharacter(reed.Character.Id, "Reed", Bag.ToStartWith()));
             Assert.IsEmpty(back.Guest.Counter.Rows);
             Assert.AreEqual((36, 0), (Coins(back), HostsBag(back).CountOf(ItemKind.Button)));
+            AssertAsTold(back);
+        }
+
+        [Test]
+        public void CrumbKeepsTheTradeWhenTheTakeBackReplyIsLostOnLeaving()
+        {
+            Pc reed = AtCrumb(Customer(0, new Stack(ItemKind.Button, 12)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 12));
+            SoldRow row = reed.Guest.Counter.Rows.Single();
+            reed.ToGuest.StandStillUntil(now + 2);
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeBack(row, reed.Body));
+            Play(0.3);
+            Assert.AreEqual((0, 36), (Coins(reed), reed.Character.Coins));
+            Leave(reed);
+            // Their file still has the coins from the sale. The Host kept the newer visit.
+            Pc back = AtCrumb(new SavedCharacter(reed.Character.Id, "Reed", Bag.ToStartWith()) { Coins = 36 });
+            Assert.AreEqual(Refusal.Changed, TakesBack(back, row));
+            Assert.AreEqual((0, 12), (Coins(back), HostsBag(back).CountOf(ItemKind.Button)));
+            Assert.IsEmpty(back.Guest.Counter.Rows);
             AssertAsTold(back);
         }
 
