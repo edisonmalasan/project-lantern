@@ -1,6 +1,6 @@
 # What the Whitewood and Singing Dunes need as paintings
 
-By the Art Director, 2026-12-28, for [#81](https://github.com/edisonmalasan/project-lantern/issues/81) and Step-2 side lands, under [decision 74](../decisions.md) and [style.md](style.md). Structure follows [painted-meadow.md](painted-meadow.md) and [painted.md](painted.md). **Design brief only: no painting has started and nothing here has run in Unity.**
+By the Art Director, 2026-12-28, for [#81](https://github.com/edisonmalasan/project-lantern/issues/81) and Step-2 side lands, under [decision 74](../decisions.md) and [style.md](style.md). Structure follows [painted-meadow.md](painted-meadow.md) and [painted.md](painted.md). [Ground pictures and measurements](#6-the-ground-at-game-size) are ready for art review. Nothing here has run in Unity.
 
 **Sources:** [lands-look.md](../sandbox/lands-look.md) (mood, landmarks and daylight multipliers), [lands-table.md](../sandbox/lands-table.md#what-grows-in-the-whitewood-and-the-singing-dunes-exactly) (exact plants, cactus prick box and `#81` birch ruling), [creatures-whitewood.md](../sandbox/creatures-whitewood.md#frost-gulp), [creatures-dunes.md](../sandbox/creatures-dunes.md#sand-gulp), `game/Assets/Lantern/Rules/BlockType.cs`, `WallType.cs`, `ObjectType.cs`, and [plain-blocks.json](plain-blocks.json).
 
@@ -166,3 +166,29 @@ Parts separated by `>= 50 px`, facing right, at 160 px/Block final export (`crea
 1. **Both lands verified at game size (`77 px/Block`) by day and by night**, with Wick, Reed, Tallow, Glim, a lamp, a hook, the Tether and the land's Gulp — plus greyscale and black-silhouette checks confirming Whitewood vs Singing Dunes vs Long Meadow read apart at one glance without colour.
 2. **Danger-colour sweeps:** every non-warning pixel (`alpha >= 0.5`) clears **8** in OKLab × 100 across source, 66-level daylight + warm lamplight, and 132-level Bright/Dim World lighting; `FrostGulp` and `SandGulp` underside Slam warnings follow [painted.md](painted.md#tint-the-part-keep-the-ink) with zero spill.
 3. **Whitewood & Dunes specific checks:** bare `Ice` gleams unmistakably beside `Snow` in colour and greyscale; `Sand` (falls), `PackedSand` (holds) and `Sandstone` (Firm) keep their stepped value gaps at 1/3 light; `Fir` is Whitewood's only cuttable tree; `Cactus` reads 1 × 3 with calm dark-ink spines (never warning-coloured).
+
+## 6. The ground at game size
+
+The pictures compare the fillings with the finished Meadow earth and turf, all four Lantern Spirits, a lamp, a hook and a Tether. They show Bright, Dim with a lamp, one third light in greyscale and the walking edge alone. The edge, depth shade and gleam belong to the scene. Each cut is only a repeating surface, 1160 × 1160 px across 16 × 16 Blocks, 72.5 px per unit, fixed to the World. The Gulp comparison waits for the Mob paintings.
+
+### Whitewood
+
+[![Snow over frozen soil, bare ice and Meadow turf, 77 px per Block](pictures/whitewood-ground.png)](pictures/whitewood-ground.png)
+
+[![Each Whitewood cut repeated three times across and down](pictures/whitewood-repeat.png)](pictures/whitewood-repeat.png)
+
+All three used the [first painting](whitewood-words.txt). Snow tops out at L 87.61. Its hollows stay pale above the branching frost in the soil. Two tiny sleepers lie deep in the ice. The straight bare lip and diagonal gleam still read beside snow in grey.
+
+| Painting | Cut | Mean L | Full | ⅓ | Lamp | 66 | 132 | Wrap x / y |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [W1 Snow](whitewood-snow.png) | [Snow](art/whitewood-cuts/snow-cuts.png) | 86.59 | 15.98 | 20.87 | 18.19 | 14.76 | 14.34 | 0.031 / 0.047 |
+| [W2 Frozen soil](whitewood-frozen-soil.png) | [Frozen soil](art/whitewood-cuts/frozen-soil-cuts.png) | 49.86 | 18.21 | 30.56 | 20.02 | 16.09 | 17.10 | 0.108 / 0.154 |
+| [W3 Ice](whitewood-ice.png) | [Ice](art/whitewood-cuts/ice-cuts.png) | 61.62 | 15.19 | 19.23 | 17.34 | 14.97 | 14.01 | 0.131 / 0.237 |
+
+### Reading the measurements
+
+Run `node docs/design-system/tools/side-ground.mjs whitewood` to check the exported files. Append `make` to recut the original paintings and rebuild the pictures, or `view` for the pictures alone. [The cutter](tools/side-ground.mjs) keeps the full painted period, distributes the colour difference over eight samples at each end and centres the field on its swatch. [The comparison](tools/side-ground-view.mjs) uses unmirrored repeats reduced fivefold for the contact sheet.
+
+The five light columns give the closest pixel to any of the four dangers in OKLab × 100. The minimum allowed is 8. Full is the exported colour. The next two use a third of linear light and the warm lamp. The last two test the 66 daylight and lamp combinations and the 132 Bright and Dim combinations from [the World lighting rule](../sandbox/look.md) with the land colours above.
+
+Wrap gives the mean absolute change in L across each join. The check compares it with neighbouring pixels inside the picture. It also checks one pixel in from each end. In the first test a dark hairline ran through the ice because resizing counted clear space outside the painting. Correcting that coverage before joining the edges removed the line.
