@@ -33,7 +33,7 @@ namespace Lantern.Tests.Rules
             harbour.Bosses.IsBeaten(Hush.Number);
         }
 
-        private Pc Wick(float x = 160.5f) => JoinedHere(9, x, NewCharacter("Wick"));
+        private Pc HostsOwn(float x = 160.5f) => JoinedHere(9, x, NewCharacter("Wick"));
 
         private void Goes(Pc pc, float x, float y = Ground + 0.4f)
         {
@@ -70,7 +70,7 @@ namespace Lantern.Tests.Rules
                 harbour.Bosses.IsBeaten(Hush.Number);
             if (isUncleBeaten)
                 harbour.Bosses.IsBeaten(Uncle.Number);
-            Tells(Wick(), line, isRumoured ? OfUncle : None);
+            Tells(HostsOwn(), line, isRumoured ? OfUncle : None);
         }
 
         [Test]
@@ -78,7 +78,7 @@ namespace Lantern.Tests.Rules
         {
             AllPlacesAreThere();
             AForgeStands(ItemKind.Workbench);
-            Pc wick = Wick();
+            Pc wick = HostsOwn();
             Tells(wick, AdviceLine.Room);
             CrumbHasARoom();
             Play(1.1);
@@ -91,7 +91,7 @@ namespace Lantern.Tests.Rules
             AllPlacesAreThere();
             CrumbHasARoom();
             AForgeStands(ItemKind.Forge3);
-            Tells(Wick(), AdviceLine.OldHush, OfUncle);
+            Tells(HostsOwn(), AdviceLine.OldHush, OfUncle);
         }
 
         [Test]
@@ -101,7 +101,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, harbour.Rooms.Assign(ResidentKind.Peg, OnGround(170), 172));
             AtTheLamp();
             AllPlacesAreThere();
-            Pc wick = Wick();
+            Pc wick = HostsOwn();
             Play(3);
             Assert.AreEqual((ResidentAct.Waiting, (Spot?)null), (Walker.Act, harbour.Rooms.HomeOf(ResidentKind.Crumb)));
             Tells(wick, AdviceLine.Room);
@@ -112,7 +112,7 @@ namespace Lantern.Tests.Rules
         {
             AllPlacesAreThere();
             CrumbHasARoom();
-            Pc wick = Wick();
+            Pc wick = HostsOwn();
             Becomes(OnGround(174, 1), default);
             Play(2);
             Assert.IsFalse(Card(170).IsRoom, "it is no room any more");
@@ -125,7 +125,7 @@ namespace Lantern.Tests.Rules
             AllPlacesAreThere();
             CrumbHasARoom();
             AForgeStands();
-            Pc wick = Wick();
+            Pc wick = HostsOwn();
             Tells(wick, AdviceLine.OldHush, OfUncle);
             TakeAway(ForgeX);
             Play(1.1);
@@ -137,7 +137,7 @@ namespace Lantern.Tests.Rules
         {
             AllPlacesAreThere();
             AForgeStands();
-            Pc wick = Wick();
+            Pc wick = HostsOwn();
             Tells(wick, AdviceLine.Room, OfUncle);
             harbour.Bosses.IsBeaten(Uncle.Number);
             Play(1.1);
@@ -154,7 +154,7 @@ namespace Lantern.Tests.Rules
         {
             CrumbHasARoom();
             AForgeStands();
-            Pc wick = Wick();
+            Pc wick = HostsOwn();
             void With(AdvicePlaces places, AdviceLine line, params Rumour[] rumours)
             {
                 host.AdvicePlaces = places;
@@ -179,7 +179,7 @@ namespace Lantern.Tests.Rules
         public void AdviceHasBothPlacesFoundLongBeforeCrumbSpokeOfThem()
         {
             AllPlacesAreThere();
-            Pc wick = Wick();
+            Pc wick = HostsOwn();
             Goes(wick, 220.5f);
             Play(0.1);
             Goes(wick, 160.5f);
@@ -198,7 +198,7 @@ namespace Lantern.Tests.Rules
         {
             AllPlacesAreThere();
             OldHushIsBeaten();
-            Pc wick = Wick();
+            Pc wick = HostsOwn();
             Goes(wick, 270.5f);
             Play(1.1);
             Tells(wick, AdviceLine.RingingWood, OfUncle);
@@ -217,7 +217,7 @@ namespace Lantern.Tests.Rules
         public void AdviceTakesAPlaceForFoundByTheMiddleOfWhoeverIsInIt(float x, float y, bool isFound)
         {
             AllPlacesAreThere();
-            Pc wick = Wick();
+            Pc wick = HostsOwn();
             Play(0.1);
             Goes(wick, x, y);
             Play(0.04);
@@ -232,7 +232,7 @@ namespace Lantern.Tests.Rules
         {
             AllPlacesAreThere();
             OldHushIsBeaten();
-            Pc reed = Joined(1), wick = Wick(162.5f);
+            Pc reed = Joined(1), wick = HostsOwn(162.5f);
             host.Hurt(1, 100, HurtFrom.Mob);
             Play(0.5);
             Assert.AreEqual(LifeState.Ghost, host.LifeOf(1).Value.State);
@@ -250,14 +250,14 @@ namespace Lantern.Tests.Rules
         {
             AllPlacesAreThere();
             OldHushIsBeaten();
-            Pc wick = Wick();
+            Pc wick = HostsOwn();
             Goes(wick, 220.5f);
             Play(0.1);
             pcs.Clear();
             host.Disconnect(wick.Player);
             Reopen();
             AllPlacesAreThere();
-            Tells(Wick(), AdviceLine.Sandglass, OfUncle);
+            Tells(HostsOwn(), AdviceLine.Sandglass, OfUncle);
         }
 
         // ---- Saying it
@@ -310,7 +310,7 @@ namespace Lantern.Tests.Rules
         {
             AllPlacesAreThere();
             CrumbHasARoom();
-            var all = new List<Pc> { Wick(162.5f), Joined(1), Joined(2, 158.5f, NewCharacter("Fern"), seed: 2) };
+            var all = new List<Pc> { HostsOwn(162.5f), Joined(1), Joined(2, 158.5f, NewCharacter("Fern"), seed: 2) };
             AForgeStands();
             Play(2);
             foreach (Pc pc in all)
