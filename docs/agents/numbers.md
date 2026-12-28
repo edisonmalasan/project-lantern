@@ -15,8 +15,8 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `MobAct` | `MobsThere.cs` | 25 (`Along`) | 26–27 (reserved for Postman 2T) | **28** |
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | — | **10** |
-| `HurtOf` | `Life.cs` | 6 (`Trap`) | — | **7** |
-| `Messages.Version` | `Messages.cs` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident`) | — | **57** |
+| `HurtOf` | `Life.cs` | 6 (`Trap`) | 7 (`Cactus`, #81) | **8** |
+| `Messages.Version` | `Messages.cs` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident`) | 57 (`feat/cactus-pricks`, #81), 58 (#93 slice 6) | **59** |
 | `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | — | **16** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
@@ -25,7 +25,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 
 | Format | Current (`next-playtest`) | Open branches / history |
 |---|---|---|
-| `Messages.Version` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident` 136) | None waiting. Bump by 1 on every merge that changes a message |
+| `Messages.Version` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident` 136) | 57 `feat/cactus-pricks` (#81), 58 Fetch and Sit (#93 slice 6). Bump by 1 on every merge that changes a message |
 | `SaveFile.Version` (World & character) | **15** (`TrapVersion`) | 9 face, 10 rooms, 11 Crumb (`ResidentVersion`), 12 personal chests (`PersonalVersion`), 13 paint (`PaintVersion`), 14 shop (`ShopVersion`), 15 traps (`TrapVersion`) |
 | `PackedChunk.Version` | **2** | 1 base 6-row Chunk, 2 adds Block & wall paint, **3** reserved for liquids |
 | `Saves.KnownKinds` | **5** | Shared across all new kinds since the last game with players (`WithHammers = 5` in `SaveFile.cs`) |
@@ -116,6 +116,6 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 |---|---|---|---|
 | `Refusal` (`Refusal.cs`) | 0–26 | Merged | `None` (0)..`WallThere` (21), `NoLight` (22), `ShopShut` (23), `TooFewCoins` (24), `SoldOut` (25), `NotForSale` (26) |
 | `ThreadTo` (`ThreadEnd.cs`) | 0–9 | Merged | `Nothing` (0), `Block`, `Object`, `Player`, `Mob`, `Lamp`, `BossPart`, `LooseEnd` (7), `CamelHead` (8), `Helper` (9) |
-| `HurtOf` (`Life.cs`) | 1–6 | Merged | `Mob` (1), `Boss` (2), `Bee` (3), `Host` (4), `Ball` (5), `Trap` (6) |
+| `HurtOf` (`Life.cs`) | 1–6 | Merged | `Mob` (1), `Boss` (2), `Bee` (3), `Host` (4), `Ball` (5), `Trap` (6); **7** `Cactus` reserved for `feat/cactus-pricks` (#81) |
 | `SpiritMove` (`SpiritMotion.cs`) | 14 + 6 planned | Ready in data | Keep the 14 existing numbers unchanged; the 6 dig-and-place moves sit in `mask-motion-next.json` (`dbcf2185`), added to C# after `Hurt` and before `Gap` |
 | `NobodyPart` (`NobodyAttacks.cs`, inside his Boss Parts only) | 1–14 | 1–2 merged, 3–14 for `feat/nobody-furnish` (`#93` slice 5) | `Door` (1), `Set` (2); light, table, chair: glowing 3–5, counted 6–8, tipped 9–11, tipped with the turn 12–14. **15** and up for slice 6 |

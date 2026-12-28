@@ -8,7 +8,7 @@ Kept by the **Assistant Producer** with [roster.md](roster.md). Holds the next t
 - **Branch & base:** `feat/shop-live-crumb` from `origin/next-playtest` (after `feat/shop-take-back` merges).
 - **Sources:** [ticket-shop.md](../sandbox/ticket-shop.md) (§7 "Who decides", "Slice 5: live Crumb"), [night-stall.md](../sandbox/night-stall.md), `game/Assets/Lantern/Rules/Shops.cs`, `Residents.cs`, [numbers.md](numbers.md).
 - **Build:** tests first, then connect `Shop` to the live Crumb `Resident` (open, buy, sell, swap and take back check Crumb's actual room or night-stall position and live presence; return `TooFar` / `ShopShut` if Crumb walked away, was sent home, or night stall closed; close open counters cleanly when Crumb moves out of reach). Cover Host's own player, Guest, reload and simultaneous move/trade. Add planted mistakes to `shop.toml`.
-- **Numbers:** reuse existing shop and Resident numbers (`Shop = 57`, `Counter = 135`, `Resident = 136`); if any new message, refusal or version number is needed, **ask the Producer** (next free `Messages.Version` is **57**).
+- **Numbers:** reuse existing shop and Resident numbers (`Shop = 57`, `Counter = 135`, `Resident = 136`); if any new message, refusal or version number is needed, **ask the Producer** (next free `Messages.Version` is **59**).
 - **Do not do:** no dish of the day (slice 6, step 4), no Unity/screen code, no changes to `feat/unity-world`.
 - **Reviewed by:** Producer (while Lead & QA are paused).
 - **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, run id and open items), then end your turn.
@@ -19,7 +19,7 @@ Kept by the **Assistant Producer** with [roster.md](roster.md). Holds the next t
 - **Branch & base:** `feat/nobody-fetch-sit` from `origin/next-playtest` (after `feat/nobody-furnish` merges).
 - **Sources:** [ticket-nobody-home.md](../sandbox/ticket-nobody-home.md) (§6 "Fetch and the chair", "Host, Guests and saves"), [crooked-house.md](../sandbox/crooked-house.md#when-the-door-shuts), [numbers.md](numbers.md).
 - **Build:** tests first, then implement Nobody Home's Fetch cycle and chair `Sit` action (Host-authoritative seat claim, Guest `Sit` request, simultaneous two-player Sit race, knock-off on hit/Gust/leave, Boss Part updates and save/load safety). Add all §6 planted mistakes to the Nobody Home list.
-- **Numbers:** use reserved request **`Sit = 63`** and `NobodyPart` **15+** ([numbers.md](numbers.md)); **ask the Producer** for the `Messages.Version` bump (next free is **57**, after `feat/crumb-return` `56`).
+- **Numbers:** use reserved request **`Sit = 63`** and `NobodyPart` **15+** ([numbers.md](numbers.md)); `Messages.Version` **58** (57 belongs to `feat/cactus-pricks`).
 - **Do not do:** no house conversion / House furniture / Latchkey (slices 7–8), no Unity/screen code.
 - **Reviewed by:** Producer.
 - **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, run id and open items), then end your turn.
@@ -50,7 +50,7 @@ Kept by the **Assistant Producer** with [roster.md](roster.md). Holds the next t
 
 - **Priority:** Sound Composer Next 1 upon returning `2026-12-30, 03:00` — turns already-approved file 7 (`7-traps.wav`, Game Director PASS) into game-ready clips for merged `3C.1–2` & `3F.1` (~25 min). **Second helper:** **No (0 extra helpers).**
 - **Branch & base:** `sound/step-3-traps-clips` from `origin/next-playtest` (`[skip ci]`).
-- **Sources:** [sounds/first-world.md](../sounds/first-world.md) (format & JSON schema), [sound-direction.md](../sound-direction.md#L530-L559) (file 7 PASS & rule-1 6 dB trap-act dip proof), `tools/compose_world_sounds.py`, `docs/sounds/first-world.json`.
+- **Sources:** [sounds/first-world.md](../sounds/first-world.md) (format & JSON schema), [sound-direction.md](../sound-direction.md) (file 7 PASS & rule-1 6 dB trap-act dip proof), `tools/compose_world_sounds.py`, `docs/sounds/first-world.json`.
 - **Build:** cut all 20 approved file-7 sounds (`pin-organ-*`, `trip-thread-touched`, `spring-plate-*`, `hour-weight-*`, `steam-valve-*`, `popper-mine-*`, `forge-grows`, `iron-bar-done`) into game-level mono 16-bit 22,050 Hz `.wav` clips in `docs/sounds/step-3-traps/` with a machine-checked `docs/sounds/step-3-traps.json` & `docs/sounds/step-3-traps.md`. Also run the `warnings_over` 6 dB trap-act dip proof over Bell music requested at `sound-direction.md:555` and record the measured numbers.
 - **Do not do:** do not copy into `game/Assets/Lantern/Resources/Audio/` before the user listens; do not exceed Git LFS/listening budget; no C# edits.
 - **Reviewed by:** Producer (or Game Director once resumed).
