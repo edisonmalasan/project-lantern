@@ -1,0 +1,331 @@
+# Crumble before the Turning Point (3f.1). CrumbleSpreadTests uses fixed World seeds.
+
+[[break]]
+name = "a negative saved tick is accepted"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "if (ticks < 0)"
+new = "if (ticks < -1)"
+
+[[break]]
+name = "a negative saved remainder is accepted"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "remainder >= 0"
+new = "remainder >= -1"
+
+[[break]]
+name = "a whole tick fits in the saved remainder"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "remainder < Seconds"
+new = "remainder <= Seconds"
+
+[[break]]
+name = "the saved seed is lost"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "this.seed = seed;"
+new = "this.seed = 0;"
+
+[[break]]
+name = "the tick number starts over on reload"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "Ticks = ticks;"
+new = "Ticks = 0;"
+
+[[break]]
+name = "the part of the tick already played is lost"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "Remainder = remainder;"
+new = "Remainder = 0;"
+
+[[break]]
+name = "negative time is allowed"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "seconds >= 0"
+new = "seconds >= -1"
+
+[[break]]
+name = "infinite play time is allowed"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "seconds >= 0 && double.IsFinite(seconds)"
+new = "seconds >= 0"
+
+[[break]]
+name = "spread a second early"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "Seconds = 30"
+new = "Seconds = 29"
+
+[[break]]
+name = "each call begins a new clock"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "double elapsed = Remainder + seconds;"
+new = "double elapsed = seconds;"
+
+[[break]]
+name = "there is no carry between short steps"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "Remainder = elapsed;"
+new = "Remainder = 0;"
+
+[[break]]
+name = "forget the fraction after a tick"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "elapsed - (double)count * Seconds"
+new = "0.0"
+
+[[break]]
+name = "only the first tick in a long step runs"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "while (Ticks < until)"
+new = "if (Ticks < until)"
+
+[[break]]
+name = "every tick repeats the first tick's draws"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "step: ++Ticks"
+new = "step: Math.Min(++Ticks, 1)"
+
+[[break]]
+name = "the odds are one in thirty-nine"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "Odds = 40"
+new = "Odds = 39"
+
+[[break]]
+name = "success on two faces of forty"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "!chance.OneIn(Odds)"
+new = "chance.Range(1, Odds) > 2"
+
+[[break]]
+name = "roll for healthy ground too"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "source.Sickness != Sickness.Crumble"
+new = "source.Sickness != Sickness.Crumble && source.Sickness != Sickness.None"
+
+[[break]]
+name = "Hush and Hurry can spread Crumble"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "source.Sickness != Sickness.Crumble"
+new = "source.Sickness == Sickness.None"
+
+[[break]]
+name = "any marked thing can spread"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = " || !IsGround(source)"
+new = ""
+
+[[break]]
+name = "even an empty spot gets a roll before the source"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "source.Sickness != Sickness.Crumble || !IsGround(source) || !chance.OneIn(Odds)"
+new = "!chance.OneIn(Odds) || source.Sickness != Sickness.Crumble || !IsGround(source)"
+
+[[break]]
+name = "the last row is missed"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "y < world.Height"
+new = "y < world.Height - 1"
+
+[[break]]
+name = "the far right column is missed"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "x < world.Width"
+new = "x < world.Width - 1"
+
+[[break]]
+name = "start with the top row"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "int y = 0; y < world.Height; y++"
+new = "int y = world.Height - 1; y >= 0; y--"
+
+[[break]]
+name = "roll from right to left"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "int x = 0; x < world.Width; x++"
+new = "int x = world.Width - 1; x >= 0; x--"
+
+[[break]]
+name = "a trench two wide stops it"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "Reach = 3"
+new = "Reach = 2"
+
+[[break]]
+name = "three layers of placed stone do not stop it"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "Reach = 3"
+new = "Reach = 4"
+
+[[break]]
+name = "a far diagonal corner cannot be reached"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "choices.Add(at);"
+new = "if (Math.Abs(column - x) + Math.Abs(row - y) <= Reach) choices.Add(at);"
+
+[[break]]
+name = "one fewer row above"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "row <= y + Reach"
+new = "row < y + Reach"
+
+[[break]]
+name = "one fewer column to the left"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "column = x - Reach"
+new = "column = x - Reach + 1"
+
+[[break]]
+name = "the previous winner's choices stay in the draw"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "choices.Clear();"
+new = ""
+
+[[break]]
+name = "a different sickness can be replaced"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "block.Sickness == Sickness.None"
+new = "block.Sickness != Sickness.Crumble"
+
+[[break]]
+name = "already sick stone may take the only choice"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "block.Sickness == Sickness.None && "
+new = ""
+
+[[break]]
+name = "a second source can claim the first choice again"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = " && !claimed.Contains(at)"
+new = ""
+
+[[break]]
+name = "a Base has no protection"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "!inBase(at) && "
+new = ""
+
+[[break]]
+name = "a lamp has no protection"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = " && !NearLamp(at, lamps)"
+new = ""
+
+[[break]]
+name = "the light must cover the source instead"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "!NearLamp(at, lamps)"
+new = "!NearLamp(new Spot(x, y), lamps)"
+
+[[break]]
+name = "a lit lamp must be strictly nearer than twelve"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "<= LampRadius * LampRadius"
+new = "< LampRadius * LampRadius"
+
+[[break]]
+name = "the light reaches thirteen"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "LampRadius = 12"
+new = "LampRadius = 13"
+
+[[break]]
+name = "measure across only"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "dx * dx + dy * dy"
+new = "dx * dx"
+
+[[break]]
+name = "a lamp protects a square"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "dx * dx + dy * dy"
+new = "Math.Max(dx * dx, dy * dy)"
+
+[[break]]
+name = "measure from the left of the Spot"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "at.X + 0.5f - lamp.X"
+new = "at.X - lamp.X"
+
+[[break]]
+name = "measure from the bottom of the Spot"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "at.Y + 0.5f - lamp.Y"
+new = "at.Y - lamp.Y"
+
+[[break]]
+name = "check only the first lamp"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "foreach (Warm lamp in lamps)"
+new = "foreach (Warm lamp in lamps.Take(1))"
+
+[[break]]
+name = "a placed Block of a natural kind can turn"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "!block.IsPlaced && "
+new = ""
+
+[[break]]
+name = "even house timber can turn"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = " && BlockType.Of(block.Kind).IsNatural"
+new = ""
+
+[[break]]
+name = "even a stone Platform can turn"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "block.IsSolid && "
+new = ""
+
+[[break]]
+name = "an isolated win takes a draw anyway"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "if (choices.Count == 0)\n                        continue;"
+new = "if (choices.Count == 0) { chance.Next(); continue; }"
+
+[[break]]
+name = "only the first choice is possible"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "chance.Range(0, choices.Count - 1)"
+new = "0"
+
+[[break]]
+name = "the last choice is missing"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "chance.Range(0, choices.Count - 1)"
+new = "chance.Range(0, Math.Max(0, choices.Count - 2))"
+
+[[break]]
+name = "a mark can spread again on the same tick"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "claimed.Add(turn);"
+new = "claimed.Add(turn); world[turn] = world[turn].Turned(Sickness.Crumble);"
+
+[[break]]
+name = "the turn puts plain stone where a slope stood"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "world[at].Turned(Sickness.Crumble)"
+new = "new Block(BlockKind.Stone).Turned(Sickness.Crumble)"
+
+[[break]]
+name = "the wrong evil spreads"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "world[at].Turned(Sickness.Crumble)"
+new = "world[at].Turned(Sickness.Hurry)"
+
+[[break]]
+name = "short Host steps miss the boundary"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "(elapsed + 1e-9) / Seconds"
+new = "elapsed / Seconds"
+
+[[break]]
+name = "roundoff becomes a negative saved remainder"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "Math.Max(0, elapsed - (double)count * Seconds)"
+new = "elapsed - (double)count * Seconds"
+
+[[break]]
+name = "opening a World can spread without any play"
+file = "game/Assets/Lantern/Rules/CrumbleSpread.cs"
+old = "if (seconds == 0)\n                return Array.Empty<Spot>();"
+new = ""

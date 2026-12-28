@@ -35,20 +35,23 @@ namespace Lantern.Rules
         {
             if (!(seconds >= 0 && double.IsFinite(seconds)))
                 throw new ArgumentOutOfRangeException(nameof(seconds));
+            if (seconds == 0)
+                return Array.Empty<Spot>();
             double elapsed = Remainder + seconds;
-            if (elapsed < Seconds)
+            // 1,500 Host steps of 0.02 s can add up to just under thirty.
+            int count = checked((int)((elapsed + 1e-9) / Seconds));
+            if (count == 0)
             {
                 Remainder = elapsed;
                 return Array.Empty<Spot>();
             }
 
-            int count = checked((int)(elapsed / Seconds));
             int until = checked(Ticks + count);
             Warm[] lamps = litLamps.ToArray();
             var changes = new List<Spot>();
             while (Ticks < until)
                 Spread(world, inBase, lamps, new Chance(seed, step: ++Ticks), changes);
-            Remainder = elapsed - (double)count * Seconds;
+            Remainder = Math.Max(0, elapsed - (double)count * Seconds);
             return changes;
         }
 
