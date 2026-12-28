@@ -195,6 +195,47 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ObjectKind.Chair, objects[At(11, 0)].Kind);
         }
 
+        [Test]
+        public void NobodyWonKeepsTheWholeHouseUntilTheLastPlayerClearsTheLintel()
+        {
+            Pc reed = ByHisStove();
+            Pc wick = JoinedHere(2, house.Whole.X + 3, With(new Stack(ItemKind.Brick, 9)));
+            Stand(wick, 3);
+            WaitForTheOpenStoveAfterASlam(reed);
+            host.SetBoss(Home.With(1, 0));
+            int news = 0;
+            reed.Guest.HomeIsYours += () => news++;
+            Hit(reed, Swing(reed), Stove);
+            Stand(wick, 1.5f, 2);
+            Fight(1);
+            Assert.AreEqual(1, Home.PartHealth);
+            AssertShut(0, false);
+            AssertShut(1, false);
+            foreach (int x in new[] { 0, 2 })
+            {
+                wick.Guest.Place(10, At(x, 0), BlockShape.Full, wick.Body, Nobody);
+                Assert.AreEqual(BlockKind.None, truth[At(x, 0)].Kind);
+            }
+            Assert.AreEqual(0, news);
+            Stand(wick, 5);
+            Fight(1);
+            CheckWonRoom();
+            Assert.AreEqual(1, news);
+        }
+
+        [Test]
+        public void NobodyWonTheTableHasFirstChoiceThenTheLampThenTheChair()
+        {
+            PendingHome();
+            Furniture(ItemKind.Workbench, 8);
+            Furniture(ItemKind.Workbench, 10);
+            Play(1);
+            CheckWonRoom();
+            Assert.AreEqual(ObjectKind.Table, objects[At(3, 0)].Kind);
+            Assert.AreEqual(ObjectKind.Lamp, objects[At(5, 0)].Kind);
+            Assert.AreEqual(ObjectKind.Chair, objects[At(6, 0)].Kind);
+        }
+
         private void CheckWonRoom()
         {
             Assert.AreEqual((BossPhase.Beaten, 0), (Home.Phase, Home.PartHealth));

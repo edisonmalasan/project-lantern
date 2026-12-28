@@ -435,7 +435,7 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 
 ### Nobody Home
 
-`docs/sandbox/ticket-nobody-home.md`, boss 3 (#93). Slices 2L-1 through 2L-6 in `Lantern/Rules` cover the house, shutters, stove, Slam, Gust, Cough, furnishing, Fetch and Sit. The game does not use it yet.
+`docs/sandbox/ticket-nobody-home.md`, boss 3 (#93). Slices 2L-1 through 2L-7 in `Lantern/Rules` cover the house, shutters, stove, Slam, Gust, Cough, furnishing, Fetch, Sit and the won house. The game does not use it yet.
 
 - The Host drives him by itself (`WorldHost.NobodyHome.cs`): nobody calls `SetBoss` for him. `NobodyHouse.Find` knows the house by the two hooks and the frame in the saved Plan.
 - Each PC moves only its own player, with `new NobodyHouse(state.Place)`: `OutOfTheDoorway` in every step, `LetIn` with the way they walk and whether they stand (both want the World and objects, a Guest also `ArrivedChunks.IsUnknown`; null: stay, and ask again). Also for the picture: `ShowsHomeIn`, `View`, `Smokes` and `IsLit`. All its moves are still to be wired up.
@@ -446,7 +446,8 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 - **Fetch** gives one or two pairs in `Details`, each a `NobodyPart` kind and a left column relative to the house. A landed prop's part gives its lower left corner in the World. It is two Blocks wide and high. Leave the glowing or tipped prop out of weapon targets. Hitting another prop opens the stove and tilts the room for three seconds. A thread can hold the stove open two more.
 - **Sit** uses `WorldGuest.CanSit` for the prompt and `Sit` for the request. Give both the seat's lowest left Spot, zero for a chair or the live bench part number, and the player's body. `IsSitting` ends on movement, jumping, damage or the end of the order. The two seconds of Calm continue if the sitter stands up early. The Calm and Spent parts carry the seat Spot and `Sitter` for the rest of this fight, including for Guests who join later.
 - Keep one `NobodySigns` per PC. Each picture call `Read` with `WorldGuest.PartsOf(NobodyHome.Number)` and the time in seconds. Once `Visible`, show all three bar signs and fill the ones named by `Light`, `Table` and `Chair`. While `Glowing` has a value, use `Glow` for its fill and light `Left` to `Right` at `Floor`. A furnishing part gives the middle of the lower edge. A tipped thing with the turn has its own kind until the Gust ends. The Host alone counts the ten seconds and awards the share.
-- A win so far only leaves him beaten and saved: the shutters open, nothing is given, and `IsStillToLeave` stays true for slice 7.
+- On a win the shutters go back and the Host reserves the whole house until the ground, doors and lintels are clear. Draw `NobodyHouse.Outline(state)` while it has a value. Show `home.wait` only when `house.ShowsWait(state, own)`. Each PC hears `WorldGuest.HomeIsYours` once on completion for `home.yours`. Joining a finished house is silent.
+- `WorldSession` queues saves on `WorldHost.HouseChanged` for the win and the completed room. A pending win resumes on opening. A finished one keeps later edits. The prize comes in slice 8.
 
 ### Find each other
 

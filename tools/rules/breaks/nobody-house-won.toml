@@ -1,0 +1,235 @@
+# Nobody Home, #93 slice 7. Pending and finished houses.
+
+[[break]]
+name = "forget the outline on reopening"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = "pending ? 1 : 0"
+new = "0"
+
+[[break]]
+name = "allow building before conversion on reopening"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = "if (pending)\n                BossKeeps"
+new = "if (!pending)\n                BossKeeps"
+
+[[break]]
+name = "stamp again over later edits"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = "if (lasting.IsStillToLeave(NobodyHome.Number))"
+new = "if (lasting.WasBeaten(NobodyHome.Number))"
+
+[[break]]
+name = "do not reserve the house on a live win"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "BossKeeps(NobodyHome.Number, home.Whole);"
+new = "BossKeeps(NobodyHome.Number);"
+
+[[break]]
+name = "skip the pending step"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "now.With(0, 1).In(BossPhase.Beaten"
+new = "now.With(0, 0).In(BossPhase.Beaten"
+
+[[break]]
+name = "let the win wait for the next autosave"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "HouseChanged?.Invoke();"
+new = ""
+
+[[break]]
+name = "forget to save the conversion"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = "Host.HouseChanged += ResidentChanged;"
+new = ""
+
+[[break]]
+name = "announce the house on joining"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "&& bosses.TryGetValue(state.Boss, out BossState was) && NobodyHouse.Outline(was).HasValue"
+new = ""
+
+[[break]]
+name = "say nothing when the house is theirs"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "if (yours)"
+new = "if (yours && state.Health > 0)"
+
+[[break]]
+name = "leave the outline after conversion"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = "state.PartHealth == 1 ? state.Place"
+new = "state.PartHealth >= 0 ? state.Place"
+
+[[break]]
+name = "warn everyone inside the room"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = "Outline(state).HasValue && WouldCatch(own)"
+new = "Outline(state).HasValue"
+
+[[break]]
+name = "keep warning at a completed door"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = "Outline(state).HasValue && WouldCatch(own)"
+new = "WouldCatch(own)"
+
+[[break]]
+name = "a body in the doorway is overlooked"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = "new Area(door, gap.Y, 1, 2)"
+new = "new Area(door, gap.Y + 1, 1, 1)"
+
+[[break]]
+name = "miss the outer lintel"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = "new Area(gap.X, gap.Top, 2, 1)"
+new = "new Area(door, gap.Top, 1, 1)"
+
+[[break]]
+name = "block the outer step as well"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = "new Area(door, gap.Y, 1, 2)"
+new = "new Area(gap.X, gap.Y, 2, 2)"
+
+[[break]]
+name = "leave a Platform inside"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "Block after = open ? block.Dug()"
+new = "Block after = open ? block.Shape == BlockShape.Platform ? block : block.Dug()"
+
+[[break]]
+name = "replace a built wall"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "inside && !WallType.Of(block.Wall).IsBuilt"
+new = "inside"
+
+[[break]]
+name = "leave natural walls behind furniture"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "if (inside && !WallType"
+new = "if (inside && objects[at] == null && !WallType"
+
+[[break]]
+name = "leave the lintels open"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "at.Y < floor.Y + 2"
+new = "at.Y < floor.Y + 3"
+
+[[break]]
+name = "leave the old frame"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "new Block(BlockKind.Timber)"
+new = "new Block(BlockKind.Frame)"
+
+[[break]]
+name = "lose the dug Block"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "if (block.IsPlaced)"
+new = "if (block.IsPlaced && !inside)"
+
+[[break]]
+name = "leave furniture floating"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = " && objects.IsHeldAt(it.Type, it.Spot)"
+new = ""
+
+[[break]]
+name = "never return the unsupported chest"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "if (it.IsOfTheWorld)"
+new = "if (it.IsOfTheWorld || it.Chest != null)"
+
+[[break]]
+name = "bury loose things under the lintel"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "MoveOutOfTheWay(side);"
+new = ""
+
+[[break]]
+name = "miss the right door"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "home.Inside.Right + 1"
+new = "home.Inside.Right"
+
+[[break]]
+name = "supply a second chair"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "if (!kept.Contains(2))"
+new = "if (!kept.Contains(3))"
+
+[[break]]
+name = "supply a second lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "if (!kept.Contains(0))"
+new = "if (!kept.Contains(3))"
+
+[[break]]
+name = "forget the table"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "if (!kept.Contains(1))"
+new = "if (kept.Contains(1))"
+
+[[break]]
+name = "leave the furniture in the wrong order"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "Supply(ItemKind.Table, 9, chunks);"
+new = "Supply(ItemKind.Chair, 9, chunks);"
+
+[[break]]
+name = "always scan from the left"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "if (Fits(drawn))"
+new = "if (Fits(drawn) && column == 0)"
+
+[[break]]
+name = "obstruct the first doorstep"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "home.Inside.X + 1; x + type.Width"
+new = "home.Inside.X; x + type.Width"
+
+[[break]]
+name = "obstruct the last doorstep"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "x + type.Width <= home.Inside.Right"
+new = "x + type.Width <= home.Inside.Right + 1"
+
+[[break]]
+name = "lose the piece when all floor is taken"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "loose.Add(new Stack(kind, 1), drawn);"
+new = ""
+
+[[break]]
+name = "leave the footprint protected"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "BossKeeps(NobodyHome.Number);"
+new = ""
+
+[[break]]
+name = "forget that the house is finished"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "lasting.HasLeft(NobodyHome.Number);"
+new = ""
+
+[[break]]
+name = "send only the objects"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "Changed(at);"
+new = "rooms.ChangedAt(at);"
+
+[[break]]
+name = "tell no Guest of the doors"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "TellObjects(chunk);"
+new = "chunks.Contains(chunk);"
+
+[[break]]
+name = "leave the outline up on the Host"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "Value.With(0, 0)"
+new = "Value.With(0, 1)"
+
+[[break]]
+name = "finish before the ground and objects arrive"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyWon.cs"
+old = "foreach (Spot at in changed)"
+new = "SetBoss(BossNow(NobodyHome.Number).Value.With(0, 0));\n            foreach (Spot at in changed)"
