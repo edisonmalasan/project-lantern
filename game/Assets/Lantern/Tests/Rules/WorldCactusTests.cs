@@ -27,6 +27,25 @@ namespace Lantern.Tests.Rules
             Spot shortCactus = Stands(ObjectKind.Cactus, 165, 1);
             Assert.IsNull(Cactus.Touched(objects, new Body(165.5f, Ground + 2.0f + 0.4f, 0.8f, 0.8f)), "cut shorter, 2 high clears it");
             Assert.AreEqual(shortCactus, Cactus.Touched(objects, new Body(165.5f, Ground + 0.4f, 0.8f, 0.8f)), "short cactus still pricks at its foot");
+            // The Host is told which cactus and asks only this.
+            var above = new Body(165.5f, Ground + 1.2f + 0.4f, 0.8f, 0.8f);
+            Assert.IsFalse(Cactus.Overlaps(above, shortCactus, 1), "nothing is left of it up there");
+            Assert.IsTrue(Cactus.Overlaps(above, shortCactus, 3), "a whole one reaches there");
+        }
+
+        [Test]
+        public void ALampYouStandInIsNoCactus([Values] bool isTheHosts)
+        {
+            Spot lamp = Stands(ObjectKind.Lamp, 162);
+            Pc reed = isTheHosts ? JoinedHere(1, 162.5f, With()) : Joined(1, 162.5f);
+            List<(HurtOf, int)> hurts = HurtsOf(reed);
+            Play(1);
+            Assert.IsTrue(Cactus.Overlaps(reed.Body, lamp, 1));
+            Assert.IsNull(Cactus.Touched(reed.Guest.Objects, reed.Body));
+            reed.Guest.BeHit(HurtBy.Cactus(lamp), now, reed.Body);
+            Play(0.5);
+            Assert.AreEqual(100, Life(1).Health);
+            CollectionAssert.AreEqual(new[] { (HurtOf.Cactus, 0) }, hurts);
         }
 
         [Test]
