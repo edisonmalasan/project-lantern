@@ -1010,5 +1010,38 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((1, 192.5f, Ground - 1f), (down.Run, down.PlaceAt(now).X, down.PlaceAt(now).Feet));
             AssertTheSameRollers(wick);
         }
+
+        [TestCase(2)]
+        [TestCase(3)]
+        public void TheBootBatsAFriendsStoneWithoutPayingOrMarkingForLongSting(int throwUse)
+        {
+            Pc wick = Kicker(true, 160.5f, ItemKind.LongSting);
+            Pc reed = JoinedHere(2, 160.5f, Armed(ItemKind.NineSkips));
+            int first = Dummy(162), tip = Dummy(166);
+            TickAt(1);
+            // Use numbers are local to each player. Only throw 2 shares a number with Wick's sweep.
+            lastUse = 0;
+            var thrown = new Blow(reed.Player, throwUse, ItemKind.NineSkips, ItemKind.NineSkips, reed.Body.X, reed.Body.Y, 1, 0, now);
+            reed.Guest.Use(thrown, reed.Body);
+            Blow kick = Kicks(wick);
+            Assert.AreEqual(1, kick.Use);
+            wick.Guest.Bat(kick.Use, reed.Player, throwUse, 0,
+                new StoneBat(wick.Player, thrown.X, thrown.Y, 1, 0, false, now + SkipStone.Held, 0), wick.Body);
+            var answers = AnswersOf(wick);
+            void StoneHits(int id) => wick.Guest.Hit(new WeaponHit(reed.Player, throwUse, HitTarget.Mob(id), now, flight: 1), now, wick.Body);
+            TickAt(1.16);
+            StoneHits(first);
+            Assert.AreEqual(1, answers.Single().Answer.Light);
+            TickAt(1.26);
+            Blow sweep = Swing(wick, ItemKind.LongSting);
+            Assert.AreEqual(2, sweep.Use);
+            TickAt(1.30);
+            StoneHits(tip);
+            TickAt(1.4);
+            CollectionAssert.AreEqual(new[] { HitRefusal.None, HitRefusal.None }, Whys(answers));
+            Assert.Less(Mobs[tip].Health, 60000);
+            Assert.IsEmpty(wick.Guest.LineMarks);
+            Assert.AreEqual(0, answers.Last().Answer.Light);
+        }
     }
 }
