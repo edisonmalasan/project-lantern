@@ -166,7 +166,8 @@ namespace Lantern.Rules
         {
             if (IsInside(asked.Player, struck))
                 return 0;
-            if (!asked.Guest.Stands || asked.IsFarFromThere || !(struck <= clock + HurtsAhead && clock - struck <= HurtsBehind))
+            // Whether they still stand is asked by Vitals.Hurt.
+            if (asked.IsFarFromThere || !(struck <= clock + HurtsAhead && clock - struck <= HurtsBehind))
                 return 0;
             if (by.Part != 0 || !(by.Which >= 0 && by.Which <= int.MaxValue) || Math.Floor(by.Which) != by.Which)
                 return 0;

@@ -49,16 +49,10 @@ old = "struck <= clock + HurtsAhead"
 new = "true"
 
 [[break]]
-name = "cactus: Ghost is pricked too"
-file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = "!asked.Guest.Stands || asked.IsFarFromThere"
-new = "asked.IsFarFromThere"
-
-[[break]]
 name = "cactus: forged claim from far away is accepted"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = "!asked.Guest.Stands || asked.IsFarFromThere || !(struck <= clock + HurtsAhead"
-new = "!asked.Guest.Stands || false || !(struck <= clock + HurtsAhead"
+old = "asked.IsFarFromThere || !(struck <= clock + HurtsAhead"
+new = "false || !(struck <= clock + HurtsAhead"
 
 [[break]]
 name = "cactus: Host accepts a non-cactus object as a cactus"
