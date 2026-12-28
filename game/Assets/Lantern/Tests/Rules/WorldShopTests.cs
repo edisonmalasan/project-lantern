@@ -1157,6 +1157,9 @@ namespace Lantern.Tests.Rules
             CrumbStands();
             Pc reed = Joined(1, CrumbAt - 40);
             Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, new Body(CrumbAt, Ground + 0.4f, 0.8f, 0.8f))));
+            // Near enough to keep a shop, but not where they say.
+            Pc wick = Joined(2, CrumbAt + 2);
+            Assert.AreEqual(Refusal.TooFar, Asked(wick, wick.Guest.OpenShop(ResidentKind.Crumb, new Body(CrumbAt - 2.5f, Ground + 0.4f, 0.8f, 0.8f))));
         }
 
         [Test]
