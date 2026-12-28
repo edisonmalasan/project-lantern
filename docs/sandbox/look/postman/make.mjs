@@ -1,10 +1,13 @@
 // Draws the wireframes for the Lost Postman (ticket 2T) and measures how long his lines may be.
 //   node docs/sandbox/look/postman/make.mjs
-// Uses Microsoft Edge once for each picture and once to measure. Figures and land are stand-ins.
+// The delivery study uses the full street display. Other states isolate one action.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { badge, done, edge, friendRow, ink, page, player, shot } from '../wire.mjs';
+
+import { delivery } from '../street-hud.mjs';
+import { draw } from '../step-3/screen.mjs';
 
 const home = dirname(fileURLToPath(import.meta.url));
 // Only these two lines are proposals. A line from the Writer always wins.
@@ -21,7 +24,6 @@ const WICK = '#ffcf5c', REED = '#53c88f', PALE = '#efe8d8', RED = '#f75869', G =
 const css = `<style>
 .said{position:absolute;left:540px;top:110px;width:840px;height:40px;line-height:40px;text-align:center;font-size:27px;background:#0b111bd0}
 .bar{position:absolute;left:540px;top:24px;width:840px;height:78px;background:#0b111bd0;padding:2px 16px 2px 96px;font-size:27px;line-height:37px} .bar svg{position:absolute;left:16px;top:8px}
-.run{position:absolute;right:48px;top:966px;height:36px;line-height:36px;font-size:27px;display:flex;gap:12px;align-items:center;background:#0b111bb0;padding:0 12px}
 .mark{position:absolute;display:flex;gap:12px;align-items:center;font-size:27px;line-height:34px;text-align:right}
 .mark div{background:#0b111bd0;padding:0 10px}
 .bar span{float:right}
@@ -62,8 +64,6 @@ const bat = css + land(at(760, WICK) + `<path d="M800 610 Q870 660 806 730" fill
 const dropped = css + land(letter(930, 734, -8) + at(840, WICK) + postman(1550, G)) + night(2) + friends(['Reed'])
   + over(930, 560, `${sign(.65, 36)}16 Blocks <svg width="34" height="24" viewBox="0 0 34 24"><path d="M2 12H30M20 3L31 12L20 21" fill="none" stroke="${PALE}" stroke-width="4"/></svg>`) + help('D-pad up', line('help.letter_take'), true);
 const follows = x => `<g transform="translate(${x} 0) scale(-1 1)">${postman(0, G)}</g>`;
-const carried = css + land(at(900, WICK) + letter(934, 700, 10) + follows(620)) + night(2) + friends(['Reed']) + mark('door', 690, '16 Blocks')
-  + `<div class="run">${sign(43 / 45, 36)}43</div>` + help('', line('help.letter_door'));
 const friend = css + land(lone(1500) + at(1180, REED) + letter(1214, 700, 10) + follows(1010) + at(720, WICK))
   + night(4) + friends(['Reed', 'Tallow', 'Glim'], 'Reed') + said(line('letter.friend'));
 const chest = css + land(at(960, WICK), false) + friends(['Reed']) + mark('friend', 440, 'Reed', '31 Blocks') + mark('chest', 560, '84 Blocks') + mark('ping', 680, 'Here', '22 Blocks') + said(line('letter.named'));
@@ -90,9 +90,10 @@ for (const [place,width,texts] of ${JSON.stringify(places)}) for (const font of 
 document.getElementById('out').textContent=out.join('\\n');</script>`);
 
 try {
-  for (const [file, body] of Object.entries({ bat, carried, chest })) shot(join(home, file + '-1920.png'), 1920, 1080, page(body));
+  for (const [file, body] of Object.entries({ bat, chest })) shot(join(home, file + '-1920.png'), 1920, 1080, page(body));
   for (const [file, body] of Object.entries({ dropped, friend, address })) shot(join(home, file + '-1280.png'), 1280, 720, page(body, 2 / 3));
   const result = edge(measure, '--dump-dom').match(/<pre id="out">([^<]*)/)[1];
   console.log(result);
   if (result.split('\n').some(row => row.split(' | ')[2] !== '1')) throw new Error('A line no longer fits');
+  draw([['carried',1920,delivery(line)]],home);
 } finally { done(); }

@@ -1,0 +1,20 @@
+Hand-drawn 2D side-view game sprite parts sheet on a flat pure magenta (#ff00ff) background, 1536 x 1024 pixels, eight completely separated pieces with at least 55 pixels of empty solid #ff00ff magenta between every piece and around all edges, facing right, no text, no labels, no ground, no cast shadow on the magenta background.
+
+Subject: multi-part creature sheet for an eccentric, eerie countryside night creature — five clumsy crows secretly holding up an empty long farmer's coat to pretend to be a scarecrow (STRICTLY NO straw stuffing, NO wooden scarecrow cross-post, NO human body, NO glowing white player eyes):
+- Top left (about 460 x 560 px): THE EMPTY FARMER'S COAT ALONE — a long, heavy, tattered dark-umber and weathered charcoal wool farmer's coat hanging from broad stiff awkward shoulders, front parted slightly down the centre revealing deep dark empty shadow inside, two loose brass buttons, a crooked torn hem fluttering gently back, and one empty drooping sleeve opening (no crows drawn inside, no straw, no pole, no head, no boots).
+- Top centre (about 300 x 320 px): THE UPTURNED BASKET HEAD ALONE — a lopsided upturned woven dark-willow farm basket used as a hollow head, dark shadowed weave with two small irregular gaps near the front showing a faint muted pale-cream-yellow turnip glow deep inside (pale straw-cream only, NEVER bright orange, NEVER two white oval eyes).
+- Top right, two separate tool arms stacked vertically (each about 440 x 190 px, well separated >= 60 px):
+  - Upper right: a weathered wooden garden rake extending horizontally to the right (wooden handle + flat wooden head with crisp teeth).
+  - Lower right: a dull weathered-iron three-tine hayfork extending horizontally to the right (wooden handle + dark iron fork with three crisp curved tines).
+- Bottom row, four separate pieces from left to right (well separated >= 55 px apart):
+  1. TWO MISMATCHED BOOTS (pair or two close boots, Wait — draw ONE scuffed dark-brown clumsy left leather boot facing right, about 180 x 190 px, chunky toe pointing right, slightly crooked ankle).
+  2. PEEKING CROW (about 210 x 190 px): a plump scruffy matte blue-black crow craning its head right with an open cheeky beak and ONE small round pale-yellow bead eye (round yellow bead eye ONLY, NEVER white oval eyes).
+  3. WALKING CROW (about 230 x 210 px): a plump matte blue-black crow strutting right on skinny dark claws, holding a tiny pale carved turnip-stub in its beak or striding purposefully, round pale-yellow bead eye.
+  4. FLYING CROW (about 340 x 240 px): a startled scruffy matte blue-black crow bursting into flight to the right with broad spread jagged wings, ruffled tail feathers, open squawking beak, and a round pale-yellow bead eye.
+
+Visual style (strict — calm flat 2D hand-drawn art that needs no later flattening):
+- Crisp dark blue-black (#0b111b) hand-inked outlines around every piece, heavier on undersides and overhangs and tapering gently inside folds.
+- Broad, quiet, flat matte local fills: at least two-thirds of the wool coat, basket weave and crow feathers must stay smooth and unmarked.
+- One decisive shadow shape and one restrained upper-left light plane per form.
+- STRICTLY NO glossy bevels, NO shiny specular dots, NO busy feather or tweed stipple noise, NO heavy airbrush gradients.
+- Muted earthy colour restraint: weathered charcoal-umber wool, dark woven willow brown, dull iron grey, dusty wood, matte blue-black crow feathers, pale muted straw-yellow bead eyes and basket glow. STRICTLY NO bright red, bright orange, bright pink, bright violet, or neon hues anywhere (apart from the pure #ff00ff magenta background).

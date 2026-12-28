@@ -10,6 +10,7 @@ By the Artist, 2026-12-26. **Passed by the Art Director the same day, with one c
 |---|---|
 | All numbers, and the six moves in the form of `mask-motion.json` | [dig-and-place.json](art/dig-and-place.json), made by the script below |
 | The moves and the few sums, to carry over to C# | [dig-motion.js](art/dig-motion.js) |
+| **The game's next `mask-motion.json`,** ready to copy: [see below](#into-the-game) | [mask-motion-next.json](art/mask-motion-next.json), made by `motion` |
 | Tools in the hand, 160 pixels a Block | `hand-…` in [hand.png](../sandbox/look/step-1/hand.png). New: `hand-hammer`, the plain Hammer |
 | Cracks | `crack-firm-1` to `-3`, `crack-loose-1` to `-3` in `ground.png` |
 | Aim frame, crumbs | `aim`, `aim-far`, `aim-no`, `crumb-1` to `-9` in `marks.png` |
@@ -79,6 +80,23 @@ Only on the player's own PC, its middle on the middle of the Block. It shines by
 - Which picture and which colour: `kinds`. Speeds, fall and size: `crumbs`. `crumb()` in dig-motion.js is the whole sum. They are pictures only: chance may differ from PC to PC.
 - They lie **behind** the players, so no face is ever covered. Multiply the picture by the colour × 2.6.
 
+## Into the game
+
+For ticket U10. [mask-motion-next.json](art/mask-motion-next.json) is the game's own file with the six moves put in after `hurt`. All that was there is the same, byte for byte: the 14 old moves, each mask's move in a gap, and the rest. `check` compares the two files and the form of each new move and key.
+
+1. Copy it over `game/Assets/Lantern/Resources/Figures/mask-motion.json`. Its `.meta` stays.
+2. In the same commit, `SpiritMove` gets the names in this order. The file goes by number, so the order counts:
+
+| Idle … Hurt | DigUp | DigLevel | DigDown | PlaceUp | PlaceLevel | PlaceDown | Gap |
+|---|---|---|---|---|---|---|---|
+| 0 … 13, as today | 14 | 15 | 16 | 17 | 18 | 19 | 20, was 14 |
+
+- **Nothing sends or saves these numbers today,** so `Gap` may move.
+- The new file with the old C# still plays: Unity would never ask for the six. The new C# with the old file breaks. `check-csharp.mjs` says so if only one of the two has changed.
+- From then on `build-parts.mjs all` writes all 20 by itself. I tried that in a copy of the folders, not in `game/`.
+- `turnedOver` is not in the file, because it holds for one move only: the tool is turned over in `DigUp`.
+- `check-csharp.mjs` does not compare the six in C# yet. Whoever writes U10 adds them there: `sample()` in dig-motion.js is what they should give.
+
 ## Settled
 
 - **A row:** holding the button keeps placing Blocks, at most one each 0.16 s. Objects are one for each press. `WorldHand` does so on `feat/world-hand`.
@@ -91,6 +109,7 @@ Only on the player's own PC, its middle on the middle of the Block. It shines by
 ```text
 node docs/design-system/tools/dig-and-place.mjs            the JSON
 node docs/design-system/tools/dig-and-place.mjs check      a second
+node docs/design-system/tools/dig-and-place.mjs motion     mask-motion-next.json
 node docs/design-system/tools/dig-and-place.mjs picture    also: moments, moving. Up to half a minute each
 ```
 

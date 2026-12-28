@@ -168,6 +168,6 @@ The whole ticket follows **#49 and 2R**, as in [the plan](step-2.md). The Lead r
 
 ## Before building and first play
 
-- **Lead** checks the Host clock at the 0.60 s boundary and the shared push limit with the joined lands code. **Writer** supplies the Item name and card, the stall source for Crumb and any missing refusal in [the words](words-step-2.md).
+- **Lead** checks the Host clock at the 0.60 s boundary and the shared push limit with the joined lands code. **Writer:** done on 2026-12-28. Name, card, both sources for Crumb and the two cross twins stand in [the words](words-step-2.md#the-other-boot-and-who-drops-it). No refusal was missing.
 - **QA** checks whether a quarter Block keeps a small target in reach, how often latency breaks a held run, and whether starting again at release wins too easily. Record kicks, hits and time separately.
 - Leave Unity, sound, art, the two friend tricks and changes to the approved design out of this ticket.
