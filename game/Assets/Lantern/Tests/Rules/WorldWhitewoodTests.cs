@@ -721,7 +721,7 @@ namespace Lantern.Tests.Rules
             Play(0.3);
             byte[] sent = reed.ToGuest.Sent.Last(message => message[0] == 128);
             IceStrip there = reed.Guest.Ice.Single();
-            Assert.AreEqual(25, sent.Length);
+            Assert.AreEqual(37, sent.Length);
             for (int length = 1; length <= sent.Length + 1; length++)
                 if (length != sent.Length)
                     reed.Guest.Hear(sent.Concat(new byte[1]).Take(length).ToArray());
@@ -730,12 +730,14 @@ namespace Lantern.Tests.Rules
             {
                 (5, new byte[] { 2 }), (8, BitConverter.GetBytes(float.NaN)), (12, BitConverter.GetBytes(float.NaN)),
                 (12, BitConverter.GetBytes(161f)), (12, BitConverter.GetBytes(166.1f)),
-                (16, BitConverter.GetBytes(double.NaN))
+                (16, BitConverter.GetBytes(double.NaN)), (29, BitConverter.GetBytes(double.NaN)),
+                (29, BitConverter.GetBytes(0d)), (29, BitConverter.GetBytes(-1d))
             })
             {
                 var message = (byte[])sent.Clone();
                 Array.Copy(wrong, 0, message, at, wrong.Length);
                 reed.Guest.Hear(message);
+                Assert.AreEqual(there, reed.Guest.Ice.Single(), $"damage at byte {at}");
             }
             Assert.AreEqual(there, reed.Guest.Ice.Single());
         }

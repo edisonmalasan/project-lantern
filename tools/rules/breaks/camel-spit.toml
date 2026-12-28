@@ -275,3 +275,9 @@ name = "use the position at delivery even if the player moved"
 file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
 old = "asked.Guest.SeenAt(impact)"
 new = "asked.Seen"
+
+[[break]]
+name = "accept an ice strip that lasts no time"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "if (duration <= 0)\n                throw new InvalidDataException(\"Ice must last for a positive time.\");"
+new = "if (duration < 0)\n                throw new InvalidDataException(\"Ice must last for a positive time.\");"

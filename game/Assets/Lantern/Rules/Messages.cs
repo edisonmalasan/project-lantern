@@ -502,7 +502,13 @@ namespace Lantern.Rules
             float left = ReadNumber(reader), right = ReadNumber(reader);
             if (!(right > left && right - left <= Slide.Far + CellCast.Hair))
                 throw new InvalidDataException("No strip of ice is so long.");
-            return new IceStrip(row, left, right, ReadTime(reader), reader.ReadByte(), reader.ReadInt32(), ReadTime(reader));
+            double at = ReadTime(reader);
+            byte lost = reader.ReadByte();
+            int maker = reader.ReadInt32();
+            double duration = ReadTime(reader);
+            if (duration <= 0)
+                throw new InvalidDataException("Ice must last for a positive time.");
+            return new IceStrip(row, left, right, at, lost, maker, duration);
         }
 
         public static void Write(BinaryWriter writer, MobState mob)
