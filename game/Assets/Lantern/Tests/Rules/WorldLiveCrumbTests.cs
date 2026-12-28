@@ -19,6 +19,16 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void LiveCrumbAWorldWithoutTheBakerHasNoCounter()
+        {
+            Pc reed = Joined(1, CrumbAt);
+            Assert.IsNull(host.Crumb);
+            Assert.IsFalse(host.ResidentHurt(BakerKind, 1));
+            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.OpenShop(BakerKind, reed.Body)));
+            Assert.IsFalse(reed.Guest.Counter.IsOpen);
+        }
+
+        [Test]
         public void LiveCrumbAsleepDoesNotSell()
         {
             StoppedBaker();
@@ -123,8 +133,10 @@ namespace Lantern.Tests.Rules
         public void LiveCrumbOnlyActualDamageShutsBothCountersWithoutAFall()
         {
             (Pc wick, Pc reed) = BothAtTheBaker();
+            host.ResidentUnavailable += who => Assert.Fail("An injury alone cannot end a conversation.");
             Assert.IsFalse(host.HitResident(BakerKind, ResidentAttack.Mob));
             Assert.IsFalse(host.ResidentHurt(BakerKind, 0));
+            Assert.IsFalse(host.ResidentHurt(BakerKind, -1));
             Assert.IsFalse(host.ResidentHurt(ResidentKind.Peg, 1));
             Play(0.3);
             Assert.IsTrue(wick.Guest.Counter.IsOpen && reed.Guest.Counter.IsOpen);
@@ -157,7 +169,8 @@ namespace Lantern.Tests.Rules
             Reopen();
             // A lost line left the old character file. The reopened World kept the trades.
             reed = Joined(1, 171.5f, new Saves(disk).OpenCharacter(customer.Id).It);
-            Assert.AreEqual((69, 0, 2), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Button), HostsBag(reed).CountOf(ItemKind.Felt)));
+            Assert.AreEqual((69, 0, 2), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Button),
+                HostsBag(reed).CountOf(ItemKind.Felt)));
             Assert.AreEqual(Refusal.ShopShut, Buys(reed));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(BakerKind, reed.Body)));
             Assert.IsEmpty(reed.Guest.Counter.Rows);
