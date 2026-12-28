@@ -75,13 +75,13 @@ namespace Lantern.Tests.Rules
             AssertToolCounts(pc.Character.Bag, 1, 1, 1);
 
             // Paint two Spots using the free roller and the bought pot, then scrape one without restoring paint.
-            Assert.AreEqual(Refusal.None, pc.Guest.Paint(new[] { new Spot(208, Ground - 1), new Spot(209, Ground - 1) },
-                PaintSide.Block, 4, pc.Body));
+            Spot spotA = new Spot(208, Ground - 1), spotB = new Spot(209, Ground - 1);
+            Assert.AreEqual(Refusal.None, pc.Guest.Paint(new[] { spotA, spotB }, PaintSide.Block, 4, pc.Body));
             Play(0.4);
-            Assert.AreEqual((4, 4, 28), (truth[208, Ground - 1].Paint, truth[209, Ground - 1].Paint, (int)pc.Character.PaintPots[4]));
-            Assert.AreEqual(Refusal.None, pc.Guest.Paint(new[] { new Spot(208, Ground - 1) }, PaintSide.Block, 0, pc.Body));
+            Assert.AreEqual((4, 4, 28), (truth[spotA].Paint, truth[spotB].Paint, (int)pc.Character.PaintPots[4]));
+            Assert.AreEqual(Refusal.None, pc.Guest.Paint(new[] { spotA }, PaintSide.Block, 0, pc.Body));
             Play(0.4);
-            Assert.AreEqual((0, 28), (truth[208, Ground - 1].Paint, (int)pc.Character.PaintPots[4]));
+            Assert.AreEqual((0, 28), (truth[spotA].Paint, (int)pc.Character.PaintPots[4]));
 
             // Crumb refuses every tool (NotForSale), pays 3 for a whole pot; buying another pot keeps 1 of each tool.
             Assert.AreEqual(Refusal.None, Asked(pc, pc.Guest.OpenShop(BakerKind, pc.Body)));
