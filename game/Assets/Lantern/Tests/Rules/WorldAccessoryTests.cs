@@ -57,6 +57,7 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(PicturesOf(d, 1, 0));
             foreach (Pc pc in pcs)
             {
+                AssertTheSameWorn(pc);
                 Assert.IsFalse(pc.Guest.WornBy(1).ContainsKey(first));
                 Assert.AreEqual(ItemKind.SecondKnot, pc.Guest.WornBy(1)[Accessory(1)].Kind);
             }
@@ -94,12 +95,18 @@ namespace Lantern.Tests.Rules
             Play(0.5);
             b = Joined(2, character: back);
             Check(b);
-            back = AsTheyWere(b);
-            back.Follow(host.WhoIs(2).Pack());
+            var evening = new DateTime(2026, 12, 28, 20, 30, 0, DateTimeKind.Utc);
+            new Saves(new PretendDisk()).Save(harbour, evening);
+            Play(1);
+            var saves = new Saves(new PretendDisk());
+            saves.Save(b.Character, evening);
+            saves.Close(b.Character);
             Leave(b);
+            back = saves.OpenCharacter(b.Character.Id).It;
             MakeWorld(320);
             b = Joined(2, character: back);
             Check(b);
+            CollectionAssert.AreEqual(who.Bag.Pack(), b.Character.Bag.Pack());
             Assert.AreEqual(7, b.Character.Bag.AccessoryPlaces);
             Assert.IsTrue(b.Character.Bag.IsHidden(Accessory(6)));
             Assert.AreEqual(ItemKind.FeltSoles, b.Character.Bag.Worn(Accessory(6)).Kind);

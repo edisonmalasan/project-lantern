@@ -141,7 +141,8 @@ namespace Lantern.Tests.Rules
         }
 
         [TestCase(0, 'C', "not a bag")]
-        [TestCase(1, 4, "a newer format")]
+        [TestCase(1, 5, "a newer format")]
+        [TestCase(1, 4, "no Accessory places")]
         [TestCase(1, 3, "no word about what is worn")]
         [TestCase(1, 2, "no word about tools")]
         [TestCase(1, 0, "format 0")]
@@ -175,6 +176,13 @@ namespace Lantern.Tests.Rules
             Assert.DoesNotThrow(() => new Bag().Unpack(Closed(bag)));
             bag[1] = 3;
             Assert.DoesNotThrow(() => new Bag().Unpack(Closed(bag)));
+            if (version > 4)
+            {
+                // Three open places, none hidden and nothing worn. Only the version will be wrong.
+                bag = OneStone.Concat(new byte[] { 3, 0, 0 }).ToArray();
+                bag[1] = 4;
+                Assert.DoesNotThrow(() => new Bag().Unpack(Closed(bag)));
+            }
             bag[1] = (byte)version;
             AssertRefused(Closed(bag), "version " + version);
         }
