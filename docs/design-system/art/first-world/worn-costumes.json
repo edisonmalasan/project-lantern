@@ -1,0 +1,81 @@
+{
+  "name": "worn-costumes",
+  "pixelsPerUnit": 200,
+  "ghost": 0.75,
+  "width": 788,
+  "height": 364,
+  "parts": [
+    {
+      "name": "turnip-grin-wick",
+      "x": 4,
+      "y": 4,
+      "width": 192,
+      "height": 176,
+      "hingeX": 96,
+      "hingeY": 136
+    },
+    {
+      "name": "wooden-head-wick",
+      "x": 4,
+      "y": 184,
+      "width": 192,
+      "height": 176,
+      "hingeX": 96,
+      "hingeY": 136
+    },
+    {
+      "name": "turnip-grin-reed",
+      "x": 200,
+      "y": 4,
+      "width": 192,
+      "height": 176,
+      "hingeX": 96,
+      "hingeY": 136
+    },
+    {
+      "name": "wooden-head-reed",
+      "x": 200,
+      "y": 184,
+      "width": 192,
+      "height": 176,
+      "hingeX": 96,
+      "hingeY": 136
+    },
+    {
+      "name": "turnip-grin-tallow",
+      "x": 396,
+      "y": 4,
+      "width": 192,
+      "height": 176,
+      "hingeX": 96,
+      "hingeY": 136
+    },
+    {
+      "name": "wooden-head-tallow",
+      "x": 396,
+      "y": 184,
+      "width": 192,
+      "height": 176,
+      "hingeX": 96,
+      "hingeY": 136
+    },
+    {
+      "name": "turnip-grin-glim",
+      "x": 592,
+      "y": 4,
+      "width": 192,
+      "height": 176,
+      "hingeX": 96,
+      "hingeY": 136
+    },
+    {
+      "name": "wooden-head-glim",
+      "x": 592,
+      "y": 184,
+      "width": 192,
+      "height": 176,
+      "hingeX": 96,
+      "hingeY": 136
+    }
+  ]
+}

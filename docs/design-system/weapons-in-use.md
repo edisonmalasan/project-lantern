@@ -43,7 +43,7 @@ The boot in [Night of Lost Things](pictures/night-twins.png) is the Mob, not thi
 
 | What | Why |
 |---|---|
-| **Turnip Grin** and **Wooden Head** on the Lantern Spirit | The next sheet. They must fit four masks and four fires, and each other |
+| **Turnip Grin** and **Wooden Head** on the Lantern Spirit | [Their own sheet](worn-costumes.md) |
 | Sparks, dust and splashes at a hit | `Sparks.Of` and `low-note-dust` are there |
 | A small Mob thrown up by Springy | It is the Mob that moves |
 | Icons | [Sheets 2 and 3](bag-icons-2.md) |

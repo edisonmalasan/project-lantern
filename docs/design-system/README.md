@@ -159,6 +159,8 @@ Anything you can stand on has a lit top edge in `edge`. If it has none, you cann
 
 [New weapons in use](weapons-in-use.md): Cold Nose, The Other Boot, Camel Spit, Long Sting, Ten Drops, the seven heads of Pond on a Stick and Returned Post, at the size at which they hit.
 
+[Turnip Grin and Wooden Head](worn-costumes.md) on the Lantern Spirit, for all four masks, and which other worn finds should be seen.
+
 - **Display** (`display`, Texturina): names, titles and menu lines. **Body** (`body`, Alegreya Sans): everything that is read. Both are free under the SIL Open Font License.
 - Sizes are for a 1080p screen and grow with it. Nothing is smaller than 20 pixels.
 - No boxes round menu lines. A small flame lights beside the chosen one.
