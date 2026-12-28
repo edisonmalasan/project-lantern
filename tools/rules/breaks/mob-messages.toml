@@ -159,12 +159,14 @@ old = '''
             TellCharacter(guest);
         }
 
-        /// <summary>It was off every screen for too long.'''
+        /// <summary>
+        /// It was off every screen for too long.'''
 new = '''
             }
         }
 
-        /// <summary>It was off every screen for too long.'''
+        /// <summary>
+        /// It was off every screen for too long.'''
 
 [[break]]
 name = "bad luck does not count for a Mob"

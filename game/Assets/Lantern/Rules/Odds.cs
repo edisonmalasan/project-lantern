@@ -28,9 +28,10 @@ namespace Lantern.Rules
 
         /// <summary>
         /// A Mob's special thing, by its Rarity: certain at twice the odds (docs/sandbox/weapons-and-rarity.md,
-        /// section 6). Quiet things are never one.
+        /// section 6). Quiet things are never one. rareNight: twice the odds, and certain after half as many tries
+        /// (docs/sandbox/ticket-postman.md, section 6).
         /// </summary>
-        public static Odds OfSpecial(Rarity rarity)
+        public static Odds OfSpecial(Rarity rarity, bool rareNight = false)
         {
             int b = rarity switch
             {
@@ -41,7 +42,7 @@ namespace Lantern.Rules
                 Rarity.PastMidnight => 200,
                 _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "No special thing has this Rarity.")
             };
-            return new Odds(1, b, 2 * b);
+            return rareNight ? new Odds(2, b, b) : new Odds(1, b, 2 * b);
         }
     }
 

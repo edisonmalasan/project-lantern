@@ -181,7 +181,7 @@ new = 'if (false)'
 [[break]]
 name = "every hit of it gives Light"
 file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
-old = 'run.Struck.Count == 0 ? 1 : 0'
+old = 'run.Struck.All(HitTarget.IsNoEnemy) ? 1 : 0'
 new = '1'
 
 [[break]]

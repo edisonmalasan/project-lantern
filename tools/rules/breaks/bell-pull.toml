@@ -231,14 +231,14 @@ new = 'BellPull.StrikeRound'
 [[break]]
 name = "every target gives Light"
 file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
-old = 'made.Struck.Count == 0 && !blow.IsBig'
+old = 'NoEnemyIn(made.Struck) && !blow.IsBig'
 new = '!blow.IsBig'
 
 [[break]]
 name = "a Big Spark gives Light"
 file = "game/Assets/Lantern/Rules/WeaponHost.BellPull.cs"
-old = 'made.Struck.Count == 0 && !blow.IsBig'
-new = 'made.Struck.Count == 0'
+old = 'NoEnemyIn(made.Struck) && !blow.IsBig'
+new = 'NoEnemyIn(made.Struck)'
 
 [[break]]
 name = "a lamp that is gone flashes"

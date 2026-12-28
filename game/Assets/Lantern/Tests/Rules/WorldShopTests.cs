@@ -355,6 +355,8 @@ namespace Lantern.Tests.Rules
         [TestCase(ItemKind.Button, ItemKind.Button)]
         [TestCase(ItemKind.BellBronze, ItemKind.Felt)]
         [TestCase(ItemKind.Stamp, ItemKind.BellBronze)]
+        [TestCase(ItemKind.ClaimTicket, ItemKind.Stamp)]
+        [TestCase(ItemKind.Stamp, ItemKind.ClaimTicket)]
         [TestCase(ItemKind.Timber, ItemKind.Felt)]
         [TestCase(ItemKind.Button, ItemKind.Timber)]
         public void CrumbRefusesTheWrongMaterialsEvenWhenBothAreKnown(ItemKind give, ItemKind want)

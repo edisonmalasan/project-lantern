@@ -532,7 +532,7 @@ new = ''''''
 [[break]]
 name = "each hit of a note gives Light"
 file = "game/Assets/Lantern/Rules/WeaponHost.Threads.cs"
-old = '''made.Struck.Count == 0 ? 1 : 0'''
+old = '''NoEnemyIn(made.Struck) ? 1 : 0'''
 new = '''1'''
 
 [[break]]

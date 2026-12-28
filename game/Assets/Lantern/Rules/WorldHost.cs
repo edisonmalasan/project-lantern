@@ -258,6 +258,9 @@ namespace Lantern.Rules
             advicePlaces = AdvicePlaces.Of(saved.World, saved.Plan);
             night = saved.Night;
             this.stallPlot = ValidatePlot(world, stallPlot) ?? FindStallPlot(world, plan);
+            // Before anybody comes in and hears of them.
+            if (this.stallPlot != null)
+                TendCross();
         }
 
         /// <summary>
