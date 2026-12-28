@@ -1,0 +1,140 @@
+{
+ "name": "bag-icons-2",
+ "pixelsPerUnit": 56,
+ "width": 392,
+ "height": 112,
+ "parts": [
+  {
+   "name": "paint-pot",
+   "x": 0,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28,
+   "tint": {
+    "x": 17,
+    "y": 26,
+    "width": 22,
+    "height": 13
+   }
+  },
+  {
+   "name": "brush",
+   "x": 56,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "paint-roller",
+   "x": 112,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "scraper",
+   "x": 168,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "thigh-bone",
+   "x": 224,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "camel-spit",
+   "x": 280,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "cold-nose",
+   "x": 336,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "conker",
+   "x": 0,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "long-sting",
+   "x": 56,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "pond-on-a-stick",
+   "x": 112,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "stay-there",
+   "x": 168,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "ten-drops",
+   "x": 224,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "little-uncle",
+   "x": 280,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "chestnut",
+   "x": 336,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  }
+ ]
+}
