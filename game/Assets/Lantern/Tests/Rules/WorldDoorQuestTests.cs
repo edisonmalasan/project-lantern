@@ -109,7 +109,7 @@ namespace Lantern.Tests.Rules
 
             // 7. Boss sends housed Peg to the lamp while Mark stays -> asking Door at lamp returns Changed, door stays.
             MoveResidentsIntoTwoRooms();
-            host.SetBoss(NearBaker(185));
+            host.SetBoss(NearBaker(Peg.Feet.X));
             Assert.AreEqual(ResidentAct.Waiting, Peg.Act);
             Pc atLamp = JoinedHere(1, Peg.Feet.X + 0.5f, Customer(0));
             Assert.AreEqual(Refusal.Changed, AskQuestSync(atLamp, QuestWish.Door));
@@ -132,7 +132,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(mark, harbour.Quests.Mark);
 
             truth[new Spot(217, Ground + 2)] = new Block(BlockKind.Stone);
-            Pc a = Joined(1, 218.5f, Customer(0, new Stack(ItemKind.Door, 2), new Stack(ItemKind.Stone, 2)));
+            Pc a = Joined(1, 218.5f, Customer(0, new Stack(ItemKind.Door, 3), new Stack(ItemKind.Stone, 2)));
             Pc b = Joined(2, 224.5f, Customer(0, new Stack(ItemKind.Door, 1)));
             // Open and shut marked door -> nothing.
             Assert.AreEqual(Refusal.None, Asked(a, a.Guest.UseDoor(mark, true, a.Body)));
@@ -513,8 +513,11 @@ namespace Lantern.Tests.Rules
                     pc = Joined(pId, Peg.Feet.X + 0.5f, rejoinChar);
                     WireRewards(pc);
                     active[pId] = pc;
-                    prevV += host.WhoIs(pId).Coins + tracked.Sum(k => (long)host.WhoIs(pId).Bag.CountOf(k) * SellPrice(k)
-                        + (long)host.WhoIs(pId).Owed.Things.Where(s => s.Kind == k).Sum(s => s.Count) * SellPrice(k));
+                    SavedCharacter joinedChar = host.WhoIs(pId);
+                    prevPots += joinedChar.Bag.CountOf(ItemKind.PaintPot)
+                        + joinedChar.Owed.Things.Where(s => s.Kind == ItemKind.PaintPot).Sum(s => s.Count);
+                    prevV += joinedChar.Coins + tracked.Sum(k => (long)joinedChar.Bag.CountOf(k) * SellPrice(k)
+                        + (long)joinedChar.Owed.Things.Where(s => s.Kind == k).Sum(s => s.Count) * SellPrice(k));
                 }
                 else
                 {
@@ -526,6 +529,8 @@ namespace Lantern.Tests.Rules
                         Play(0.3);
                         CheckStep(req);
                         SavedCharacter snap = host.WhoIs(pId);
+                        int leavingPots = snap.Bag.CountOf(ItemKind.PaintPot)
+                            + snap.Owed.Things.Where(s => s.Kind == ItemKind.PaintPot).Sum(s => s.Count);
                         long leavingV = snap.Coins + tracked.Sum(k => (long)snap.Bag.CountOf(k) * SellPrice(k)
                             + (long)snap.Owed.Things.Where(s => s.Kind == k).Sum(s => s.Count) * SellPrice(k));
                         var bagCopy = new Bag();
@@ -538,6 +543,7 @@ namespace Lantern.Tests.Rules
                         savedChars[pId] = nextChar;
                         Leave(pc);
                         active.Remove(pId);
+                        prevPots -= leavingPots;
                         prevV -= leavingV;
                     }
                     else if (roll < 4)
