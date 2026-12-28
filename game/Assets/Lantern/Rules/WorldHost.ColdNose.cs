@@ -25,6 +25,14 @@ namespace Lantern.Rules
             int mob = helper.Nose.Mob;
             helper.Nose.Mob = 0;
             helper.Nose.Holding = false;
+            helper.Nose.Mouth = null;
+            fetches.Remove(helper);
+            // On departure ForgetLoads makes the stack public instead.
+            if (guests.ContainsKey(helper.Owner) && loads.TryGetValue(helper, out Load load))
+            {
+                notFetched[(helper.Owner, load.Id)] = clock + Mice.LeftAlone;
+                LayDown(helper, SpotOf(helper), helper.Owner);
+            }
             if (mob != 0 && TakerOf(mob)?.Equals(MouthOf(helper)) == true)
                 LetGoOfTaken(mob);
         }
@@ -38,9 +46,68 @@ namespace Lantern.Rules
             return new Body(x, y, from.Width, from.Height);
         }
 
+        private Spot? ShaftFor(Helper helper, Body owner, Spot bottom)
+        {
+            if (helper.Nose == null)
+                return null;
+            int feet = (int)Math.Floor(owner.Y - owner.Height / 2 + Body.Touch);
+            if (bottom.Y >= feet || feet - bottom.Y > 20 || Math.Abs(bottom.X + 0.5f - owner.X) > helper.Kind.Sight)
+                return null;
+            var mouth = new Spot(bottom.X, feet);
+            return OpenShaft(mouth, bottom.Y) ? mouth : (Spot?)null;
+        }
+
+        private bool OpenShaft(Spot mouth, int from)
+        {
+            for (int y = from; y <= mouth.Y; y++)
+            {
+                var at = new Spot(mouth.X, y);
+                if (world[at].IsSolid || objects.IsShutDoor(at))
+                    return false;
+            }
+            return true;
+        }
+
+        // From the lip to the centre of the column, then straight down. On the way up the stack stays
+        // in LooseItems at every step, even while the leash and the ordinary walk are suspended.
+        private void Climb(Helper helper, Spot mouth, double dt)
+        {
+            Spot bottom = helper.Nose.Bottom;
+            bool up = loads.TryGetValue(helper, out Load load);
+            if (!OpenShaft(mouth, up ? SpotOf(helper).Y : bottom.Y)
+                || !up && (!fetches.TryGetValue(helper, out int id) || !loose.MayPickUp(id, helper.Owner, clock) || loose.At(id) != bottom))
+            {
+                DropNose(helper);
+                return;
+            }
+            float x = mouth.X + 0.5f;
+            float y = (up || helper.X != x ? mouth.Y : bottom.Y) + helper.Body.Height / 2;
+            Body next = Nearer(helper.Body, x, y, helper.Kind.Speed * (float)dt);
+            if (!HasRoomFor(next))
+            {
+                DropNose(helper);
+                return;
+            }
+            helper.NoseAt(next, clock);
+            if (up)
+            {
+                loose.MoveTo(load.Id, SpotOf(helper));
+                if (next.Y == y)
+                    helper.Nose.Mouth = null;
+            }
+            else if (next.X == x && next.Y == bottom.Y + helper.Body.Height / 2)
+                Takes(helper, fetches[helper], null);
+        }
+
         private bool StepNose(Helper helper, Body owner, double dt)
         {
             ColdNose nose = helper.Nose;
+            if (nose.Mouth is Spot mouth)
+            {
+                nose.Observe(owner, clock);
+                Climb(helper, mouth, dt);
+                return true;
+            }
             int mob = nose.Mob;
             if (mob == 0)
                 return false;

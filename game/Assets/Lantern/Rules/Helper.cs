@@ -130,7 +130,8 @@ namespace Lantern.Rules
         /// <summary>Only the nose shows.</summary>
         Hides = 6,
         Hauls = 7,
-        Holds = 8
+        Holds = 8,
+        Climbs = 9
     }
 
     /// <summary>All that a PC needs to draw one Helper. The Host says it.</summary>
@@ -181,7 +182,8 @@ namespace Lantern.Rules
         /// <summary>Whether nothing but its place and the way it faces is different.</summary>
         public bool DiffersOnlyInPlace(HelperState other) => Owner == other.Owner && Weapon == other.Weapon && Mood == other.Mood
             && Since == other.Since && Steams == other.Steams && SentTo.Equals(other.SentTo) && Number == other.Number
-            && Carries == other.Carries && TakenMob == other.TakenMob;
+            && TakenMob == other.TakenMob
+            && Carries == other.Carries;
     }
 
     /// <summary>The player a Helper belongs to, as the Host sees them now.</summary>
@@ -325,6 +327,7 @@ namespace Lantern.Rules
             : whistlesUntil != null ? HelperMood.Whistles
             : sits ? HelperMood.Sits
             : comesFrom != null ? HelperMood.Comes
+            : Nose?.Mouth != null ? HelperMood.Climbs
             : Nose?.Mob > 0 ? (Nose.Holding ? HelperMood.Holds : HelperMood.Hauls)
             : buttsFrom != null ? HelperMood.Butts
             : Nose?.HiddenSince != null ? HelperMood.Hides : HelperMood.Walks;
@@ -335,7 +338,7 @@ namespace Lantern.Rules
             : whistlesUntil != null ? whistlesUntil.Value - Kind.Whistle
             : sits ? satFrom
             : comesFrom != null ? comesFrom.Value
-            : Nose?.Mob > 0 ? Nose.Since
+            : Nose?.Mouth != null || Nose?.Mob > 0 ? Nose.Since
             : buttsFrom ?? Nose?.HiddenSince ?? 0;
 
         public byte Steams { get; private set; }
@@ -389,7 +392,7 @@ namespace Lantern.Rules
         public bool Call(double now)
         {
             if (!placed || Mood != HelperMood.Walks && Mood != HelperMood.Butts && Mood != HelperMood.Hides
-                && Mood != HelperMood.Hauls && Mood != HelperMood.Holds)
+                && Mood != HelperMood.Hauls && Mood != HelperMood.Holds && Mood != HelperMood.Climbs)
                 return false;
             Nose?.Reset();
             comesFrom = now;

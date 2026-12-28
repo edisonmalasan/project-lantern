@@ -195,7 +195,7 @@ namespace Lantern.Tests.Rules
         public void ColdNoseKeepsOneStackThroughSaveAndInterruption(string end)
         {
             Pc reed = Joined(1, character: Armed(ItemKind.ColdNose, ItemKind.ButtonMice)), wick = Joined(2);
-            int id = DownTheShaft();
+            int id = DownTheShaft(x: 164);
             Swing(reed, ItemKind.ColdNose);
             PlayUntil(() => loose.IsCarried(id), 5);
             Fight(0.3);

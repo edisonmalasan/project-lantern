@@ -806,9 +806,9 @@ namespace Lantern.Rules
                 throw new InvalidDataException("That weapon calls no Helper.");
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesLeft = PackedRecord.ReadYesOrNo(reader);
-            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Holds);
+            var mood = (HelperMood)ReadUpTo(reader, (int)HelperMood.Climbs);
             bool hasMob = mood is HelperMood.Hauls or HelperMood.Holds;
-            if ((mood == HelperMood.Hides || hasMob) && kind != HelperKind.ColdNose
+            if ((mood is HelperMood.Hides or HelperMood.Climbs || hasMob) && kind != HelperKind.ColdNose
                 || kind == HelperKind.ColdNose && mood is HelperMood.Sits or HelperMood.Whistles or HelperMood.Flies)
                 throw new InvalidDataException("This Helper cannot do that.");
             double since = ReadTime(reader);
@@ -819,7 +819,8 @@ namespace Lantern.Rules
             byte number = ReadUpTo(reader, kind.Many - 1);
             var carries = (ItemKind)reader.ReadUInt16();
             // Item.Of throws for what this game does not know.
-            if (carries != ItemKind.None && (!kind.Fetches || Item.Of(carries) == null))
+            bool canFetch = kind.Fetches || kind == HelperKind.ColdNose && mood is HelperMood.Walks or HelperMood.Climbs;
+            if (carries != ItemKind.None && (!canFetch || Item.Of(carries) == null))
                 throw new InvalidDataException("It carries nothing like that.");
             int mob = hasMob ? reader.ReadInt32() : 0;
             if (hasMob && mob <= 0)
