@@ -62,7 +62,7 @@ SAYS = {
         "None": "- nothing to say", "Arrived": "- you are there", "Cancelled": "- you let go", "Lamp": "help.last_lamp_filling",
         "Retry": "home.retry", "Heal": "home.heal", "Thread": "home.thread", "Ghost": "home.ghost", "Changed": "home.changed",
         "Blocked": "home.blocked", "Boss": "refuse.boss_awake", "Night": "home.night", "Hit": "map.hit", "Fight": "home.fight",
-        "Bun": "home.bun", "Rested": "bed.mine", "NoBed": "bed.missing", "Bed": "help.bed_filling", "MissedBed": "bed.missed"},
+        "Bun": "home.bun", "Letter": "home.letter", "Rested": "bed.mine", "NoBed": "bed.missing", "Bed": "help.bed_filling", "MissedBed": "bed.missed"},
     "HomeSign": dict.fromkeys(["Clear", "Lamp", "Bed"], "- a sign over the friend"),
     "NoSale": {
         "None": "- it may", "Favourite": "refuse.favourite", "Quest": "refuse.sell_quest", "Boss": "refuse.sell_boss",
