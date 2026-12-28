@@ -31,6 +31,8 @@ namespace Lantern.Tests.Rules
             BossAttack first = AttackOn(reed);
             Assert.AreEqual((int)move, first.Move);
             WaitFor(() => now >= first.Begins + elapsed);
+            if (move == NobodyMove.Cough)
+                Assert.IsNotNull(reed.Guest.Soot);
             host.Hear(1, AsksToSit(reed, column));
             Fight(0.3);
             Assert.AreEqual((int)NobodyMove.Calm, AttackOn(reed).Move);
@@ -44,6 +46,9 @@ namespace Lantern.Tests.Rules
             reed.Guest.StepHouse(reed.Body, now, now + Tick, true, true);
             Assert.IsFalse(reed.Guest.IsSitting);
             Sign(NobodyPart.Calm);
+            Fight(1.6);
+            Assert.IsFalse(IsStoveOpen());
+            Assert.IsFalse(Parts.Any(p => p.Kind == (byte)NobodyPart.HenHouse));
         }
 
         [TestCase(true)]
@@ -65,8 +70,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(guarded, Sign(NobodyPart.GlowLight).Number == first.Number);
             Fight(0.4);
             Assert.AreEqual(edge, SetLeft(reed.Guest.PartsOf(NobodyHome.Number)), 0.01);
-            Body riding = InHouse(edge + 2, 2);
-            Assert.AreEqual(riding.X, reed.Guest.StepHouse(riding, now, now + 0.1, false, true).X);
+            double began = AttackOn(reed).Begins;
+            Body riding = InHouse(3, 2);
+            Assert.AreEqual(riding.X, reed.Guest.StepHouse(riding, began + 0.8, began + 0.9, false, true).X);
             Stand(reed, 10);
             BossAttack next = NextGust(reed, order.Number);
             Assert.AreEqual(edge, next.Details[0], 0.01);
@@ -198,7 +204,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Chairs();
             Stand(reed, 4);
             Fight(1);
-            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.Sit(At(13, 0), 0, InHouse(13))));
+            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.Sit(At(13, 0), 0, InHouse(15))));
             Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.Sit(At(1, 0), 0, reed.Body)));
             Assert.AreEqual(Refusal.Changed, Asked(reed, reed.Guest.Sit(At(5, 0), 0, reed.Body)));
         }

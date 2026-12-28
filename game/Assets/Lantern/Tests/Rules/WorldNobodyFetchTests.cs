@@ -125,6 +125,12 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(0.8, strike.Warning, 0.001);
             Assert.AreEqual(1.1, strike.Length, 0.001);
             Assert.AreEqual(players >= 3 ? 2 : 1, strike.Warned.Count);
+            for (int i = 0; i < strike.Warned.Count; i++)
+            {
+                float left = house.Whole.X + fetch.Details[2 * i + 1];
+                Assert.AreEqual(left, strike.Warned[i].Left);
+                Assert.AreEqual(left + 2, strike.Warned[i].Right);
+            }
             Assert.AreEqual((float)NobodyPart.HenHouse, fetch.Details[0]);
             Assert.IsEmpty(strike.Hurting(0.79f));
             Assert.IsTrue(strike.Hurting(0.8f).First().Meets(InHouse(fetch.Details[1] + 1, 6)));
@@ -172,6 +178,23 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NobodyFetchTheLetterBoxCannotTakeTheTurnAfterTheBench()
+        {
+            Pc reed = BeforeFetch(3);
+            BossAttack first = FetchOn(reed);
+            FetchOn(reed, first.Number);
+            WaitForTheOpenStove();
+            Sign(NobodyPart.LetterBox);
+            Sign(NobodyPart.GlowChair);
+            // Finish the bench clock in a single step, before another attack can replace the letter box.
+            now += 10.1;
+            host.Tick(now);
+            Sign(NobodyPart.CountedChair);
+            Sign(NobodyPart.LetterBox);
+            Assert.IsFalse(Parts.Any(p => p.Kind == (byte)NobodyPart.GlowTable || p.Kind == (byte)NobodyPart.CountedTable));
+        }
+
+        [Test]
         public void NobodyFetchAnEmptyBagCanWinAndTheGlowLetsWeaponsThrough()
         {
             Pc reed = BeforeFetch();
@@ -200,6 +223,33 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(Parts.Any(part => part.Kind == (byte)NobodyPart.HenHouse));
             WaitFor(() => Home.Phase == BossPhase.Beaten, 45);
             Assert.IsEmpty(Parts);
+        }
+
+        [TestCase(NobodyMove.Slam, 0.2)]
+        [TestCase(NobodyMove.Gust, 1.1)]
+        [TestCase(NobodyMove.Cough, 0.9)]
+        [TestCase(NobodyMove.Fetch, 0.82)]
+        public void NobodyFetchTiltInterruptsAnAttack(NobodyMove move, double elapsed)
+        {
+            Pc reed = BeforeFetch();
+            BossAttack first = FetchOn(reed);
+            WaitForTheOpenStove();
+            BossPart hen = Sign(NobodyPart.HenHouse);
+            Stand(reed, hen.X - house.Whole.X - 0.5f);
+            host.Rolls = new Rolls(n => (int)move % n);
+            WaitFor(() => reed.Guest.Attacks.TryGetValue(NobodyHome.Number, out BossAttack order)
+                && order.Number != first.Number);
+            BossAttack old = AttackOn(reed);
+            Assert.AreEqual((int)move, old.Move);
+            WaitFor(() => now >= old.Begins + elapsed);
+            Hit(reed, Swing(reed), HitTarget.BossPart(NobodyHome.Number, hen.Number));
+            Fight(0.4);
+            Assert.AreEqual((int)NobodyMove.Tilt, AttackOn(reed).Move);
+            Assert.IsNull(reed.Guest.Soot);
+            reed.Guest.BeHit(HurtBy.Boss(NobodyHome.Number, old.Number), now, reed.Body);
+            Fight(0.5);
+            Assert.AreEqual(100, Life(1).Health);
+            Assert.IsFalse(Parts.Any(p => p.Kind == (byte)NobodyPart.Bench));
         }
 
         [Test]

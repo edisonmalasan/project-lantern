@@ -12,7 +12,7 @@ namespace Lantern.Rules
         {
             if (!IsHomeFighting || bosses[NobodyHome.Number].Now.Since != since)
                 return Refusal.Changed;
-            if (asked.IsFarFromThere || !home.Holds(asked.Guest.Seen.Value))
+            if (asked.IsFarFromThere || !(asked.Guest.Seen is Body here) || !home.Holds(here))
                 return Refusal.TooFar;
             if (!homeFight.IsIn(asked.Player))
                 return Refusal.NotYet;
