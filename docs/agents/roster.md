@@ -24,7 +24,7 @@ Working now: Producer, Item Programmer, Level Designer, Writer Designer and two 
 | **Art Director** | Paused | The Lost Postman PASS, merged | The things without a picture, once drawn (Peg is drawn and merged, judged by the Producer) |
 | **Writer Designer** | Working | Joins the letters onto The Boot (`merge/letters`, Messages 78, Save 21) | Review |
 | **Lead Programmer** | Paused | Three reviews waiting were given to others | `feat/unity-world` up to date after the merges |
-| **Item Programmer** | Working | Mends the fault they found in The Boot (`merge/boot-2`), then `fix/cover-by-real-bodies` | The worn finds, slices 6 to 11 (`3H.2`) |
+| **Item Programmer** | Working | Builds the worn finds, slices 6 to 11 (`feat/worn-finds-b`) | A look at the mends of Little Uncle's weapons |
 | **Artist and Animator** | Paused | Peg is drawn by a helper and merged (#99) | The things without a picture ([brief](briefs.md)) |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
