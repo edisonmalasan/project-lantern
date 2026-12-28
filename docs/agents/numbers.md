@@ -17,7 +17,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | 10 (`LostThing`, 2R) | **11** |
 | `HurtOf` | `Life.cs` | **7** (`Cactus`, #81) | — | **8** |
 | `Messages.Version` | `Messages.cs` | **59** (`feat/conker` merged `9103a643`) | 58 (#93 slice 6 — bumps past live at merge), 60 (paint strokes, #95), 61 (2R-1, #98), 62 (#93 slice 8), 63 (Thigh Bone, #91), 64 (Peg 2J-1, #99), 65 (Camel Spit, #91) | **66** |
-| `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | 16 (`NightVersion`, 2R-1 #98), 17 (Peg 2J-1, #99), 18 (Ask Crumb slice 2, #100); 3H.1 takes next free at merge | **19** |
+| `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | 17 Peg 2J-1 (`#99`), 18 Ask Crumb slice 2 (`#100`), 19 the Night 2R-1 (`#98`), 20 3H.1. **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used | **21** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
 
