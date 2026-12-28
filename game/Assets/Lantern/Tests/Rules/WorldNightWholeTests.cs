@@ -10,7 +10,7 @@ namespace Lantern.Tests.Rules
     /// <summary>
     /// A whole Night of Lost Things, played by one to four over a bad connection, and what later tickets ask of it
     /// (#98, slice 2R-6; docs/sandbox/ticket-night-of-lost-things.md, sections 6 and 7). Nobody touches the Night's own
-    /// numbers here: players beat, carry and buy, and all that is checked comes of that.
+    /// numbers here: players beat and carry, and all that is checked comes of that.
     /// </summary>
     public sealed class WorldNightWholeTests
     {
