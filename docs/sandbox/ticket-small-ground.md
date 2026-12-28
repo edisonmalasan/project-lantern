@@ -184,7 +184,7 @@ New:
 | **S3 Nothing was cut** | Keep each unbuilt reservation as in section 1. Compare only against the intended overlaps, never every `Way` the maker happened to cut |
 | **S4 The ways are clear** | Each road is six clear above its floor from end to end, but for Platforms of a shaft; nothing loose lies over a way |
 
-**Decision needed before slice 6.** The lower road runs through the Great Cave and Old Mine at feet 141. S4 as written removes the Cave’s two-Block steps and the Mine’s timber at 738–739 and 770–771. `StampGreatPlaces` and C67 both skip cells inside a `Way`, so C67 alone cannot catch that loss. Decide whether those two interiors keep their drawings with a walkable low route or have six clear rows. Test the agreed cells directly on both sides.
+**Producer decision for S4.** Keep the Great Cave and Old Mine drawings where the lower road crosses them. Test the low route both ways and check the drawn steps and timber directly in both orientations. Keep six clear rows everywhere else on the four roads.
 
 **The targets come from `WorldPlan.Small`, not from a list in the check.** So a new place is asked for by itself.
 
