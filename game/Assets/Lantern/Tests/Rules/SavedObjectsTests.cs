@@ -341,6 +341,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Text(saved.Objects), Text(opened.Objects));
             StringAssert.Contains($"Seed={Seed}", Fields(made.Plan));
             Assert.AreEqual(Fields(made.Plan), Fields(opened.Plan));
+            Assert.IsNull(made.Plan.Small, "only a Small World has that");
             Assert.AreEqual(made.Plan.SkyFrom, opened.World.SkyFrom);
             Assert.Throws<ArgumentNullException>(() => new SavedWorld(Id, "Old Harbour", (MadeWorld)null));
         }

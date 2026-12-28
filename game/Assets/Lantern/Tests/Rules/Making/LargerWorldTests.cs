@@ -193,6 +193,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(opened.Objects.IsProtected(new Spot(400, 181)), "Nobody digs the ground from under Crumb.");
             // Everything that lies or grows in it, firs and cacti too.
             CollectionAssert.AreEqual(made.Plan.Finds.Select(find => find.ToString()), opened.Plan.Finds.Select(find => find.ToString()));
+            Assert.AreEqual(((SmallPlan)null, (SmallPlan)null), (made.Plan.Small, opened.Plan.Small), "only a Small World has that");
         }
     }
 }
