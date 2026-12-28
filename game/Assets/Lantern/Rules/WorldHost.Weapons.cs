@@ -417,7 +417,8 @@ namespace Lantern.Rules
                 nut.Paid = true;
                 answer = new HitAnswer(HitRefusal.None, damage, 1);
             }
-            if (lines.TryGetValue((asked.Player, hit.Use), out Sweep line))
+            // A batted stone keeps its thrower's use number. It cannot confirm the batter's sweep.
+            if (own?.Weapon == ItemKind.LongSting && lines.TryGetValue((asked.Player, hit.Use), out Sweep line))
             {
                 if (damage > 0 && !line.Paid)
                 {

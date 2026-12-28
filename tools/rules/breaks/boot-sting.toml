@@ -1,0 +1,7 @@
+# The Other Boot and Long Sting (#91).
+
+[[break]]
+name = "a batted stone pays for the batter's sweep and confirms its tip"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "own?.Weapon == ItemKind.LongSting && lines.TryGetValue"
+new = "lines.TryGetValue"
