@@ -304,6 +304,10 @@ namespace Lantern.Rules
         public CraftPage CraftingPage(Body player) =>
             CraftPage.Of(character, Objects.ChestsNear(player), Objects.StationsNear(player));
 
+        /// <summary>The card of "What is this for?" for this player where they stand. Nothing is asked. Make it when it opens
+        /// and when something changed (WhatFor).</summary>
+        public WhatFor WhatIsFor(Thing thing, Body player) => WhatFor.Of(thing, character, Objects.PlacedChestsNear(player));
+
         /// <summary>Makes something. What is missing for it says Crafting.Check, before this is pressed.</summary>
         public Refusal Make(int recipe, Body player)
         {
