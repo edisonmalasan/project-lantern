@@ -107,12 +107,14 @@ namespace Lantern.Rules
                 Rest();
                 before = default;
             }
+            bool starting = working == null;
             Refusal answer = Act(seconds, input, player, others);
+            guest.DiggingHand = Action == Deed.Dig && Progress < 1 ? this : null;
             // now is network time at the end of this step. A push travels with the actual request.
             if (Duration > 0)
             {
                 if (before.Action != Action || before.Target != Target || before.Second != Second
-                    || before.Duration != Duration || before.Progress == 1)
+                    || before.Duration != Duration || before.Progress == 1 || starting)
                     guest.ShowSwing(new HandMotion(Action, Target.Value, Second, now - Duration * Progress, Duration), player);
             }
             else if (before.Duration > 0)
@@ -315,8 +317,7 @@ namespace Lantern.Rules
                 return Refusal.None;
             }
 
-            double takes = deed == Deed.Cut ? Gather.SecondsToCut(character.Bag.PowerOf(Tool.Axe)).Value
-                : Math.Max(SwingAt(spot), Second is Spot other ? SwingAt(other) : 0);
+            double takes = SwingTime(deed, spot);
             if (working != spot || takes != workingTakes)
             {
                 working = spot;
@@ -339,9 +340,24 @@ namespace Lantern.Rules
             return refusal;
         }
 
+        // Check each confirmed exchange. By the next Step the original gear may be back.
+        internal void CheckDiggingRate()
+        {
+            if (working is Spot spot && SwingTime(Deed.Dig, spot) != workingTakes)
+            {
+                Rest();
+                Progress = 0;
+            }
+        }
+
+        private double SwingTime(Deed deed, Spot spot) =>
+            deed == Deed.Cut ? Gather.SecondsToCut(character.Bag.PowerOf(Tool.Axe)).Value
+                : Math.Max(SwingAt(spot), Second is Spot other ? SwingAt(other) : 0);
+
+        // A Spot may no longer be diggable when the gear arrives.
         private double SwingAt(Spot spot) =>
             Digging.SecondsFor(guest.World[spot], character.Bag.PowerOf(Tool.Pick),
-                Digging.Faster(character.Bag, guest.World[spot].Kind)).Value;
+                Digging.Faster(character.Bag, guest.World[spot].Kind)) ?? double.PositiveInfinity;
 
         // The other of the two rows that somebody passes through; above or below them, the next further from them.
         private Spot? Beside(Spot spot, Body player)

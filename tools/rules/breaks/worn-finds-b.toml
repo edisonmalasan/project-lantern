@@ -55,6 +55,12 @@ old = "fused ? 2 * reach : reach"
 new = "fused ? 4 * reach : reach"
 
 [[break]]
+name = "a second StartHeal pays early without lighting the Fuse"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = "if (healsAt <= now + Early)\n                Heal();"
+new = "if (healsAt <= now + Early) { var notify = PaidHeal; PaidHeal = null; Heal(); PaidHeal = notify; }"
+
+[[break]]
 name = "a payment while the Fuse still burns keeps its old expiry"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
 old = "guest.FuseUntil = clock + 5;"
@@ -255,8 +261,26 @@ new = "true"
 [[break]]
 name = "a repeated ending removes a newer confirmed thread"
 file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
-old = "if (player == Player && number < confirmedHold)"
-new = "if (player == Player && number < 0)"
+old = "number < last || number == last"
+new = "number == last"
+
+[[break]]
+name = "only the owner ignores a repeated ending"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "number < last || number == last"
+new = "player == Player && number < last || number == last"
+
+[[break]]
+name = "a repeated live packet brings a finished thread back"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " || number == last && !threads.ContainsKey(player)"
+new = ""
+
+[[break]]
+name = "the next player with that number inherits the previous hold number"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = "confirmedHolds.Remove(gone);"
+new = ""
 
 [[break]]
 name = "Knot follows the wrong hold"

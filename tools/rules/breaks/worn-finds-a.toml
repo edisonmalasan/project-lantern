@@ -110,14 +110,32 @@ new = "or BlockKind.MeadowSoil;"
 name = "3 · WorldHand ignores Dirty Fingernails"
 file = "game/Assets/Lantern/Rules/WorldHand.cs"
 old = '''Digging.SecondsFor(guest.World[spot], character.Bag.PowerOf(Tool.Pick),
-                Digging.Faster(character.Bag, guest.World[spot].Kind)).Value;'''
-new = "Digging.SecondsFor(guest.World[spot], character.Bag.PowerOf(Tool.Pick)).Value;"
+                Digging.Faster(character.Bag, guest.World[spot].Kind)) ?? double.PositiveInfinity;'''
+new = "Digging.SecondsFor(guest.World[spot], character.Bag.PowerOf(Tool.Pick)) ?? double.PositiveInfinity;"
 
 [[break]]
 name = "3 · WorldHand keeps unfinished swing progress when rate changes"
 file = "game/Assets/Lantern/Rules/WorldHand.cs"
 old = "if (working != spot || takes != workingTakes)"
 new = "if (working != spot)"
+
+[[break]]
+name = "3 · the hand misses a rate change between two steps"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "DiggingHand?.CheckDiggingRate();"
+new = ""
+
+[[break]]
+name = "3 · even the same digging rate loses progress"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "working is Spot spot && SwingTime(Deed.Dig, spot) != workingTakes"
+new = "working.HasValue"
+
+[[break]]
+name = "3 · a restart at the old rate is invisible to a friend"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "before.Progress == 1 || starting"
+new = "before.Progress == 1"
 
 [[break]]
 name = "3 · WorldHost.SwingHand ignores Dirty Fingernails"

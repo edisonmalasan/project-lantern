@@ -15,6 +15,7 @@ namespace Lantern.Rules
 
         private void CheckWornMoves()
         {
+            DiggingHand?.CheckDiggingRate();
             if (!character.Bag.IsWearing(ItemKind.SecondKnot))
                 knot = null;
             if (!character.Bag.IsWearing(ItemKind.BouncingBoots))

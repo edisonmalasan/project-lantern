@@ -92,6 +92,8 @@ namespace Lantern.Rules
                     int gone = Messages.ReadAll(reader, r => r.ReadInt32());
                     lives.Remove(gone);
                     hands.Remove(gone);
+                    threads.Remove(gone);
+                    confirmedHolds.Remove(gone);
                     homeSigns.Remove(gone);
                     worn.Remove(gone);
                     feet.Remove(gone);

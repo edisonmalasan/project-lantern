@@ -11,8 +11,8 @@ namespace Lantern.Rules
         private readonly Dictionary<int, ThreadEnd> threads = new Dictionary<int, ThreadEnd>();
         // The number of the request by which Held was asked for.
         private int heldNumber;
-        // A local replacement may still be awaiting its answer when the previous hold ends.
-        private int confirmedHold;
+        // Retain the number after an ending. An old announcement cannot bring back the thread.
+        private readonly Dictionary<int, int> confirmedHolds = new Dictionary<int, int>();
         // Until refusal or the Host's ending, even after letting go. An accepted hold can still run out of Light.
         private readonly HashSet<int> wakeAnswers = new HashSet<int>();
         private bool isPulled;
@@ -230,15 +230,15 @@ namespace Lantern.Rules
                         }
                         return (who, hold, tied, cut);
                     });
-                    if (player == Player && number < confirmedHold)
+                    if (confirmedHolds.TryGetValue(player, out int last)
+                        && (number < last || number == last && !threads.ContainsKey(player)))
                         return true;
                     bool isHeld = player == Player && IsHeld(number);
                     if (isHeld && grant is { } offered && !IsStuckBatTop(offered.X, offered.Y))
                         return true;
                     if (!end.IsNothing)
                     {
-                        if (player == Player)
-                            confirmedHold = number;
+                        confirmedHolds[player] = number;
                         end = WakeEnd(end);
                         threads[player] = end;
                         // The Host names an object by its lowest Spot, whichever they named.
