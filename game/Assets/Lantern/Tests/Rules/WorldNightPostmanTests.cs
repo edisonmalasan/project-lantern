@@ -343,7 +343,7 @@ namespace Lantern.Tests.Rules
             Until(50);
             host.Hurt(1, 1000, HurtFrom.NoArmourHelps);
             Play(1);
-            Assert.AreNotEqual(LifeState.Stands, host.LifeOf(1).State);
+            Assert.AreNotEqual(LifeState.Stands, host.LifeOf(1).Value.State);
             Until(70);
             Assert.IsEmpty(There);
         }
@@ -369,7 +369,7 @@ namespace Lantern.Tests.Rules
             Body body = At(x);
             IReadOnlyList<Spot> places = NightPostman.Places(world, Plot, body, new[] { new PlayerThere(body, MobPlace.DimOrUnderground) }, lamps);
             foreach (Spot place in places)
-                Assert.IsTrue(world[new Spot(place.X, place.Y - 1)].CarriesFeet);
+                Assert.AreNotEqual(BlockKind.None, world[new Spot(place.X, place.Y - 1)].Kind);
             return places.Select(place => place.X).ToArray();
         }
 
