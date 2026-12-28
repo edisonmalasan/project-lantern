@@ -214,9 +214,43 @@ new = '''                ItemKind.HouseBed, ItemKind.HouseChest, ItemKind.HouseL
 name = "Crumb pays 1 for a Shade lamp"
 file = "game/Assets/Lantern/Rules/Prices.cs"
 old = '''            (8, new[] { ItemKind.StrayHand, ItemKind.Conker, ItemKind.ShadeLamp }),
-            (7, new[] { ItemKind.PearlLamp, ItemKind.HardHead, ItemKind.ThumbSkates }),'''
+            (7, new[] { ItemKind.PearlLamp, ItemKind.HardHead, ItemKind.ThumbSkates }),
+            (6, new[] { ItemKind.Chest, ItemKind.RestPotion }),
+            (5, new[] { ItemKind.Workbench, ItemKind.PracticeDummy, ItemKind.LampPost, ItemKind.Stamp,
+                ItemKind.MapLetter }),
+            (4, new[] { ItemKind.Table, ItemKind.BellPick }),
+            (3, new[] { ItemKind.SnipperIron, ItemKind.LeadPipe, ItemKind.SiltPearl, ItemKind.PaperWing, ItemKind.Button,
+                ItemKind.ThreadWax, ItemKind.Fur, ItemKind.WhiteHide, ItemKind.Claw, ItemKind.SummerGem, ItemKind.Bandage,
+                ItemKind.ColdIronOre, ItemKind.FrostMint, ItemKind.Saltwort, ItemKind.Door, ItemKind.Bone, ItemKind.LongBone,
+                ItemKind.StripedSkin, ItemKind.Sacking, ItemKind.PaintPot,
+                ItemKind.ColdIronBar }),
+            (3, new[] { ItemKind.HouseDoor, ItemKind.HouseTable, ItemKind.HouseChair,
+                ItemKind.HouseBed, ItemKind.HouseChest, ItemKind.HouseLamp, ItemKind.TurnipLamp, ItemKind.ConeLamp }),
+            (2, new[] { ItemKind.FlatStone, ItemKind.CandleWax, ItemKind.BedSpring, ItemKind.LampOil, ItemKind.Scrap,
+                ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
+                ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
+                ItemKind.Lampcap, ItemKind.Glowbud, ItemKind.BrassOre, ItemKind.BrassBar, ItemKind.FirCone, ItemKind.Cactus,
+                ItemKind.Chair, ItemKind.PaperLantern, ItemKind.Chestnut }),
+            (1, new[] { ItemKind.Timber, ItemKind.Lamp }));'''
 new = '''            (8, new[] { ItemKind.StrayHand, ItemKind.Conker }),
-            (7, new[] { ItemKind.PearlLamp, ItemKind.HardHead, ItemKind.ThumbSkates }),'''
+            (7, new[] { ItemKind.PearlLamp, ItemKind.HardHead, ItemKind.ThumbSkates }),
+            (6, new[] { ItemKind.Chest, ItemKind.RestPotion }),
+            (5, new[] { ItemKind.Workbench, ItemKind.PracticeDummy, ItemKind.LampPost, ItemKind.Stamp,
+                ItemKind.MapLetter }),
+            (4, new[] { ItemKind.Table, ItemKind.BellPick }),
+            (3, new[] { ItemKind.SnipperIron, ItemKind.LeadPipe, ItemKind.SiltPearl, ItemKind.PaperWing, ItemKind.Button,
+                ItemKind.ThreadWax, ItemKind.Fur, ItemKind.WhiteHide, ItemKind.Claw, ItemKind.SummerGem, ItemKind.Bandage,
+                ItemKind.ColdIronOre, ItemKind.FrostMint, ItemKind.Saltwort, ItemKind.Door, ItemKind.Bone, ItemKind.LongBone,
+                ItemKind.StripedSkin, ItemKind.Sacking, ItemKind.PaintPot,
+                ItemKind.ColdIronBar }),
+            (3, new[] { ItemKind.HouseDoor, ItemKind.HouseTable, ItemKind.HouseChair,
+                ItemKind.HouseBed, ItemKind.HouseChest, ItemKind.HouseLamp, ItemKind.TurnipLamp, ItemKind.ConeLamp }),
+            (2, new[] { ItemKind.FlatStone, ItemKind.CandleWax, ItemKind.BedSpring, ItemKind.LampOil, ItemKind.Scrap,
+                ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
+                ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
+                ItemKind.Lampcap, ItemKind.Glowbud, ItemKind.BrassOre, ItemKind.BrassBar, ItemKind.FirCone, ItemKind.Cactus,
+                ItemKind.Chair, ItemKind.PaperLantern, ItemKind.Chestnut }),
+            (1, new[] { ItemKind.Timber, ItemKind.Lamp, ItemKind.ShadeLamp }));'''
 
 [[break]]
 name = "Crumb still pays 12 for Hard Head"

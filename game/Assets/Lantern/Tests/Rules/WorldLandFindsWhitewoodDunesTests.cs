@@ -173,25 +173,30 @@ namespace Lantern.Tests.Rules
             AssertStands(reed.Player, 100, 3);
             Assert.AreEqual(162 + 1.5f, reed.Body.X, 0.01f);
 
-            // Save, reopen and let a late friend see the placed lamp.
-            SavedWorld saved = SavedAndOpened();
-            var reopened = new WorldHost(saved);
-            WorldGuest late = reopened.JoinHere(2, NewCharacter("Wick"), new Body(160.5f, Ground + 0.4f, 0.8f, 0.8f));
-            Assert.AreEqual(objectKind, saved.Objects[spot]?.Kind);
-            Assert.AreEqual(objectKind, late.Objects[spot]?.Kind);
+            // Save, reopen, let a late friend join over PretendLine, verify lamp & light before changes, then break & replace in that reopened World.
+            Reopen();
+            pcs.Clear();
+            Pc late = Joined(2, 160.5f, NewCharacter("Wick"));
+            Assert.AreEqual(objectKind, objects[spot]?.Kind);
+            Assert.AreEqual(objectKind, late.Guest.Objects[spot]?.Kind);
+            Assert.Contains(LightSource.Round(spot, 12), late.Guest.Objects.Lights.ToArray());
 
-            // Breaking gives its own Item (not Lamp), removes room light, and replacing works.
-            Assert.AreEqual(Refusal.None, reed.Guest.TakeObject(spot, reed.Body));
+            // Breaking gives its own Item (not Lamp), removes room light, and replacing works in the reopened World.
+            Assert.AreEqual(Refusal.None, late.Guest.TakeObject(spot, late.Body));
             Play(0.3);
             Assert.IsNull(objects[spot]);
+            Assert.IsNull(late.Guest.Objects[spot]);
             Assert.IsFalse(RoomCheck.FromDoor(truth, objects, door, 160.5f).Report.HasLight);
-            int droppedId = reed.Guest.Loose.Single(entry => entry.Value.Stack.Kind == kind).Key;
-            Assert.AreEqual(Refusal.None, reed.Guest.PickUp(droppedId, reed.Body));
+            int droppedId = late.Guest.Loose.Single(entry => entry.Value.Stack.Kind == kind).Key;
+            Assert.AreEqual(Refusal.None, late.Guest.PickUp(droppedId, late.Body));
             Play(0.3);
-            Assert.AreEqual(1, HostsBag(reed).CountOf(kind));
-            Assert.AreEqual(Refusal.None, reed.Guest.PutObject(FindPlace(reed, kind), spot, reed.Body, Nobody));
+            Assert.AreEqual(1, HostsBag(late).CountOf(kind));
+            Assert.AreEqual(Refusal.None, late.Guest.PutObject(FindPlace(late, kind), spot, late.Body, Nobody));
             Play(0.3);
             Assert.AreEqual(objectKind, objects[spot]?.Kind);
+            Assert.AreEqual(objectKind, late.Guest.Objects[spot]?.Kind);
+            Assert.Contains(LightSource.Round(spot, 12), late.Guest.Objects.Lights.ToArray());
+            Assert.IsTrue(RoomCheck.FromDoor(truth, objects, door, 160.5f).Report.HasLight);
         }
 
         [Test]
@@ -210,8 +215,11 @@ namespace Lantern.Tests.Rules
                 : Joined(1, 162.5f, WearingAccessory(ItemKind.ThumbSkates, hidden));
             SavedCharacter unwornBag = NewCharacter("Unworn");
             unwornBag.Bag.Put(1, new Stack(ItemKind.ThumbSkates, 1), favourite: true);
-            unwornBag.Owed.Add(new Stack(ItemKind.ThumbSkates, 1));
             Pc unworn = Joined(2, 162.5f, unwornBag);
+
+            SavedCharacter owedFull = FullBag(0);
+            owedFull.Owed.Add(new Stack(ItemKind.ThumbSkates, 1));
+            Pc owed = Joined(3, 162.5f, owedFull);
 
             int frostGulp = Mobs.Add(new MobState(MobKind.FrostGulp, 160f, Ground + 0.5f, true));
             var slide = new Slide(new Body(161.4f, Ground + 0.5f, 1.2f, 1f), true);
@@ -219,16 +227,28 @@ namespace Lantern.Tests.Rules
             host.LeavesIce(frostGulp, slide);
             Play(0.3);
             Assert.IsNotEmpty(unworn.Guest.Ice);
+            Assert.IsNotEmpty(owed.Guest.Ice);
 
             // 1. Worn (normal and hidden): full grip everywhere.
             Assert.IsFalse(worn.Guest.IsOnIce(onStrip));
             Assert.IsFalse(worn.Guest.IsOnIce(onIce));
             Assert.IsFalse(worn.Guest.IsOnIce(onClearIce));
 
-            // 2. Unworn in bag (including favourite) and Owed: still slippery on all three.
+            // 2. Unworn favourite in bag: still slippery on all three.
             Assert.IsTrue(unworn.Guest.IsOnIce(onStrip));
             Assert.IsTrue(unworn.Guest.IsOnIce(onIce));
             Assert.IsTrue(unworn.Guest.IsOnIce(onClearIce));
+
+            // 3. Owed with a full bag: stays owed, in neither gear nor bag, and gives no grip.
+            Assert.IsFalse(host.WhoIs(owed.Player).Owed.IsNothing);
+            Assert.AreEqual(1, host.WhoIs(owed.Player).Owed.Things.Count(s => s.Kind == ItemKind.ThumbSkates));
+            Assert.IsFalse(owedFull.Bag.IsWearing(ItemKind.ThumbSkates));
+            Assert.AreEqual(0, owedFull.Bag.CountOf(ItemKind.ThumbSkates));
+            Assert.IsFalse(HostsBag(owed).IsWearing(ItemKind.ThumbSkates));
+            Assert.AreEqual(0, HostsBag(owed).CountOf(ItemKind.ThumbSkates));
+            Assert.IsTrue(owed.Guest.IsOnIce(onStrip));
+            Assert.IsTrue(owed.Guest.IsOnIce(onIce));
+            Assert.IsTrue(owed.Guest.IsOnIce(onClearIce));
 
             Assert.IsTrue(Slippery.IsUnder(truth, host.Ice, onClearIce, bag: null));
             Assert.IsTrue(Slippery.IsUnder(truth, host.Ice, onClearIce, unwornBag.Bag));
@@ -248,9 +268,19 @@ namespace Lantern.Tests.Rules
 
             SavedCharacter unwornBag = NewCharacter("Unworn");
             unwornBag.Bag.Put(1, new Stack(ItemKind.ParasolHat, 1), favourite: true);
-            unwornBag.Owed.Add(new Stack(ItemKind.ParasolHat, 1));
             Pc unworn = Joined(2, 160.5f, unwornBag);
             Assert.AreEqual(20f, unworn.Guest.FallLimit(20f, up: true, dashing: false, forced: false));
+
+            SavedCharacter owedFull = FullBag(0);
+            owedFull.Owed.Add(new Stack(ItemKind.ParasolHat, 1));
+            Pc owed = Joined(3, 160.5f, owedFull);
+            Assert.IsFalse(host.WhoIs(owed.Player).Owed.IsNothing);
+            Assert.AreEqual(1, host.WhoIs(owed.Player).Owed.Things.Count(s => s.Kind == ItemKind.ParasolHat));
+            Assert.IsFalse(owedFull.Bag.IsWearing(ItemKind.ParasolHat));
+            Assert.AreEqual(0, owedFull.Bag.CountOf(ItemKind.ParasolHat));
+            Assert.IsFalse(HostsBag(owed).IsWearing(ItemKind.ParasolHat));
+            Assert.AreEqual(0, HostsBag(owed).CountOf(ItemKind.ParasolHat));
+            Assert.AreEqual(20f, owed.Guest.FallLimit(20f, up: true, dashing: false, forced: false));
         }
     }
 }
