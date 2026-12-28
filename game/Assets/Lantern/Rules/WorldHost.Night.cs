@@ -135,14 +135,22 @@ namespace Lantern.Rules
             Blow? own = hit.Player == asked.Player ? Weapons.BlowOf(asked.Player, hit.Use) : null;
             if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
                 return new HitAnswer(HitRefusal.NothingThere);
+            if (own is Blow kick && kick.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, kick, room))
+                return new HitAnswer(HitRefusal.NothingThere);
             Body? end = own == null ? null : Weapons.EndOf(asked.Player, hit.Use, WhereIs);
             HitAnswer answer = own?.Weapon == ItemKind.Conker ? ConkerHit(asked, hit, room, hit.Target.Enemy)
                 : Weapons.Hit(asked.Player, hit, room, world, clock, hit.Target.Enemy, objects, end);
             if (answer.Refusal != HitRefusal.None)
                 return answer;
-            night.Shove(hit.Target.Number, asked.Player, asked.Seen.X, own?.FacesLeft != true, stallPlot.Value, clock);
-            isNightTouched = true;
+            Shoves(hit.Target.Number, asked.Player, asked.Seen.X, own?.FacesLeft == true);
             return new HitAnswer(HitRefusal.None);
+        }
+
+        // facesLeft: how whoever strikes it looks, for one that is right where the blow comes from.
+        private void Shoves(int twin, int player, float fromX, bool facesLeft)
+        {
+            night.Shove(twin, player, fromX, !facesLeft, stallPlot.Value, clock);
+            isNightTouched = true;
         }
 
         private void TellAllNight(Guest joining)

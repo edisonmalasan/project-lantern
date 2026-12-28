@@ -40,7 +40,7 @@ namespace Lantern.Rules
             if (luck == null)
                 throw new ArgumentNullException(nameof(luck));
             MobState it = MobsThere[mob];
-            if (it.Kind == MobKind.FourHump || Calms(mob, takingPart, byHelper))
+            if (it.Kind == MobKind.FourHump || Calms(mob, takingPart, rolls, luck, byHelper))
                 return;
             if (it.Kind == MobKind.LooseEnd && it.Act != MobAct.WoundPot && WindUp(mob, it))
                 return;

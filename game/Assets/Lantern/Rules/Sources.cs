@@ -189,9 +189,12 @@ namespace Lantern.Rules
                 foreach (GulpInside inside in GulpInside.All)
                     if (!inside.Gives.IsNothing && inside.Gives.Thing.Kind == kind)
                         rank = Math.Max(rank, IsOften(inside.Share, 100) ? 2 : 1);
-            // Own lines: no table lists the Hill Ram's acorns (OwnOak) or the pack's third-defeat Thigh Bone (AddPackReward).
+            // Own lines: no table lists the Hill Ram's acorns (OwnOak), the pack's third-defeat Thigh Bone (AddPackReward) or
+            // what a Cross Boot gives once in a Night.
             if (mob == MobKind.HillRam && kind == ItemKind.Acorn)
                 rank = 2;
+            if (mob == MobKind.CrossBoot && kind == MobDrops.CalmedBoot.Item)
+                rank = 1;
             if (mob == MobKind.NobodysTracks && kind == ItemKind.ThighBone)
                 rank = Math.Max(rank, 1);
             return rank;

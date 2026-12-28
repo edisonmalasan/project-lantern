@@ -11,6 +11,8 @@ namespace Lantern.Rules
             internal Boots Boots;
             // Where the waiting one hangs.
             internal float ToeX, ToeY;
+            // How its player looked at the last kick.
+            internal bool FacesLeft;
             internal bool IsNews;
             // Null unless one falls.
             internal Sole Sole;
@@ -40,7 +42,7 @@ namespace Lantern.Rules
                 {
                     one.Boots = released;
                     BootShadow falls = released.Falling.Value;
-                    one.Sole = new Sole(falls, one.ToeY, OtherBoot.Cover(world, objects, falls, one.ToeY, falls.Top));
+                    one.Sole = new Sole(falls, one.ToeY, OtherBoot.Cover(world, objects, falls, one.ToeY, falls.Top), one.FacesLeft);
                     Falls(there.Key, one);
                 }
                 one.Boots = one.Boots.At(clock);
@@ -58,6 +60,7 @@ namespace Lantern.Rules
             if (!kickers.TryGetValue(kick.Player, out Kicker one))
                 kickers.Add(kick.Player, one = new Kicker());
             (one.ToeX, one.ToeY) = OtherBoot.Toe(world, objects, kick);
+            one.FacesLeft = kick.FacesLeft;
             one.Boots = one.Boots.Kicked(kick.Use, clock,
                 count => OtherBoot.Shadow(world, objects, one.ToeX, one.ToeY, kick.Use, count, clock + OtherBoot.Quiet));
             one.IsNews = true;

@@ -14,29 +14,33 @@ namespace Lantern.Rules
             internal readonly float ToeY;
             // The highest that was in its way as it left. More than its landing where the toe is over the low part of a slope.
             internal readonly float Ground;
+            // Which way it moves a lost thing that is right under its middle.
+            internal readonly bool FacesLeft;
             // How high it was when somebody last looked, and whether anybody has.
             internal float High;
             internal bool HasBegun;
-            // Whom it has met, as Weapons knows them, and what came of those since.
+            // Whom it has met, as Weapons knows them, and what came of those since. A cross lost thing goes by its calm number.
             internal readonly HashSet<int> Met = new HashSet<int>();
 
-            internal Sole(BootShadow it, float toeY, float ground)
+            internal Sole(BootShadow it, float toeY, float ground, bool facesLeft)
             {
                 Is = it;
                 ToeY = toeY;
                 Ground = ground;
+                FacesLeft = facesLeft;
                 High = it.Top;
             }
         }
 
         /// <summary>
         /// The one blow of this weapon, for whatever plays it again: the boot at its full width comes down over this toe in the
-        /// same moment, for this player and with this damage. Nothing of it stays.
+        /// same moment, for this player and with this damage. Nothing of it stays. facesLeft: which way it moves a calm lost
+        /// thing that is right under its middle.
         /// </summary>
         public void DropsBoot(int player, float toeX, float toeY, int damage, bool facesLeft = false)
         {
             if (OtherBoot.Shadow(world, objects, toeX, toeY, 0, OtherBoot.Most, clock) is BootShadow it)
-                SoleMeets(player, new Sole(it, toeY, it.Landing), it.Landing, damage, () => true);
+                SoleMeets(player, new Sole(it, toeY, it.Landing, facesLeft), it.Landing, damage, () => true);
         }
 
         // As far down as it is by the Host's clock.
@@ -67,8 +71,13 @@ namespace Lantern.Rules
                 if (!goesOn() || !guests.TryGetValue(player, out Guest guest))
                     return;
                 // A blow before this one may have beaten it.
-                if (!IsUnderSole(target) || !sole.Met.Add(enemy) || Stopped(target, from))
+                if (!IsUnderSole(target) || !sole.Met.Add(AsALostThing(target) ?? enemy) || Stopped(target, from))
                     continue;
+                if (target.On == HitOn.LostThing)
+                {
+                    Shoves(target.Number, player, from.X, sole.FacesLeft);
+                    continue;
+                }
                 guest.HitLast = (enemy, clock);
                 if (target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.FourHump)
                 {
@@ -85,6 +94,10 @@ namespace Lantern.Rules
                     sole.Met.Add(made);
             }
         }
+
+        // The same for a lost thing in every mood: one sweep does not both calm it and move it.
+        private int? AsALostThing(HitTarget target) => target.On == HitOn.Mob && crossTwins.TryGetValue(target.Number, out CrossFight fight)
+            ? HitTarget.LostThing(fight.Twin).Enemy : (int?)null;
 
         // One for each body: the part that the sole meets first. Whom it meets first comes first.
         private List<(HitTarget Target, int Enemy)> UnderTheSole(BootShadow sole, float high, float low) =>
@@ -105,6 +118,8 @@ namespace Lantern.Rules
                     for (byte part = 1; part <= 2; part++)
                         yield return HitTarget.Mob(mob, part);
             }
+            foreach (int twin in night.TwinIds)
+                yield return HitTarget.LostThing(twin);
             foreach (KeyValuePair<int, BossThere> one in bosses)
             {
                 yield return HitTarget.Boss(one.Key);

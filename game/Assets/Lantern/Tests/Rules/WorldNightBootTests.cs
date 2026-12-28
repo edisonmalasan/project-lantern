@@ -82,7 +82,7 @@ namespace Lantern.Tests.Rules
                 Put(a, 10, false);
             });
             pc.Answers.Clear();
-            Set(a, "BowLeft", 10.0);
+            Stands(a, Plot.X + 10, false);
             Blow kick = Kicks(pc);
             pc.Guest.Hit(new WeaponHit(pc.Player, kick.Use, HitTarget.LostThing(a), now), now, pc.Body);
             pc.Guest.SendHits(now, pc.Body);
