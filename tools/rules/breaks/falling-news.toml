@@ -263,7 +263,7 @@ old = "guest.Life.Health - 1)"
 new = "guest.Life.Health)"
 
 [[break]]
-name = "a Mob is buried in a pocket"
+name = "all are things though the lowest could lie there"
 file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
 old = "many = FirstIn(MobsThere[mob].Room);"
 new = "many = 0;"
