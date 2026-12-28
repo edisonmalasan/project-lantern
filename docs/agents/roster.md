@@ -16,16 +16,16 @@ Three roles work right now: Producer, Writer Designer and Level Designer. The ot
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`ask-met` `52264217817`, `peg-shop` `52263547457`, `thigh-bone` `52262235418`; next `night-schedule`, `peg-bun`), merges, reviews | Counts finishing |
+| **Producer** | Working | Counts (`ask-card` `52270534132`, `ask-advice` `52271957454`, `peg-bun` `52269987933`; next `ask-places`, `ask-talk`, `night-schedule`), merges, reviews | Counts finishing |
 | **Gameplay Programmer** | Paused | `#99` slice 4, first half pushed (`feat/peg-bun` `5f882488`, nothing uncommitted). Left of slice 4: Crumb gives the bun, its 300 seconds, handing it over, the reward | Resume or cold pickup |
 | **Level Designer** | Working | `#99` slice 4, second half (`feat/peg-bun-quest`, on `5f882488`) | Producer review & count |
 | **Game Designer** | Paused until 2026-12-31, 19:00 | `#100` slice 2 (`feat/ask-met` `81926566`), carried on by the Writer Designer | Producer review & count |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Paused until 2026-12-31, 19:00 | Cutting the painted fir and Dunes plants: `art/side-lands-plants`, both sheets saved, nothing cut yet | Producer |
-| **Writer Designer** | Working | `#98` `2R-3`: moving, pairing and tickets (`feat/night-pairs` on `feat/night-twins`) | Producer review & count |
+| **Art Director** | Paused until 2026-12-31, 19:00 | Look at the fir and Dunes plants, which the Producer cut (`art/side-plants-cuts`); then frost mint (W5) | Producer |
+| **Writer Designer** | Working | `#98` `2R-4`: cross twins (`feat/night-cross` on `feat/night-pairs`) | Producer review & count |
 | **Lead Programmer** | Paused | Cold pickup: [`feat/nobody-house-won` (`534f62a7`, `#93` `2L-7`/`2L-8`) & `feat/unity-world` sync](briefs.md#paused--lead-programmer) | Resume or cold pickup |
 | **Item Programmer** | Paused | Cold pickup: [`feat/camel-spit` (`751ee148`, `#91`, red `52240458417`)](briefs.md#paused--item-programmer) | Resume or cold pickup |
-| **Artist and Animator** | Paused | Cold pickup: [`art/side-lands-plants` (not pushed — start from `9103a643`)](briefs.md#paused--artist-and-animator) | Resume or cold pickup |
+| **Artist and Animator** | Paused | Cold pickup: [frost mint (W5) and the `3C.3–6` traps; the fir and Dunes plants are cut](briefs.md#paused--artist-and-animator) | Resume or cold pickup |
 | **UI/UX Designer** | Paused | [No unfinished branch](briefs.md#paused--uiux-designer) (`screens-two-night` `6ba2daea` merged; next UI waits on Unity) | Resume & Unity |
 | **Game Director** | Paused | [No unfinished branch](briefs.md#paused--game-director) (`review-night-pacing` `ec3ac943` merged) | Resume |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |

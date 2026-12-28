@@ -10,13 +10,14 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `MobKind` | `Mob.cs` | 44 (`FourHump`) | 45–46 (Cross Boot, Cross Umbrella, 2R) | **47** |
 | `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | — | **41** |
 | Request (`MessageKind`) | `Messages.cs` | **203** (`CastConker`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 202 (`BuyStall`, 2R), 204 (`HideWear`, 3H.1) | **205** |
-| Host message (`MessageKind`) | `Messages.cs` | **153** (`Conker`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S); 151–152 (`NightState`, `NightNotice`, 2R), 154 (Thigh Bone, #91) | **155** |
+| Host message (`MessageKind`) | `Messages.cs` | **154** (`ThighBone`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S); 151–152 (`NightState`, `NightNotice`, 2R) | **155** |
 | `Refusal` | `Refusal.cs` | 26 (`NotForSale`) | 27–28 (`StallProtected`, `TooFewTickets`, 2R) | **29** |
 | `MobAct` | `MobsThere.cs` | 25 (`Along`) | 26–27 (reserved for Postman 2T) | **28** |
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | 10 (`LostThing`, 2R) | **11** |
+| `HitOn` | `WeaponHit.cs` | 5 (`Roller`) | 6 (`LostThing`, 2R-3) | **7** |
 | `HurtOf` | `Life.cs` | **7** (`Cactus`, #81) | — | **8** |
-| `Messages.Version` | `Messages.cs` | **64** (Peg slice 1, #99) | each of these takes the next number above the live one at its merge: 61 (2R-1, #98), 62 (#93 slice 8), 63 (Thigh Bone, #91), 64 (Peg 2J-1, #99), 65 (Camel Spit, #91) | **66** |
+| `Messages.Version` | `Messages.cs` | **65** (Thigh Bone, #91) | none is given out in advance: each merge that changes the wire takes the next one | **66** |
 | `SaveFile.Version` | `SaveFile.cs` | **17** (Peg, `#99`) | 18 Ask Crumb slice 2 (`#100`), 19 the Night 2R-1 (`#98`), 20 3H.1. **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used | **21** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |

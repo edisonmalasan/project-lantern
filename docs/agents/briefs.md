@@ -58,8 +58,8 @@ Every paused role is listed below with its exact branch, head commit, and unfini
 
 ### Paused — Artist and Animator
 
-- **Branch & head:** `art/side-lands-plants` (**not pushed to `origin`**; prior `art/bag-icons-2` `6cfa9a89` is merged and Art Director PASS).
-- **Left unfinished:** Step-2 Whitewood & Singing Dunes plants (fir, frost mint, palm, 1 × 3 cactus, saltwort) per [painted-side-lands.md](../design-system/painted-side-lands.md). Pick up cold by creating `art/side-lands-plants` from `origin/next-playtest` (`9103a643`), cutting/checking sheets against `painted-side-lands.md` & `first-world.mjs check`, then tackling `3C.3–6` drawn traps ([painted-bosses-and-traps.md](../design-system/painted-bosses-and-traps.md)). `[skip ci]`, **report to the Producer only.**
+- **Branch & head:** none open (`art/bag-icons-2` `6cfa9a89` is merged). The fir, palm, cactus and saltwort are cut on `art/side-plants-cuts` by the Producer.
+- **Left unfinished:** frost mint, snow boulders and the background birches (W5 in [painted-side-lands.md](../design-system/painted-side-lands.md)), then the drawn traps of `3C.3–6` ([painted-bosses-and-traps.md](../design-system/painted-bosses-and-traps.md)). Start from `origin/next-playtest`. `[skip ci]`, **report to the Producer only.**
 
 ### Paused — UI/UX Designer
 
