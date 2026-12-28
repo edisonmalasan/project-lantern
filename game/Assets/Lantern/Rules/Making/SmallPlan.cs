@@ -1,0 +1,326 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// One shaft that the seed puts between the surface and the street. Where it would cut a room, only its upper part
+    /// stands there: at TurnRow it turns aside and goes down beside the room.
+    /// </summary>
+    public sealed class SmallShaft
+    {
+        public const int Width = 4;
+        /// <summary>The floor of the drift that joins the two parts.</summary>
+        public const int TurnRow = 402;
+        /// <summary>The floor of the street, where it ends.</summary>
+        public const int Street = 350;
+        /// <summary>The floor of a drift and the three free rows over it.</summary>
+        internal const int DriftHeight = 4;
+
+        public readonly string Name;
+        /// <summary>The leftmost column at the surface and at the street. Mostly the same.</summary>
+        public readonly int X, FootX;
+
+        public SmallShaft(string name, int x, int footX)
+        {
+            Name = name;
+            X = x;
+            FootX = footX;
+        }
+
+        /// <summary>Its leftmost column in this row.</summary>
+        public int ColumnAt(int row) => row < TurnRow ? FootX : X;
+
+        /// <summary>What it takes up: itself, or its upper part, its drift and its lower part.</summary>
+        public IEnumerable<SmallPlace> Ways()
+        {
+            if (FootX == X)
+            {
+                yield return Road(Name, new Area(X, Street, Width, SmallPlaces.FlatRow - Street + 1), SmallSide.Both);
+                yield break;
+            }
+            int west = Math.Min(X, FootX);
+            yield return Road(Name, new Area(X, TurnRow, Width, SmallPlaces.FlatRow - TurnRow + 1), SmallSide.Top);
+            yield return Road(Name + "_drift", new Area(west, TurnRow, Math.Abs(X - FootX) + Width, DriftHeight), SmallSide.Both);
+            yield return Road(Name + "_foot", new Area(FootX, Street, Width, TurnRow - Street + 1), SmallSide.Bottom);
+        }
+
+        private static SmallPlace Road(string name, Area bounds, SmallSide side) => new SmallPlace(SmallKind.Road, name, bounds, side);
+
+        public override string ToString() => $"{Name} at {X}" + (FootX == X ? "" : $", from {FootX} down");
+
+        /// <summary>
+        /// The shaft that the seed wants at this column, among these places. Null and in one line why, if there is no
+        /// room for it.
+        /// </summary>
+        public static SmallShaft Among(IReadOnlyList<SmallPlace> places, string name, int x, int startX, out string why)
+        {
+            // One whole column stays beside a room.
+            Area[] rooms = places.Where(place => place.Kind == SmallKind.Footprint || place.Kind == SmallKind.LaterHall || place.Kind == SmallKind.Basin)
+                .Select(place => place.Bounds.Around(1, 0)).ToArray();
+            bool IsFree(int column) => !rooms.Any(room => SmallPlan.Share(room, new Area(column, Street, Width, TurnRow - Street + 1)));
+
+            int footX = x;
+            for (int away = 1; !IsFree(footX) && away < SmallPlaces.Width; away++)
+            {
+                int west = x - away, east = x + away;
+                bool isWestNearer = Math.Abs(west - startX) < Math.Abs(east - startX);
+                footX = IsFree(isWestNearer ? west : east) ? isWestNearer ? west : east : isWestNearer ? east : west;
+            }
+
+            var shaft = new SmallShaft(name, x, footX);
+            // A shaft may cross a road, but not the way into a place: nobody shall meet a way down there.
+            SmallPlace inTheWay = places.FirstOrDefault(place => place.Kind != SmallKind.Road && place.Kind != SmallKind.Nook
+                && shaft.Ways().Any(way => SmallPlan.Share(place.Bounds.Around(1, 0), way.Bounds)));
+            why = inTheWay == null ? null : $"{shaft} would cut {inTheWay.Name}";
+            return inTheWay == null ? shaft : null;
+        }
+    }
+
+    /// <summary>
+    /// Where everything of one Small World will be, before a Block of it is made: docs/sandbox/ticket-small-world.md. It
+    /// is SmallPlaces with the shafts of the seed and the nooks that dodge them, half of the time turned round.
+    /// </summary>
+    public sealed class SmallPlan
+    {
+        // The number of its row of random numbers, as a step of the World maker has one.
+        private const int Step = 56;
+
+        // From the columns of the 800 x 240 World to these. The Small World's dark wood is 20 columns wider.
+        private const int ToTheMeadow = 485, BehindTheWood = 505, ToTheWhitewood = 482, ToTheDunes = 508;
+        private const int LayoutWidth = 800;
+        private const int StartAt = 400;
+
+        /// <summary>The Belfry is to the west of the start.</summary>
+        public bool Mirrored { get; private set; }
+        public Spot Start { get; private set; }
+        public Spot Crumb { get; private set; }
+        public Area Belfry { get; private set; }
+        public Area CrumbPocket { get; private set; }
+        /// <summary>Those of the table, in its order and with the nooks where they are now, and after them the ways of this seed.</summary>
+        public IReadOnlyList<SmallPlace> Places { get; private set; }
+        public IReadOnlyList<SmallBasin> Basins { get; private set; }
+
+        private SmallPlan()
+        {
+        }
+
+        /// <summary>
+        /// The same seed and attempt give the same on every PC. Null and in one line why, if this attempt does not
+        /// work out.
+        /// </summary>
+        public static SmallPlan Draw(ulong seed, int attempt, out string why) =>
+            // Last, so that both ways round have the same places.
+            Draw(seed, attempt, new Chance(seed, attempt, Step).Range(0, 1) == 0, out why);
+
+        /// <summary>The same with the side as asked for, for tests.</summary>
+        public static SmallPlan Draw(ulong seed, int attempt, bool isMirrored, out string why)
+        {
+            MeadowLayout meadow = MeadowLayout.Draw(seed, attempt);
+            int wood = meadow.Parts.Single(part => part.Kind == MeadowKind.DarkWood).X;
+            int Moved(int x) => x + (x <= wood ? ToTheMeadow : BehindTheWood);
+
+            int start = Moved(StartAt);
+            var plan = new SmallPlan
+            {
+                Start = new Spot(start, SmallPlaces.FlatRow + 1),
+                Crumb = new Spot(start, SmallPlaces.FlatRow - 8),
+                CrumbPocket = new Area(start - 3, SmallPlaces.FlatRow - 10, 7, 7),
+                Belfry = new Area(start + 90, SmallPlaces.FlatRow - 1, 32, 17),
+                Basins = SmallPlaces.Basins
+            };
+            // No window and no shaft comes near the Belfry or the pocket, so nobody asks for them. A test does.
+            var shafts = new List<SmallShaft>();
+            foreach ((string name, int x) in ShaftsOf(seed, attempt, meadow.Parts.Where(part => part.ShaftX != null).Select(part => Moved(part.ShaftX.Value))))
+            {
+                SmallShaft shaft = SmallShaft.Among(SmallPlaces.All, name, x, start, out why);
+                if (shaft == null)
+                    return null;
+                shafts.Add(shaft);
+            }
+
+            IReadOnlyList<SmallPlace> found = PlaceNooks(SmallPlaces.All, SmallPlaces.Windows, shafts, out why);
+            if (found == null)
+                return null;
+            plan.Places = SmallPlaces.All.Select(place => found.FirstOrDefault(one => one.Name == place.Name) ?? place)
+                .Concat(shafts.SelectMany(shaft => shaft.Ways()))
+                .Concat(found.Where(one => one.Kind == SmallKind.Approach)).ToArray();
+            if (isMirrored)
+                plan.TurnRound();
+            return plan;
+        }
+
+        // From west to east. The side lands are drawn on either side; here the Whitewood is always to the west.
+        private static IEnumerable<(string, int)> ShaftsOf(ulong seed, int attempt, IEnumerable<int> meadow)
+        {
+            IReadOnlyList<SideLayout> sides = SideLayout.Draw(seed, attempt);
+            IEnumerable<int> Of(SideLand land, bool isEast, int moved)
+            {
+                SideLayout side = sides.Single(one => one.Land == land);
+                return side.Shafts.Select(x => (side.IsEast == isEast ? x : LayoutWidth - x - SmallShaft.Width) + moved);
+            }
+            IEnumerable<(string, int)> Named(string land, IEnumerable<int> columns) =>
+                columns.OrderBy(x => x).Select((x, i) => ($"{land}_shaft_{i + 1}", x));
+
+            return Named("whitewood", Of(SideLand.Whitewood, false, ToTheWhitewood)).Concat(Named("meadow", meadow))
+                .Concat(Named("dunes", Of(SideLand.SingingDunes, true, ToTheDunes)));
+        }
+
+        private void TurnRound()
+        {
+            Mirrored = true;
+            Start = SmallPlaces.Mirrored(Start);
+            Crumb = SmallPlaces.Mirrored(Crumb);
+            Belfry = SmallPlaces.Mirrored(Belfry);
+            CrumbPocket = SmallPlaces.Mirrored(CrumbPocket);
+            Places = Places.Select(place => place.Mirrored()).ToArray();
+            Basins = Basins.Select(basin => basin.Mirrored()).ToArray();
+        }
+
+        /// <summary>The foot of what stands in this nook: its left one, and its right one in a World turned round.</summary>
+        public Spot FootOf(SmallPlace nook) => new Spot(Mirrored ? nook.Bounds.Right : nook.Bounds.X, nook.Bounds.Y);
+
+        /// <summary>Whether the two have a Spot in common.</summary>
+        public static bool Share(Area one, Area other) =>
+            one.X <= other.Right && other.X <= one.Right && one.Y <= other.Top && other.Y <= one.Top;
+
+        // --- The search ---
+
+        /// <summary>More than this from every later hall, across or up.</summary>
+        private const int FromLaterHalls = 20;
+        /// <summary>So much floor at the least lies between a nook in a cellar and its shaft.</summary>
+        private const int LeastFloor = 4;
+
+        // A nook that stands, with its way if it has one of its own.
+        private sealed class Stood
+        {
+            public SmallPlace Nook, Way;
+        }
+
+        /// <summary>
+        /// Puts one nook into each window, in this order: as near to its place in the table as the rules allow. The
+        /// answer is the nooks and the ways that some of them need, or null and in one line why. For tests the table,
+        /// the windows and the shafts are given.
+        /// </summary>
+        public static IReadOnlyList<SmallPlace> PlaceNooks(IReadOnlyList<SmallPlace> places, IReadOnlyList<NookWindow> windows,
+            IReadOnlyList<SmallShaft> shafts, out string why)
+        {
+            why = null;
+            SmallPlace[] built = places.Where(place => place.Kind != SmallKind.Nook).Concat(shafts.SelectMany(shaft => shaft.Ways())).ToArray();
+            var stand = new List<Stood>();
+            // Those that are left to try of the nook before.
+            IEnumerator<Stood> before = null;
+            foreach (NookWindow window in windows)
+            {
+                SmallPlace target = places.Single(place => place.Name == window.Name);
+                IEnumerator<Stood> Tries() => Candidates(target, window, shafts).Where(one => IsLegal(one, built, stand)).GetEnumerator();
+
+                IEnumerator<Stood> now = Tries();
+                bool isFound = now.MoveNext();
+                if (!isFound && before != null)
+                {
+                    // One step back, never two.
+                    stand.RemoveAt(stand.Count - 1);
+                    while (!isFound && before.MoveNext())
+                    {
+                        stand.Add(before.Current);
+                        now = Tries();
+                        isFound = now.MoveNext();
+                        if (!isFound)
+                            stand.RemoveAt(stand.Count - 1);
+                    }
+                }
+                if (!isFound)
+                {
+                    why = $"there is no room for {window.Name}";
+                    return null;
+                }
+                stand.Add(now.Current);
+                before = now;
+            }
+            return stand.Select(one => one.Nook).Concat(stand.Where(one => one.Way != null).Select(one => one.Way)).ToArray();
+        }
+
+        // The nearest to the target first, then the lower row, then the smaller column.
+        private static IEnumerable<Stood> Candidates(SmallPlace target, NookWindow window, IReadOnlyList<SmallShaft> shafts)
+        {
+            int x = target.Bounds.X, y = target.Bounds.Y;
+            // In a window one row high there is a road or a way already.
+            bool isInACellar = window.Feet.Height > 1;
+            int farthest = Math.Max(x - window.Feet.X, window.Feet.Right - x) + Math.Max(y - window.Feet.Y, window.Feet.Top - y);
+            for (int far = 0; far <= farthest; far++)
+                for (int up = -far; up <= far; up++)
+                {
+                    int across = far - Math.Abs(up);
+                    foreach (int column in across == 0 ? new[] { x } : new[] { x - across, x + across })
+                    {
+                        var foot = new Spot(column, y + up);
+                        if (!window.Feet.Contains(foot))
+                            continue;
+                        if (!isInACellar)
+                            yield return new Stood { Nook = At(target, foot, target.Side) };
+                        else if (WayFrom(target, foot, shafts) is SmallPlace way)
+                            yield return new Stood { Nook = At(target, foot, way.Side), Way = way };
+                    }
+                }
+        }
+
+        private static SmallPlace At(SmallPlace target, Spot foot, SmallSide side) => new SmallPlace(target.Kind, target.Name,
+            new Area(foot.X, foot.Y, target.Bounds.Width, target.Bounds.Height), side, target.For);
+
+        // The drift from a nook in a cellar to the nearest shaft. Its Side is where the shaft is, and the nook's mouth.
+        private static SmallPlace WayFrom(SmallPlace nook, Spot foot, IReadOnlyList<SmallShaft> shafts)
+        {
+            int floor = foot.Y - 1;
+            Area? nearest = null;
+            foreach (int column in shafts.Select(shaft => shaft.ColumnAt(floor)).OrderBy(column => column))
+            {
+                bool isWest = column < foot.X;
+                int from = isWest ? column + SmallShaft.Width : foot.X + nook.Bounds.Width, to = isWest ? foot.X : column;
+                // From west to east, so that of two as near the west one stays.
+                if (nearest == null || to - from < nearest.Value.Width)
+                    nearest = new Area(from, floor, to - from, SmallShaft.DriftHeight);
+            }
+            if (nearest == null || nearest.Value.Width < LeastFloor)
+                return null;
+            return new SmallPlace(SmallKind.Approach, nook.Name + "_way", nearest.Value,
+                nearest.Value.X < foot.X ? SmallSide.West : SmallSide.East, nook.Name);
+        }
+
+        private static bool IsLegal(Stood one, IEnumerable<SmallPlace> built, List<Stood> before)
+        {
+            Area nook = one.Nook.Bounds;
+            foreach (SmallPlace place in built)
+            {
+                // Its own landing, or the road on whose floor it stands.
+                bool isItsOwn = place.For == one.Nook.Name || one.Way == null && place.Kind == SmallKind.Road
+                    && place.Bounds.Width > place.Bounds.Height && place.Bounds.Y == nook.Y - 1;
+                if (!isItsOwn && Share(nook, place.Bounds) || one.Way != null && Share(one.Way.Bounds, place.Bounds))
+                    return false;
+                if (place.Kind == SmallKind.LaterHall && Math.Max(Apart(nook.X, nook.Right, place.Bounds.X, place.Bounds.Right),
+                    Apart(nook.Y, nook.Top, place.Bounds.Y, place.Bounds.Top)) <= FromLaterHalls)
+                    return false;
+                if (place.Kind == SmallKind.Wick && !AreFarEnough(one.Nook, place))
+                    return false;
+            }
+            return before.All(other => AreFarEnough(one.Nook, other.Nook)
+                && (other.Way == null || !Share(nook, other.Way.Bounds))
+                // Two such ways never meet: each ends at the first shaft on its side.
+                && (one.Way == null || !Share(one.Way.Bounds, other.Nook.Bounds)));
+        }
+
+        // The smallest difference of two columns or rows, 0 where they share one.
+        private static int Apart(int from, int to, int otherFrom, int otherTo) => Math.Max(0, Math.Max(otherFrom - to, from - otherTo));
+
+        // Between the feet, before the World is turned round. One of the two is enough.
+        private static bool AreFarEnough(SmallPlace one, SmallPlace other)
+        {
+            int across = Math.Abs(one.Bounds.X - other.Bounds.X), up = Math.Abs(one.Bounds.Y - other.Bounds.Y);
+            bool isFlame = one.Name.StartsWith("flame_", StringComparison.Ordinal), isOtherFlame = other.Name.StartsWith("flame_", StringComparison.Ordinal);
+            return isFlame && isOtherFlame ? across >= 150 || up >= 80
+                : isFlame || isOtherFlame ? across >= 60 || up >= 40
+                : across >= 150 || up >= 60;
+        }
+    }
+}

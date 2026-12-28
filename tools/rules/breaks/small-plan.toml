@@ -1,6 +1,9 @@
 # The reserved places of the Small World: slices 1 and 2 of docs/sandbox/ticket-small-world.md. How: the top of
 # tools/break_rules.py.
 
+# It would notice every change.
+does_not_count = ["TheSameSeedGivesTheSamePlanForEver"]
+
 [[break]]
 name = "the turned World forgets the width of a place"
 file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
@@ -158,3 +161,293 @@ name = "rare 1 has one Spot"
 file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
 old = 'new Area(590, 400, 1, 1)'
 new = 'new Area(590, 400, 2, 1)'
+
+[[break]]
+name = "exactly 20 from a later hall is too near"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '<= FromLaterHalls'
+new = '< FromLaterHalls'
+
+[[break]]
+name = "far across or far up is enough for a later hall"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'Math.Max(Apart(nook.X'
+new = 'Math.Min(Apart(nook.X'
+
+[[break]]
+name = "one of the two distances is enough for two flames"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'across >= 150 || up >= 80'
+new = 'across >= 150 && up >= 80'
+
+[[break]]
+name = "one of the two distances is enough for a flame and a rare find"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'across >= 60 || up >= 40'
+new = 'across >= 60 && up >= 40'
+
+[[break]]
+name = "rare finds have a distance of their own"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'across >= 150 || up >= 60'
+new = 'across >= 150 || up >= 80'
+
+[[break]]
+name = "a flame and a rare find have a distance of their own"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'isFlame || isOtherFlame ? across >= 60'
+new = 'isFlame || isOtherFlame ? across >= 150'
+
+[[break]]
+name = "the first wick keeps the others away"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'place.Kind == SmallKind.Wick && !'
+new = 'place.Kind == SmallKind.Wick && AreFarEnough(one.Nook, one.Nook) && !'
+
+[[break]]
+name = "the left one of two as near is first"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '{ x - across, x + across }'
+new = '{ x + across, x - across }'
+
+[[break]]
+name = "the lower row of two as near is first"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'new Spot(column, y + up)'
+new = 'new Spot(column, y - up)'
+
+[[break]]
+name = "a nook stays in its window"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'if (!window.Feet.Contains(foot))'
+new = 'if (!window.Feet.HasColumn(foot.X))'
+
+[[break]]
+name = "the one before tries all that is left"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'while (!isFound && before.MoveNext())'
+new = 'if (!isFound && before.MoveNext())'
+
+[[break]]
+name = "the one before steps back"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'if (!isFound && before != null)'
+new = 'if (!isFound && before == windows)'
+
+[[break]]
+name = "a nook keeps out of the seed's shafts"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''.Concat(shafts.SelectMany(shaft => shaft.Ways())).ToArray();
+            var stand'''
+new = '''.ToArray();
+            var stand'''
+
+[[break]]
+name = "a land drawn on the other side is turned round"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '(side.IsEast == isEast ? x'
+new = '(side.IsEast || !side.IsEast ? x'
+
+[[break]]
+name = "what is behind the dark wood moves further"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'BehindTheWood = 505'
+new = 'BehindTheWood = 485'
+
+[[break]]
+name = "the Whitewood lies at its place"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'ToTheWhitewood = 482'
+new = 'ToTheWhitewood = 483'
+
+[[break]]
+name = "the Dunes lie at their place"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'ToTheDunes = 508'
+new = 'ToTheDunes = 507'
+
+[[break]]
+name = "the Belfry stands 90 from the start"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'start + 90'
+new = 'start + 91'
+
+[[break]]
+name = "the pocket lies round Crumb"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'new Area(start - 3,'
+new = 'new Area(start - 4,'
+
+[[break]]
+name = "a way goes to the nearest shaft"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'to - from < nearest'
+new = 'to - from > nearest'
+
+[[break]]
+name = "of two shafts as near the west one has the way"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'to - from < nearest'
+new = 'to - from <= nearest'
+
+[[break]]
+name = "the shafts are looked at from the west"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '.OrderBy(column => column)'
+new = '.Distinct()'
+
+[[break]]
+name = "four columns of floor are enough before a shaft"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'nearest.Value.Width < LeastFloor'
+new = 'nearest.Value.Width <= LeastFloor'
+
+[[break]]
+name = "three columns of floor are too few before a shaft"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'LeastFloor = 4'
+new = 'LeastFloor = 3'
+
+[[break]]
+name = "the mouth of a cellar is where its way is"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'At(target, foot, way.Side)'
+new = 'At(target, foot, target.Side)'
+
+[[break]]
+name = "a way meets the shaft in its own row"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'row < TurnRow'
+new = 'row <= TurnRow'
+
+[[break]]
+name = "a way below the turn meets the lower part"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '? FootX : X;'
+new = '? X : X;'
+
+[[break]]
+name = "a way cuts nothing"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '|| one.Way != null && Share(one.Way.Bounds, place.Bounds))'
+new = ')'
+
+[[break]]
+name = "no nook stands in the way of a flame"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '(other.Way == null || !Share(nook, other.Way.Bounds))'
+new = '(other.Way == null || other.Way != null)'
+
+[[break]]
+name = "no way goes through a nook that stands"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '!Share(one.Way.Bounds, other.Nook.Bounds)'
+new = 'one.Way != null'
+
+[[break]]
+name = "the landing of another find is no place for a nook"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'place.For == one.Nook.Name || one.Way'
+new = 'place.For != null || one.Way'
+
+[[break]]
+name = "only the road under its feet holds a nook"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '&& place.Bounds.Y == nook.Y - 1'
+new = '&& place.Bounds.Y < nook.Y'
+
+[[break]]
+name = "a shaft down to the street is no road to stand in"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'place.Bounds.Width > place.Bounds.Height'
+new = 'place.Bounds.Width > 0'
+
+[[break]]
+name = "no road holds a nook in a cellar"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'one.Way == null && place.Kind'
+new = 'place.Kind'
+
+[[break]]
+name = "a column stays beside a room"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'Select(place => place.Bounds.Around(1, 0))'
+new = 'Select(place => place.Bounds)'
+
+[[break]]
+name = "a column stays beside the way to rare 1"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'Share(place.Bounds.Around(1, 0), way.Bounds)'
+new = 'Share(place.Bounds, way.Bounds)'
+
+[[break]]
+name = "a shaft goes round a later hall and a basin too"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '|| place.Kind == SmallKind.LaterHall || place.Kind == SmallKind.Basin)'
+new = ')'
+
+[[break]]
+name = "a shaft across the way to rare 1 ends the attempt"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'return inTheWay == null ? shaft : null;'
+new = 'return shaft;'
+
+[[break]]
+name = "of two sides as near a shaft takes the one to the start"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'Math.Abs(west - startX) <'
+new = 'Math.Abs(west - startX) >'
+
+[[break]]
+name = "the drift goes round to both parts"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'Math.Abs(X - FootX) + Width'
+new = 'Math.Abs(X - FootX)'
+
+[[break]]
+name = "the lower part reaches the drift"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'TurnRow - Street + 1), SmallSide.Bottom'
+new = 'TurnRow - Street), SmallSide.Bottom'
+
+[[break]]
+name = "half of the Worlds are turned round"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'Range(0, 1) == 0'
+new = 'Range(0, 3) == 0'
+
+[[break]]
+name = "the start turns round"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'Start = SmallPlaces.Mirrored(Start);'
+new = ''
+
+[[break]]
+name = "Crumb turns round"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'Crumb = SmallPlaces.Mirrored(Crumb);'
+new = ''
+
+[[break]]
+name = "the Belfry turns round"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'Belfry = SmallPlaces.Mirrored(Belfry);'
+new = ''
+
+[[break]]
+name = "the pocket turns round"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'CrumbPocket = SmallPlaces.Mirrored(CrumbPocket);'
+new = ''
+
+[[break]]
+name = "the basins turn round"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'Basins = Basins.Select(basin => basin.Mirrored()).ToArray();'
+new = ''
+
+[[break]]
+name = "the foot of a nook turns round with it"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'Mirrored ? nook.Bounds.Right : nook.Bounds.X'
+new = 'Mirrored ? nook.Bounds.X : nook.Bounds.X'
