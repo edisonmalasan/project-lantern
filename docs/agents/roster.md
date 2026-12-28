@@ -12,18 +12,18 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-29, 06:15, Asia/Manila)
 
-Working now: Producer, Item Programmer, Gameplay Programmer, Writer Designer and two helpers of the Producer (joining what waits behind the letters, `merge/beds`; drawing the two costumes, `art/worn-costumes`). That is six, the most at one time.
+Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer and two helpers of the Producer (joining what waits behind the letters, `merge/beds`; drawing the two costumes, `art/worn-costumes`). That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Merges the sand, going home and the three weapons; the counts of The Boot | The test run |
+| **Producer** | Working | The counts of The Boot, then its merge | Counts finishing |
 | **Gameplay Programmer** | Working | Finishes the worn finds, slices 1 to 5, and joins them with 6 to 11 (`feat/worn-finds`) | Review |
 | **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
 | **Game Designer** | Free | Read The Boot: one double Light found | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | — | Judges the two costumes, once drawn |
-| **Writer Designer** | Working | The ticket for the ground of the Small World, `3a.2` (`docs/ticket-small-ground`) | A reader, before it is built |
-| **Lead Programmer** | Free | Read `3H.2`, `3a.1` and `#74`: one fault in the rolling head | Reviews `feat/worn-finds-b` and `feat/small-plan` at the next free place; `feat/unity-world` up to date after the merges |
+| **Writer Designer** | Free | The ticket for the ground of the Small World is written (`docs/ticket-small-ground`) | What its reader asks |
+| **Lead Programmer** | Working | Reviews `feat/small-plan`, then the ticket `3a.2`, then `feat/worn-finds-b` | `feat/unity-world` up to date with `next-playtest` |
 | **Item Programmer** | Working | Two faults: Long Sting's double Light (`merge/boot-2`), the rolling head on a slope (`feat/uncle-weapons-2`) | A look by the Producer |
 | **Artist and Animator** | Free | Checked Peg; a helper draws the two costumes (`art/worn-costumes`) | The painter's queue ([later-slices.md](later-slices.md)) |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
