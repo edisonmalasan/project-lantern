@@ -195,8 +195,8 @@ namespace Lantern.Tests.Rules
         [TestCase("replace")]
         public void ColdNoseKeepsOneStackThroughSaveAndInterruption(string end)
         {
-            Pc reed = Joined(1, character: Armed(ItemKind.ColdNose, ItemKind.ButtonMice)), wick = Joined(2);
             int id = DownTheShaft(x: 164);
+            Pc reed = Joined(1, character: Armed(ItemKind.ColdNose, ItemKind.ButtonMice)), wick = Joined(2);
             Swing(reed, ItemKind.ColdNose);
             PlayUntil(() => loose.IsCarried(id), 5);
             Fight(0.3);
@@ -217,7 +217,10 @@ namespace Lantern.Tests.Rules
                 case "fall": host.Hurt(1, 200, HurtFrom.Boss); break;
                 case "replace": Swing(reed, ItemKind.ButtonMice); break;
                 case "recall":
-                    PlayUntil(() => loose.At(id).Y >= Ground - 3);
+                    // Look down the shaft and tap when it is in reach on this PC.
+                    Move(reed, 164.5f);
+                    PlayUntil(() => reed.Guest.Helpers[1].Y >= Ground - 5);
+                    Assert.AreEqual(HelperMood.Climbs, reed.Guest.Helpers[1].Mood);
                     Assert.AreEqual(Refusal.None, reed.Guest.Pull(ThreadEnd.OnHelper(1), reed.Body));
                     break;
             }
