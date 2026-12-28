@@ -155,7 +155,7 @@ namespace Lantern.Rules
         internal static Spot? ByLamp(WorldPlan plan, WorldObjects objects, Func<Spot, bool> canStand) =>
             ByLamp(plan, objects, canStand, false, out _);
 
-        private static Spot? ByLamp(WorldPlan plan, WorldObjects objects, Func<Spot, bool> canStand, bool onlyBeside,
+        internal static Spot? ByLamp(WorldPlan plan, WorldObjects objects, Func<Spot, bool> canStand, bool onlyBeside,
             out Spot lamp)
         {
             Spot aim = plan.Start;

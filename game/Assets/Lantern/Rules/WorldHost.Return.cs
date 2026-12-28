@@ -56,8 +56,9 @@ namespace Lantern.Rules
         private bool BringBack(ResidentState it, Walk walk, bool sentHome = false)
         {
             walk.Way = null;
+            walk.StopWaiting();
             Spot? homeSpot = rooms.ReturnSpot(it.Kind);
-            Spot? feet = homeSpot ?? ResidentWays.ByLamp(plan, objects, at => ResidentWays.Stands(world, at));
+            Spot? feet = homeSpot ?? ResidentWays.ByLamp(plan, objects, at => ResidentWays.Stands(world, at) && LampFree(it.Kind, at));
             walk.Check = feet.HasValue;
             if (!feet.HasValue && it.Act == ResidentAct.ReturnPending)
                 return false;
