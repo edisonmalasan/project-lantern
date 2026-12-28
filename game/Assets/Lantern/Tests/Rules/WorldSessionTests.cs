@@ -231,7 +231,8 @@ namespace Lantern.Tests.Rules
             plan.Finds.Add(new Find(FindKind.Lamp, new Spot(FirstLampAt, Ground)));
             typeof(SavedWorld).GetProperty(nameof(SavedWorld.Plan)).SetValue(saved, plan);
             typeof(WorldResidents).GetMethod("Set", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
-                .Invoke(saved.Residents, new object[] { new ResidentState(ResidentKind.Crumb, ResidentAct.Waiting, start) });
+                .Invoke(saved.Residents, new object[] { new ResidentState(ResidentKind.Crumb, ResidentAct.Waiting,
+                    new Spot(FirstLampAt + 1, Ground)) });
             saves.Save(saved, Utc);
             saves.Close(saved);
             OpensTheWorld();
@@ -283,6 +284,27 @@ namespace Lantern.Tests.Rules
             Play(0.5);
             Assert.AreEqual(ResidentAct.Fallen, WorldOnDisk().Residents.Crumb.Value.Act);
             Assert.AreEqual(1, host.Disk.Steps.Skip(before).Count(s => s.StartsWith("write ") && s.EndsWith(".world.new")));
+        }
+
+        [Test]
+        public void CrumbReturnDoesNotQueueBehindASaveThatEndsDuringAFight()
+        {
+            OpensWithCrumb();
+            host.Session.Save();
+            PlayATick();
+            Assert.IsTrue(host.Session.IsSaving);
+            WorldHost here = host.Session.Host;
+            Assert.IsTrue(here.ResidentFalls(ResidentKind.Crumb));
+            PlayATick();
+            BossState fight = WakesBesideCrumb();
+            here.SetBoss(fight);
+            PlayUntil(() => !host.Session.IsSaving, 5, "the earlier snapshot finishes");
+            Play(0.5);
+            Assert.AreEqual(ResidentAct.Waiting, WorldOnDisk().Residents.Crumb.Value.Act);
+            here.SetBoss(fight.In(BossPhase.Lost, now));
+            PlayATick();
+            PlayUntil(() => !host.Session.IsSaving, 5, "the deferred fall is saved");
+            Assert.AreEqual(ResidentAct.Fallen, WorldOnDisk().Residents.Crumb.Value.Act);
         }
 
         [Test]
