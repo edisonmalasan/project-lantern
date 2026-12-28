@@ -80,7 +80,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheBootMustSeeTheStoneBeforeItBatsIt()
+        public void TheBootMustSeeTheStoneBeforeItBatsIt([Values] bool reportedNearer)
         {
             Pc wick = Kicker(true), reed = JoinedHere(2, 162.5f, Armed(ItemKind.NineSkips));
             Fight(0.1);
@@ -90,7 +90,9 @@ namespace Lantern.Tests.Rules
             reed.Guest.Turned += (_, _, _) => turns++;
             BehindDoor(wick, 161, open =>
             {
-                var bat = new StoneBat(wick.Player, stone.X, stone.Y, 1, 0, false, now + SkipStone.Held, 0);
+                // The line allows a little disagreement. The stone itself is behind the door either way.
+                float said = reportedNearer ? wick.Body.X : stone.X;
+                var bat = new StoneBat(wick.Player, said, stone.Y, 1, 0, false, now + SkipStone.Held, 0);
                 wick.Guest.Bat(kick.Use, reed.Player, stone.Use, 0, bat, wick.Body);
                 Assert.AreEqual(open ? 1 : 0, turns);
             });

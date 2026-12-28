@@ -69,3 +69,9 @@ name = "a refusal loses the other player's accepted shadow"
 file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
 old = "bootGuesses.RemoveAll(kick => kick.Use == number);"
 new = "bootGuesses.RemoveAll(kick => kick.Use == number);\n                        foreach (int owner in new List<int>(boots.Keys))\n                            if (owner != Player) boots.Remove(owner);"
+
+[[break]]
+name = "the Boot looks for cover at the reported place instead of the stone"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "!OtherBoot.IsInView(world, objects, made.Blow, there)"
+new = "!OtherBoot.IsInView(world, objects, made.Blow, new Body(x, y, there.Width, there.Height))"
