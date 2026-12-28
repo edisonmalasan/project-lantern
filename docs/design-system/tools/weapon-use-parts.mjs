@@ -3,6 +3,7 @@
 // A cut whose name ends in -edge, and those of the boot's shadow, are white: the game multiplies them with the player's colour, as with the candle's flames.
 import { INK, IRON, TIMBER, BRASS } from './house-parts.mjs';
 import { Thing } from './world-thing-parts.mjs';
+import { drawn } from './drawn.mjs';
 
 const f = v => Math.round(v * 10) / 10;
 // Each material: its colour, its shadow, its light.
@@ -32,16 +33,20 @@ const JAW = 'M4 14C20 18 36 14 46 14C46 24 36 31 22 32C10 32 2 26 4 14Z';
 const TAIL = 'M10 8C-8 14 -34 10 -50 -10C-60 -24 -60 -40 -50 -52C-44 -36 -30 -24 -4 -18C6 -14 12 -4 10 8Z';
 const BODY = 'M2 -8C-2 -34 18 -44 44 -42C64 -44 92 -44 98 -18C102 4 90 18 70 16C52 12 36 14 22 18C8 18 2 8 2 -8Z';
 /** at: the rump. turn: of the whole animal. legs: back far, back near, front far, front near, in degrees. head: [turn, forward, down], tail: its turn, open: how far the jaw hangs. */
-function animal({ at: [x, y], turn = 0, legs, lift = [0, 0, 0, 0], head = [0, 0, 0], tail = 0, open = 0, asleep = false, squash = 1 }) {
-  const c = new Thing(NW, NH), o = (d, u = 0, v = 0, t = 0) => T(T(d, u, v * squash, t), x, y, turn);
-  const limb = (i, u, far) => { const m = far ? FAR : HIDE, k = d => o(T(d, 0, 0, 0, 1, 1 - lift[i]), u, 2, legs[i]);
+function animal({ at: [x, y], turn = 0, legs, lift = [0, 0, 0, 0], head = [0, 0, 0], tail = 0, open = 0, asleep = false, squash = 1, high = NH, long = 1, wall }) {
+  const c = new Thing(NW, high), o = (d, u = 0, v = 0, t = 0) => T(T(d, u * long, v * squash, t), x, y, turn);
+  // wall: how far away the wall is that all four soles lie flat on. The leg then slants to it, legs[i] forward.
+  const flat = (d, i, u) => d.replace(/(-?[\d.]+)[ ,]+(-?[\d.]+)/g, (_, a, b) => { const q = Math.min(1, Math.max(0, (+b + 14) / 39)); return `${f(u * long + +a + legs[i] * q * q * (3 - 2 * q))} ${f(+b > 25 ? wall - 40 + +b : -8 + (wall - 7) * q)}`; });
+  const limb = (i, u, far) => { const m = far ? FAR : HIDE, k = d => wall ? T(flat(d, i, u), x, y, turn) : o(T(d, 0, 0, 0, 1, 1 - lift[i]), u, 2, legs[i]);
     c.part(k(LEG), m, [[k('M2 -20L24 -20L24 50L4 50C8 24 6 6 2 -20Z'), m[1]]], 4.6, k(LEGLINE)); c.line(k('M0 39L1 34M7 39L8 34M13 38L13 34'), 3.4, CLAW); };
   limb(0, 26, true); limb(2, 88, true);
   c.part(o(TAIL, 6, -14, tail), HIDE, [[o('M20 20C-10 22 -40 14 -62 -20L-46 -22C-30 -8 -10 -2 12 -4Z', 6, -14, tail), HIDE[1]], [o('M-50 -46C-52 -32 -44 -18 -32 -12C-40 -24 -46 -34 -46 -44Z', 6, -14, tail), HIDE[2]]]);
-  c.part(o(BODY), HIDE, [[o('M-10 -6C20 4 60 6 110 -10L110 30L-10 30Z'), HIDE[1]], [o('M14 -30C28 -38 50 -38 70 -37C52 -32 30 -30 16 -22Z'), HIDE[2]]]);
+  const trunk = d => o(T(d, 0, 0, 0, long, 1));
+  c.part(trunk(BODY), HIDE, [[trunk('M-10 -6C20 4 60 6 110 -10L110 30L-10 30Z'), HIDE[1]], [trunk('M14 -30C28 -38 50 -38 70 -37C52 -32 30 -30 16 -22Z'), HIDE[2]]]);
   for (const u of [30, 48, 66]) c.mark(o(ball(u, -31, 4.6, 3.2)));
   limb(1, 16, false); limb(3, 78, false);
-  const [hu, hv, ht] = [92 + head[1], -28 + head[2], head[0]], h = d => o(d, hu, hv, ht);
+  if (wall) for (const u of [16, 78]) c.mark(o(ball(u, -5, 20, 17)), HIDE[0]);
+  const [hu, hv, ht] = [92 * long + head[1], -28 + head[2], head[0]], h = d => o(d, hu, hv, ht);
   c.part(h(T(EAR, 16, 1, 12)), FAR);
   if (open) { const j = d => h(T(d, 0, 0, open)); c.part(h(T('M0 0L54 0L44 18L4 24Z', 0, 4, open * .6)), [MOUTH], [], 3); c.part(j(JAW), HIDE, [[j('M0 24C20 28 36 24 48 14L48 40L0 40Z'), HIDE[1]]], 4.4); c.mark(j('M34 15L38 6L42 14Z'), HIDE[2]); }
   c.part(h(HEAD), HIDE, [[h('M-30 8C-10 16 20 14 66 -2L66 40L-30 40Z'), HIDE[1]], [h('M-14 -22C-6 -32 12 -34 24 -26C10 -26 -4 -22 -14 -12Z'), HIDE[2]]]);
@@ -68,9 +73,9 @@ const nose = {
   'nose-haul-2': { at: [54, F - 2], turn: 6, legs: [6, 30, -36, -18], lift: [.1, .04, .22, .32], head: [22, 0, 6], tail: 0, open: 22 },
   'nose-hold': { at: [46, F - 4], turn: 12, legs: [22, 34, -44, -30], lift: [0, .04, .36, .3], head: [16, 4, 8], tail: 34, open: 24 }
 };
-/** Up or down a shaft one Block wide: its back to one wall, its claws in the other. The hinge is in the shaft's middle. */
-const climb = i => { const c = animalTurned(i); return c; };
-function animalTurned(i) { return Object.assign(animal({ at: [84, 172], turn: -86, legs: i ? [34, -30, -34, 20] : [-20, 26, 16, -36], lift: [.1, .1, .1, .1], head: [40, -6, 10], tail: -150 }), {}); }
+/** Up or down a shaft one Block wide: stretched along the wall, all four paws flat on it, its tail against the other. The hinge is in the shaft's middle. */
+const CLIMB = 272;
+const climb = i => animal({ at: [111, 214 - i * 14], turn: -90, high: CLIMB, long: i ? 1.08 : 1.24, wall: 67, legs: i ? [18, -30, -10, 44] : [-34, 12, 50, -2], head: [i ? 26 : 20, i ? -4 : -2, i ? 18 : 20], tail: i ? 18 : 14 });
 /** Still for two seconds: all of it is gone but its nose, and what it breathes. */
 function hidden() {
   const c = new Thing(96, 80);
@@ -231,8 +236,12 @@ function sprig(full) {
   for (const [x, y] of stalks) if (full) c.mark(ball(x, y, 12.5)).mark(ball(x, y, 9), CORE); else c.mark(ball(x, y, 6)).mark(ball(x, y, 3), STEM[2]);
   return c;
 }
-const dropEdge = big => big ? new Thing(152, 112).mark(tear(96, 56, 47, 92)).mark(tear(96, 56, 42.5, 84), WHITE) : new Thing(104, 88).mark(tear(62, 44, 40, 58)).mark(tear(62, 44, 36, 52), WHITE);
-const drop = big => big ? new Thing(152, 112).mark(tear(98, 56, 31, 62), '#f6e9bd').mark(tear(100, 56, 24, 44), CORE) : new Thing(104, 88).mark(tear(64, 44, 26, 40), '#f6e9bd').mark(tear(65, 44, 20, 30), CORE);
+// The body of a drop is 0.35 Blocks across. Round it a soft glow, without an edge, goes out to where it touches: 0.5 Blocks. That of the Big Spark is larger.
+const bead = (x, y, r, long) => T(`M${r} 0C${r} ${r * .55} ${r * .55} ${r} 0 ${r}C${-r * .6} ${r} ${-r * .8} ${r * .5} ${-r} ${r * .3}C${-r * 1.3} ${r * .1} ${-long * .8} ${r * .1} ${-long} 0C${-long * .8} ${-r * .1} ${-r * 1.3} ${-r * .1} ${-r} ${-r * .3}C${-r * .8} ${-r * .5} ${-r * .6} ${-r} 0 ${-r}C${r * .55} ${-r} ${r} ${-r * .55} ${r} 0Z`, x, y);
+const DROPS = { false: [104, 88, 62, 44, 28, 40, 58], true: [152, 112, 96, 56, 34, 47, 84] };
+const shining = (w, h, svg) => ({ w, h, pad: 0, picture() { const S = 3; return drawn(svg, this.w * S, this.h * S, { x: this.pad * S, y: this.pad * S, scale: S }).smaller(0, 0, this.w, this.h, 1 / S); } });
+const dropEdge = big => { const [w, h, x, y, r, far, long] = DROPS[big]; return shining(w, h, `<defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${far}"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".62" stop-color="#fff" stop-opacity=".42"/><stop offset=".84" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="${ball(x, y, far)}" fill="url(#g)"/><path d="${bead(x, y, r, long)}" fill="${INK}"/><path d="${bead(x, y, r - 3.5, long - 6)}" fill="#fff"/>`); };
+const drop = big => { const [w, h, x, y, r, , long] = DROPS[big]; return new Thing(w, h).mark(bead(x + 1, y, r - 9.5, long - 16), '#f6e9bd').mark(bead(x + 2, y, r - 14, long - 24), CORE); };
 const splash = () => { const c = new Thing(112, 112), list = [ball(56, 56, 13)]; for (let i = 0; i < 6; i++) { const a = i * 60 + 12; list.push(T(tear(40, 0, 7.5, 20), 56, 56, a)); } return c.many(list.map(d => [d, CORE]), 8); };
 /** Without Light it only coughs. */
 const dry = () => { const c = new Thing(120, 88), m = ['#8d979a', '#697478', '#aab3b3']; return c.part('M14 48C10 34 26 26 36 32C42 16 66 16 70 32C82 22 104 32 100 48C108 60 92 72 80 64C70 76 50 76 44 64C32 72 14 64 14 48Z', m, [['M4 54C30 60 80 62 112 48L112 88L4 88Z', m[1]], ['M42 32C48 24 60 24 64 32C56 30 48 32 42 38Z', m[2]]]).line('M32 46C30 40 38 38 41 43M72 50C70 44 80 42 83 48', 3); };
@@ -250,10 +259,14 @@ function stick(empty) {
 /** The pond that holds on to the stick. */
 const collar = c => c.part('M8 86C26 78 44 82 60 88L60 122C44 128 26 130 8 122C2 112 2 96 8 86Z', JELLY, [['M0 106L64 106L64 136L0 136Z', JELLY[1]]], 5);
 const heads = {
-  pond: () => { const c = new Thing(HW, HH);
-    c.part('M12 104C8 88 26 80 36 72C30 46 48 24 74 26C96 28 102 52 106 74C112 50 134 22 156 30C180 38 188 60 180 78C202 90 206 120 186 136C176 146 164 146 158 148C160 176 156 200 142 200C126 200 130 172 124 156C112 160 104 156 96 154C96 182 90 200 76 198C60 194 68 168 62 152C40 152 28 140 26 126C16 122 12 114 12 104Z', JELLY, [['M8 116C40 140 70 118 100 134C140 140 176 124 204 92L204 208L8 208Z', JELLY[1]], ['M46 56C50 42 62 34 78 36C64 44 56 54 54 68Z', JELLY[2]], [ball(158, 50, 11, 7), JELLY[2]]]);
-    c.part('M96 96C108 84 136 84 146 98C136 110 108 112 96 96Z', STEM, [['M96 98C116 102 134 98 150 96L150 118L96 118Z', STEM[1]]], 4.4).line('M122 98L144 96', 3);
-    return c.line('M60 108C62 100 72 100 73 108C73 116 61 116 60 108ZM160 112C161 106 169 106 170 112C169 118 161 118 160 112Z', 3); },
+  pond: () => { const c = collar(new Thing(HW, HH));
+    // A pond in the middle of a swing: it breaks like a wave, and drips.
+    c.part('M34 108C26 66 54 28 104 16C146 6 184 16 200 44C184 38 166 42 158 54C154 64 162 72 174 80C196 96 200 124 184 144C178 152 172 154 170 164C169 174 160 176 157 166C155 158 148 158 143 164C137 172 138 186 134 196C130 204 120 203 118 194C116 184 118 172 108 166C98 162 92 168 90 176C87 184 78 183 77 174C76 162 66 160 54 148C42 138 36 124 34 108Z', JELLY, [['M30 118C60 150 120 150 150 116C160 104 160 92 150 82C170 84 190 80 206 90L206 208L30 208Z', JELLY[1]], ['M46 92C48 56 78 32 122 27C94 38 66 58 58 84C54 98 46 102 46 92Z', JELLY[2]]], 5.6);
+    // Rings on the water, a leaf of a water lily and some duckweed.
+    c.line('M62 104C64 74 88 52 122 44M80 132C74 104 92 76 126 66M106 140C92 122 100 98 124 90', 3.4, JELLY[2]);
+    c.part('M122 116C130 98 160 96 176 108L152 116L178 122C166 138 130 136 122 116Z', STEM, [['M120 120C140 130 164 128 182 116L182 142L120 142Z', STEM[1]]], 4.4);
+    for (const [x, y] of [[92, 152], [104, 156], [96, 163], [142, 146]]) c.part(ball(x, y, 4.6, 3.6), STEM, [], 2.6);
+    return c; },
   heavy: () => { const c = collar(new Thing(HW, HH));
     c.part('M44 20L192 12L198 192L128 196L125 124L48 128Z', STONE, [['M150 6L210 6L210 210L40 210L46 160L156 154Z', STONE[1]], ['M52 27L140 22L140 30L60 35L62 76L54 76Z', STONE[2]]], 6);
     c.line('M46 74L120 71L122 16M120 71L195 68M126 124L196 121M160 69L161 122M86 72L87 126M127 160L197 157', 5);
@@ -318,7 +331,7 @@ for (const [name, pose] of Object.entries(nose)) { nose[name] = animal(pose); }
 /** hingeX, hingeY: from the cell's upper left. The animal's is on the floor under its middle; what flies has it in its middle. */
 export const pieces = [
   ...Object.entries(nose).map(([name, c]) => piece(name, NW, NH, 104, name === 'nose-come' ? 88 : NH, () => { const q = name === 'nose-come' ? c.picture() : grounded(c.picture(), { 'nose-run-2': 14, 'nose-run-3': 10 }[name] ?? 0), [x, y] = c.mouth; mouths[name] = [(x - 104) / 160, ((name === 'nose-come' ? 88 : NH) - y - (q.by ?? 0)) / 160].map(v => Math.round(v * 1000) / 1000); return q; })),
-  piece('nose-climb-1', NW, NH, 100, 112, cell(() => climb(0))), piece('nose-climb-2', NW, NH, 100, 112, cell(() => climb(1))),
+  piece('nose-climb-1', NW, CLIMB, 100, 136, cell(() => climb(0))), piece('nose-climb-2', NW, CLIMB, 100, 136, cell(() => climb(1))),
   piece('nose-hide', 96, 80, 48, 80, cell(hidden)),
   piece('hand-boot', 168, 136, 70, 92, cell(bootHeld), held), piece('other-boot-kick', 236, 168, 8, 84, cell(bootKick)),
   piece('other-boot-small', 528, 420, 264, 420, () => fading(boot(528, 420, 5.17, { x: 5.5, tall: .78 }), 90)), piece('other-boot-large', 808, 700, 404, 700, () => fading(boot(808, 700, 7.92, { x: 8, street: true, tall: .88, ink: 7 }), 150)),

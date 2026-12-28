@@ -29,7 +29,7 @@ The boot in [Night of Lost Things](pictures/night-twins.png) is the Mob, not thi
 160 px a Block, sRGB, BC7, clamp. `hingeX` and `hingeY` count from the cut's upper left corner. All look right.
 
 - **`held`:** the hinge is the fist. **`ownLight`:** never dimmed. **`tint`:** white, and the game multiplies it with the player's colour, as with [the candle's flames](../sandbox/look/step-1/README.md). `drop-edge`, `drop-big-edge` and `post-card-edge-…` lie behind the cut of the same name.
-- **Cold Nose:** hinge on the floor under its middle; `nose-come` and the two `nose-climb` have it in their middle. A run is `nose-run-1` to `-4`, one round for about 1.6 Blocks. `mouths` says for each cut where the thing in its mouth hangs, in Blocks from the hinge. To haul, turn it round and let it walk backwards. The two climbing cuts fit a shaft 1 Block wide; going down is the same cuts in the other order.
+- **Cold Nose:** hinge on the floor under its middle; `nose-come` and the two `nose-climb` have it in their middle. A run is `nose-run-1` to `-4`, one round for about 1.6 Blocks. `mouths` says for each cut where the thing in its mouth hangs, in Blocks from the hinge. To haul, turn it round and let it walk backwards. The two climbing cuts are for a shaft 1 Block wide, their hinge in its middle. All four paws lie flat on the right wall; turn the cut round for the left one. Going down is the same cuts in the other order.
 - **The kick:** its hinge is the player's middle, its toe ends at 1.4. Turn it for up and down.
 - **The shadow** is one end, a stretched middle and the same end turned round, from `Left` to `Right`, with a notch for each kick, 0.42 apart. A friend's is shown at half strength. It lies under danger. The pictures show all shadows at full strength.
 - **The sole:** up to four kicks `other-boot-small`, then `other-boot-large`. Stretch it until it is as wide as `Left` to `Right`: 2 + 9/7 Blocks and 5 Blocks are the sizes as drawn. Its lowest edge is `HeightAt`. The shaft fades out above.
@@ -45,16 +45,19 @@ The boot in [Night of Lost Things](pictures/night-twins.png) is the Mob, not thi
 |---|---|
 | **Turnip Grin** and **Wooden Head** on the Lantern Spirit | The next sheet. They must fit four masks and four fires, and each other |
 | Sparks, dust and splashes at a hit | `Sparks.Of` and `low-note-dust` are there |
-| Whose Cold Nose it is | No Helper shows its player today |
 | A small Mob thrown up by Springy | It is the Mob that moves |
 | Icons | [Sheets 2 and 3](bag-icons-2.md) |
 
-## To decide
+## Decided
 
-- **Tallow's cream is nearly the colour of the light in a drop,** so Tallow's drops have hardly any rim. I left the player's colour as it is.
-- **A drop is drawn 0.5 across,** as wide as it touches a target. The candle's flame hits as wide and is drawn 0.3 wide. If ten drops are too much on the screen, 0.35 is the smaller size of the first plan.
-- **Four Cold Noses look alike.** A collar in the player's colour would need a second cut for each pose.
+- **A drop is drawn 0.35 Blocks across.** A soft glow in the player's colour goes out to where it touches, 0.5 Blocks, and has no edge there.
+- **Tallow's drops keep their pale rim.** Cream is Tallow's colour.
+- **A Cold Nose does not show whose it is,** as no Helper does.
+
+## Open for the play test with four
+
+- Can four players tell their Cold Noses apart, and do they need to? A collar in the player's colour would need a second cut for each pose.
 
 ## Checks
 
-`node docs/design-system/tools/weapons-in-use.mjs check` (about 40 s, no Unity) says whether sheet, list and pictures are up to date and whether anything is cut off. It measures what hits: the kick at 1.4 Blocks, both soles, the glob, the cone at 5, the sting's last Block, the heads and the wheel. It keeps all paint at least 8 from the four danger colours in Bright, Dim, lamplight and one-third light, the tinted cuts in all four players' colours, and the outlines of whatever is in the hand, in the air, on the stick or over a Mob at least 25% apart, also from the first weapons.
+`node docs/design-system/tools/weapons-in-use.mjs check` (about 40 s, no Unity) says whether sheet, list and pictures are up to date and whether anything is cut off. It measures what hits: the kick at 1.4 Blocks, both soles, the glob, a drop at 0.35 with its glow ending softly at 0.5, the cone at 5, the sting's last Block, the heads and the wheel. It keeps all paint at least 8 from the four danger colours in Bright, Dim, lamplight and one-third light, the tinted cuts in all four players' colours, and the outlines of whatever is in the hand, in the air, on the stick or over a Mob at least 25% apart, also from the first weapons.
