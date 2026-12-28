@@ -439,7 +439,7 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. [Which sta
 | Quest | Goal | M | Step |
 |---|---|---|---|
 | Light the street, always the first | 5 dead street lamps lit in the Lamp Streets | 20 | 3 |
-| Right address | 3 letters of the Lost Postman brought to their doors | 25 | 3 |
+| Three letters, three doors | 3 letters of the Lost Postman brought to their doors | 25 | 3 |
 | Somebody complains | 15 of one Mob that lives where you have been | 20 | 3 |
 | For the window box | 10 of one plant | 15 | 3 |
 | What does it say? | Read 2 signposts you have not read | 20 | 3 |

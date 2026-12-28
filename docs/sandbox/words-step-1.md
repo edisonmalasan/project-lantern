@@ -180,6 +180,7 @@ Step 1 has only Quiet and Ticking. The other four are here so that all six keys 
 | `refuse.protected.wall` | Nobody can dig these walls. | Protected: the Block is Frame |
 | `refuse.protected.under` | Something stands on it. Take that away first. | Protected: under a chest and the like |
 | `refuse.pick_too_weak` | Too hard. This needs a pick with power {number}. | PickTooWeak |
+| `refuse.tool_weak` | You need a stronger tool. | PickTooWeak, if tool or power is not known |
 | `refuse.taken` | Something is there already. | Taken |
 | `refuse.nothing_to_hold_on` | It needs a Block beside it, or a wall behind it. | NothingToHoldOn |
 | `refuse.somebody_there` | Somebody stands there. | SomebodyThere |
@@ -196,6 +197,10 @@ Step 1 has only Quiet and Ticking. The other four are here so that all six keys 
 | Key | Text |
 |---|---|
 | `refuse.thread_loose` | Too loose. Your thread slips off. |
+| `refuse.thread_hold` | Your thread cannot hold here. |
+| `refuse.thread_covered` | Something is in your thread's way. |
+| `refuse.taken_already` | You already took yours. |
+| `refuse.flame_limit` | You have all the spare flames you can use. |
 | `refuse.bag_full` | Your bag is full. |
 | `refuse.chest_full` | This chest is full. |
 | `refuse.chest_taken` | A friend already took it. |
@@ -213,6 +218,8 @@ Step 1 has only Quiet and Ticking. The other four are here so that all six keys 
 | `refuse.lamp_ground` | It needs firm ground, and room above. |
 | `refuse.boss_awake` | Not while a boss is awake. |
 | `refuse.just_hit` | Not yet. Something has just hit you. |
+
+`refuse.thread_hold` is also the line when the Host only says `HoldsNoThread`: that can mean several things, and this is true of all of them. `refuse.taken_already` must never become "A friend was faster": the thing is still there for the others.
 
 `refuse.make_none` stands in the list beside a recipe ("no candle wax"), so it begins with a small letter.
 
@@ -292,6 +299,7 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 |---|---|
 | `menu.play` | Play |
 | `menu.join` | Join a friend |
+| `menu.play_world` | Play your World |
 | `menu.back` | Back |
 | `menu.cancel` | Cancel |
 | `who.title` | Who are you? |
@@ -345,6 +353,8 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 | `delete.list` | Deleted not long ago |
 | `delete.back` | Get it back |
 
+`menu.play_world` stands on the start screen only while `menu.play` still starts the fight with the Bell.
+
 **The two lists in step 1** ([how they look](screens-two.md#choosing-a-character-and-a-world-in-step-1)):
 
 - `{played}` is one of the three `played` lines, `{when}` one of the three `when` lines.
@@ -362,7 +372,11 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 | `save.saved` | Saved. |
 | `save.failed` | This could not be saved. Is your disk full? |
 | `save.failed.do` | Your last save is safe. We try again in a moment. |
+| `save.retry_leave.do` | Nothing is lost yet. Free some space, then try again. |
+| `save.ended.do` | What you did since the last save may be lost. |
 | `load.loading` | Opening your World... |
+| `load.failed` | Your World or your character could not be opened. |
+| `load.failed.do` | Try again. If that does not help, restart your PC. |
 | `load.world_newer` | This World is newer than your game. |
 | `load.character_newer` | This character is newer than your game. |
 | `load.newer.do` | Update the game. Nothing was changed. |
@@ -376,6 +390,12 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 | `load.in_use.do` | Close it there, then try again. |
 | `join.joining` | Going to your friend... |
 | `join.arriving` | The World is coming. One moment. |
+| `join.version` | Your game and your friend's are different versions. |
+| `join.version.do` | Update both games, then join again. |
+| `join.already_here` | This character is already in that World. |
+| `join.already_here.do` | Wait a moment, then try again. Is it open on another PC? |
+| `join.unreadable` | Your friend's game cannot read this character. |
+| `join.unreadable.do` | It is safe with you. Update both games, then join again. |
 | `join.newer` | Your friend has a newer game than you. |
 | `join.newer.do` | Update your game, then join again. |
 | `join.older` | Your friend has an older game than you. |
@@ -395,9 +415,23 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 | `host.steam_failed.do` | Close Steam and the game, then open them again. |
 | `end.host_left` | {name} closed the game. |
 | `end.host_left.do` | What you carry is safe with you. |
+| `end.host_closed` | Your friend closed the game. |
 | `end.lost` | The connection is gone. |
 | `end.lost.do` | You can join again. What you carry is safe. |
 | `end.steam_closed` | Steam closed, so the game ended. |
+
+**When a save fails,** `save.failed` comes first, and one second line under it says how things stand:
+
+| When | Second line |
+|---|---|
+| While playing. The game tries again by itself | `save.failed.do` |
+| The Host chose Save and leave. The World is still open and everybody is still in it | `save.retry_leave.do` |
+| The game is over, for a Host or a Guest | `save.ended.do` |
+
+- `pause.leave_anyway` is there only in the second case. It tries to save once more. If that works, nothing is lost and no line is needed.
+- `end.host_left.do` and `end.lost.do` promise that what you carry is safe. Show them only when that save is certain, otherwise the first line alone.
+
+**Different versions:** the game knows only that they differ, not which is newer, so `join.version` does not say. `join.newer` and `join.older` wait until it knows. `join.already_here` comes mostly after a lost connection: the Host has not noticed yet that you are gone.
 
 The pause menu and the settings keep their words of today. Three of them, about Steam invitations, are longer than 60 and stand on several lines. I left them alone. The other messages in `UiText` are replaced by the lines above. New is only this:
 
@@ -406,6 +440,7 @@ The pause menu and the settings keep their words of today. Three of them, about 
 | `pause.last_lamp` | Go to my last lamp |
 | `pause.leave` | Save and leave |
 | `pause.leave_guest` | Leave |
+| `pause.leave_anyway` | Leave without saving |
 
 ## 13. Friends
 
