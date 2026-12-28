@@ -102,6 +102,36 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WorldCueASecondFallAtTheSameSpotIsNewAndCanLandElsewhere()
+        {
+            Pc wick = JoinedHere(0, 160.5f, With());
+            var heard = CuesOn(wick);
+            var from = new Spot(163, Ground + 7);
+            var shelf = new Spot(163, Ground + 2);
+            for (int n = 0; n < 2; n++)
+            {
+                Pile(from.X, from.Y, 1);
+                host.Changed(from);
+                Play(0.6);
+                if (n == 0)
+                {
+                    // The resting place cannot be predicted when the dust begins.
+                    truth[shelf] = new Block(BlockKind.Stone);
+                    host.Changed(shelf);
+                }
+                Play(2);
+                if (n == 0)
+                {
+                    Undercut(shelf.X, shelf.Y + 1);
+                    Undercut(shelf.X, shelf.Y);
+                }
+            }
+            var dust = ("dust", from, -1);
+            CollectionAssert.AreEqual(new[] { dust, ("land", new Spot(163, Ground + 3), -1),
+                dust, ("land", new Spot(163, Ground), -1) }, heard);
+        }
+
+        [Test]
         public void WorldCueLatePlayersHearOnlyWhatHappensAfterJoining()
         {
             LampAt(165);
@@ -160,6 +190,11 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(heard);
             reed.Guest.Hear(good);
             CollectionAssert.AreEqual(new[] { ("touch", new Spot(162, Ground), 1) }, heard);
+            host.Hurt(1, 100, HurtFrom.Boss);
+            Play(0.3);
+            Assert.AreNotEqual(LifeState.Stands, reed.Guest.Lives[1].State);
+            reed.Guest.Hear(good);
+            Assert.AreEqual(1, heard.Count, "somebody who fell cannot touch a lamp");
         }
     }
 }

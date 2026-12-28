@@ -151,7 +151,8 @@ namespace Lantern.Rules
         Trap = 146,
         Left = 147,
         MobHit = 148,
-        FriendHand = 149
+        FriendHand = 149,
+        WorldCue = 150
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -183,7 +184,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 54;
+        public const ushort Version = 55;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {

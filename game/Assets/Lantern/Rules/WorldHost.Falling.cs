@@ -129,7 +129,7 @@ namespace Lantern.Rules
                     continue;
                 if (one.Value.Stands)
                 {
-                    TouchLamps(one.Value, seen);
+                    TouchLamps(one.Key, one.Value, seen);
                     TouchMemory(one.Value, seen);
                     StandOnGround(one.Value, seen);
                 }
@@ -234,7 +234,7 @@ namespace Lantern.Rules
         }
 
         // Walking past is enough. Of two that they touch at once, the one they touched before stays the last.
-        private void TouchLamps(Guest guest, Body seen)
+        private void TouchLamps(int player, Guest guest, Body seen)
         {
             IReadOnlyList<Spot> touched = lamps.Of(guest.Who.Id);
             WorldObject touches = null;
@@ -249,7 +249,11 @@ namespace Lantern.Rules
                 }
             }
             if (touches != null)
+            {
                 lamps.Touch(guest.Who.Id, world, touches);
+                if (touches.Kind != ObjectKind.Bed)
+                    TellCue(WorldCue.Lamp, touches.Spot, player);
+            }
         }
 
         /// <summary>

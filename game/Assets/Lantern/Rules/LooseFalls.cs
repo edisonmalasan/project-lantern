@@ -60,6 +60,10 @@ namespace Lantern.Rules
 
         public int InAir => inAir.Count;
 
+        // Once per piece, at its lowest Block. A warning can still be cancelled by building under it.
+        internal event Action<Spot> Trickle;
+        internal event Action<Spot> Lands;
+
         /// <summary>Nothing falls, and nothing waits to.</summary>
         public bool IsStill => inAir.Count == 0 && waiting.Count == 0;
 
@@ -81,7 +85,10 @@ namespace Lantern.Rules
         {
             clock = Math.Max(clock, now);
             if (!waiting.Exists(one => one.Spot == spot) && Over(spot) != null)
+            {
                 waiting.Add((spot, clock + Warning));
+                Trickle?.Invoke(new Spot(spot.X, spot.Y + 1));
+            }
         }
 
         /// <summary>
@@ -186,6 +193,7 @@ namespace Lantern.Rules
                 loose.MoveTo(id, spot);
             foreach (Block block in piece.Blocks.Skip(landed))
                 loose.Add(Item.Dug(block), spot);
+            Lands?.Invoke(new Spot(piece.From.X, piece.Row));
         }
     }
 }
