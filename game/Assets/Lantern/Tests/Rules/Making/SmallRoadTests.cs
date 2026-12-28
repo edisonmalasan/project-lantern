@@ -101,6 +101,26 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AnOpenedWorldHasTheGroundOfItsSavedPlan()
+        {
+            foreach (MadeWorld side in new[] { made, turned })
+            {
+                var id = new Guid("7b0f4f0e-3c52-4a7e-8f1d-2a6c9d5e1b33");
+                var disk = new PretendDisk();
+                new Saves(disk).Save(new SavedWorld(id, "Old Harbour", side), new DateTime(2026, 12, 29, 20, 30, 0, DateTimeKind.Utc));
+                SavedWorld opened = new Saves(disk).OpenWorld(id).It;
+
+                Assert.AreEqual(side.Plan.Small.Places.Select(place => place.ToString()), opened.Plan.Small.Places.Select(place => place.ToString()));
+                for (int y = 0; y < 600; y++)
+                    for (int x = 0; x < 2000; x++)
+                        if (!side.World[new Spot(x, y)].Equals(opened.World[new Spot(x, y)]))
+                            Assert.Fail($"The Block at {x}, {y} is another one.");
+                // They read the ways, the reservations and the wavy border from the Plan that was in the file.
+                Assert.IsEmpty(WorldCheck.Failures(opened.World, opened.Plan, WorldRecipe.Small));
+            }
+        }
+
+        [Test]
         public void TheFrameAndTheSurfaceStillHaveTheirUsualChecks()
         {
             var spots = new[] { new Spot(0, 77), new Spot(900, 419), new Spot(900, 426), new Spot(made.Plan.Start.X - 10, 432) };
