@@ -37,7 +37,7 @@ namespace Lantern.Tests.Rules
         // How far over the ground the first lamp's row is.
         private int lampUp;
 
-        // Awake, with the first lamp's waiting place at lamp. Peg is not built yet, so the test makes them by hand.
+        // Awake, with the first lamp's waiting place at lamp. Set the Residents here without waking them first.
         private void AtTheLamp(int lamp = LampX, params ResidentState[] who)
         {
             var plan = new WorldPlan

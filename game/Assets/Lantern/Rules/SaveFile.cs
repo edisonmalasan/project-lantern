@@ -45,7 +45,9 @@ namespace Lantern.Rules
         private const byte PaintVersion = 13;
         private const byte ShopVersion = 14;
         private const byte TrapVersion = 15;
-        private const byte Version = TrapVersion;
+        // Version 16 adds nothing to these sections. Version 17 adds Peg and the Quests together.
+        private const byte QuestVersion = 17;
+        private const byte Version = QuestVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -197,6 +199,7 @@ namespace Lantern.Rules
             world.Personal.Write(writer);
             WritePart(writer, world.Shop.Pack());
             WritePart(writer, world.Traps.Pack());
+            WritePart(writer, world.Quests.Pack());
             return bytes.ToArray();
         }
 
@@ -372,7 +375,7 @@ namespace Lantern.Rules
                 saved.Bosses.ReadToStand(reader, world, saved.Objects, saved.Loose);
             if (version >= 10)
                 saved.Rooms.Unpack(ReadPart(reader));
-            saved.Residents = version >= ResidentVersion ? WorldResidents.Open(saved, ReadPart(reader))
+            saved.Residents = version >= ResidentVersion ? WorldResidents.Open(saved, ReadPart(reader), version >= QuestVersion)
                 : WorldResidents.From(saved.Plan, world, saved.Objects, saved.Rooms);
             if (version >= PersonalVersion)
                 saved.Personal.Read(reader, world);
@@ -380,6 +383,8 @@ namespace Lantern.Rules
                 saved.Shop.Unpack(ReadPart(reader));
             if (version >= TrapVersion)
                 saved.Traps.Unpack(ReadPart(reader));
+            if (version >= QuestVersion)
+                saved.Quests.Unpack(ReadPart(reader), world);
             return saved;
         }
 

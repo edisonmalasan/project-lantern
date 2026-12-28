@@ -163,6 +163,7 @@ namespace Lantern.Rules
         public readonly WorldShop Shop = new WorldShop();
         /// <summary>Its traps. No World maker sets any yet.</summary>
         public readonly WorldTraps Traps = new WorldTraps();
+        public readonly WorldQuests Quests = new WorldQuests();
 
         public WorldResidents Residents { get; internal set; } = new WorldResidents();
 

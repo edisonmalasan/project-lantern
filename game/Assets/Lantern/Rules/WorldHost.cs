@@ -250,6 +250,7 @@ namespace Lantern.Rules
         {
             personal = saved.Personal;
             traps = saved.Traps;
+            quests = saved.Quests;
         }
 
         /// <summary>
@@ -323,6 +324,7 @@ namespace Lantern.Rules
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
+            TellQuests(guest);
             TellAllTraps(guest);
             CameIn?.Invoke(player);
             return end;
@@ -623,6 +625,7 @@ namespace Lantern.Rules
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
+            TellQuests(guest);
             TellAllTraps(guest);
             CameIn?.Invoke(player);
         }
@@ -830,6 +833,8 @@ namespace Lantern.Rules
                     var saw = (ObjectKind)r.ReadByte();
                     return asked => Gather(asked, spot, saw);
                 }
+                case MessageKind.Quest:
+                    return ReadQuest(r);
                 case MessageKind.UsePersonal:
                 {
                     Guid key = Messages.ReadId(r);

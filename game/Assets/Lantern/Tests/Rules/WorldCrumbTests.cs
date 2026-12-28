@@ -620,7 +620,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1, 163);
             byte[] first = reed.ToGuest.Sent.Single(message => message[0] == 136);
             Assert.AreEqual(8, first.Length);
-            foreach (var change in new[] { (1, 2), (2, 0), (2, 9), (4, 2), (6, 2), (7, 2) })
+            foreach (var change in new[] { (1, 3), (2, 0), (2, 9), (4, 2), (6, 2), (7, 2) })
             {
                 byte[] bad = (byte[])first.Clone();
                 bad[3] = 42;

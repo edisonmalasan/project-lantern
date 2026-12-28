@@ -55,7 +55,7 @@ new = "Spot? homeSpot = null;"
 [[break]]
 name = "a return always goes to the start"
 file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
-old = "ResidentWays.ByLamp(plan, objects, at => ResidentWays.Stands(world, at))"
+old = "ResidentWays.ByLamp(plan, objects, at => ResidentWays.Stands(world, at) && LampFree(it.Kind, at))"
 new = "(Spot?)plan.Start"
 
 [[break]]
@@ -91,8 +91,8 @@ new = "if (!InPlace(it.Feet)"
 [[break]]
 name = "the boss gets a second greeting at the lamp"
 file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
-old = "BakerSentHome?.Invoke();\n                return;"
-new = "BakerSentHome?.Invoke();"
+old = "(peg ? PegSentHome : BakerSentHome)?.Invoke();\n                return;"
+new = "(peg ? PegSentHome : BakerSentHome)?.Invoke();"
 
 [[break]]
 name = "the boss sends home even those outside"
@@ -145,8 +145,8 @@ new = ""
 [[break]]
 name = "the baker walks away from a customer"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = "ResidentBusy?.Invoke(it.Kind) == true"
-new = "ResidentBusy?.Invoke(it.Kind) == false"
+old = "if (IsBusy(it.Kind) || ResidentBusy?.Invoke(it.Kind) == true"
+new = "if (IsBusy(it.Kind) || ResidentBusy?.Invoke(it.Kind) == false"
 
 [[break]]
 name = "after the last customer there is no recheck"
@@ -199,8 +199,8 @@ new = ""
 [[break]]
 name = "the Guest accepts any mark"
 file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
-old = "r.ReadByte() != 1"
-new = "r.ReadByte() == 17"
+old = "mark != 1"
+new = "mark == 17"
 
 [[break]]
 name = "a stopped figure may be sent home"
@@ -223,8 +223,8 @@ new = "it.Act == ResidentAct.Fallen && was.Act != ResidentAct.Fallen"
 [[break]]
 name = "no line when the baker falls"
 file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
-old = "BakerFell?.Invoke();"
-new = "if (!knew) BakerFell?.Invoke();"
+old = "(peg ? PegFell : BakerFell)?.Invoke();"
+new = "if (!knew) (peg ? PegFell : BakerFell)?.Invoke();"
 
 [[break]]
 name = "a second wake never rings"
