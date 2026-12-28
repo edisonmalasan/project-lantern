@@ -178,7 +178,7 @@ namespace Lantern.Tests.Rules
         public void ASlopeOrAPlatformThatWasThereDoesNotStopTheBoot()
         {
             truth[new Spot(162, Ground)] = new Block(BlockKind.Stone, BlockShape.RisesRight);
-            truth[new Spot(161, Ground + 2)] = new Block(BlockKind.Planks, BlockShape.Platform);
+            truth[new Spot(161, Ground + 2)] = new Block(BlockKind.Stone, BlockShape.Platform);
             Pc wick = Kicker(true);
             var struck = ThinUnderTheBoot(Thin(161.3f, 0.5f));
             double kicked = KicksTheAir(wick);
