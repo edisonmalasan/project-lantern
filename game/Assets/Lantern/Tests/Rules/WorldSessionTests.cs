@@ -242,13 +242,16 @@ namespace Lantern.Tests.Rules
                         saved.World[at] = new Block(BlockKind.Frame);
                 }
             typeof(SavedWorld).GetProperty(nameof(SavedWorld.Plan)).SetValue(saved, plan);
-            saved.Bosses.IsBeaten(NobodyHome.Number);
             saves.Save(saved, Utc);
             saves.Close(saved);
             OpensTheWorld();
+            // Only now: whatever opening it changes is in its first save anyway.
+            Assert.IsFalse(WorldOnDisk().Bosses.WasBeaten(NobodyHome.Number));
+            host.Session.Saved.Bosses.IsBeaten(NobodyHome.Number);
             Play(1);
             PlayUntil(() => !host.Session.IsSaving, 5, "the finished house is saved");
             SavedWorld disk = WorldOnDisk();
+            Assert.IsTrue(disk.Bosses.WasBeaten(NobodyHome.Number));
             Assert.IsFalse(disk.Bosses.IsStillToLeave(NobodyHome.Number));
             Assert.AreEqual(ObjectKind.Door, disk.Objects[new Spot(97, Ground)].Kind);
         }
