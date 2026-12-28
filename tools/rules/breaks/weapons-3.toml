@@ -283,7 +283,7 @@ new = 'if (players.Any(player => IsOnLid(player, 0f)))'
 [[break]]
 name = "towards the nearest"
 file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
-old = '.OrderBy(one => one.Far)'
+old = '.ThenBy(one => one.Far)'
 new = ''
 
 [[break]]

@@ -1,0 +1,283 @@
+# Camel Spit, ticket 2j (#91).
+
+[[break]]
+name = "it is a Shot"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "ItemKind.CamelSpit => WeaponClass.Spark"
+new = "ItemKind.CamelSpit => WeaponClass.Shot"
+
+[[break]]
+name = "a longer start"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "ItemKind.CamelSpit, HandStyle.Shoot, 0.04"
+new = "ItemKind.CamelSpit, HandStyle.Shoot, 0.1"
+
+[[break]]
+name = "a weaker spit"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "new Power(11, 9f, 15f"
+new = "new Power(10, 9f, 15f"
+
+[[break]]
+name = "a slower spit"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "11, 9f, 15f, 0.6f"
+new = "11, 9f, 12f, 0.6f"
+
+[[break]]
+name = "it falls too fast"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "0.6f, 10f, round: 0.2f"
+new = "0.6f, 12f, round: 0.2f"
+
+[[break]]
+name = "the thin part of a shot hits a wall"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = "Blow.Weapon == ItemKind.CamelSpit ? Power.Round : Radius"
+new = "Radius"
+
+[[break]]
+name = "ties go to the higher number"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "one.Target.Number < target.Number"
+new = "one.Target.Number > target.Number"
+
+[[break]]
+name = "a shorter slow"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "Slows = 2"
+new = "Slows = 1"
+
+[[break]]
+name = "the idle picture comes early"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "Idle = 20"
+new = "Idle = 18"
+
+[[break]]
+name = "the fallen are targets"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = " || player.HasFallen"
+new = ""
+
+[[break]]
+name = "the idle picture repeats"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "next = double.PositiveInfinity"
+new = "next = now + Idle"
+
+[[break]]
+name = "a friend can claim a hit behind a closer Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "!FirstInSpit(spit, hit, room)"
+new = "spit.IsBig"
+
+[[break]]
+name = "no slowing after a hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "Slow(target.Number, CamelSpit.Slows);"
+new = "Slow(target.Number, 0);"
+
+[[break]]
+name = "slow lasts through its end"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = "now < SlowedUntil"
+new = "now <= SlowedUntil"
+
+[[break]]
+name = "a slow adds time"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = "Math.Max(until, SlowedUntil)"
+new = "until + SlowedUntil"
+
+[[break]]
+name = "a slow always halves travel"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = "2f / 3 : 1"
+new = "1f / 2 : 1"
+
+[[break]]
+name = "late arrivals see no slow"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write(lasting.SlowedUntil);"
+new = "writer.Write(0.0);"
+
+[[break]]
+name = "a thread does not halve travel"
+file = "game/Assets/Lantern/Rules/WorldHost.MobEffects.cs"
+old = "TravelSpeed(clock, HeldOnThread(mob))"
+new = "TravelSpeed(clock, false)"
+
+[[break]]
+name = "even a slowed hop goes the whole way"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = "(to.X - At.X) * factor"
+new = "(to.X - At.X)"
+
+[[break]]
+name = "a Guest rounds the landing"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = "mob.FromX, mob.AimX);"
+new = "mob.FromX, null);"
+
+[[break]]
+name = "spend every other hit"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "Every = 3"
+new = "Every = 2"
+
+[[break]]
+name = "hold the aim three seconds"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "Misleads = 2"
+new = "Misleads = 3"
+
+[[break]]
+name = "another player can repeat after seven seconds"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "Wait = 8"
+new = "Wait = 7"
+
+[[break]]
+name = "use the firing point instead of the player at impact"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = "Mislead(body.Number, asked.Guest.SeenAt(impact),"
+new = "Mislead(body.Number, new Body(blow.X, blow.Y, 1, 1),"
+
+[[break]]
+name = "exclude the exact end of protection"
+file = "game/Assets/Lantern/Rules/WorldHost.MobEffects.cs"
+old = "clock < it.Lasting.Decoy.Again"
+new = "clock <= it.Lasting.Decoy.Again"
+
+[[break]]
+name = "Misled still works at the end"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = "now < MisledUntil"
+new = "now <= MisledUntil"
+
+[[break]]
+name = "the late friend sees the wrong point"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write(lasting.Decoy.X);"
+new = "writer.Write(lasting.Decoy.Y);"
+
+[[break]]
+name = "keep facing the real player"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = "right = x > X;"
+new = "right = x < X;"
+
+[[break]]
+name = "forget the warning when the effect ends"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = "Lasting.IsMisled(Since) && AimX"
+new = "Lasting.IsMisled(now) && AimX"
+
+[[break]]
+name = "turn back towards the player when leaping"
+file = "game/Assets/Lantern/Rules/FrostGulp.cs"
+old = "float x = leapsRight ? Math.Max(gulp.X, player.X) : Math.Min(gulp.X, player.X);"
+new = "float x = gulp.X;"
+
+[[break]]
+name = "a weaker cone"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "new Power(55, 5f)"
+new = "new Power(54, 5f)"
+
+[[break]]
+name = "the cone misses its rim"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "distance <= Weapon.CamelSpit.Big.Power.Reach"
+new = "distance < Weapon.CamelSpit.Big.Power.Reach"
+
+[[break]]
+name = "the cone hits through cover"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "&& CellCast.First(world, blow.X, blow.Y, body.X, body.Y, 0, false, objects: objects) == null"
+new = ""
+
+[[break]]
+name = "a late report after the cone closes still hits"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "hit.Time < blow.Time + Weapon.CamelSpit.Big.Hit"
+new = "hit.Time < blow.Time + 1"
+
+[[break]]
+name = "twice the frost time"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "maker: blow.Player, duration: 4"
+new = "maker: blow.Player, duration: 8"
+
+[[break]]
+name = "the strip goes on over a gap"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "left = col + 1;"
+new = "left = col + 0.5f;"
+
+[[break]]
+name = "no maker for a guest"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write(strip.Maker);"
+new = "writer.Write(0);"
+
+[[break]]
+name = "the ice remains after leaving"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "ForgetFrost(player);"
+new = "ForgetFrost(-1);"
+
+[[break]]
+name = "ignore the discount when charging"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "Life.Throw(BigSpark.Price(discount))"
+new = "Life.Throw(BigSpark.Price())"
+
+[[break]]
+name = "require full light despite a discount"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "light < BigSpark.Price(discount)"
+new = "light < BigSpark.Price()"
+
+[[break]]
+name = "only small shots can ride the thread"
+file = "game/Assets/Lantern/Rules/ThreadSpark.cs"
+old = "blow.Weapon == ItemKind.CamelSpit || !blow.IsBig"
+new = "blow.Weapon == ItemKind.CamelSpit && !blow.IsBig || !blow.IsBig"
+
+[[break]]
+name = "the spark travels at half speed"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "/ ThreadSpark.Speed;"
+new = "/ (ThreadSpark.Speed / 2);"
+
+[[break]]
+name = "a cast still arrives after a cut"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "!cast.Thread.Equals(guest.Thread)"
+new = "guest == null"
+
+[[break]]
+name = "never deliver the ice after arrival"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "Weapons.ReleaseSpit(arrived) && arrived.IsBig"
+new = "Weapons.ReleaseSpit(arrived) && !arrived.IsBig"
+
+[[break]]
+name = "the cone is twice too wide"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "Math.Cos(Math.PI / 6)"
+new = "Math.Cos(Math.PI / 3)"
+
+[[break]]
+name = "use the position at delivery even if the player moved"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = "asked.Guest.SeenAt(impact)"
+new = "asked.Seen"
+
+[[break]]
+name = "accept an ice strip that lasts no time"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "if (duration <= 0)\n                throw new InvalidDataException(\"Ice must last for a positive time.\");"
+new = "if (duration < 0)\n                throw new InvalidDataException(\"Ice must last for a positive time.\");"

@@ -231,13 +231,13 @@ new = 'Kind.Sight : Kind.Sight)'
 [[break]]
 name = "the nearest one"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = '(away < best && isTaken == nearestIsTaken ||'
-new = '(isTaken == nearestIsTaken ||'
+old = 'away < best || away == best'
+new = 'away > best || away == best'
 
 [[break]]
 name = "only what you see"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = '&& (order != null || CellCast.First(world, owner.X, owner.Y, mob.Body.X, mob.Body.Y, 0f, false) == null))'
+old = '&& (order != null || CellCast.First(world, owner.X, owner.Y, mob.Body.X, mob.Body.Y, 0f, false, objects: objects) == null))'
 new = ')'
 
 [[break]]
@@ -277,13 +277,13 @@ new = 'Kind.Start - Same'
 [[break]]
 name = "stepped out of reach, it misses"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = 'if (!(Find(mobs, butting) is Body mob && InReach(world, mob)))'
+old = 'if (!(Find(mobs, butting) is Body mob && InReach(world, mob, objects)))'
 new = 'if (!(Find(mobs, butting) is Body mob))'
 
 [[break]]
 name = "no headbutt through a Block"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = '<= Kind.Reach && CellCast.First(world, X, Y, mob.X, mob.Y, 0f, false) == null;'
+old = '<= Kind.Reach && CellCast.First(world, X, Y, mob.X, mob.Y, 0f, false, objects: objects) == null;'
 new = '<= Kind.Reach;'
 
 [[break]]
@@ -458,7 +458,7 @@ new = 'helper.Kind.Leash + OrderSlack'
 [[break]]
 name = "sent only where you see"
 file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
-old = '|| CellCast.First(world, seen.X, seen.Y, x, y, 0f, false) != null)'
+old = '|| CellCast.First(world, seen.X, seen.Y, x, y, 0f, false, objects: objects) != null)'
 new = ')'
 
 [[break]]
@@ -545,10 +545,12 @@ file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = '''
 if (weapon.Style == HandStyle.Baton)
             {
+                Stings.Order(player, now);
                 Helpers.Mark'''
 new = '''
 if (made.Blow.Weapon == ItemKind.WalkingKettle)
             {
+                Stings.Order(player, now);
                 Helpers.Mark'''
 
 [[break]]

@@ -7,7 +7,7 @@ namespace Lantern.Rules
     /// <summary>
     /// A Spark that runs along its player's thread and acts at the other end: docs/sandbox/first-weapons.md, "What the thread
     /// does", and "Spark arrival" in ticket-land-weapons.md. The player's PC lets it run and says whom it hit; the Host
-    /// checks that. Only the ordinary Pocket Candle and Low Note do it.
+    /// checks that. The ordinary Pocket Candle, Low Note and both Camel Spit casts do it.
     /// </summary>
     public static class ThreadSpark
     {
@@ -27,7 +27,7 @@ namespace Lantern.Rules
         public static bool Runs(Blow blow) => !blow.Thread.IsNothing && MayRun(blow);
 
         internal static bool MayRun(Blow blow) =>
-            !blow.IsBig && Weapon.Find(blow.Weapon)?.Style is HandStyle style && (style == HandStyle.Candle || style == HandStyle.Once);
+            blow.Weapon == ItemKind.CamelSpit || !blow.IsBig && Weapon.Find(blow.Weapon)?.Style is HandStyle style && (style == HandStyle.Candle || style == HandStyle.Once);
 
         /// <summary>Whether somebody here aims along their thread to that end. Without an aim, 0 and 0, they always do.</summary>
         public static bool IsAlong(float x, float y, float endX, float endY, float aimX, float aimY)
@@ -54,10 +54,21 @@ namespace Lantern.Rules
         /// cut, so it ends in the air. there: all that can be hit near by, where this PC sees it.
         /// </summary>
         public static IReadOnlyList<HitTarget> Struck(World world, Blow blow, float endX, float endY, bool hasLetGo,
-            IReadOnlyList<(HitTarget Target, Body Body)> there)
+            IReadOnlyList<(HitTarget Target, Body Body)> there, WorldObjects objects = null)
         {
             if (!Runs(blow))
                 throw new ArgumentException("It runs along no thread.", nameof(blow));
+            if (blow.Weapon == ItemKind.CamelSpit)
+            {
+                if (hasLetGo)
+                    return Array.Empty<HitTarget>();
+                Blow cast = CamelSpit.AtEnd(blow, endX, endY);
+                // From a hook or friend the ordinary shot flies on. Use CamelSpit.First for that flight.
+                return blow.IsBig
+                    ? there.Where(one => CamelSpit.InCone(world, objects, cast, one.Body))
+                        .GroupBy(hit => hit.Target.Enemy).Select(group => group.First().Target).ToList()
+                    : there.Where(one => IsTiedTo(blow.Thread, one.Target)).Select(one => one.Target).Take(1).ToList();
+            }
             float Away(Body body) => WeaponHost.Gap(body, endX, endY);
             if (Weapon.Find(blow.Weapon).Style == HandStyle.Once)
                 // Of a boss and his Boss Part only one: the nearer, or the part if both are as near.

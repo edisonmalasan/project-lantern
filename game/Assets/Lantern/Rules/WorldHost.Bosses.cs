@@ -69,6 +69,8 @@ namespace Lantern.Rules
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
                 Weapons.Doors.Gone(HitTarget.Boss(now.Boss).Enemy);
+                EndLineMarks(HitTarget.Boss(now.Boss), now.Phase == BossPhase.Beaten && bossBodies.TryGetValue(now.Boss, out var lastBody)
+                    ? lastBody.Body : null);
                 Weapons.Marks.Gone(HitTarget.Boss(now.Boss));
                 ForgetStop(HitTarget.Boss(now.Boss));
                 fires.Out(HitTarget.Boss(now.Boss));

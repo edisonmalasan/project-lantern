@@ -225,7 +225,7 @@ new = "visit.WalkTo = null;"
 [[break]]
 name = "it walks at flying speed"
 file = "game/Assets/Lantern/Rules/WorldHost.Shade.cs"
-old = "elapsed * it.Line.Speed"
+old = "elapsed * TravelSpeed(id)"
 new = "elapsed * KindShade.Flight"
 
 [[break]]

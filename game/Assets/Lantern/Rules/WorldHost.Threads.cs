@@ -204,8 +204,14 @@ namespace Lantern.Rules
             }
             StopHome(asked.Guest, HomeResult.Thread);
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayPull(asked, end);
-            if (refusal == Refusal.None && end.To == ThreadTo.Helper && !HelperAt(end).Call(clock))
-                refusal = Refusal.NotYet;
+            if (refusal == Refusal.None && end.To == ThreadTo.Helper)
+            {
+                Helper helper = HelperAt(end);
+                if (!helper.Call(clock))
+                    refusal = Refusal.NotYet;
+                else if (helper.Nose != null)
+                    DropNose(helper);
+            }
             Guest friend = end.To == ThreadTo.Player && refusal == Refusal.None ? guests[end.Id] : null;
             // It also is their letting go, whatever is said to the pull.
             EndThread(asked.Player, asked.Guest);
@@ -352,6 +358,7 @@ namespace Lantern.Rules
             if (was.IsNothing)
                 return;
             guest.Thread = default;
+            StepSpits();
             if (was.IsWake)
                 waking.RemoveAll(hold => hold.Player == player);
             if (was.To == ThreadTo.LostThing && night.LetGo(was.Id, player, clock))

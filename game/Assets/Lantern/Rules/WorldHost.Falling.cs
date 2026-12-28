@@ -48,6 +48,7 @@ namespace Lantern.Rules
                 jars.Forget(player);
                 RemoveRollersOf(player);
                 RemoveBonesOf(player);
+                RemoveLinesOf(player);
                 RemoveConker(player);
                 // Their uses may be counted from the start again.
                 guests[player].LastCast = LifeNow.NoCast;

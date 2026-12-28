@@ -214,7 +214,7 @@ new = 'int strong = Weapon.LowNote.Of(1).Damage;'
 [[break]]
 name = 'the Host looks at the Light'
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'said.IsBig && light < BigSpark.Price() ? HitRefusal.NoLight : HitRefusal.None'
+old = 'said.IsBig && light < BigSpark.Price(discount) ? HitRefusal.NoLight : HitRefusal.None'
 new = 'HitRefusal.None'
 
 [[break]]
@@ -420,7 +420,7 @@ new = 'one.Value.Snare?.Player == player'
 [[break]]
 name = 'the Host takes the Light'
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'asked.Guest.Life.Throw(BigSpark.Price());'
+old = 'asked.Guest.Life.Throw(BigSpark.Price(discount));'
 new = ''
 
 [[break]]
@@ -446,7 +446,7 @@ new = 'if (clock < 0)'
 [[break]]
 name = 'their PC shows it at once'
 file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
-old = 'casts.Add((blow.Use, BigSpark.Price()));'
+old = 'casts.Add((blow.Use, BigSpark.Price(SparkDiscount)));'
 new = 'casts.Add((blow.Use, 0));'
 
 [[break]]

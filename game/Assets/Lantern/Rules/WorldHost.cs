@@ -168,6 +168,15 @@ namespace Lantern.Rules
                     .DefaultIfEmpty(new Body(float.NaN, float.NaN, 0, 0)).First();
             }
 
+            // A delayed hit can arrive after the striker has moved again.
+            public Body SeenAt(double at)
+            {
+                for (int i = seen.Count - 1; i > 0; i--)
+                    if (seen[i].From <= at)
+                        return seen[i].Body;
+                return seen[0].Body;
+            }
+
             // They were at each place until they were at the next.
             private void ForgetWhereTheyWere(double now)
             {
@@ -241,6 +250,8 @@ namespace Lantern.Rules
             threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
             Weapons = new WeaponHost(objects.Lamps, objects.Boxes, weapons);
+            Weapons.Helpers.NoseRemoved += DropNose;
+            Weapons.Stings.Changed += TellLineMarks;
             // The last game may have ended in the middle of a boss fight, by a crash. Before anybody is here, and before the
             // first save.
             GroundGoesBackNow();
@@ -388,6 +399,8 @@ namespace Lantern.Rules
             blocks.Forget(player);
             things.Forget(player);
             threadsOnBlocks.Forget(player);
+            runningSpits.RemoveAll(one => one.Player == player);
+            ForgetFrost(player);
             Weapons.Forget(player);
             TakingPart.Forget(player);
             foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Player == player).ToList())
@@ -400,6 +413,7 @@ namespace Lantern.Rules
             ForgetLoads(player);
             LetGoOfTakenBy(player);
             RemoveBonesOf(player);
+            RemoveLinesOf(player);
             RemoveRollersOf(player);
             RemoveConker(player);
             if (guest.Who == null)
@@ -429,13 +443,14 @@ namespace Lantern.Rules
         /// Where the Host sees this player now, and which way they look. Their own movement says it, not these messages.
         /// Whoever was sent to a lamp or beside a friend is there already, until their PC has heard of it.
         /// </summary>
-        public void See(int player, Body body, bool facesLeft = false)
+        public void See(int player, Body body, bool facesLeft = false, bool jumped = false)
         {
             if (!guests.TryGetValue(player, out Guest guest) || guest.SentTo != 0)
                 return;
             guest.See(body, clock);
             if (guest.Trip != null && !HomeHold.Still(guest.Trip.Start, body))
                 StopHome(guest, HomeResult.Cancelled);
+            Weapons.Helpers.Of(player)?.Nose?.Observe(body, clock, jumped);
             guest.FacesLeft = facesLeft;
         }
 
@@ -486,6 +501,8 @@ namespace Lantern.Rules
             TendSpins();
             TendTaken();
             StepBones();
+            StepSpits();
+            StepLines();
             TendJars(passed);
             StepHelpers(passed);
             StepQuests();

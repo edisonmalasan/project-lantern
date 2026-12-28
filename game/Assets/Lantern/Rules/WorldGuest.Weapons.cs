@@ -72,6 +72,9 @@ namespace Lantern.Rules
         /// </summary>
         public event Action<int, bool, int> BoxPunches;
 
+        /// <summary>For the Light display while waiting. The Host sets the actual price.</summary>
+        public int SparkDiscount { get; set; }
+
         /// <summary>
         /// This player used a weapon. For what is wound or held, say it with the shot, and a Big Spark when it leaves the
         /// hand. Its Player is not looked at.
@@ -82,7 +85,7 @@ namespace Lantern.Rules
                 return;
             // First, for the Host's own player has the answer before Ask is over.
             if (blow.IsBig)
-                casts.Add((blow.Use, BigSpark.Price()));
+                casts.Add((blow.Use, BigSpark.Price(SparkDiscount)));
             Ask(MessageKind.Use, player, writer => Messages.Write(writer, blow));
         }
 

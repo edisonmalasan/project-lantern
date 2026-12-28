@@ -65,6 +65,14 @@ namespace Lantern.Rules
                 // Whoever heard of another may have taken it away.
                 if (MobsThere.Has(mob) && CanBeInTheWay(MobsThere[mob]) && FirstIn(MobsThere[mob].Room) < many)
                     Lift(mob, RoomOver(MobsThere[mob], column).Value);
+            // Release before the ground lifts loose stacks. Even on a flat walk home, a disconnect
+            // before the next step would put the stack back at the Nose's buried feet.
+            foreach (Helper helper in Weapons.Helpers.All)
+                if (helper.Nose != null
+                    && (helper.Mood is HelperMood.Climbs or HelperMood.Hauls or HelperMood.Holds
+                        || helper.Mood == HelperMood.Walks && loads.ContainsKey(helper))
+                    && FirstIn(helper.Body) < many)
+                    DropNose(helper);
             return many;
 
             // The lowest of them that would be in it.

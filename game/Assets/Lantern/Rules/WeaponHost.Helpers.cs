@@ -11,6 +11,33 @@ namespace Lantern.Rules
         /// </summary>
         public Helpers Helpers { get; } = new Helpers();
 
+        /// <summary>What the Lines have marked. The Host says when a target is gone; Forget takes a player's away.</summary>
+        public LineMarks Stings { get; } = new LineMarks();
+
+        // Every Helper of this player goes for that enemy, or for nobody in particular. The box asks when it strikes.
+        private void FollowLine(int player, int? enemy)
+        {
+            if (enemy is int mob)
+            {
+                Helpers.Mark(player, mob);
+                Uncles.Mark(player, mob);
+            }
+            else
+            {
+                foreach (Helper helper in Helpers.AllOf(player))
+                    helper.Unmark();
+                Helpers.Bells.Of(player)?.Unmark();
+                Uncles.Of(player)?.Unmark();
+            }
+        }
+
+        /// <summary>The same with what the marks of its owner's Lines add, before an open target takes more.</summary>
+        public HitAnswer HelperHit(int owner, int enemy, int damage, double now) =>
+            HelperHit(enemy, Stings.Raised(owner, enemy, damage, now), now);
+
+        /// <summary>The same for the fist of a box.</summary>
+        public HitAnswer BoxHit(int owner, int enemy, double now) => HelperHit(owner, enemy, GrumpyBox.Damage, now);
+
         // A player has one helper key: the Kettle brings the box back, the box the Kettle, and the bells either.
         private void CallHelper(Blow blow)
         {
@@ -23,10 +50,12 @@ namespace Lantern.Rules
                 Helpers.CallBells(blow.Player);
             else
                 Helpers.Call(blow.Player, walks);
+            if (Stings.Enemy(blow.Player) is int enemy)
+                FollowLine(blow.Player, enemy);
         }
 
         /// <summary>A player's PC says that the baton of this use was held: their Helper is sent to this Spot.</summary>
-        public HitRefusal Order(int player, int use, World world, Spot spot, Body seen, double now)
+        public HitRefusal Order(int player, int use, World world, Spot spot, Body seen, double now, WorldObjects objects = null)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -41,8 +70,9 @@ namespace Lantern.Rules
             float x = spot.X + 0.5f, y = spot.Y + 0.5f;
             if (!seen.IsWithin(helper.Kind.OrderFar + OrderSlack, x, y))
                 return HitRefusal.TooFar;
-            if (!world.Contains(spot) || CellCast.First(world, seen.X, seen.Y, x, y, 0f, false) != null)
+            if (!world.Contains(spot) || CellCast.First(world, seen.X, seen.Y, x, y, 0f, false, objects: objects) != null)
                 return HitRefusal.NothingThere;
+            Stings.Order(player, now);
             foreach (Helper one in Helpers.AllOf(player))
                 one.Order(spot, now);
             made.Planted = true;

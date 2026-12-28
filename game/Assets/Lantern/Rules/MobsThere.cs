@@ -102,7 +102,7 @@ namespace Lantern.Rules
         /// also for whoever comes near in the middle of it.
         /// </summary>
         public readonly float FromX, FromY;
-        /// <summary>What goes on after a blow: Burning, and Stuck.</summary>
+        /// <summary>Effects kept when the Mob moves or changes its act.</summary>
         public readonly Lasting Lasting;
         public double StuckUntil => Lasting.StuckUntil;
         /// <summary>For a Gulp with a gate: which side it guards.</summary>
@@ -147,11 +147,33 @@ namespace Lantern.Rules
             new MobState(Kind, x, y, facesRight, Act, Since, AimX, AimY, Health, Carries, Inside, Form, FromX, FromY, Lasting,
                 GateGuardsRight, GateTurnsSince);
 
+        /// <summary>Choose a target and check range as usual. Only the aim of a new attack can change.
+        /// A warning already on screen keeps the choice it made, even at the instant of impact.</summary>
+        public (float X, float Y)? AttackAim(double now)
+        {
+            if (Act == MobAct.Warns)
+                return Lasting.IsMisled(Since) && AimX == Lasting.Decoy.X && AimY == Lasting.Decoy.Y
+                    ? (AimX, AimY) : null;
+            return Lasting.IsMisled(now) ? (Lasting.Decoy.X, Lasting.Decoy.Y) : null;
+        }
+
         /// <summary>It begins this act where it is now. With the same act, since and aim it goes on with the one it is at.</summary>
         public MobState Doing(MobAct act, double since, float aimX = 0, float aimY = 0)
         {
+            bool right = FacesRight;
+            // Leaps resolve their own ground below the point. Frost Gulp encodes its lean in the warning.
+            if ((act == MobAct.Warns && Kind != MobKind.FrostGulp
+                || act == MobAct.Strikes && Act != MobAct.Strikes && !(Line.Attack is LeapShape))
+                && AttackAim(since) is (float x, float y))
+            {
+                (aimX, aimY) = (x, y);
+                if (act == MobAct.Strikes && Line.Attack is SwoopShape swoop)
+                    (aimX, aimY) = Swoop.Aim(swoop, Room, new Body(x, y, 0, 0));
+                if (x != X)
+                    right = x > X;
+            }
             bool goesOn = act == Act && since == Since && aimX == AimX && aimY == AimY;
-            return new MobState(Kind, X, Y, FacesRight, act, since, aimX, aimY, Health, Carries, Inside, Form, goesOn ? FromX : X, goesOn ? FromY : Y, Lasting,
+            return new MobState(Kind, X, Y, right, act, since, aimX, aimY, Health, Carries, Inside, Form, goesOn ? FromX : X, goesOn ? FromY : Y, Lasting,
                 GateGuardsRight, GateTurnsSince);
         }
 
@@ -233,6 +255,10 @@ namespace Lantern.Rules
         internal MobState Stuck(double until) => Under(Lasting.Stuck(until));
 
         public bool IsStuck(double now) => Lasting.IsStuck(now);
+
+        /// <summary>Walk, fly or climb this many Blocks a second.</summary>
+        public float TravelSpeed(double now, bool held = false) =>
+            IsStuck(now) ? 0 : Line.Speed * Lasting.TravelFactor(now, held);
 
         /// <summary>Where it is, which way it looks and how it is hurt may be told a little later. All else at once.</summary>
         internal bool DoesAsBefore(MobState before) => Kind == before.Kind && Form == before.Form && Act == before.Act && Since == before.Since
