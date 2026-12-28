@@ -48,7 +48,7 @@ namespace Lantern.Rules
             Guest guest = asked.Guest;
             StopHome(guest, HomeResult.Cancelled);
             HomeResult answer = asked.IsTooFast ? HomeResult.Retry : HomeResult.NoBed;
-            if (asked.Number < 0 && guest.Seen is Body here && OwnBeds.IsIn(objects[spot], here))
+            if (!asked.IsTooFast && guest.Seen is Body here && OwnBeds.IsIn(objects[spot], here))
             {
                 answer = HomeResult.Rested;
                 if (beds.Rest(guest.Who.Id, objects[spot]))

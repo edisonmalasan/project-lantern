@@ -212,7 +212,7 @@ namespace Lantern.Rules
             WritePart(writer, world.Quests.Pack());
             WritePart(writer, world.Been.Pack());
             WritePart(writer, world.Night.Pack());
-            WritePart(writer, new OwnBeds().Pack());
+            WritePart(writer, world.Beds.Pack());
             return bytes.ToArray();
         }
 
