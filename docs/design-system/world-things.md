@@ -1,6 +1,6 @@
 # Things that stand in the World
 
-Drawn by script, waiting for the Art Director. Nothing here has run in Unity.
+Drawn by script. Art Director's verdict below. Nothing here has run in Unity.
 
 [At game size](pictures/world-things.png) · [Sheet](art/first-world/world-things.png) · [Cuts and places](art/first-world/world-things.json) · [Drawings](tools/world-thing-parts.mjs) · [Tool](tools/world-things.mjs)
 
@@ -44,3 +44,14 @@ Not drawn again. The dummy, the bell and the lamp post stand at the right end of
 ## Checks
 
 `node docs/design-system/tools/world-things.mjs check` (about 20 s, no Unity) says whether sheet, list and picture are up to date, whether everything stands on the floor and nothing is cut off, whether the boat is level at 3 Blocks with room below, and whether the hook is where the rules have it with 0.4 Blocks of air round it. It keeps all paint at least 8 from the four danger colours in Bright, Dim, lamplight and one-third light (nearest: 10.03) and the outlines of the small things at least 25% apart (nearest: the two signposts, 28.9%).
+
+## Art Director's verdict
+
+**MEND the apple crown only.** In Bright and lamplight every clump gets its own spray of yellow leaves. The band across the fork catches my eye before the apples. Beside [the Meadow oak](pictures/meadow-together-day.png) it looks like a wreath. Use [the near oak's light](style.md) here too.
+
+In `crown` in [the drawing](tools/world-thing-parts.mjs), keep the silhouette and join the lower clumps in one shadow. Coordinates below are in the 800 × 1240 tree cut, from the upper left.
+
+1. Below y = 340, keep only the two dark greens. Carry the deepest green up through the bottom third of that mass. Keep the four fruit stalks and the apples as drawn.
+2. Gather the two lighter greens into three sprays on the upper left, around (180, 300), (260, 125) and (340, 90). Limit the palest tips to three per spray, 10–14 px long at game size. Leave the right side in half light. Keep the hook at (400, 200) with at least 64 source px clear of leaves all round. Current clearance is 0.46 Blocks.
+
+**Keep both signs.** Even facing the same way the low icicles and rounded snow cap differ from the sloping board and loose tail. In grey I can find the fir and the two dunes. Their 28.9% outline difference is sufficient. Keep the level 5-Block keel and the open passage between the oars. The abandoned boots, cold kettle and little Reel reward a closer look. The memory lamp's flame stays distinct from the older post light. Nearest paint to danger was 10.03. Repeat the check after the leaf change.

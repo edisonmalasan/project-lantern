@@ -1,6 +1,6 @@
 # Peg the carpenter
 
-Drawn by script, waiting for the Art Director. Nothing here has run in Unity.
+Drawn by script. Art Director's verdict below. Nothing here has run in Unity.
 
 [At game size](pictures/peg.png) · [Sheet](art/first-world/peg.png) · [Cuts and poses](art/first-world/peg.json) · [Drawings](tools/peg-parts.mjs) · [Assembly](tools/peg-view.mjs) · [Ticket #99](../sandbox/ticket-peg.md) · [Screens](../sandbox/screens-two.md#peg-and-the-two-first-quests-step-2-ticket-2j)
 
@@ -68,3 +68,11 @@ Offsets are pixels of the sheet, right and down from the middle of the feet; ang
 It also checks that the sheet, its list and the picture are up to date, that nothing is cut off, that all 17 poses stand on the floor and face both ways, that `knock` and `tap` meet what they hit, and that the raised mallet is well clear of it.
 
 **Weakest:** the stool under the mallet, four small sticks at game size. And in the Dim without a lamp the shirt and the apron run together; the cap, the face and the mallet tell Peg there.
+
+## Art Director's verdict
+
+**PASS. Keep all 12 cuts.** At 77 px per Block the square cap, tapered wooden face and mallet identify Peg in the cellar, even in one-third grey. The nearest outline is still 36.4% away from Crumb's. The Postman's projecting peak and heavy bag give him a different balance. The unlit wood and broad shadow sit well beside [Crumb at the stall](pictures/meadow-together-day.png). The four Spirits keep the brightest eyes.
+
+Keep the shirt and apron together in shadow. The smallest gap from mallet head to apron is 2.6 px, enough to see the tool lift. I read the upturned stool as a piece of joinery at the tap and recognise it when Peg sits down. That is enough for a shop gesture. The bun tells a better story than another facial expression could. Crumb offers it at full reach and Peg folds both arms round it.
+
+The knock stays inside the 77 px opening with 2.5 px to spare on the tighter side. The chalk brackets survive over the door and round the empty space. Nearest ordinary paint to danger was 9.51 against the minimum of 8. In play, listen for all three knocks against the board.
