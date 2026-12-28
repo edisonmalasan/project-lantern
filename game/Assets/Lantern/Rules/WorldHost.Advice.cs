@@ -16,8 +16,8 @@ namespace Lantern.Rules
         private double adviceNext;
 
         /// <summary>
-        /// Which places Crumb may speak of. Set it before anybody comes in: until then none is in this World, and Crumb tells of
-        /// none.
+        /// Which places Crumb may speak of. A Host that has the whole SavedWorld reads them from its Plan. Set it only for a World
+        /// that was not made by the World maker, and before anybody comes in.
         /// </summary>
         public AdvicePlaces AdvicePlaces
         {

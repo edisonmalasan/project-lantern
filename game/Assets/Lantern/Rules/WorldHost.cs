@@ -252,6 +252,7 @@ namespace Lantern.Rules
             traps = saved.Traps;
             quests = saved.Quests;
             been = saved.Been;
+            advicePlaces = AdvicePlaces.Of(saved.World, saved.Plan);
         }
 
         /// <summary>
