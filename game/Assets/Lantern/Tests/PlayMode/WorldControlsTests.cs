@@ -184,8 +184,8 @@ namespace Lantern.Tests
             bag.Put(3, new Lantern.Rules.Stack(ItemKind.Stone, 999), favourite: true);
             var character = new SavedCharacter(System.Guid.NewGuid(), "Reed", bag);
             var hand = new WorldHand(new WorldGuest(character, _ => Assert.Fail()), character);
-            using var view = new WorldBarView();
-            view.Show(hand.Bar());
+            using var view = new WorldBarView(hand, bag);
+            view.Show(DeviceKind.Keyboard, true);
             var bar = GameObject.Find("World quick bar").transform;
             var place = bar.Find("Place 4/Backing");
             Assert.AreEqual("999", place.Find("Count").GetComponent<UnityEngine.UI.Text>().text);
@@ -194,6 +194,33 @@ namespace Lantern.Tests
             Assert.AreEqual("8", bar.Find("Place 8/Backing/Count").GetComponent<UnityEngine.UI.Text>().text);
             foreach (var label in bar.GetComponentsInChildren<UnityEngine.UI.Text>())
                 Assert.GreaterOrEqual(label.fontSize, 27);
+        }
+
+        [Test]
+        public void FirstEveningShowsTheWorldButtonsAndMakesWayForRefusals()
+        {
+            var bag = Bag.ToStartWith();
+            var character = new SavedCharacter(System.Guid.NewGuid(), "Wick", bag);
+            var hand = new WorldHand(new WorldGuest(character, _ => Assert.Fail()), character);
+            using var view = new WorldBarView(hand, bag);
+            view.Show(DeviceKind.Keyboard, true);
+            Assert.AreEqual("", view.Help.Says);
+            bag.Put(3, new Lantern.Rules.Stack(ItemKind.Stone, 1));
+            view.Show(DeviceKind.Keyboard, true);
+            Assert.AreEqual("[1 to 8] Choose what is in your hand", view.Help.Says);
+            view.Show(DeviceKind.Xbox, true);
+            Assert.AreEqual("[D-pad left or right] Choose what is in your hand", view.Help.Says);
+            view.Say("refuse.too_far");
+            view.Show(DeviceKind.Keyboard, true);
+            Assert.AreEqual("", view.Help.Says);
+            view.Help.Show(Prompt.ForWorld(WorldHint.Dig), DeviceKind.Keyboard);
+            Assert.AreEqual("[Left mouse] Hold to dig", view.Help.Says);
+            view.Help.Show(Prompt.ForWorld(WorldHint.Dig), DeviceKind.PlayStation);
+            Assert.AreEqual("[R2] Hold to dig", view.Help.Says);
+            view.Help.Show(Prompt.ForWorld(WorldHint.Place), DeviceKind.Xbox);
+            Assert.AreEqual("[RT] Hold to place", view.Help.Says);
+            view.Help.Show(Prompt.ForWorld(WorldHint.Place), DeviceKind.Keyboard);
+            Assert.AreEqual("[Left mouse] Hold to place", view.Help.Says);
         }
 
         [Test]

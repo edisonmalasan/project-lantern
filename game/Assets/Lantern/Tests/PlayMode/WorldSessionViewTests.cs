@@ -29,7 +29,7 @@ namespace Lantern.Tests
         private GameSession Copy()
         {
             GameSession copy = GameSession.Create(false, port);
-            copy.WorldFolder = Path.Combine(root, copies.Count.ToString());
+            copy.WorldRoot = root;
             copies.Add(copy);
             return copy;
         }
@@ -61,6 +61,10 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Playing &&
                 guest.World.Players.Count == 2 && host.World.Players.Count == 2, "both copies to see both players");
             WorldGuest me = guest.World.Session.Me;
+            Guid visitor = guest.World.Session.Character.Id;
+            Assert.AreNotEqual(host.World.Session.Character.Id, visitor);
+            Assert.AreEqual(Path.Combine(root, "FirstEvening"), host.WorldFolder);
+            Assert.AreEqual(Path.Combine(root, "FirstEvening-second"), guest.WorldFolder);
             Assert.IsTrue(me.Ground.Has(guest.World.Session.StartsAt.Value));
             foreach (GameSession copy in copies)
                 foreach (var pair in copy.World.Players)
@@ -83,9 +87,16 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Idle && host.World.Players.Count == 1, "Guest to leave");
             guest.Join(GameSession.DefaultAddress);
             yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Playing, "Guest to return");
+            Assert.AreEqual(visitor, guest.World.Session.Character.Id);
             host.Leave();
             yield return HostGuestRig.WaitUntil(() => host.State == SessionState.Idle && guest.State == SessionState.Idle, "both to leave");
             Assert.AreEqual(SessionEnd.HostLeft, guest.LastEnd);
+            guest.PlayWorld();
+            yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Playing, "former Guest to host");
+            Assert.AreEqual(id, guest.World.Session.Saved.Id);
+            Assert.AreNotEqual(visitor, guest.World.Session.Character.Id);
+            guest.Leave();
+            yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Idle, "former Guest to close");
             host.PlayWorld();
             yield return HostGuestRig.WaitUntil(() => host.State == SessionState.Playing, "Host to reopen");
             Assert.AreEqual(id, host.World.Session.Saved.Id);
