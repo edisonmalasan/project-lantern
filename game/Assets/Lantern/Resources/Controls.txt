@@ -18,6 +18,7 @@ Full screen/window | Alt + Enter
 # World: Jump | Space | South button (A)
 # World: Dash | Left Shift or K | Right shoulder (RB) or east button (B)
 # World: Tether (hold) | Right mouse or L | Left trigger (LT)
+# World: Give Light (hold Heal while your Tether holds a friend) | F | North button (Y)
 # World: Aim | Mouse | Right stick
 # World: Use (hold to dig) | Left mouse or H | Right trigger (RT)
 # World: Choose a place | 1 to 8 or mouse wheel | D-pad left or right
