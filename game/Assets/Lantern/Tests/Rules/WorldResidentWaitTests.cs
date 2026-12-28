@@ -243,6 +243,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ResidentWaitEvenAShortShopBetweenTicksStartsANewTenSeconds()
+        {
+            House(170);
+            AtTheLamp();
+            Pc a = Reader();
+            host.Tick(100);
+            host.Tick(105);
+            a.Guest.OpenShop(BakerKind, a.Body);
+            Assert.IsTrue(a.Guest.Counter.IsOpen);
+            a.Guest.CloseShop(a.Body);
+            host.Tick(106);
+            host.Tick(115.9);
+            StillReading(BakerKind);
+            host.Tick(116);
+            FirstStep(BakerKind, 116);
+        }
+
+        [Test]
         public void ResidentWaitForAGuestNeedsNoExtraMessages()
         {
             int[] Traffic(bool near)
