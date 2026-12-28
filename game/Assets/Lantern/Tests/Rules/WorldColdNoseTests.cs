@@ -125,9 +125,9 @@ namespace Lantern.Tests.Rules
         public void ColdNoseGuardsTheOrderInsteadOfBitingTheClosestAndDoesNotFetch()
         {
             Pc reed = KeeperOfNose();
-            int stack = loose.Add(new Stack(ItemKind.Brick, 1), OnGround(159));
             Fight(2.1);
             Assert.AreEqual(HelperMood.Hides, Nose.Mood);
+            int stack = loose.Add(new Stack(ItemKind.Brick, 1), OnGround(159));
             int near = Dummy(160), far = Dummy(167);
             Blow baton = Swing(reed, ItemKind.ColdNose);
             reed.Guest.Order(baton.Use, OnGround(167), reed.Body);
