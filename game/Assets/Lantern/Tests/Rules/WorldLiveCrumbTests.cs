@@ -253,5 +253,48 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ShopClosed.Away, reed.Guest.Counter.Why);
             AssertAsTold(reed);
         }
+
+        [Test]
+        public void LiveCrumbAnotherShopDoesNotHoldTheBaker()
+        {
+            AtTheLamp();
+            Pc wick = JoinedHere(1, CrumbAt, With());
+            var live = host.Counters;
+            host.Counters = kind => kind == ResidentKind.Peg ? new Body(CrumbAt, Ground + 1, 1, 2) : live(kind);
+            wick.Guest.OpenShop(ResidentKind.Peg, wick.Body);
+            Assert.IsTrue(wick.Guest.Counter.IsOpen);
+            House(170);
+            Play(3);
+            Assert.AreEqual(ResidentAct.Housed, Walker.Act);
+            Assert.IsTrue(wick.Guest.Counter.IsOpen);
+        }
+
+        [Test]
+        public void LiveCrumbCannotTradeWhileClimbingOrTakeDamageWhileAsleep()
+        {
+            Pc wick = BakersShaft();
+            Assert.IsFalse(host.ResidentHurt(BakerKind, 1));
+            Play(1.1);
+            Assert.AreEqual(ResidentAct.ToLamp, Walker.Act);
+            Assert.Greater(Walker.Feet.Y, Ground);
+            Assert.IsNull(host.Counters(BakerKind));
+            wick.Guest.OpenShop(BakerKind, wick.Body);
+            Assert.IsFalse(wick.Guest.Counter.IsOpen);
+        }
+
+        [Test]
+        public void LiveCrumbOnlyTheLastShopClosingAllowsANewStep()
+        {
+            (Pc wick, Pc reed) = BothAtTheBaker();
+            House(170);
+            Leave(reed);
+            Play(0.6);
+            Assert.IsTrue(wick.Guest.Counter.IsOpen);
+            Assert.IsNull(Walker.Next);
+            Assert.AreEqual(Baker, Walker.Feet);
+            wick.Guest.CloseShop(wick.Body);
+            PlayATick();
+            Assert.AreEqual(OnGround(164), Walker.Next);
+        }
     }
 }

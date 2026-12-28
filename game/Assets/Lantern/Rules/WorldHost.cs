@@ -220,6 +220,7 @@ namespace Lantern.Rules
             this.rooms.Moved += () => checkWay = true;
             this.residents = residents ?? WorldResidents.From(plan, world, objects, this.rooms);
             this.shop = shop ?? new WorldShop();
+            Counters = ResidentCounter;
             objects.Removed += (it, kept) => checkPocket = true;
             objects.Added += it => checkWay = true;
             objects.Removed += (it, kept) => checkWay = true;

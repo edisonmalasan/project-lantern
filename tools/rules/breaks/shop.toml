@@ -77,12 +77,8 @@ new = 'guest.CounterDay != rooms.Day'
 [[break]]
 name = "a shut shop sells"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
-old = """
-if (!guest.ShopIsOpen)
-                return Refusal.ShopShut;"""
-new = """
-if (false)
-                return Refusal.ShopShut;"""
+old = 'guest.ShopIsOpen ? Refusal.None : Refusal.ShopShut'
+new = 'Refusal.None'
 
 [[break]]
 name = "a shut shop takes what the player offers"
@@ -306,8 +302,8 @@ new = """
 [[break]]
 name = "a Resident gone since opening still trades"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
-old = 'Counters(guest.ShopWith).HasValue ?'
-new = 'true ?'
+old = 'CloseShops(guest.ShopWith, ShopClosed.Away, guest);'
+new = ''
 
 [[break]]
 name = "Peg takes things too"
