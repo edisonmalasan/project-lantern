@@ -168,7 +168,8 @@ namespace Lantern.Rules
         /// A player's PC says that a note of theirs struck. The strength is the Host's own, from its Blocks. way: by which of
         /// the four lines of a Big Spark, LowNote.Ways.
         /// </summary>
-        public HitAnswer HitNote(int player, int use, int enemy, Body target, bool boss, World world, double now, int way = 0)
+        public HitAnswer HitNote(int player, int use, int enemy, Body target, bool boss, World world, double now, int way = 0,
+            IEnumerable<Body> places = null)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -190,7 +191,8 @@ namespace Lantern.Rules
 
             int light = NoEnemyIn(made.Struck) && !made.Blow.IsBig ? 1 : 0;
             made.Struck.Add((0, enemy));
-            return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, line.DamageOn(world, target, boss), now), light);
+            int noteDamage = boss ? BodiesForCover(target, places).Max(body => line.DamageOn(world, body, boss)) : line.Damage;
+            return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, noteDamage, now), light);
         }
 
         // From the target to the line: where it runs in the Host's World, and straight on as far as a note ever gets,

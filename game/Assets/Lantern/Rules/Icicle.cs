@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Lantern.Rules
 {
@@ -30,9 +31,17 @@ namespace Lantern.Rules
         public static bool Touches(World world, Blow swing, Body target) => Meets(world, swing, target,
             Weapon.Icicle.Of(swing.Strength).Reach * swing.Size, swing.Thread.IsNothing ? ShotPath.Way(swing.DirX, swing.DirY) : (0f, 0f));
 
-        // The Host's: it sees a late picture, so only whether something of the room that it was in is in view.
-        internal static bool IsInView(World world, Blow swing, Body room) =>
-            Meets(world, swing, room, Weapon.Icicle.Of(swing.Strength).Reach * swing.Size + WeaponHost.Beyond, (0f, 0f));
+        // The Host allows for the earlier picture seen by the attacker.
+        internal static bool IsInView(World world, Blow swing, Body room, IEnumerable<Body> places) =>
+            SeesAny(world, swing, room, places, Weapon.Icicle.Of(swing.Strength).Reach * swing.Size);
+
+        internal static bool SeesAny(World world, Blow swing, Body room, IEnumerable<Body> places, float reach, WorldObjects objects = null)
+        {
+            foreach (Body body in WeaponHost.BodiesForCover(room, places))
+                if (Meets(world, swing, body, reach + WeaponHost.Beyond, (0f, 0f), objects))
+                    return true;
+            return false;
+        }
 
         // Whether anything of the box is within reach, on that side of the player, and in view. No way: all round.
         // objects: whose shut doors hide it too.

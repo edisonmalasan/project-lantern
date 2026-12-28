@@ -213,15 +213,7 @@ namespace Lantern.Rules
         }
 
         // A late picture can show any body in the trail, but never the space between two of them.
-        internal static bool IsInView(World world, WorldObjects objects, Blow kick, Body room, IEnumerable<Body> places = null)
-        {
-            bool Sees(Body body) => Icicle.Meets(world, kick, body, Reach + WeaponHost.Beyond, (0f, 0f), objects);
-            if (places == null)
-                return Sees(room);
-            foreach (Body body in places)
-                if (Sees(body))
-                    return true;
-            return false;
-        }
+        internal static bool IsInView(World world, WorldObjects objects, Blow kick, Body room, IEnumerable<Body> places = null) =>
+            Icicle.SeesAny(world, kick, room, places, Reach, objects);
     }
 }
