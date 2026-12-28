@@ -1,0 +1,88 @@
+{
+  "name": "land-lamps",
+  "pixelsPerUnit": 160,
+  "width": 480,
+  "height": 368,
+  "parts": [
+    {
+      "name": "turnip-lamp",
+      "x": 4,
+      "y": 4,
+      "width": 112,
+      "height": 176,
+      "hingeX": 56,
+      "hingeY": 176,
+      "ownLight": false
+    },
+    {
+      "name": "turnip-lamp-light",
+      "x": 4,
+      "y": 188,
+      "width": 112,
+      "height": 176,
+      "hingeX": 56,
+      "hingeY": 176,
+      "ownLight": true
+    },
+    {
+      "name": "cone-lamp",
+      "x": 124,
+      "y": 4,
+      "width": 112,
+      "height": 176,
+      "hingeX": 56,
+      "hingeY": 176,
+      "ownLight": false
+    },
+    {
+      "name": "cone-lamp-light",
+      "x": 124,
+      "y": 188,
+      "width": 112,
+      "height": 176,
+      "hingeX": 56,
+      "hingeY": 176,
+      "ownLight": true
+    },
+    {
+      "name": "shade-lamp",
+      "x": 244,
+      "y": 4,
+      "width": 112,
+      "height": 176,
+      "hingeX": 56,
+      "hingeY": 176,
+      "ownLight": false
+    },
+    {
+      "name": "shade-lamp-light",
+      "x": 244,
+      "y": 188,
+      "width": 112,
+      "height": 176,
+      "hingeX": 56,
+      "hingeY": 176,
+      "ownLight": true
+    },
+    {
+      "name": "cave-lamp",
+      "x": 364,
+      "y": 4,
+      "width": 112,
+      "height": 176,
+      "hingeX": 56,
+      "hingeY": 176,
+      "ownLight": false
+    },
+    {
+      "name": "cave-lamp-light",
+      "x": 364,
+      "y": 188,
+      "width": 112,
+      "height": 176,
+      "hingeX": 56,
+      "hingeY": 176,
+      "ownLight": true
+    }
+  ]
+}

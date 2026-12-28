@@ -3,14 +3,14 @@
 import { E, G, L, P, drawn } from './drawn.mjs';
 import { Picture } from './painted.mjs';
 
-const INK = '#0b111b';
+export const INK = '#0b111b';
 // Each material: its colour, its shadow, its light.
-const TIMBER = ['#7c6853', '#524335', '#a2917b'], THATCH = ['#8b7f61', '#5d533f', '#aea488'], IRON = ['#465059', '#2d353d', '#8b989f'];
-const PALE = ['#bdb59f', '#8b8475', '#d2cbb7'], QUILT = ['#53695f', '#3a4d49', '#758a7b'], GLASS = ['#4b626b', '#324650', '#93a8ab'], BRASS = ['#a4966c', '#6f6344', '#cfc59c'];
+export const TIMBER = ['#7c6853', '#524335', '#a2917b'], THATCH = ['#8b7f61', '#5d533f', '#aea488'], IRON = ['#465059', '#2d353d', '#8b989f'];
+export const PALE = ['#bdb59f', '#8b8475', '#d2cbb7'], QUILT = ['#53695f', '#3a4d49', '#758a7b'], GLASS = ['#4b626b', '#324650', '#93a8ab'], BRASS = ['#a4966c', '#6f6344', '#cfc59c'];
 const f = v => Math.round(v * 10) / 10;
 
 /** One cell. Parts go on back to front, each with its own ink. Shadow and light never leave their part. */
-class Cell {
+export class Cell {
   constructor(w, h) { Object.assign(this, { w, h, back: [], front: [] }); }
   part(d, [mid], marks = [], ink = 5, edge = d) { this.back.push(edge); this.front.push({ d, mid, marks, ink, edge }); return this; }
   /** Ink or paint in thin strokes on top of what is there. */

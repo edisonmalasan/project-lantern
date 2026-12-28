@@ -151,7 +151,7 @@ Anything you can stand on has a lit top edge in `edge`. If it has none, you cann
 
 [Wick's workshop, all 64 pictures](audition-verdict.md) lists the 14 icons the Artist can use now, how to keep them clear of danger colours and what to paint next for the Long Meadow.
 
-[Bag icons, third sheet](bag-icons-3.md): 16 icons for the first things of step 2. [Fourth sheet](bag-icons-4.md): the Rest potion, five weapons, the bosses' gifts and the Meadow's first materials. [Fifth sheet](bag-icons-5.md): the Lamplighter Armour, worn things and more materials. [Sixth sheet](bag-icons-6.md): the last worn things, the Blocks of the side lands and the back walls. With it every thing in the bag has an icon.
+[Bag icons, third sheet](bag-icons-3.md): 16 icons for the first things of step 2. [Fourth sheet](bag-icons-4.md): the Rest potion, five weapons, the bosses' gifts and the Meadow's first materials. [Fifth sheet](bag-icons-5.md): the Lamplighter Armour, worn things and more materials. [Sixth sheet](bag-icons-6.md): the last worn things, the Blocks of the side lands and the back walls. With it every thing in the bag has an icon. [The lamps of the lands](land-lamps.md): Turnip, Cone, Shade and Cave lamp, as they stand in the World and as icons.
 
 - **Display** (`display`, Texturina): names, titles and menu lines. **Body** (`body`, Alegreya Sans): everything that is read. Both are free under the SIL Open Font License.
 - Sizes are for a 1080p screen and grow with it. Nothing is smaller than 20 pixels.
