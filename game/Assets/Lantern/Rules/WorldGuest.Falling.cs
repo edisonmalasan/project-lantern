@@ -66,6 +66,8 @@ namespace Lantern.Rules
                         (r.ReadInt32(), r.ReadInt32(), Messages.ReadUpTo(r, (int)MovedWhy.Pushed), Messages.ReadBody(r)));
                     if (why == 0)
                         throw new InvalidDataException("Nobody is moved for nothing.");
+                    if (player == Player)
+                        homeArrival = why == (byte)MovedWhy.Home ? place : (Body?)null;
                     Moved?.Invoke(player, place, (MovedWhy)why);
                     if (player == Player)
                         Ask(MessageKind.Here, place, writer => writer.Write(number));

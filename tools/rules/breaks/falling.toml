@@ -330,7 +330,7 @@ new = ''
 [[break]]
 name = "Waking: a chair is a lamp"
 file = "game/Assets/Lantern/Rules/Waking.cs"
-old = 'LastLamps.Counts(world, it) && '
+old = ' && LastLamps.Counts(world, it)'
 new = ''
 
 [[break]]
@@ -398,9 +398,8 @@ new = 'it.Spot.X + 1, it'
 [[break]]
 name = "Waking: never in front of it"
 file = "game/Assets/Lantern/Rules/Waking.cs"
-old = '''            columns.AddRange(Enumerable.Range(it.Spot.X, it.Type.Width));
-'''
-new = ''
+old = 'if (!bed)'
+new = 'if (false)'
 
 [[break]]
 name = "Waking: only at its own height"

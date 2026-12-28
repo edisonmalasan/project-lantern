@@ -79,6 +79,7 @@ namespace Lantern.Rules
         BuyStall = 202,
         CastConker = 203,
         HideWear = 204,
+        Home = 205,
 
         // From the Host.
         Welcome = 64,
@@ -167,6 +168,7 @@ namespace Lantern.Rules
         NightNotice = 152,
         Conker = 153,
         ThighBone = 154,
+        HomeAnswer = 155,
         LooseFall = 158
     }
 
@@ -199,7 +201,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 72;
+        public const ushort Version = 73;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
