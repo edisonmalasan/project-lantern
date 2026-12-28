@@ -32,17 +32,23 @@ namespace Lantern.Rules
             accepted = said;
             var history = new ThreadHistory(asked.Guest.Thread, asked.Guest.ThreadBefore, asked.Guest.ThreadEnded);
             bool nut = said.Weapon == ItemKind.Conker;
-            if (cast && !nut)
+            if (cast && !nut || nut && (said.Time > clock + WeaponHost.Ahead || said.Time < clock - WeaponHost.Late))
                 return HitRefusal.UnknownUse;
             if (conkers.TryGetValue(asked.Player, out Turning current))
             {
                 Conker last = current.Now;
-                if (last.Flying && said.Time < last.At + Conker.Lock || nut && !current.Held)
+                if (last.Flying && Math.Min(said.Time, clock + WeaponHost.Ahead) < last.At + Conker.Lock)
                     return HitRefusal.TooOften;
+                if (nut && !current.Held)
+                {
+                    if (!last.Flying && clock < last.Until)
+                        return HitRefusal.TooOften;
+                    RemoveConker(asked.Player);
+                    return Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted, asked.Guest.Life.Light, history);
+                }
                 if (nut)
                 {
-                    if (last.Blow.Use != said.Use || said.Time < last.At || !cast && Math.Abs(said.Time - last.Until) > 0.00001
-                        || said.Time > clock + 0.1 || said.Time < clock - 1)
+                    if (last.Blow.Use != said.Use || said.Time < last.At || !cast && Math.Abs(said.Time - last.Until) > 0.00001)
                         return HitRefusal.TooOften;
                     // Turning never re-aims. The throw always does.
                     if (!cast)
@@ -59,7 +65,7 @@ namespace Lantern.Rules
                 conkers.Add(blow.Player, one = new Turning());
             else
                 one.Direct.Last().Until = Math.Min(blow.Time, one.Now.Until);
-            one.Direct.RemoveAll(turn => turn.Until < clock - 1);
+            one.Direct.RemoveAll(turn => turn.Until < clock - WeaponHost.Late);
             one.Now = cast ? Conker.Thrown(blow) : Conker.Held(blow);
             one.Direct.Add(new DirectTurn { Nut = one.Now, Until = one.Now.Until });
             if (cast)
@@ -73,7 +79,7 @@ namespace Lantern.Rules
                 || !conkers.TryGetValue(asked.Player, out Turning one) || one.Now.Blow.Use != hit.Use)
                 return new HitAnswer(HitRefusal.UnknownUse);
             DirectTurn turn = one.Direct.FindLast(entry => hit.Time >= entry.Nut.At && hit.Time < entry.Until);
-            if (turn == null || hit.Time > clock + 0.1 || hit.Time < clock - 1)
+            if (turn == null || hit.Time > clock + WeaponHost.Ahead || hit.Time < clock - WeaponHost.Late)
                 return new HitAnswer(HitRefusal.TooLate);
             if (turn.Hit.Contains(enemy))
                 return new HitAnswer(HitRefusal.AlreadyHit);
@@ -111,7 +117,7 @@ namespace Lantern.Rules
                     if (clock >= nut.Until)
                         RemoveConker(player);
                 }
-                else if (clock >= (nut.Flying ? nut.At + Conker.Lock : nut.Until + 1))
+                else if (clock >= (nut.Flying ? nut.At + Conker.Lock : nut.Until + WeaponHost.Late))
                     RemoveConker(player);
             }
         }

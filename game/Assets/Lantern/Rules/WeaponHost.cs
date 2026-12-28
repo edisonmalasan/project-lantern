@@ -63,10 +63,11 @@ namespace Lantern.Rules
         private const double PaceWindow = 2;
         private const int LateUses = 2;
         // How long a use is remembered, how far ahead its time may be said to be, and how unsure that time is.
-        private const double Keep = 5, Ahead = 0.1, Unsure = 0.03;
+        private const double Keep = 5, Unsure = 0.03;
+        internal const double Ahead = 0.1;
         // The oldest a use may say it is. Late messages of an honest player arrive within it, with their hits, and the
         // longest flight is shorter; further back, many strong uses would fit into one moment.
-        private const double Late = 1;
+        internal const double Late = 1;
         private const double FlightStep = 0.01;
 
         private sealed class Made

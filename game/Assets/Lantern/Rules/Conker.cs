@@ -47,8 +47,9 @@ namespace Lantern.Rules
             float x = hand?.X ?? Blow.X, y = hand?.Y ?? Blow.Y;
             if (!Flying && WeaponHost.Gap(target, x, y) > Weapon.Conker.Of(1).Reach + Radius)
                 return null;
-            double end = Math.Min(to, Until);
-            for (double start = Math.Max(from, At); start <= end && start < Until;)
+            double stops = Flying ? Flight(world, objects).Stops : Until;
+            double end = Math.Min(to, stops);
+            for (double start = Math.Max(from, At); start <= end && start < stops;)
             {
                 double next = Flying ? end : Math.Min(start + Turn / 360, end);
                 float fraction = Camel.First(target, PlaceAt(start, hand), PlaceAt(next, hand), Radius);
@@ -56,7 +57,7 @@ namespace Lantern.Rules
                 {
                     double at = start + fraction * (next - start);
                     var point = PlaceAt(at, hand);
-                    if (at < Until && CellCast.First(world, x, y, point.X, point.Y, Flying ? Radius : 0,
+                    if (at < stops && CellCast.First(world, x, y, point.X, point.Y, Flying ? Radius : 0,
                         platformsStop: false, objects: objects) == null)
                         return at;
                 }
@@ -75,34 +76,40 @@ namespace Lantern.Rules
             double stop = At + (wall?.Along ?? 1) * (Until - At);
             Conker best = null;
             double nearest = double.PositiveInfinity;
-            foreach (WorldObject it in objects.All)
+            // Only the cells swept by the string can hold a pivot. Tall trees offer each row separately.
+            int right = (int)Math.Floor(Math.Max(Blow.X, end.X) + Radius);
+            int top = (int)Math.Floor(Math.Max(Blow.Y, end.Y) + Radius);
+            for (int column = (int)Math.Floor(Math.Min(Blow.X, end.X) - Radius); column <= right; column++)
+            for (int row = (int)Math.Floor(Math.Min(Blow.Y, end.Y) - Radius); row <= top; row++)
             {
-                bool top = it.Kind is ObjectKind.Hook or ObjectKind.LampPost;
-                if (!top && !(it.Kind is ObjectKind.Tree or ObjectKind.Fir or ObjectKind.Palm or ObjectKind.AppleTree))
+                WorldObject it = objects[new Spot(column, row)];
+                if (it == null || it.Spot.X != column)
+                    continue;
+                if (it.Kind is ObjectKind.Hook or ObjectKind.LampPost)
+                {
+                    if (row != it.Spot.Y + it.Height - 1)
+                        continue;
+                }
+                else if (!(it.Kind is ObjectKind.Tree or ObjectKind.Fir or ObjectKind.Palm or ObjectKind.AppleTree))
                     continue;
                 float x = it.ThreadX;
-                if (Math.Abs(x - Blow.X) > Range + Radius)
+                float y = row + 0.5f;
+                float along = Camel.First(new Body(x, y, 0, 0), (Blow.X, Blow.Y), end, Radius);
+                double at = At + along * (Until - At);
+                if (!(at < stop) || best != null && at > best.At)
                     continue;
-                for (int row = top ? it.Spot.Y + it.Height - 1 : it.Spot.Y; row < it.Spot.Y + it.Height; row++)
-                {
-                    float y = row + 0.5f;
-                    float along = Camel.First(new Body(x, y, 0, 0), (Blow.X, Blow.Y), end, Radius);
-                    double at = At + along * (Until - At);
-                    if (!(at < stop) || best != null && at > best.At)
-                        continue;
-                    double distance = (x - Blow.X) * (x - Blow.X) + (y - Blow.Y) * (y - Blow.Y);
-                    if (best != null && at == best.At && (distance, x, y).CompareTo((nearest, best.Blow.X, best.Blow.Y)) >= 0)
-                        continue;
-                    if (CellCast.First(world, Blow.X, Blow.Y, x, y, 0, platformsStop: false, objects: objects) != null)
-                        continue;
-                    var nut = PlaceAt(at);
-                    var way = ShotPath.Way(nut.X - x, nut.Y - y);
-                    if (way == (0f, 0f))
-                        way = ShotPath.Way(Blow.DirX, Blow.DirY);
-                    var pivot = new Blow(Blow.Player, Blow.Use, Blow.Held, Blow.Weapon, x, y, way.X, way.Y, at, 1);
-                    best = new Conker(pivot, false, new Spot(it.Spot.X, row));
-                    nearest = distance;
-                }
+                double distance = (x - Blow.X) * (x - Blow.X) + (y - Blow.Y) * (y - Blow.Y);
+                if (best != null && at == best.At && (distance, x, y).CompareTo((nearest, best.Blow.X, best.Blow.Y)) >= 0)
+                    continue;
+                if (CellCast.First(world, Blow.X, Blow.Y, x, y, 0, platformsStop: false, objects: objects) != null)
+                    continue;
+                var nut = PlaceAt(at);
+                var way = ShotPath.Way(nut.X - x, nut.Y - y);
+                if (way == (0f, 0f))
+                    way = ShotPath.Way(Blow.DirX, Blow.DirY);
+                var pivot = new Blow(Blow.Player, Blow.Use, Blow.Held, Blow.Weapon, x, y, way.X, way.Y, at, 1);
+                best = new Conker(pivot, false, new Spot(it.Spot.X, row));
+                nearest = distance;
             }
             return (best?.At ?? stop, best);
         }

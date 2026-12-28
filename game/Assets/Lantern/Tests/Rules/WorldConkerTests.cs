@@ -204,5 +204,62 @@ namespace Lantern.Tests.Rules
             Fight(0.25);
             CollectionAssert.AreEqual(new[] { 19, 29, 19 }, answers.Select(a => a.Answer.Damage), string.Join(", ", answers.Select(a => a.Answer.Refusal)));
         }
+
+        [Test]
+        public void TheConkerStringStartsAtTheHandAndStopsAtAShutDoor()
+        {
+            var door = new Spot(151, Ground);
+            objects.Put(new WorldObject(ObjectKind.Door, door));
+            Stands(ObjectKind.AppleTree, 154);
+            Pc reed = JoinedHere(9, 150, Armed(ItemKind.Conker));
+            Conker nut = Conker.Thrown(Nut(reed, 1));
+            var blocked = nut.Flight(truth, objects);
+            Assert.IsNull(blocked.Wound);
+            Assert.AreEqual(0.75 / 14, blocked.Stops - now, 0.00001);
+            Assert.AreEqual(Refusal.None, reed.Guest.UseDoor(door, true, reed.Body));
+            var free = nut.Flight(truth, objects);
+            Assert.AreEqual(new Spot(154, Ground), free.Wound.Anchor);
+            Assert.AreEqual(4.5 - Math.Sqrt(0.25 * 0.25 - 0.1 * 0.1), (free.Stops - now) * 14, 0.0001);
+            Assert.Less(free.Wound.PlaceAt(free.Stops).X, 154.5f);
+        }
+
+        [Test]
+        public void AConkerHasOneFlightAndNoSecondHitOrHitAfterEight()
+        {
+            Pc reed = JoinedHere(9, 150, Armed(ItemKind.Conker));
+            int near = Dummy(152.5f), far = Dummy(158.5f);
+            var answers = AnswersOf(reed);
+            Blow cast = Nut(reed, ++lastUse);
+            Conker nut = Conker.Thrown(cast);
+            Assert.AreEqual(8.0 / 14, nut.Until - nut.At, 0.00001);
+            Assert.AreEqual(157f, nut.PlaceAt(nut.At + 0.5).X, 0.001);
+            reed.Guest.CastConker(cast, reed.Body);
+            Hit(reed, cast, HitTarget.Mob(near));
+            Fight(0.18);
+            Hit(reed, cast, HitTarget.Mob(near));
+            Hit(reed, cast, HitTarget.Mob(near));
+            Fight(0.4);
+            reed.Guest.Hit(new WeaponHit(9, cast.Use, HitTarget.Mob(far), nut.Until), now, reed.Body);
+            CollectionAssert.AreEqual(new[] { 0, 19, 0, 0 }, answers.Select(a => a.Answer.Damage));
+        }
+
+        [Test]
+        public void SwitchingCancelsAHeldConkerAndLeavingClearsEvenAWoundOne()
+        {
+            Stands(ObjectKind.Hook, 152);
+            Pc reed = Joined(9, 150, Armed(ItemKind.Conker)), friend = Joined(1, 151);
+            Swing(reed, ItemKind.Conker);
+            Fight(0.4);
+            Assert.IsTrue(friend.Guest.Conkers.ContainsKey(9));
+            Swing(reed);
+            Fight(0.4);
+            Assert.IsEmpty(friend.Guest.Conkers);
+            reed.Guest.CastConker(Nut(reed, ++lastUse), reed.Body);
+            Fight(0.5);
+            Assert.IsNotNull(friend.Guest.Conkers[9].Anchor);
+            Leave(reed);
+            Fight(0.5);
+            Assert.IsEmpty(friend.Guest.Conkers);
+        }
     }
 }

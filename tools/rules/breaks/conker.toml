@@ -1,0 +1,181 @@
+# Conker, ticket 2j (#91). Run with tools/break_rules.py.
+
+[[break]]
+name = "the nut never falls"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = "new LootLine(ItemKind.Chestnut, 1, 1, new Odds(1, 5, 0))"
+new = "null"
+
+[[break]]
+name = "a nut on every round tree"
+file = "game/Assets/Lantern/Rules/Gather.cs"
+old = "new Odds(1, 5, 0)"
+new = "Odds.Always"
+
+[[break]]
+name = "no wax in the Conker"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = "(ItemKind.Chestnut, 1), (ItemKind.BrassBar, 6), (ItemKind.ThreadWax, 1)"
+new = "(ItemKind.Chestnut, 1), (ItemKind.BrassBar, 6)"
+
+[[break]]
+name = "it takes another tenth to start"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "HandStyle.Orbit, 0.1"
+new = "HandStyle.Orbit, 0.2"
+
+[[break]]
+name = "the nut hits for less"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "new Power(19, 2.5f)"
+new = "new Power(18, 2.5f)"
+
+[[break]]
+name = "release leaves it turning"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = "Cast(now);"
+new = "Say(HandEventKind.Over, now);"
+
+[[break]]
+name = "a switch leaves it turning"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = "weapon.Style == HandStyle.Orbit && !over)\n                struck = false;"
+new = "weapon.Style == HandStyle.Orbit && !over)\n                struck = true;"
+
+[[break]]
+name = "winding does not free the hand"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = "readyAt = Math.Min(readyAt, at);"
+new = "readyAt = Math.Max(readyAt, at);"
+
+[[break]]
+name = "a longer turn"
+file = "game/Assets/Lantern/Rules/Conker.cs"
+old = "Turn = 0.5"
+new = "Turn = 0.6"
+
+[[break]]
+name = "a short lock"
+file = "game/Assets/Lantern/Rules/Conker.cs"
+old = "Lock = 1"
+new = "Lock = 0.5"
+
+[[break]]
+name = "the other way round"
+file = "game/Assets/Lantern/Rules/Conker.cs"
+old = "Math.Atan2(y, x) -"
+new = "Math.Atan2(y, x) +"
+
+[[break]]
+name = "the nut is wider"
+file = "game/Assets/Lantern/Rules/Conker.cs"
+old = "Radius = 0.25f"
+new = "Radius = 0.4f"
+
+[[break]]
+name = "it flies more slowly"
+file = "game/Assets/Lantern/Rules/Conker.cs"
+old = "Speed = 14"
+new = "Speed = 13"
+
+[[break]]
+name = "it travels too far"
+file = "game/Assets/Lantern/Rules/Conker.cs"
+old = "Range = 8"
+new = "Range = 9"
+
+[[break]]
+name = "it never winds on an apple tree"
+file = "game/Assets/Lantern/Rules/Conker.cs"
+old = " or ObjectKind.AppleTree"
+new = ""
+
+[[break]]
+name = "only hooks count as posts"
+file = "game/Assets/Lantern/Rules/Conker.cs"
+old = "ObjectKind.Hook or ObjectKind.LampPost"
+new = "ObjectKind.Hook"
+
+[[break]]
+name = "the last post wins"
+file = "game/Assets/Lantern/Rules/Conker.cs"
+old = "at > best.At"
+new = "at < best.At"
+
+[[break]]
+name = "the string starts too late"
+file = "game/Assets/Lantern/Rules/Conker.cs"
+old = "if (!(at < stop)"
+new = "if (at == At || !(at < stop)"
+
+[[break]]
+name = "nine turns on a post"
+file = "game/Assets/Lantern/Rules/Conker.cs"
+old = "10 * Turn"
+new = "9 * Turn"
+
+[[break]]
+name = "held turns reach through stone"
+file = "game/Assets/Lantern/Rules/Conker.cs"
+old = "if (at < stops && CellCast.First"
+new = "if (at < stops || CellCast.First"
+
+[[break]]
+name = "a shut door lets it through"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = " || objects?.IsShutDoor(cell) == true"
+new = ""
+
+[[break]]
+name = "the Host does not check the nut position"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "> Conker.Radius + CellCast.Hair"
+new = "> 100 + CellCast.Hair"
+
+[[break]]
+name = "a target can be hit again at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "turn.Hit.Add(enemy);"
+new = "turn.Hit.Remove(enemy);"
+
+[[break]]
+name = "the thread never counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "ThreadMoves.Steel(Weapon.Conker.Of(1).Damage, nut.Blow)"
+new = "Weapon.Conker.Of(1).Damage"
+
+[[break]]
+name = "a broken trunk still holds"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "objects[row]?.Kind != one.Around"
+new = "objects[row]?.Kind == one.Around"
+
+[[break]]
+name = "a wound nut hits once in five seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "one.Struck.Clear();"
+new = "one.Struck.Remove(int.MinValue);"
+
+[[break]]
+name = "a late Guest misses it"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "guest.Send(AboutConker(player));"
+new = "guest.Send(AboutConker(int.MinValue));"
+
+[[break]]
+name = "every turn pays Light"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "nut.Paid = true;"
+new = "nut.Paid = false;"
+
+[[break]]
+name = "falling keeps the nut"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "RemoveConker(player);"
+new = ""
+
+[[break]]
+name = "leaving keeps the nut"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "RemoveConker(player);"
+new = ""
