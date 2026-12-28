@@ -12,20 +12,20 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 16:00, Asia/Manila)
 
-Six roles work right now, the most we allow: Producer, Game Designer, Gameplay Programmer, Item Programmer, Level Designer and Artist. The others wait for a place or are paused.
+Six roles work right now, the most we allow: Producer, Lead Programmer, Gameplay Programmer, Item Programmer, Game Designer and Art Director. The others wait for a place or are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`ask-talk` `52278815618`, `night-schedule` `52280587473`, `night-twins` `52281285289`; next `night-pairs`, `night-cross`, `night-stall`, `night-whole`, `nobody-house-won`, `nobody-gifts`, `camel-spit`), merges, reviews | Counts finishing |
+| **Producer** | Working | Counts (`ask-talk` `52278815618`, `night-schedule` `52280587473`, `night-twins` `52281285289`; next `night-pairs`, `night-cross`, `night-stall`, `night-whole`, `peg-bun-quest`, `nobody-house-won`, `nobody-gifts`, `camel-spit`), merges, reviews | Counts finishing |
 | **Gameplay Programmer** | Working | `3H.1`, the Accessory places (`feat/accessory-places`) | Producer review & count |
-| **Level Designer** | Working | `#99` slice 4, second half (`feat/peg-bun-quest`, on `5f882488`) | Producer review & count |
+| **Level Designer** | Waits for a free place | `#99` slice 4 is done and passed review (`feat/peg-bun-quest` `9fb988d9`). Next: slice 5, the door in Peg's room | Next free place |
 | **Game Designer** | Working | The ticket for going home and the Latchkey (`docs/ticket-going-home`) | Producer |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Waits for a free place | Step-3 traps judged: four small mends (`verdict/traps-step3` `4be3ef93`); next: looks again | The Artist |
+| **Art Director** | Working | Looks at the four mended step-3 traps again (`art/traps-step3` `935729d8`) | Producer |
 | **Writer Designer** | Waits for a free place | `#98` `2R-6` is done and passed review (`feat/night-whole` `c7a4fc4c`). Next: `2S` The Other Boot | Next free place |
-| **Lead Programmer** | Waits for a free place | `#93` `2L-8` is done and passed review (`feat/nobody-gifts` `81b3bbe1`). Next: bring `feat/unity-world` up to date | Next free place |
+| **Lead Programmer** | Working | Brings `feat/unity-world` up to date with `next-playtest` | Producer review; then a real Unity compile |
 | **Item Programmer** | Working | `#91` Cold Nose, first slice (`feat/cold-nose`); then its second slice and Long Sting | Producer review & count |
-| **Artist and Animator** | Working | Mends the four step-3 traps (`art/traps-step3`) | Art Director |
+| **Artist and Animator** | Waits for a free place | The four traps are mended (`art/traps-step3` `935729d8`) | The Art Director's second look |
 | **UI/UX Designer** | Back; waits for a free place | No unfinished branch; next UI waits on Unity | Next brief |
 | **Game Director** | Paused | [No unfinished branch](briefs.md#paused--game-director) (`review-night-pacing` `ec3ac943` merged) | Resume |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
