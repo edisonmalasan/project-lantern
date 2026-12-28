@@ -9,9 +9,19 @@ namespace Lantern.Rules
         // The Spots that hold something already.
         private readonly HashSet<Spot> used = new HashSet<Spot>();
 
+        private readonly HashSet<Spot> hooks = new HashSet<Spot>();
+
+        // Chamber hooks are recorded before the later step that fills used.
+        private void Record(Find find)
+        {
+            plan.Finds.Add(find);
+            if (find.Kind == FindKind.Hook)
+                hooks.Add(find.Spot);
+        }
+
         private void Add(FindKind kind, Spot spot, int size = 1)
         {
-            plan.Finds.Add(new Find(kind, spot, size));
+            Record(new Find(kind, spot, size));
             for (int up = 0; up < size; up++)
                 used.Add(new Spot(spot.X, spot.Y + up));
         }

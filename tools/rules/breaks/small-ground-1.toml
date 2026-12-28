@@ -1,0 +1,24 @@
+# Small ground, 3a.2 slice 1.
+[[break]]
+name = "forget the last reserved column"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = "x <= right; x++"
+new = "x < right; x++"
+
+[[break]]
+name = "forget the top reserved row"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = "y <= top; y++"
+new = "y < top; y++"
+
+[[break]]
+name = "the mask never learns about later reservations"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = "reserved[y * world.Width + x] = true;"
+new = "reserved[y * world.Width + x] |= plan.Reserved.Count == 1;"
+
+[[break]]
+name = "the Platform takes the hook's Spot"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = "hooks.Add(find.Spot);"
+new = "hooks.Add(new Spot(find.Spot.X + 1, find.Spot.Y));"

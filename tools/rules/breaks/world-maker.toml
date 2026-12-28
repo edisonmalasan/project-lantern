@@ -229,7 +229,7 @@ new = 'chamber.Inside.Width < 5'
 [[break]]
 name = "platform laid over a hook"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
-old = 'if (!plan.Finds.Exists(find => find.Kind == FindKind.Hook && find.Spot == spot))'
+old = 'if (!hooks.Contains(spot))'
 new = 'if (x >= 0)'
 
 [[break]]

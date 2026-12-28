@@ -67,9 +67,9 @@ namespace Lantern.Rules
             plan.Start = new Spot(recipe.StartColumn, StandingRow);
             lampColumn = recipe.StartColumn + away * Pick(chance, recipe.LampFromStart);
 
-            plan.Reserved.Add(plan.Belfry);
-            plan.Reserved.Add(StartZone);
-            plan.Reserved.Add(recipe.CrumbPocket);
+            Reserve(plan.Belfry);
+            Reserve(StartZone);
+            Reserve(recipe.CrumbPocket);
         }
 
         // The ways down at the sides, then the small rooms: none in a slot column with a way down.
@@ -107,7 +107,7 @@ namespace Lantern.Rules
             // To the side with more room in the slot.
             bool isRight = over.Middle < SlotStart(pegSlot) + recipe.SlotWidth / 2;
             var cellar = new Area(isRight ? shaft + recipe.ShaftWidth : shaft - Width, recipe.PegRow, Width, Height);
-            plan.Reserved.Add(cellar);
+            Reserve(cellar);
             Cut(cellar.Around(-1));
             for (int up = 1; up <= DoorHigh; up++)
                 Change(new Spot(isRight ? cellar.X : cellar.Right, cellar.Y + up), BlockKind.Timber);

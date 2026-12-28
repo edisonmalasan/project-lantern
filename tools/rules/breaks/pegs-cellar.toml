@@ -42,7 +42,7 @@ new = 'bool isRight = true;'
 [[break]]
 name = "the cellar is kept free"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
-old = '            plan.Reserved.Add(cellar);'
+old = '            Reserve(cellar);'
 new = '            ;'
 
 [[break]]

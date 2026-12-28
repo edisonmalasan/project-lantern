@@ -27,13 +27,6 @@ namespace Lantern.Rules
         internal static Area CrookedHouseIn(MeadowPart part, int flatRow) =>
             AreaOf(part, CrookedFrom, MeadowDrawings.CrookedHouse[0].Length, flatRow - 1, MeadowDrawings.CrookedHouse.Length);
 
-        private void Reserve(Area area, bool isBuilt)
-        {
-            plan.Reserved.Add(area);
-            if (isBuilt)
-                built.Add(area);
-        }
-
         private void StampMeadowPlaces(Chance chance)
         {
             built.Add(plan.Belfry);

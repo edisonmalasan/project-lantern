@@ -41,7 +41,7 @@ namespace Lantern.Rules
                 if (letter == '-')
                     LayPlatform(new Area(spot.X, spot.Y, 1, 1));
                 if (letter == 'o')
-                    plan.Finds.Add(new Find(FindKind.Hook, spot));
+                    Record(new Find(FindKind.Hook, spot));
             }
         }
 

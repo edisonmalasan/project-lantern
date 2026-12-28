@@ -66,7 +66,7 @@ new = 'Crumb = new Spot(400, 181)'
 [[break]]
 name = "the pocket is written down as reserved"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
-old = 'plan.Reserved.Add(recipe.CrumbPocket);'
+old = 'Reserve(recipe.CrumbPocket);'
 new = ';'
 
 [[break]]

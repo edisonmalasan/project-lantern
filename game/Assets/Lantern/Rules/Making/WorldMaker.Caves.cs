@@ -34,7 +34,7 @@ namespace Lantern.Rules
                     plan.Chambers.Add(chamber);
                     Cut(inside);
                     if (isSmall)
-                        plan.Reserved.Add(inside.Around(1));
+                        Reserve(inside.Around(1));
                     if (!isLarger)
                         LayLedges(chance, chamber, row);
                 }
@@ -161,7 +161,7 @@ namespace Lantern.Rules
             var hook = new Spot(chamber.Middle, chamber.Floor + recipe.HookRow);
             while (chamber.Ledges.Exists(ledge => ledge.Contains(hook)))
                 hook = new Spot(hook.X, hook.Y + 1);
-            plan.Finds.Add(new Find(FindKind.Hook, hook));
+            Record(new Find(FindKind.Hook, hook));
         }
 
         private void CutWays(Chance chance)
@@ -306,7 +306,7 @@ namespace Lantern.Rules
             for (int x = area.X; x <= area.Right; x++)
             {
                 var spot = new Spot(x, area.Y);
-                if (!plan.Finds.Exists(find => find.Kind == FindKind.Hook && find.Spot == spot))
+                if (!hooks.Contains(spot))
                     world[spot] = new Block(BlockKind.Timber, BlockShape.Platform, world[spot].Wall);
             }
         }

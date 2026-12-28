@@ -27,8 +27,8 @@ namespace Lantern.Rules
             plan.Start = new Spot(recipe.StartColumn, StandingRow);
             lampColumn = recipe.StartColumn + away * Pick(chance, recipe.LampFromStart);
 
-            plan.Reserved.Add(plan.Belfry);
-            plan.Reserved.Add(StartZone);
+            Reserve(plan.Belfry);
+            Reserve(StartZone);
 
             ChooseEntrances(chance, away);
 
@@ -43,7 +43,7 @@ namespace Lantern.Rules
                     x => IsApart(HouseAt(x), taken)) ?? throw new NoRoom("a house"));
                 taken.Add(house);
                 plan.Houses.Add(house);
-                plan.Reserved.Add(house);
+                Reserve(house);
             }
 
             var slots = new List<int>();

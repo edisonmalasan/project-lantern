@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 
@@ -23,6 +24,7 @@ namespace Lantern.Rules
         private readonly int attempt;
         private readonly World world;
         private readonly WorldPlan plan;
+        private readonly BitArray reserved;
 
         private WorldMaker(ulong seed, int attempt, WorldRecipe recipe)
         {
@@ -30,6 +32,7 @@ namespace Lantern.Rules
             this.attempt = attempt;
             this.recipe = recipe;
             world = new World(recipe.Width, recipe.Height);
+            reserved = new BitArray(world.Width * world.Height);
             plan = new WorldPlan { Seed = seed, Attempt = attempt };
         }
 
@@ -113,13 +116,21 @@ namespace Lantern.Rules
             return columns.Count == 0 ? (int?)null : columns[chance.Range(0, columns.Count - 1)];
         }
 
-        private bool IsReserved(Spot spot)
+        // The Plan keeps the original rectangles, including parts beyond the edge.
+        private void Reserve(Area area, bool isBuilt = false)
         {
-            foreach (Area area in plan.Reserved)
-                if (area.Contains(spot))
-                    return true;
-            return false;
+            plan.Reserved.Add(area);
+            if (isBuilt)
+                built.Add(area);
+            int right = Math.Min(area.Right, world.Width - 1), top = Math.Min(area.Top, world.Height - 1);
+            for (int y = Math.Max(0, area.Y); y <= top; y++)
+                for (int x = Math.Max(0, area.X); x <= right; x++)
+                    reserved[y * world.Width + x] = true;
         }
+
+        private bool IsReserved(Spot spot) => world.Contains(spot)
+            ? reserved[spot.Y * world.Width + spot.X]
+            : plan.Reserved.Exists(area => area.Contains(spot));
     }
 
     /// <summary>What came out. World and Plan are null if no attempt passed; then the player tries another seed.</summary>
