@@ -12,7 +12,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-29, 02:55, Asia/Manila)
 
-Working now: Producer, Item Programmer, Level Designer, Writer Designer and two helpers of the Producer (building the Small World's plan, `feat/small-plan`, and a mend of the sand; drawing the new weapons in use, `art/weapons-in-use`). That is six, the most at one time.
+Working now: Producer, Item Programmer, Level Designer, Writer Designer and two helpers of the Producer (joining what waits behind the letters, `merge/beds`; drawing the new weapons in use, `art/weapons-in-use`). That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
