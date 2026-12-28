@@ -691,5 +691,164 @@ namespace Lantern.Tests.Rules
             TickAt(paid + 5);
             Assert.AreEqual(6.6f, ReachOf(pc, pc, now));
         }
+
+        // Interactions between the two batches of worn finds.
+
+        [Test]
+        public void OneMoreCoatAndSpareFuseKeepIndependentClocks([Values] bool local)
+        {
+            Pc reed = ReadyToHeal(local, ItemKind.OneMoreCoat, ItemKind.SpareFuse);
+            Pc wick = Joined(2, 163.5f);
+            Play(13);
+            reed.Guest.Heal(reed.Body);
+            Play(0.4);
+            double paid = Life(1).HealsAt.Value;
+            Play(2);
+            int healed = Life(1).Health;
+            Assert.Greater(healed, 50);
+            Assert.AreEqual(13.2f, ReachOf(wick, reed, now));
+
+            // The heal left the Coat charged. The hit must leave the paid Fuse burning.
+            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
+            Play(0.3);
+            Assert.AreEqual(healed - 6, Life(1).Health);
+            foreach (Pc listener in pcs)
+            {
+                Assert.AreEqual(13.2f, ReachOf(listener, reed, paid + 4.99));
+                Assert.AreEqual(6.6f, ReachOf(listener, reed, paid + 5));
+            }
+            Play(4);
+            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
+            Assert.AreEqual(healed - 17, Life(1).Health);
+        }
+
+        [Test]
+        public void DirtyFingernailsSpeedUpThePickWhileTheThreadHolds([Values] bool local)
+        {
+            ARoomToSwingIn();
+            Set(162, Ground, BlockKind.Silt);
+            Set(162, Ground + 1, BlockKind.FrozenSoil);
+            Pc reed = WearingFinds(local, ItemKind.DirtyFingernails);
+            Pc wick = Joined(2, 163.5f);
+            Holds(reed, OnLampPost);
+            var hand = new WorldHand(reed.Guest, reed.Character);
+            HandInput dig = Point(162.5f, Ground + 0.5f, use: true);
+            Use(hand, reed, dig, 0.3);
+            Assert.AreEqual(1 / 1.875, hand.Duration, 0.0001);
+            Assert.AreEqual(hand.Duration, WatchHand(wick).Duration, 0.0001);
+            Use(hand, reed, dig, 0.24);
+            Play(0.4);
+            Assert.AreEqual(BlockKind.None, KindAt(162, Ground));
+            Assert.AreEqual(BlockKind.None, KindAt(162, Ground + 1));
+            Assert.AreEqual(OnLampPost, host.ThreadOf(1));
+            AssertTheSameThreads(wick);
+        }
+
+        [Test]
+        public void BouncingBootsKeepAPressThroughAHurtButLoseItOnFalling([Values] bool local)
+        {
+            Pc reed = WearingFinds(local, ItemKind.BouncingBoots, ItemKind.OneMoreCoat);
+            Pc wick = Joined(2, 163.5f);
+            Play(20);
+            reed.Guest.LandingJump(Aloft(reed, 6), now, false, false);
+            reed.Guest.LandingJump(Aloft(reed, 1), now, false, true);
+            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
+            for (int step = 0; step < 5; step++)
+                PlayATick();
+            Assert.AreEqual(4, reed.Guest.LandingJump(reed.Body, now, true, false));
+            Play(0.2);
+            Assert.AreEqual(94, reed.Guest.Lives[1].Health);
+
+            Play(1.5);
+            reed.Guest.LandingJump(Aloft(reed, 6), now, false, false);
+            reed.Guest.LandingJump(Aloft(reed, 1), now, false, true);
+            Assert.IsTrue(host.Hurt(1, 200, HurtFrom.NoArmourHelps));
+            Play(0.3);
+            Assert.AreEqual(LifeState.Ghost, reed.Guest.Lives[1].State);
+            Assert.AreEqual(0, reed.Guest.LandingJump(reed.Body, now, true, true));
+            WalkTo(wick, 161.5f);
+            Play(3);
+            Assert.AreEqual(LifeState.Stands, reed.Guest.Lives[1].State);
+            Assert.AreEqual(0, reed.Guest.LandingJump(reed.Body, now, true, false));
+        }
+
+        [TestCase(160.5f)]
+        [TestCase(1000.5f)]
+        public void HoldYourBreathIncludesFiveHundredthsFromTheFirstCentre(float x)
+        {
+            MakeWorld(1056);
+            Pc reed = WearingFinds(true, ItemKind.HoldYourBreath);
+            Move(reed, x);
+            TickAt(0.5);
+            Assert.IsTrue(host.PlayersForMobs().Single().HoldingBreath);
+            Move(reed, x + 0.05f);
+            Assert.IsTrue(host.PlayersForMobs().Single().HoldingBreath, "exactly on the boundary");
+            Move(reed, x + 0.051f);
+            Assert.IsFalse(host.PlayersForMobs().Single().HoldingBreath, "past it");
+        }
+
+        // Use this player's confirmed hold number. The ordinary ending has no target, then cut=false, grant=true.
+        private byte[] KnotEnding(Pc reed, (float X, float Y) top) =>
+            reed.ToGuest.Sent.Last(b => b[0] == 79 && BitConverter.ToInt32(b, 1) == reed.Player).Take(9)
+                .Concat(new byte[] { 0, 0, 1 }).Concat(BitConverter.GetBytes(top.X)).Concat(BitConverter.GetBytes(top.Y))
+                .Concat(BitConverter.GetBytes(now + 0.5)).ToArray();
+
+        [Test]
+        public void SecondKnotRefusesTheBodyOfAMummyBeforeLetGo([Values] bool resting)
+        {
+            Pc reed = WearingFinds(false, ItemKind.SecondKnot);
+            int id = Mummy();
+            if (resting)
+                Mobs.Set(id, Mobs[id].Doing(MobAct.Rests, now));
+            Holds(reed, ThreadEnd.OnMob(id));
+            MobState mummy = reed.Guest.Mobs[id];
+            Assert.AreEqual(MobKind.LooseEnd, mummy.Kind);
+            if (resting)
+                Assert.AreEqual(MobAct.Rests, mummy.Act);
+            reed.Guest.Hear(KnotEnding(reed, Lantern.Rules.UmbrellaBat.HookOf(mummy)));
+            Assert.IsNull(Knot(reed, now));
+        }
+
+        [TestCase("x")]
+        [TestCase("y")]
+        [TestCase("flying")]
+        [TestCase("real")]
+        public void SecondKnotRequiresTheKnownStuckBatsOwnTop(string point)
+        {
+            Pc reed = WearingFinds(false, ItemKind.SecondKnot);
+            var (id, bat) = StuckBat();
+            Holds(reed, ThreadEnd.OnMob(id));
+            var top = Lantern.Rules.UmbrellaBat.HookOf(reed.Guest.Mobs[id]);
+            if (point == "flying")
+            {
+                // Deliver the new pose first. A flying bat cannot grant a Knot even at its current top.
+                RestBat(id, bat, 20);
+                reed.Guest.Hear(reed.ToGuest.Sent.Last(b => b[0] == 75 && BitConverter.ToInt32(b, 1) == id));
+                Assert.AreEqual(MobAct.Flies, reed.Guest.Mobs[id].Act);
+                top = Lantern.Rules.UmbrellaBat.HookOf(reed.Guest.Mobs[id]);
+            }
+            Assert.AreEqual(ThreadEnd.OnMob(id), reed.Guest.Held);
+            reed.Guest.Hear(KnotEnding(reed, (top.X + (point == "x" ? 0.25f : 0), top.Y + (point == "y" ? 0.25f : 0))));
+            Assert.AreEqual(point == "real", Knot(reed, now).HasValue);
+        }
+
+        [Test]
+        public void SecondKnotOldEndingCannotRemoveANewerConfirmedHold()
+        {
+            Pc reed = WearingFinds(false, ItemKind.SecondKnot);
+            var (id, bat) = StuckBat();
+            Holds(reed, ThreadEnd.OnMob(id));
+            RestBat(id, bat, 20);
+            Play(0.3);
+            byte[] ending = reed.ToGuest.Sent.Last(b => b[0] == 79);
+            Assert.IsNotNull(Knot(reed, now));
+            ThreadEnd next = ThreadEnd.OnMob(Mummy());
+            Holds(reed, next);
+            Assert.AreEqual(next, reed.Guest.Threads[1]);
+            reed.Guest.Hear(ending);
+            Assert.AreEqual(next, reed.Guest.Held);
+            Assert.IsNull(Knot(reed, now));
+            AssertTheSameThreads(reed);
+        }
     }
 }
