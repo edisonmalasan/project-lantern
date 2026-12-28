@@ -262,7 +262,22 @@ The closest danger was Toll. Two extra 132-light sweeps over the whole sheet gav
 
 Run `node docs/design-system/tools/side-plants.mjs frost-mint` to check the exported files. Append `make` to cut and draw again or `view` to rebuild [the picture](tools/frost-mint-view.mjs) alone.
 
-**Art Director check, 28 December.** Both packed sheets reproduced the five distances above with zero pink pixels detected. The one-Block cactus measures 0.61 Block across at the sampled row, just over the 0.60 prick width. Check the rounded top at game size too. [Cactus.Overlaps](../../game/Assets/Lantern/Rules/Cactus.cs) uses the full height of the shorter plants and only the lower 2.5 Blocks of a mature one. The 77 px comparison with the players and frost mint is still pending.
+#### Art Director verdict on W4, W5 and D5, 28 December
+
+[![The same plants and players in Bright, Dim with a lamp and one-third grey, at 77 px per Block](pictures/side-plants.png)](pictures/side-plants.png)
+
+| Sheet | Verdict | At game size |
+|---|---|---|
+| W5 · Frost mint and scenery | **PASS** | I can find all three clumps at a glance. Even the leaning one below Reed's hook has three separate leaves on a stem. The frost follows the teeth inside the ink. Only the hook has a bright centre and a ring. The leaves stay distinct in grey, with no glow or warning shape. The boulders are blunt, the birches fade into the sky and the buried roots stay below the walking edge. |
+| W4 · Fir | **PASS** | The pointed crown and snow shelves identify the tree in grey. The shadow below each shelf keeps the snow separate from the ground. Wick's face and flame still lead. |
+| D5 · Palm, saltwort and dry bush | **PASS** | The warm brown trunk stands clear of the sand without pulling attention from Glim. The low fan of thick saltwort leaves reads apart from the bare twigs of the dry bush in all three rows. Keep the bush behind play. |
+| D5 · Cactus | **MEND the cuts** | The three-Block plant reads as prickly. Dark pairs of needles break the outline without a warning colour. On both shorter plants the flower narrows the outline well inside the area that hurts. |
+
+**Cactus fix.** [Cactus.Overlaps](../../game/Assets/Lantern/Rules/Cactus.cs) reaches 2.5 Blocks up a mature plant and the full height of either shorter plant. At 77 px per Block the central 0.6 Block covers 46 pixel centres. At 21 px below the top of the one- and two-Block plants, only 23 of those 46 are solid. A player coming down beside the flower can be hit in clear air. The middle of each plant covers all 46. The bottom row tapers to 39 on all three.
+
+Keep the mature top and blossom. For the two regrowth heights, cut a blunt ribbed end from the existing middle, with a pair of dark side needles near the top. Carry the full width down into the sand on all three. Leave the rules alone. Check every row of the prick box at the packed pivot, including the foot, before accepting the cuts.
+
+Run `node docs/design-system/tools/side-plants.mjs frost-mint compare` for [the comparison](tools/side-plants-view.mjs) and the coverage count at alpha ≥ 0.5. All three packed sheets reproduced the light checks above with zero pink pixels detected. The nearest danger in the finished comparison was Toll at 9.64. These are stills. Moving light, jumping past regrowth and the two Gulps remain untested.
 
 ### Reading the measurements
 

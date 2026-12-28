@@ -1,4 +1,5 @@
 // node docs/design-system/tools/side-plants.mjs whitewood|dunes|frost-mint [make|view]
+// node docs/design-system/tools/side-plants.mjs frost-mint compare
 // make cuts the painted sheet and draws the pictures. Without it, check the exported files in place.
 // 160 px are a Block. The list says where each part lies, where it stands, and how the trees of every height are put together.
 import assert from 'node:assert/strict';
@@ -55,7 +56,7 @@ const [land, action = 'check'] = process.argv.slice(2);
 // W5 shares the Whitewood light. Pin the herb by its stem, a root by its cut
 // and a buried pebble by its centre. All pins here are in the original painting.
 const mint = land === 'frost-mint';
-assert((mint || Object.hasOwn(lands, land)) && ['make', 'check', 'view'].includes(action), 'Choose a land and make, check or view');
+assert((mint || Object.hasOwn(lands, land)) && (['make', 'check', 'view'].includes(action) || (mint && action === 'compare')), 'Choose a land and make, check or view');
 const spec = mint ? {
   ...lands.whitewood, file: 'whitewood-frost-mint', size: [1016, 916], k: 1,
   parts: {
@@ -429,7 +430,10 @@ function view() {
 
 if (action === 'make') make();
 check();
-if (action !== 'check') {
+if (action === 'compare') {
+  const { compare } = await import('./side-plants-view.mjs');
+  compare(lands, light);
+} else if (action !== 'check') {
   if (mint) {
     const { viewMint } = await import('./frost-mint-view.mjs');
     viewMint(spec, dir, out, light);

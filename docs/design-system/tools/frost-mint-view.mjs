@@ -11,7 +11,7 @@ const foot = x => 430 + S*smooth(5.3,7.3,x/S)*smooth(12.9,11.3,x/S);
 const soilAt = x => 495 + 7*Math.cos(x/47) + 5*Math.sin(x/15);
 
 // Keep the same anchors when going from game size to the black strip.
-function atlas(file) {
+export function atlas(file) {
   const sheet = Picture.open(path(file+'.png')), {parts, trees, per} = JSON.parse(readFileSync(path(file+'.json')));
   const pieces = {};
   for (const [name,{box:[l,t,r,b],pivot:[u,v]}] of Object.entries(parts)) {
