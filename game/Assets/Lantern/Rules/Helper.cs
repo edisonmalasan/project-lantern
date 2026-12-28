@@ -385,7 +385,7 @@ namespace Lantern.Rules
         /// there are enough. isShut: where a shut door is, which stops it on its way to a call.
         /// </summary>
         public HelperStep Step(World world, HelperOwner owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now, double dt,
-            HelperErrand? errand = null, IReadOnlyList<Helper> others = null, Func<Spot, bool> isShut = null)
+            HelperErrand? errand = null, IReadOnlyList<Helper> others = null, Func<Spot, bool> isShut = null, WorldObjects objects = null)
         {
             Nose?.Observe(owner.Body, now - dt);
             arrived = stuckOnErrand = false;
@@ -438,13 +438,13 @@ namespace Lantern.Rules
                 return new HelperStep(steamed, hits, comes: true);
             }
             else
-                steamed |= Act(world, owner, mobs, now, dt, hits, errand, others);
+                steamed |= Act(world, owner, mobs, now, dt, hits, errand, others, objects);
             return new HelperStep(steamed, hits, arrived, stuckOnErrand);
         }
 
         // Fights, goes where it was sent, or trots along. True if it turned to steam.
         private bool Act(World world, HelperOwner owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now, double dt,
-            List<(int, int)> hits, HelperErrand? errand, IReadOnlyList<Helper> others)
+            List<(int, int)> hits, HelperErrand? errand, IReadOnlyList<Helper> others, WorldObjects objects)
         {
             if (marked is int gone && !(Find(mobs, gone) is Body still && Away(owner.Body, still.X, still.Y) <= Kind.Leash))
                 marked = null;
@@ -454,7 +454,7 @@ namespace Lantern.Rules
             if (buttsFrom is double from)
             {
                 if (!hasButted && now >= from + Kind.Start - Same)
-                    Butt(world, mobs, now, hits);
+                    Butt(world, mobs, now, hits, objects);
                 if (now < from + Kind.Start + Kind.Hit + Kind.Rest - Same)
                 {
                     Walk(world, X, dt);
@@ -467,7 +467,7 @@ namespace Lantern.Rules
             if (order == null && marked == null && errand == null && Carries == ItemKind.None)
                 Nose?.Hide(now);
             (int Mob, Body Body)? target = whistlesUntil == null && errand?.First != true
-                ? Choose(world, owner.Body, mobs, now, others)
+                ? Choose(world, owner.Body, mobs, now, others, objects)
                 : null;
             Target = target?.Mob;
             // What is in its mouth goes before all else, and what lies about after it.
@@ -477,7 +477,7 @@ namespace Lantern.Rules
             if (target is { } one)
             {
                 FacesLeft = one.Body.X < X;
-                if (InReach(world, one.Body))
+                if (InReach(world, one.Body, objects))
                 {
                     biteDamage = Nose?.HiddenSince != null ? 2 * Kind.Damage : Kind.Damage;
                     Nose?.Reset();
@@ -551,7 +551,7 @@ namespace Lantern.Rules
         // Where it was sent, the Mob nearest to that Spot; else the marked one, or the nearest to you that you can see. One
         // that no other of the same player has comes before all that are taken; the marked one is for all of them.
         private (int Mob, Body Body)? Choose(World world, Body owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now,
-            IReadOnlyList<Helper> others)
+            IReadOnlyList<Helper> others, WorldObjects objects)
         {
             bool Leaves(int mob) => leftAlone.TryGetValue(mob, out double until) && now < until - Same;
 
@@ -562,14 +562,15 @@ namespace Lantern.Rules
             bool nearestIsTaken = true;
             foreach ((int Mob, Body Body) mob in mobs)
             {
-                if (Nose?.HiddenSince != null && !InReach(world, mob.Body))
+                if (Nose?.HiddenSince != null && !InReach(world, mob.Body, objects))
                     continue;
                 bool isTaken = others != null && others.Any(one => one != this && one.Target == mob.Mob);
                 float away = order is { } sent
                     ? Away(mob.Body, sent.X, sent.Y)
                     : Away(owner, mob.Body.X, mob.Body.Y);
-                if ((away < best && isTaken == nearestIsTaken || nearestIsTaken && !isTaken) && away <= (order != null ? Kind.Guards : Kind.Sight) && !Leaves(mob.Mob)
-                    && (order != null || CellCast.First(world, owner.X, owner.Y, mob.Body.X, mob.Body.Y, 0f, false) == null))
+                bool closer = away < best || away == best && nearest.HasValue && mob.Mob < nearest.Value.Mob;
+                if ((closer && isTaken == nearestIsTaken || nearestIsTaken && !isTaken) && away <= (order != null ? Kind.Guards : Kind.Sight) && !Leaves(mob.Mob)
+                    && (order != null || CellCast.First(world, owner.X, owner.Y, mob.Body.X, mob.Body.Y, 0f, false, objects: objects) == null))
                 {
                     best = away;
                     nearest = mob;
@@ -592,13 +593,13 @@ namespace Lantern.Rules
         private static float Away(Body from, float x, float y) =>
             (float)Math.Sqrt((x - from.X) * (x - from.X) + (y - from.Y) * (y - from.Y));
 
-        private bool InReach(World world, Body mob) =>
-            WeaponHost.Gap(mob, X, Y) <= Kind.Reach && CellCast.First(world, X, Y, mob.X, mob.Y, 0f, false) == null;
+        private bool InReach(World world, Body mob, WorldObjects objects) =>
+            WeaponHost.Gap(mob, X, Y) <= Kind.Reach && CellCast.First(world, X, Y, mob.X, mob.Y, 0f, false, objects: objects) == null;
 
-        private void Butt(World world, IReadOnlyList<(int Mob, Body Body)> mobs, double now, List<(int, int)> hits)
+        private void Butt(World world, IReadOnlyList<(int Mob, Body Body)> mobs, double now, List<(int, int)> hits, WorldObjects objects)
         {
             hasButted = true;
-            if (!(Find(mobs, butting) is Body mob && InReach(world, mob)))
+            if (!(Find(mobs, butting) is Body mob && InReach(world, mob, objects)))
                 return;
             hits.Add((butting, biteDamage));
             if (Kind.HitsToBoil > 0 && ++hitCount >= Kind.HitsToBoil)

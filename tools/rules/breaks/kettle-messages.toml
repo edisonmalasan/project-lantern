@@ -179,7 +179,7 @@ new = ""
 [[break]]
 name = "an order reaches it"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "asked.IsTooFast ? HitRefusal.TooOften : Weapons.Order(asked.Player, use, world, spot, asked.Seen, clock));"
+old = "asked.IsTooFast ? HitRefusal.TooOften : Weapons.Order(asked.Player, use, world, spot, asked.Seen, clock, objects));"
 new = "asked.IsTooFast ? HitRefusal.TooOften : HitRefusal.None);"
 
 [[break]]

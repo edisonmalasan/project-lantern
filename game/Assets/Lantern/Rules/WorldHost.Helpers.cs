@@ -55,7 +55,7 @@ namespace Lantern.Rules
                 List<(HitTarget Target, int Enemy, Body Body)> near = WhatHelpersSee(helper.Body);
                 HelperStep step = helper.Step(world, new HelperOwner(seen, guest.FacesLeft, !guest.Stands),
                     near.Select(one => (one.Enemy, one.Body)).ToList(), clock, dt, ErrandOf(helper, guest, seen),
-                    helper.Kind.Many > 1 ? Weapons.Helpers.AllOf(helper.Owner) : null, objects.IsShutDoor);
+                    helper.Kind.Many > 1 ? Weapons.Helpers.AllOf(helper.Owner) : null, objects.IsShutDoor, objects);
                 Follows(helper, guest, step);
                 // Only what can be kicked.
                 if (helper.Kind.HitsToBoil > 0)
@@ -121,7 +121,7 @@ namespace Lantern.Rules
 
         // Everybody hears what came of it with the next Tick.
         private void Order(Asked asked, int use, Spot spot) => IsRefused(asked, WeaponAsk.Order, use,
-            asked.IsTooFast ? HitRefusal.TooOften : Weapons.Order(asked.Player, use, world, spot, asked.Seen, clock));
+            asked.IsTooFast ? HitRefusal.TooOften : Weapons.Order(asked.Player, use, world, spot, asked.Seen, clock, objects));
 
         private void Kick(Asked asked, int use, int owner)
         {

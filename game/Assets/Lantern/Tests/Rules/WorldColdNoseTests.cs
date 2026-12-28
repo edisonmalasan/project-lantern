@@ -212,5 +212,44 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(seen, late.Guest.Helpers[9], $"bad byte at {wrong.Item1}");
             }
         }
+
+        [Test]
+        public void ColdNoseSeesNeitherAnOrderNorAnEnemyThroughAShutDoor()
+        {
+            Pc reed = KeeperOfNose();
+            objects.Put(new WorldObject(ObjectKind.Door, OnGround(162)));
+            Dummy(163);
+            int visible = Dummy(154);
+            Blow use = Swing(reed, ItemKind.ColdNose);
+            reed.Guest.Order(use.Use, OnGround(164), reed.Body);
+            Fight(0.1);
+            Assert.IsNull(Nose.SentTo);
+            Assert.AreEqual(visible, Nose.Target);
+        }
+
+        [Test]
+        public void ColdNoseChoosesLowerNumberOnATieAndCannotBiteThroughANewDoor()
+        {
+            KeeperOfNose();
+            var owner = new HelperOwner(new Body(160.5f, Ground + 0.4f, 0.8f, 0.8f), false);
+            var body = new Body(161, Ground + 0.4f, 1.2f, 0.8f);
+            var pair = new[] { (7, body), (3, body) };
+            Nose.Step(truth, owner, pair, 0.04, 0.02, objects: objects);
+            Assert.AreEqual(3, Nose.Target);
+            Assert.AreEqual(HelperMood.Butts, Nose.Mood);
+            objects.Put(new WorldObject(ObjectKind.Door, OnGround(160)));
+            Assert.IsEmpty(Nose.Step(truth, owner, pair, 0.24, 0.2, objects: objects).Hits);
+        }
+
+        [Test]
+        public void ColdNoseNeverUnscrewsAnExtraMaterialOrBoils()
+        {
+            KeeperOfNose();
+            int id = Dummy(160);
+            Fight(9);
+            Assert.AreEqual(60000 - 9 * 13, Mobs[id].Health);
+            Assert.IsEmpty(loose.Ids);
+            Assert.IsFalse(Nose.Kick(1, 0, now));
+        }
     }
 }
