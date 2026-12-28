@@ -90,6 +90,7 @@ namespace Lantern.Rules
             // Null until they were let in. How everybody was told of it last, and which attacks hit them a moment ago.
             public Vitals Life;
             public LifeNow LifeTold;
+            public double? CoatSince;
             // What everybody was told that they wear, and the Version of their bag at that time.
             public readonly SortedDictionary<WearPlace, Thing> WornTold = new SortedDictionary<WearPlace, Thing>();
             public int? WornVersion;

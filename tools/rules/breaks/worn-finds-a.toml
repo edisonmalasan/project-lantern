@@ -146,3 +146,70 @@ old = '''            if (dug.IsPlaced || !IsLent(spot))
 new = '''            if (true)
             {
                 Stack doubled'''
+
+[[break]]
+name = "5 · One More Coat halves before Armour"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''            damage = AfterArmour(guest, damage, from);
+            damage = WithCoat(guest, damage, clock);'''
+new = "            damage = AfterArmour(guest, WithCoat(guest, damage, clock), from);"
+
+[[break]]
+name = "5 · One More Coat ignores HurtFrom.NoArmourHelps in Hurt"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''            damage = AfterArmour(guest, damage, from);
+            damage = WithCoat(guest, damage, clock);'''
+new = '''            damage = AfterArmour(guest, damage, from);
+            if (from != HurtFrom.NoArmourHelps)
+                damage = WithCoat(guest, damage, clock);'''
+
+[[break]]
+name = "5 · One More Coat ignores pins in BeHit"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "damage = WithCoat(asked.Guest, damage, clock);"
+new = "if (by.Of != HurtOf.Trap) damage = WithCoat(asked.Guest, damage, clock);"
+
+[[break]]
+name = "5 · One More Coat charges from sender struck instead of Host clock"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "damage = WithCoat(asked.Guest, damage, clock);"
+new = "damage = WithCoat(asked.Guest, damage, struck);"
+
+[[break]]
+name = "5 · One More Coat restarts clock on refused hit too"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''            bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
+            if (hurts)
+            {
+                if (asked.Guest.CoatSince.HasValue)
+                    asked.Guest.CoatSince = clock;'''
+new = '''            if (asked.Guest.CoatSince.HasValue)
+                asked.Guest.CoatSince = clock;
+            bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
+            if (hurts)
+            {'''
+
+[[break]]
+name = "5 · One More Coat rounds halves down"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "? (damage + 1) / 2"
+new = "? damage / 2"
+
+[[break]]
+name = "5 · One More Coat counts 19.9 seconds instead of 20"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "private const double CoatAfterSeconds = 20;"
+new = "private const double CoatAfterSeconds = 19.9;"
+
+[[break]]
+name = "5 · One More Coat keeps clock after falling"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''            guest.CoatSince = null;
+            guest.Fight ='''
+new = "            guest.Fight ="
+
+[[break]]
+name = "5 · One More Coat keeps clock running after taking off the last copy"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "if (!guest.Stands || !guest.Who.Bag.IsWearing(ItemKind.OneMoreCoat))"
+new = "if (!guest.Stands)"

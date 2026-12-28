@@ -10,12 +10,14 @@ namespace Lantern.Rules
         {
             bool may = asked.Bag.MayWear(place, seen, where);
             FinishWear(asked, where, asked.Bag.Wear(place, seen, where) ? Refusal.None : may ? Refusal.NoRoom : Refusal.Changed);
+            KeepCoat(asked.Guest);
         }
 
         private void TakeOff(Asked asked, WearPlace where, Thing seen)
         {
             bool isThere = asked.Bag.IsOpen(where) && asked.Bag.Worn(where) == seen;
             FinishWear(asked, where, asked.Bag.TakeOff(where, seen) ? Refusal.None : isThere ? Refusal.NoRoom : Refusal.Changed);
+            KeepCoat(asked.Guest);
         }
 
         private static void HideWear(Asked asked, WearPlace where, bool hidden) =>
@@ -54,6 +56,7 @@ namespace Lantern.Rules
                     continue;
                 Bag bag = guest.Who.Bag;
                 guest.WornVersion = bag.Version;
+                KeepCoat(guest);
                 foreach (WearPlace where in guest.WornTold.Keys.Union(bag.Gear.Select(piece => piece.Key)).ToList())
                 {
                     Thing now = Visible(bag, where);
