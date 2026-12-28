@@ -160,7 +160,7 @@ namespace Lantern.Tests.Rules
             Reopen();
             pcs.Clear();
             Assert.AreEqual((mark, false), (harbour.Quests.Mark, harbour.Quests.DoorDone));
-            Pc a2 = Joined(1, 218.5f, Customer(0, new Stack(ItemKind.Door, 1), new Stack(ItemKind.Stone, 1)));
+            Pc a2 = Joined(1, 218.5f, Customer(0, new Stack(ItemKind.Door, 1), new Stack(ItemKind.Stone, 1), new Stack(ItemKind.Chair, 1)));
             Pc b2 = Joined(2, 232.5f, Customer(0, new Stack(ItemKind.Door, 1)));
             Assert.AreEqual(mark, a2.Guest.Quests.Mark);
             // Hang at otherDoor after reopen -> still nothing.
@@ -175,6 +175,9 @@ namespace Lantern.Tests.Rules
             host.Tick(now);
             Assert.AreEqual(mark, harbour.Quests.Mark);
             Assert.AreEqual(Refusal.None, Asked(a2, a2.Guest.Place(11, overFrame, BlockShape.Full, a2.Body, Nobody)));
+            Assert.AreEqual(Refusal.None, Asked(a2, a2.Guest.PutObject(12, mark, a2.Body, Nobody)));
+            Assert.IsFalse(harbour.Quests.DoorDone, "placing a Chair at mark does not finish");
+            Assert.AreEqual(Refusal.None, Asked(a2, a2.Guest.TakeObject(mark, a2.Body)));
             int dSlot = FindPlace(a2, ItemKind.Door);
             int saves = 0;
             host.ResidentChanged += () => saves++;

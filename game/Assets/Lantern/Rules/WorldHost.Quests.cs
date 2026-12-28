@@ -227,9 +227,7 @@ namespace Lantern.Rules
 
         private Refusal AskDoor(Asked asked)
         {
-            if (quests.DoorDone || !(quests.Mark is Spot mark)
-                || !residents.All.TryGetValue(ResidentKind.Peg, out ResidentState peg)
-                || peg.Act != ResidentAct.Housed)
+            if (!(quests.Mark is Spot mark) || residents.All[ResidentKind.Peg].Act != ResidentAct.Housed)
                 return ChangedQuest(asked);
             if (objects[mark] is WorldObject door && door.Kind == ObjectKind.Door)
             {
@@ -241,7 +239,7 @@ namespace Lantern.Rules
 
         private void DoorHung(int by, Spot spot)
         {
-            if (quests.DoorDone || quests.Mark != spot)
+            if (quests.Mark != spot)
                 return;
             quests.DoorDone = true;
             quests.Mark = null;

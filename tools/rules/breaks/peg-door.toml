@@ -9,14 +9,8 @@ new = "Finish(asked, ChangedQuest(asked));"
 [[break]]
 name = "asking about the door succeeds while Peg is not in their room"
 file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
-old = "|| !residents.All.TryGetValue(ResidentKind.Peg, out ResidentState peg)\n                || peg.Act != ResidentAct.Housed)"
-new = "|| !residents.All.TryGetValue(ResidentKind.Peg, out ResidentState peg))"
-
-[[break]]
-name = "asking about the door does not refuse after the Quest is done"
-file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
-old = "if (quests.DoorDone || !(quests.Mark is Spot mark)"
-new = "if (!(quests.Mark is Spot mark)"
+old = "if (!(quests.Mark is Spot mark) || residents.All[ResidentKind.Peg].Act != ResidentAct.Housed)"
+new = "if (!(quests.Mark is Spot mark))"
 
 [[break]]
 name = "asking about the door leaves the marked door hanging"
@@ -33,7 +27,7 @@ new = "objects.Fall(door, loose);"
 [[break]]
 name = "hanging any door finishes the Quest even off the marked Spot"
 file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
-old = "if (quests.DoorDone || quests.Mark != spot)"
+old = "if (quests.Mark != spot)"
 new = "if (quests.DoorDone)"
 
 [[break]]
@@ -59,6 +53,12 @@ name = "opening or shutting a marked door finishes the Quest"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = "if (request.What == ObjectRequest.Wish.Place && answer.Refusal == Refusal.None"
 new = "if (answer.Refusal == Refusal.None"
+
+[[break]]
+name = "placing a non-door object at the marked Spot finishes the Quest"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "if (request.What == ObjectRequest.Wish.Place && answer.Refusal == Refusal.None\n                && answer.Truth?.Kind == ObjectKind.Door)"
+new = "if (request.What == ObjectRequest.Wish.Place && answer.Refusal == Refusal.None)"
 
 [[break]]
 name = "finishing the door Quest does not ask for a save"
