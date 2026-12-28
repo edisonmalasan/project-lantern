@@ -376,7 +376,7 @@ namespace Lantern.Rules
         /// <summary>
         /// Without the number of the save. Nobody needs it away from its own file, and the thread that writes counts it up.
         /// </summary>
-        internal byte[] PackAsItIs() => SaveFile.Write(this, SaveFile.BodyOf(this), 0, default);
+        internal byte[] PackAsItIs(bool forDisk = false) => SaveFile.Write(this, SaveFile.BodyOf(this, forDisk), 0, default);
 
         /// <summary>
         /// A Guest's character, from what their PC sent. Throws SaveRefusedException if the bytes are damaged or from

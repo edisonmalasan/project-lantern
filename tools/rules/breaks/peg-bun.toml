@@ -1,0 +1,145 @@
+# The bun (#99, slice 4). Items, carrying and saving.
+
+[[break]]
+name = "a warm bun stacks"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = "\"Bun\", ItemGroup.Other, 2, 1"
+new = "\"Bun\", ItemGroup.Other, 2, Some"
+
+[[break]]
+name = "a cold bun is a material"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = "\"Cold bun\", ItemGroup.Other"
+new = "\"Cold bun\", ItemGroup.Material"
+
+[[break]]
+name = "only a cold bun counts"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = "kind == ItemKind.Bun || kind == ItemKind.ColdBun"
+new = "kind == ItemKind.ColdBun"
+
+[[break]]
+name = "a cold bun is like any other thing"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = "kind == ItemKind.Bun || kind == ItemKind.ColdBun"
+new = "kind == ItemKind.Bun"
+
+[[break]]
+name = "a quest item is too cheap to sell"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = "Refuse(NoSale.Quest, ItemKind.Bun"
+new = "Refuse(NoSale.TooLittle, ItemKind.Bun"
+
+[[break]]
+name = "the bun goes to the rows first"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = " || Item.IsBun(stack.Kind)"
+new = ""
+
+[[break]]
+name = "an exchange leaves the bun in the chest"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = " || from.IsInChest && Item.IsBun(target.Kind)"
+new = ""
+
+[[break]]
+name = "a direct move puts the bun in the chest"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = "to.IsInChest && Item.IsBun(source.Kind) || "
+new = ""
+
+[[break]]
+name = "sending the whole bag sends the bun too"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = "if (Item.IsBun(stack.Kind))\n                return 0;"
+new = ""
+
+[[break]]
+name = "a chest can be filled with a bun"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = "if (Item.IsBun(stack.Kind))\n                throw new ArgumentException(\"A chest cannot hold Peg's bun.\", nameof(stack));"
+new = ""
+
+[[break]]
+name = "the bun can wait in Owed"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = "if (Item.IsBun(stack.Kind))\n                throw new ArgumentException(\"The bun cannot be owed.\", nameof(stack));"
+new = ""
+
+[[break]]
+name = "the bun arrives as a debt"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = "if (Item.IsBun(stack.Kind))\n                    throw new InvalidDataException(\"The bun cannot be owed.\");"
+new = ""
+
+[[break]]
+name = "the network bag loses its bun"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = "(!forDisk || !Item.IsBun(bag[place].Kind))"
+new = "!Item.IsBun(bag[place].Kind)"
+
+[[break]]
+name = "the bag file has a bun"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = "&& (!forDisk || !Item.IsBun(bag[place].Kind))"
+new = ""
+
+[[break]]
+name = "a character file is packed for the line"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "BodyOf(Saved it, bool forDisk = true)"
+new = "BodyOf(Saved it, bool forDisk = false)"
+
+[[break]]
+name = "even a visitor is packed for disk"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "SaveFile.BodyOf(this, forDisk)"
+new = "SaveFile.BodyOf(this)"
+
+[[break]]
+name = "a visit still in progress saves the bun"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = "stay.Who.PackAsItIs(forDisk: true)"
+new = "stay.Who.PackAsItIs()"
+
+[[break]]
+name = "a returning visitor brings a bun"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = "RemoveBuns(character.Bag);"
+new = ""
+
+[[break]]
+name = "a visitor leaves with a bun"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = "RemoveBuns(stay.Who.Bag);"
+new = ""
+
+[[break]]
+name = "a bun stays in the last place"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = "place < Bag.Places; place++"
+new = "place < Bag.Places - 1; place++"
+
+[[break]]
+name = "debts wait until after entering"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = "RemoveBuns(character.Bag);\n            character.Settle();"
+new = "character.Settle();\n            RemoveBuns(character.Bag);"
+
+[[break]]
+name = "the next save copies an old visit unchanged"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = "stay.Left = visitor.PackAsItIs(forDisk: true);"
+new = "stay.Left = visitor.PackAsItIs();"
+
+[[break]]
+name = "a mouse keeps the bun through a crash"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = "writer.Write(all.Values.Count(loose => !Item.IsBun(loose.Stack.Kind)));\n            foreach (Loose loose in all.Values)\n            {\n                if (Item.IsBun(loose.Stack.Kind))"
+new = "writer.Write(all.Values.Count(loose => loose.IsCarried || !Item.IsBun(loose.Stack.Kind)));\n            foreach (Loose loose in all.Values)\n            {\n                if (!loose.IsCarried && Item.IsBun(loose.Stack.Kind))"
+
+[[break]]
+name = "a bun on the ground goes into the file"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = "writer.Write(all.Values.Count(loose => !Item.IsBun(loose.Stack.Kind)));\n            foreach (Loose loose in all.Values)\n            {\n                if (Item.IsBun(loose.Stack.Kind))"
+new = "writer.Write(all.Values.Count(loose => !loose.IsCarried || !Item.IsBun(loose.Stack.Kind)));\n            foreach (Loose loose in all.Values)\n            {\n                if (loose.IsCarried && Item.IsBun(loose.Stack.Kind))"

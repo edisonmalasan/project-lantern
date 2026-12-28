@@ -59,6 +59,8 @@ namespace Lantern.Rules
         /// <summary>Says what is in a place, whatever was there: for loading and filling. Never for moving.</summary>
         public void Put(int place, Stack stack)
         {
+            if (Item.IsBun(stack.Kind))
+                throw new ArgumentException("A chest cannot hold Peg's bun.", nameof(stack));
             stacks[place >= 0 && place < Places
                 ? place
                 : throw new ArgumentOutOfRangeException(nameof(place), place, $"Things are in places 0 to {Places - 1}.")] = stack;

@@ -20,6 +20,11 @@ namespace Lantern.Tests.Rules
             var bag = new Bag();
             bag.Put(1, new Stack(kind, 1));
             Assert.IsFalse(bag.Wear(1, kind));
+            var who = new SavedCharacter(Guid.NewGuid(), "Reed", bag);
+            Assert.IsFalse(new Thefts().Grab(1, who, new Rolls(below => 0)));
+            Assert.AreEqual(kind, bag[1].Kind);
+            Assert.Throws<ArgumentException>(() => who.Owed.Add(new Stack(kind, 1)));
+            Assert.Throws<ArgumentException>(() => new Chest().Put(0, new Stack(kind, 1)));
         }
 
         [TestCase(ItemKind.Bun)]

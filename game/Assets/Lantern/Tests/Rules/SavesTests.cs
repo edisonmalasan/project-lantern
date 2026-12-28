@@ -1250,6 +1250,21 @@ namespace Lantern.Tests.Rules
 
         [TestCase(ItemKind.Bun)]
         [TestCase(ItemKind.ColdBun)]
+        public void BunCannotComeInAsSomethingOwed(ItemKind kind)
+        {
+            var owed = new Owed();
+            owed.Add(new Stack(ItemKind.RestPotion, 1));
+            byte[] bytes = owed.Pack().SkipLast(4).ToArray();
+            // Record header, coins, number of piles, pile size, then the kind.
+            const int where = 2 + 4 + 4 + 2;
+            Assert.AreEqual((ushort)ItemKind.RestPotion, BitConverter.ToUInt16(bytes, where));
+            BitConverter.GetBytes((ushort)kind).CopyTo(bytes, where);
+            Assert.Throws<InvalidDataException>(() => owed.Unpack(Closed(bytes)));
+            Assert.AreEqual(ItemKind.RestPotion, owed.Things.Single().Kind);
+        }
+
+        [TestCase(ItemKind.Bun)]
+        [TestCase(ItemKind.ColdBun)]
         public void BunTravelsOnTheLineButNeverInTheCharacterFile(ItemKind kind)
         {
             var disk = new PretendDisk();
@@ -1331,6 +1346,8 @@ namespace Lantern.Tests.Rules
             disk.Files[name] = Closed(file.Take(at).Concat(Part(visitor.Pack()))
                 .Concat(file.Skip(at + part.Length).Take(file.Length - at - part.Length - 4)).ToArray());
             var old = new Saves(disk).OpenWorld(Id).It;
+            new Saves(disk).Save(old, Evening.AddMinutes(1));
+            Assert.GreaterOrEqual(disk.Files[name].AsSpan().IndexOf(part), 0, "the old visit is clean even if nobody returns");
             var back = Character();
             back.Bag.Put(6, new Stack(ItemKind.Button, 12));
             Assert.AreEqual(Entered.AsKept, old.Visits.Enter(back, Guid.NewGuid()));
