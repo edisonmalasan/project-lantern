@@ -20,7 +20,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `HelperMood` | `Helper.cs` | 5 | 6 (`Hides`), 7–9 (`Hauls`, `Holds`, `Climbs`), all Cold Nose | **10** |
 | `MovedWhy` | `Life.cs` | 2 (`GotUp`) | 3 (`Home`, going home), 4 (`Pushed`, falling sand) | **5** |
 | `HurtOf` | `Life.cs` | **7** (`Cactus`, #81) | — | **8** |
-| `Messages.Version` | `Messages.cs` | **76** (Long Sting) | on trial: 77 The Other Boot (`merge/boot-2`), 78 the letters (`merge/letters`), 79 the worn finds B (`feat/worn-finds-b`), 80–83 `merge/beds` (as many as it needs) | **84** |
+| `Messages.Version` | `Messages.cs` | **77** (The Other Boot) | on trial: 78 the letters (`merge/letters`), 80–82 `merge/beds`, 83 the worn finds and 84 the uncle's last weapons (`merge/finds`) | **85** |
 | `SaveFile.Version` | `SaveFile.cs` | **20** (accessory places, 3H.1) | 21 the map letter (`2T-4`), 22 the own bed (going home, slice 7a). **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used. 23 the Small World's Plan (`3a.1` slice 3; with it plan format 3 and maker step 56; step 57 is `3a.2`'s) | **24** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
@@ -61,7 +61,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | 137–138 | Reserved (not in code) | 2J Peg: `Bun` (137), `Cold bun` (138) |
 | 139–142 | Merged | Paint (2K): `PaintPot` (139), `Brush` (140), `PaintRoller` (141), `Scraper` (142) |
 | 143–145 | Merged | Lost Postman (2T): `Stamp` (143), `MapLetter` (144), `ReturnedPost` (145) |
-| 146 | Reserved (not in code) | 2S: `The Other Boot` |
+| 146 | In code | 2S: `The Other Boot` |
 | 147–148 | Merged | 3F.1: `Forge3` (147), `ColdIronBar` (148) |
 | 149–150 | Merged | Conker (#91, `9103a643`): `Chestnut` (149), `Conker` (150) |
 
@@ -116,7 +116,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | 138 | Merged | `Personal` (138, Four-Hump chests) |
 | 139–141 | Reserved (not in code) | 139 Peg (2J), 140 Paint answer, 141 `Painted` (2K slice 3) |
 | 142 | Merged | `LetterTurned` (142, 2T slice 2) |
-| 143–145 | Reserved (not in code) | 143–144 Postman (2T slice 3+), 145 `Boot` (2S) |
+| 143–145 | 145 in code | 143–144 Postman (2T, on `merge/letters`), 145 `Boot` (2S) |
 | 146–150 | Merged | `Trap` (146, 3C.2), `Left` (147, 3S.2 s1), `MobHit` (148, `#69`), `FriendHand` (149, U10), `WorldCue` (150, S5 `#41`) |
 | 151–152 | Merged | `NightState` (151), `NightNotice` (152) (2R) |
 | 153 | Merged | `Conker` (153, #91 `9103a643`) |

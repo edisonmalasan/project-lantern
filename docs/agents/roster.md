@@ -11,16 +11,16 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-29, 06:15, Asia/Manila)
 
-Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Art Director and one helper of the Producer (joining what waits behind the letters, `merge/beds`). That is six, the most at one time.
+Working now: Producer, Writer Designer and three helpers of the Producer (the ground of the Small World, reviews, the first two hours). Most other roles are paused; see the table.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | The counts of The Boot, then its merge | Counts finishing |
-| **Gameplay Programmer** | Working | The ground of the Small World, `3a.2` from slice 3 (`feat/small-ground`) | Review |
+| **Producer** | Working | The counts of the letters, then their merge | Counts finishing |
+| **Gameplay Programmer** | Paused | `3a.2` slice 3 is written and pushed (`feat/small-ground`); a helper goes on | Review |
 | **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
-| **Game Designer** | Working | *The first two hours* against what has been built since (`docs/first-two-hours-2`) | Review of `feat/worn-finds` |
+| **Game Designer** | Paused | *The first two hours* against what has been built (`docs/first-two-hours-2`); a helper does it | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Working | Paints the field stone in moss, Long Meadow sheet 3 (`art/field-stone-in-moss`), as the Artist is paused | The Artist's mends, then *Parasol Hat* and *Bucket and Spade* |
+| **Art Director** | Paused | A first try of the field stone in moss (`art/field-stone-in-moss`): the stones are still too evenly spread. Then the sheet of the two worn finds (`docs/screens-worn-finds`) | The Artist's mends, then *Parasol Hat* and *Bucket and Spade* |
 | **Writer Designer** | Working | Joins the worn finds and the uncle's last weapons on top of the beds (`merge/finds`) | What its reader asks |
 | **Lead Programmer** | Paused | Everything is pushed: the reviews of `merge/beds` and `feat/worn-finds`, the Brewing Shelf's ticket | `feat/unity-world` up to date with `next-playtest` |
 | **Item Programmer** | Paused | `3a.2` slices 1 and 2 done, slice 3 begun (`feat/small-ground`); the Gameplay Programmer goes on | Its time and memory, then a review |
