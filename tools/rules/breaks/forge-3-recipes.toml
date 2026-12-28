@@ -3,8 +3,8 @@
 [[break]]
 name = "every recipe shows, held or not"
 file = "game/Assets/Lantern/Rules/CraftPage.cs"
-old = ".Where(recipe => recipe.Needs.Any(need => held.Contains(need.Kind)))"
-new = ".Where(recipe => true)"
+old = ".Where(recipe => !recipe.IsBatch && recipe.Needs.Any(need => held.Contains(need.Kind)))"
+new = ".Where(recipe => !recipe.IsBatch)"
 
 [[break]]
 name = "one material held is enough"

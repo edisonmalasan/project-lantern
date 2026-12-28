@@ -23,6 +23,9 @@ namespace Lantern.Rules
         /// <summary>What is in it. Null for everything but a chest.</summary>
         public readonly Chest Chest;
 
+        /// <summary>What brews on it. Null for everything but a Brewing Shelf.</summary>
+        public readonly Shelf Shelf;
+
         /// <summary>
         /// The id of the character who placed a chest, or empty. Nobody has any right by it. It is for the day when a
         /// newer game must build something where the chest stands (decision 60).
@@ -52,6 +55,8 @@ namespace Lantern.Rules
                 Chest = new Chest();
                 PlacedBy = placedBy;
             }
+            if (kind == ObjectKind.BrewingShelf)
+                Shelf = new Shelf();
         }
 
         /// <summary>The same, but with a chest that is there already and becomes what its own chest is.</summary>
