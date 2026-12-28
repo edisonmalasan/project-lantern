@@ -388,6 +388,20 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheRunnerWithTheThighBoneComesToWithinOneBlock()
+        {
+            Pc reed = Thrower(9);
+            int mob = Dummy(163);
+            TwoSmallHits(9);
+            BoneHits(reed, mob);
+            Assert.IsNotNull(host.TakerOf(mob));
+            for (double end = now + 1; now < end && host.TakerOf(mob) != null;)
+                Fight(0.02);
+            Assert.IsTrue(host.Weapons.Doors.IsOpen(mob, now), "it was laid down");
+            Assert.That(Mobs[mob].X - reed.Body.X, Is.InRange(0.5f, 1.001f));
+        }
+
+        [Test]
         public void TheThighBoneLosesTheRunnerAtTwoSecondsEvenIfTheHandKeepsMoving()
         {
             Pc reed = Thrower(9);
