@@ -7,10 +7,13 @@ namespace Lantern
     {
         public const string Title = "Project Lantern";
         public static string Play => Words("menu.play");
-        // First World menu and feedback keys, words-step-1 sections 8, 11 and 12.
+        // First World menu, help and feedback keys, words-step-1 sections 8, 9, 11 and 12.
         private static readonly System.Collections.Generic.Dictionary<string, string> words = new()
         {
             ["menu.play_world"] = "Play your World",
+            ["help.dig"] = "Hold to dig",
+            ["help.place"] = "Hold to place",
+            ["help.quick_bar"] = "Choose what is in your hand",
             ["pause.leave_anyway"] = "Leave without saving",
             ["save.retry_leave.do"] = "Nothing is lost yet. Free some space, then try again.",
             ["save.ended.do"] = "What you did since the last save may be lost.",

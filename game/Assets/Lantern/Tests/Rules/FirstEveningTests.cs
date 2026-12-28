@@ -98,5 +98,38 @@ namespace Lantern.Tests.Rules
             pc.Character.Bag.Put(3, new Stack(ItemKind.Stone, 1));
             Assert.AreEqual(WorldHint.None, help.Show(hand, 1, false));
         }
+
+        [Test]
+        public void FirstEveningChangingSlotsDismissesTheDigLineAndPlacingTimesOut()
+        {
+            objects.Put(new WorldObject(ObjectKind.Tree, new Spot(163, 150), 5));
+            (Pc pc, WorldHand hand) = Handed((4, new Stack(ItemKind.Stone, 1)));
+            var help = new FirstEvening(pc.Character.Bag);
+            Use(hand, pc, Point(163.5f, 150.5f), Tick);
+            Assert.AreEqual(WorldHint.None, help.Show(hand, Tick, false), "a tree needs the axe");
+            Use(hand, pc, Push(0, -1), Tick);
+            Assert.AreEqual(WorldHint.Dig, help.Show(hand, Tick, false));
+            Use(hand, pc, new HandInput { Choose = 1 }, Tick);
+            Assert.AreEqual(WorldHint.None, help.Show(hand, Tick, false));
+            Use(hand, pc, new HandInput { Choose = 4 }, Tick);
+            Assert.AreEqual(WorldHint.Place, help.Show(hand, Tick, false));
+            Assert.AreEqual(WorldHint.None, help.Show(hand, 4, false));
+            Use(hand, pc, new HandInput { Choose = 0 }, Tick);
+            Use(hand, pc, Push(0, -1), Tick);
+            Assert.AreEqual(WorldHint.None, help.Show(hand, Tick, false));
+        }
+
+        [Test]
+        public void FirstEveningMovingAStackIsNotFindingSomething()
+        {
+            (Pc pc, WorldHand hand) = Handed();
+            Bag bag = pc.Character.Bag;
+            var help = new FirstEvening(bag);
+            bag.Put(2, new Stack(ItemKind.Lamp, 1));
+            bag.Put(4, new Stack(ItemKind.Lamp, 1));
+            Assert.AreEqual(WorldHint.None, help.Show(hand, Tick, false));
+            bag.Put(4, new Stack(ItemKind.Stone, 1));
+            Assert.AreEqual(WorldHint.QuickBar, help.Show(hand, Tick, false));
+        }
     }
 }

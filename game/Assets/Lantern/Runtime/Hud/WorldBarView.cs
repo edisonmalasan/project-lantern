@@ -15,8 +15,15 @@ namespace Lantern
         private QuickPlace[] last;
         private float foundUntil;
 
-        public WorldBarView()
+        private readonly WorldHand hand;
+        private readonly FirstEvening evening;
+        internal PromptLine Help { get; }
+
+        public WorldBarView(WorldHand hand, Bag bag)
         {
+            this.hand = hand;
+            evening = new FirstEvening(bag);
+            Help = new PromptLine(layer.transform, 126f);
             for (int i = 0; i < slots.Length; i++)
                 slots[i] = new Slot(layer.transform, i);
             chosen = Line("In hand", new Vector2(48, 74), 546);
@@ -90,8 +97,9 @@ namespace Lantern
             }
         }
 
-        public void Show(QuickPlace[] bar)
+        public void Show(DeviceKind device, bool standing)
         {
+            QuickPlace[] bar = hand.Bar();
             for (int i = 0; i < bar.Length; i++)
             {
                 QuickPlace place = bar[i];
@@ -113,6 +121,8 @@ namespace Lantern
             string message = feedback.Show(Time.time, PauseMenu.IsCovering);
             refusal.text = message ?? "";
             HudParts.Show(refusal.transform.parent, message != null);
+            WorldHint hint = evening.Show(hand, Time.deltaTime, !standing || !layer.enabled || message != null);
+            Help.Show(Prompt.ForWorld(hint), device);
             HudParts.Show(pickup.transform.parent, Time.time < foundUntil);
         }
 

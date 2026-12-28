@@ -93,7 +93,15 @@ namespace Lantern
         public bool IsHost { get; private set; }
         internal bool IsWorld { get; private set; }
         internal WorldSessionView World { get; private set; }
-        internal string WorldFolder { get; set; }
+        // Tests can give two copies the same root or deliberately open the very same character.
+        internal string WorldRoot { get; set; }
+        private string explicitFolder;
+        internal string WorldFolder
+        {
+            get => explicitFolder ?? System.IO.Path.Combine(WorldRoot ?? Application.persistentDataPath,
+                Rules.FirstEvening.Folder(IsHost, overSteam ? null : Address));
+            set => explicitFolder = value;
+        }
         internal bool RetrySave { get; private set; }
 
         /// <summary>The address last passed to Join, so a screen can show it again.</summary>
@@ -400,7 +408,6 @@ namespace Lantern
                 return;
             }
             World = new WorldSessionView(Network, IsHost);
-            WorldFolder ??= System.IO.Path.Combine(Application.persistentDataPath, "FirstEvening");
             SessionEnd why = World.Open(IsHost, WorldFolder);
             if (why != SessionEnd.None)
                 End(why);

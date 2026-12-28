@@ -53,6 +53,23 @@ namespace Lantern
             Dash = new(HudText.Dash, Dashing),
             StartFight = new(HudText.StartFight, Upwards, Attacking);
 
+        // The World has its own actions. The Bell's chooser and Player map stay separate.
+        internal static readonly Key WorldUse = new("Use", "<Mouse>/leftButton", "Left mouse",
+            "<Gamepad>/rightTrigger", "RT", "R2");
+        private static readonly Key Choosing = new("Next place", "<Keyboard>/1", "1 to 8",
+            "<Gamepad>/dpad/right", "D-pad left or right", "D-pad left or right");
+        private static readonly Prompt Dig = new(UiText.Words("help.dig"), WorldUse),
+            Place = new(UiText.Words("help.place"), WorldUse),
+            QuickBar = new(UiText.Words("help.quick_bar"), Choosing);
+
+        internal static Prompt ForWorld(Rules.WorldHint hint) => hint switch
+        {
+            Rules.WorldHint.Dig => Dig,
+            Rules.WorldHint.Place => Place,
+            Rules.WorldHint.QuickBar => QuickBar,
+            _ => null
+        };
+
         public static readonly Prompt[] All =
             { FreeFriend, Shove, Revive, HoldOpen, Heal, Swing, Jump, Dash, StartFight };
 

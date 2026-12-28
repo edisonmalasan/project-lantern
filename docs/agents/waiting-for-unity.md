@@ -31,6 +31,13 @@ Split out from [STATE.md](../STATE.md) and updated on **2026-12-28, 09:36**. Eve
    - **PlayMode tests added, still unrun.** Run `OnlyThePlayerAtTheNewLampHearsItAndLooseGroundSoundsAtBothEnds` and `LooseGroundFadesFromTheCentreOfTheSpotAndTheLampIsPrivate` in `WorldSoundTests`. They check which clips are requested, their positions and the mix. Listen on both PCs to check actual playback.
 8. **First-World cut art & pacing (`unity-pictures.md`, `first-world-pacing.md`):** import the **54 BC7 sheets to copy** (34 in pass 1 and 20 in pass 2 per `first-world-sheets.md` after `step-2-ui.png` merged; 55 total with `Drawn/signs`) and click one `Drawn` & one `World` file to verify `.meta` settings and import time on 8 GB; ask the evening-1 co-op pacing question (*"When did you need your friend—or wait for them—while digging, lighting the dark, or crossing a gap?"*).
 
+### Two windows and first help (`feat/shell-first-evening`)
+
+The Runtime and PlayMode changes have not been compiled in Unity. Run `WorldSessionViewTests` and `WorldControlsTests`, then check the following in a build.
+
+- Start two copies on one PC. Host in one and join in the other using `127.0.0.1`, `localhost` and `::1` in turn. Check that both players can move, keep different bags and get the right bag back after leaving and rejoining. The local Guest uses `FirstEvening-second`. Close the Host and host from the former Guest window. It should open the original `FirstEvening` World and character. Check a remote join still uses that character. A third local copy may show the existing refusal.
+- Aim the pick at diggable ground, gain a thing in the bag and select a Block. Check the three lines, one at a time, above the bar at 720p. Switch devices during a line. Dig and place should show Left mouse, RT or R2. Choosing should show 1 to 8 or D-pad left or right. Finish each action or wait four visible seconds. Repeat the actions and check no line repeats. Pause, try a refused action and check that help gives way, including during a full-bag notice.
+
 ## Later Unity views & checks (after evening 1)
 
 - **Not in evening 1's thin slice:** World & Character pickers, Bag/crafting/chest UI (`#45`), new-World seed screen & < 20 s PC check (`#46`), falling damage & revive (`#47`), Bright/Dim sky & hour sync (`#67`), loose falling bodies (`#75` slice 4), Reel flight (`#86`), and Unity views for Mobs, weapons, Old Hush, Residents, traps and parallax (`#48`–`#60`).

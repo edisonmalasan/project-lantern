@@ -46,10 +46,10 @@ namespace Lantern
             if (thread != null)
                 thread.InWorld = true;
             buttons = new WorldButtons(InputSystem.actions);
-            bar = new WorldBarView();
+            bar = new WorldBarView(Hand, session.Character.Bag);
             aim = new WorldAimView();
             me.HostRefused += Say;
-            bar.Show(Hand.Bar());
+            bar.Show(buttons.Device, Stands(me.Player));
         }
 
         private void Update()
@@ -72,14 +72,15 @@ namespace Lantern
                     others.Add(friend.Value.Movement.WorldBody);
 
             HandInput input = buttons.Read();
-            Refusal local = Hand.Step(Time.deltaTime, Stands(me.Player) ? input : default, body, others, now);
+            bool standing = Stands(me.Player);
+            Refusal local = Hand.Step(Time.deltaTime, standing ? input : default, body, others, now);
             if (local != Refusal.None)
                 Explain(local, Hand.Target);
             foreach (var player in players)
                 ShowHand(player.Key, player.Value, player.Key == me.Player ? Hand.Picture : me.HandOf(player.Key));
             aim.Show(Hand.Target, Hand.Second, Hand.Why);
             PickUp(body);
-            bar.Show(Hand.Bar());
+            bar.Show(buttons.Device, standing);
         }
 
         private bool Stands(int player) => me.Lives.TryGetValue(player, out LifeNow life) && life.State == LifeState.Stands;
@@ -206,6 +207,8 @@ namespace Lantern
         }
 
         private readonly InputAction aim, use;
+        private readonly LastDevice device = new();
+        internal DeviceKind Device => device.Kind;
         private readonly List<InputAction> owned = new();
         private HandInput pending;
         private bool mouseAim = true, waitForRelease;
@@ -214,9 +217,10 @@ namespace Lantern
         public WorldButtons(InputActionAsset actions)
         {
             aim = actions.FindActionMap("Player", true).FindAction("Aim", true);
-            use = new InputAction("Use", InputActionType.Button, "<Mouse>/leftButton");
+            device.Listen();
+            use = new InputAction(Prompt.WorldUse.Action, InputActionType.Button, Prompt.WorldUse.KeyboardPath);
             use.AddBinding("<Keyboard>/h");
-            use.AddBinding("<Gamepad>/rightTrigger");
+            use.AddBinding(Prompt.WorldUse.ControllerPath);
             use.canceled += _ => waitForRelease = false;
             use.performed += context =>
             {
@@ -224,7 +228,10 @@ namespace Lantern
                 waitForRelease = !aim.enabled || PauseMenu.IsCovering;
                 pending.Use = !waitForRelease;
                 if (!waitForRelease)
+                {
+                    device.Use(context.control.device);
                     mouseAim = !(context.control.device is Gamepad);
+                }
             };
             owned.Add(use);
             use.Enable();
@@ -247,7 +254,10 @@ namespace Lantern
             action.performed += context =>
             {
                 if (aim.enabled && !PauseMenu.IsCovering)
+                {
+                    device.Use(context.control.device);
                     pressed(context);
+                }
             };
             owned.Add(action);
             action.Enable();
@@ -267,7 +277,10 @@ namespace Lantern
             Vector2 stick = aim.ReadValue<Vector2>();
             Vector2? mouse = Mouse.current?.position.ReadValue();
             if (mouse.HasValue && lastMouse.HasValue && (mouse.Value - lastMouse.Value).magnitude > 3f)
+            {
+                device.Use(Mouse.current);
                 mouseAim = true;
+            }
             lastMouse = mouse;
             if (stick.magnitude > 0.3f)
             {
@@ -284,6 +297,7 @@ namespace Lantern
 
         public void Dispose()
         {
+            device.Stop();
             foreach (InputAction action in owned)
                 action.Dispose();
         }

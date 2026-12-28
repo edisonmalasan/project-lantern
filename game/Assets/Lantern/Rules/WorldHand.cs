@@ -78,6 +78,10 @@ namespace Lantern.Rules
         /// <summary>None: the frame is whole. Else why nothing comes of a press there.</summary>
         public Refusal Why { get; private set; }
 
+        /// <summary>What this step offers, even before Use, for the first evening's help.</summary>
+        public bool CanDig { get; private set; }
+        public bool HoldsBlock { get; private set; }
+
         /// <summary>How far the swing or the cut under way has come, 0 to 1.</summary>
         public double Progress { get; private set; }
 
@@ -125,6 +129,7 @@ namespace Lantern.Rules
             sincePlacement = pressed ? PushSeconds : sincePlacement + seconds;
             Choose(input);
             Target = Second = null;
+            CanDig = HoldsBlock = false;
             Why = Refusal.None;
             tool = Tool.Pick;
             Action = Deed.None;
@@ -146,9 +151,12 @@ namespace Lantern.Rules
                     return Refusal.None;
                 }
                 if (item.Block != BlockKind.None)
+                {
+                    HoldsBlock = true;
                     return Build(pressed, input, player, repeat: true,
                         spot => MayPlace(spot, item, player, others),
                         spot => guest.Place(Held, spot, item.Shape, player, others));
+                }
                 if (item.Wall != WallKind.None)
                     return Build(pressed, input, player, repeat: true,
                         spot => IsUnknown(spot) ? Refusal.Protected
@@ -291,7 +299,8 @@ namespace Lantern.Rules
             if (deed == Deed.Cut)
                 tool = Tool.Axe;
             Why = why;
-            if (deed == Deed.Dig && Why == Refusal.None)
+            CanDig = deed == Deed.Dig && Why == Refusal.None;
+            if (CanDig)
                 Second = Beside(spot, player);
 
             if (Why != Refusal.None || deed == Deed.Pick || deed == Deed.TakeBack)

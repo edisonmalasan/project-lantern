@@ -18,9 +18,9 @@ namespace Lantern
         private Prompt shown;
         private DeviceKind device;
 
-        public PromptLine(Transform parent)
+        public PromptLine(Transform parent, float aboveBottom = 10f)
         {
-            backing = HudParts.Picture(parent, "Prompt", HudParts.Bottom, new Vector2(0f, 10f),
+            backing = HudParts.Picture(parent, "Prompt", HudParts.Bottom, new Vector2(0f, aboveBottom),
                 new Vector2(0f, Height), HudParts.Backing);
             words = HudParts.Words(backing.transform, "Words", HudParts.Left, Vector2.zero, new Vector2(0f, Height),
                 WordSize, TextAnchor.MiddleLeft);
