@@ -63,6 +63,8 @@ namespace Lantern.Rules
             public Blow Blow;
             public Body Body;
             public double TellAt;
+            // Whose gate stopped it. That counts for the whole roll, also once it is past the gate.
+            public readonly HashSet<int> Blocked = new HashSet<int>();
             public double Begins => Blow.Time + Weapon.PondOnAStick.Hit;
         }
 
@@ -128,8 +130,13 @@ namespace Lantern.Rules
                 head.Body = next;
                 foreach ((HitTarget target, int enemy, Body body) in targets)
                     if (target.On == HitOn.Mob && body.Overlaps(next.X - 0.5f, next.Y - 0.5f, next.X + 0.5f, next.Y + 0.5f)
-                        && MobsThere.Has(target.Number) && !Stopped(target, next))
-                        HeadHits(head, target, enemy);
+                        && MobsThere.Has(target.Number) && !head.Blocked.Contains(enemy))
+                    {
+                        if (Stopped(target, next))
+                            head.Blocked.Add(enemy);
+                        else
+                            HeadHits(head, target, enemy);
+                    }
             } while (Math.Abs(to - head.Body.X) > 0.0001f);
             return clock < head.Begins + HeadFar / HeadSpeed;
         }
