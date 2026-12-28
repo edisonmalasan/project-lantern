@@ -242,6 +242,32 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(before.Night.Pack(), after.Night.Pack());
         }
 
+        // Version 22 has both, the names first. Whoever has a chest named may have a bed too, and lamps stand there of kinds that
+        // came later than either.
+        [Test]
+        public void ANamedChestAndABedOfOnesOwnAreKeptTogetherAndVersion21HasTheNameAlone()
+        {
+            var who = new Guid(1, 0, 0, new byte[8]);
+            Spot bed = new Spot(11, 1), lamp = new Spot(14, 1);
+            SavedWorld before = WithNamed(AChest);
+            before.Objects.Put(new WorldObject(new Thing(ItemKind.HouseBed), bed));
+            before.Objects.Put(new WorldObject(new Thing(ItemKind.ShadeLamp), lamp));
+            before.Beds.Unpack(Closed(new byte[] { (byte)'Z', 1 }.Concat(BitConverter.GetBytes(1)).Concat(who.ToByteArray())
+                .Concat(BitConverter.GetBytes(bed.X)).Concat(BitConverter.GetBytes(bed.Y)).ToArray()));
+            var disk = new PretendDisk();
+            new Saves(disk).Save(before, Evening);
+            string name = Id.ToString("N") + ".world";
+            byte[] file = disk.Files[name];
+            SavedWorld after = new Saves(disk).OpenWorld(Id).It;
+            Assert.AreEqual(((Spot?)AChest, (Spot?)bed), (after.Named.Of(who), after.Beds.Of(who)));
+            Assert.AreEqual((ObjectKind.Bed, ObjectKind.ShadeLamp), (after.Objects[bed].Kind, after.Objects[lamp].Kind));
+
+            byte[] older = file.SkipLast(4 + Part(before.Beds.Pack()).Count()).ToArray();
+            older[5] = 21;
+            after = new Saves(new PretendDisk(new Dictionary<string, byte[]> { [name] = Closed(older) })).OpenWorld(Id).It;
+            Assert.AreEqual(((Spot?)AChest, (Spot?)null), (after.Named.Of(who), after.Beds.Of(who)));
+        }
+
         [Test]
         public void ANameWithoutAChestOfTheWorldIsDamage()
         {
