@@ -9,7 +9,7 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class ChunkPainter
     {
-        // What a Spot is to the Block beside it: a kind of whole Block (above 0), or one of these. Sky is air with no
+        // What a Spot is to the Block beside it: a kind of Block (above 0), or one of these. Sky is air with no
         // back wall.
         private const int Open = 0, Board = -1, Unknown = -2, Sky = -3;
 
@@ -51,19 +51,24 @@ namespace Lantern.Rules
 
         private static bool IsWhole(Block block) => block.Kind != BlockKind.None && !block.IsOff && block.Shape == BlockShape.Full;
 
-        private int At(Spot spot)
+        private int At(Spot spot, CellSide side, out (float From, float To) cover)
         {
+            cover = (0, 1);
             if (!world.Contains(spot) || has != null && !has(Chunk.Of(spot)))
                 return Unknown;
             Block block = world[spot];
             if (IsWhole(block))
                 return (int)block.Kind;
+            cover = default;
             if (block.Kind == BlockKind.None)
                 return block.Wall == WallKind.None ? Sky : Open;
-            return !block.IsOff && block.Shape == BlockShape.Platform ? Board : Open;
+            if (block.IsOff)
+                return Open;
+            if (block.Shape == BlockShape.Platform)
+                return Board;
+            cover = look.Of(block.Shape).Covers[(int)side];
+            return (int)block.Kind;
         }
-
-        private static bool IsOpen(int beside) => beside == Open || beside == Board || beside == Sky;
 
         private void PaintWall(ChunkShapes into, WallKind kind, int x, int y)
         {
@@ -81,66 +86,157 @@ namespace Lantern.Rules
                 return;
             }
             PlainLook.BlockLook its = look.Of(block.Kind);
-            float right = x + 1, top = y + 1;
-            if (block.Shape != BlockShape.Full)
-            {
-                // The sheet has no slopes yet: their fill alone.
-                (float, float) lowerLeft = (x, y), upperLeft = (x, top), upperRight = (right, top), lowerRight = (right, y);
-                into.Blocks.Add(block.Shape switch
-                {
-                    BlockShape.RisesRight => LookShape.Three(lowerLeft, upperRight, lowerRight, its.Fill),
-                    BlockShape.RisesLeft => LookShape.Three(lowerLeft, upperLeft, lowerRight, its.Fill),
-                    BlockShape.CeilingRisesRight => LookShape.Three(lowerLeft, upperLeft, upperRight, its.Fill),
-                    BlockShape.CeilingRisesLeft => LookShape.Three(upperLeft, upperRight, lowerRight, its.Fill),
-                    _ => LookShape.Box(x, y, right, y + 0.5f, its.Fill)
-                });
-                return;
-            }
-
+            PlainLook.Profile profile = look.Of(block.Shape);
             int kind = (int)block.Kind;
-            int above = At(new Spot(spot.X, spot.Y + 1)), below = At(new Spot(spot.X, spot.Y - 1));
-            int left = At(new Spot(spot.X - 1, spot.Y)), beside = At(new Spot(spot.X + 1, spot.Y));
-            bool openUp = IsOpen(above), openDown = IsOpen(below), openLeft = IsOpen(left), openRight = IsOpen(beside);
-            // Grass grows under the sky only (docs/design-system/turf.md), so a dug hole stays bare.
+            int above = At(new Spot(spot.X, spot.Y + 1), CellSide.Bottom, out var up);
+            At(new Spot(spot.X, spot.Y - 1), CellSide.Top, out var down);
+            int left = At(new Spot(spot.X - 1, spot.Y), CellSide.Right, out var west);
+            At(new Spot(spot.X + 1, spot.Y), CellSide.Left, out var east);
             bool isGrown = above == Sky;
+            bool bare = its.IsGrass && !isGrown;
 
-            into.Blocks.Add(LookShape.Box(x, y, right, top, its.Fill));
-            if (isGrown && its.BandHeight > 0)
-                into.Blocks.Add(LookShape.Box(x, top - its.BandHeight, right, top, its.Band));
-            foreach (LookShape mark in its.Marks)
-                into.Blocks.Add(mark.Moved(x, y));
-            if (its.IsGrass ? isGrown : openUp)
+            // All coordinates are local to this Block until clipping is done.
+            void Add(LookShape part)
             {
-                if (its.IsBroken)
-                    foreach ((float from, float to) in look.Broken)
-                        into.Blocks.Add(LookShape.Box(x + from, top - look.TopWidth, x + to, top, its.Top));
+                if (profile == null)
+                    into.Blocks.Add(part.Moved(x, y));
                 else
-                    into.Blocks.Add(LookShape.Box(x, top - look.TopWidth, right, top, its.Top));
+                    Clip(into, part, profile.Fill, x, y);
             }
-            if (openDown)
-                into.Blocks.Add(LookShape.Box(x, y, right, y + look.BottomWidth, its.Bottom));
-            // Where two kinds meet, the lower one and the one on the right draw the crack.
+
+            // The exposed face of a cut Block need not lie on the boundary of its Spot.
+            void Strip(CellSide side, float from, float to, float width, uint colour, bool band = false)
+            {
+                if (from >= to || width <= 0 || colour == 0)
+                    return;
+                switch (side)
+                {
+                    case CellSide.Top: Add(LookShape.Box(from, 1 - width, to, 1, colour)); break;
+                    case CellSide.Bottom: Add(LookShape.Box(from, 0, to, width, colour)); break;
+                    case CellSide.Left: Add(LookShape.Box(0, from, width, to, colour)); break;
+                    case CellSide.Right: Add(LookShape.Box(1 - width, from, 1, to, colour)); break;
+                    default:
+                        float rise = profile.RightY - profile.LeftY;
+                        float a = profile.LeftY + from * rise, b = profile.LeftY + to * rise;
+                        float dy = width * (rise == 0 || band ? 1 : look.SlopeScale) * (profile.IsTop ? -1 : 1);
+                        Add(LookShape.Four((from, a), (to, b), (to, b + dy), (from, a + dy), colour));
+                        break;
+                }
+            }
+
+            void Top(CellSide side, float from, float to)
+            {
+                if (isGrown && its.BandHeight > 0)
+                    Strip(side, from, to, its.BandHeight, its.Band, band: true);
+                uint colour = bare ? its.BareTop : its.Top;
+                if (bare ? its.BareBroken : its.IsBroken)
+                {
+                    foreach (var dash in look.Broken)
+                        Strip(side, Math.Max(from, dash.From), Math.Min(to, dash.To), look.TopWidth, colour);
+                }
+                else
+                    Strip(side, from, to, look.TopWidth, colour);
+            }
+
+            void Edge(CellSide side, (float From, float To) cover, bool ink)
+            {
+                var own = profile == null ? (From: 0f, To: 1f) : profile.Covers[(int)side];
+                void Exposed(float from, float to)
+                {
+                    if (from >= to)
+                        return;
+                    if (ink)
+                        Strip(side, from, to, look.InkWidth, look.Ink);
+                    else if (side == CellSide.Top)
+                        Top(side, from, to);
+                    else if (side == CellSide.Bottom)
+                        Strip(side, from, to, look.BottomWidth, its.Bottom);
+                }
+                Exposed(own.From, Math.Min(own.To, cover.From));
+                Exposed(Math.Max(own.From, cover.To), own.To);
+            }
+
+            void Crack(CellSide side, (float From, float To) cover)
+            {
+                var own = profile == null ? (From: 0f, To: 1f) : profile.Covers[(int)side];
+                Strip(side, Math.Max(own.From, cover.From), Math.Min(own.To, cover.To), look.CrackWidth, look.Crack);
+            }
+
+            into.Blocks.Add(profile == null ? LookShape.Box(x, y, x + 1, y + 1, its.Fill)
+                : profile.Fill.WithColour(its.Fill).Moved(x, y));
+            if (profile == null || profile.Marks)
+                foreach (LookShape mark in its.Marks)
+                    into.Blocks.Add(mark.Moved(x, y));
+            Edge(CellSide.Top, up, false);
+            if (profile != null && profile.IsTop)
+                Top(CellSide.Slope, 0, 1);
+            Edge(CellSide.Bottom, down, false);
+            if (profile != null && !profile.IsTop)
+                Strip(CellSide.Slope, 0, 1, look.BottomWidth, its.Bottom);
             if (above > 0 && above != kind)
-                into.Blocks.Add(LookShape.Box(x, top - look.CrackWidth, right, top, look.Crack));
+                Crack(CellSide.Top, up);
             if (left > 0 && left != kind)
-                into.Blocks.Add(LookShape.Box(x, y, x + look.CrackWidth, top, look.Crack));
+                Crack(CellSide.Left, west);
             if (!its.HasEdgeLine)
                 return;
-            float ink = look.InkWidth;
-            if (openUp)
-                into.Blocks.Add(LookShape.Box(x, top - ink, right, top, look.Ink));
-            if (openDown)
-                into.Blocks.Add(LookShape.Box(x, y, right, y + ink, look.Ink));
-            if (openLeft)
-                into.Blocks.Add(LookShape.Box(x, y, x + ink, top, look.Ink));
-            if (openRight)
-                into.Blocks.Add(LookShape.Box(right - ink, y, right, top, look.Ink));
+            Edge(CellSide.Top, up, true);
+            if (profile != null)
+                Strip(CellSide.Slope, 0, 1, look.InkWidth, look.Ink);
+            Edge(CellSide.Bottom, down, true);
+            Edge(CellSide.Left, west, true);
+            Edge(CellSide.Right, east, true);
+        }
+
+        // Clip the strip to each clockwise edge of the fill. A dash near the tip can have five corners.
+        private static void Clip(ChunkShapes into, LookShape part, LookShape fill, int x, int y)
+        {
+            Span<(float X, float Y)> a = stackalloc (float, float)[8];
+            Span<(float X, float Y)> b = stackalloc (float, float)[8];
+            int count = part.Corners;
+            for (int i = 0; i < count; i++)
+                a[i] = part.Corner(i);
+            for (int edge = 0; edge < fill.Corners; edge++)
+            {
+                var start = fill.Corner(edge);
+                var end = fill.Corner((edge + 1) % fill.Corners);
+                float Inside((float X, float Y) p) =>
+                    (end.Y - start.Y) * (p.X - start.X) - (end.X - start.X) * (p.Y - start.Y);
+                int next = 0;
+                var old = a[count - 1];
+                float before = Inside(old);
+                for (int i = 0; i < count; i++)
+                {
+                    var p = a[i];
+                    float now = Inside(p);
+                    if (before * now < 0)
+                    {
+                        float t = before / (before - now);
+                        b[next++] = (old.X + t * (p.X - old.X), old.Y + t * (p.Y - old.Y));
+                    }
+                    if (now >= 0)
+                        b[next++] = p;
+                    old = p;
+                    before = now;
+                }
+                if (next < 3)
+                    return;
+                count = next;
+                var swap = a;
+                a = b;
+                b = swap;
+            }
+            if (count == 4)
+                into.Blocks.Add(LookShape.Four(a[0], a[1], a[2], a[3], part.Colour).Moved(x, y));
+            else
+                for (int i = 2; i < count; i++)
+                    into.Blocks.Add(LookShape.Three(a[0], a[i - 1], a[i], part.Colour).Moved(x, y));
         }
 
         private void PaintBoard(ChunkShapes into, Spot spot, int x, int y)
         {
             PlainLook.BoardLook board = look.Board;
-            int left = At(new Spot(spot.X - 1, spot.Y)), right = At(new Spot(spot.X + 1, spot.Y));
+            int left = At(new Spot(spot.X - 1, spot.Y), CellSide.Right, out _);
+            int right = At(new Spot(spot.X + 1, spot.Y), CellSide.Left, out _);
             bool endsLeft = left != Board && left != Unknown, endsRight = right != Board && right != Unknown;
             foreach (LookShape part in board.Beam)
                 into.Blocks.Add(part.Moved(x, y));
@@ -168,7 +264,7 @@ namespace Lantern.Rules
                 return;
             // A tree that is lower or higher than drawn is squashed or stretched.
             float stretch = it.Type.IsAsHighAsMade ? it.Height / its.Height : 1;
-            foreach (LookShape part in its.Shapes)
+            foreach (LookShape part in it.IsOpen ? its.OpenShapes ?? its.Shapes : its.Shapes)
                 (its.IsBehind ? into.Behind : into.Objects).Add(part.Moved(x, y, stretch));
         }
     }

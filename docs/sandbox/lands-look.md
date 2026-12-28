@@ -77,7 +77,7 @@ Told apart three times over: by the outline of the far view, by the edge you wal
 | Firs | `#2f5663`, trunk `#4b3a33` |
 
 - **Ground:** snow lies thick and round over every edge and hangs a little over the side, with icicles under it. **Where you slide, there is no snow:** bare ice with a hard straight edge and one long white gleam. So you see it before you step on it. Below: large cut faces of ice, and here and there something asleep in it, as a pale dark shape.
-- **Plants:** fir (a slim pointed cone of five branches, each with its snow), a birch with bare twigs, frozen berries in pale yellow.
+- **Plants:** fir (a slim pointed cone of five branches, each with its snow — Whitewood's only playable tree); bare-twigged birches and pale-yellow frozen berries are background art only (birch cut from [#81](https://github.com/edisonmalasan/project-lantern/issues/81), see [lands-table.md](lands-table.md#what-grows-in-the-whitewood-and-the-singing-dunes-exactly)).
 - **Seen from far:** the frozen waterfall, a pale curtain between two cliffs.
 - **Snowfall:** round flakes, slow and in front of everything but players, Mobs and warnings; at most 60 in view. No white-out: a storm takes away the far view, never the edge you stand on.
 - **Icicles that fall** are a danger only if a Mob or a trap drops them, and then they get a warning like every other.

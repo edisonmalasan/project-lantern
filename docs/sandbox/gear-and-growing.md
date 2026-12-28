@@ -67,7 +67,7 @@ Terraria has a place for a second companion that gives light. Until now some of 
 
 | Small light | What it does | From | Step |
 |---|---|---|---|
-| **Pilot Light** | A flame in a thimble. Walks a step ahead of you, and stops where the ground does | Locked chests of the Deep Halls, 1 in 10 | 5a |
+| **Pilot Light** | A flame in a thimble. Walks a step ahead of you, and stops where the ground does | Locked chests of the Caverns, 1 in 10 | 5a |
 | **Nervous Bulb** | Hangs over you on nothing. When something hits you it goes out, looks embarrassed, and screws itself in again after 3 s | Click, 40 Mobs' worth | 5a |
 | **Lost Firefly** | **Goes where you ping,** lights that place for 10 s and comes back. It shines into the next hole before you jump | Lampcaps in the Dim: one that flies in circles. Tap it with the thread; surely one a night | 6 |
 | **Tea Tray Moon** | Shines 8 Blocks, and puts a thin cold ring under every Mob near enough to see | The Keeper, 1 in 4, certain at the 8th | 8a |
@@ -174,7 +174,7 @@ So each point of Luck makes a chance one hundredth larger **than it was**: +50 t
 
 | Source | Luck | How long | Step |
 |---|---|---|---|
-| **The right lamp:** a lit lamp of this Biome's own kind within 12 Blocks ([which one](#the-right-lamp-for-each-biome)) | +5 | while near | 5 |
+| **The right lamp:** a lit lamp of this land's own kind within 12 Blocks ([which one](#the-right-lamp-for-each-biome)) | +5 | while near | 5 |
 | **Doorstep Sitter:** a small stone figure with a pipe, found under 1 felled tree in 60. Put it down facing you as you come home | +5, only one counts | within 40 Blocks | 5 |
 | **A beetle on your sleeve:** stand still near a wind-up beetle for 3 seconds, and it climbs on | +10 | 8 minutes | 5 |
 | **A celebration** in your Base, for all who were there | +10 | until the next Dim | 5 |
@@ -200,26 +200,26 @@ All together would be 95, so nobody needs all. Time runs only while you play, an
 
 ### The right lamp for each Biome
 
-By the Game Designer, 2026-12-24. **The rule: a lamp made of the place.** Which Biome you are in, the [Block window](living-world.md#1-biomes-by-counting-blocks) says.
+By the Game Designer, 2026-12-24 (updated to current land names). **The rule: a lamp made of the place.** Which land you are in, [Which land a place is](lands.md#which-land-a-place-is) says.
 
-| Biome | Its lamp | Step |
+| Land | Its lamp | Step |
 |---|---|---|
-| Lamp Streets, plain Roofline | Lamp post | 1 |
-| Sunk Streets, plain Under-streets | Pearl lamp | 1 |
-| Open sky of the High Spray | Paper lantern | 1 |
-| Lampcap ground | Spore lamp | 5 |
-| Wheelhouse, plain Deep Halls | **Pipe lamp** (1 lamp, 1 lead pipe, 2 oil) | 5 |
+| Long Meadow, plain surface | Lamp post | 1 |
+| Sunk City | Pearl lamp | 1 |
+| Open sky of the High Islands | Paper lantern | 1 |
+| Lampcaps | Spore lamp | 5 |
+| Wheelhouse, plain Caverns | **Pipe lamp** (1 lamp, 1 lead pipe, 2 oil) | 5 |
 | Cisterns | **Cistern lamp** (1 lamp, 2 riveted plates) | 5 |
-| Wave's Foot | Shell and sea glass lamp | 6 |
-| Salt Flats, Salt Galleries | Salt lamp | 6 |
-| Frost Yard · Locked Library | The lamp of Ice furniture · of Library furniture | 6 |
-| Hush, Crumble | **Trouble lamp** (1 lamp, 4 Hush glass or 4 green bronze) | 6 |
+| Two Shores | Shell and sea glass lamp | 6 |
+| Singing Dunes | Salt lamp | 6 |
+| Whitewood · Locked Library | The lamp of Ice furniture · of Library furniture | 6 |
+| Bad Orchard, Throat (Crumble, Hush) | **Trouble lamp** (1 lamp, 4 Hush glass or 4 green bronze) | 6 |
 | Hurry | Quick lamp | 7 |
-| Wild Glasshouse · Windy Roofs | The lamp of Living wood furniture · of Roof furniture | 7 |
-| Foundry, plain Low Fires | **Foundry lamp** (1 lamp, 2 white slag) | 8 |
-| Heartworks · Star Machine | The lamp of Cog furniture · of Planet furniture | 8 |
+| Big Green · High Islands | The lamp of Living wood furniture · of Roof furniture | 7 |
+| Low Fires | **Foundry lamp** (1 lamp, 2 white slag) | 8 |
+| Heartworks · Toad Court (Star Machine) | The lamp of Cog furniture · of Planet furniture | 8 |
 
-- **On sick ground** the lamp of the sickness and the lamp of the Biome are both right.
+- **On sick ground** the lamp of the sickness and the lamp of the land are both right.
 - Only one counts, however many burn. A lamp that is out, or that a machine has switched off, does not.
 - **For the Artist:** four new lamps. Of the six furniture themes named here, **the lamp is drawn first**, also if the rest of the theme never comes.
 
@@ -466,7 +466,7 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 |---|---|---|---|
 | 1 | the four above | each its three | – |
 | 2 | **The Good Watch** | all four + *Latchkey* | Press it: home to your bed. No slot, and you can press it from the bag |
-| 3 | **The Everywhere Watch** | dip The Good Watch in undo water after The Keeper | A dial to choose from: your bed, the start, both shores of the Wave's Foot, the edge of the Low Fires, the last place where you fell |
+| 3 | **The Everywhere Watch** | dip The Good Watch in undo water after The Keeper | A dial to choose from: your bed, the start, both edges of the Two Shores, the edge of the Low Fires, the last place where you fell |
 
 **The tree of building: Master Thimble** (step 7, by the Game Designer, 2026-12-24)
 
@@ -495,7 +495,7 @@ Those that the trees need, and one for every job that nobody did yet.
 | *Oven Mitts, Newspaper Hat, Butter Dish, Chalk Bag, Good Match, Door Hook* | safety | above | The Mob that gives you the effect, 1 in 50 ([which one](#who-carries-the-things-that-stop-an-effect)). *Winter Coat*: Between the Wings, or Frost Porter 1 in 100 | 6, 7 |
 | *Class Pins*, four | trade | 8% more damage with your Class, and its Tether move is ready a third sooner | Long Patience: each player chooses one. The others by undo water | 6 |
 | *Full Row* | trade | All four Pins joined: 8% for whatever you hold | Joining Bench | 8 |
-| *Second Wrist* | trade | Dig and place 15% faster | Locked chests of the Deep Halls | 5 |
+| *Second Wrist* | trade | Dig and place 15% faster | Locked chests of the Caverns | 5 |
 | *Night Light* | light | Drinks a Light potion by itself when you want a Big Spark and have too little | 3 Light potions, 4 singing nickel | 6 |
 | *Third Step* | moving | A second paper step in the same jump, 1.5 high | Late Bloomer's hall, in the crown | 7 |
 | **Paper Stairs** | moving | *Second Step* + *Third Step* joined: 2.5, then 1.5 | Joining Bench | 7 |
@@ -509,7 +509,7 @@ Those that the trees need, and one for every job that nobody did yet.
 
 #### Who carries the things that stop an effect
 
-By the Game Designer, 2026-12-24. **Beside** the Mob's own special thing and rolled by itself: 1 in 50, with Luck, certain at the 100th. Each count goes with you. The small Biomes' chests are the second road.
+By the Game Designer, 2026-12-24. **Beside** the Mob's own special thing and rolled by itself: 1 in 50, with Luck, certain at the 100th. Each count goes with you. The small lands' chests are the second road.
 
 | Thing | Stops | Mob | Why this one |
 |---|---|---|---|
@@ -724,7 +724,7 @@ It hangs in the air like a mirror, and **what it touches goes back.** Taking a t
 | Gem Lamps | round → drop → star → square |
 | Quarters | steel → shot → spark → flock |
 | Evil boss pieces | silver plate → lift cable |
-| Finds of one small Biome, of one Rarity | in the order of the notebook |
+| Finds of one small land, of one Rarity | in the order of the notebook |
 
 **Never in a circle:** boss weapons, keys, quest things, anything made with an hour.
 
@@ -734,7 +734,7 @@ One bar of a metal becomes one bar of the metal **before** it (dawn metal → cl
 
 ### Walls that call
 
-A back wall dipped in undo water (10 at a time) becomes an **old wall**: the same picture, a little paler. **In front of it Mobs may appear, even in a room, even near a lamp,** by the rules of the Biome that counts there. For hunting grounds. A room with one does not count for Residents, and its door says why. **Libraries' and Works' own walls** can be taken so and built up at home, with the Mobs that belong to them.
+A back wall dipped in undo water (10 at a time) becomes an **old wall**: the same picture, a little paler. **In front of it Mobs may appear, even in a room, even near a lamp,** by the rules of the land that counts there. For hunting grounds. A room with one does not count for Residents, and its door says why. **Libraries' and Works' own walls** can be taken so and built up at home, with the Mobs that belong to them.
 
 ### Seven upgrades for good
 

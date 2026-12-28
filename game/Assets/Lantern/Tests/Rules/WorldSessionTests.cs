@@ -218,6 +218,114 @@ namespace Lantern.Tests.Rules
 
         private SavedWorld WorldOnDisk() => new Saves(new PretendDisk(host.Disk.Files)).OpenWorld(world).It;
 
+        private void OpensWithCrumb()
+        {
+            var saves = new Saves(host.Disk);
+            SavedWorld saved = saves.OpenWorld(world).It;
+            var start = new Spot(FirstLampAt + 4, Ground);
+            var plan = new WorldPlan
+            {
+                Start = start, Surface = new int[160], LayerBorder = new int[160], Belfry = new Area(1, 1, 3, 3)
+            };
+            plan.Finds.Add(new Find(FindKind.Crumb, start));
+            plan.Finds.Add(new Find(FindKind.Lamp, new Spot(FirstLampAt, Ground)));
+            typeof(SavedWorld).GetProperty(nameof(SavedWorld.Plan)).SetValue(saved, plan);
+            typeof(WorldResidents).GetMethod("Set", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .Invoke(saved.Residents, new object[] { new ResidentState(ResidentKind.Crumb, ResidentAct.Waiting,
+                    new Spot(FirstLampAt + 1, Ground)) });
+            saves.Save(saved, Utc);
+            saves.Close(saved);
+            OpensTheWorld();
+        }
+
+        [Test]
+        public void CrumbReturnTheSessionSavesTheFallAndTheNextBrightWithoutWaitingFiveMinutes()
+        {
+            OpensWithCrumb();
+            Assert.IsTrue(host.Session.Host.ResidentFalls(ResidentKind.Crumb));
+            PlayATick();
+            PlayUntil(() => !host.Session.IsSaving, 5, "the fall is saved");
+            Assert.AreEqual(ResidentAct.Fallen, WorldOnDisk().Residents.Crumb.Value.Act);
+            host.Session.Saved.Clock.Passes(WorldClock.DayLasts);
+            PlayATick();
+            PlayUntil(() => !host.Session.IsSaving, 5, "the return is saved");
+            ResidentState baker = WorldOnDisk().Residents.Crumb.Value;
+            Assert.AreEqual((ResidentAct.Waiting, new Spot(FirstLampAt + 1, Ground)), (baker.Act, baker.Feet));
+        }
+
+        private BossState WakesBesideCrumb() =>
+            new BossState(7, new Area(FirstLampAt, Ground, 6, 3), BossPhase.Fighting, now, 1, 500, 0);
+
+        [Test]
+        public void CrumbReturnSavesOnceAfterTheLastFight([Values] bool fallsBeforeWake)
+        {
+            OpensWithCrumb();
+            WorldHost here = host.Session.Host;
+            int before = host.Disk.Steps.Count;
+            if (fallsBeforeWake)
+                Assert.IsTrue(here.ResidentFalls(ResidentKind.Crumb));
+            BossState first = WakesBesideCrumb();
+            here.SetBoss(first);
+            Play(0.5);
+            Assert.IsFalse(host.Session.IsSaving);
+            Assert.AreEqual(before, host.Disk.Steps.Count, "even a trip to the same Spot waits");
+            var second = new BossState(8, new Area(10, 60, 20, 10), BossPhase.Fighting, now, 1, 500, 0);
+            here.SetBoss(second);
+            if (!fallsBeforeWake)
+                Assert.IsTrue(here.ResidentFalls(ResidentKind.Crumb));
+            here.SetBoss(first.In(BossPhase.Lost, now));
+            Play(0.5);
+            Assert.AreEqual(before, host.Disk.Steps.Count, "one fight is still going");
+            Assert.AreEqual(ResidentAct.Waiting, WorldOnDisk().Residents.Crumb.Value.Act);
+            here.SetBoss(second.In(BossPhase.Beaten, now));
+            PlayATick();
+            Assert.IsTrue(host.Session.IsSaving, "first safe step");
+            PlayUntil(() => !host.Session.IsSaving, 5, "the changes are saved together");
+            Play(0.5);
+            Assert.AreEqual(ResidentAct.Fallen, WorldOnDisk().Residents.Crumb.Value.Act);
+            Assert.AreEqual(1, host.Disk.Steps.Skip(before).Count(s => s.StartsWith("write ") && s.EndsWith(".world.new")));
+        }
+
+        [Test]
+        public void CrumbReturnDoesNotQueueBehindASaveThatEndsDuringAFight([Values] bool timerAlsoDue)
+        {
+            OpensWithCrumb();
+            host.Session.Save();
+            PlayATick();
+            Assert.IsTrue(host.Session.IsSaving);
+            WorldHost here = host.Session.Host;
+            Assert.IsTrue(here.ResidentFalls(ResidentKind.Crumb));
+            PlayATick(timerAlsoDue ? WorldSession.SavesEvery : Tick);
+            BossState fight = WakesBesideCrumb();
+            here.SetBoss(fight);
+            PlayUntil(() => !host.Session.IsSaving, 5, "the earlier snapshot finishes");
+            Play(0.5);
+            Assert.AreEqual(ResidentAct.Waiting, WorldOnDisk().Residents.Crumb.Value.Act);
+            here.SetBoss(fight.In(BossPhase.Lost, now));
+            PlayATick();
+            PlayUntil(() => !host.Session.IsSaving, 5, "the deferred fall is saved");
+            Assert.AreEqual(ResidentAct.Fallen, WorldOnDisk().Residents.Crumb.Value.Act);
+        }
+
+        [Test]
+        public void CrumbReturnAnOldHostCannotSaveTheNextGame([Values] bool afterReopening)
+        {
+            OpensWithCrumb();
+            WorldHost old = host.Session.Host;
+            old.SetBoss(WakesBesideCrumb());
+            HostCloses();
+            if (!afterReopening)
+                Assert.IsTrue(old.ResidentFalls(ResidentKind.Crumb));
+            OpensTheWorld();
+            int before = host.Disk.Steps.Count;
+            if (afterReopening)
+                Assert.IsTrue(old.ResidentFalls(ResidentKind.Crumb));
+            Play(0.5);
+            Assert.IsFalse(host.Session.IsSaving);
+            Assert.AreEqual(before, host.Disk.Steps.Count, "no old requests or subscriptions");
+            Assert.AreEqual(ResidentAct.Waiting, WorldOnDisk().Residents.Crumb.Value.Act);
+        }
+
         [Test]
         public void AWholeEveningOfTwo()
         {

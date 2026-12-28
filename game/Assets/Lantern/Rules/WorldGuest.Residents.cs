@@ -18,6 +18,11 @@ namespace Lantern.Rules
         public event System.Action BakerWaits;
         /// <summary>Once when they move into a room, for those present (resident.moved_in).</summary>
         public event System.Action BakerMovedIn;
+        /// <summary>Show resident.fell once for a fall witnessed during play.</summary>
+        public event System.Action BakerFell;
+        /// <summary>A boss sent the baker home. Never inferred from the distance between updates.</summary>
+        public event System.Action BakerSentHome;
+        private readonly HashSet<ResidentKind> sentHome = new HashSet<ResidentKind>();
         /// <summary>Show refuse.no_light for one Light. A fresh hold is needed.</summary>
         public event System.Action WakeNeedsLight;
 
@@ -38,12 +43,16 @@ namespace Lantern.Rules
 
         private void HearResident(BinaryReader reader)
         {
-            (ResidentState it, int? rescuer) = Messages.ReadAll(reader, r =>
+            (ResidentState it, int? rescuer, bool sent) = Messages.ReadAll(reader, r =>
             {
                 ResidentState state = ResidentState.Read(r, World, step: true);
                 int? by = state.Act == ResidentAct.ToLamp && !state.Next.HasValue && r.BaseStream.Position < r.BaseStream.Length
                     ? r.ReadInt32() : (int?)null;
-                return (state, by);
+                bool marked = r.BaseStream.Position < r.BaseStream.Length;
+                if (marked && (state.Act != ResidentAct.Waiting && state.Act != ResidentAct.Housed
+                    && state.Act != ResidentAct.ReturnPending || r.ReadByte() != 1))
+                    throw new InvalidDataException("Invalid sent-home mark.");
+                return (state, by, marked);
             });
             bool knew = residents.TryGetValue(it.Kind, out ResidentState was);
             bool arrived = knew && it.Act == ResidentAct.Waiting && was.Act == ResidentAct.ToLamp;
@@ -51,6 +60,14 @@ namespace Lantern.Rules
             bool movedIn = knew && it.Act == ResidentAct.Housed
                 && (was.Act == ResidentAct.ToLamp || was.Act == ResidentAct.Waiting || was.Act == ResidentAct.ToRoom);
             residents[it.Kind] = it;
+            if (sent)
+            {
+                if (knew && sentHome.Add(it.Kind))
+                    BakerSentHome?.Invoke();
+                return;
+            }
+            if (knew && it.Act == ResidentAct.Fallen && was.Act != ResidentAct.Fallen)
+                BakerFell?.Invoke();
             if (arrived)
                 BakerWaits?.Invoke();
             if (movedIn)

@@ -1,6 +1,8 @@
-# Running a playtest
+# Running a playtest (Step 0 Bell fight)
 
-A playtest is watching people play without helping them. You learn what the game does by itself. The goal is the gate in the [design](design.md): three pairs of friends play, and the project continues if at least two pairs ask for another round without being prompted.
+**This guide is for the Step 0 Bell fight only (`Play`).** For the first evening in the World (`Play your World`), use [First evening in the World](sandbox/first-unity-playtest.md) instead (never compiled or run in Unity yet).
+
+A playtest is watching people play without helping them. You learn what the game does by itself. The goal is the gate in the [design](design.md): three pairs of friends play the Bell fight, and the project continues if at least two pairs ask for another round without being prompted.
 
 Print one [observation sheet](playtest-sheet.md) for each pair. Run the real sessions once the boss fight is finished ([issue #8](https://github.com/edisonmalasan/project-lantern/issues/8)); the sheet asks about it.
 
@@ -32,7 +34,7 @@ So for now, run each session with both PCs on one home network. The first real S
 ## Run the session (30 to 45 minutes)
 
 1. **Set up (5 minutes).** Let them unzip, read `PLAY-ME.txt` once and start the game. Say: *"This is an early test with plain shapes. We are testing the game, not you. Please say out loud what you are thinking. I will stay quiet and will not help while you play."*
-2. **Alone (5 minutes).** Each presses **Play** on their own PC.
+2. **Alone (5 minutes).** Each presses **Play** on their own PC (Step 0 Bell fight; for a World, see [First evening in the World](sandbox/first-unity-playtest.md)).
 3. **Together (20 to 25 minutes).** One Host, one friend.
 4. **End.** Say *"That is the time I planned"*, then wait. Do not ask if they want another round. If they ask, let them play it.
 
@@ -54,13 +56,13 @@ Ask one, then wait. Write their words.
 
 Do not ask "Did you like it?" or "Was the Tether fun?". People are polite, and the question tells them the answer.
 
-## Decide what happens next
+## Decide what happens next (Step 0 Bell fight)
 
-Fill in the decision on each sheet the same day. A session that broke does not count: fix it and run it again.
+Fill in the decision on each [Step 0 sheet](playtest-sheet.md) the same day. A session that broke does not count: fix it and run it again.
 
-After three pairs, count those who asked for another round without being prompted:
+After three pairs play the Bell fight, count those who asked for another round without being prompted:
 
 - **Two or three: continue.**
 - **None or one: change.** Fix the feel before adding anything. Start with what two or more pairs struggled with, then test again.
 
-Write the result, and the list of fixes if there is one, on [issue #12](https://github.com/edisonmalasan/project-lantern/issues/12).
+Write the Bell fight result, and the list of fixes if there is one, on [issue #12](https://github.com/edisonmalasan/project-lantern/issues/12). The first evening in the World is judged separately on [First evening in the World](sandbox/first-unity-playtest.md).

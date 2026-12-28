@@ -1,4 +1,6 @@
-# Playtest sheet (one per pair)
+# Playtest sheet — Step 0 Bell fight (one per pair)
+
+**For the Step 0 Bell fight only ([Running a playtest](playtest.md)).** For the first evening in the World (`Play your World`), use [First evening in the World](sandbox/first-unity-playtest.md) (never compiled or run in Unity yet).
 
 Pair: ______  Date: ______  Zip name: ______________________  Start: ______  End: ______
 
@@ -54,4 +56,4 @@ _______________________________________________________________________________
 - ☐ **CHANGE:** they played, but did not ask. Fix first: ______________________________
 - ☐ **STOP:** the game broke (would not start, join or keep running). Fix it and run this pair again. Do not count this sheet.
 
-**After three pairs:** ____ of 3 asked. Two or more: continue. Fewer: change the feel before adding anything.
+**After three Bell-fight pairs:** ____ of 3 asked. Two or more: continue. Fewer: change the feel before adding anything. (For the World playtest, use [First evening in the World](sandbox/first-unity-playtest.md).)

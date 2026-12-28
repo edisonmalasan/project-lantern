@@ -6,26 +6,28 @@ Source speeds: walk `9` Blocks/s, dash `22` for `0.16` s (`~13` Blocks/s paced),
 
 > **Producer, 2026-12-26:** all four changes at the end are accepted, and so is the new question for the players. They go into the drawing and the game's copy of it together, after `U1` is merged.
 
-## 1. The first ten minutes, minute by minute
+## 1. The first ten minutes, minute by minute (pre-change check)
+
+This table records the **before-changes** audit of the first draft (before the four accepted cures in [Applied cell changes](#applied-cell-changes-level-designer-pass-on-the-accepted-proposal) were added to [the drawing](first-playtest-world.md) and `FeelWorld.Text.cs`). For the current evening walkthrough with the Station 2 pull ledge, Cellar 10 entry light, deep pocket and sky-hook return line, see [First evening in the World](first-unity-playtest.md).
 
 Counts assume two players trying things together, not sprinting straight right.
 
-| Min | Where (`x`, `y`) | What the two players do | Time |
+| Min | Where (`x`, `y`) | What the two players do (pre-change draft) | Time |
 |---|---|---|---|
 | **0:00–0:40** | **1** (`6..25, 51`) | Wake at `S` `(6, 51)` beside `L` `(10, 51)`. Run to `26` (`2.2` s pure walk), test jump, dash, and tapping Tether on each other. | `40` s |
-| **0:40–1:25** | **2 & 3** (`26..56, 50..59`) | Walk 1-Block steps (`26..35`), duck under the sloped ceiling (`37..42, 56..57`), cross `-` (`48..51`), climb and drop the 3-tier `-` tower (`53, 56, 59`). | `45` s |
+| **0:40–1:25** | **2 & 3** (`26..56, 50..59`) | Walk 1-Block steps (`26..35`), duck under the sloped ceiling (`37..42, 56..57`), cross `-` (`48..51`), climb and drop the 3-tier `-` tower (`53, 56, 59`). *(Now also has the lit pull ledge `(39, 58)` `L` and `(39, 62)` `o`.)* | `45` s |
 | **1:25–2:30** | **4** (`57..95, 41..56`) | **First swing** at `(59, 56)` -> `(67, 56)` -> `(75, 56)`, then the `14`-wide chasm (`81, 55` and `88, 55`). A player who falls to `y = 41` climbs `-` on the west wall (`78..80`). | `65` s |
 | **2:30–3:30** | **5** (`96..107, 47..51`) | Dig `s` Silt (`3.0`/s), drop `r` Rubble, bounce pick off `h`/`i` at `(104..105, 51)` (`PickTooWeak`), see Tether refuse `s` and `r`. | `60` s |
 | **3:30–5:00** | **6** (`109..125, 48..56`) | Climb the `d` hill to `56`, dig down (`1.5`/s) to brass `v` (`117..120, 48..49`), place Blocks or `-` to climb out. | `90` s |
 | **5:00–6:30** | **7** (`126..150, 35..50`) | Drop down shaft `127..130` into pitch-black cave (`135..148`, `0` light), place a `Lamp`, swing on `(142, 42)`, mine `v` (`149..150, 36..38`), climb out. | `90` s |
 | **6:30–7:20** | **8a, 8b & 9** (`150..187, 50..56`) | Walk `38` Blocks (`4.2` s run) past two timber houses, `c`, `KK`, `BB`, `L`. **In the first slice, doors, chests, crafting, and beds do nothing yet**, so players poke at props or plug `(169, 56)`. | **`30–50` s dead air** |
-| **7:20–8:15** | **10** (`168..195, 34..50`) | Drop down shaft `192..195` into **dark** Cellar 10 (`0` light, no `L`). Without traps in slice 1, it is an empty stone box ending at `(168, 35)`. With `3C.2` later, trip `:` (`179`) and dodge 5 pins on `-` (`37, 40`). | `55` s |
-| **8:15–9:00** | **Way back** (`195 -> 6`) | Climb shaft `192..195` (`~6` s), then run `189` Blocks west (`21.0` s pure run at `9`/s, **`25–30` s** with hill and chasm) across cleared ground with zero hooks east of `88`. | **`30` s dull walk** |
+| **7:20–8:15** | **10** (`168..195, 34..50`) | Drop down shaft `192..195` into Cellar 10 *(pre-change: dark dead box; now lit at `(189, 35)` `L` and opening into the lit deep pocket `169..180 × 22..34`)*. With `3C.2` later, trip `:` (`179`) and dodge 5 pins on `-` (`37, 40`). | `55` s |
+| **8:15–9:00** | **Way back** (`195 -> 6`) | Climb shaft `192..195` (`~6` s), then return west *(pre-change: `189`-Block dull walk with zero hooks east of `88`; now has the `12` sky return hooks from `(183, 56)` to `(88, 55)`)*. | **`30` s dull walk (before hooks)** |
 | **9:00–10:00** | **Base** (`6..25`) | Back at `S` `(6, 51)`. Build near `L` `(10, 51)` or dig blind into solid `#` (`y = 11..44`) with nothing showing the buried `v` (`y = 22`) or `i` (`y = 5`). | `60` s |
 
-**More than 20 s of nothing new:**
-1. **The return walk (`195 -> 6`, `~25–30` s):** `189` Blocks of flat backtracking after Station 10 hits a wall.
-2. **Stations 8a–9 in slice 1 (`150..187`, `~30–50` s):** Doors, chests, workbench, and bed are inert until later waves (`#8a` cannot even be entered without digging a `w` wall).
+**More than 20 s of nothing new (pre-change findings):**
+1. **The return walk (`195 -> 6`, `~25–30` s):** `189` Blocks of flat backtracking after Station 10 hit a wall — **addressed by Change 1** (sky return hooks) and **Change 3** (lit deep pocket).
+2. **Stations 8a–9 in slice 1 (`150..187`, `~30–50` s):** Doors, chests, workbench, and bed remain inert in the first slice (`#8a` cannot be entered without digging a `w` wall; players plug `#8b`'s `(169, 56)` gap and move on).
 
 ## 2. First swing, and Tether on a friend within five minutes
 
@@ -44,7 +46,7 @@ Right now Station 10 (`168..191 × 35..43`) ends in a dark dead wall at `(168, 3
 
 ## 5. One question to ask that the sheets do not ask yet
 
-Neither [the Step 0 sheet](../playtest-sheet.md) nor [the evening sheet](first-unity-playtest.md#3-one-page-observation-sheet-one-per-evening) asks how two players used each other in the World itself (outside a boss Snare). Add to the five questions:
+Neither [the Step 0 sheet](../playtest-sheet.md) nor the original evening sheet asked how two players used each other in the World itself (outside a boss Snare). Added to [the evening sheet](first-unity-playtest.md#later-observation-sheet-for-steps-23-worlds):
 
 > **"When did you need your friend—or wait for them—while digging, lighting the dark, or crossing a gap?"**
 

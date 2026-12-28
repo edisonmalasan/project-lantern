@@ -14,6 +14,8 @@ namespace Lantern.Rules
                 WallBag.Take(asked.Bag, wall);
             TellBag(asked.Guest, answer.Refusal);
             Tell(asked.Guest, answer);
+            if (answer.Refusal == Refusal.None)
+                TellPush(asked, WorldHand.Deed.Place, spot);
         }
 
         private void BreakWall(Asked asked, Spot spot, WallKind saw)

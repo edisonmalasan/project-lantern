@@ -63,21 +63,23 @@ By the Sound Composer, 2026-12-26, for [the first World in Unity](../sandbox/uni
 8. **Two ways to say no.** `dig-refused` is about the ground: tools in the hand, and `PickTooWeak` or `Protected`. All else that puts a line on the screen is `refused`. `NothingThere`, `AlreadyAnswered`, `TooFast` and `NotYet` stay silent, for nobody did anything wrong.
 9. **`tether-friend` is the game's own sound, 6 dB softer,** as the Game Director asked. In the World use this one, and never both.
 
-## What the code cannot tell yet
+## Rules status and what still waits for Unity
 
-| Sound | What is missing | Whose |
+The rules hooks that these sounds needed are now merged in `next-playtest` (tested in `Lantern.Rules` on GitHub; **none of the World code or audio has been compiled or run in Unity yet**):
+
+| Sound | Rules status on `next-playtest` | Unity shell (`S5`) |
 |---|---|---|
-| `place-…`, `lamp-on`, `lamp-off`, `tree-falls` | `WorldHand.Step` gives `None` both when something was put down and when nothing happened. It also does not say whether it digs or cuts, nor how long that `takes`. The Artist asks for the same | Item Programmer |
-| `lamp-touched` | Only the Host knows where somebody wakes (`LastLamps.Touch`). A Guest's PC hears nothing of it | Lead Programmer |
-| `loose-trickle`, `loose-lands` | Only the Host knows what is about to fall (`LooseFalls`). The message for the picture is not written, and the sound needs the same one | Lead Programmer |
-| A friend's blows and placing | Ticket U10 | Lead or Gameplay Programmer |
+| `place-…`, `lamp-on`, `lamp-off`, `tree-falls` | **Merged** (`WorldHand` in U5 and `HandPicture` in U10 report `Deed`, `Target`, `Second`, `Duration` and `Progress`) | Playback waits on `feat/unity-world` until Unity compiles |
+| `lamp-touched` | **Merged** (`WorldCues` in S5 rules, `Messages.Version 55`, `WorldGuest.LampTouched`) | Playback waits on `feat/unity-world` until Unity compiles |
+| `loose-trickle`, `loose-lands` | **Merged** (`WorldCues` and `LooseFalls` in S5 rules, `WorldGuest.LooseTrickle` / `LooseLands`) | Playback waits on `feat/unity-world` until Unity compiles |
+| A friend's blows and placing | **Merged** (`HandPicture`, `WorldHost.Hands`, `WorldGuest.Hands`, `Messages.Version 54`, U10) | Playback waits on `feat/unity-world` until Unity compiles |
 
-`HostRefused` is on `feat/feel-world` and the `ThreadEvent` words are on `feat/thread-on-blocks`; neither is merged as I write this. `check` looks up only the names that are in this branch: Blocks, `Refusal` and `ThreadRefusal`.
+`HostRefused` (U1, `feat/feel-world`) and `ThreadEvent` / `ThreadRefusal` (U6, `feat/thread-on-blocks`) are also merged in `next-playtest`. The Unity audio player (`WorldSound.cs`) and the clips under `game/Assets/Lantern/Resources/Audio/World/` stay on `feat/unity-world` until Unity compiles them.
 
 ## Not here
 
-- **Digging sounds are "not in" the first slice** in unity-side.md, section 1, and neither are doors. The Producer has asked for the sounds all the same. They wait here and hold nobody up.
-- **Music and the sound of the land.** Nothing is made for the World. `GameSound.InGame` would play the Bell's fight, which must not happen here. My advice: no music this evening, so that digging can be judged by itself.
+- **Unity playback is in `S5` (last in the shell wave),** so [the first evening](../sandbox/first-unity-playtest.md) still does not wait on sound if anything blocks audio; once `feat/unity-world` compiles, `S5` plays these clips. Doors are still inert in the first slice.
+- **Music and the sound of the land.** Nothing is made for the World. `GameSound.InGame` would play the Bell's fight, which must stay silent in a World. No music this evening, so that digging can be judged by itself.
 - **Waking the baker** (`resident-wakes`). I read "wake" as *where you wake*, for no Resident is there.
 - **Doors, the chest, potions:** not made. `craft-done`, the Pin organ and the Trip thread are made (files 4 and 7) and can be cut in the same way when they are wanted.
 - **A friend pulled to you:** no sound of its own. The thread lets go, and the friend hears `tether-friend`.

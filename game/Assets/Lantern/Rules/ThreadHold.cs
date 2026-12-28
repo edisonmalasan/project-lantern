@@ -54,6 +54,10 @@ namespace Lantern.Rules
         public float Stickiness = 0.08f;
         /// <summary>How much better a Block must be to be taken in place of a hook or lamp post.</summary>
         public float HookMargin = 0.25f;
+
+        // The button's and a friend's, for ThreadHand: those of Step 0, in the Tether asset. Seconds and Blocks.
+        public float MinLength = 1.5f, BreakStretch = 1.5f, PressEarly = 0.15f;
+        public float TapTime = 0.18f, PullTime = 0.5f, ReattachDelay = 0.5f, FriendPointDegrees = 10;
     }
 
     /// <summary>What a player's thread would take: a hold, or why none.</summary>

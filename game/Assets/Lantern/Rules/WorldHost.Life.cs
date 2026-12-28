@@ -299,10 +299,15 @@ namespace Lantern.Rules
             Messages.Write(writer, NowOf(guest));
         });
 
-        private static void TellHurt(Guest guest, HurtBy by, int damage) => guest.Send(Messages.Write(MessageKind.Hurt, writer =>
+        private void TellHurt(Guest guest, HurtBy by, int damage)
         {
-            Messages.Write(writer, by);
-            writer.Write(damage);
-        }));
+            if (damage > 0 && Shut(guest, guest.Life.Health == 0 ? ShopClosed.Fell : ShopClosed.Hit))
+                TellCounter(guest);
+            guest.Send(Messages.Write(MessageKind.Hurt, writer =>
+            {
+                Messages.Write(writer, by);
+                writer.Write(damage);
+            }));
+        }
     }
 }

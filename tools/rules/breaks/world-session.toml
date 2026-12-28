@@ -53,8 +53,8 @@ new = ''
 [[break]]
 name = "it saves by the clock in the middle of a fight"
 file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
-old = 'now >= nextSave && !Host.IsAnyFight'
-new = 'now >= nextSave'
+old = '(now >= nextSave || residentSaveDue) && !IsSaving && !Host.IsAnyFight'
+new = 'now >= nextSave || residentSaveDue && !IsSaving && !Host.IsAnyFight'
 
 [[break]]
 name = "a boss's fight is no fight to the saving"

@@ -220,7 +220,7 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 
 ### Crumb the baker
 
-Rules only (#92, `docs/sandbox/ticket-crumb.md`). Give the Host the whole `SavedWorld`. Its `Residents` keep the last completed step. The rooms alone keep the home and date. When `WorldHost.ResidentChanged` fires, ask the Saver to save.
+Rules only (#92, `docs/sandbox/ticket-crumb.md`). Give the Host the whole `SavedWorld`. Its `Residents` keep the last completed step. The rooms alone keep the home and date. `WorldSession` collects `WorldHost.ResidentChanged` requests and saves them together on the first step when all fights have ended and the Saver is free.
 
 Every PC has `WorldGuest.Residents`, even before the ground arrives. Use one `ResidentListener` per listener. Call `Listen` with the Residents' values, listener body and World clock time even when muted. Lean the flame along the returned direction, play the knock at its gain if audible and show `help.knock` on `First`. A stopped figure is the object at its feet. Draw nobody for a pending return or restoration.
 
@@ -229,6 +229,10 @@ Use `WorldGuest.WakeAim(body)` for the cell to point at and `help.wake_thread`. 
 Draw the walking baker at `ResidentState.FeetAt(now)`, the middle of the feet in Blocks at Host time. Hide a fallen baker. On `WorldGuest.BakerWaits`, show `resident.waits` and `resident.waits.do`. Use `crumb.no_room` here. A late join gets the position and step without the arrival lines.
 
 At the lamp the Host chooses a free room, nobody need have read its card. The card of that room says `WaitingResident`. On `WorldGuest.BakerMovedIn`, show `resident.moved_in`; a late join gets no line. The home and its day are in `SavedWorld.Rooms` alone.
+
+On `WorldGuest.BakerFell`, show `resident.fell`. On `BakerSentHome`, show the trip home even if the feet stayed put. Both are events for those present. After a fall the Host uses the World day to return the baker at the next Bright. A boss sends them home at once and keeps them there through the fight. The room and move-in date stay theirs even if only the lamp is safe.
+
+Use `WorldHost.ResidentBusy` to say whether any customer still has the shop open. On `ResidentUnavailable`, end conversations and shopping with that Resident.
 
 ### Light in the World
 
@@ -371,12 +375,12 @@ The rules of [falling](docs/sandbox/modes-and-together.md#2-falling) in `Lantern
 
 ### The thread on Blocks
 
-Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.md`, Which Block it takes). The game does not use it yet: the swing, the messages and the look are still to be written. Hooks, friends and Boss Parts are as above.
+Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.md`, Which Block it takes). The World rules and messages are there. Wiring them into Unity is still ahead (S2).
 
-- On the owner's PC ask `ThreadAim.Choose` in every picture, and give it what is chosen or tied now so that the choice does not flicker. It gives a hold (cell, side, the point to hang from, a score) or why none. Its numbers are `ThreadTuning`; a test holds them to `Tether.asset` and the sheet.
-- Against a hook or lamp post, compare the two scores with `ThreadAim.HookWins`. A friend the player points at beats both, which is the caller's to see to.
-- The Host answers a `ThreadRequest` with `ThreadHost.Decide`, for its own player too.
-- A tied thread is known by cell and side. When that cell changes, ask `ThreadAim.Holds` and let go on null.
+- Keep one `ThreadHand` for the local player, including the Host's. Before each movement step (50 a second), call `Step` with the buttons, body and friends as seen here. `AimX` and `AimY` are a direction from the player. Set `Pointed` for mouse or right stick. `Controlled` means another move has control, never the swing itself.
+- Show `Aimed` before a press and `Refusal` at `RefusedAt` on `Refused`. The hand calls `WorldGuest` itself. It uses `ThreadAim` for Blocks and the hook preference. `WorldHost` asks `ThreadHost.Decide` for every Block hold.
+- On `TookHold`, swing only if `Swings`, using `Length` and the point (`X`, `Y`). For a friend feed that point through the existing moving tie point. A Ghost gives no swing. Draw other players' threads from `WorldGuest.Threads`.
+- On an ending, `Swung` says whether movement had the thread's control. Keep the speed on release or loss, use the existing jump and dash exits, and call `Drop` on takeover or teleport. A wall across a tied thread leaves it tied. Losing the anchor releases it without a tap.
 - `CellCast.First` is what a circle meets on its way through the cells: the thread's clear view, and the way of a shot.
 
 ### The Reel

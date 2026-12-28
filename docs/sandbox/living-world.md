@@ -86,7 +86,7 @@ A Biome never changes movement: silt slows and ice slides because of the Block y
 | 5 or more | No ordinary Mobs appear |
 | Never stops | World Events, bosses, a Dinner bell, a Loud potion's doubling |
 
-It goes by rooms, not by the Block window, and counts on top of any Biome.
+It goes by rooms, not by the Block window, and counts on top of any land.
 
 ### A place of remembrance (step 5)
 
@@ -100,7 +100,7 @@ We left gravestones out so that nobody's Base fills with them. So:
 
 ### Any Biome, anywhere (with each Biome)
 
-Put down enough of its Blocks (section 1) in any layer and it **is** that Biome: its music, Mobs, fish and weather. It gives **no** chests, ore, boss place or find that is made with the World. A boss that needs a Biome accepts a made one if its place also has 40 × 20 open.
+*(Using the current lands in [lands.md](lands.md#which-land-a-place-is).)* Put down enough of its Blocks in any layer and it **is** that land: its music, Mobs, fish and weather. It gives **no** chests, ore, boss place or find that is made with the World. A boss that needs a land accepts a made one if its place also has 40 × 20 open.
 
 ## 3. Spreading and cleaning
 
@@ -111,7 +111,7 @@ At the Turning Point, two slanting bands turn at once: one **Hurry**, one of the
 | Thing | Rule |
 |---|---|
 | Width | World width ÷ 50, so 40 in a Small World |
-| Shape | From the surface to the bottom of the Deep Halls, moving 1 Spot outwards for every 2 down |
+| Shape | From the surface to the bottom of the Caverns, moving 1 Spot outwards for every 2 down |
 | Where it starts | 250 to 450 columns from the start (Small; larger Worlds in proportion), from the seed |
 | Leaves alone | **Every Block a player placed**, inside or outside a Base; Spots within 12 of a lit lamp; rooms of a Base; boss places |
 | Warning | The sky shows two slanting lights for 60 seconds, and the map draws where they will fall |
@@ -150,23 +150,23 @@ Never back walls, never furniture, never a placed Block. **Water is no Block:** 
 | **Clearing chalk** (thrown) | Cleans a 5 × 5 patch. Bought by the handful | 6 |
 | **Hand bellows** (held) | A puff 12 long, 3 wide, that cleans, or with another bottle turns ground Hush, Crumble or Hurry. Uses bottles | 6 |
 | **Bottles** | One holds 10 puffs. *Clearing bottle* (step 6), *sick bottle* with your World's own evil (6), *Hurry bottle* (7): [recipes](crafting-and-home.md#6-everything-else-you-can-make), later also from Bellow. Sick ground made on purpose is never within 12 of a lit lamp or in anybody's Base | 6, 7 |
-| **Wind organ** (after the Keeper) | A jet 30 long, 9 wide, that reshapes **Biomes**: with a Biome's cartridge it turns stone, soil and their kin into that Biome's Blocks. Never a placed room, boss place or ore. It is made at the Clock Bench from the hand bellows and the Keeper's steel. **A cartridge:** an empty one, filled with 40 Blocks of the Biome from your bag; it lasts for 20 jets | 8 |
+| **Wind organ** (after the Keeper) | A jet 30 long, 9 wide, that reshapes **lands**: with a land's cartridge it turns stone, soil and their kin into that land's Blocks. Never a placed room, boss place or ore. It is made at the Clock Bench from the hand bellows and the Keeper's steel. **A cartridge:** an empty one, filled with 40 Blocks of the land from your bag; it lasts for 20 jets | 8 |
 
 **Tests:** a sick Spot beside healthy stone and a lamp 12 away: never turns. A 3-wide gap: never crosses. With the chance set to 1 in 1, one tick turns exactly one Spot for each sick Spot that has one in reach.
 
-## 4. The World's two halves (steps 3 and 6, with each Biome)
+## 4. The World's two halves (steps 3 and 6, with each land)
 
-The seed picks which side of the start is the **cold half**. The other is the **green half**.
+The seed picks which side of the start is the **cold half**. The other is the **green half** (exact Small World bands: [places-step-3.md](places-step-3.md#1-where-the-walk-begins--3a-3b-3c)).
 
 | Cold half | Green half | Both or the middle |
 |---|---|---|
-| Frost Yard | Wild Glasshouse | Wave's Foot, one at each edge |
-| Locked Library, near that edge | Salt Flats, beyond the Glasshouse | Lamp Streets and Sunk Streets, middle |
-| Cisterns, mostly | Star Machine, deep under the Glasshouse | Wheelhouse, Heartworks, Deep Halls |
-| Bank Vault, Dark Square | Hanging Rain, Moth Loft | Windy Roofs, the Low Fires and Foundry, all the way across |
-| The Library's boss | Living roots and Glasshouse bosses | Great Pipe, Lamplighter's Rooms, everything else |
+| Whitewood | Big Green | Two Shores (Long Shore and Short Shore), one at each edge |
+| Locked Library, near that edge | Singing Dunes, between Meadow and Big Green | Long Meadow and Sunk City, middle |
+| Cisterns, mostly | Toad Court (Star Machine), deep under Big Green | Wheelhouse, Heartworks, Caverns |
+| Bank Vault, Dark Square | Hanging Rain, Moth Loft | High Islands and Low Fires, all the way across |
+| The Library's boss | Big Green bosses | Great Pipe, Lamplighter's Rooms, everything else |
 
-**Test on any full World:** every Biome in the first two columns has its whole region on its own side of the start.
+**Test on any full World:** every land in the first two columns has its whole region on its own side of the start.
 
 ## 5. Weather and the sky
 
@@ -189,24 +189,24 @@ Never pushes indoors (a back wall behind you) or below ground. The number: step 
 | Weather | Wind | Push |
 |---|---|---|
 | Gale | 25 to 40 | strength ÷ 16: 1.6 to 2.5 |
-| Blizzard, in the Frost Yard | at least 30, blowing the way it already blows | 1.9 to 2.5 |
-| Salt storm, in the Salt Flats | 25 to 40 | strength ÷ 8: 3.1 to 5. You run 9, so you can always come home against it |
+| Blizzard, in the Whitewood | at least 30, blowing the way it already blows | 1.9 to 2.5 |
+| Sandstorm (old Salt storm), in the Singing Dunes | 25 to 40 | strength ÷ 8: 3.1 to 5. You run 9, so you can always come home against it |
 
-- **On a thread** it does not push you. Instead, your swing's top speed grows by the push while you swing with the wind, and nothing is lost against it. Let go, and the ordinary push carries you: in a flight of 1 second you come 3 to 5 Blocks further in a Gale, up to 10 in a Salt storm.
-- **Before step 7** a Blizzard and a Salt storm have everything but the push.
+- **On a thread** it does not push you. Instead, your swing's top speed grows by the push while you swing with the wind, and nothing is lost against it. Let go, and the ordinary push carries you: in a flight of 1 second you come 3 to 5 Blocks further in a Gale, up to 10 in a Sandstorm.
+- **Before step 7** a Blizzard and a Sandstorm have everything but the push.
 - **A held thread, a wall you hold and ground under you** always win against it.
 
 ### The rest
 
-A day is one round of the clock, 24 minutes. Weather is the Host's, the same for all; what you see of it follows your Biome.
+A day is one round of the clock, 24 minutes. Weather is the Host's, the same for all; what you see of it follows your land.
 
 | Weather | When | How long | Changes | Seen before it hurts | Step |
 |---|---|---|---|---|---|
 | **Spray** (rain) | 1 day in 4 | 4 to 8 min | Lampcaps grow twice as fast, better fishing, **Puddle Jack** appears | Darkening sky, first drops 30 s ahead. It does not hurt | 3 (Puddle Jack 6) |
-| **Blizzard** | Spray, seen from the Frost Yard | as the Spray | [You see 8 Blocks](#how-far-you-see-in-a-storm), the wind there is at least 30, twice the Frost Porters | Howl and white edge, 30 s | 6 |
+| **Blizzard** | Spray, seen from the Whitewood | as the Spray | [You see 8 Blocks](#how-far-you-see-in-a-storm), the wind there is at least 30, twice the Frost Porters | Howl and white edge, 30 s | 6 |
 | **Thunderstorm** | A Spray while the wind is 25 or more. 1 Spray in 4 raises it to 30 | as the Spray | Dark sky, lightning, Residents and pets **go indoors** (they still sell at the door) | See below | 6 |
-| **Salt storm** | Wind 25 or more, the Salt Flats, the Bright | until the wind drops | [You see 7 Blocks](#how-far-you-see-in-a-storm), twice the push of a Gale, **Grit Whirl** appears | A white wall on the horizon, 20 s | 6 |
-| **Soot fog** | 1 day in 8, never with a Spray or a Gale | 5 to 8 min | Roofline and Under-streets, outdoors and in caves open to the sky. [You see 8 Blocks](#how-far-you-see-in-a-storm). **Every lit lamp makes a clear hole 8 Blocks round it.** Twice the Moth Lamps | The lamps get a grey ring, and far roofs vanish, 30 s | 6 |
+| **Sandstorm** | Wind 25 or more, the Singing Dunes, the Bright | until the wind drops | [You see 7 Blocks](#how-far-you-see-in-a-storm), twice the push of a Gale, **Grit Whirl** appears | A white wall on the horizon, 20 s | 6 |
+| **Soot fog** | 1 day in 8, never with a Spray or a Gale | 5 to 8 min | Sunk City (and open caves beneath the Meadow). [You see 8 Blocks](#how-far-you-see-in-a-storm). **Every lit lamp makes a clear hole 8 Blocks round it.** Twice the Moth Lamps | The lamps get a grey ring, and far roofs vanish, 30 s | 6 |
 | **Night of falling lights** | 1 Dim in 12 | 5 min | Small lights fall outdoors and can be picked up ([four uses](filling-gaps.md#what-falls-from-the-sky-rows-22-and-81-step-6)); rare small animals | A rising whistle and a white ring where each lands, 1.5 s | 6 |
 
 **Lightning:** every 6 to 14 seconds, near one player outdoors, on the highest solid Spot of a column within 20. **1.2 seconds before:** a crackle, your flame leans, and a violet ring and thin line mark the Spot. It takes a quarter of full health within 1.5, never the last of it, breaks nothing and never falls in a Base. A **lamp post** takes every strike within 12: a lightning rod you can build. A falling light takes a tenth, on the same terms.
@@ -219,7 +219,7 @@ By the Game Designer, 2026-12-24, first guesses. **The number is the distance fr
 |---|---|---|---|
 | Blizzard | 6 | **8** | 4.5 Blocks |
 | Soot fog | 6 | **8** | 4.5 Blocks |
-| Salt storm | 5 | **7** | 5.5 Blocks |
+| Sandstorm | 5 | **7** | 5.5 Blocks |
 
 **Drawn above the fog, in all three and up to the edge of the screen:**
 
@@ -242,18 +242,18 @@ By the Game Designer, 2026-12-24, first guesses. **The number is the distance fr
 | On the list | Ours | Seen first by | Where | Step |
 |---|---|---|---|---|
 | Dart | **Pin organ** | Holes in the wall, a red key | Any cellar | 3 |
-| Boulder | **Hour weight** | Its chain | Deep Halls | 3 |
+| Boulder | **Hour weight** | Its chain | Caverns | 3 |
 | Geyser | **Steam valve** | A brass nozzle, wisps | Wheelhouse | 3 |
 | Trigger | **Trip thread**, **Spring plate** | The thread; raised brass | Anywhere | 3 |
-| Explosives | **Popper mine** | A fuse sticking out | Deep Halls; from step 8 on also the Foundry | 3 |
+| Explosives | **Popper mine** | A fuse sticking out | Caverns; from step 8 on also the Low Fires | 3 |
 | Bouncing boulder | **Rubber drum** | Stripes, it wobbles | Heartworks | 8 |
-| Life boulder | **Paste flame**: looks like a spare flame, rolls | It does not flicker | Deep Halls | 5 |
-| Upside boulder | **Balloon weight**: falls **up** | A taut rope to the floor | Star Machine | 8 |
+| Life boulder | **Paste flame**: looks like a spare flame, rolls | It does not flicker | Caverns | 5 |
+| Upside boulder | **Balloon weight**: falls **up** | A taut rope to the floor | Toad Court (Star Machine) | 8 |
 | Rainbow boulder | **Paint drum**: leaves colours that hurt for 3 s | Drips | Sunk Ballroom | 5 |
 | Magma boulder | **Coal drum**: leaves a burning trail | Glow and smoke | Low Fires | 8 |
 | Dung boulder | **Glue pot**: slows, barely hurts | A sticky ring under it | Candle Works | 5 |
-| Rolling cactus | **Bramble wheel** | Thorns shiver | Wild Glasshouse | 7 |
-| Gas | **Soot bellows** | Black dust at its mouth | Under-streets | 5 |
+| Rolling cactus | **Bramble wheel** | Thorns shiver | Big Green | 7 |
+| Gas | **Soot bellows** | Black dust at its mouth | Sunk City | 5 |
 | TNT barrel | **Oil barrel**: a hit or a spark sets it off, 3 s | The label flame | Wheelhouse | 5 |
 | Cracked brick | **Cracked shelf**: breaks under you after 0.5 s | The crack, falling dust | Locked Library | 6 |
 | Rigged chest | **Ticking chest**: 1 s of ticking after the lid; step away | A thin red thread at the hinge. A friend can hold it shut with the Tether | Any, 1 chest in 30 | 5 |
@@ -338,7 +338,7 @@ You start in the Low Fires.
 The sky is the last place you reach.
 
 **One Roof**
-You start on one small roof in the High Spray with a lamp, a tree and a box.
+You start on one small roof in the High Islands sky layer with a lamp, a tree and a box.
 Everything else is far below or must be grown and fished.
 
 **Midnight Sharp** (joins them all)
@@ -351,7 +351,7 @@ Each is words found on a plaque in some World. Once found, it is in the list and
 
 | # | Name | The one change |
 |---|---|---|
-| 1 | High Water | sea level up to the Roofline |
+| 1 | High Water | sea level up to the surface |
 | 2 | Long Night | the clock stays in the Dim |
 | 3 | Loose Ceilings | chamber ceilings are rubble |
 | 4 | Raining Upwards | everywhere you jump half as high again and fall at 8 at most ([numbers](world.md#hanging-rain-in-numbers)) |
@@ -367,7 +367,7 @@ Each is words found on a plaque in some World. Once found, it is in the list and
 | 14 | Only Roofs | rock between chambers is air |
 | 15 | Wet Cellars | every chamber floor holds water 3 deep |
 | 16 | Dry City | no water pools |
-| 17 | Brass Cellars | pools below the Under-streets are molten brass |
+| 17 | Brass Cellars | pools below the Sunk City are molten brass |
 | 18 | Rich Seams | ore veins × 2 |
 | 19 | No Shears | Wick Snippers never appear |
 | 20 | Full Pockets | chests × 2 |
@@ -397,6 +397,6 @@ Each is words found on a plaque in some World. Once found, it is in the list and
 ## What I doubt
 
 - **13, 14, One Roof and 38** are not small: each needs its own start and its own checks.
-- Block counts are untried: a made Biome may be too cheap, a natural one may not reach its number.
+- Block counts are untried: a made land may be too cheap, a natural one may not reach its number.
 - Creeping over a Large World may cost the Host too much; it may have to creep only in chunks seen.
 - Puddle Jack, Grit Whirl and All Hands are only names here.

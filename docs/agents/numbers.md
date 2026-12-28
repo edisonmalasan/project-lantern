@@ -1,6 +1,6 @@
 # Numbers given out: Items, Mobs, Objects, messages and versions
 
-Split out from [STATE.md](../STATE.md) and checked directly against the C# code on **2026-12-28, 09:02** across `origin/next-playtest` (`19b8a2c1`), `origin/feat/friend-digs` (`73a009e5`), `origin/feat/world-cues` (`55fa9a94`), and `origin/feat/unity-world` (`1127a53a`). U2–U8, U4b (`feat/plain-looks`), and `feat/shell-fixes` add no new enum or message numbers. **Where a sheet and code differ, code wins.** Never change an existing saved or sent number; add new ones at the end.
+Split out from [STATE.md](../STATE.md) and checked directly against the C# code on **2026-12-28, 12:00** across `origin/next-playtest` (`d7a6d5a7`), `origin/feat/crumb-return` (`eb22d47d`), `origin/feat/shop-take-back` (`0f44c897`), `origin/feat/nobody-furnish` (`8a2da6c1`), `origin/feat/orchard-spread` (`4bb74a64`), and `origin/feat/unity-world` (`cd558e8a`). U2–U8, U4b, `feat/shell-fixes`, `feat/shop-take-back`, `feat/nobody-furnish` and `feat/orchard-spread` add no new `MessageKind` or `Messages.Version` numbers. **Where a sheet and code differ, code wins.** Never change an existing saved or sent number; add new ones at the end.
 
 ## Next free numbers (take from here; ask the Producer before claiming)
 
@@ -9,14 +9,14 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `ItemKind` | `Item.cs` | 148 (`ColdIronBar`) | 137–138 (2J res.), 146 (`The Other Boot`, 2S res.) | **149** |
 | `MobKind` | `Mob.cs` | 44 (`FourHump`) | — | **45** |
 | `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | — | **41** |
-| Request (`MessageKind`) | `Messages.cs` | 200 (`CrossLine`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; **201** (`SwingHand` in code on `feat/friend-digs` `73a009e5`, `feat/world-cues` `55fa9a94` & `feat/unity-world` `1127a53a`) | **202** |
-| Host message (`MessageKind`) | `Messages.cs` | **148** (`MobHit`, merged `f309c523`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S); **149** (`FriendHand`, `feat/friend-digs`+); **150** (`WorldCue`, in code on `feat/world-cues` `55fa9a94` & `feat/unity-world` `1127a53a`) | **151** |
+| Request (`MessageKind`) | `Messages.cs` | 201 (`SwingHand`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome` | **202** |
+| Host message (`MessageKind`) | `Messages.cs` | **150** (`WorldCue`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S) | **151** |
 | `Refusal` | `Refusal.cs` | 26 (`NotForSale`) | — | **27** |
 | `MobAct` | `MobsThere.cs` | 25 (`Along`) | 26–27 (reserved for Postman 2T) | **28** |
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | — | **10** |
-| `HurtOf` | `Life.cs` | 6 (`Trap`) | — | **7** |
-| `Messages.Version` | `Messages.cs` | **53** (`merge/gulp-gate` merged) | **54** (`feat/friend-digs` `73a009e5`), **55** (`feat/world-cues` `55fa9a94` & `feat/unity-world` `1127a53a`), **56** (reserved for `feat/crumb-return`, `#92` sent-home flag in `Resident`, no new message) | **57** |
+| `HurtOf` | `Life.cs` | 6 (`Trap`) | 7 (`Cactus`, #81) | **8** |
+| `Messages.Version` | `Messages.cs` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident`) | 57 (`feat/cactus-pricks`, #81), 58 (#93 slice 6) | **59** |
 | `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | — | **16** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
@@ -25,7 +25,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 
 | Format | Current (`next-playtest`) | Open branches / history |
 |---|---|---|
-| `Messages.Version` | **53** (`merge/gulp-gate` merged) | Merge order: **54** `feat/friend-digs` (U10) → **55** `feat/world-cues` (S5 `#41`, in code) → **56** `feat/crumb-return` (`#92`, reserved, sent-home flag in `Resident` update, no new message). Bump by 1 on every merge that changes a message |
+| `Messages.Version` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident` 136) | 57 `feat/cactus-pricks` (#81), 58 Fetch and Sit (#93 slice 6). Bump by 1 on every merge that changes a message |
 | `SaveFile.Version` (World & character) | **15** (`TrapVersion`) | 9 face, 10 rooms, 11 Crumb (`ResidentVersion`), 12 personal chests (`PersonalVersion`), 13 paint (`PaintVersion`), 14 shop (`ShopVersion`), 15 traps (`TrapVersion`) |
 | `PackedChunk.Version` | **2** | 1 base 6-row Chunk, 2 adds Block & wall paint, **3** reserved for liquids |
 | `Saves.KnownKinds` | **5** | Shared across all new kinds since the last game with players (`WithHammers = 5` in `SaveFile.cs`) |
@@ -92,7 +92,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | 61 | Merged | `ReturnLetter` (61, 2T slice 2) |
 | 62–63 | Reserved (not in code) | 62 Postman (2T slice 3+), 63 `Sit` (2L slice 6) |
 | 200 | Merged | `CrossLine` (200, 3C.2) |
-| 201 | On `feat/friend-digs`+ | `SwingHand` (201, U10; in code on `73a009e5`, `55fa9a94`, `1127a53a`) |
+| 201 | Merged | `SwingHand` (201, U10) |
 
 **Messages from the Host (64–199):**
 
@@ -107,8 +107,8 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | 142 | Merged | `LetterTurned` (142, 2T slice 2) |
 | 143–145 | Reserved (not in code) | 143–144 Postman (2T slice 3+), 145 `Boot` (2S) |
 | 146–148 | Merged | `Trap` (146, 3C.2), `Left` (147, 3S.2 slice 1), `MobHit` (148, `#69` merged `f309c523`) |
-| 149 | On `feat/friend-digs`+ | `FriendHand` (149, U10; in code on `73a009e5`, `55fa9a94`, `1127a53a`) |
-| 150 | On `feat/world-cues`+ | `WorldCue` (150, S5 `#41`; in code on `55fa9a94` & `1127a53a`) |
+| 149 | Merged | `FriendHand` (149, U10) |
+| 150 | Merged | `WorldCue` (150, S5 `#41`) |
 
 ## `Refusal`, `ThreadTo`, `HurtOf`, `SpiritMove`
 
@@ -116,5 +116,6 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 |---|---|---|---|
 | `Refusal` (`Refusal.cs`) | 0–26 | Merged | `None` (0)..`WallThere` (21), `NoLight` (22), `ShopShut` (23), `TooFewCoins` (24), `SoldOut` (25), `NotForSale` (26) |
 | `ThreadTo` (`ThreadEnd.cs`) | 0–9 | Merged | `Nothing` (0), `Block`, `Object`, `Player`, `Mob`, `Lamp`, `BossPart`, `LooseEnd` (7), `CamelHead` (8), `Helper` (9) |
-| `HurtOf` (`Life.cs`) | 1–6 | Merged | `Mob` (1), `Boss` (2), `Bee` (3), `Host` (4), `Ball` (5), `Trap` (6) |
+| `HurtOf` (`Life.cs`) | 1–6 | Merged | `Mob` (1), `Boss` (2), `Bee` (3), `Host` (4), `Ball` (5), `Trap` (6); **7** `Cactus` reserved for `feat/cactus-pricks` (#81) |
 | `SpiritMove` (`SpiritMotion.cs`) | 14 + 6 planned | Ready in data | Keep the 14 existing numbers unchanged; the 6 dig-and-place moves sit in `mask-motion-next.json` (`dbcf2185`), added to C# after `Hurt` and before `Gap` |
+| `NobodyPart` (`NobodyAttacks.cs`, inside his Boss Parts only) | 1–14 | 1–2 merged, 3–14 for `feat/nobody-furnish` (`#93` slice 5) | `Door` (1), `Set` (2); light, table, chair: glowing 3–5, counted 6–8, tipped 9–11, tipped with the turn 12–14. **15** and up for slice 6 |

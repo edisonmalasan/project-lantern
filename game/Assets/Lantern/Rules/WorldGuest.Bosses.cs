@@ -82,6 +82,10 @@ namespace Lantern.Rules
                 case MessageKind.Boss:
                 {
                     BossState state = Messages.ReadAll(reader, Messages.ReadBoss);
+                    // The wake is told before any sent-home marks, even if the baker stays on the same Spot.
+                    if (state.Phase == BossPhase.Fighting
+                        && (!bosses.TryGetValue(state.Boss, out BossState previous) || previous.Phase != BossPhase.Fighting))
+                        sentHome.Clear();
                     bosses[state.Boss] = state;
                     if (state.Phase != BossPhase.Fighting)
                         bossParts.Remove(state.Boss);

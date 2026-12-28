@@ -97,7 +97,7 @@ Only the start moves. The World is not turned over: layers, places, ores and bos
 |---|---|
 | You start | in the **Start Cellar**, 120 × 30, in the Low Fires, under column 1000 |
 | In the cellar | a lit lamp, 24 tree Spots, 6 Scrap heaps, 4 glowbuds, 24 brass, and Crumb knocking below |
-| Mobs | within 80 of the start lamp only those of the Lamp Streets |
+| Mobs | within 80 of the start lamp only those of the Long Meadow |
 | The way up | the **Long Stair**, 4 wide, a platform every third row, from the cellar to the street. No pick needed |
 | Why | a Scrap pick opens nothing hard, so the way cannot be left to digging |
 | Order of the game | unchanged. The sky is last because it was always last, and now also furthest |
@@ -107,7 +107,7 @@ Only the start moves. The World is not turned over: layers, places, ores and bos
 
 | What | Number |
 |---|---|
-| The roof | 16 wide, 3 thick, in the High Spray west of the Great Clock, in 40 × 20 of free air |
+| The roof | 16 wide, 3 thick, in the High Islands sky layer west of the Great Clock, in 40 × 20 of free air |
 | On it | a lit lamp, 8 Spots of soil with one grown tree, a rain tank of 40 water (30 are enough to fish), the box |
 | In the box | 5 tree seeds, 20 platforms, 3 lamps, 10 bait |
 | Never run out | a felled tree gives 1 or 2 seeds |
@@ -165,10 +165,10 @@ The old sheet said "ground line at y = top − 8". **The street stays where it i
 |---|---|
 | The street | becomes a gallery 24 high, y 450 to 473, with everything on it |
 | Above it | step 29 fills stone from y 474 to 591. The new ground is at y 592, with 8 rows of sky |
-| High places | Brass Contrary's roofs, the Great Clock, the towers, Drifting Roofs: hollows in the rock, at their own places |
-| Shafts | 5 wide, a platform every third row: one under each tower, one to Brass Contrary (the Windy Roofs' slate lines its hollow), the lift's to the Great Clock, one to the new ground 100 columns from the start |
+| High places | Brass Contrary's roofs, the Great Clock, the towers, High Islands: hollows in the rock, at their own places |
+| Shafts | 5 wide, a platform every third row: one under each tower, one to Brass Contrary (the High Islands' slate lines its hollow), the lift's to the Great Clock, one to the new ground 100 columns from the start |
 | Weather | the gallery is indoors. Rain, wind and falling lights happen on the new ground only |
-| Spare flame 13 | in the Windy Roofs' hollow |
+| Spare flame 13 | in the High Islands' hollow |
 | Checks | C10, C11 stay (the street is the same). **C39** stays, through the shaft. **C51** new: between y 474 and 591 there is no air outside places and shafts |
 
 **This replaces** what [places, part two](places-two.md#5-the-five-seed-pairs) said about hollows with their tops at the ground.
@@ -210,7 +210,7 @@ Secret seed 12. The second tower stands as far from the east edge as the first f
 
 | What | Number |
 |---|---|
-| Surface | columns 1720 to 1859 are Locked Library; the Wild Glasshouse keeps 1600 to 1719 |
+| Surface | columns 1720 to 1859 are Locked Library; the Big Green keeps 1600 to 1719 |
 | Inside | the same as the first, **without** the Reading room and the front steps: Overdue and House Rules are met once, at the first |
 | Front door | street level, on its west side, towards the start |
 | Before Overdue | its own return slot with four ordinary chests behind it, as in the first (C42 for both) |
@@ -244,7 +244,7 @@ Secret seed 12. The second tower stands as far from the east edge as the first f
 | Thing | Number |
 |---|---|
 | The spot | 21 × 13, flat at the street, a lit lamp, a box |
-| Its Biome | the 81 columns round it are laid as **Lamp Streets**, also in the Frost Yard or the Salt Flats |
+| Its land | the 81 columns round it are laid as **Long Meadow**, also in the Whitewood or the Singing Dunes |
 | Within 40 columns, without digging | 24 tree Spots, 6 Scrap heaps, 4 glowbuds |
 | Within 60 | 24 brass |
 | Entrance to below | 15 to 40 columns away |
@@ -267,13 +267,13 @@ The maker tries 20 attempts. Then it says:
 
 ## 4. Statues (step 7a)
 
-The maker sets **44 in a Small World**, in its **step 27** (after the small Biomes and traps). What each gives: [machines](machines-and-building.md#statues-step-7). They do nothing until wired, so they are safe to find.
+The maker sets **44 in a Small World**, in its **step 27** (after the small lands and traps). What each gives: [machines](machines-and-building.md#statues-step-7). They do nothing until wired, so they are safe to find.
 
 | Statue | How many | Where | Which |
 |---|---|---|---|
-| **Nest** | 12 | houses, cellars, small Biomes, near where that animal lives | 12 different animals, chosen by the seed |
-| **Mob** | 16 | chambers of the Mob's own Biome and depth | 16 different ordinary Mobs, at least one of each Biome that has one |
-| **Heart** | 8 | 4 in the Under-streets, 4 in the Deep Halls | – |
+| **Nest** | 12 | houses, cellars, small lands, near where that animal lives | 12 different animals, chosen by the seed |
+| **Mob** | 16 | chambers of the Mob's own land and depth | 16 different ordinary Mobs, at least one of each land that has one |
+| **Heart** | 8 | 4 in the Sunk City and upper caves, 4 in the Caverns | – |
 | **Light** | 8 | the same | – |
 
 - Its [whole size](filling-gaps.md#how-large-everything-is) free (Heart and Light 1 × 2, Mob statues 2 × 2), on solid floor, **30 or more apart,** none within 40 of the start, none in a reserved rectangle.
@@ -304,7 +304,7 @@ Read in `feat/world-maker` at `b3704c2`. It makes the first World; all of this i
 - **No Sky** adds 118 rows of rock. It may make a World that is slow to make and to walk.
 - **Hungry Dark:** 3 minutes of Light may be too tight for the first evening, or nothing once everybody carries lamps.
 - **Iron Hour** leaves health alone, so it may feel hard but not different. The pairs are what is different, and those come only in the last third.
-- **Far Homes** lays four strips of Lamp Streets into other Biomes. It will look patched unless the edges are drawn well.
+- **Far Homes** lays four strips of Long Meadow into other lands. It will look patched unless the edges are drawn well.
 - The rectangles are checked; **no seed's World has been made or walked.**
 
 ## For others

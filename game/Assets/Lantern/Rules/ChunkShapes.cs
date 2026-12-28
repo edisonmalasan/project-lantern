@@ -63,6 +63,9 @@ namespace Lantern.Rules
         private static float Turns((float X, float Y) a, (float X, float Y) b, (float X, float Y) c) =>
             (b.X - a.X) * (c.Y - a.Y) - (b.Y - a.Y) * (c.X - a.X);
 
+        internal LookShape WithColour(uint colour) =>
+            new LookShape(Corners, colour, Glows, x0, y0, x1, y1, x2, y2, x3, y3);
+
         // Moved by so much, after its height is stretched from the ground line 0.
         internal LookShape Moved(float across, float up, float stretch = 1) => new LookShape(Corners, Colour, Glows,
             x0 + across, y0 * stretch + up, x1 + across, y1 * stretch + up, x2 + across, y2 * stretch + up,

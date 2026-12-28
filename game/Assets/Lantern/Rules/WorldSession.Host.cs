@@ -9,6 +9,7 @@ namespace Lantern.Rules
         private readonly HashSet<int> connected = new HashSet<int>();
         private int me;
         private bool isNew;
+        private bool residentSaveDue;
 
         /// <summary>Hosts a saved World. player: the Host's own number, of which no connection has the same.</summary>
         public void Open(Guid world, Guid character, int player)
@@ -90,6 +91,7 @@ namespace Lantern.Rules
             StartsAt = start;
             Host.CameIn += Arrived;
             saver = new Saver(saves, Character, Saved);
+            Host.ResidentChanged += ResidentChanged;
             State = WorldSessionState.Playing;
             Ask();
         }
@@ -102,14 +104,20 @@ namespace Lantern.Rules
             Ask();
         }
 
+        // A boss can wake later in this same step. Decide after Tick, when the Saver can take the snapshot.
+        private void ResidentChanged() => residentSaveDue = true;
+
         private void StepHost(double passed)
         {
             // Beds are not wired: nobody lies in one.
             Saved.Clock.Passes(passed);
             Host.Tick(now);
             CountPlay(passed);
-            if (now >= nextSave && !Host.IsAnyFight)
+            if ((now >= nextSave || residentSaveDue) && !IsSaving && !Host.IsAnyFight)
+            {
+                residentSaveDue = false;
                 Ask();
+            }
         }
 
         private bool LeaveAsHost(bool anyway)

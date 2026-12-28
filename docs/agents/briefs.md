@@ -1,81 +1,77 @@
 # Briefs: ready to send in queue order
 
-Kept by the **Assistant Producer** with [roster.md](roster.md). Finished/merged briefs and in-work `feat/crumb-return` (`#92` `2G-5`) are removed. Full briefs for the **top four ranked free-role jobs** sit first (step 2 & 3 only, decision 76: no step-4 tickets), followed by extra-worker briefs `b` & `c` and Marketing's blocked brief `m`. Every brief stands alone, is at most 25 lines, and states whether it needs a second helper (memory is ~1.1 GB free).
+Kept by the **Assistant Producer** with [roster.md](roster.md). Holds the next two ready Step-2/3 jobs for each working or returning role that has real unblocked work (Game Designer, Level Designer and Writer Designer have **nothing unblocked** for steps 2–3 right now; Marketing's paused brief `m` stays at the end). Every brief stands alone, is at most 25 lines, uses **0 extra helpers**, and follows the Producer's rule: **report to the Producer only**.
 
-## 1. Item Programmer: `#94` slice 3, Crumb's shop swap
+## 1a. Gameplay Programmer (Next 1): `#94` slice 5, live Crumb shop seam
 
-- **Priority:** Rank 1 — unblocked now (`codex`), moves `#94` toward closing a whole step-2 ticket (~25 min). **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `feat/shop-swap` from `origin/next-playtest` (`merge/shop-counter` slices 1–2 are merged there at `19b8a2c1`).
-- **Sources:** [ticket-shop.md](../sandbox/ticket-shop.md) (§4 "The swap", §7 "Who decides", "Slice 3: the swap"), [later-slices.md](later-slices.md), [numbers.md](numbers.md).
-- **Build:** tests first, then implement the Swap action of `Shop` (3 of one non-boss, non-Quest `ItemGroup.Material` from one bag slot → 1 of another same-or-lower-stage material in `SavedCharacter.Known`; take 3 first so a full bag fits; no coins or "Just sold" row; cover Host's own player and Guest). Also apply **both slice-3 notes in `later-slices.md`**: (1) a sale asks again who stands there (today only opening does), and (2) reuse `Bag.Holds`, do not write it a second time. Add planted mistakes to the shop list.
-- **Numbers:** reuse merged shop message numbers (`Shop = 57`, `Counter = 135`, `Messages.Version` 53, World file 15, `KnownKinds` 5); if any new message, refusal or version number is needed, **ask the Producer** (next free `Messages.Version` is **57**).
-- **Do not do:** no Take back / 60 s close timers (slice 4), no live Crumb seam (slice 5), no dish of the day (slice 6, step 4), no Unity/screen code.
-- **Reviewed by:** Lead Programmer or Gameplay Programmer (while QA Tester is blocked).
-- **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit, run id and open items to Producer and Assistant Producer, then end your turn.
+- **Priority:** Gameplay Next 1 — **closes whole ticket `#94`** (~25 min). Starts once `feat/shop-take-back` (`0f44c897`, slices 3+4) merges into `next-playtest`. **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** `feat/shop-live-crumb` from `origin/next-playtest` (after `feat/shop-take-back` merges).
+- **Sources:** [ticket-shop.md](../sandbox/ticket-shop.md) (§7 "Who decides", "Slice 5: live Crumb"), [night-stall.md](../sandbox/night-stall.md), `game/Assets/Lantern/Rules/Shops.cs`, `Residents.cs`, [numbers.md](numbers.md).
+- **Build:** tests first, then connect `Shop` to the live Crumb `Resident` (open, buy, sell, swap and take back check Crumb's actual room or night-stall position and live presence; return `TooFar` / `ShopShut` if Crumb walked away, was sent home, or night stall closed; close open counters cleanly when Crumb moves out of reach). Cover Host's own player, Guest, reload and simultaneous move/trade. Add planted mistakes to `shop.toml`.
+- **Numbers:** reuse existing shop and Resident numbers (`Shop = 57`, `Counter = 135`, `Resident = 136`); if any new message, refusal or version number is needed, **ask the Producer** (next free `Messages.Version` is **59**).
+- **Do not do:** no dish of the day (slice 6, step 4), no Unity/screen code, no changes to `feat/unity-world`.
+- **Reviewed by:** Producer (while Lead & QA are paused).
+- **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, run id and open items), then end your turn.
 
-## 2. Art Director: review audition icons and paint Field stone in moss
+## 1b. Gameplay Programmer (Next 2): `#93` slice 6, Nobody Home Fetch and Sit
 
-- **Priority:** Rank 2 — unblocked now (`antigravity_3`), ~10 min review + ~25 min paint. **Second helper:** **No (0 helpers)** for the review part; **Yes (1 `codex` painter helper)** for Field stone — run only the review if free RAM is near 1 GB.
-- **Branch & base:** `art/field-stone-repaint` from `origin/next-playtest` (art/docs only, `[skip ci]`).
-- **Sources:** merged `art/audition-bag-icons` (`3b711ef4`: `docs/design-system/pictures/audition-icons.png`, `art/first-world/icons-painted.png`), unmerged `origin/art/warning-tint-rule` (`8a1edfd7`), [painted-meadow.md](../design-system/painted-meadow.md#2-field-stone-in-moss-repaint-of-meadow-sheet-3--seen-under-every-foot-from-minute-0), [style.md](../design-system/style.md), [painted.md](../design-system/painted.md#tint-the-part-keep-the-ink), `docs/design-system/tools/meadow-ground.mjs`.
-- **Build:**
-  1. **Visual sign-off (0 helpers):** inspect merged `audition-icons.png` & `icons-painted.png` under Wick/Reed/Tallow/Glim at full health & last flame (OKLab ≥ 8 on `#111c28`) and report PASS or mends; also say whether `art/warning-tint-rule` (`8a1edfd7`) should merge or close.
-  2. **Field stone in moss (Meadow sheet 3 repaint — 1 `codex` helper, only if > 1 GB RAM free):** generate the 1254 × 1254 seamless rock-in-moss filling (at most 3 tries), close with `meadow-ground.mjs` (`94` px overlap, `1160 × 1160` BC7 sides-by-4), verify seams across 3 repeats and 66 light levels (OKLab ≥ 8), and record verdict + files in `docs/design-system/painted-meadow.md`.
-- **Numbers:** no Item, message or version numbers touched.
-- **Do not do:** do not copy into `game/Assets/Lantern/Resources/`, do not edit `docs/design.md`, no outside names/images in prompts.
-- **Reviewed by:** Producer (and Artist for `first-world.json` pass-2 wiring).
-- **Standing rules:** no Unity, no `dotnet` on this PC; art/docs only with `[skip ci]`; never `git fetch --depth`; push every small step; do not merge; report branch, commit and verdict to Producer and Assistant Producer, then end your turn.
+- **Priority:** Gameplay Next 2 — advances `#93` right after `feat/nobody-furnish` (`8a2da6c1`, slice 5) merges (~30 min). *(If waiting on `shop-take-back` and `nobody-furnish` counts, `#81` cactus pricking from [lands-table.md](../sandbox/lands-table.md#what-grows-in-the-whitewood-and-the-singing-dunes-exactly) is a ~15-min standalone closer for `#81`.)* **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** `feat/nobody-fetch-sit` from `origin/next-playtest` (after `feat/nobody-furnish` merges).
+- **Sources:** [ticket-nobody-home.md](../sandbox/ticket-nobody-home.md) (§6 "Fetch and the chair", "Host, Guests and saves"), [crooked-house.md](../sandbox/crooked-house.md#when-the-door-shuts), [numbers.md](numbers.md).
+- **Build:** tests first, then implement Nobody Home's Fetch cycle and chair `Sit` action (Host-authoritative seat claim, Guest `Sit` request, simultaneous two-player Sit race, knock-off on hit/Gust/leave, Boss Part updates and save/load safety). Add all §6 planted mistakes to the Nobody Home list.
+- **Numbers:** use reserved request **`Sit = 63`** and `NobodyPart` **15+** ([numbers.md](numbers.md)); `Messages.Version` **58** (57 belongs to `feat/cactus-pricks`).
+- **Do not do:** no house conversion / House furniture / Latchkey (slices 7–8), no Unity/screen code.
+- **Reviewed by:** Producer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, run id and open items), then end your turn.
 
-## 3. Artist and Animator: step-2 UI pictures for `screens-two.md`
+## 2a. Art Director (Next 1): Step-2 Whitewood and Dunes art brief
 
-- **Priority:** Rank 3 — unblocked now (`codex_2`), closes the remaining step-2 UI art for `#90` (rooms) and `#95` (paint), ~25 min. **Second helper:** **No (0 extra helpers; scripted art only).**
-- **Branch & base:** `art/step-2-ui-icons` from `origin/next-playtest` (art/docs only, `[skip ci]`).
-- **Sources:** [screens-two.md](../sandbox/screens-two.md) ("What the door tells you", "Making a character", "Paint" / "For others": 8 door-card icons, umbrella face, 15 paint colour patches, 4 built-wall swatches), [machines-and-building.md](../sandbox/machines-and-building.md#paint-step-2-coatings-step-5), [first-world-sheets.md](../design-system/first-world-sheets.md), [unity-pictures.md](../design-system/unity-pictures.md), `docs/design-system/tools/first-world.mjs`.
-- **Build:** draw by script in the approved flat-plane dark-ink style (OKLab ≥ 8 vs Slam/Sweep/Toll/Snare on `deep` `#111c28` and sky): (1) the 8 door-card room check icons (`#90`), (2) the umbrella face badge, (3) the 15 step-2 paint colour patches (`#95`), and (4) the 4 built back-wall swatches (stone, timber, brick, glass). Pack into a BC7-ready multiple-of-4 sheet (`docs/design-system/art/first-world/step-2-ui.png` + list JSON), register in `first-world.json` (`ownLight: true`, `signs 6`) and `unity-pictures.md`, render one contact proof, and pass `node docs/design-system/tools/first-world.mjs check`.
-- **Numbers:** no Item, message or version numbers changed.
-- **Do not do:** no raster painting, no copying into `game/Assets/Lantern/Resources/`, no Step-3/4 UI art, no `docs/design.md` edits.
-- **Reviewed by:** Art Director (visual & colour check), UI/UX Designer (card fit), Lead Programmer (`first-world.json`).
-- **Standing rules:** no Unity, no `dotnet` on this PC; art/docs only with `[skip ci]`; never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit and check counts to Producer and Assistant Producer, then end your turn.
+- **Priority:** Art Director Next 1 — unblocked now, gives Artist & painter ready art specs for `#81` and Step-2 side lands the moment they resume (~25 min). **Second helper:** **No (0 extra helpers — painting is paused).**
+- **Branch & base:** `docs/art-side-lands` from `origin/next-playtest` (docs only, `[skip ci]`).
+- **Sources:** [lands-look.md](../sandbox/lands-look.md), [lands-table.md](../sandbox/lands-table.md), [painted-meadow.md](../design-system/painted-meadow.md), [style.md](../design-system/style.md), [painted.md](../design-system/painted.md), `docs/design-system/plain-blocks.json`.
+- **Build:** write `docs/design-system/painted-side-lands.md` matching `painted-meadow.md`'s structure for **Whitewood** (snow, frozen soil, bare ice with clear gleam, fir — sole playable tree per `#81` birch ruling, frost mint, far frozen waterfall) and **Singing Dunes** (sand, packed sand, sandstone, cut sandstone, palm, 1 × 3 cactus, saltwort). Specify exact hex palettes, OKLab ≥ 8 separation vs Slam/Sweep/Toll/Snare (no white-out snow or washed-out sand), 1254 × 1254 / BC7 multiple-of-4 sheet plan, night-lighting rules, and painting prompts for ground + first two Mobs (`FrostGulp`, `SandGulp`).
+- **Numbers:** no Item, Mob, Object or message numbers changed.
+- **Do not do:** no raster painting, no copying into `game/Assets/Lantern/Resources/`, no edits to `docs/design.md`, no outside names/images in prompts.
+- **Reviewed by:** Producer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit and open questions), then end your turn.
 
-## 4. UI/UX Designer: sync step-3 wireframes with final `words-step-3.md`
+## 2b. Art Director (Next 2): Step-2 bosses and Step-3 traps art brief
 
-- **Priority:** Rank 4 — unblocked now (`codex`), removes draft wording from Step-3 screen pictures after `words-step-3.md` & mends (`655437aa`) merged, ~20 min. **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `docs/screens-three-final-words` from `origin/next-playtest` (docs/pictures only, `[skip ci]`).
-- **Sources:** [words-step-3.md](../sandbox/words-step-3.md) (39 reworded keys, 4 dropped keys, 3 potions, 5 trap-placement refusal lines, Sunk City), [screens-three.md](../sandbox/screens-three.md), `docs/sandbox/look/step-3/*.mjs`, `tools/screens_check.py`.
-- **Build:** replace the draft text strings in `docs/sandbox/screens-three.md` (and remove the 4 dropped draft keys `map.pin_full_personal`, `map.pin_full_world`, `drink.wait.one`, `shelf.wrong` where superseded) and in `docs/sandbox/look/step-3/*.mjs` with the exact approved strings from `words-step-3.md`; re-render only the affected Step-3 PNGs so no screen picture shows stale draft copy; verify every text fits its box (≤ 60 chars, no clipping at 1280 × 720 and 1920 × 1080), OKLab ≥ 8 vs danger colours, and `tools/screens_check.py` passes with 0 faults.
-- **Numbers:** no Item, message or version numbers changed.
-- **Do not do:** no layout redesigns, no rule changes, no Step-4 screens, no edits to `words-step-3.md` or `docs/design.md`.
-- **Reviewed by:** Game Designer, Writer Designer (or Producer).
-- **Standing rules:** no Unity, no `dotnet` on this PC; docs/pictures only with `[skip ci]`; never `git fetch --depth`; no subagents; no background server left running; push every small step; do not merge; report branch, commit and check results to Producer and Assistant Producer, then end your turn.
+- **Priority:** Art Director Next 2 — unblocked now, gives Artist & painter approved part-cut & warning specs for `#93`, `#74` and `3C.3–6` (~25 min). **Second helper:** **No (0 extra helpers — painting is paused).**
+- **Branch & base:** `docs/art-bosses-traps` from `origin/next-playtest` (docs only, `[skip ci]`).
+- **Sources:** [traps.md](../design-system/traps.md) (Pin organ & Trip thread model), [living-world.md](../sandbox/living-world.md#6-traps), [ticket-nobody-home.md](../sandbox/ticket-nobody-home.md), [creatures-meadow.md](../sandbox/creatures-meadow.md), [painted.md](../design-system/painted.md), [style.md](../design-system/style.md).
+- **Build:** write `docs/design-system/painted-bosses-and-traps.md` specifying silhouettes, warning-colour rules (fivefold readability, OKLab ≥ 8 vs Slam/Sweep/Toll/Snare), pivots, and BC7 part-cut lists for: (1) **Nobody Home (`#93`)** (cottage body, shutters, stove mouth, glow/counted/tipped states, House furniture); (2) **Great-Uncle Gulp (`#74`)** (body, garden cap, 4 weapons); and (3) the **4 remaining Step-3 trap families** (`Spring plate`, `Hour weight`, `Steam valve`, `Popper mine`), matching `traps.md`'s 160 px/Block drawn spec and 2 s glint rule.
+- **Numbers:** no Item, Mob, Object or message numbers changed.
+- **Do not do:** no raster painting, no copying into `game/Assets/Lantern/Resources/`, no edits to `docs/design.md`.
+- **Reviewed by:** Producer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit and open questions), then end your turn.
 
-## b. Extra worker: 3f.1, Orchard spreading rules (round one)
+## 3a. Sound Composer (Next 1, `2026-12-30`): cut Step-3 trap and Forge-3 clips
 
-- **Order:** Rank 5 (~30 min). **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `feat/orchard-spread` (lowercase words — never `3f`, which clashes with `3F` on Windows) from `origin/next-playtest`.
-- **Sources:** [step-3.md](../sandbox/step-3.md) (§3 row `3f`, §4 Round 1 & "One writer at a time"), [step-3-numbers.md](../sandbox/step-3-numbers.md#3f--crumble), [living-world.md](../sandbox/living-world.md#3-spreading-and-cleaning), `game/Assets/Lantern/Rules/Block.cs`, `BlockType.cs`, [STATE.md](../STATE.md).
-- **Build:** put Crumble spreading in its own standalone rules file + tests (tests first). Advance marked natural ground one 30 s tick (29.99 vs 30.00): 1 in 40 per sick Spot using seed + saved tick number, snapshot in row-then-column order, pick one unclaimed eligible natural neighbour within Chebyshev 1–3 (no second generation same tick). Cover every eligible and never-turn `BlockKind` (bare and `IsPlaced`), Base, lit lamp 12 vs 13, and 2- vs 3-Block wall/gap. Add a breaks list for counting.
-- **Numbers:** no Item, message or save version changed in this standalone file; for any new number when wiring later, **ask the Producer**.
-- **Do not do:** do not touch `WorldHost.Tick`, `SaveFile`, `Messages`, `Block.cs` or `feat/forge-3`; no offline ticks, no Tuning bell (`3f.3–4`), no Luck or Turning Point stripe.
-- **Reviewed by:** Lead Programmer, Item Programmer or Gameplay Programmer (while QA Tester is blocked).
-- **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit, run id and open items to Producer and Assistant Producer, then end your turn.
+- **Priority:** Sound Composer Next 1 upon returning `2026-12-30, 03:00` — turns already-approved file 7 (`7-traps.wav`, Game Director PASS) into game-ready clips for merged `3C.1–2` & `3F.1` (~25 min). **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** `sound/step-3-traps-clips` from `origin/next-playtest` (`[skip ci]`).
+- **Sources:** [sounds/first-world.md](../sounds/first-world.md) (format & JSON schema), [sound-direction.md](../sound-direction.md) (file 7 PASS & rule-1 6 dB trap-act dip proof), `tools/compose_world_sounds.py`, `docs/sounds/first-world.json`.
+- **Build:** cut all 20 approved file-7 sounds (`pin-organ-*`, `trip-thread-touched`, `spring-plate-*`, `hour-weight-*`, `steam-valve-*`, `popper-mine-*`, `forge-grows`, `iron-bar-done`) into game-level mono 16-bit 22,050 Hz `.wav` clips in `docs/sounds/step-3-traps/` with a machine-checked `docs/sounds/step-3-traps.json` & `docs/sounds/step-3-traps.md`. Also run the `warnings_over` 6 dB trap-act dip proof over Bell music requested at `sound-direction.md:555` and record the measured numbers.
+- **Do not do:** do not copy into `game/Assets/Lantern/Resources/Audio/` before the user listens; do not exceed Git LFS/listening budget; no C# edits.
+- **Reviewed by:** Producer (or Game Director once resumed).
+- **Standing rules:** no Unity, no `dotnet` on this PC; sound/docs only with `[skip ci]`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, byte total and measured marks), then end your turn.
 
-## c. Extra worker (Nobody Home): `#93` slice 5, furnishing clocks
+## 3b. Sound Composer (Next 2, `2026-12-30`): Step-2 home, shop and boss sounds
 
-- **Order:** Rank 6 (~30 min). **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `feat/nobody-furnish` from `origin/next-playtest` (`#93` slices 1–4 are merged there).
-- **Sources:** [ticket-nobody-home.md](../sandbox/ticket-nobody-home.md) (§5 "Furnishing: three clocks, one after another", "Host, Guests and saves"), [crooked-house.md](../sandbox/crooked-house.md#when-the-door-shuts), [later-slices.md](later-slices.md).
-- **Build:** tests first, then implement the three sequential 10 s furnishing clocks (`IsRoomLight`, `IsRoomTable`, `IsRoomChair` from `#90`), Gust tipping and resumed-slide checks, 2-Block floor guard light (`S1`), bar signs (`S2`), Boss Parts for glow/counted/tipped (no glow restart on repeated updates), and all §5 planted mistakes. Also fold in **QA's two Cough test notes from `later-slices.md`**: `WorldNobodyCoughTests.cs:97` (let a moment pass before the repeated stop so it reaches the Host) and `:34` (wait until every PC has the Cough).
-- **Numbers:** reuse existing Boss Part messages ([numbers.md](numbers.md)); for any new `Messages.Version` or part kind number, **ask the Producer** (next free `Messages.Version` is **57**).
-- **Do not do:** no Fetch or chair/Sit (slice 6), no house conversion/House furniture/Latchkey (slices 7–8), no Unity/screen code.
-- **Reviewed by:** Lead Programmer, Item Programmer or Gameplay Programmer (while QA Tester is blocked).
-- **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; report branch, commit, run id and open items to Producer and Assistant Producer, then end your turn.
+- **Priority:** Sound Composer Next 2 upon returning `2026-12-30` — fills the Step-2 gameplay sound gaps explicitly flagged in `docs/sounds/first-world.md:82` and `sound-direction.md` (~30 min). **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** `sound/step-2-home` from `origin/next-playtest` (`[skip ci]`).
+- **Sources:** [sounds/first-world.md](../sounds/first-world.md#not-here), [sound-direction.md](../sound-direction.md), [sounds/README.md](../sounds/README.md), [ticket-shop.md](../sandbox/ticket-shop.md), [ticket-nobody-home.md](../sandbox/ticket-nobody-home.md), `tools/compose_world_sounds.py`.
+- **Build:** synthesize & measure `docs/sounds/8-step-2-home.wav` (and add §8 to `docs/sounds/README.md`, keeping the 5 top questions unchanged): doors (open/shut), chest (open/shut), potions (drink), Crumb's buried knock & shop (buy/sell/swap/coin), paint stroke, Nobody Home (shutter slam, Cough, Gust), and `mob-near`. Verify ≥ 7 dB separation from warnings/hurt/Rarity and zero clipping in dense mixes.
+- **Do not do:** do not copy into `game/Assets/Lantern/Resources/Audio/` before the user listens; no C# edits; no music yet.
+- **Reviewed by:** Producer (or Game Director once resumed).
+- **Standing rules:** no Unity, no `dotnet` on this PC; sound/docs only with `[skip ci]`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, listening file size and measurements), then end your turn.
 
-## m. Marketing: search three new step-3 trap names (blocked by account)
+## m. Marketing: search three new step-3 trap names (paused)
 
-- **Priority:** **Blocked by account (`antigravity_4` switched off; ready to send the moment user restores or switches account per `goal.md` rule 7)**, ~10 min. **Second helper:** **No (0 extra helpers).**
+- **Priority:** Paused — ready the moment Marketing resumes (~10 min). **Second helper:** **No (0 extra helpers).**
 - **Branch & base:** `docs/names-step-3` from `origin/next-playtest` (docs only, `[skip ci]`).
 - **Sources:** [words-step-3.md](../sandbox/words-step-3.md) (traps section), [names-step-2.md](../research/names-step-2.md) (format to match).
 - **Build:** search publicly for **Pin organ**, **Hour weight**, and **Popper mine** to check whether any is taken by a game, an item/skill/trap in a known game, or a game/software trademark. Plain everyday words are fine; flag only clear conflicts. Write a short table (`name`, `found`, `link`, `keep or change`) in `docs/research/names-step-3.md`.
 - **Do not do:** public web search only; name neither us nor the project; sign up for nothing; do not edit `docs/design.md`.
-- **Reviewed by:** Producer, Writer Designer.
-- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; push with `[skip ci]`; do not merge; report branch, commit and any conflict in 2 lines to Producer and Assistant Producer, then end your turn.
+- **Reviewed by:** Producer.
+- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; push with `[skip ci]`; do not merge; **report to the Producer only** (branch, commit and any conflict in 2 lines), then end your turn.

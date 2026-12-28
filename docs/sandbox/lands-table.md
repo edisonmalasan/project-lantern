@@ -50,7 +50,7 @@ By the Game Designer, 2026-12-25, for [#81](https://github.com/edisonmalasan/pro
 | **Saltwort** | sand, packed sand, raw sandstone | 1 saltwort | As glowbuds |
 
 - **One kind of timber.** What a sheet calls fir wood is timber.
-- **Birch is left out** until somebody misses it. Frozen berries and dry thorn bushes are pictures only.
+- **Birch (ruling for [#81](https://github.com/edisonmalasan/project-lantern/issues/81), 2026-12-28):** cut from #81 (step 2). There is no playable birch tree, `ObjectKind` or birch drop in the rules; Whitewood's only cuttable tree is the **fir** (timber and fir cones). If bare birches ever appear in Whitewood art later, they are background pictures only until a playtest asks for a second snowy tree. Frozen berries and dry thorn bushes are pictures only.
 - **Cut through the middle,** a fir, palm or cactus loses all above the cut, as every tree. If its ground goes, all of it comes down as things.
 - **Time:** one cut takes 1.5 s with the Axe and 0.75 s with the Snipper axe, however much comes down. Herbs are one press.
 - **Growing back:** frost mint, saltwort and cactus are three more kinds beside lampcap and glowbud: each minute played, one of each kind at one of the places the World maker gave it, by lot. A Spot of cactus needs its ground or cactus under it.
