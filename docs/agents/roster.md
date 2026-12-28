@@ -12,18 +12,18 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Lead Programmer and Artist. That is six, the most at one time.
+Working now: Producer, Gameplay Programmer, Item Programmer, Writer Designer, Lead Programmer and Artist. That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | Counts (`going-home`, `paint-tools`, `camel-spit`, `cold-nose`; next `falling-news`, `cold-nose-fetch`, `long-sting`), merges (`merge/paint`, `merge/sand`, `merge/home`), reviews | Counts finishing |
 | **Gameplay Programmer** | Working | That gap (`feat/boot-mend`), then joins The Boot onto the weapons (`merge/boot-2`, Messages 77) | Review, then its counts |
-| **Level Designer** | Working | The ticket for the Small World's planning pass, `3a.1` (`docs/ticket-small-world`). The finds of the lands (`e27693f9`) passed | Lead Programmer reads it; then build it |
+| **Level Designer** | Free | The ticket for the Small World's planning pass, `3a.1` (`docs/ticket-small-world` `114ac196`) | Builds its first slice once the Lead Programmer has read it |
 | **Game Designer** | Free | The ticket `3H.2`, what twelve worn finds do, in eleven slices | What that review asks; the next review in line |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | The Lost Postman PASS, merged | Peg, once drawn |
-| **Writer Designer** | Free | All of the Lost Postman (`#96`) written and passed | Joins the letters onto The Boot, once that is on `merge/boot-2` |
-| **Lead Programmer** | Working | Reads the ticket for the worn finds (`docs/ticket-worn-finds`, `3H.2`) before it is built | The mends of the finds; Ten Drops and the pond heads; `feat/unity-world` up to date after the merges |
+| **Writer Designer** | Working | Which things the rules can say have no line yet, and the cards of the worn finds (`docs/words-gaps`) | Joins the letters onto The Boot |
+| **Lead Programmer** | Working | Reads the ticket for the worn finds (`docs/ticket-worn-finds`, `3H.2`) before it is built, then the one for the Small World's plan | Ten Drops and the pond heads; `feat/unity-world` up to date after the merges |
 | **Item Programmer** | Working | `#74`: Ten Drops on a thread and its Big Spark, the Springy and Round heads (`feat/uncle-weapons-2`). Both mends on `merge/weapons` (`11d5bed5`) are done | Mends from the second look |
 | **Artist and Animator** | Working | Peg the carpenter (`art/peg`, #99) | Boat, apple tree and the other things without a picture ([brief](briefs.md)) |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
