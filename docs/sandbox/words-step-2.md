@@ -383,6 +383,7 @@ A favourite is `refuse.favourite`, a full bag `refuse.bag_full`: the same words 
 | `for.pots` | Pots | |
 | `for.chests` | Chests you find | |
 | `for.rare` | {mob}, with luck | Rarer than 1 in 3 |
+| `for.stall` | The stall, Night of Lost Things: {number} tickets | After `for.crumb_sells`: The Other Boot, 10, and *Returned Post*, 15 from step 3 on |
 | `for.start` | You had it from the start. | First tools, the first lamps |
 | `for.crumb_pays` | Crumb: {number} coins each | Row 3 |
 | `for.crumb_pays.one` | Crumb: 1 coin each | |
@@ -553,8 +554,10 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 | `night.lost_things` | The Night of Lost Things | Its name |
 | `night.start_left` | Bring twins together. The stall stands to the left. | The first 10 seconds |
 | `night.start_right` | Bring twins together. The stall stands to the right. | |
+| `night.start_here` | Bring twins together. The stall is right here. | You stand at the counter |
 | `night.no_stall_left` | The stall to the left cannot open like this. | [Its place](night-stall.md#the-ground-already-there) is not free |
 | `night.no_stall_right` | The stall to the right cannot open like this. | |
+| `night.no_stall_here` | The stall cannot open here like this. | You stand in its place |
 | `night.pairs` | {number} of {need} pairs | |
 | `night.pairs_all` | All {need} pairs, and {number} more | |
 | `night.tickets` | Tickets {number} | Your own |
@@ -562,12 +565,13 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 | `night.dawn` | Everything wanders home. {number} pairs. | 5 seconds |
 | `night.dawn.one` | Everything wanders home. One pair. | |
 | `night.dawn.none` | Everything wanders home. | No pair at all |
+| `shop.stall` | The stall | On top of its page, where Crumb's shop has a name |
 | `shop.tickets` | {number} tickets | A price at the stall |
 | `refuse.tickets` | {number} tickets short | |
 | `refuse.tickets.one` | 1 ticket short | |
 | `shop.soon` | soon | Under what hangs there pale |
 
-**Why the stall cannot open.** Under `night.no_stall_left` or `_right`, for 10 seconds: the first of these that is true, with its second line. They come **with the warning, 60 seconds before the Dim**, while it can still be mended, and once more if it is still not free when the Dim begins. Then the night comes in a later Dim. So no line says "tonight", and none promises that it opens the very next time: there may be a second reason.
+**Why the stall cannot open.** Under `night.no_stall_left`, `_right` or `_here`, for 10 seconds: the first of these that is true, with its second line. They come **with the warning, 60 seconds before the Dim**, while it can still be mended, and once more if it is still not free when the Dim begins. Then the night comes in a later Dim. So no line says "tonight", and none promises that it opens the very next time: there may be a second reason.
 
 | Key | Text | `.do` | When, in this order |
 |---|---|---|---|
@@ -580,6 +584,18 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 | Key | Text | Code (`Refusal`) |
 |---|---|---|
 | `refuse.protected.stall` | Not while the stall is here. | Protected: the stall's place, until dawn |
+
+### The Other Boot and who drops it
+
+For [ticket 2S](ticket-boot.md). It needs no refusal of its own: too few tickets is `refuse.tickets`, a full bag `refuse.bag_full`.
+
+| Key | Name | `.card` | `.trick` | `.more` | `.thread` |
+|---|---|---|---|---|---|
+| `item.other_boot` | The Other Boot | One big old boot on a long lace. You kick with it. | Stop, and the other one drops where you last kicked. | Every kick makes it bigger, up to eight. It spares friends. | On your thread: you kick all around you, harder at speed. |
+| `mob.cross_boot` | Cross Boot | It has lost its other one. Jump, and hook its lace. | | | |
+| `mob.cross_umbrella` | Cross Umbrella | It snaps shut and dives. One step aside, and it is stuck. | | | |
+
+**Where it comes from,** when you ask Crumb: **two lines,** `for.stall` with 10, then `for.rare` with `mob.cross_boot` (*Cross Boot, with luck*). A test that is content with one source would miss the other.
 
 ### The Lost Postman
 
@@ -595,7 +611,7 @@ For [ticket 2T](ticket-postman.md). He has two kinds of letters, and they must n
 | Key | Text | When |
 |---|---|---|
 | `help.letter_bat` | Hit a letter back | With the swing button, from his warning on, until your first letter went back this night |
-| `letter.friend` | Do not hit the Postman. | A friend first sees him follow a carrier, 5 seconds |
+| `letter.friend` | Do not hit him. A friend has his letter. | A friend first sees him follow a carrier, 5 seconds |
 | `help.letter_take` | Take it. Its door is near | Near a letter that lies there, with the button |
 | `help.letter_door` | Bring the letter to its door | You carry it: the first 5 seconds, without a button |
 | `letter.thanks` | The right door! At last. Thank you. | He says it as he bows. For all who get the gift, 5 seconds |
@@ -605,7 +621,7 @@ For [ticket 2T](ticket-postman.md). He has two kinds of letters, and they must n
 | `refuse.letter_named` | Find the marked chest first. | NotNeeded, and one is marked. The letter stays |
 | `refuse.letter_none` | No chest left. Try another World. | NotNeeded, and none is marked. The letter stays |
 
-- `help.letter_bat` and `letter.friend` came from the UI/UX Designer; the Producer took them on 2026-12-26. The Writer may still better them.
+- `help.letter_bat` and `letter.friend` came from the UI/UX Designer; the Producer took them on 2026-12-26. Looked at again on 2026-12-28: the first stays, the second now says why.
 - **All ten fit in one line in the place of the help line** (676 wide, 560 beside a button), in Segoe UI, Arial and Verdana, also a third longer.
 - **The stamp's card promises nothing:** no recipe of step 2 takes one. The card of *Returned Post* does not say where it comes from, for from step 3 on it also hangs at the stall.
 
@@ -698,21 +714,21 @@ Against [the UI/UX Designer's sheet](screens-two.md) as it stands on `docs/scree
 
 ## 5. The weapons of the lands, and what is only on paper
 
-These have no `ItemKind` yet (but for the Snow Roller). The words wait for [ticket 2j](step-2.md) and need no change then, unless a rule changes.
+For [ticket 2j](ticket-land-weapons.md). They need no change when a slice is built, unless a rule changes.
 
 ### The seven weapons
 
-| Key | Name | `.card` | `.trick` | `.thread` |
-|---|---|---|---|---|
-| `item.conker` | Conker | A chestnut on a string. It has beaten all the others. | Hold to swing it round you. Let go, and it flies. | Let the string wind round a post, and it goes on alone. |
-| `item.icicle` | Icicle | Cold and quick. It breaks, and that is the good part. | Four hits on one Mob leave a splinter in it. | Hit the splinter, you or a friend. A friend hits harder. |
-| `item.thigh_bone` | Thigh Bone | Flies out and comes back. Somebody may want to play. | Every third hit on a small Mob, it brings the bone back. | While it stands there and looks at you, hit it. |
-| `item.snow_roller` | Snow Roller | Rolls a ball of snow. The further, the bigger. | It lies there as a step. A blow sends it on. | A friend can hit your ball too. |
-| `item.camel_spit` | Camel Spit | It is what it says. It has no manners. | The third one on the same Mob goes in its eyes. | Leave it alone too long, and it spits at a friend. |
-| `item.cold_nose` | Cold Nose | A white animal. In the snow you see only its nose. | Stand still, and it hides. Its next bite is twice as hard. | It brings back what fell into a hole. |
-| `item.long_sting` | Long Sting | A whip with a sting. It also reaches behind a Mob. | Your helpers go for whom it stung. | When that one falls, the sting jumps to the next. |
+| Key | Name | `.card` | `.trick` | `.more` | `.thread` |
+|---|---|---|---|---|---|
+| `item.conker` | Conker | A chestnut on a string. It has beaten all the others. | Hold to swing it round you. Let go, and it flies. | Let the string wind round a post, and it goes on alone. | On your thread: the faster you fly, the harder it hits. |
+| `item.icicle` | Icicle | Cold and quick. It breaks, and that is the good part. | Four hits on one Mob leave a splinter in it. | Hit the splinter, you or a friend. A friend hits harder. | On your thread: it hits all around you, harder at speed. |
+| `item.thigh_bone` | Thigh Bone | Flies out and comes back. Somebody may want to play. | Every third hit on a small Mob, it brings the bone back. | While it stands there and looks at you, hit it. | On your thread: it sweeps all round you, then flies. |
+| `item.snow_roller` | Snow Roller | Rolls a ball of snow. The further, the bigger. | It lies there as a step. A blow sends it on. | A friend can hit your ball too. | On your thread: the ball takes your speed along. |
+| `item.camel_spit` | Camel Spit | It is what it says. It has no manners. | The third one on the same Mob goes in its eyes. | Leave it alone too long, and it spits at a friend. | On your thread: it runs along to whatever the thread holds. |
+| `item.cold_nose` | Cold Nose | A white animal. In the snow you see only its nose. | Stand still, and it hides. Its next bite is twice as hard. | It brings back what fell into a hole. | Tap your thread on it, and it comes at once. |
+| `item.long_sting` | Long Sting | A whip with a sting. It also reaches behind a Mob. | Your helpers go for whom it stung. | When that one falls, the sting jumps to the next. | Thread on a Mob: the whip finds it without aiming. |
 
-**These have no Tether move yet,** so the last column holds a third line, not `.thread`: its key is `.more`. The whip's mark, *+15%*, stands on the card as a number.
+**`.thread` is new (2026-12-28),** from [slice 0 and each weapon's own part](ticket-land-weapons.md). It is shown only once that part is built. `.more` needs no thread. The whip's mark, *+15%*, stands on the card as a number.
 
 ### Materials
 
@@ -787,7 +803,7 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 
 | What | Waits for |
 |---|---|
-| The stall's goods beyond The Other Boot, and that weapon's words | 2R, 2S |
+| The two things that hang pale at the stall: the Outfit piece and the *Odd Glove* | Their steps. Until then only `shop.soon` stands there |
 | Hammer shapes | 2D |
 | What a Mob's card in the notebook shows beside its line | Step 4 |
 | Making a character: eyes, brow, metal, coat | Step 4 |
@@ -795,6 +811,6 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 **Where the sheets left something open, and what I wrote**
 
 1. **"Since the third Bright".** I wrote *since Bright 3*, because a number needs no list of words. Somebody must save the day on which a Resident moved in.
-2. **The seven weapons of the lands have no Tether move** in [their table](weapons-by-step.md#step-2): see section 5. The Game Designer's.
+2. **The seven weapons of the lands and their Tether moves:** settled on 2026-12-28, see section 5.
 3. **The notebook's voice.** Is it nobody's, or does somebody write it? One line, the Lucky Gulp's, depends on it.
 4. **Names over 22 letters** for later brow plates of one Class: [section 2](#2-the-brow-plate-which-was-the-lamp-cage).
