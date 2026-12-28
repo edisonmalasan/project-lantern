@@ -296,5 +296,28 @@ namespace Lantern.Tests.Rules
             PlayUntil(() => loose.IsCarried(id), 2);
             PlayUntil(() => HostsBag(reed).CountOf(ItemKind.Brick) == 7, 2);
         }
+
+        [Test]
+        public void ColdNoseDoesNotGetAnEarlySecondBiteWhenItsPreyIsFreed()
+        {
+            KeeperOfNose();
+            int mob = SnipperForNose();
+            PlayUntil(() => host.TakerOf(mob).HasValue, 2);
+            host.LetGoOfTaken(mob);
+            Fight(0.5);
+            Assert.IsTrue(Mobs.Has(mob));
+            Assert.AreEqual(9, Mobs[mob].Health);
+        }
+
+        [Test]
+        public void ColdNoseDoesNotTakeALowHealthMobOnTheRecallSweep()
+        {
+            Pc reed = KeeperOfNose();
+            int mob = SnipperForNose(x: Nose.X);
+            Assert.AreEqual(Refusal.None, reed.Guest.Pull(ThreadEnd.OnHelper(9), reed.Body));
+            Fight(Tick);
+            Assert.AreEqual(9, Mobs[mob].Health);
+            Assert.IsNull(host.TakerOf(mob));
+        }
     }
 }

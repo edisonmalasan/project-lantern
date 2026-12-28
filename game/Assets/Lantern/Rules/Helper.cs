@@ -286,7 +286,7 @@ namespace Lantern.Rules
             upSpeed = 0;
             grounded = false;
             Target = null;
-            buttsFrom = null;
+            // Keep the bite's rest time even if it lets go on the very next step.
             GotOn(now);
         }
 

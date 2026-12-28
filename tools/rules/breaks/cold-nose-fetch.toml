@@ -137,3 +137,15 @@ name = "leave the climbing Helper off the screen when loaded"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = "mood is HelperMood.Walks or HelperMood.Climbs;"
 new = "mood == HelperMood.Walks;"
+
+[[break]]
+name = "forget the rest after an interrupted carry"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "Y = there.Y;\n            upSpeed = 0;"
+new = "Y = there.Y;\n            upSpeed = 0;\n            buttsFrom = null;"
+
+[[break]]
+name = "take prey during a recall"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "nose: !step.Comes && helper.Nose != null"
+new = "nose: helper.Nose != null"
