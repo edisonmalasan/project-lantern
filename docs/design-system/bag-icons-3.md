@@ -37,4 +37,4 @@ White hide and Sacking were the weakest and were drawn again: the hide looked li
 
 ## What still has no icon
 
-The list is kept on the page of [the fourth sheet](bag-icons-4.md#what-still-has-no-icon).
+The list is kept on the page of [the fifth sheet](bag-icons-5.md#what-still-has-no-icon).
