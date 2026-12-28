@@ -11,6 +11,7 @@ namespace Lantern.Tests.Rules
         public void ColdNoseCallsOneBodyAndUsesTheButtonMiceBaton()
         {
             const ItemKind nose = ItemKind.ColdNose;
+            CollectionAssert.AreEqual(new[] { Source.Made(ItemKind.Workbench) }, Sources.Of(nose));
             Weapon baton = Weapon.Find(nose);
             Assert.IsNotNull(baton);
             Assert.AreEqual(WeaponClass.Flock, baton.Class);
@@ -250,6 +251,37 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(60000 - 9 * 13, Mobs[id].Health);
             Assert.IsEmpty(loose.Ids);
             Assert.IsFalse(Nose.Kick(1, 0, now));
+        }
+
+        [Test]
+        public void ColdNoseStartsAnotherWaitAtTheBite()
+        {
+            KeeperOfNose();
+            host.Tick(now = 2);
+            int id = Dummy(Nose.X);
+            host.Tick(now = 2.1);
+            host.Tick(now = 2.31);
+            Assert.AreEqual(60000 - 26, Mobs[id].Health);
+            Mobs.Set(id, Mobs[id].At(184, Ground, false));
+            host.Tick(now = 4.09);
+            Assert.AreEqual(HelperMood.Walks, Nose.Mood);
+            host.Tick(now = 4.1);
+            Assert.AreEqual(HelperMood.Hides, Nose.Mood);
+        }
+
+        [Test]
+        public void ColdNoseRecallSweepsItsSquareOncePerEnemyWithoutLight()
+        {
+            KeeperOfNose();
+            host.Tick(now = 2);
+            Assert.IsTrue(Nose.Call(now));
+            var owner = new HelperOwner(new Body(Nose.X + 5, Nose.Y, 0.8f, 0.8f), false);
+            var edge = new Body(Nose.X + 2, Nose.Y + 0.42f, 0.2f, 0.1f);
+            var outside = new Body(edge.X, Nose.Y + 0.47f, 0.2f, 0.1f);
+            var step = Nose.Step(truth, owner, new[] { (1, edge), (1, edge), (2, outside), (3, edge) }, now + 0.5, 0.5);
+            CollectionAssert.AreEquivalent(new[] { (1, 13), (3, 13) }, step.Hits);
+            Assert.IsTrue(step.Comes);
+            Assert.AreEqual(HelperMood.Walks, Nose.Mood);
         }
     }
 }
