@@ -15,7 +15,7 @@ namespace Lantern.Rules
         private void CountHit(Asked asked, Blow blow, HitTarget body, int before, bool newBody)
         {
             if (blow.Weapon == ItemKind.CamelSpit && !blow.IsBig && body.On == HitOn.Mob && asked.Guest.Stands
-                && !newBody && CanBurn(body))
+                && !newBody && MobsThere.Has(body.Number) && MobsThere[body.Number].Health > 0)
             {
                 int count = (before + 1) % CamelSpit.Every;
                 Weapons.Marks.Count(body, asked.Player, blow.Weapon, count);

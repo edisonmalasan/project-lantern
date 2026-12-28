@@ -208,7 +208,21 @@ namespace Lantern.Rules
             {
                 if (clock < it.Since + it.Line.Warning)
                     return;
-                foreach (SeenPlayer target in players)
+                if (it.AttackAim(clock) is (float x, float y))
+                {
+                    var shape = (LeapShape)it.Line.Attack;
+                    float to = Math.Clamp(x, it.X - shape.Far, it.X + shape.Far);
+                    float ground = TrackLeap.LiesAt(world, new Body(to, y, it.Line.Width, 0));
+                    var end = new Body(to, ground + it.Line.Height / 2, it.Line.Width, it.Line.Height);
+                    if (TrackLeap.CanStart(world, objects, it, end))
+                    {
+                        MobState leap = TrackLeap.Launch(it, end, clock);
+                        pack.Leap = new TrackLeap(leap);
+                        MobsThere.Set(id, leap);
+                        return;
+                    }
+                }
+                else foreach (SeenPlayer target in players)
                     if (target.Id == pack.Target && !target.HasFallen && TrackLeap.CanStart(world, objects, it, target.Body))
                     {
                         MobState leap = TrackLeap.Launch(it, target.Body, clock);

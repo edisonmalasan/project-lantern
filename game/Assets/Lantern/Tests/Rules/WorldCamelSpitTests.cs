@@ -287,5 +287,43 @@ namespace Lantern.Tests.Rules
             Assert.Less(rolling.Body.X, rush.X);
             Assert.AreEqual(now + 2.5, rush.Since);
         }
+
+        [Test]
+        public void MisledLocksTheHoppersLeanAndTheLandingToOneSide()
+        {
+            int id = Mobs.Add(new MobState(MobKind.FrostGulp, 165, Ground + 0.5f, true));
+            var gulp = new FrostGulp();
+            var intended = new Body(167, Ground + 1, 1, 2);
+            host.Mislead(id, new Body(162, Ground + 1, 1, 2), 2, 8);
+            MobState warns = gulp.Warns(Mobs[id], intended, 1.9);
+            Assert.AreEqual(-1, FrostGulp.LeansTo(warns));
+            Assert.AreEqual(162, gulp.Leaps(truth, warns, intended, 2.6).Value.AimX);
+        }
+
+        [Test]
+        public void MisledClipsAnOwletsSwoopAndTurnsThePostmansLetters()
+        {
+            int owl = Mobs.Add(new MobState(MobKind.DandelionOwlet, 165, Ground + 6, true));
+            int post = Mobs.Add(new MobState(MobKind.LostPostman, 165, Ground + 1, true));
+            foreach (int id in new[] { owl, post })
+            {
+                host.Mislead(id, new Body(140, Ground + 1, 1, 1), 2, 8);
+                MobState warns = Mobs[id].Doing(MobAct.Warns, 1, 170, Ground);
+                MobState hit = warns.Doing(MobAct.Strikes, 1 + warns.Line.Warning, 170, Ground);
+                if (id == owl)
+                {
+                    Assert.AreEqual(165 - ((SwoopShape)hit.Line.Attack).Far, hit.AimX);
+                    var swoop = Swoop.Of(hit);
+                    swoop.Passes(truth, 0.1);
+                    Assert.Less(swoop.Body.X, hit.X);
+                }
+                else
+                {
+                    MothFan fan = LostPostman.Letters(hit);
+                    fan.Passes(truth, 0.1);
+                    Assert.Less(fan.At(1).X, hit.X);
+                }
+            }
+        }
     }
 }
