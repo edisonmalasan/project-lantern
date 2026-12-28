@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { Picture, alone, cut } from './painted.mjs';
 import { lamp as flatLamp, scrap as flatScrap, workbench } from './flat-objects.mjs';
 import { colours } from './hill-ram.mjs';
+import { checkIcons } from './audition-icons.mjs';
 import { real } from './drawn.mjs';
 import { writePng } from './sheet.mjs';
 
@@ -93,6 +94,7 @@ function list() {
   from(STEP1, 'stands', 'drawn', [[['lamp'], 'objects', 'L'], [['lamp-light'], 'objects', 'L', true], [['lamp-mine'], 'signs', '', true], [['door-shut', 'door-open'], 'objects', 'D'], [['table'], 'objects', 'A'], [['chair'], 'objects', 'C'], [many('chest', 3), 'objects', 'c'], [['workbench'], 'objects', 'K'], [['bed'], 'objects', 'B'], [many('scrap-heap', 2), 'objects'], [['forge-2', 'forge-3'], 'objects'], [[...many('forge-2-light', 3), ...many('forge-3-light', 3)], 'objects', '', true]]);
   from(STEP1, 'icons', 'drawn', [[['stone', 'rubble', 'silt', 'timber', 'brass-ore', 'hard-stone', 'cold-iron-ore', 'lamp', 'platform', 'workbench', 'chest', 'door', 'table', 'chair', 'bed', 'hook', 'scrap', 'scrap-pick', 'axe', 'stray-hand', 'bell-pick', 'meadow-soil', 'hammer', 'forge-2', 'forge-3', 'brass-bar', 'cold-iron-bar'], 'signs', '', true]], 'icon-');
   from(OWN, 'objects', 'painted', [[['lamp'], 'objects', 'L'], [['lamp-light'], 'objects', 'L', true], [many('scrap-heap', 2), 'objects'], [['workbench'], 'objects', 'K']], 'painted-');
+  from(OWN, 'icons-painted', 'painted', [[every(OWN, 'icons-painted'), 'signs', '', true]], 'painted-icon-');
   // Crumb's stall: how its parts go together is in `sets`. All of it is one thing that stands there, so a Mob or player walks past in front of it.
   from(OWN, 'stall', 'painted', [[['back', 'front', 'roof', 'lamp'], 'objects'], [['flame'], 'objects', '', true]], 'stall-');
   // The traps. Pins lie behind their organ and over all other things: so the organ is with the Mobs, and a pin one layer below.
@@ -162,6 +164,7 @@ function check() {
   // Pass 1 has a picture for every letter of the first World but the oak, which stays plain, and no thing in it is painted.
   const first = l.parts.filter(p => p.pass === 1); for (const k of '#hsrwviE-doLDACcKBPt:') if (!first.some(p => p.key === k)) wrong(`pass 1 has nothing for ${k}`); for (const p of first) if (by.get(p.file).look === 'painted' && p.name !== 'painted-soil') wrong(p.name + ' is painted and in pass 1');
   for (const t of l.trees) for (const n of [t.wood, ...t.leaves.map(v => v.part)]) if (!names.has(n)) wrong(`${t.name} needs ${n}`);
+  checkIcons(l);
   for (const t of l.sets) for (const n of t.pieces) if (n.part && l.parts.find(p => p.name === n.part)?.pass !== 2) wrong(`${t.name} needs ${n.part} in pass 2`);
   const mb = (v, bytes) => (v * bytes * 4 / 3 / 1048576).toFixed(1), all = look => l.files.filter(f => !f.inTheGame && f.look === look).reduce((s, f) => s + f.width * f.height, 0); say(`${l.files.length} files, ${l.parts.length} parts, ${l.trees.length} trees. In graphics memory with BC7: drawn ${mb(all('drawn'), 1)} MB, painted ${mb(all('painted'), 1)} MB (as they are: ${mb(all('drawn'), 4)} and ${mb(all('painted'), 4)})`); for (const k of [1, 2]) { const f = l.files.filter(q => q.pass === k && !q.inTheGame); say(`pass ${k}: ${f.length} files to copy, ${l.parts.filter(p => p.pass === k).length} parts, ${mb(f.reduce((s, q) => s + q.width * q.height, 0), 1)} MB`); } say(bad ? bad + ' wrong' : 'ok: every file is there, all sides divide by 4, every box lies in its sheet and is not empty'); if (bad) process.exitCode = 1;
 }

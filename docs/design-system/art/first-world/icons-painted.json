@@ -1,0 +1,134 @@
+{
+ "name": "icons-painted",
+ "pixelsPerUnit": 56,
+ "width": 392,
+ "height": 112,
+ "parts": [
+  {
+   "name": "stray-hand",
+   "x": 0,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "icicle",
+   "x": 56,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "springbow",
+   "x": 112,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "snow-roller",
+   "x": 168,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "pocket-candle",
+   "x": 224,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "walking-kettle",
+   "x": 280,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "popper",
+   "x": 336,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "rope-shot",
+   "x": 0,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "bell-pick",
+   "x": 56,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "glowbud",
+   "x": 112,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "lampcap",
+   "x": 168,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "frost-mint",
+   "x": 224,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "workbench",
+   "x": 280,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "forge-2",
+   "x": 336,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  }
+ ]
+}
