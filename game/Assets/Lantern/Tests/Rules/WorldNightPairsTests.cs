@@ -695,7 +695,7 @@ namespace Lantern.Tests.Rules
 
         private void ScoresNow(Pc pc)
         {
-            NightTwin[] pair = host.Night.Twins.Where(one => one.HeldBy == null).GroupBy(one => one.PairId)
+            NightTwin[] pair = host.Night.Twins.Where(one => one.HeldBy == null && one.Mood == TwinMood.Calm).GroupBy(one => one.PairId)
                 .Where(one => one.Count() == 2).First().ToArray();
             float at = pc.Body.X - Plot.X;
             Put(pair[0].Id, at + 1, true);

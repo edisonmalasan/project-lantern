@@ -27,6 +27,7 @@ namespace Lantern.Rules
         {
             if (!night.ClearPair(pairId))
                 return false;
+            TendCross();
             BroadcastNightState();
             return true;
         }
@@ -69,6 +70,7 @@ namespace Lantern.Rules
         private void StepNight(double passed)
         {
             EndLostThreads();
+            FollowCross();
             var standing = new List<(int Player, Body Body)>();
             foreach ((int player, Guest guest) in Players())
                 if (guest.Stands && guest.Seen is Body seen)
@@ -77,6 +79,7 @@ namespace Lantern.Rules
             (bool stateChanged, bool movedTwins, NightNotice? notice) = night.Step(
                 world, objects, lasting.Clock, lasting, stallPlot, NightSeed, IsAnyFight,
                 StandingPlayersCount(), standing, clock, passed);
+            TendCross();
             // Also those on what the morning or its mate took away.
             EndLostThreads();
             var found = night.TakeFound().ToList();

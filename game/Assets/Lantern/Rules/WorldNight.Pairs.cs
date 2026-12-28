@@ -23,7 +23,7 @@ namespace Lantern.Rules
             /// <summary>Of the first of a pair: since when the two are close, one of them brought.</summary>
             public double? CloseSince;
 
-            public bool StandsStill => HeldBy != null || PulledBy != null || WaitingUntil > 0 || BowLeft > 0;
+            public bool StandsStill => Mood != TwinMood.Calm || HeldBy != null || PulledBy != null || WaitingUntil > 0 || BowLeft > 0;
 
             public int? Mover(double at) => HeldBy ?? PulledBy ?? (LastMovedBy != null && at <= CountsUntil + Rounding ? LastMovedBy : null);
         }
@@ -35,7 +35,8 @@ namespace Lantern.Rules
 
         internal IReadOnlyList<int> TwinIds => twins.Select(one => one.Id).ToList();
 
-        internal Body? BodyOf(int twin) => Find(twin) is TwinState it ? new Body(it.X, it.Y, TwinSize, TwinSize) : (Body?)null;
+        /// <summary>Null also for one that is cross or lies there beaten: nothing touches it as a lost thing.</summary>
+        internal Body? BodyOf(int twin) => Find(twin) is TwinState it && it.Mood == TwinMood.Calm ? new Body(it.X, it.Y, TwinSize, TwinSize) : (Body?)null;
 
         internal int? HolderOf(int twin) => Find(twin)?.HeldBy;
 
@@ -45,7 +46,7 @@ namespace Lantern.Rules
         internal void Shove(int twin, int player, float fromX, bool facesRight, Area plot, double hostClock)
         {
             TwinState it = Find(twin);
-            if (it == null || it.HeldBy != null)
+            if (it == null || it.HeldBy != null || it.Mood != TwinMood.Calm)
                 return;
             bool right = it.X == fromX ? facesRight : it.X > fromX;
             it.ShoveTo = Inside(plot, it.X + (right ? ShoveFar : -ShoveFar));
@@ -179,6 +180,11 @@ namespace Lantern.Rules
                 TwinState mate = twins.Find(other => other.PairId == one.PairId && other.Id > one.Id);
                 if (mate == null)
                     continue;
+                if (one.Mood == TwinMood.Cross || mate.Mood == TwinMood.Cross)
+                {
+                    one.CloseSince = null;
+                    continue;
+                }
                 bool close = Math.Abs(one.X - mate.X) <= PairsWithin;
                 bool brought = one.Mover(hostClock) != null || mate.Mover(hostClock) != null;
                 if (!close)
@@ -213,7 +219,7 @@ namespace Lantern.Rules
             // The moment itself, not every pair after it.
             if (PairsScored == Goal)
                 foreach (TwinState free in twins)
-                    if (free.HeldBy == null)
+                    if (free.HeldBy == null && free.Mood == TwinMood.Calm)
                         free.BowLeft = BowSeconds;
         }
 

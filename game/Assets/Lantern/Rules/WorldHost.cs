@@ -255,6 +255,9 @@ namespace Lantern.Rules
             traps = saved.Traps;
             night = saved.Night;
             this.stallPlot = ValidatePlot(world, stallPlot) ?? FindStallPlot(world, plan);
+            // Before anybody comes in and hears of them.
+            if (this.stallPlot != null)
+                TendCross();
         }
 
         /// <summary>

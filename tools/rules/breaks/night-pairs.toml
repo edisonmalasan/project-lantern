@@ -46,8 +46,8 @@ new = '''                guest.Who.Bag.Add(loot.Things[0]);
 [[break]]
 name = "the 30 seconds run in a hand"
 file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
-old = 'StandsStill => HeldBy != null || '
-new = 'StandsStill => '
+old = 'StandsStill => Mood != TwinMood.Calm || HeldBy != null || '
+new = 'StandsStill => Mood != TwinMood.Calm || '
 
 [[break]]
 name = "the 30 seconds run in the wait"
@@ -322,8 +322,8 @@ new = 'heldBy.HasValue'
 [[break]]
 name = "nobody hears who holds it"
 file = "game/Assets/Lantern/Rules/WorldNight.cs"
-old = 'CrossAt, HeldBy, WaitingUntil);'
-new = 'CrossAt, null, WaitingUntil);'
+old = 'FacesRight, CrossAt, HeldBy, WaitingUntil,'
+new = 'FacesRight, CrossAt, null, WaitingUntil,'
 
 [[break]]
 name = "a shop buys a Claim ticket"

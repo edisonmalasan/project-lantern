@@ -223,6 +223,7 @@ namespace Lantern.Rules
                     LetGoOfWall(end.Id);
                     LetGoOfTaken(end.Id);
                     ComeLoose(end.Id);
+                    Trips(end.Id);
                 }
                 else if (end.To == ThreadTo.LostThing)
                 {

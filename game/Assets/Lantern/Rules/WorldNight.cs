@@ -102,9 +102,14 @@ namespace Lantern.Rules
         public readonly int? HeldBy;
         /// <summary>Until then by the Host's clock it stands where somebody brought it. 0 if it does not wait.</summary>
         public readonly double WaitingUntil;
+        public readonly TwinMood Mood;
+        /// <summary>Its number in WorldGuest.Mobs while it is cross, else 0. Draw that Mob then, with this one's Stitch.</summary>
+        public readonly int MobId;
+        /// <summary>Until then by the Host's clock it lies there beaten. 0 if it does not.</summary>
+        public readonly double CalmedUntil;
 
         public NightTwin(int id, int pairId, LostThingKind kind, byte stitch, float x, float y, bool facesRight, double crossAt = 0,
-            int? heldBy = null, double waitingUntil = 0)
+            int? heldBy = null, double waitingUntil = 0, TwinMood mood = TwinMood.Calm, int mobId = 0, double calmedUntil = 0)
         {
             Id = id;
             PairId = pairId;
@@ -116,12 +121,16 @@ namespace Lantern.Rules
             CrossAt = crossAt;
             HeldBy = heldBy;
             WaitingUntil = waitingUntil;
+            Mood = mood;
+            MobId = mobId;
+            CalmedUntil = calmedUntil;
         }
 
         public bool Equals(NightTwin other) =>
             Id == other.Id && PairId == other.PairId && Kind == other.Kind && Stitch == other.Stitch
             && X == other.X && Y == other.Y && FacesRight == other.FacesRight && CrossAt == other.CrossAt
-            && HeldBy == other.HeldBy && WaitingUntil == other.WaitingUntil;
+            && HeldBy == other.HeldBy && WaitingUntil == other.WaitingUntil && Mood == other.Mood && MobId == other.MobId
+            && CalmedUntil == other.CalmedUntil;
 
         public override bool Equals(object other) => other is NightTwin twin && Equals(twin);
         public override int GetHashCode() => HashCode.Combine(Id, PairId, Kind, Stitch, X, Y, FacesRight, CrossAt);
@@ -139,9 +148,12 @@ namespace Lantern.Rules
         public readonly IReadOnlyList<int> SlowedPlayers;
         /// <summary>So many pairs have found each other in this Night.</summary>
         public readonly ushort PairsScored;
+        /// <summary>Some lost thing has turned cross in this Night: the line about it was said.</summary>
+        public readonly bool CrossSeen;
 
         public NightState(NightPhase phase, Area plot, ushort goal,
-            IReadOnlyList<NightTwin> twins = null, IReadOnlyList<int> slowedPlayers = null, ushort pairsScored = 0)
+            IReadOnlyList<NightTwin> twins = null, IReadOnlyList<int> slowedPlayers = null, ushort pairsScored = 0,
+            bool crossSeen = false)
         {
             Phase = phase;
             Plot = plot;
@@ -149,6 +161,7 @@ namespace Lantern.Rules
             Twins = twins ?? Array.Empty<NightTwin>();
             SlowedPlayers = slowedPlayers ?? Array.Empty<int>();
             PairsScored = pairsScored;
+            CrossSeen = crossSeen;
         }
 
         internal void Write(BinaryWriter writer)
@@ -160,6 +173,7 @@ namespace Lantern.Rules
             writer.Write(Plot.Height);
             writer.Write(Goal);
             writer.Write(PairsScored);
+            writer.Write(CrossSeen);
             IReadOnlyList<NightTwin> liveTwins = Twins ?? Array.Empty<NightTwin>();
             writer.Write((byte)liveTwins.Count);
             for (int i = 0; i < liveTwins.Count; i++)
@@ -177,6 +191,9 @@ namespace Lantern.Rules
                 if (t.HeldBy is int holder)
                     writer.Write(holder);
                 writer.Write(t.WaitingUntil);
+                writer.Write((byte)t.Mood);
+                writer.Write(t.MobId);
+                writer.Write(t.CalmedUntil);
             }
             IReadOnlyList<int> slowed = SlowedPlayers ?? Array.Empty<int>();
             writer.Write((byte)slowed.Count);
@@ -199,6 +216,9 @@ namespace Lantern.Rules
             ushort pairsScored = reader.ReadUInt16();
             if (phase != NightPhase.Open && pairsScored > 0)
                 throw new InvalidDataException("Pairs are only found in an open Night.");
+            bool crossSeen = PackedRecord.ReadYesOrNo(reader);
+            if (phase != NightPhase.Open && crossSeen)
+                throw new InvalidDataException("Nothing turns cross outside an open Night.");
 
             byte twinCount = Messages.ReadUpTo(reader, WorldNight.MaxLivePairs * 2);
             if (phase != NightPhase.Open && twinCount > 0)
@@ -225,7 +245,16 @@ namespace Lantern.Rules
                 double waitingUntil = Messages.ReadTime(reader);
                 if (waitingUntil < 0 || heldBy.HasValue && waitingUntil != 0)
                     throw new InvalidDataException("A Night twin waits, or it is held.");
-                twins[i] = new NightTwin(id, pairId, kind, stitch, x, y, facesRight, crossAt, heldBy, waitingUntil);
+                var mood = (TwinMood)Messages.ReadUpTo(reader, (int)TwinMood.Cross);
+                int mobId = reader.ReadInt32();
+                double calmedUntil = Messages.ReadTime(reader);
+                if (mood != TwinMood.Calm && (!crossSeen || !canCross || crossAt != 0 || heldBy.HasValue || waitingUntil != 0))
+                    throw new InvalidDataException("A Night twin that is not calm is only that.");
+                if (mood == TwinMood.Cross ? mobId <= 0 : mobId != 0)
+                    throw new InvalidDataException("A Night twin is a Mob while it is cross, and only then.");
+                if (calmedUntil < 0 || mood != TwinMood.Calmed && calmedUntil != 0)
+                    throw new InvalidDataException("A Night twin rests only after it was beaten.");
+                twins[i] = new NightTwin(id, pairId, kind, stitch, x, y, facesRight, crossAt, heldBy, waitingUntil, mood, mobId, calmedUntil);
             }
 
             byte slowedCount = Messages.ReadUpTo(reader, 4);
@@ -235,14 +264,14 @@ namespace Lantern.Rules
             for (int i = 0; i < slowedCount; i++)
                 slowed[i] = reader.ReadInt32();
 
-            return new NightState(phase, plot, goal, twins, slowed, pairsScored);
+            return new NightState(phase, plot, goal, twins, slowed, pairsScored, crossSeen);
         }
 
         public bool Equals(NightState other)
         {
             if (Phase != other.Phase || Plot.X != other.Plot.X || Plot.Y != other.Plot.Y
                 || Plot.Width != other.Plot.Width || Plot.Height != other.Plot.Height || Goal != other.Goal
-                || PairsScored != other.PairsScored)
+                || PairsScored != other.PairsScored || CrossSeen != other.CrossSeen)
                 return false;
             IReadOnlyList<NightTwin> aTwins = Twins ?? Array.Empty<NightTwin>();
             IReadOnlyList<NightTwin> bTwins = other.Twins ?? Array.Empty<NightTwin>();
@@ -306,7 +335,8 @@ namespace Lantern.Rules
                 TimerLeft = timerLeft;
             }
 
-            public NightTwin Snapshot() => new NightTwin(Id, PairId, Kind, Stitch, X, Y, FacesRight, CrossAt, HeldBy, WaitingUntil);
+            public NightTwin Snapshot() => new NightTwin(Id, PairId, Kind, Stitch, X, Y, FacesRight, CrossAt, HeldBy, WaitingUntil,
+                Mood, MobId, CalmedUntil);
         }
 
         public bool FirstNightDone { get; private set; }
@@ -430,7 +460,7 @@ namespace Lantern.Rules
                 || (!clock.IsDim && clock.IntoDay >= WorldClock.BrightLasts - WarningSeconds && IsScheduledOn(clock.Day)));
 
         internal NightState Snapshot(Area? stallPlot) =>
-            new NightState(Phase, stallPlot ?? default, Goal, twinViews.ToArray(), slowedPlayers.ToArray(), PairsScored);
+            new NightState(Phase, stallPlot ?? default, Goal, twinViews.ToArray(), slowedPlayers.ToArray(), PairsScored, CrossSeen);
 
         private bool IsScheduledOn(long day) =>
             NightPending || (!FirstNightDone && FirstNightDay == day) || (TonightRolledDay == day && TonightHasNight);
@@ -540,7 +570,8 @@ namespace Lantern.Rules
             if (StepGloveSlow(standing, hostClock))
                 discreteChanged = true;
             bool anyNear = IsAnyStandingNear(plot, standing);
-            if (StepTimers(anyNear, hostClock, passed))
+            bool wasCrossSeen = CrossSeen;
+            if (StepTimers(plot, anyNear, hostClock, passed))
                 discreteChanged = true;
 
             while (heldArrivals > 0 && LivePairsCount < MaxLivePairs)
@@ -570,7 +601,7 @@ namespace Lantern.Rules
 
             ClampForLowPopulation();
             RefreshTwinViews();
-            return (discreteChanged, moved, null);
+            return (discreteChanged, moved, CrossSeen && !wasCrossSeen ? new NightNotice(NightNoticeKind.FirstCross) : (NightNotice?)null);
         }
 
         private void OnNightOpened(Area plot, ulong seed, IReadOnlyList<(int Player, Body Body)> standing, double hostClock)
@@ -598,6 +629,7 @@ namespace Lantern.Rules
             slowedPlayers.Clear();
             PairsSpawned = 0;
             PairsScored = 0;
+            CrossSeen = false;
             found.Clear();
             NextPairIn = 0;
             heldArrivals = 0;
@@ -856,14 +888,19 @@ namespace Lantern.Rules
             return false;
         }
 
-        private bool StepTimers(bool anyNear, double hostClock, double passed)
+        private bool StepTimers(Area plot, bool anyNear, double hostClock, double passed)
         {
             bool changed = false;
             for (int i = 0; i < twins.Count; i++)
             {
                 TwinState twin = twins[i];
-                if (twin.Kind != LostThingKind.Boot && twin.Kind != LostThingKind.Umbrella)
+                if (!CanCross(twin.Kind) || twin.Mood == TwinMood.Cross)
                     continue;
+                if (twin.Mood == TwinMood.Calmed)
+                {
+                    changed |= LiesStill(twin, plot, hostClock);
+                    continue;
+                }
                 if (!anyNear || twin.StandsStill)
                 {
                     if (twin.CrossAt != 0)
@@ -881,6 +918,11 @@ namespace Lantern.Rules
                 if (passed > 0)
                     twin.TimerLeft = Math.Max(0, twin.TimerLeft - passed);
                 twin.CrossAt = hostClock + twin.TimerLeft;
+                if (twin.TimerLeft > Rounding)
+                    continue;
+                TurnsCross(twin);
+                CrossSeen = true;
+                changed = true;
             }
             return changed;
         }
@@ -1023,8 +1065,11 @@ namespace Lantern.Rules
                 writer.Write(t.Y);
                 writer.Write(t.FacesRight);
                 writer.Write(t.TimerLeft);
+                writer.Write((byte)t.Mood);
+                writer.Write(t.ChanceSpent);
             }
             writer.Write(PairsScored);
+            writer.Write(CrossSeen);
         });
 
         public void Unpack(byte[] packed)
@@ -1033,7 +1078,7 @@ namespace Lantern.Rules
             ushort spawned = 0, scored = 0;
             double pairIn = 0;
             int slotLetter = 0, held = 0, nPairId = 1, nTwinId = 1, sameRun = 0;
-            bool hadCross = false;
+            bool hadCross = false, crossSeen = false;
             LostThingKind? prevKind = null;
             (bool firstDone, long? firstDay, long? lastDay, long rolledDay, bool tonight, bool pending,
                 NightPhase phase, byte peak, long warnDay, long dimDay) = PackedRecord.Read(packed, Mark, reader =>
@@ -1084,17 +1129,26 @@ namespace Lantern.Rules
                     bool facesRight = PackedRecord.ReadYesOrNo(reader);
                     double timerLeft = Messages.ReadTime(reader);
                     bool canCross = kind == LostThingKind.Boot || kind == LostThingKind.Umbrella;
-                    if (timerLeft < 0 || timerLeft > CrossSeconds || (!canCross && timerLeft != 0))
+                    var mood = (TwinMood)Messages.ReadUpTo(reader, (int)TwinMood.Cross);
+                    bool spent = PackedRecord.ReadYesOrNo(reader);
+                    double most = mood == TwinMood.Calm ? CrossSeconds : mood == TwinMood.Calmed ? CalmSeconds : 0;
+                    if (timerLeft < 0 || timerLeft > most || (!canCross && timerLeft != 0))
                         throw new InvalidDataException("A saved twin has an impossible timer.");
-                    loadedTwins.Add(new TwinState(id, pairId, kind, stitch, x, y, facesRight, 0, timerLeft));
+                    if (!canCross && (mood != TwinMood.Calm || spent) || mood == TwinMood.Calmed && !spent)
+                        throw new InvalidDataException("A saved twin has an impossible mood.");
+                    loadedTwins.Add(new TwinState(id, pairId, kind, stitch, x, y, facesRight, 0, timerLeft) { Mood = mood, ChanceSpent = spent });
                 }
 
                 ushort sc = reader.ReadUInt16();
                 if (sc > sp)
                     throw new InvalidDataException("More pairs are found than ever came.");
+                bool seen = PackedRecord.ReadYesOrNo(reader);
+                if (!seen && loadedTwins.Exists(one => one.Mood != TwinMood.Calm || one.ChanceSpent))
+                    throw new InvalidDataException("One was cross, and nobody saw it.");
 
                 spawned = sp;
                 scored = sc;
+                crossSeen = seen;
                 pairIn = nIn;
                 slotLetter = sl;
                 held = h;
@@ -1117,6 +1171,7 @@ namespace Lantern.Rules
             dimLookedDay = dimDay;
             PairsSpawned = spawned;
             PairsScored = scored;
+            CrossSeen = crossSeen;
             NextPairIn = pairIn;
             NextSlotLetter = slotLetter;
             heldArrivals = held;
