@@ -197,12 +197,13 @@ namespace Lantern.Rules
             int took = damage < now.Health ? damage : now.Health;
             if (took < now.Health)
                 SetBoss(now.With(now.Health - took, 0));
-            else
+            else if (homeFight.Beat() && lasting.IsBeaten(NobodyHome.Number))
             {
-                homeFight.Beat();
-                lasting.IsBeaten(NobodyHome.Number);
-                // What a win gives and leaves comes with slices 7 and 8. The shutters go back with the ground.
-                SetBoss(now.With(0, 0).In(BossPhase.Beaten, clock));
+                var newlyOwed = new HashSet<int>();
+                GivePrize(NobodyHome.Prize, guests.Keys.Where(homeFight.IsIn), Rolls, newlyOwed);
+                BossKeeps(NobodyHome.Number, home.Whole);
+                SetBoss(now.With(0, 1).In(BossPhase.Beaten, clock), newlyOwed);
+                HouseChanged?.Invoke();
             }
             return took;
         }

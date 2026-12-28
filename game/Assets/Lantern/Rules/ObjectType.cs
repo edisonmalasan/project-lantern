@@ -209,7 +209,16 @@ namespace Lantern.Rules
         }
 
         /// <summary>What a player puts down with this Item in the hand, or null.</summary>
-        public static ObjectType Of(ItemKind item) =>
-            item == ItemKind.None ? null : Array.Find(all, type => type != null && type.Item == item);
+        public static ObjectType Of(ItemKind item) => item switch
+        {
+            ItemKind.None => null,
+            ItemKind.HouseDoor => Of(ObjectKind.Door),
+            ItemKind.HouseTable => Of(ObjectKind.Table),
+            ItemKind.HouseChair => Of(ObjectKind.Chair),
+            ItemKind.HouseBed => Of(ObjectKind.Bed),
+            ItemKind.HouseChest => Of(ObjectKind.Chest),
+            ItemKind.HouseLamp => Of(ObjectKind.Lamp),
+            _ => Array.Find(all, type => type != null && type.Item == item)
+        };
     }
 }
