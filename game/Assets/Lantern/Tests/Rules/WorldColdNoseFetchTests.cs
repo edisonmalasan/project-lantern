@@ -421,18 +421,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ColdNoseLeavesAFullBagAloneUntilThereIsRoom()
+        public void ColdNoseLeavesAFullBagAloneUntilThereIsRoom([Values] bool hidden)
         {
             Pc reed = KeeperOfNose();
             Fill(reed);
             int id = loose.Add(new Stack(ItemKind.Brick, 7), OnGround(169));
             float from = Nose.X;
-            Fight(3, () =>
+            Fight(hidden ? 3 : 1, () =>
             {
                 Assert.AreEqual(from, Nose.X);
                 Assert.IsFalse(loose.IsCarried(id));
             });
+            Assert.AreEqual(hidden ? HelperMood.Hides : HelperMood.Walks, Nose.Mood);
             HostsBag(reed).Put(20, default);
+            if (hidden)
+            {
+                // Room in the bag is not a wake-up. Walking one Block is.
+                Fight(0.2);
+                Assert.AreEqual((HelperMood.Hides, from), (Nose.Mood, Nose.X));
+                Assert.IsFalse(loose.IsCarried(id));
+                Move(reed, 161.5f);
+            }
             PlayUntil(() => loose.IsCarried(id), 2);
             PlayUntil(() => HostsBag(reed).CountOf(ItemKind.Brick) == 7, 2);
         }
