@@ -141,7 +141,8 @@ namespace Lantern.Tests.Rules
         public void GoingHomeRechecksEachGhostAfterTheFirstHelperGoes()
         {
             LampAt(30);
-            Pc b = Joined(2, 161.5f), a = Joined(1), c = Joined(3), d = Joined(4, 210.5f);
+            // Too far from both helpers to be brought back while they hold.
+            Pc b = Joined(2, 161.5f), a = Joined(1), c = Joined(3, 165.5f), d = Joined(4, 210.5f);
             host.Hurt(c.Player, 100, HurtFrom.Boss);
             host.Hurt(d.Player, 100, HurtFrom.Boss);
             Play(0.5);
@@ -324,6 +325,48 @@ namespace Lantern.Tests.Rules
             Arrives(a, held);
             Play(3.5);
             Assert.IsEmpty(moves);
+        }
+
+        [Test]
+        public void GoingHomeNeedsABeginInTimeAndAnArrivalThatWasHeard()
+        {
+            LampAt(170);
+            Pc a = Joined(1);
+            var moves = MovesOn(a);
+            HomeKey(a);
+            byte[] begin = a.ToHost.Sent.Last();
+            a.ToHost.Cut();
+            int hold = BitConverter.ToInt32(begin, 3);
+            void Begins() => Arrives(a, begin, message => hold = BitConverter.ToInt32(message, 3));
+            void Holds() => Arrives(a, begin.Take(15).Append((byte)3).Concat(BitConverter.GetBytes(hold)).ToArray());
+            HomeResult Last() => (HomeResult)a.ToGuest.Sent.Last(message => message[0] == 155)[8];
+
+            // Held twice for a Begin that was lost.
+            Holds();
+            Holds();
+            Play(4);
+            Assert.IsEmpty(moves);
+            Assert.AreEqual(0, Told(a, 155));
+
+            Begins();
+            Play(10.1);
+            Assert.AreEqual(HomeResult.Retry, Last());
+            Holds();
+            Play(1);
+            Assert.IsEmpty(moves);
+
+            Begins();
+            Holds();
+            for (int i = 0; i < 200 && moves.Count == 0; i++)
+                PlayATick();
+            Assert.AreEqual(1, moves.Count);
+            // The answer to this move is lost, so the Host still waits for it.
+            a.ToHost.Cut();
+            Begins();
+            Assert.AreEqual(HomeResult.Retry, Last());
+            Holds();
+            Play(4);
+            Assert.AreEqual(1, moves.Count);
         }
 
         [Test]
