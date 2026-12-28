@@ -367,7 +367,7 @@ namespace Lantern.Tests.Rules
         public void HardHeadSweepPassesPlatformsAndOpenDoorsStopsAtShutDoorAndSharesPushEveryWithWallJelly()
         {
             Pc reed = HardHeadDasher(true, x: 160.5f);
-            int friendMob = Dummy(163.5f);
+            int friendMob = Dummy(161.6f);
 
             // Platform in sweep does NOT stop the dash; shut Door at 166 DOES stop sweep for Mob at 166.8 unless opened!
             truth[new Spot(162, Ground)] = new Block(BlockKind.Timber, BlockShape.Platform);
@@ -385,12 +385,12 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(164.2f, pushes.Single().Push.ToX, 1e-4f);
 
             // Open the door (walking in reach first) within 2 s -> friendMob STILL on WallJelly.PushEvery cooldown (NOT pushed!), behindDoor IS pushed!
-            WalkTo(reed, 162.5f);
+            WalkTo(reed, 163.0f);
             Assert.AreEqual(Refusal.None, reed.Guest.UseDoor(new Spot(165, Ground), true, reed.Body));
             Play(1.5);
             Assert.IsFalse(objects.IsShutDoor(new Spot(165, Ground)), "door should be open");
             pushes.Clear();
-            DashHead(reed, x: 162.5f, y: reed.Body.Y, facesLeft: false);
+            DashHead(reed, x: 163.0f, y: reed.Body.Y, facesLeft: false);
             Play(0.2);
             Assert.AreEqual(new[] { behindDoor }, pushes.Select(p => p.Mob).ToArray());
 
@@ -408,13 +408,13 @@ namespace Lantern.Tests.Rules
             // And vice versa: WallJelly push blocks Hard Head within 2 s, allows at 2.0 s.
             Play(0.5);
             pushes.Clear();
-            DashHead(reed, x: 162.5f, y: reed.Body.Y, facesLeft: false);
+            DashHead(reed, x: 163.0f, y: reed.Body.Y, facesLeft: false);
             Play(0.2);
             Assert.IsEmpty(pushes, "WallJelly push blocks Hard Head within 2 s");
 
             Play(1.6);
             pushes.Clear();
-            DashHead(reed, x: 162.5f, y: reed.Body.Y, facesLeft: false);
+            DashHead(reed, x: 163.0f, y: reed.Body.Y, facesLeft: false);
             Play(0.2);
             Assert.AreEqual(new[] { behindDoor }, pushes.Select(p => p.Mob).ToArray());
         }
