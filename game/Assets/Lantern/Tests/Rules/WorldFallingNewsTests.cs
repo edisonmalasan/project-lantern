@@ -150,6 +150,34 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void OneInTheNextColumnDoesNotHoldItUp()
+        {
+            PileOnStone(162, Ground + 40, 1);
+            // It falls into a hole, so it comes to lie lower, and it is down first.
+            PileOnStone(163, Ground + 15, 3);
+            truth[new Spot(163, Ground - 1)] = truth[new Spot(163, Ground - 1)].Dug();
+            Pc reed = Joined(1);
+            Undercut(162, Ground + 39);
+            Undercut(163, Ground + 14);
+            Play(0.7);
+            Assert.AreEqual(2, reed.Guest.LooseFalls.Count);
+            (int number, LooseFall high) = reed.Guest.LooseFalls.Where(one => one.Value.From.X == 162).Select(one => (one.Key, one.Value)).Single();
+            LooseFall beside = reed.Guest.LooseFalls.Values.Single(fall => fall.From.X == 163);
+            Assert.AreEqual((Ground, Ground - 1), (high.Landing, beside.Landing));
+            for (double at = high.Since; at < high.Since + 4; at += 0.05)
+                Assert.AreEqual(high.FootAt(at), reed.Guest.FootOf(number, at));
+
+            while (reed.Guest.LooseFalls.Count == 2)
+                PlayATick();
+            Assert.AreEqual(number, reed.Guest.LooseFalls.Keys.Single(), "the other one is down");
+            Assert.AreEqual(high.FootAt(now), reed.Guest.FootOf(number, now));
+            Assert.Greater(reed.Guest.FootOf(number, now), Ground + 5f, "this one falls on");
+            Play(4);
+            Assert.AreEqual((Rows(Ground, 1), Rows(Ground - 1, 3)), (RubbleIn(truth, 162), RubbleIn(truth, 163)));
+            AssertTheSame(reed);
+        }
+
+        [Test]
         public void WhatIsBuiltBetweenTwoPiecesHoldsOnlyTheUpperOne()
         {
             PileOnStone(162, Ground + 60, 1);
@@ -303,8 +331,8 @@ namespace Lantern.Tests.Rules
             // Sixteen, up to the highest row, that need not fall at all.
             reed.Guest.Hear(SayFall(10, 1, 319, 304, 304, now, 16, Enumerable.Repeat(rubble, 16).ToArray()));
             CollectionAssert.AreEquivalent(new[] { 9, 10 }, reed.Guest.LooseFalls.Keys);
-            // One beside it is not in its way.
-            reed.Guest.Hear(SayFall(11, 1, 163, Ground + 9, Ground - 1, now, 1, rubble));
+            // One beside it is not in its way, though its upper Block lies higher than this one's foot.
+            reed.Guest.Hear(SayFall(11, 1, 163, Ground + 9, Ground - 1, now, 2, rubble, rubble));
             Assert.AreEqual(Ground, reed.Guest.FootOf(9, now + 99));
             reed.Guest.Hear(SayFall(11, 0, 0, 0, 0, 0, 0).Take(6).ToArray());
             reed.Guest.Hear(SayFall(9, 0, 0, 0, 0, 0, 0).Take(6).ToArray());
