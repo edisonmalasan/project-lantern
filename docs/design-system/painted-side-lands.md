@@ -220,6 +220,26 @@ Use the [boxes and pivots](art/dunes-cuts/carvings-cuts.json) at 160 px per Bloc
 | `bucket-bird` | 433 × 156 | 2.71 × 0.98 |
 | `pot-mouse` | 329 × 157 | 2.06 × 0.98 |
 
+#### The plants, cut and put together
+
+[![Firs of 6, 8, 12, 10 and 7 Blocks and a stump, by day and in the Dim](pictures/whitewood-plants.png)](pictures/whitewood-plants.png)
+
+[![Palms of 6, 9 and 7 Blocks, cacti, saltwort, a thornbush and a stump, by day and in the Dim](pictures/dunes-plants.png)](pictures/dunes-plants.png)
+
+W4 and D5 are cut from [the fir](whitewood-fir.png) and [the Dunes' plants](dunes-plants.png) into [one sheet](art/whitewood-cuts/plants-cuts.png) of 1024 × 1024 and [one](art/dunes-cuts/plants-cuts.png) of 1024 × 928, at 160 px per Block. The lists beside them ([fir](art/whitewood-cuts/plants-cuts.json), [Dunes](art/dunes-cuts/plants-cuts.json)) give the box and pivot of each part, and under `trees` every height with its parts from back to front. The game only has to draw them.
+
+- **Fir, 6 to 12 Blocks:** a trunk, skirts of boughs and the tip. The skirts come again, mirrored and in other sizes. From 7 Blocks on a second trunk without roots stands behind the boughs.
+- **Palm, 6 to 9 Blocks:** the trunk is cut along the ragged lips of its rings. From 8 Blocks on its middle comes twice.
+- **Cactus, 1 to 3 Blocks:** pieces of one Block, for it grows back Spot by Spot. Three high it is foot, middle and top, two high foot and top. One high has a drawing of its own. Each piece fades out over the one below, and the foot is cut flat, so that it stands in the sand. The painting was 0.35 Blocks wide at that height, thinner than its prick box of 0.6. So the pieces are taken larger from its foot, its middle and its top. Two or three high it is 0.7 wide, one high a little over 0.6.
+- **Saltwort, the thornbush and both stumps** are single parts.
+
+| Sheet | Full | ⅓ | Lamp | 66 | 132 |
+|---|---:|---:|---:|---:|---:|
+| Fir | 11.65 | 18.62 | 10.46 | 10.11 | 9.98 |
+| Dunes | 12.91 | 17.46 | 10.24 | 9.76 | 9.82 |
+
+Run `node docs/design-system/tools/side-plants.mjs whitewood` or `dunes` to check them, with `make` to cut them again, or `view` for the picture alone. Frost mint (W5) is not painted yet. Not yet compared: a Lantern Spirit beside them, and the Gulps, which are not painted.
+
 ### Reading the measurements
 
 Run `node docs/design-system/tools/side-ground.mjs whitewood` and `node docs/design-system/tools/side-ground.mjs dunes` to check the exported files. Append `make` to recut the original paintings and rebuild the pictures, or `view` for the pictures alone. [The cutter](tools/side-ground.mjs) distributes the colour difference over eight samples at each end and centres the field on its swatch. On D4 it drops two duplicate rows of mortar and moves the join to the middle of a course. [The comparison](tools/side-ground-view.mjs) uses unmirrored repeats reduced fivefold for the contact sheet.

@@ -19,7 +19,7 @@ namespace Lantern.Rules
             writer.Write((byte)mark);
             writer.Write(Version);
             holds(writer);
-            writer.Write(PackedBag.CheckNumber(packed.ToArray(), (int)packed.Length));
+            writer.Write(PackedBag.CheckNumber(packed.GetBuffer(), (int)packed.Length));
             return packed.ToArray();
         }
 

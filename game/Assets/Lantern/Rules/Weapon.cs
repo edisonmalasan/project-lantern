@@ -31,7 +31,9 @@ namespace Lantern.Rules
         /// <summary>A line to the first thing, and what hangs there hurts all round it; holding repeats.</summary>
         Pull,
         /// <summary>A press sends a ball along the ground, by its own rules (RollerBall); holding repeats.</summary>
-        Roll
+        Roll,
+        /// <summary>Turn while held and throw on release.</summary>
+        Orbit
     }
 
     /// <summary>What kind of weapon it is: what a thread adds to it (ThreadMoves), and later what makes it stronger.</summary>
@@ -156,6 +158,7 @@ namespace Lantern.Rules
         public WeaponClass Class => Style switch
         {
             HandStyle.Shoot when Kind == ItemKind.CamelSpit => WeaponClass.Spark,
+            HandStyle.Throw when Kind == ItemKind.ThighBone => WeaponClass.Steel,
             HandStyle.Wound or HandStyle.Throw or HandStyle.Shoot or HandStyle.Roll => WeaponClass.Shot,
             HandStyle.Candle or HandStyle.Once or HandStyle.Hang or HandStyle.Scatter or HandStyle.Pull => WeaponClass.Spark,
             HandStyle.Baton => WeaponClass.Flock,
@@ -296,6 +299,10 @@ namespace Lantern.Rules
 
         public static readonly Weapon CamelSpit = new Weapon(ItemKind.CamelSpit, HandStyle.Shoot, 0.04, 0, 0.36,
             new Power(11, 9f, 15f, 0.6f, 10f, round: 0.2f));
+        public static readonly Weapon ThighBone = new Weapon(ItemKind.ThighBone, HandStyle.Throw, 0.1, 0, 0.56,
+            new Power(23, 9f, 16f, 2f));
+        public static readonly Weapon Conker = new Weapon(ItemKind.Conker, HandStyle.Orbit, 0.1, 0.1, 0.3,
+            new Power(19, 2.5f));
 
         private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
 
@@ -321,8 +328,10 @@ namespace Lantern.Rules
             ItemKind.BellPull => BellPull,
             ItemKind.UnderGlass => UnderGlass,
             ItemKind.Icicle => Icicle,
+            ItemKind.Conker => Conker,
             ItemKind.SnowRoller => SnowRoller,
             ItemKind.CamelSpit => CamelSpit,
+            ItemKind.ThighBone => ThighBone,
             _ => null
         };
 

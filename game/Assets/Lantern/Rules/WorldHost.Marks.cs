@@ -2,7 +2,7 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
-    // What hits leave behind for later ones: HitMarks. So far the Icicle's.
+    // What hits leave behind for later ones: HitMarks. The Icicle counts on a body and the Thigh Bone on the thrower.
     public sealed partial class WorldHost
     {
         /// <summary>

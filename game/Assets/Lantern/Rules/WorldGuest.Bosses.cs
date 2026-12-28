@@ -8,6 +8,43 @@ namespace Lantern.Rules
     // What the Host says of bosses, and choosing a card of a beaten one.
     public sealed partial class WorldGuest
     {
+        public bool IsSitting { get; private set; }
+        public void StandUp() => IsSitting = false;
+
+        public bool CanSit(Spot seat, byte bench, Body player) =>
+            IsIn && bosses.TryGetValue(NobodyHome.Number, out BossState boss) && boss.Phase == BossPhase.Fighting
+            && lives.TryGetValue(Player, out LifeNow life) && Ground?.IsUnknown(seat) != true
+            && NobodySeats.Check(new NobodyHouse(boss.Place), Objects, PartsOf(boss.Boss), Player, life.State,
+                player, seat, bench) == Refusal.None;
+
+        /// <summary>Use 0 for a real chair, otherwise the bench's part number. The Host decides.</summary>
+        public Refusal Sit(Spot seat, byte bench, Body player)
+        {
+            if (!IsIn || !bosses.TryGetValue(NobodyHome.Number, out BossState boss) || boss.Phase != BossPhase.Fighting)
+                return Refusal.NotYet;
+            Ask(MessageKind.Sit, player, writer =>
+            {
+                writer.Write(boss.Since);
+                Messages.Write(writer, seat);
+                writer.Write(bench);
+            });
+            return Refusal.None;
+        }
+
+        private static (int, BossPart[]) ReadParts(BinaryReader reader)
+        {
+            int boss = reader.ReadUInt16();
+            BossPart[] parts = Messages.ReadBossParts(reader);
+            if (boss == NobodyHome.Number)
+                for (int i = 0; i < parts.Length; i++)
+                {
+                    BossPart part = parts[i];
+                    if (NobodySeats.Marker(part.Kind))
+                        parts[i] = new BossPart(part.Kind, part.Number, part.Health, part.X, part.Y, reader.ReadInt32());
+                }
+            return (boss, parts);
+        }
+
         private readonly Dictionary<int, BossState> bosses = new Dictionary<int, BossState>();
         private readonly Dictionary<int, BossAttack> attacks = new Dictionary<int, BossAttack>();
         private readonly Dictionary<int, BossSnare> snares = new Dictionary<int, BossSnare>();
@@ -88,12 +125,16 @@ namespace Lantern.Rules
                         sentHome.Clear();
                     bosses[state.Boss] = state;
                     if (state.Phase != BossPhase.Fighting)
+                    {
                         bossParts.Remove(state.Boss);
+                        if (state.Boss == NobodyHome.Number)
+                            EndHouseOrder();
+                    }
                     return true;
                 }
                 case MessageKind.BossParts:
                 {
-                    (int boss, BossPart[] parts) = Messages.ReadAll(reader, r => (r.ReadUInt16(), Messages.ReadBossParts(r)));
+                    (int boss, BossPart[] parts) = Messages.ReadAll(reader, ReadParts);
                     if (bosses.TryGetValue(boss, out BossState fights) && fights.Phase == BossPhase.Fighting)
                         bossParts[boss] = parts;
                     return true;
@@ -101,11 +142,17 @@ namespace Lantern.Rules
                 case MessageKind.BossAttack:
                 {
                     (int boss, BossAttack attack) = Messages.ReadAll(reader, r => (r.ReadUInt16(), Messages.ReadBossAttack(r)));
+                    if (boss == NobodyHome.Number && attack.Move > (int)NobodyMove.Tilt)
+                        throw new InvalidDataException("Unknown house order.");
                     attacks.Remove(boss);
+                    if (boss == NobodyHome.Number)
+                        EndHouseOrder();
                     // The Host's own player has no Ground to wait for.
                     if (!bosses.TryGetValue(boss, out BossState there) || Ground?.Has(there.Place) == false)
                         return true;
                     attacks[boss] = attack;
+                    if (boss == NobodyHome.Number)
+                        BeginHouseOrder(there, attack);
                     BossAttacks?.Invoke(boss, attack);
                     return true;
                 }
@@ -115,6 +162,8 @@ namespace Lantern.Rules
                     if (attacks.TryGetValue(boss, out BossAttack attack) && attack.Number == number)
                     {
                         attacks.Remove(boss);
+                        if (boss == NobodyHome.Number)
+                            EndHouseOrder();
                         BossAttackOver?.Invoke(boss, attack);
                     }
                     return true;

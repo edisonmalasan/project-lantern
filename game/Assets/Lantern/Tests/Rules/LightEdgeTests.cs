@@ -109,10 +109,15 @@ namespace Lantern.Tests.Rules
             light.Update(new Spot(70, 40), 57, 46, lamp, Light.DaylightInTheBright);
             Walk();
 
-            long before = GC.GetAllocatedBytesForCurrentThread();
-            Walk();
-
-            Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 2_000);
+            // .NET itself allocates a little now and then. A grid thrown away shows in every walk.
+            long least = long.MaxValue;
+            for (int attempt = 0; attempt < 5; attempt++)
+            {
+                long before = GC.GetAllocatedBytesForCurrentThread();
+                Walk();
+                least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - before);
+            }
+            Assert.Less(least, 2_000);
         }
 
         // One Light is used for rectangles of many sizes, big ones first, against a fresh one each time.

@@ -234,7 +234,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.Join();
             byte[] hello = reed.ToHost.Sent.Single();
             reed.ToHost.Cut();
-            Assert.AreEqual(65, BitConverter.ToUInt16(hello, 1), "The version sent in Hello");
+            Assert.AreEqual(66, BitConverter.ToUInt16(hello, 1), "The version sent in Hello");
             // The kind, another version, and nothing this version could read.
             host.Hear(1, new byte[] { hello[0], (byte)(hello[1] + 1), hello[2], 9, 9 });
             Play(1);
@@ -713,7 +713,6 @@ namespace Lantern.Tests.Rules
             var spot = new Spot(161, Ground - 1);
             truth[spot] = truth[spot].Painted(27).WallPainted(13);
             Pc reed = Joined(1), wick = Joined(2, 163.5f);
-            Assert.AreEqual(65, BitConverter.ToUInt16(reed.ToHost.Sent.First(), 1));
             Assert.AreEqual(truth[spot], reed.Guest.World[spot]);
             Assert.AreEqual(Refusal.None, reed.Guest.Dig(spot, reed.Body));
             byte[] dig = reed.ToHost.Sent.Last();
@@ -872,8 +871,8 @@ namespace Lantern.Tests.Rules
             reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body);
             Play(1);
             var kinds = reed.ToGuest.Sent.GroupBy(message => message[0]).Select(some => some.Last()).ToList();
-            Assert.AreEqual(16, kinds.Count,
-                "Welcome, a Chunk, a changed Spot, an answer, the bag, what lies loose, how they are, what they wear, the lamps, boxes, flames and Little Uncles that stand, the Porch Lights, the bosses that burn, the jars, and the faces");
+            Assert.AreEqual(17, kinds.Count,
+                "Welcome, a Chunk, a changed Spot, an answer, the bag, what lies loose, how they are, what they wear, the lamps, boxes, flames and Little Uncles that stand, the Porch Lights, the bosses that burn, the jars, the faces and the Quests");
 
             foreach (byte[] message in kinds)
                 for (int length = 0; length < message.Length; length++)

@@ -104,6 +104,8 @@ namespace Lantern.Rules
                         throw new InvalidDataException("No hit gives health.");
                     if (by.Of == HurtOf.Host)
                         hurtsByHost++;
+                    if (damage > 0)
+                        StandUp();
                     WasHurt?.Invoke(by, damage);
                     return true;
                 }

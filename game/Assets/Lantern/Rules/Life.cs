@@ -16,7 +16,9 @@ namespace Lantern.Rules
         /// <summary>A ball that Still Coming has thrown.</summary>
         Ball = 5,
         /// <summary>A trap's. Number is the organ, Which when its key began to turn, Part the pin.</summary>
-        Trap = 6
+        Trap = 6,
+        /// <summary>A cactus's prick. Number is the base Spot's X and Which its Y.</summary>
+        Cactus = 7
     }
 
     /// <summary>Against what Armour is asked to help.</summary>
@@ -72,6 +74,8 @@ namespace Lantern.Rules
         public static HurtBy Ball(int ball) => new HurtBy(HurtOf.Ball, ball, 0, 0);
         /// <summary>A pin of a Pin organ. organ and began are of the TrapSeen on this PC.</summary>
         public static HurtBy Trap(int organ, double began, int pin) => new HurtBy(HurtOf.Trap, organ, began, (byte)pin);
+        /// <summary>A standing cactus at its base Spot.</summary>
+        public static HurtBy Cactus(Spot spot) => new HurtBy(HurtOf.Cactus, spot.X, spot.Y, 0);
         /// <summary>Only the Host says so. From a Guest it counts for nothing.</summary>
         public static HurtBy Host => new HurtBy(HurtOf.Host, 0, 0, 0);
 

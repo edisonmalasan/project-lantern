@@ -283,14 +283,17 @@ namespace Lantern.Tests.Rules
         {
             SavedCharacter rich = Rich();
             byte[] file = FileOf(rich), end = End(rich);
-            // The open pots, the face and the kinds they have held follow the coins.
-            byte[] known = rich.PackKnown(), rest = new byte[27 + 3].Concat(BitConverter.GetBytes(known.Length)).Concat(known).ToArray(),
+            // The open pots, the face, the kinds they have held and whom they have met follow the coins.
+            byte[] rest = new byte[27 + 3].Concat(Part(rich.PackKnown())).Concat(Part(rich.Met.Pack())).ToArray(),
                 start = file.Take(file.Length - 4 - rest.Length - end.Length).ToArray();
             Assert.AreEqual(file, Closed(start.Concat(end).Concat(rest).ToArray()), "This is how it is written.");
 
             foreach (byte version in new byte[] { 2, 3 })
                 Assert.AreEqual("coins 0, flames 0, misses 0, given , cards , owed  and 0 coins, iron 5", Text(OpenCharacter(OfVersion(version, start))));
-            Assert.AreEqual(Text(rich), Text(OpenCharacter(OfVersion(4, start.Concat(end)))));
+            SavedCharacter fourth = OpenCharacter(OfVersion(4, start.Concat(end)));
+            Assert.AreEqual(Text(rich), Text(fourth));
+            Assert.IsEmpty(fourth.Met.Mobs);
+            Assert.IsEmpty(fourth.Met.Bosses, "Nothing of theirs is a boss's.");
 
             void Damaged(IEnumerable<byte> bytes, string what) => Assert.AreEqual(SaveRefusal.Damaged,
                 Assert.Throws<SaveRefusedException>(() => SavedCharacter.Visitor(OfVersion(4, bytes)), what).Why, what);

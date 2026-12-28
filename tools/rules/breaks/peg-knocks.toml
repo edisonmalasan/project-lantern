@@ -1,0 +1,305 @@
+[[break]]
+name = "Peg waits inside the cellar"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "if (cellar.Contains(at) || !Available(at))"
+new = "if (!Available(at))"
+
+[[break]]
+name = "the farthest reachable column wins"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "Math.Abs(at.X - lamp.X) + Math.Abs(at.Y - lamp.Y)"
+new = "-Math.Abs(at.X - lamp.X) + Math.Abs(at.Y - lamp.Y)"
+
+[[break]]
+name = "Peg never walks a whole route"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "if (whole.HasValue)"
+new = "if (whole.HasValue && whole.Value.X < 0)"
+
+[[break]]
+name = "a place where Crumb waits is free"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "Stands(world, at) && free(at)"
+new = "Stands(world, at)"
+
+[[break]]
+name = "the other side of the lamp is never tried"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "if (canStand(other))"
+new = "if (!onlyBeside && canStand(other))"
+
+[[break]]
+name = "Peg waits farther along the row when both places are taken"
+file = "game/Assets/Lantern/Rules/ResidentWays.cs"
+old = "if (onlyBeside)"
+new = "if (onlyBeside && lamp.X < 0)"
+
+[[break]]
+name = "Peg searches from scratch each tick"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.Check |= changed;"
+new = "walk.Check |= changed || it.Kind == ResidentKind.Peg;"
+
+[[break]]
+name = "a Ghost does not see Peg"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (guest.Who == null)"
+new = "if (guest.Who == null || !guest.Stands)"
+
+[[break]]
+name = "forty Blocks are outside the circle"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "here.IsWithin(ResidentListener.Range,"
+new = "here.IsWithin(ResidentListener.Range - 0.01f,"
+
+[[break]]
+name = "a player beyond forty keeps Peg there"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "here.IsWithin(ResidentListener.Range,"
+new = "here.IsWithin(ResidentListener.Range + 0.2f,"
+
+[[break]]
+name = "a friend coming back lets the clock run"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "                    walk.AloneSince = null;\n                    return;\n                }\n                anybody = true;"
+new = "                    return;\n                }\n                anybody = true;"
+
+[[break]]
+name = "time counts with nobody in the World"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (!anybody)"
+new = "if (!anybody && clock < 0)"
+
+[[break]]
+name = "nine seconds of quiet are enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.AloneSince.Value + 10"
+new = "walk.AloneSince.Value + 9"
+
+[[break]]
+name = "eleven seconds of quiet are needed"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.AloneSince.Value + 10"
+new = "walk.AloneSince.Value + 11"
+
+[[break]]
+name = "both places taken start a fresh wait"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "walk.AloneSince ??= clock;"
+new = "if (!walk.Arrival.HasValue) walk.AloneSince = clock;\n            walk.AloneSince ??= clock;"
+
+[[break]]
+name = "the Guest sees a greeting at the unseen arrival"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "if (unseen)\n                    writer.Write((byte)2);"
+new = ""
+
+[[break]]
+name = "the Host wakes a baker at the cellar"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "new ResidentState(FigureAt(feet), ResidentAct.ToLamp, feet)"
+new = "new ResidentState(ResidentKind.Crumb, ResidentAct.ToLamp, feet)"
+
+[[break]]
+name = "the figure at Pegs feet cannot be woken"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "ObjectKind.Peg => ResidentKind.Peg,"
+new = "ObjectKind.Peg => ResidentKind.None,"
+
+[[break]]
+name = "a rescue cuts every thread"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "EndThreadsOn(ThreadEnd.OnObject(feet));"
+new = "foreach (int player in guests.Keys) EndThreads(player);"
+
+[[break]]
+name = "the door Peg chose goes unmarked"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "MarkPegsDoor(door.Value);"
+new = "_ = door.Value;"
+
+[[break]]
+name = "a hold on Peg is never timed"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "objects[end.Spot].Kind is ObjectKind.Crumb or ObjectKind.Peg"
+new = "objects[end.Spot].Kind == ObjectKind.Crumb"
+
+[[break]]
+name = "Peg is an ordinary hook"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "it.Kind is ObjectKind.Crumb or ObjectKind.Peg ? MayWake"
+new = "it.Kind == ObjectKind.Crumb ? MayWake"
+
+[[break]]
+name = "the cellar has no aim"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "kind == ObjectKind.Peg : kind == ObjectKind.Crumb"
+new = "kind == ObjectKind.Crumb : kind == ObjectKind.Crumb"
+
+[[break]]
+name = "the baker is named as the one woken"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "(peg ? PegWoke : BakerWoke)?.Invoke(winner);"
+new = "BakerWoke?.Invoke(winner);"
+
+[[break]]
+name = "the wrong player hears Peg follow"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "if (Player == winner)"
+new = "if (Player == winner && !peg)"
+
+[[break]]
+name = "an unseen arrival is announced"
+file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
+old = "if (move == 2)"
+new = "if (move == 3)"
+
+[[break]]
+name = "the ice melts under Peg"
+file = "game/Assets/Lantern/Rules/WorldHost.Summer.cs"
+old = "?.Kind is ObjectKind.Crumb or ObjectKind.Peg"
+new = "?.Kind == ObjectKind.Crumb"
+
+[[break]]
+name = "only new Worlds have Peg"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "residents.CheckPeg(saved.Plan, saved.World, saved.Objects, withPeg);"
+new = "if (withPeg) residents.CheckPeg(saved.Plan, saved.World, saved.Objects, withPeg);"
+
+[[break]]
+name = "a missing Peg in a new list is forgiven"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "if (!inFile && !read && cellar.HasValue && figure != null)"
+new = "if (!read && cellar.HasValue && figure != null)"
+
+[[break]]
+name = "two Pegs in a file become one"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "result.all.ContainsKey(it.Kind) ||"
+new = "it.Kind == ResidentKind.Crumb && result.all.ContainsKey(it.Kind) ||"
+
+[[break]]
+name = "a stopped Peg need not stand at their figure"
+file = "game/Assets/Lantern/Rules/WorldResidents.cs"
+old = "|| figure != null && figure.Spot != peg.Feet"
+new = ""
+
+[[break]]
+name = "the message makes both of them bakers"
+file = "game/Assets/Lantern/Rules/ResidentState.cs"
+old = "new ResidentState(kind, act, feet, door, right, fellOn, next, since, dropping, returning)"
+new = "new ResidentState(ResidentKind.Crumb, act, feet, door, right, fellOn, next, since, dropping, returning)"
+
+[[break]]
+name = "the cellar is on the other side"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "peg.Feet.X > lamp.X"
+new = "peg.Feet.X < lamp.X"
+
+[[break]]
+name = "the carrier is forgotten on the way in"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "new QuestState(bun, bunCarrier, seconds"
+new = "new QuestState(bun, null, seconds"
+
+[[break]]
+name = "a new arrival gets a fresh five minutes"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "float seconds = (float)Math.Max(0, (bunUntil ?? clock) - clock);"
+new = "float seconds = 300;"
+
+[[break]]
+name = "the Changed answer leaves an old mark on screen"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "TellQuests(asked.Guest);"
+new = ""
+
+[[break]]
+name = "the Guest never hears about the reward"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "QuestDone?.Invoke(reward.Value);"
+new = "_ = reward.Value;"
+
+[[break]]
+name = "the file loses the chalk mark"
+file = "game/Assets/Lantern/Rules/WorldQuests.cs"
+old = "writer.Write(BunDone);\n            WriteDoor(writer, DoorDone, Mark);"
+new = "writer.Write(BunDone);\n            WriteDoor(writer, DoorDone, null);"
+
+[[break]]
+name = "the carrier can be somebody outside the World"
+file = "game/Assets/Lantern/Rules/WorldQuests.cs"
+old = "if (!here(carrier.Value))"
+new = "if (carrier.Value < 0)"
+
+[[break]]
+name = "a bun takes six minutes to cool"
+file = "game/Assets/Lantern/Rules/WorldQuests.cs"
+old = "seconds <= 300"
+new = "seconds <= 360"
+
+[[break]]
+name = "the loose bun has a carrier"
+file = "game/Assets/Lantern/Rules/WorldQuests.cs"
+old = "int? carrier = null;"
+new = "int? carrier = 0;"
+
+[[break]]
+name = "the thirteenth paint is plain"
+file = "game/Assets/Lantern/Rules/WorldQuests.cs"
+old = "b > 12"
+new = "b > 13"
+
+[[break]]
+name = "two pots can match"
+file = "game/Assets/Lantern/Rules/WorldQuests.cs"
+old = " || b == c)"
+new = " )"
+
+[[break]]
+name = "the mark may be outside the World"
+file = "game/Assets/Lantern/Rules/WorldQuests.cs"
+old = "done || !world.Contains(at) ||"
+new = "done ||"
+
+[[break]]
+name = "the reward is always handed over"
+file = "game/Assets/Lantern/Rules/WorldQuests.cs"
+old = "writer.Write(Owed);"
+new = "writer.Write(false);"
+
+[[break]]
+name = "the absent player gets the credit"
+file = "game/Assets/Lantern/Rules/WorldQuests.cs"
+old = "!here(gift.By) || "
+new = ""
+
+[[break]]
+name = "Peg takes the unseen way a second time"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = " && !it.Returning"
+new = ""
+
+[[break]]
+name = "Crumb chooses Pegs place"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "ways.Distance(spot).HasValue && LampFree(who, spot)"
+new = "ways.Distance(spot).HasValue"
+
+[[break]]
+name = "a boss puts both Residents on one Spot"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = " && LampFree(it.Kind, at)"
+new = ""
+
+[[break]]
+name = "the bun is forgotten on disk"
+file = "game/Assets/Lantern/Rules/WorldQuests.cs"
+old = "writer.Write(BunDone);"
+new = "writer.Write(false);"
+
+[[break]]
+name = "the door is never done on disk"
+file = "game/Assets/Lantern/Rules/WorldQuests.cs"
+old = "            WriteDoor(writer, DoorDone, Mark);"
+new = "            WriteDoor(writer, false, Mark);"

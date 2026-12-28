@@ -1,0 +1,241 @@
+# Where things come from (#100, slice 1) and BossPrize.All. How: the top of tools/break_rules.py.
+
+[[break]]
+name = "BossPrize.All leaves out Great-Uncle Gulp"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = 'new[] { Hush.Prize, Uncle.Prize }'
+new = 'new[] { Hush.Prize }'
+
+[[break]]
+name = "a boss prize takes boss number 0"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = 'if (boss < 1)'
+new = 'if (boss < 0)'
+
+[[break]]
+name = "an unknown ItemKind does not throw"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'Item.Of(kind);'
+new = '{ }'
+
+[[break]]
+name = "what Crumb sells is left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'Add(Source.Sold(offer.Seller, offer.Coins));'
+new = '{ }'
+
+[[break]]
+name = "the selling price is off by one"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'Add(Source.Sold(offer.Seller, offer.Coins));'
+new = 'Add(Source.Sold(offer.Seller, offer.Coins + 1));'
+
+[[break]]
+name = "recipes are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'Add(Source.Made(recipe.Station));'
+new = '{ }'
+
+[[break]]
+name = "every recipe says made by hand"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'Add(Source.Made(recipe.Station));'
+new = 'Add(Source.Made(ItemKind.None));'
+
+[[break]]
+name = "trees, heaps and old beds are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'Add(Source.Gather(line.Kind));'
+new = '{ }'
+
+[[break]]
+name = "what falls at a tree's foot is left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''
+                    || line.AtFoot is LootLine foot && foot.Item == kind'''
+new = ''
+
+[[break]]
+name = "wild objects are listed by object kind too"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = ' && !IsWild(line)'
+new = ''
+
+[[break]]
+name = "wild objects are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'Add(Source.Wild);'
+new = '{ }'
+
+[[break]]
+name = "natural ground is left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''            if (AllBlocks.Any(block => block.IsNatural && Gives(block, kind)))
+                Add(Source.Ground);'''
+new = '{ }'
+
+[[break]]
+name = "non-natural ground counts even when another source exists"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'if (sources.Count == 0 && AllBlocks.Any(block => !block.IsNatural && Gives(block, kind)))'
+new = 'if (AllBlocks.Any(block => !block.IsNatural && Gives(block, kind)))'
+
+[[break]]
+name = "non-natural ground fallback is left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''            if (sources.Count == 0 && AllBlocks.Any(block => !block.IsNatural && Gives(block, kind)))
+                Add(Source.Ground);'''
+new = '{ }'
+
+[[break]]
+name = "Mobs are not ordered by number"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '.OrderBy(kind => (int)kind)'
+new = '.OrderByDescending(kind => (int)kind)'
+
+[[break]]
+name = "one in three counts as rare instead of often"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'a * 3 >= b'
+new = 'a * 3 > b'
+
+[[break]]
+name = "one in five counts as often"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'a * 3 >= b'
+new = 'a * 5 >= b'
+
+[[break]]
+name = "what a Gulp swallowed is left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'if (mob == MobKind.Gulp)'
+new = 'if (mob == MobKind.None)'
+
+[[break]]
+name = "the Hill Ram's acorns are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''            if (mob == MobKind.HillRam && kind == ItemKind.Acorn)
+                rank = 2;'''
+new = '{ }'
+
+[[break]]
+name = "Nobody's Tracks' Thigh Bone is left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''            if (mob == MobKind.NobodysTracks && kind == ItemKind.ThighBone)
+                rank = Math.Max(rank, 1);'''
+new = '{ }'
+
+[[break]]
+name = "rare Mobs are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'Add(Source.MobRare(mob));'
+new = '{ }'
+
+[[break]]
+name = "bosses are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'Add(Source.Beaten(prize.Boss));'
+new = '{ }'
+
+[[break]]
+name = "a boss's first-win gift is left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''
+            || prize.First == kind'''
+new = ''
+
+[[break]]
+name = "a boss's remembered gift is left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''
+            || prize.Remembered == kind'''
+new = ''
+
+[[break]]
+name = "Great-Uncle Gulp's swallowed objects are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''
+            // Own line: what Great-Uncle Gulp leaves in the World after his first defeat.
+            || prize.Boss == Uncle.Number && Array.IndexOf(Uncle.Swallows, kind) >= 0'''
+new = ''
+
+[[break]]
+name = "pots of later places count even with weight 0 here"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'row.Weights[(int)place.Column] > 0'
+new = 'row.Weights[(int)place.Column] >= 0'
+
+[[break]]
+name = "special shots in pots are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''                if (row.What == FindThing.SpecialShots && IsSpecialShot(kind, withWeight))
+                    return true;'''
+new = '{ }'
+
+[[break]]
+name = "Grumpy Box and Low Note chests are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''            if (kind == ItemKind.GrumpyBox || kind == ItemKind.LowNote)
+                return true;'''
+new = '{ }'
+
+[[break]]
+name = "chests include step 3 rows before step 3"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''            foreach (ChestRow row in Finds.ChestRows)
+            {
+                if (row.Step > Finds.LastStep)
+                    continue;'''
+new = '''            foreach (ChestRow row in Finds.ChestRows)
+            {
+                if (row.Step > Finds.LastStep + 1)
+                    continue;'''
+
+[[break]]
+name = "brass bars in chests are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'FindThing.Metal or FindThing.FirstWorldMetal => kind == ItemKind.BrassBar,'
+new = 'FindThing.Metal or FindThing.FirstWorldMetal => false,'
+
+[[break]]
+name = "materials in chests are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'FindThing.Material => places.Any(place => place.Materials.Contains(kind)),'
+new = 'FindThing.Material => false,'
+
+[[break]]
+name = "special things in chests are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'FindThing.SomethingSpecial => places.Any(place => place.Specials.Contains(kind)),'
+new = 'FindThing.SomethingSpecial => false,'
+
+[[break]]
+name = "chests come before pots"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''            // 8. Pots.
+            if (IsInPots(kind, places))
+                Add(Source.Pots);
+
+            // 9. Chests.
+            if (IsInChests(kind, places))
+                Add(Source.Chests);'''
+new = '''            // 9. Chests.
+            if (IsInChests(kind, places))
+                Add(Source.Chests);
+
+            // 8. Pots.
+            if (IsInPots(kind, places))
+                Add(Source.Pots);'''
+
+[[break]]
+name = "worn starting tools are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = 'return start.Gear.Any(piece => piece.Value.Kind == kind);'
+new = 'return false;'
+
+[[break]]
+name = "carried starting items are left out"
+file = "game/Assets/Lantern/Rules/Sources.cs"
+old = '''                if (!start[place].IsNothing && start[place].Thing.Kind == kind)
+                    return true;'''
+new = '{ }'
