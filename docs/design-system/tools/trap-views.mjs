@@ -2,10 +2,25 @@
 import { Picture, chain, lay, move, sized, turned } from './painted.mjs';
 import { drawn, real } from './drawn.mjs';
 import { stamp, spirit, save } from './side-ground-view.mjs';
-import { spring, weight } from './trap-moves.mjs';
+import { spring, weight, steam } from './trap-moves.mjs';
 
 const B=77, scale=B/160;
 const scenes={
+  'steam-valve':{
+    title:'05    Steam valve', note:'0.70 s of whistle    /    1.50 s of steam    /    4.00 s to cool',
+    blocks:21, floor:358, lamps:[3.65,10.35,17.32], players:[1.25,19.55],
+    show({pose,wall,caption}) {
+      pose(2.6,0,steam(-1),'Ready');
+      pose(4.8,0,steam(3.1),'Cooling');
+      wall(6.6,0,3.82);
+      pose(6.6,-3.19,steam(.58),'',90);
+      pose(6.6,-1.79,steam(.73),'',90);
+      caption(10.1,'0.58   Whistle above     /     0.73   Live below');
+      pose(14.55,0,steam(.03),'0.03   First turn');
+      pose(16.25,0,steam(.27),'0.27   Second');
+      pose(18.35,0,steam(.56),'0.56   Third');
+    }
+  },
   'hour-weight':{
     title:'04    Hour weight', note:'0.90 s of rattle    /    Drop at 20 Blocks per second    /    Roll at 8',
     blocks:27, floor:501, lamps:[5.4,13.59,17.69], players:[1,25.96],
@@ -72,6 +87,7 @@ function proof(name,scene,parts,worldLight) {
       lay(page,drawn('<path fill="#344452" stroke="#0b111b" stroke-width="3" d="M'+(a-21)+' '+b+
         'h20v-'+height*B+'h-20Z"/>',w,h),move(0,0));
     }
+    function caption(left,label) { labels.push([left*B,y0+h-34,label,15,'#dedccf',true]); }
     function pose(left,offset,frame,label,angle=0) {
       const x=left*B,y=floor+offset*B;
       const parent=chain(move(x,y),chain(turned(angle),sized(scale)));
@@ -81,9 +97,9 @@ function proof(name,scene,parts,worldLight) {
         const p=parts.get(name);
         lay(page,p.q,chain(m,move(-p.hingeX,-p.hingeY)),{dark:p.ownLight?1:light(m[4],m[5]),much});
       }
-      if (label) labels.push([x,y0+h-34,label,15,'#dedccf',true]);
+      if (label) caption(left,label);
     }
-    scene.show({pose,wall,page,floor});
+    scene.show({pose,wall,page,floor,caption});
     players.forEach((x,i)=>spirit(page,i?'reed':'wick',x*B,floor,'idle',night?.3:.075));
     if (row===2) for (let i=0;i<page.p.length;i+=4) {
       const l=(page.p[i]*.2126+page.p[i+1]*.7152+page.p[i+2]*.0722)/3;

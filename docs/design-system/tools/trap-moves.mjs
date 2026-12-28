@@ -52,6 +52,30 @@ export function weight(t,{x=0,y=0,gap=0,roll=0,rolling=false,spent=false,links=1
   return frame;
 }
 
+export function steam(t) {
+  const ready=t<0 || t>=6.2, hot=!ready && t<2.2;
+  const stage=t<.7/3 ? 1 : t<1.4/3 ? 2 : 3;
+  const frame=[cut('steam-valve-body')];
+  if (hot) {
+    if (t<.7) {
+      for (const x of [-74,74]) frame.push(cut('steam-lane',x,-160,{sy:6}));
+      for (const sx of [-1,1]) frame.push(cut('steam-cone',0,-160,{sx,sy:stage/3,much:.86}));
+      for (let i=1;i<=5;i+=2) frame.push(cut('steam-direction',0,-160-i*160+20));
+    } else {
+      const phase=1+Math.floor((t-.7)*12+1e-7)%3;
+      for (let i=0;i<12;i++) frame.push(cut('steam-jet-'+phase,0,-160-80*i));
+    }
+    const name='steam-valve-warn-'+stage;
+    frame.push(cut(name,0,-160),cut(name+'-light',0,-160));
+  } else {
+    const much=ready?.44:.68*(6.2-t)/4;
+    frame.push(cut('steam-wisp',-4,-158,{much,sy:ready?.78:1.35}));
+    if (ready) frame.push(glint(-24,-157));
+  }
+  frame.push(cut('steam-valve-wheel',-4,-57,{turn:ready?0:stage*90}));
+  return frame;
+}
+
 export function checkMoves(parts) {
   const names=new Map(parts.map(p=>[p.name,p]));
   assert.equal(names.size,parts.length);
@@ -75,5 +99,13 @@ export function checkMoves(parts) {
   expect(weight(1.1,{rolling:true}),true);
   expect(weight(2.725,{spent:true,roll:13}),false);
   assert.deepEqual(weight(.6,{gap:4}).filter(v=>v.name.endsWith('lane')).map(v=>v.x),[-240,240]);
+  for (const t of [-1,0,.24,.48,.699,.7,.8,.9,2.199,2.2,6.199,6.2])
+    expect(steam(t),t>=0 && t<2.2,t<0 || t>=6.2);
+  for (const t of [.7,.8,.9]) {
+    const jet=steam(t).filter(p=>p.name.startsWith('steam-jet'));
+    assert.equal(jet.length,12);
+    assert.equal(jet[0].y,-160);
+    assert.equal(jet.at(-1).y-80,-7*160);
+  }
   assert.equal(used.size,parts.length,'Unreachable cuts');
 }

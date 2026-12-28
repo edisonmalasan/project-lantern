@@ -67,6 +67,14 @@ Ordinary cuts take the light of the World. Draw `ownLight` cuts once at their ow
 
 At 0.90 s leave the open shackle on the upper chain. Follow the actual body centre down at 20, keeping the lit teeth. Supply the remaining gap to the ground each frame. On landing remove the lane, reflect the teeth across the top and light both sides. Turn the hand with signed travel at one radian per Block so the dial rolls without swinging the corners outside the body. The roll at 8 ends at a wall or after at most 20 Blocks. Remove every lit piece on that tick. The spent weight stays put. The short lanes in the picture illustrate the warning, independently of the four-Block drop in the [test room](../sandbox/trap-test-worlds.md).
 
+### 3C.5 Steam valve
+
+[Whistle, live jet and cooling wisp](pictures/steam-valve.png). Mount at the middle of the back face, one Block behind the mouth. Rotate the whole stack for a wall or ceiling. The picture shows the full reach sideways and three views of the wheel as the whistle builds.
+
+At the whistle, draw the lane immediately. Turn the wheel 90° at each third of the 0.70 s warning. Lift the little side cap with the bell and grow the pale cone to one Block. At 0.70 s replace the guides and cone with twelve half-Block repeats of the same jet frame, starting at the mouth. Cycle 1, 2, 3 at 12 frames/s. Each rib moves a third of its spacing. The outer ink edges mark a single Block across. A first touch anywhere in the six cells during the live 1.50 s pushes 6 and gives Wet for 8 s.
+
+At 2.20 s remove the entire jet and the lit mouth. Hold the wheel still as the cooling wisp fades for 4 s. Ready at 6.20 s.
+
 ## Make them again
 
 `node docs/design-system/tools/traps-step3.mjs make` packs Step 3, checks it and draws the proofs. Use `picture` to read the saved sheet without writing it. The combined `traps.mjs check` also compares every Step 3 cut and hinge with a fresh drawing and checks the warning times, gutters and colours under full, third, lamp, 66 mixed and 132 World lights.

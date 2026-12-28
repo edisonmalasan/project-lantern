@@ -151,6 +151,88 @@ function weight(add) {
   },white);
 }
 
+function steam(add) {
+  add('steam-valve-body',p=>{
+    p.rim(soft(-76,-26,76,-3,11),iron);
+    p.rim([[-59,-17],[-65,-58],[-51,-87],[-32,-101],[-32,-134],
+      [32,-134],[32,-101],[53,-95],[66,-61],[57,-17]],iron,7);
+    p.fill(dark,[[-54,-22],[-59,-46],[9,-39],[61,-66],[52,-20]]);
+    p.lineOf(steel,4,[[-58,-56],[-48,-80],[-32,-90]]);
+    p.rim(soft(-47,-107,46,-90,7),bronze);
+    p.fill(brass,box(-37,-104,11,-99));
+    for (const x of [-64,64]) p.bolt(x,-14,6,brass);
+    // Bell mouth and the little side vent. At rest both are shut.
+    p.rim([[-52,-149],[52,-149],[31,-117],[-31,-117]],bronze);
+    p.rim(soft(-59,-157,59,-138,10),brass);
+    p.lineOf(edge,4,[[-47,-152],[19,-152]]);
+    p.rim(soft(44,-88,76,-65,4),brass);
+    p.rim(soft(40,-91,77,-81,4),steel,4);
+  });
+  add('steam-valve-wheel',p=>{
+    for (let i=0;i<5;i++) {
+      const spoke=turned([[0,-36],[0,0]],i*2*Math.PI/5);
+      p.lineOf(ink,14,spoke);
+      p.lineOf(brass,6,spoke);
+    }
+    for (const [w,c] of [[19,ink],[10,bronze]])
+      p.lineOf(c,w,arc(0,0,37,37,0,1,48));
+    p.lineOf(edge,4,arc(0,0,38,38,.49,.8));
+    p.bolt(0,-37,8,edge);
+    p.bolt(0,0,12,wax);
+  });
+  add('steam-wisp',p=>{
+    p.fill(mist,[[-6,0],[-5,-14],[5,-31],[4,-43],[-8,-65],[-6,-80],
+      [8,-94],[2,-78],[5,-63],[17,-47],[17,-30],[3,-12],[4,0]]);
+    p.fill(steel,[[-19,-13],[-26,-20],[-23,-38],[-17,-43],[-20,-29]]);
+  });
+  add('steam-cone',p=>{
+    // Mirror a plume down the nozzle axis. The lobes grow outwards as the cap rises.
+    p.fill(mist,[[-2,0],[18,0],[25,-40],...arc(31,-60,15,21,.25,-.19),
+      ...arc(45,-96,19,22,.24,-.22),...arc(29,-132,31,28,.08,-.47),[-2,-124]]);
+    p.fill(steel,[[4,-7],[11,-66],[35,-121],[18,-71]]);
+  });
+  add('steam-lane',p=>{
+    p.fill(ink,box(-6,-160,6,0));
+    p.fill(white,box(-2,-160,2,0));
+  },white);
+  add('steam-direction',p=>p.arrow(0,-36,36,26,steel),steel);
+  for (let i=1;i<=3;i++) {
+    const name='steam-valve-warn-'+i, r=53+i*7, h=9*i;
+    add(name,p=>{
+      p.rim([[49,70],[49,64-h],[68,64-h],[68,70]],bronze);
+      p.rim(soft(41,59-h,77,72-h,5),steel,4);
+      p.rim([[-r,5],[r,5],[39,42],[-39,42]],brass);
+      p.rim(soft(-r,3,r,22,7),bronze);
+      for (const s of [-1,1]) p.lineOf(edge,4,[[s*(r-5),10],[s*45,10]]);
+    });
+    add(name+'-light',p=>{
+      p.rim(soft(-28-5*i,4,28+5*i,22,9),sweep);
+      p.lineOf(white,3,[[-19-5*i,9],[14,9]]);
+    },sweep);
+    // One continuous half-Block repeat. Move the ribs through it in thirds.
+    add('steam-jet-'+i,p=>{
+      p.fill(ink,box(-80,-80,80,0));
+      p.fill(white,box(-75,-80,75,0));
+      p.fill('#efa1cc',box(-71,-80,71,0));
+      p.fill(sweep,box(-38,-80,38,0));
+      for (let j=-1;j<=1;j++) {
+        const y=-12-(i-1)*80/3+j*80;
+        for (const s of [-1,1]) {
+          const u=y+(s===1?26:4);
+          p.fill(mist,oval(s*61,u,10,20),oval(s*57,u+30,7,7));
+          p.fill(sweep,oval(s*36,u-6,17,23),oval(s*39,u+31,10,12));
+          p.lineOf('#f8cbe6',5,[[s*24,u+21],[s*29,u+16]]);
+        }
+        const v=[[-39,y+27],[0,y],[39,y+27]];
+        p.lineOf(ink,14,v);
+        p.lineOf(white,8,v);
+      }
+      p.cut(p.area(box(-100,-200,100,-80)));
+      p.cut(p.area(box(-100,0,100,200)));
+    },sweep);
+  }
+}
+
 export function cuts() {
   const parts = [];
   function add(name, draw, danger) {
@@ -175,5 +257,6 @@ export function cuts() {
   }
   spring(add);
   weight(add);
+  steam(add);
   return parts;
 }
