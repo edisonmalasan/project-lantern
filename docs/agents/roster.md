@@ -21,11 +21,11 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 | **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
 | **Game Designer** | Free | Read The Boot: one double Light found | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Working | Judges Peg, the things in the World, the weapons in use and the two costumes together | The next finds seen on the body |
+| **Art Director** | Free | Judged Peg (passed), the things in the World, the weapons in use and the two costumes | The Artist's mends, then *Parasol Hat* and *Bucket and Spade* |
 | **Writer Designer** | Free | The ticket for the ground of the Small World is written (`docs/ticket-small-ground`) | What its reader asks |
-| **Lead Programmer** | Working | Reads the ticket `3a.2`, then reviews `feat/worn-finds-b` | `feat/unity-world` up to date with `next-playtest` |
-| **Item Programmer** | Working | Two faults: Long Sting's double Light (`merge/boot-2`), the rolling head on a slope (`feat/uncle-weapons-2`) | A look by the Producer |
-| **Artist and Animator** | Free | — | What the Art Director asks; then *Parasol Hat* and *Bucket and Spade* on the body |
+| **Lead Programmer** | Working | Reviews `feat/worn-finds-b` | `feat/unity-world` up to date with `next-playtest` |
+| **Item Programmer** | Working | The ground of the Small World, `3a.2` slices 1 and 2 (`feat/small-ground`) | Its time and memory, then a review |
+| **Artist and Animator** | Working | Three mends for the Art Director, then *Parasol Hat* and *Bucket and Spade* on the body (`art/night-mends`) | Art Director |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
