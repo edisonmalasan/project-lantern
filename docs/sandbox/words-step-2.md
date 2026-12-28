@@ -534,7 +534,7 @@ For the hammer (2D) and for placing, in the order in which the button for the ne
 | Key | Text | When |
 |---|---|---|
 | `quest.bun` | Hand on the bun | Its name |
-| `quest.bun.ask` | *"I was handing somebody this bun. Would you?"* | Crumb gives it, also while Peg still sleeps. Then `quest.bun.left` or `.right` follows, [below](#peg-moves-in) |
+| `quest.bun.ask` | *"I was handing somebody this bun. Would you?"* | Crumb gives it, also while Peg still sleeps. Then the line follows that says where Peg is, [below](#peg-moves-in) |
 | `quest.bun.where` | *"It's for Peg. Quick, while it's hot."* | Asked again |
 | `item.bun` | Bun | |
 | `item.bun.card` | For Peg. It stays warm for 5 minutes. | |
@@ -561,6 +561,9 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 |---|---|---|
 | `quest.bun.left` | *"Far to the left, {number} Blocks down. A door fell on Peg."* | Crumb, after `quest.bun.ask`, `quest.bun.where` and `quest.bun.cold`, as long as Peg sleeps |
 | `quest.bun.right` | *"Far to the right, {number} Blocks down. A door fell on Peg."* | The same, if Peg is on the other side |
+| `quest.bun.lamp` | *"Peg is by the first lamp, telling it it's crooked."* | In the same place, while Peg waits by the first lamp |
+| `quest.bun.home` | *"Peg left the lamp for a room. It has walls."* | In the same place, once Peg lives in a room. On the way there Crumb adds nothing |
+| `peg.own_way` | *"I came my own way. No, it isn't on any plan."* | Peg, instead of the greeting, at the first talk after coming to the lamp [by a way of their own](ticket-peg.md#2-the-way-home). Once in a World, to whoever talks first. Never if Peg walked all the way |
 | `quest.bun.out` | *"Somebody is running with it already. Run beside them."* | You ask Crumb, and a friend or a friend's mouse carries the warm bun. If it lies on the ground, you get a new one with `quest.bun.where` |
 | `quest.bun.all` | {name} brought Peg the bun. | For all others |
 | `quest.door.all` | {name} hung Peg's door. | For all others |
