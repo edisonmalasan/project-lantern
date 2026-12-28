@@ -98,7 +98,11 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(plan.Mirrored ? SmallPlaces.Mirrored(SmallPlaces.City) : SmallPlaces.City, recipe.SunkCity, which);
             var middle = recipe.Areas.Single(area => area.Ground == BlockKind.MeadowSoil);
             Assert.AreEqual((recipe.SunkCity.X, recipe.SunkCity.Right, 407), (middle.Columns.Least, middle.Columns.Most, middle.Down), which);
-            Assert.AreEqual(new Amount(411, 419), recipe.BurrowRows, which);
+            Assert.AreEqual(new Amount(411, 413), recipe.BurrowRows, which);
+            Assert.LessOrEqual(recipe.BurrowRows.Most + recipe.DenHeight + 1, recipe.FlatRow, which);
+            Assert.AreEqual(412, recipe.HighestBurrowFeet(416, recipe.TunnelHeight), which);
+            Assert.AreEqual(413, recipe.HighestBurrowFeet(417, recipe.TunnelHeight), which);
+            Assert.Less(recipe.HighestBurrowFeet(416, recipe.DenHeight), recipe.BurrowRows.Least, which);
             var bands = SmallPlaces.Bands.Where(band => band.Name != "Edge");
             var expected = plan.Mirrored ? bands.Reverse().Select(band => new Amount(1999 - band.To, 1999 - band.From))
                 : bands.Select(band => new Amount(band.From, band.To));

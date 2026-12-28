@@ -168,7 +168,12 @@ namespace Lantern.Rules
                     floor += floor == rows.Least ? 1 : floor == rows.Most ? -1 : chance.OneIn(2) ? 1 : -1;
                     left = Pick(chance, recipe.BurrowLevel) - 1;
                 }
-                burrowFloor[x] = floor;
+                // The lowest ditch leaves only two Blocks above a tunnel with feet at 412.
+                // Dens are already confined to columns at or above the flat.
+                int feet = recipe.IsSmall ? Math.Min(floor, recipe.HighestBurrowFeet(plan.Surface[x], recipe.TunnelHeight)) : floor;
+                if (feet < rows.Least)
+                    throw new NoRoom("ground above a burrow");
+                burrowFloor[x] = feet;
             }
             // No blind end behind the stairs.
             while (IsUnderStairs(from))

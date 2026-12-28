@@ -35,3 +35,15 @@ name = "the recipe always starts at 885"
 file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
 old = "recipe.StartColumn = plan.Start.X;"
 new = "recipe.StartColumn = 885;"
+
+[[break]]
+name = "put the feet at the top of the whole burrow band"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = "recipe.BurrowRows = new Amount(411, 413);"
+new = "recipe.BurrowRows = new Amount(411, 419);"
+
+[[break]]
+name = "leave just one Block over the burrow at a dip"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = "surface - height - 1"
+new = "surface - height"

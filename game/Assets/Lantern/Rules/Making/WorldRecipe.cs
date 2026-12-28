@@ -77,7 +77,7 @@ namespace Lantern.Rules
             recipe.FlatRow = SmallPlaces.FlatRow;
             recipe.SurfaceRows = new Amount(416, 426);
             recipe.LayerBorderRows = recipe.SideLandsUnder = new Amount(293, 300);
-            recipe.BurrowRows = new Amount(411, 419);
+            recipe.BurrowRows = new Amount(411, 413);
             recipe.StartColumn = plan.Start.X;
             // Of the 40 level columns the start is the 21st, or the 20th when turned round.
             int first = plan.Start.X - (plan.Mirrored ? 19 : 20);
@@ -92,6 +92,9 @@ namespace Lantern.Rules
             recipe.SideGrows = new Amount(0, 185);
             return recipe;
         }
+
+        /// <summary>Highest feet row leaving two Blocks over the cut, including the surface Block.</summary>
+        public int HighestBurrowFeet(int surface, int height) => System.Math.Min(BurrowRows.Most, surface - height - 1);
 
         private static LandArea SmallArea(SmallBand band, bool mirrored)
         {
