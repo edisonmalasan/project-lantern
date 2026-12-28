@@ -47,7 +47,10 @@ namespace Lantern.Rules
         /// player is a number of the caller's choice. seen is where the Host sees that player, and others is everybody
         /// else near by, Mobs too, and never null.
         /// </summary>
-        public BlockAnswer Decide(int player, BlockRequest request, Body seen, IEnumerable<Body> others)
+        public BlockAnswer Decide(int player, BlockRequest request, Body seen, IEnumerable<Body> others) =>
+            Decide(player, request, seen, others, doubleLooseDug: false);
+
+        internal BlockAnswer Decide(int player, BlockRequest request, Body seen, IEnumerable<Body> others, bool doubleLooseDug)
         {
             if (others == null)
                 throw new ArgumentNullException(nameof(others));
@@ -61,7 +64,7 @@ namespace Lantern.Rules
 
             world[request.Spot] = request.IsDig ? before.Dug() : before.Placed(request.Kind, request.Shape);
             return new BlockAnswer(request.Number, request.Spot, Refusal.None, world[request.Spot], before.Kind,
-                request.IsDig && loose != null ? DropsOf(request.Spot, before) : null, request.IsDig ? before.Shape : BlockShape.Full);
+                request.IsDig && loose != null ? DropsOf(request.Spot, before, doubleLooseDug) : null, request.IsDig ? before.Shape : BlockShape.Full);
         }
 
         private BlockAnswer ChangeWall(BlockRequest request, Block before)
@@ -80,11 +83,15 @@ namespace Lantern.Rules
                 cameDown: request.Wall == WallKind.None ? before.Wall : WallKind.None);
         }
 
-        private List<Drop> DropsOf(Spot spot, Block dug)
+        private List<Drop> DropsOf(Spot spot, Block dug, bool doubleLooseDug)
         {
             var drops = new List<Drop>();
             if (dug.IsPlaced || !IsLent(spot))
-                drops.Add(new Drop(loose.Add(Item.Dug(dug), spot), spot));
+            {
+                Stack doubled = doubleLooseDug && !dug.IsPlaced && !IsLent(spot) && Digging.GroundOf(dug.Kind) == Ground.Loose
+                    && !Item.Dug(dug).IsNothing ? Item.Dug(dug).With(Item.Dug(dug).Count * 2) : default;
+                drops.Add(new Drop(doubled.IsNothing ? loose.Add(Item.Dug(dug), spot) : loose.Add(doubled, spot), spot));
+            }
             drops.AddRange(objects.LetGo(spot, loose));
             return drops;
         }

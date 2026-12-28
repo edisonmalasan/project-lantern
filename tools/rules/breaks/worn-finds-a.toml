@@ -112,3 +112,37 @@ name = "3 · Host Dig gives 100% even without Fingernails"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = "Digging.Faster(asked.Bag, world[spot].Kind, MostFaster)"
 new = "MostFaster + (Digging.CountsForFingernails(world[spot].Kind) ? Digging.FingernailsFaster : 0)"
+
+[[break]]
+name = "4 · WorldHost.Dig skips Bucket and Spade wear check"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "asked.Seen, OthersThan(asked.Guest), asked.Bag.IsWearing(ItemKind.BucketAndSpade));"
+new = "asked.Seen, OthersThan(asked.Guest), false);"
+
+[[break]]
+name = "4 · Bucket counts in a bag cell without being worn"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "asked.Bag.IsWearing(ItemKind.BucketAndSpade)"
+new = "(asked.Bag.IsWearing(ItemKind.BucketAndSpade) || asked.Bag.CountOf(ItemKind.BucketAndSpade) > 0)"
+
+[[break]]
+name = "4 · doubles placed loose ground too"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = "Stack doubled = doubleLooseDug && !dug.IsPlaced && !IsLent(spot) && Digging.GroundOf(dug.Kind) == Ground.Loose"
+new = "Stack doubled = doubleLooseDug && !IsLent(spot) && Digging.GroundOf(dug.Kind) == Ground.Loose"
+
+[[break]]
+name = "4 · doubles Firm ground too"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = "Stack doubled = doubleLooseDug && !dug.IsPlaced && !IsLent(spot) && Digging.GroundOf(dug.Kind) == Ground.Loose"
+new = "Stack doubled = doubleLooseDug && !dug.IsPlaced && !IsLent(spot)"
+
+[[break]]
+name = "4 · omits the lent check on drops"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = '''            if (dug.IsPlaced || !IsLent(spot))
+            {
+                Stack doubled'''
+new = '''            if (true)
+            {
+                Stack doubled'''

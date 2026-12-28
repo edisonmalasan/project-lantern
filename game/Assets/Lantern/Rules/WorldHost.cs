@@ -1157,7 +1157,7 @@ namespace Lantern.Rules
                 : IsStallProtected(spot) ? new BlockAnswer(asked.Number, spot, Refusal.StallProtected, world[spot])
                 : IsKept(spot) ? new BlockAnswer(asked.Number, spot, Refusal.Protected, world[spot])
                 : blocks.Decide(asked.Player, BlockRequest.Dig(asked.Number, spot, asked.There.X, asked.There.Y, pick, saw),
-                    asked.Seen, OthersThan(asked.Guest));
+                    asked.Seen, OthersThan(asked.Guest), asked.Bag.IsWearing(ItemKind.BucketAndSpade));
             if (answer.Refusal == Refusal.None)
                 asked.Guest.Digging -= takes;
             Tell(asked.Guest, answer);
