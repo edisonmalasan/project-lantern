@@ -126,7 +126,7 @@ The right stick would be a worse place: with a tool in the hand it already opens
 ### Two clashes in the other sheets, and what I suggest
 
 1. **The Big Spark had no button.** The weapons sheet gives Spark weapons a trick on hold *and* a Big Spark. Suggestion: Heal is "the Light button". Alone it heals, with a friend on your thread it gives, with attack it casts. One button for everything that spends Light. *Danger:* somebody who heals in panic while hitting casts instead. To be tried; for the Game Designer.
-2. **"Hold Heal for 3 seconds to return to your last lamp"** (World sheet) would also happen to somebody who goes on holding after a heal. Suggestion: it counts only from a new press, when no heal can start, with no friend on your thread, and a ring fills round you for the 3 seconds. The menu has "Return to my last lamp" too.
+2. **[Going home](screens-going-home.md)** takes a fresh press of Heal when no heal can start and you are free of any thread. A ring fills around you for 3 seconds. Keeping the button down after healing cannot start a trip. The first evening has no pause-menu shortcut.
 
 Both were decided this way (decision 18). Holding to repeat an attack is in section 4.
 
