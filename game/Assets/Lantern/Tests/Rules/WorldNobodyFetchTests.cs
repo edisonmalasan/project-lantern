@@ -58,6 +58,41 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(bench.Number, AttackOn(sitter).Details[2]);
         }
 
+        [Test]
+        public void NobodyFetchTheShadowHitsOnlyOnceEvenAcrossALongStep()
+        {
+            Pc reed = BeforeFetch();
+            BossAttack order = FetchOn(reed);
+            double end = order.Begins + 1.11;
+            WaitFor(() => now >= end);
+            int before = reed.ToHost.Sent.Count;
+            reed.Guest.StepHouse(InHouse(7), order.Begins, end, false, true);
+            reed.Guest.StepHouse(reed.Body, order.Begins, end, false, false);
+            Assert.AreEqual(before, reed.ToHost.Sent.Count);
+            reed.Guest.StepHouse(reed.Body, order.Begins, end, false, true);
+            reed.Guest.StepHouse(reed.Body, order.Begins, end, false, true);
+            Assert.AreEqual(before + 1, reed.ToHost.Sent.Count);
+            Fight(0.5);
+            Assert.AreEqual(80, Life(1).Health);
+        }
+
+        [Test]
+        public void NobodyFetchAnOldBenchCannotClaimARealChairOrAnotherPart()
+        {
+            Pc reed = BeforeFetch(3);
+            FetchOn(reed);
+            WaitForTheOpenStove();
+            BossPart bench = Sign(NobodyPart.Bench);
+            int column = (int)bench.X - house.Whole.X;
+            Stand(reed, column + 1);
+            Fight(0.4);
+            Assert.AreEqual(Refusal.Changed, Asked(reed, reed.Guest.Sit(At(column + 1, 0), bench.Number, reed.Body)));
+            WaitFor(() => !Parts.Any(p => p.Number == bench.Number), 60);
+            Furniture(ItemKind.Chair, column);
+            Assert.AreEqual(Refusal.Changed, Asked(reed, reed.Guest.Sit(At(column, 0), bench.Number, reed.Body)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Sit(At(column, 0), 0, reed.Body)));
+        }
+
         private Pc BeforeFetch(int players = 1)
         {
             OpenTheCrookedHouse(false);

@@ -158,6 +158,51 @@ namespace Lantern.Tests.Rules
                 CollectionAssert.AreEqual(Parts, pc.Guest.PartsOf(NobodyHome.Number));
         }
 
+        [Test]
+        public void NobodySitAnOutsiderHasToJoinTheFightBeforeSitting()
+        {
+            Pc reed = Chairs();
+            Pc outside = Connect(3, house.Whole.X - 6);
+            Stand(outside, -6);
+            outside.Guest.Join();
+            Fight(0.9);
+            // Between two Ticks, inside for the first time, not yet in the fight.
+            Stand(outside, 10);
+            byte[] request = AsksToSit(outside, 10);
+            host.Hear(3, request);
+            Fight(0.4);
+            Assert.AreEqual(Refusal.NotYet, (Refusal)outside.ToGuest.Sent.Last(bytes => bytes[0] == TellsAnswer)[5]);
+            Assert.AreEqual(Refusal.None, Asked(outside, outside.Guest.Sit(At(10, 0), 0, outside.Body)));
+        }
+
+        [Test]
+        public void NobodySitAnOldClaimCannotSpendTheNewFight()
+        {
+            Pc reed = Chairs();
+            byte[] old = AsksToSit(reed, 10);
+            host.Hurt(1, 500, HurtFrom.NoArmourHelps);
+            host.Hurt(2, 500, HurtFrom.NoArmourHelps);
+            Fight(0.3);
+            Assert.IsEmpty(Parts);
+            Fight(5);
+            Stand(reed, 10);
+            Fight(0.5);
+            Assert.IsTrue(IsFighting);
+            Assert.AreEqual(Refusal.Changed, Forged(reed, old));
+            Assert.AreEqual(Refusal.None, Forged(reed, old, bytes => BitConverter.GetBytes(Home.Since).CopyTo(bytes, 15)));
+        }
+
+        [Test]
+        public void NobodySitAFalsePlaceAndASeatBeyondTheRoomAreRefused()
+        {
+            Pc reed = Chairs();
+            Stand(reed, 4);
+            Fight(1);
+            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.Sit(At(13, 0), 0, InHouse(13))));
+            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.Sit(At(1, 0), 0, reed.Body)));
+            Assert.AreEqual(Refusal.Changed, Asked(reed, reed.Guest.Sit(At(5, 0), 0, reed.Body)));
+        }
+
         private Pc Chairs()
         {
             OpenTheCrookedHouse(false);
