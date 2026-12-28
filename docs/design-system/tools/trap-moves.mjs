@@ -1,6 +1,7 @@
 // Local source pixels, y down. Rotate the complete assembly about its mount.
 // t is seconds since trigger, negative when armed. Movement and hits belong to Rules.
 import assert from 'node:assert/strict';
+import { Picture, lay, move, sized, chain } from './painted.mjs';
 
 const cut=(name,x=0,y=0,options={})=>({name,x,y,...options});
 const glint=(x,y)=>cut('trap-glint',x,y);
@@ -16,14 +17,14 @@ export function spring(t) {
   return [cut('spring-plate-rest',0,0,{sy:1-.49*ease((t-.75)/.75)})];
 }
 
-// The suspended centre is the origin. Pass the live centre and distance to
-// the landing surface in Blocks. roll is signed horizontal travel since landing.
+// x,y are Block offsets right and down from the hanging centre. gap measures
+// from the lower face to the floor. roll is signed Block travel since landing.
 export function weight(t,{x=0,y=0,gap=0,roll=0,rolling=false,spent=false,links=1}={}) {
   const ready=t<0, held=t<.9, rattling=held && !ready;
-  const shift=rattling ? Math.sin(60*t)*7 : 0;
-  // Ease out the last bit of slack as the simulated fall catches up.
-  const slack=rattling ? Math.min(24,t*32) : held || rolling || spent ? 0 :
-    Math.min(gap*160,24*Math.max(0,1-(t-.9)*20));
+  // The last tick draws the links taut. From release on use the supplied centre exactly.
+  const rattle=rattling ? 1-ease(Math.max(0,Math.min(1,(t-.72)/.16))) : 0;
+  const shift=Math.sin(60*t)*7*rattle;
+  const slack=Math.min(24,Math.max(0,t)*40)*rattle;
   const X=x*160, Y=y*160+slack;
   const frame=[];
   for (let j=0;j<links;j++) frame.push(cut('hour-weight-chain',shift*(j%2?-1:1),-480-160*j));
@@ -106,9 +107,34 @@ export function mine(t) {
   return frame;
 }
 
+function checkWeight(body) {
+  const {width,height,hingeX,hingeY,data}=body;
+  const quarter=new Picture(width,height), drum=new Picture(231,154);
+  for (let i=3;i<data.length;i+=4) quarter.p[i]=data[i]/255;
+  const casting=weight(.9,{gap:4}).filter(v=>v.name==='hour-weight-body');
+  assert.equal(casting.length,4);
+  for (const {sx,sy} of casting) {
+    lay(drum,quarter,chain(move(drum.w/2,drum.h/2),
+      chain(sized(sx*77/160,sy*77/160),move(-hingeX,-hingeY))));
+  }
+  for (let y=0;y<drum.h;y++) {
+    let covered=0;
+    for (let x=0;x<drum.w;x++) if (drum.p[(y*drum.w+x)*4+3]>=.5) covered++;
+    assert.equal(covered,drum.w,'Hour weight row '+y+' has '+covered+' of 231 pixels');
+  }
+  for (const [t,x,y] of [[.89,0,0],[.9,0,0],[1,-.5,2]]) {
+    const frame=weight(t,{x,y,gap:4-y});
+    for (const p of frame.filter(v=>v.name==='hour-weight-body')) {
+      assert.equal(p.x,x*160);
+      assert.equal(p.y,y*160,'Hour weight offset at '+t+' s');
+    }
+  }
+}
+
 export function checkMoves(parts) {
   const names=new Map(parts.map(p=>[p.name,p]));
   assert.equal(names.size,parts.length);
+  checkWeight(names.get('hour-weight-body'));
   const used=new Set();
   function expect(frame,warning,ready=false) {
     let lit=false;

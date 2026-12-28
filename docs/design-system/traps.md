@@ -63,9 +63,11 @@ Ordinary cuts take the light of the World. Draw `ownLight` cuts once at their ow
 
 ### 3C.4 Hour weight
 
-[Three ticks, rolling and spent](pictures/hour-weight.png). The origin is the centre of the hanging drum. A mirrored quarter makes the 3 × 2 casting. The shackle and lower link occupy the third row of the 3 × 3 mark. Repeat the upper link once per Block to the ceiling. At 0, 0.30 and 0.60 s pull the pin one notch, shaking the links and letting out 0.15 Block in all. Run the two pale lines from the lower corners to the landing, three Blocks apart.
+[Three ticks, release, fall, roll and stop](pictures/hour-weight.png). Mirror a 240 × 160 px quarter about the centre of the hanging drum. The iron fills all 3 × 2 Blocks, with the bevel inside the corner shoes. The shackle and lower link occupy the third row of the 3 × 3 mark. Repeat the upper link once per Block to the ceiling. At 0, 0.30 and 0.60 s pull the pin one notch, shaking the links and letting out 0.15 Block in all. Take up the slack from 0.72 to 0.88 s. Run the two pale lines from the lower corners to the landing, three Blocks apart.
 
-At 0.90 s leave the open shackle on the upper chain. Follow the actual body centre down at 20, keeping the lit teeth. Supply the remaining gap to the ground each frame. On landing remove the lane, reflect the teeth across the top and light both sides. Turn the hand with signed travel at one radian per Block so the dial rolls without swinging the corners outside the body. The roll at 8 ends at a wall or after at most 20 Blocks. Remove every lit piece on that tick. The spent weight stays put. The short lanes in the picture illustrate the warning, independently of the four-Block drop in the [test room](../sandbox/trap-test-worlds.md).
+Supply `x,y` as Block offsets of the body centre right and down from the hanging centre and `gap` in Blocks from its lower face to the floor. At 0.90 s leave the open shackle on the upper chain and follow that centre exactly, keeping the lit teeth. In the [test room](../sandbox/trap-test-worlds.md) the weight drops at 20. At release the centre is still at (0, 0) with 4 Blocks below. At 1.00 s it is at (0, 2) with 2 below.
+
+On landing remove the lane, reflect the teeth across the top and light both sides. Turn the hand with signed travel at one radian per Block so the dial rolls without swinging the corners outside the body. The roll at 8 ends at a wall or after at most 20 Blocks. Remove every lit piece on that tick. The spent weight stays put.
 
 ### 3C.5 Steam valve
 
@@ -84,6 +86,8 @@ Keep the warning circle fixed throughout the fuse. Its centre is the **centre of
 At 0.90 s remove the circle and mine together. Fan seven copies of each burst cut around the centre in turn, one frame each at 60 Hz. This is one flash. Throw five chips and fade the smoke over 0.60 s. Nothing remains to pick up.
 
 ## Make them again
+
+The four Step 3 pictures cool the gold midtones on Wick's body in the proof only. The [shared hands and cape](art/mask-art.js) and [coat colours](art/lantern-art.js) are unchanged. The proof script measures Wick against Snare after scaling and saving each picture.
 
 `node docs/design-system/tools/traps-step3.mjs make` packs Step 3, checks it and draws the proofs. Use `picture` to read the saved sheet without writing it. The combined `traps.mjs check` also compares every Step 3 cut and hinge with a fresh drawing and checks the warning times, gutters and colours under full, third, lamp, 66 mixed and 132 World lights.
 

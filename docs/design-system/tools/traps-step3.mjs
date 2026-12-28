@@ -109,7 +109,7 @@ export function checkStep3() {
       assert(best>=(i<3?11:8),name+' too near '+of+' at light test '+i+' ('+best+')');
     });
   }
-  checkMoves(list.parts);
+  checkMoves(parts);
   console.log(parts.length+' cuts, '+Math.round(100*parts.reduce((n,p)=>n+p.width*p.height,0)/(width*height))+
     '% packed. Nearest danger (full, third, lamp, 66, 132): '+low.map(v=>v.toFixed(2)).join(', '));
 }

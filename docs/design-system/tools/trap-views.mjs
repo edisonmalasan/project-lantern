@@ -1,5 +1,10 @@
 // Proofs read back the packed PNG and its pivots, including for the sideways mounts.
-import { Picture, chain, lay, move, sized, turned } from './painted.mjs';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import Mask from '../art/mask-art.js';
+import { Picture, chain, lay, move, sized, smooth, turned, lab } from './painted.mjs';
+import { readPng, toLinear } from './sheet.mjs';
+import { coolWarm, dangers } from './painted-light.mjs';
 import { drawn, real } from './drawn.mjs';
 import { stamp, spirit, save } from './side-ground-view.mjs';
 import { spring, weight, steam, mine } from './trap-moves.mjs';
@@ -33,14 +38,15 @@ const scenes={
   },
   'hour-weight':{
     title:'04    Hour weight', note:'0.90 s of rattle    /    Drop at 20 Blocks per second    /    Roll at 8',
-    blocks:27, floor:501, lamps:[5.4,13.59,17.69], players:[1,25.96],
+    blocks:36, floor:666, lamps:[5.4,13.59,17.69,21.79,25.89,29.99], players:[1,34.96],
     show({pose,page,floor}) {
-      const ceiling=floor-5.9*B;
+      const ceiling=floor-8*B;
       lay(page,drawn('<path fill="#344452" stroke="#0b111b" stroke-width="4" d="M0 35H'+page.w+'V'+ceiling+'H0Z"/>',page.w,page.h),move(0,0));
       for (const [x,t,label] of [[3.37,-1,'Ready'],[7.44,.1,'0.10   First tick'],[11.54,.37,'0.37   Second tick'],
-        [15.64,.81,'0.81   Last tick'],[19.74,1.25,'Rolling'],[23.4,2.725,'Stopped']]) {
-        const down=t>=1;
-        pose(x,-2.9,weight(t,{y:down?1.9:0,gap:1.9,rolling:t===1.25,spent:t>2,roll:down?(t>2?13:1.2):0}),label);
+        [15.64,.72,'0.72   Last tick'],[19.74,.9,'0.90   Release'],[23.84,1,'1.00   Falling'],
+        [27.94,1.25,'Rolling'],[32.04,2.725,'Stopped']]) {
+        const y=t<=.9 ? 0 : t===1 ? 2 : 4;
+        pose(x,-5,weight(t,{y,gap:4-y,rolling:t===1.25,spent:t>2,roll:t>2?13:t===1.25?1.2:0}),label);
       }
     }
   },
@@ -100,6 +106,45 @@ function ring(page,x,y,radius) {
   }
 }
 
+// Local proof adjustment only. Keep the shared player's flame, mask and bright highlights.
+function wick(page,x,y,glow) {
+  const opts={who:'wick',pose:'idle',x:130,y:212,scale:.8*B/100,time:.3,glow};
+  for (const only of ['flame','body','mask']) {
+    const q=drawn(Mask.spirit({...opts,only}),260,260);
+    if (only==='body') {
+      const original=q.p.slice();
+      coolWarm(q,.4);
+      for (let i=0;i<q.p.length;i+=4) if (q.p[i+3]) {
+        const red=original[i]/original[i+3];
+        const mid=smooth(.18,.42,red)*(1-smooth(.7,.96,red));
+        for (let c=i;c<i+3;c++) q.p[c]=original[c]+mid*(q.p[c]-original[c]);
+      }
+    }
+    lay(page,q,move(x-130,y-212));
+  }
+}
+
+// Check both players on the saved page, including the blended, rounded pixels.
+function checkPlayers(name,{floor,players}) {
+  const {width,height,data}=readPng(fileURLToPath(new URL('../pictures/'+name+'.png',import.meta.url)));
+  const targets=Object.entries(dangers).map(([key,rgb])=>[key,lab(...rgb)]);
+  let snare=Infinity, nearest=Infinity;
+  for (let row=0;row<3;row++) for (const [i,x] of players.entries()) {
+    const feet=56+(height-56)*row/3+floor, left=Math.round(x*B);
+    for (let v=feet-180;v<feet;v++) for (let u=left-51;u<left+72;u++) {
+      const j=(v*width+u)*4;
+      const [l,a,b]=lab(toLinear(data[j]/255),toLinear(data[j+1]/255),toLinear(data[j+2]/255));
+      for (const [key,c] of targets) {
+        const d=100*Math.hypot(l-c[0],a-c[1],b-c[2]);
+        nearest=Math.min(nearest,d);
+        if (!i && key==='snare') snare=Math.min(snare,d);
+      }
+    }
+  }
+  console.log(name+' players: nearest '+nearest.toFixed(2)+', Wick to Snare '+snare.toFixed(2));
+  assert(nearest>=8 && snare>=12,'Player too near a danger in '+name);
+}
+
 function proof(name,scene,parts,worldLight) {
   const {title,note,blocks,floor,players,lamps}=scene;
   const w=B*blocks,h=floor+(scene.below??52),head=56;
@@ -134,7 +179,8 @@ function proof(name,scene,parts,worldLight) {
       if (label) caption(left,label);
     }
     scene.show({pose,wall,page,floor,caption});
-    players.forEach((x,i)=>spirit(page,i?'reed':'wick',x*B,floor,'idle',night ? .3 : .075));
+    wick(page,players[0]*B,floor,night ? .3 : .075);
+    spirit(page,'reed',players[1]*B,floor,'idle',night ? .3 : .075);
     if (row===2) for (let i=0;i<page.p.length;i+=4) {
       const l=(page.p[i]*.2126+page.p[i+1]*.7152+page.p[i+2]*.0722)/3;
       page.p.fill(l,i,i+3);
@@ -143,6 +189,7 @@ function proof(name,scene,parts,worldLight) {
     labels.push([15,y0+9,['Bright','Dim with lamps','Grey at 1/3 light'][row],15,'#ffffff']);
   }
   save(all,name,labels);
+  checkPlayers(name,scene);
 }
 
 export function proofs(file,list,family,worldLight) {

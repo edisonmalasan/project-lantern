@@ -98,7 +98,11 @@ function weight(add) {
   });
   // A quarter of the casting. Two source pixels of overlap at the centre seams.
   add('hour-weight-body',p=>{
-    p.fill(ink,[[-2,-2],[240,-2],[240,94],[225,126],[187,160],[-2,160]]);
+    p.fill(ink,box(-2,-2,240,160));
+    // Square corner shoe behind the bevel. The bright tooth fits inside its face.
+    p.fill(iron,[[193,153],[231,111],[233,153]]);
+    p.fill(dark,[[208,152],[232,129],[232,152]]);
+    p.lineOf(steel,3,[[201,149],[229,119]]);
     p.fill(iron,[[-2,-2],[232,-2],[232,91],[218,121],[180,152],[-2,152]]);
     p.fill(dark,[[-2,29],[232,29],[232,91],[218,121],[180,152],[-2,152]]);
     for (const x of [114,137,205]) {
@@ -135,6 +139,8 @@ function weight(add) {
     const path=[[-2,-40],[198,-40],[232,-72]];
     p.lineOf(ink,16,path);
     p.lineOf(white,8,path);
+    p.rim([[193,-6],[233,-48],[233,-6]],slam,5);
+    p.lineOf(white,3,[[207,-12],[227,-12],[227,-32]]);
     for (let x=32;x<180;x+=62) {
       const tooth=[[x-23,-37],[x+23,-37],[x+16,-8],[x-15,-8]];
       p.rim(tooth,slam);
