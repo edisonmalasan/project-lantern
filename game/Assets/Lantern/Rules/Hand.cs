@@ -34,7 +34,9 @@ namespace Lantern.Rules
         /// </summary>
         EndsHeal,
         /// <summary>Too little Light for a Big Spark: a dry puff. At a press it belongs to no use, and a heal goes on.</summary>
-        Puff
+        Puff,
+        /// <summary>Release the Conker in the direction now aimed.</summary>
+        Cast
     }
 
     /// <summary>Where the Street Lamp is, as its hand is told.</summary>
@@ -181,6 +183,8 @@ namespace Lantern.Rules
         public IReadOnlyList<HandEvent> Release(double at)
         {
             Run(at);
+            if (weapon.Style == HandStyle.Orbit && busy && !over)
+                Cast(now);
             held = sticky = false;
             glowAt = callAt = orderAt = double.PositiveInfinity;
             if (winding)
@@ -226,6 +230,8 @@ namespace Lantern.Rules
         public IReadOnlyList<HandEvent> Break(double at)
         {
             Run(at);
+            if (weapon.Style == HandStyle.Orbit && !over)
+                struck = false;
             BreakOff();
             PutOut();
             held = false;
@@ -276,10 +282,14 @@ namespace Lantern.Rules
                     readyAt = blowAt + BrokenRest;
                     Say(HandEventKind.Puff, blowAt);
                 }
-                else if (busy && !struck && blowAt <= now + Same)
+                else if (busy && (!struck || weapon.Style == HandStyle.Orbit && !over) && blowAt <= now + Same)
                 {
                     struck = true;
                     Say(HandEventKind.Blow, blowAt);
+                    if (weapon.Style == HandStyle.Orbit)
+                    {
+                        blowAt += Conker.Turn;
+                    }
                     if (weapon.Style == HandStyle.Candle && sticky)
                         glowAt = blowAt + StickHold;
                     if (weapon.Style == HandStyle.Hang && sticky)
@@ -401,6 +411,11 @@ namespace Lantern.Rules
                 overAt = blowAt + weapon.Big.Hit;
                 readyAt = overAt + weapon.Big.Rest;
             }
+            else if (weapon.Style == HandStyle.Orbit)
+            {
+                blowAt = at + weapon.Start;
+                overAt = readyAt = double.PositiveInfinity;
+            }
             else if (weapon.Style == HandStyle.Wound)
             {
                 // When it shoots is not known before the finger leaves, unless it has left already.
@@ -419,6 +434,23 @@ namespace Lantern.Rules
             }
             beatEnd = readyAt;
             Say(HandEventKind.Started, at);
+            if (weapon.Style == HandStyle.Orbit && !held)
+                Cast(at);
+        }
+
+        private void Cast(double at)
+        {
+            struck = over = true;
+            readyAt = at + Conker.Lock;
+            Say(HandEventKind.Cast, at);
+        }
+
+        /// <summary>The Host confirmed the winding. A late answer cannot free another use.</summary>
+        public IReadOnlyList<HandEvent> Wound(int which, double at)
+        {
+            if (weapon.Style == HandStyle.Orbit && busy && over && use == which)
+                readyAt = Math.Min(readyAt, at);
+            return Advance(at);
         }
 
         private void BreakOff()

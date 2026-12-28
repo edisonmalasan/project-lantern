@@ -318,6 +318,7 @@ namespace Lantern.Rules
             TellAllTaken(guest);
             TellAllBalls(guest);
             TellAllRollers(guest);
+            TellAllConkers(guest);
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
@@ -371,6 +372,7 @@ namespace Lantern.Rules
             ForgetLoads(player);
             LetGoOfTakenBy(player);
             RemoveRollersOf(player);
+            RemoveConker(player);
             if (guest.Who == null)
                 return;
             LeavesLife(player, guest);
@@ -460,6 +462,7 @@ namespace Lantern.Rules
             StepLeaps();
             StepBalls();
             StepRollers();
+            StepConkers();
             StepIce();
             StepFires();
             TellMarks();
@@ -615,6 +618,7 @@ namespace Lantern.Rules
             TellAllTaken(guest);
             TellAllBalls(guest);
             TellAllRollers(guest);
+            TellAllConkers(guest);
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
@@ -654,7 +658,7 @@ namespace Lantern.Rules
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place || kind == MessageKind.PlaceWall || kind == MessageKind.BreakWall, isQuick = isBlock || kind == MessageKind.PickUp;
             bool isFree = IsFree(kind) || closes;
             bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.HoldLamp || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
-                || kind == MessageKind.ReturnLetter || kind == MessageKind.CrossLine
+                || kind == MessageKind.ReturnLetter || kind == MessageKind.CrossLine || kind == MessageKind.CastConker
                 || kind == MessageKind.TakeShape || kind == MessageKind.Order || kind == MessageKind.Kick || kind == MessageKind.HitFlame;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
@@ -951,11 +955,12 @@ namespace Lantern.Rules
                     ItemKind card = Item.Of((ItemKind)r.ReadUInt16()).Kind;
                     return asked => ChooseCard(asked, card);
                 }
+                case MessageKind.CastConker:
                 case MessageKind.Use:
                 {
                     // Whose it is says who asks.
                     Blow blow = Messages.ReadBlow(r, 0);
-                    return asked => Use(asked, blow.By(asked.Player));
+                    return asked => Use(asked, blow.By(asked.Player), kind == MessageKind.CastConker);
                 }
                 case MessageKind.BreakOff:
                 {

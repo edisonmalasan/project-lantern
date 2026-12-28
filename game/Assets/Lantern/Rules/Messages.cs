@@ -73,6 +73,7 @@ namespace Lantern.Rules
         // With 63 the row is full: 64 is the Host's Welcome.
         CrossLine = 200,
         SwingHand = 201,
+        CastConker = 203,
 
         // From the Host.
         Welcome = 64,
@@ -152,7 +153,8 @@ namespace Lantern.Rules
         Left = 147,
         MobHit = 148,
         FriendHand = 149,
-        WorldCue = 150
+        WorldCue = 150,
+        Conker = 153
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -184,7 +186,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 56;
+        public const ushort Version = 59;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {

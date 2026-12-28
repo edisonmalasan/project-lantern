@@ -23,5 +23,118 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(hand.Advance(2.19));
             Assert.AreEqual(HandEventKind.Ready, hand.Advance(2.2).Single().Kind);
         }
+
+        [Test]
+        public void AConkerTapThrowsAtOnceButSwitchingCancels()
+        {
+            var hand = new Hand(Weapon.Conker);
+            hand.Press(0);
+            Assert.AreEqual(HandEventKind.Cast, hand.Release(0.02).Single().Kind);
+            Assert.IsEmpty(hand.Advance(1));
+            Assert.AreEqual(HandEventKind.Ready, hand.Wound(1, 1).Single().Kind);
+            hand.Press(2);
+            hand.Advance(2.2);
+            Assert.AreEqual(HandEventKind.BrokenOff, hand.Break(2.3).Single().Kind);
+            Assert.IsEmpty(hand.Release(2.31));
+            Assert.AreEqual(HandEventKind.Ready, hand.Advance(3).Single().Kind);
+            hand.Press(4);
+            hand.Release(4.01);
+            hand.Press(4.9);
+            hand.Release(4.95);
+            Assert.AreEqual(HandEventKind.Cast, hand.Advance(5.02).Last().Kind);
+        }
+
+        private Blow Nut(Pc pc, int use, float dx = 1, float dy = 0) =>
+            new Blow(pc.Player, use, ItemKind.Conker, ItemKind.Conker, pc.Body.X, pc.Body.Y, dx, dy, now, 1);
+
+        [Test]
+        public void TheHostChecksEachConkerTurnAndPaysOnceEvenAfterRelease([Values] bool local)
+        {
+            Pc reed = local ? JoinedHere(9, 150, Armed(ItemKind.Conker)) : Joined(9, 150, Armed(ItemKind.Conker));
+            Pc friend = Joined(2, 156);
+            int mob = Dummy(152.5f), behind = Dummy(147.5f);
+            Fight(0.3);
+            var answers = AnswersOf(reed);
+            Blow nut = Swing(reed, ItemKind.Conker);
+            Hit(reed, nut, HitTarget.Mob(mob));
+            Hit(reed, nut, HitTarget.Mob(mob));
+            Hit(reed, nut, HitTarget.Mob(behind));
+            Fight(0.5);
+            Assert.AreEqual(nut.Use, friend.Guest.Conkers[9].Blow.Use);
+            reed.Guest.Use(Nut(reed, nut.Use), reed.Body);
+            Hit(reed, nut, HitTarget.Mob(mob));
+            Fight(0.2);
+            reed.Guest.CastConker(Nut(reed, nut.Use), reed.Body);
+            Fight(0.17);
+            Hit(reed, nut, HitTarget.Mob(mob));
+            Fight(0.4);
+            CollectionAssert.AreEqual(new[] { 19, 0, 0, 19, 19 }, answers.Select(a => a.Answer.Damage));
+            Assert.AreEqual(1, answers.Sum(a => a.Answer.Light));
+            Assert.AreEqual(HitRefusal.AlreadyHit, answers[1].Answer.Refusal);
+        }
+
+        [Test]
+        public void TheConkerSweepsClockwiseAndCannotReachThroughStone()
+        {
+            Pc reed = Joined(9, 150, Armed(ItemKind.Conker));
+            var nut = Conker.Held(Nut(reed, 1, 0, 1));
+            var right = new Body(152.5f, reed.Body.Y, 0.1f, 0.1f);
+            Assert.AreEqual(152.5f, nut.PlaceAt(now + 0.125).X, 0.001);
+            Assert.IsNotNull(nut.Meets(truth, objects, right, now, now + 0.25));
+            Assert.IsNull(nut.Meets(truth, objects, right, now + 0.5, now + 1));
+            Wall(151, Ground, Ground + 3);
+            Assert.IsNull(nut.Meets(truth, objects, right, now, now + 0.25));
+        }
+
+        [Test]
+        public void TheFirstConkerPostKeepsItForALateGuestAndLeavesTheHandFree()
+        {
+            Spot first = new Spot(152, Ground);
+            objects.Put(new WorldObject(new Thing(ItemKind.LampPost, 1), first));
+            Stands(ObjectKind.LampPost, 155);
+            Pc reed = Joined(9, 150, Armed(ItemKind.Conker)), other = Joined(2, 149);
+            reed.Body = new Body(150, Ground + 2.5f, 0.8f, 0.8f);
+            host.See(9, reed.Body);
+            Fight(0.25);
+            reed.Guest.CastConker(Nut(reed, ++lastUse), reed.Body);
+            Fight(0.6);
+            Pc late = JoinedHere(4, 149, Armed());
+            foreach (Pc pc in new[] { reed, other, late })
+            {
+                Conker nut = pc.Guest.Conkers[9];
+                Assert.AreEqual(Above(first, 2), nut.Anchor);
+                Assert.AreEqual(5, nut.Until - nut.At, 0.00001);
+                Assert.AreEqual(late.Guest.Conkers[9].PlaceAt(now), nut.PlaceAt(now));
+            }
+            var refused = RefusedOf(reed);
+            Swing(reed);
+            Swing(reed, ItemKind.Conker);
+            Fight(0.5);
+            Assert.AreEqual(lastUse, refused.Single().Item2);
+            var ground = new Spot(first.X, Ground - 1);
+            truth[ground] = default;
+            objects.LetGo(ground, loose);
+            Fight(0.5);
+            Assert.IsEmpty(other.Guest.Conkers);
+        }
+
+        [TestCase(ObjectKind.Tree)]
+        [TestCase(ObjectKind.Fir)]
+        [TestCase(ObjectKind.Palm)]
+        public void AConkerNeedsOnlyItsOwnRowOfTrunk(ObjectKind kind)
+        {
+            Spot foot = Stands(kind, 152, 5);
+            Pc reed = JoinedHere(9, 150, Armed(ItemKind.Conker));
+            reed.Body = new Body(150, Ground + 1.5f, 0.8f, 0.8f);
+            host.See(9, reed.Body);
+            reed.Guest.CastConker(Nut(reed, ++lastUse), reed.Body);
+            Fight(0.25);
+            Assert.IsTrue(objects.UseUp(Above(foot, 2), kind));
+            Fight(0.1);
+            Assert.AreEqual(Above(foot, 1), reed.Guest.Conkers[9].Anchor);
+            Assert.IsTrue(objects.UseUp(Above(foot, 1), kind));
+            Fight(0.1);
+            Assert.IsEmpty(reed.Guest.Conkers);
+        }
     }
 }
