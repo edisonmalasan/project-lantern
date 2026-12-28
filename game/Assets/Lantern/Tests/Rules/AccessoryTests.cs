@@ -36,7 +36,7 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(bag.IsFavourite(13));
         }
 
-        private static void Open(Bag bag, int count) =>
+        internal static void Open(Bag bag, int count) =>
             typeof(Bag).GetMethod("OpenAccessoryPlaces", BindingFlags.Instance | BindingFlags.NonPublic)
                 .Invoke(bag, new object[] { count });
 

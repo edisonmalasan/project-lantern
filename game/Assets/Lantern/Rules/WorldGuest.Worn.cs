@@ -36,6 +36,8 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
+        public Refusal HideWear(WearPlace where, bool hidden, Body player) => Refusal.Changed;
+
         /// <summary>Takes off what is worn there, into the bag. The Host says NoRoom if the bag is full.</summary>
         public Refusal TakeOff(WearPlace where, Body player)
         {
