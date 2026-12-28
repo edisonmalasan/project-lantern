@@ -16,17 +16,17 @@ const BRONZE = ['#83714a', '#50462f', '#b9a56f'], GREEN = '#6f9088', WOOL = ['#7
 let seed = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, r = (a, b) => a + rnd() * (b - a);
 
 /** A cell that draws each part only where it is: these are up to 30 times as large as a lamp. */
-class Thing extends Cell {
+export class Thing extends Cell {
   /** Many small shapes as one: all their ink lies behind all their paint. */
   many(list, ink = 5) { this.front.push({ list, ink }); return this; }
   /** A line of ink and paint in it: ropes, stalks, cracks with an edge. */
   cord(d, w, c) { return this.line(d, w + 4.5).line(d, w, c); }
   picture() {
-    const S = this.w * this.h > 200000 ? 2 : 3, W = this.w * S, H = this.h * S, page = new Picture(W, H);
-    const box = (d, more) => { const p = flatten(d).flat(), xs = p.map(v => v[0]), ys = p.map(v => v[1]); const x = Math.max(0, Math.floor(Math.min(...xs) - more) * S), y = Math.max(0, Math.floor(Math.min(...ys) - more) * S); return [x, y, Math.min(W, Math.ceil(Math.max(...xs) + more) * S) - x, Math.min(H, Math.ceil(Math.max(...ys) + more) * S) - y]; };
+    const S = this.w * this.h > 200000 ? 2 : 3, pad = this.pad ?? 0, W = this.w * S, H = this.h * S, page = new Picture(W, H);
+    const box = (d, more) => { const p = flatten(d).flat(), xs = p.map(v => v[0] + pad), ys = p.map(v => v[1] + pad); const x = Math.max(0, Math.floor(Math.min(...xs) - more) * S), y = Math.max(0, Math.floor(Math.min(...ys) - more) * S); return [x, y, Math.min(W, Math.ceil(Math.max(...xs) + more) * S) - x, Math.min(H, Math.ceil(Math.max(...ys) + more) * S) - y]; };
     const over = ([x, y, w, h], ...layers) => {
       if (w <= 0 || h <= 0) return;
-      const pics = layers.map(({ svg, only }) => ({ q: drawn(svg, w, h, { x: -x, y: -y, scale: S }), only: only && drawn(only, w, h, { x: -x, y: -y, scale: S }) }));
+      const pics = layers.map(({ svg, only }) => ({ q: drawn(svg, w, h, { x: pad * S - x, y: pad * S - y, scale: S }), only: only && drawn(only, w, h, { x: pad * S - x, y: pad * S - y, scale: S }) }));
       for (const { q, only } of pics) for (let v = 0; v < h; v++) for (let u = 0; u < w; u++) {
         const i = (v * w + u) * 4, o = ((y + v) * W + x + u) * 4, m = only ? only.p[i + 3] : 1, a = q.p[i + 3] * m; if (a < .002) continue;
         for (let k = 0; k < 3; k++) page.p[o + k] = q.p[i + k] * m + page.p[o + k] * (1 - a);

@@ -35,10 +35,11 @@ Not drawn again. The dummy, the bell and the lamp post stand at the right end of
 - **The flare** of the memory lamp for waking Old Hush with lamp oil is not in the rules yet, so it is not drawn.
 - **The boat and the tree inside Great-Uncle Gulp** are part of his own sheet ([plan](painted-bosses-and-traps.md)), which has other sizes: 4 × 1.5 and 3.5 × 4.5. These are the ones that lie outside.
 
-## Open
+## Decided by the Producer
 
-- The plot does not know whether its piece of the Meadow was turned round. The picture always has the doorstep on the left.
-- Which land lies behind a signpost comes from `SideLayout`. A Guest's PC has to learn it, for the words as well.
+- **The doorstep always stays on the left,** also where the piece of the Meadow was turned round.
+- **The Reel on the memory lamp stays.** Each player sees their own, until they have it.
+- **Which land a signpost means** is worked out from the land on its far side if the Guest's PC knows it. Otherwise the Host sends it. That is for whoever puts it into Unity, and holds for the words as well.
 
 ## Checks
 
