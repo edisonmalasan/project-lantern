@@ -104,10 +104,10 @@ namespace Lantern.Rules
             Make(Forge, 3, ItemKind.Forge3, 1, (ItemKind.BellBronze, 10), (ItemKind.BrassBar, 10)),
             Make(GreatForge, 3, ItemKind.ColdIronBar, 1, (ItemKind.ColdIronOre, 2)),
             Make(Bench, 2, ItemKind.Conker, 1, (ItemKind.Chestnut, 1), (ItemKind.BrassBar, 6), (ItemKind.ThreadWax, 1)),
-            Make(Bench, 2, ItemKind.ColdNose, 1, (ItemKind.WhiteHide, 10), (ItemKind.Claw, 2)),
-            Make(Bench, 2, ItemKind.LongSting, 1, (ItemKind.Bone, 8), (ItemKind.StripedSkin, 4)),
             House(ItemKind.HouseDoor), House(ItemKind.HouseTable), House(ItemKind.HouseChair),
-            House(ItemKind.HouseBed), House(ItemKind.HouseChest), House(ItemKind.HouseLamp));
+            House(ItemKind.HouseBed), House(ItemKind.HouseChest), House(ItemKind.HouseLamp),
+            Make(Bench, 2, ItemKind.ColdNose, 1, (ItemKind.WhiteHide, 10), (ItemKind.Claw, 2)),
+            Make(Bench, 2, ItemKind.LongSting, 1, (ItemKind.Bone, 8), (ItemKind.StripedSkin, 4)));
 
         private static Recipe House(ItemKind piece) =>
             Make(Bench, 2, piece, 1, (ItemKind.HouseNail, 1), (ItemKind.Timber, 6));
