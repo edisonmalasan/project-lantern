@@ -443,6 +443,10 @@ namespace Lantern.Rules
                 HearHand(reader);
             else if (kind == MessageKind.WorldCue)
                 HearCue(reader);
+            else if (kind == MessageKind.PaintAnswer)
+                HearPaintAnswer(reader);
+            else if (kind == MessageKind.Painted)
+                HearPainted(reader);
             else if (kind == MessageKind.Changed)
             {
                 (Spot spot, Block truth) = Messages.ReadAll(reader, r => (Messages.ReadSpot(r), Messages.ReadBlock(r)));
@@ -525,6 +529,7 @@ namespace Lantern.Rules
             Objects = new WorldObjects(there);
             Ground = new ArrivedChunks(there, Objects);
             guess = new BlockGuess(there, spot => Ground.IsUnknown(spot) || Objects.IsProtected(spot), NextNumber, Objects);
+            guess.Painter = character;
         }
 
         // What another version of the game may say behind this is not looked at. A reason that this one does not know
@@ -545,6 +550,7 @@ namespace Lantern.Rules
             try
             {
                 Ground.Receive(chunk, packed);
+                guess.Refresh(chunk);
                 GatherAgain(chunk);
             }
             catch (InvalidDataException)

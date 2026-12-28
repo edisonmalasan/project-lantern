@@ -36,7 +36,7 @@ As of **2026-12-28, 16:00** on `next-playtest` (`e3231f43`, `rules` `52245918830
 
 - **Step 0 (The fight):** built (`StartScreen`, `Playable`, Old Hush); last Unity run cut off by crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)); 48 mask sheets + C# merged, never compiled.
 - **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** all rules-only Unity-half pieces, `feel-world-3`, `slope-grass`, 54+ BC7 sheets & both flat bag-icon sheets (`bag-icons-2.md` Art Director PASS) merged; **shell (`3aed95f6`) uncompiled in Unity**.
-- **Step 2 (First lands & home):** rules (`Messages` **59**, World file **15**; `#81`, `#92` & `#94` closed; `#91` Conker merged, Thigh Bone in count; `#93` s5 merged, s6 in count; `#95` s3 in count; `#98` `2R`, `#99` `2J` & `#100` `2I` in work), words, screens, painted Meadow & side-land ground, NPC/boss/trap art briefs & sounds 1–6 merged.
+- **Step 2 (First lands & home):** rules (`Messages` **60**, World file **15**; `#81`, `#92` & `#94` closed; `#91` Conker merged, Thigh Bone in count; `#93` s5 merged, s6 in count; `#95` s3 merged; `#98` `2R`, `#99` `2J` & `#100` `2I` in work), words, screens, painted Meadow & side-land ground, NPC/boss/trap art briefs & sounds 1–6 merged.
 - **Step 3 (Small World, 2000 × 600):** spec, places, numbers, final-word screens (`a339562a`), `3H.1` spec (`546f9c0f`), trap names & sounds, `3C.1–2`, `3F.1`/`3F.3`, `3S.1`+`3S.2` s1 & `3f.1` (`517fdefe`, commits say `#86` by mistake) merged ([decision 75](decisions.md)).
 - **Step 4 (4a Water, 4b Other evil):** 15 open questions settled ([decision 76](decisions.md)); **no tickets before step 3 is played in Unity**.
 - **Step 5 (5a Our city, 5b Wild nights):** designed on paper ([roadmap.md](sandbox/roadmap.md)); not built.
@@ -49,9 +49,9 @@ As of **2026-12-28, 16:00** on `next-playtest` (`e3231f43`, `rules` `52245918830
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
 | `next-playtest` (`9103a643`) | Merged: `#94` live Crumb (closed), `#81` cactus (closed), `#91` Conker, `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures, Hammer & Peg words | **59**, World **15** | `rules` `52245918830` green | Counts below |
-| `feat/nobody-fetch-sit` (`93fbc0ae`), `feat/paint-strokes` (`4d639f8c`), `feat/peg-knocks` (`2b26ec2c`) | `#93` s6 Fetch & Sit; `#95` s3 paint strokes; `#99` s1 Peg knocks | **58**, **60**, **64** (each merge takes a number above the live one); Peg `Save 17` | Green, Producer PASS | Counts running: `52241335532`, `52243190553`, `52251552961` |
+| `feat/nobody-fetch-sit` (`93fbc0ae`), `feat/peg-knocks` (`2b26ec2c`) | `#93` s6 Fetch & Sit; `#99` s1 Peg knocks | **58**, **64** (each merge takes a number above the live one); Peg `Save 17` | Green, Producer PASS | Counts running: `52241335532`, `52251552961` |
 | `feat/thigh-bone` (`b620db8b`) | `#91` Thigh Bone, with a new test for its throw | **63** | `rules` `52251532110` running | Somebody else reads the Producer's test, then a new count |
-| `feat/ask-sources` (`76d19006`) → `feat/ask-met` (`81926566`) → `feat/ask-card` (`06d385e4`) | `#100` slices 1, 2 and 3, each on top of the one before | `Save 18` | Green, Producer PASS | Counts |
+| `feat/ask-sources` (`76d19006`) → `feat/ask-met` (`81926566`) → `feat/ask-card` (`06d385e4`) | `#100` slices 1, 2 and 3, each on top of the one before | `Save 18` | Green, Producer PASS | Count of slice 1 running (`52253968022`) |
 | `feat/residents-wait` (`c1c7e6a2`) → `feat/peg-shop` (`2a90c737`) | `#99` slices 2 and 3, on top of `feat/peg-knocks` | `Save 17` | Green, Producer PASS | Counts |
 | `feat/night-schedule` (`598bc152`) | `#98` `2R-1` Night | **61**, `Save 19` | Green (`52249972364`), Producer PASS | Count; merges after Peg and `feat/ask-met` |
 | `feat/nobody-house-won` (`534f62a7`) & `feat/camel-spit` (`751ee148`) | Paused WIP: `#93` `2L-7` conversion; `#91` Camel Spit (`65`) | —, **65** | `534f62a7` green (`52236691820`); `751ee148` red (`52240458417`) | Cold pickup (see [briefs.md](agents/briefs.md)) |

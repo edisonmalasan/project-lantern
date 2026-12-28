@@ -16,7 +16,7 @@ Three roles work right now: Producer, Gameplay Programmer and Level Designer. Th
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`nobody-fetch-sit` `52241335532`, `paint-strokes` `52243190553`, `peg-knocks` `52251552961`; next `thigh-bone`, `ask-sources`), merges, reviews | Counts finishing |
+| **Producer** | Working | Counts (`nobody-fetch-sit` `52241335532`, `peg-knocks` `52251552961`, `ask-sources` `52253968022`; next `thigh-bone`), merges, reviews | Counts finishing |
 | **Gameplay Programmer** | Working | `#99` slice 4, the bun (`feat/peg-bun`, on `2a90c737`) | Producer review & count |
 | **Level Designer** | Working | `#98` `2R-2`, the twins (`feat/night-twins`, on `598bc152`) | Producer review & count |
 | **Game Designer** | Paused until 2026-12-31, 19:00 | `#100` slice 2 (`feat/ask-met` `81926566`), carried on by the Writer Designer | Producer review & count |
