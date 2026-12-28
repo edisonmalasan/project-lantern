@@ -10,14 +10,28 @@ namespace Lantern.Tests.Rules
     // #99, slice 4 (second half): asking Crumb for the bun, 300 s timer, carrying it, handing over to Peg, and rewards.
     public sealed partial class WorldMessagesTests
     {
-        private void WakeResident(ResidentKind who, Spot feet, int player = 4)
+        private void WakeResident(ResidentKind who, Spot feet, int player = 9)
         {
             Pc helper = JoinedHere(player, feet.X + 0.5f, With());
             Assert.AreEqual(Refusal.None, helper.Guest.Hold(ThreadEnd.OnObject(feet), helper.Body));
             now += 0.5;
             host.Tick(now);
-            Leave(helper);
+            host.Disconnect(player);
+            pcs.Remove(helper);
             Assert.AreNotEqual(ResidentAct.Stopped, harbour.Residents.All[who].Act);
+        }
+
+        private void ClearPcs()
+        {
+            foreach (Pc pc in pcs.ToArray())
+                host.Disconnect(pc.Player);
+            pcs.Clear();
+        }
+
+        private void FreePegAndClear(int side = 1)
+        {
+            FreePeg(side);
+            ClearPcs();
         }
 
         private Refusal AskQuestSync(Pc pc, QuestWish wish)
@@ -78,7 +92,7 @@ namespace Lantern.Tests.Rules
 
             // Peg awake while Crumb sleeps -> TooFar, no bun.
             PegWorld(side, crumb: true);
-            FreePeg(side);
+            FreePegAndClear(side);
             Pc early = Joined(2, Cellar(side, 105).X + 0.5f);
             Assert.AreEqual(Refusal.TooFar, AskQuestSync(early, QuestWish.TakeBun));
             Assert.AreEqual(BunStage.NotYet, early.Guest.Quests.Bun);
@@ -89,12 +103,11 @@ namespace Lantern.Tests.Rules
             WakeResident(BakerKind, bakerSpot);
             Play(4); // walk to lamp
             float crumbX = host.Counters(BakerKind).Value.X;
-            Assert.AreEqual(BunStage.Ready, JoinedHere(9, crumbX, With()).Guest.Quests.Bun);
-
             SavedCharacter aChar = With();
             for (int p = 1; p <= 4; p++)
                 aChar.Bag.Put(p, new Stack(ItemKind.Brick, 1));
             Pc a = Joined(1, crumbX, aChar);
+            Assert.AreEqual(BunStage.Ready, a.Guest.Quests.Bun);
             Assert.AreEqual((side < 0, 0), (a.Guest.Quests.PegRight, a.Guest.Quests.Depth));
 
             // Too far at 3.1 Blocks, healing NotYet, fallen TooFast.
@@ -167,7 +180,7 @@ namespace Lantern.Tests.Rules
         {
             PegWorld(1, crumb: true);
             WakeResident(BakerKind, Cellar(1, 105));
-            FreePeg(1);
+            FreePegAndClear(1);
             Play(4);
             float crumbX = host.Counters(BakerKind).Value.X;
 
@@ -203,7 +216,7 @@ namespace Lantern.Tests.Rules
             // 1. In a bag (favourite kept at slot 5), Host clock vs faster WorldClock.
             PegWorld(1, crumb: true);
             WakeResident(BakerKind, Cellar(1, 105));
-            FreePeg(1);
+            FreePegAndClear(1);
             Play(4);
             float crumbX = host.Counters(BakerKind).Value.X;
             SavedCharacter aChar = With();
@@ -258,7 +271,7 @@ namespace Lantern.Tests.Rules
             // 3. Carried by a Button Mouse -> mouse and loose both turn ColdBun, then replacing removes it from mouse!
             PegWorld(1, crumb: true);
             WakeResident(BakerKind, Cellar(1, 105));
-            FreePeg(1);
+            FreePegAndClear(1);
             Play(4);
             crumbX = host.Counters(BakerKind).Value.X;
             Pc thrower = Joined(2, crumbX);
@@ -291,7 +304,7 @@ namespace Lantern.Tests.Rules
             // 1. A's ColdBun in place 3, all else 1..47 full -> A asks -> new warm Bun lies in place 3!
             PegWorld(1, crumb: true);
             WakeResident(BakerKind, Cellar(1, 105));
-            FreePeg(1);
+            FreePegAndClear(1);
             Play(4);
             float crumbX = host.Counters(BakerKind).Value.X;
             SavedCharacter aChar = With();
@@ -347,7 +360,7 @@ namespace Lantern.Tests.Rules
         {
             PegWorld(1, crumb: true);
             WakeResident(BakerKind, Cellar(1, 105));
-            FreePeg(1);
+            FreePegAndClear(1);
             Play(4);
             float crumbX = host.Counters(BakerKind).Value.X;
 
@@ -416,7 +429,7 @@ namespace Lantern.Tests.Rules
         {
             PegWorld(1, crumb: true);
             WakeResident(BakerKind, Cellar(1, 105));
-            FreePeg(1);
+            FreePegAndClear(1);
             Play(4);
             float crumbX = host.Counters(BakerKind).Value.X;
 
@@ -467,6 +480,7 @@ namespace Lantern.Tests.Rules
             SavedCharacter staleCarry = With();
             staleCarry.Bag.Put(1, new Stack(ItemKind.Bun, 1));
             Reopen();
+            pcs.Clear();
             Assert.IsEmpty(harbour.Loose.Ids.Where(id => Item.IsBun(harbour.Loose[id].Kind)));
             Pc rejoined = JoinedHere(1, crumbX, staleCarry);
             Assert.AreEqual(0, HostsBag(rejoined).CountOf(ItemKind.Bun));
@@ -512,7 +526,7 @@ namespace Lantern.Tests.Rules
             // 2. Boundary 300.0 warm vs 300.1 cold on GiveBun; healing NotYet, fallen TooFast, friend throws at 200 & hands over at 390.
             PegWorld(1, crumb: true);
             WakeResident(BakerKind, Cellar(1, 105));
-            FreePeg(1);
+            FreePegAndClear(1);
             Play(4);
             crumbX = host.Counters(BakerKind).Value.X;
             double pegX = Peg.Feet.X + 0.5f;
@@ -540,7 +554,7 @@ namespace Lantern.Tests.Rules
             // Separate run for 300.1 -> Changed & ColdBun; Peg falls while carrying -> time runs on, TooFar while fallen.
             PegWorld(1, crumb: true);
             WakeResident(BakerKind, Cellar(1, 105));
-            FreePeg(1);
+            FreePegAndClear(1);
             Play(4);
             crumbX = host.Counters(BakerKind).Value.X;
             Pc holder = JoinedHere(1, crumbX, With());
@@ -564,7 +578,7 @@ namespace Lantern.Tests.Rules
             // 1. Mid-step GiveBun -> finishes that step, stands still 4.0 s, B joins at +2 s, then walks on together!
             PegWorld(1, crumb: true);
             WakeResident(BakerKind, Cellar(1, 105));
-            FreePeg(1);
+            FreePegAndClear(1);
             Play(4);
             float crumbX = host.Counters(BakerKind).Value.X;
             Pc a = JoinedHere(1, crumbX, With());
@@ -583,14 +597,15 @@ namespace Lantern.Tests.Rules
 
             // Save & open within the 4 s -> 4 s not saved, Peg walks immediately on reopen!
             Reopen();
-            Pc afterSave = JoinedHere(1, finishSpot.X + 0.5f, With());
+            pcs.Clear();
+            JoinedHere(1, finishSpot.X + 0.5f, With());
             host.Tick(now + 0.3);
             Assert.IsNotNull(Peg.Next, "4 s pause is not saved");
 
             // Fresh run for full 4.0 s pause + B joining 2 s later.
             PegWorld(1, crumb: true);
             WakeResident(BakerKind, Cellar(1, 105));
-            FreePeg(1);
+            FreePegAndClear(1);
             Play(4);
             a = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
             Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.TakeBun));
@@ -620,6 +635,7 @@ namespace Lantern.Tests.Rules
 
             // 2. Peg waits at lamp with room ready and A standing within 3 -> sets out 14 s later (or 4 s if A leaves!).
             BothByTheLamp();
+            ClearPcs();
             House(220);
             Pc giver = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
             Assert.AreEqual(Refusal.None, AskQuestSync(giver, QuestWish.TakeBun));
@@ -644,6 +660,7 @@ namespace Lantern.Tests.Rules
 
             // 3. Digging ground under Peg while thanking drops immediately; fall / boss wake do not wait.
             BothByTheLamp();
+            ClearPcs();
             Pc digger = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
             Assert.AreEqual(Refusal.None, AskQuestSync(digger, QuestWish.TakeBun));
             PutPlayerAt(digger, Peg.Feet.X + 0.5f);
@@ -657,7 +674,7 @@ namespace Lantern.Tests.Rules
             // Fall and boss-wake do not wait for the 4 s pause.
             PegWorld(1, crumb: true);
             WakeResident(BakerKind, Cellar(1, 105));
-            FreePeg(1);
+            FreePegAndClear(1);
             Play(4);
             Pc g2 = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
             Assert.AreEqual(Refusal.None, AskQuestSync(g2, QuestWish.TakeBun));
@@ -667,6 +684,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ResidentAct.Waiting, Peg.Act, "boss wake puts walking Peg at lamp at once without waiting 4 s");
 
             BothByTheLamp();
+            ClearPcs();
             Pc g3 = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
             Assert.AreEqual(Refusal.None, AskQuestSync(g3, QuestWish.TakeBun));
             PutPlayerAt(g3, Peg.Feet.X + 0.5f);
@@ -680,6 +698,7 @@ namespace Lantern.Tests.Rules
         {
             // 1. Three players (one Ghost), one full bag, one with 98 potions & rest full; D joins later -> nothing.
             TwoCounters();
+            ClearPcs();
             float crumbX = host.Counters(BakerKind).Value.X;
             float pegX = host.Counters(Carpenter).Value.X;
 
@@ -722,12 +741,9 @@ namespace Lantern.Tests.Rules
             // Potions do NOT count toward Crumb's 5-a-day Rest potion limit!
             Assert.AreEqual(Refusal.None, Asked(a, a.Guest.OpenShop(BakerKind, a.Body)));
             Play(0.3);
+            host.WhoIs(a.Player).Coins = 150;
             for (int buy = 0; buy < 5; buy++)
-            {
-                a.Character.Coins = 100; // Wait: must set Host coins!
-                host.WhoIs(a.Player).Coins = 100;
                 Assert.AreEqual(Refusal.None, Buys(a, ItemKind.RestPotion));
-            }
             Assert.AreEqual(7, HostsBag(a).CountOf(ItemKind.RestPotion));
 
             // Late joiner D gets nothing and Quest stays Done across save/reopen!
@@ -738,14 +754,16 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(dGotReward);
             Assert.AreEqual((0, 0), (Coins(d), HostsBag(d).CountOf(ItemKind.RestPotion)));
             Reopen();
+            pcs.Clear();
             Pc afterReopen = JoinedHere(1, crumbX, Customer(0));
             Assert.AreEqual(BunStage.Done, afterReopen.Guest.Quests.Bun);
             Assert.AreEqual(Refusal.Changed, AskQuestSync(afterReopen, QuestWish.TakeBun));
 
             // 2. Slow/lossy line at 299.9 s: reaches Host in time -> Done, or past 300.0 -> Changed/Cold; never paid twice!
-            foreach (double sendAtOffset in new[] { 299.85, 299.95 })
+            foreach (double sendAtOffset in new[] { 299.85, 299.99 })
             {
                 TwoCounters();
+                ClearPcs();
                 float cx = host.Counters(BakerKind).Value.X;
                 float px = host.Counters(Carpenter).Value.X;
                 Pc slow = Joined(1, cx, Customer(0));
