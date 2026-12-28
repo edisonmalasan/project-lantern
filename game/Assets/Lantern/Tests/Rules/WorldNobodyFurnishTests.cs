@@ -205,6 +205,138 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NobodyFurnishTakingAwayAndReplacingTheSameLampStartsAFreshGlow()
+        {
+            Furnish(all: false);
+            Furniture(ItemKind.Lamp, 8);
+            var signs = new NobodySigns();
+            signs.Read(Parts, now);
+            BossPart first = signs.Glowing.Value;
+            Fight(9);
+            Spot floor = At(8, -1);
+            Block before = truth[floor];
+            truth[floor] = default;
+            objects.LetGo(floor, loose);
+            truth[floor] = before;
+            Furniture(ItemKind.Lamp, 8);
+            signs.Read(Parts, now);
+            Assert.AreEqual(0, signs.Glow);
+            Assert.AreNotEqual(first.Number, signs.Glowing.Value.Number);
+            Fight(9.9);
+            Assert.AreEqual(700, Home.Health);
+            Fight(0.3);
+            Assert.AreEqual(466, Home.Health);
+            Furniture(ItemKind.Lamp, 9);
+            Fight(12);
+            Assert.AreEqual(466, Home.Health);
+        }
+
+        [Test]
+        public void NobodyFurnishProgressIsClearedOnLeavingAndOnReopening([Values] bool reopen)
+        {
+            Pc reed = Furnish();
+            Fight(11);
+            Sign(NobodyPart.CountedLight);
+            if (reopen)
+            {
+                Use(Reopened(harbour));
+                Assert.IsEmpty(Parts);
+                reed = Comes(1, 10);
+            }
+            else
+            {
+                Stand(reed, -6);
+                Fight(4);
+                Assert.IsEmpty(Parts);
+                Stand(reed, 10);
+                Fight(0.5);
+            }
+            Assert.AreEqual((BossPhase.Fighting, 700), (Home.Phase, Home.Health));
+            Sign(NobodyPart.GlowLight);
+            Fight(9);
+            Assert.AreEqual(700, Home.Health);
+        }
+
+        [Test]
+        public void NobodyFurnishATipAtNineSecondsKeepsThePreviousShareAndTheTableGoesFirst()
+        {
+            Pc reed = Furnish(all: false);
+            Furniture(ItemKind.Lamp, 8);
+            // Long steps put the return Gust exactly where we want it on the table's clock.
+            void After(double seconds)
+            {
+                now += seconds;
+                host.Tick(now);
+            }
+            After(10.01);
+            Assert.AreEqual(466, Home.Health);
+            After(2.41);
+            Assert.AreEqual(16, SetLeft(Parts));
+            After(0.81);
+            Furniture(ItemKind.Table, 9);
+            After(0.1);
+            Furniture(ItemKind.Chair, 11);
+            Stand(reed, 14);
+            After(7.5);
+            After(1.39);
+            Sign(NobodyPart.GlowTable);
+            After(0.02);
+            Sign(NobodyPart.TippedTurnTable);
+            Sign(NobodyPart.CountedLight);
+            Stand(reed, 10);
+            WaitForTheOpenStove();
+            Sign(NobodyPart.GlowTable);
+            Fight(9.9);
+            Assert.AreEqual(466, Home.Health);
+            Fight(0.2);
+            Assert.AreEqual(232, Home.Health);
+            Sign(NobodyPart.GlowChair);
+        }
+
+        [Test]
+        public void NobodyFurnishWrappingNumbersSkipTheSetAndTheOpenStove()
+        {
+            Furnish(all: false);
+            WaitForTheOpenStove();
+            byte door = Door.Number;
+            Spot floor = At(8, -1);
+            Block before = truth[floor];
+            for (int i = 0; i < 260; i++)
+            {
+                Furniture(ItemKind.Lamp, 8);
+                Assert.AreEqual(door, Door.Number);
+                Assert.AreEqual(3, Parts.Select(one => one.Number).Distinct().Count());
+                truth[floor] = default;
+                objects.LetGo(floor, loose);
+                truth[floor] = before;
+            }
+        }
+
+        [Test]
+        public void NobodyFurnishOnlyTheOldestOfEachKindTips()
+        {
+            Pc reed = Furnish(all: false);
+            Furniture(ItemKind.Lamp, 10);
+            Fight(0.1);
+            Furniture(ItemKind.Lamp, 8);
+            Furniture(ItemKind.Table, 11);
+            Furniture(ItemKind.Chair, 13);
+            Stand(reed, 5);
+            BossAttack gust = NextGust(reed);
+            WaitFor(() => now - gust.Begins > 1.3);
+            Sign(NobodyPart.GlowLight);
+            WaitFor(() => now - gust.Begins > 1.9);
+            Assert.AreEqual(At(10, 0).X + 0.5f, Sign(NobodyPart.TippedTurnLight).X);
+            Sign(NobodyPart.TippedTable);
+            Sign(NobodyPart.TippedChair);
+            Assert.AreEqual(4, Parts.Count);
+            var signs = new NobodySigns();
+            signs.Read(Parts, now);
+            Assert.IsNull(signs.Glowing);
+            Assert.IsFalse(signs.Visible);
+        }
+
+        [Test]
         public void NobodyFurnishGlowKeepsItsTimeWhenTheListComesAgain()
         {
             Pc reed = Furnish();

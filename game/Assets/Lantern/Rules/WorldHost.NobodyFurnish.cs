@@ -40,7 +40,8 @@ namespace Lantern.Rules
         private void BeginFurniture()
         {
             // One look at the room when the fight begins. Later only changes matter.
-            furniture.AddRange(objects.All.Select(PieceOf).Where(piece => piece != null)
+            furniture.AddRange(SpotsOf(home.Inside).Select(spot => objects[spot]).Where(it => it != null)
+                .Distinct().Select(PieceOf).Where(piece => piece != null)
                 .OrderBy(piece => piece.Slot).ThenBy(piece => piece.Middle).ThenBy(piece => piece.Floor));
             BeginTurn(clock);
         }
@@ -114,7 +115,7 @@ namespace Lantern.Rules
             {
                 // Only the oldest of each unearned kind. Process contacts in time order even across a long step.
                 float through = (float)(clock - homeStrikeBegan);
-                var met = new List<(float Time, HomePiece Piece)>();
+                List<(float Time, HomePiece Piece)> met = null;
                 int watched = 0;
                 foreach (HomePiece piece in furniture)
                 {
@@ -123,22 +124,34 @@ namespace Lantern.Rules
                         continue;
                     watched |= bit;
                     if (gust.Contact(piece.Middle, homeBrokenTill, through) is float time)
+                    {
+                        met ??= new List<(float, HomePiece)>(3);
                         met.Add((time, piece));
+                    }
+                    if (watched == 7)
+                        break;
                 }
-                foreach (var contact in met.OrderBy(one => one.Time))
-                {
-                    CountUntil(homeStrikeBegan + contact.Time);
-                    if (!IsHomeFighting)
-                        return;
-                    HomePiece piece = contact.Piece;
-                    if (Counted(piece.Slot) || guests.Values.Any(guest => GuardsFurniture(guest, piece)))
-                        continue;
-                    piece.Tipped = true;
-                    MarkPiece(piece, piece == furniture[0] ? NobodyPart.TippedTurnLight : NobodyPart.TippedLight);
-                    TellHomeParts();
-                }
+                if (met != null)
+                    TipUnguarded(met);
             }
-            CountUntil(clock);
+            if (IsHomeFighting)
+                CountUntil(clock);
+        }
+
+        private void TipUnguarded(List<(float Time, HomePiece Piece)> met)
+        {
+            foreach (var contact in met.OrderBy(one => one.Time))
+            {
+                CountUntil(homeStrikeBegan + contact.Time);
+                if (!IsHomeFighting)
+                    return;
+                HomePiece piece = contact.Piece;
+                if (Counted(piece.Slot) || guests.Values.Any(guest => GuardsFurniture(guest, piece)))
+                    continue;
+                piece.Tipped = true;
+                MarkPiece(piece, piece == furniture[0] ? NobodyPart.TippedTurnLight : NobodyPart.TippedLight);
+                TellHomeParts();
+            }
         }
 
         private static bool GuardsFurniture(Guest guest, HomePiece piece)
