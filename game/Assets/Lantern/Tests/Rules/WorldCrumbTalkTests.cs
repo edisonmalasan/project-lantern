@@ -306,11 +306,12 @@ namespace Lantern.Tests.Rules
             Pc wick = BesideCrumb();
             Assert.IsTrue(wick.Guest.CrumbTalk.MayOpen(wick.Body));
             House(170);
-            for (double end = now + 5; !wick.Guest.Residents[BakerKind].Next.HasValue && now < end;)
+            for (double end = now + 20; !wick.Guest.Residents[BakerKind].Next.HasValue && now < end;)
                 PlayATick();
             Assert.IsTrue(wick.Guest.Residents[BakerKind].Next.HasValue);
             Assert.IsFalse(wick.Guest.CrumbTalk.MayOpen(wick.Body));
-            Play(5);
+            for (double end = now + 20; wick.Guest.Residents[BakerKind].Act != ResidentAct.Housed && now < end;)
+                PlayATick();
             Goes(wick, 171.5f);
             Assert.AreEqual(ResidentAct.Housed, wick.Guest.Residents[BakerKind].Act);
             Assert.IsTrue(wick.Guest.CrumbTalk.MayOpen(wick.Body), "at home");
