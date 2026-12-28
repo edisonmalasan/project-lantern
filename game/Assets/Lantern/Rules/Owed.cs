@@ -23,6 +23,8 @@ namespace Lantern.Rules
 
         public void Add(Stack stack)
         {
+            if (Item.IsBun(stack.Kind))
+                throw new ArgumentException("The bun cannot be owed.", nameof(stack));
             for (int i = 0; i < things.Count; i++)
             {
                 Stack there = things[i];
@@ -104,6 +106,8 @@ namespace Lantern.Rules
                 int count = reader.ReadUInt16(), partsLeft = Thing.MostPartsInAll;
                 // Stack refuses what no place could hold.
                 var stack = new Stack(PackedBag.ReadThing(reader, ref partsLeft), count);
+                if (Item.IsBun(stack.Kind))
+                    throw new InvalidDataException("The bun cannot be owed.");
                 read.Add(stack);
             }
             return (coins, read);

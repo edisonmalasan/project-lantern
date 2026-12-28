@@ -254,7 +254,9 @@ For the Buy tab use `WorldGuest.Counter.Offers` in order (#99, slice 3). While `
 
 Rules only (#99, `docs/sandbox/ticket-peg.md`, slice 1). Use the same listener, aim, thread and `FeetAt(now)` for both Residents. Peg has separate `PegWoke` (`resident.awake` and `peg.wake`), `PegFollows`, `PegWaits`, `PegMovedIn`, `PegFell` and `PegSentHome` events. Draw one figure per kind. Only interpolate a step with a `Next`. On the first journey Peg can appear by the lamp after ten seconds out of sight. That arrival has no line.
 
-`WorldGuest.Quests` arrives after the players' lives. Count down the warm seconds locally. Only `QuestDone` carries a player's reward and who finished the Quest. The requests and fields are in place for the next slices. No bun, door action or reward is available yet. The marked Spot is the door Peg came in by and is saved with the World.
+`WorldGuest.Quests` arrives after the players' lives. Count down the warm seconds locally. Only `QuestDone` carries a player's reward and who finished the Quest. The marked Spot is the door Peg came in by and is saved with the World.
+
+The first part of slice 4 adds `Bun` and `ColdBun` to the Rules. Crumb does not give one out yet. Both go to the quick bar first. Use `Item.IsBun` for `refuse.bun_chest` when either end of an exchange would put one in a chest. Crumb refuses both with `NoSale.Quest`. Keep the full bag in messages. Only disk copies omit the bun, including visits and loose things on mice. Entering clears an old bun after choosing the bag and before settling what is owed. Leaving clears it from the bag and the player's mice.
 
 ### Light in the World
 

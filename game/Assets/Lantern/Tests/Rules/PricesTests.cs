@@ -51,6 +51,7 @@ namespace Lantern.Tests.Rules
 
         private static readonly (NoSale Why, ItemKind[] Items)[] NotTaken =
         {
+            (NoSale.Quest, new[] { ItemKind.Bun, ItemKind.ColdBun }),
             (NoSale.Boss, new[] { ItemKind.BellBronze, ItemKind.Doorknocker, ItemKind.SleepyBells, ItemKind.PondOnAStick,
                 ItemKind.StayThere, ItemKind.TenDrops, ItemKind.LittleUncle, ItemKind.SoftLanding, ItemKind.Boat,
                 ItemKind.AppleTree, ItemKind.Reel, ItemKind.BellPull, ItemKind.UnderGlass }),

@@ -227,8 +227,10 @@ namespace Lantern.Rules
         /// </summary>
         public byte[] Pack() => PackedRecord.Write(Mark, writer =>
         {
-            writer.Write(all.Count);
-            foreach (Loose loose in all.Values)
+            // A mouse's load is here too. Saving must leave it in the mouse's mouth.
+            var saved = all.Values.Where(loose => !Item.IsBun(loose.Stack.Kind));
+            writer.Write(saved.Count());
+            foreach (Loose loose in saved)
             {
                 writer.Write((ushort)loose.Stack.Count);
                 PackedBag.Write(writer, loose.Stack.Thing);

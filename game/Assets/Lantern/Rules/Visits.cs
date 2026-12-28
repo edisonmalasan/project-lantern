@@ -66,6 +66,8 @@ namespace Lantern.Rules
             stays[character.Id] = new Stay { Visit = visit, Before = character.Visit, Who = character };
             character.Coming = visit;
             character.In = this;
+            // The saved visit may have replaced the whole bag. Make room before settling debts.
+            RemoveBuns(character.Bag);
             character.Settle();
             return entered;
         }
@@ -82,8 +84,16 @@ namespace Lantern.Rules
             if (!IsHere(character))
                 throw new ArgumentException("They are not here.", nameof(character));
             Stay stay = stays[character];
+            RemoveBuns(stay.Who.Bag);
             stay.Who.Settle();
             stay.Left = stay.Who.PackAsItIs();
+        }
+
+        private static void RemoveBuns(Bag bag)
+        {
+            for (int place = 1; place < Bag.Places; place++)
+                if (Item.IsBun(bag[place].Kind))
+                    bag.Put(place, default);
         }
 
         /// <summary>
@@ -121,7 +131,7 @@ namespace Lantern.Rules
             {
                 writer.Write(stay.Visit.ToByteArray());
                 writer.Write(stay.Before.ToByteArray());
-                SaveFile.WritePart(writer, stay.Left ?? stay.Who.PackAsItIs());
+                SaveFile.WritePart(writer, stay.Left ?? stay.Who.PackAsItIs(forDisk: true));
             }
             return bytes.ToArray();
         }
@@ -132,8 +142,12 @@ namespace Lantern.Rules
             for (int left = reader.ReadUInt16(); left > 0; left--)
             {
                 var stay = new Stay { Visit = new Guid(reader.ReadBytes(16)), Before = new Guid(reader.ReadBytes(16)), Left = SaveFile.ReadPart(reader) };
+                // Even if this visitor never returns, a later save must not copy an old bun.
+                SavedCharacter visitor = SavedCharacter.Visitor(stay.Left);
+                if (visitor.Has(ItemKind.Bun) || visitor.Has(ItemKind.ColdBun))
+                    stay.Left = visitor.PackAsItIs(forDisk: true);
                 // Add throws if somebody is in it twice.
-                stays.Add(SavedCharacter.Visitor(stay.Left).Id, stay);
+                stays.Add(visitor.Id, stay);
             }
         }
     }

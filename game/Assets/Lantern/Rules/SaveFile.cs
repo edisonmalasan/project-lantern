@@ -134,7 +134,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>What comes after the first 40 bytes, as it is now.</summary>
-        public static byte[] BodyOf(Saved it)
+        public static byte[] BodyOf(Saved it, bool forDisk = true)
         {
             if (it is SavedWorld world)
             {
@@ -145,7 +145,7 @@ namespace Lantern.Rules
             using var writer = new BinaryWriter(bytes, Encoding.UTF8);
             writer.Write(StartOf(it));
             var character = (SavedCharacter)it;
-            WritePart(writer, character.Bag.Pack());
+            WritePart(writer, PackedBag.Write(character.Bag, forDisk));
             // Nobody writes the coming one into a character's file before the World is on the disk: Saves sees to that.
             writer.Write(character.Latest.ToByteArray());
             WritePart(writer, character.Finds.Pack());

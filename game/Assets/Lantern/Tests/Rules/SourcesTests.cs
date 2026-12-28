@@ -16,6 +16,8 @@ namespace Lantern.Tests.Rules
         // Items 143 to 145 (Stamp, MapLetter, ReturnedPost) already have LostPostman in Mob.cs.
         private static readonly HashSet<ItemKind> WaitingForSourceTicket = new HashSet<ItemKind>
         {
+            ItemKind.Bun,
+            ItemKind.ColdBun,
             ItemKind.PaintPot,
             ItemKind.Brush,
             ItemKind.PaintRoller,
