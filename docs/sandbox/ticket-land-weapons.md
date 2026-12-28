@@ -195,4 +195,4 @@ Add each [recipe](../../tools/recipes.json) with its Item. Update the materials 
 - [ ] Host and Guests at 150 ms round trip and 2% loss agree after a late join, fall, interrupted start, duplicate hit, disconnect and restart. No extra Light, loot, marks, lost stacks or orphaned targets.
 - [ ] Open an older character and World, then save and reopen the new items, placed lights and recipe results. Append kinds only. Coordinate shared version numbers at merge.
 - [ ] Recipe, finds and balance checks pass. Each slice passes Linux and Windows rules on GitHub and independent QA. Count new and affected older planted mistakes with none missed before merging.
-- [ ] Pictures, sounds, controller feel and final tuning wait for Unity. The seven extra card tips are in the [Writer review](review-words-step-2.md). The thread moves above need their own short lines.
+- [ ] Pictures, sounds, controller feel and final tuning wait for Unity. The seven extra card tips are in the [Writer review](review-words-step-2.md). The thread moves have their lines, `.thread`, in [the words](words-step-2.md#the-seven-weapons).
