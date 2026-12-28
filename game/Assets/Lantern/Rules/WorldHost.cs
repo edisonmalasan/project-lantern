@@ -481,6 +481,7 @@ namespace Lantern.Rules
             StepBells(passed);
             StepMoths();
             StepLetters(passed);
+            StepLostLetters(passed);
             FlashLamps();
             StepLeaps();
             StepBalls();
@@ -1072,6 +1073,11 @@ namespace Lantern.Rules
                     byte mask = Messages.ReadUpTo(r, 7);
                     double touched = Messages.ReadTime(r);
                     return asked => ReturnLetter(asked, by, use, mask, touched);
+                }
+                case MessageKind.TakeLetter:
+                {
+                    int mob = r.ReadInt32();
+                    return asked => TakeLetter(asked, mob);
                 }
                 case MessageKind.StopShot:
                 {

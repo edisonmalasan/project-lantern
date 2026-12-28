@@ -16,9 +16,11 @@ namespace Lantern.Rules
             public double AdvancedTo;
             public double Closes = double.PositiveInfinity;
             public bool Closed;
+            public readonly bool IsOfTheNight;
 
-            public LetterThrow(MobState it)
+            public LetterThrow(MobState it, bool isOfTheNight)
             {
+                IsOfTheNight = isOfTheNight;
                 Fan = LostPostman.Letters(it);
                 AdvancedTo = it.Since;
                 Decisions = new (LetterEnd, double, int)[Fan.Count];
@@ -46,7 +48,7 @@ namespace Lantern.Rules
         private readonly Dictionary<HurtBy, LetterThrow> letters = new Dictionary<HurtBy, LetterThrow>();
         private readonly List<FlyingBack> returning = new List<FlyingBack>();
 
-        /// <summary>The lowest unclaimed letter at closure, and the point it reached. The door rule chooses ground below.</summary>
+        /// <summary>The lowest unclaimed letter at closure, and the point it reached. LostLetters says whether it lies there now.</summary>
         public event Action<HurtBy, int, float, float> LetterLaid;
 
         private void ReturnLetter(Asked asked, HurtBy by, int use, byte mask, double touched)
@@ -124,6 +126,9 @@ namespace Lantern.Rules
             {
                 var (x, y) = fan.At(lowest);
                 LetterLaid?.Invoke(by, lowest, x, y);
+                // Whoever heard of it may have taken him away.
+                if (MobsThere.Has(by.Number))
+                    LosesLetter(by.Number, x, y, thrown.IsOfTheNight);
             }
         }
 

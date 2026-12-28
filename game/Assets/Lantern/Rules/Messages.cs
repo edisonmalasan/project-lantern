@@ -72,6 +72,7 @@ namespace Lantern.Rules
         Quest = 59,
         Paint = 60,
         ReturnLetter = 61,
+        TakeLetter = 62,
         Sit = 63,
         // With 63 the row is full: 64 is the Host's Welcome.
         CrossLine = 200,
@@ -157,6 +158,7 @@ namespace Lantern.Rules
         PaintAnswer = 140,
         Painted = 141,
         LetterTurned = 142,
+        LostLetter = 143,
         Boot = 145,
         Trap = 146,
         Left = 147,
@@ -575,7 +577,7 @@ namespace Lantern.Rules
             MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
-            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Along);
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Bows);
             double since = ReadTime(reader);
             float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
             int health = reader.ReadUInt16();

@@ -383,8 +383,9 @@ namespace Lantern.Rules
             }
         }
 
-        // Null where nothing of it can be hit: hidden, a thing of the landscape, a flag, or in the ground it digs in.
-        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Flag || mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
+        // Null where nothing of it can be hit: hidden, a thing of the landscape, a flag, bowing, or in the ground it digs in.
+        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Flag || mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || mob.Act == MobAct.Bows
+            || SiltDiver.IsBuried(world, mob)
             ? (Body?)null
             : mob.Kind == MobKind.KindShade ? KindShade.Part(mob, 0)
             : mob.Struck;
@@ -418,6 +419,8 @@ namespace Lantern.Rules
                         TakingPart.Hit(mob, player);
                     if (!byHelper)
                         ownHits[(mob, player)] = clock;
+                    if (player != NoPlayer && !byHelper)
+                        SnatchesLetter(mob);
                     MobStruck?.Invoke(mob, player, damage);
                     if (it.Kind == MobKind.SummerBeetle && MobsThere.Has(mob))
                         SummerGoesOut(mob);

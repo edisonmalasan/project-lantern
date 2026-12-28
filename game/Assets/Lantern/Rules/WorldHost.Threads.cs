@@ -175,7 +175,7 @@ namespace Lantern.Rules
             if (!MobsThere.Has(mob))
                 return false;
             MobState it = MobsThere[mob];
-            return it.Act != MobAct.Hidden && it.Act != MobAct.Thing && it.Act != MobAct.Flag
+            return it.Act != MobAct.Hidden && it.Act != MobAct.Thing && it.Act != MobAct.Flag && it.Act != MobAct.Bows
                 && (it.Act != MobAct.Warns || Mob.Of(it.Kind).ChimneyUnder == 0);
         }
 

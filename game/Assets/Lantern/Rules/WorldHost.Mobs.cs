@@ -187,6 +187,7 @@ namespace Lantern.Rules
             if (tracks.Remove(mob, out TrackPack pack))
                 pack.Gone(mob, clock);
             ShadeGone(mob);
+            PostmanGone(mob, how);
             CrossGone(mob);
             mobPulledAt.Remove(mob);
             spunAt.Remove(mob);

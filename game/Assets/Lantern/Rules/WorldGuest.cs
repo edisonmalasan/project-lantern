@@ -505,6 +505,8 @@ namespace Lantern.Rules
                 HearTrap(reader);
             else if (kind == MessageKind.LetterTurned)
                 LetterTurned?.Invoke(Messages.ReadAll(reader, LetterTurn.Read));
+            else if (kind == MessageKind.LostLetter)
+                HearLostLetter(reader);
             else if (kind == MessageKind.Resident)
                 HearResident(reader);
             else if (kind == MessageKind.Quests)

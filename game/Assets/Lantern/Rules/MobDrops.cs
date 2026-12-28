@@ -17,6 +17,22 @@ namespace Lantern.Rules
         public static readonly LootLine CalmedBoot = new LootLine(ItemKind.OtherBoot, 1, 1,
             Odds.OfSpecial(Item.Of(ItemKind.OtherBoot).Rarity, rareNight: true), Counter.Mob(ItemKind.OtherBoot));
 
+        /// <summary>
+        /// What the Lost Postman gives to each who has part in a letter that came to its door: his drops, with one stamp more.
+        /// ofTheNight: whether he threw it in the Night of Lost Things, for then his bag comes twice as often. It counts for
+        /// their bad luck as a win does.
+        /// </summary>
+        public static Loot Thanks(BadLuck badLuck, Rolls rolls, int luck, bool ofTheNight)
+        {
+            Mob line = Mob.Of(MobKind.LostPostman);
+            Loot loot = Loot.Roll(LinesOf(MobKind.LostPostman).Select(one => one.Counter == null ? one
+                : new LootLine(line.Special, 1, 1, Odds.OfSpecial(Item.Of(line.Special).Rarity, ofTheNight), Counter.Mob(line.Special))).ToList(),
+                badLuck, rolls, luck);
+            int stamps = loot.Things.FindIndex(one => one.Kind == line.Material);
+            loot.Things[stamps] = new Stack(line.Material, loot.Things[stamps].Count + 1);
+            return loot;
+        }
+
         internal static void AddPackReward(Loot loot, BadLuck badLuck, Rolls rolls, int luck)
         {
             Mob line = Mob.Of(MobKind.NobodysTracks);
