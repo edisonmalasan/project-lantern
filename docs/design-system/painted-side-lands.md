@@ -240,6 +240,8 @@ W4 and D5 are cut from [the fir](whitewood-fir.png) and [the Dunes' plants](dune
 
 Run `node docs/design-system/tools/side-plants.mjs whitewood` or `dunes` to check them, with `make` to cut them again, or `view` for the picture alone. Frost mint (W5) is not painted yet. Not yet compared: a Lantern Spirit beside them, and the Gulps, which are not painted.
 
+**Art Director check, 28 December.** Both packed sheets reproduced the five distances above with zero pink pixels detected. The one-Block cactus measures 0.61 Block across at the sampled row, just over the 0.60 prick width. Check the rounded top at game size too. [Cactus.Overlaps](../../game/Assets/Lantern/Rules/Cactus.cs) uses the full height of the shorter plants and only the lower 2.5 Blocks of a mature one. The 77 px comparison with the players and frost mint is still pending.
+
 ### Reading the measurements
 
 Run `node docs/design-system/tools/side-ground.mjs whitewood` and `node docs/design-system/tools/side-ground.mjs dunes` to check the exported files. Append `make` to recut the original paintings and rebuild the pictures, or `view` for the pictures alone. [The cutter](tools/side-ground.mjs) distributes the colour difference over eight samples at each end and centres the field on its swatch. On D4 it drops two duplicate rows of mortar and moves the join to the middle of a course. [The comparison](tools/side-ground-view.mjs) uses unmirrored repeats reduced fivefold for the contact sheet.
