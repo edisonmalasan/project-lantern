@@ -57,8 +57,8 @@ namespace Lantern.Rules
 
         public bool AreNone => Waiting == null && Falling == null;
 
-        /// <summary>What has become of them by then. Each falls from its own time on, however late somebody looks.</summary>
-        internal Boots At(double now)
+        /// <summary>The same, and what is due has left the ceiling: at its own time, however late that is seen.</summary>
+        internal Boots Released(double now)
         {
             BootShadow? waiting = Waiting, falling = Falling;
             // The one before is always down by then: a fall is shorter than the wait.
@@ -67,9 +67,17 @@ namespace Lantern.Rules
                 falling = waiting;
                 waiting = null;
             }
+            return new Boots(LastUse, waiting, falling);
+        }
+
+        /// <summary>What has become of them by then. Each falls from its own time on, however late somebody looks.</summary>
+        internal Boots At(double now)
+        {
+            Boots released = Released(now);
+            BootShadow? falling = released.Falling;
             if (falling is BootShadow falls && now >= falls.Leaves + OtherBoot.Falls - Same)
                 falling = null;
-            return new Boots(LastUse, waiting, falling);
+            return new Boots(LastUse, released.Waiting, falling);
         }
 
         /// <summary>One more kick at that time. shadow: what so many kicks throw there, or null if there is no room for any.</summary>

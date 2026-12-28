@@ -20,6 +20,9 @@ namespace Lantern.Rules
         /// <summary>It starts so high over its landing, and looks so deep under the toe for one.</summary>
         public const float High = 4;
 
+        /// <summary>So much each kick adds to what it does when it lands.</summary>
+        public const int EachKick = 16;
+
         // The toe stops so far before a Block.
         private const float Short = 0.01f;
         // A strip of a column that is thinner comes from rounding.
@@ -97,6 +100,31 @@ namespace Lantern.Rules
             return top - landing > Short ? new BootShadow(use, count, left, right, top, landing, leaves) : (BootShadow?)null;
         }
 
+        public static int DamageOf(int count) => EachKick * count;
+
+        /// <summary>
+        /// Where the sole meets this body on its way from high down to low, both included. Null if it does not: it is beside it,
+        /// has got out of the way, or lies deeper.
+        /// </summary>
+        public static float? Meets(BootShadow sole, float high, float low, Body body)
+        {
+            float top = body.Y + body.Height / 2;
+            return body.X + body.Width / 2 > sole.Left + Body.Touch && body.X - body.Width / 2 < sole.Right - Body.Touch
+                && top >= low && body.Y - body.Height / 2 <= high ? Math.Min(top, high) : (float?)null;
+        }
+
+        /// <summary>The highest that is in the way of a sole which is so high now: its landing, or what was built over that since.</summary>
+        internal static float Cover(World world, WorldObjects objects, BootShadow sole, float toeY, float high)
+        {
+            var cells = new Cells(world, objects, null);
+            float cover = sole.Landing;
+            float toeX = (sole.Left + sole.Right) / 2;
+            for (int column = (int)Math.Floor(sole.Left); column < sole.Right; column++)
+                if (IsInColumn(column, toeX, sole.Left, sole.Right, out float from, out float to))
+                    cover = Math.Max(cover, cells.Floor(column, from, to, high, platformsUpTo: toeY));
+            return cover;
+        }
+
         // Which part of the column is under the sole, from 0 to 1.
         private static bool IsInColumn(int column, float toeX, float left, float right, out float from, out float to)
         {
@@ -159,14 +187,14 @@ namespace Lantern.Rules
                 return met is CellHit hit ? hit.X + (hit.Along > 0 ? Math.Sign(far) * CellCast.Hair : 0) : x + far;
             }
 
-            // The highest floor under the toe's row in this part of a column.
-            internal float Floor(int column, float from, float to, float toeY)
+            // The highest floor under the toe's row in this part of a column. A Platform over platformsUpTo is none.
+            internal float Floor(int column, float from, float to, float toeY, float platformsUpTo = float.PositiveInfinity)
             {
                 for (int row = (int)Math.Floor(toeY); row >= Math.Floor(toeY - High); row--)
                     if (At(column, row) is BlockShape shape)
                     {
                         float top = row + Math.Max(Upper(shape, from), Upper(shape, to));
-                        if (shape == BlockShape.Platform ? top <= toeY : row + Math.Min(Under(shape, from), Under(shape, to)) < toeY)
+                        if (shape == BlockShape.Platform ? top <= Math.Min(toeY, platformsUpTo) : row + Math.Min(Under(shape, from), Under(shape, to)) < toeY)
                             return Math.Min(top, toeY);
                     }
                 return float.NegativeInfinity;

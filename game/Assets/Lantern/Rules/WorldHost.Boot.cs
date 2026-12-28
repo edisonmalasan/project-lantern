@@ -12,6 +12,8 @@ namespace Lantern.Rules
             // Where the waiting one hangs.
             internal float ToeX, ToeY;
             internal bool IsNews;
+            // Null unless one falls.
+            internal Sole Sole;
         }
 
         private readonly SortedDictionary<int, Kicker> kickers = new SortedDictionary<int, Kicker>();
@@ -22,13 +24,28 @@ namespace Lantern.Rules
         // Brings all of them up to the Host's clock. Until it leaves, a shadow goes by the Blocks as they are.
         private void StepBoots()
         {
-            foreach (Kicker one in kickers.Values)
+            // A blow of the sole may end another's.
+            foreach (KeyValuePair<int, Kicker> there in kickers.ToList())
             {
+                Kicker one = there.Value;
                 Boots before = one.Boots;
                 if (before.Waiting is BootShadow waits)
                     one.Boots = new Boots(before.LastUse,
                         OtherBoot.Shadow(world, objects, one.ToeX, one.ToeY, waits.Use, waits.Count, waits.Leaves), before.Falling);
+                if (one.Sole != null)
+                    Falls(there.Key, one);
+                // Also if its whole fall is over by now.
+                Boots released = one.Boots.Released(clock);
+                if (one.Boots.Waiting != null && released.Waiting == null)
+                {
+                    one.Boots = released;
+                    BootShadow falls = released.Falling.Value;
+                    one.Sole = new Sole(falls, one.ToeY, OtherBoot.Cover(world, objects, falls, one.ToeY, falls.Top));
+                    Falls(there.Key, one);
+                }
                 one.Boots = one.Boots.At(clock);
+                if (one.Boots.Falling == null)
+                    one.Sole = null;
                 one.IsNews |= !one.Boots.Equals(before);
             }
         }
@@ -53,6 +70,7 @@ namespace Lantern.Rules
                 return;
             one.Boots = new Boots(one.Boots.LastUse, null, null);
             one.IsNews = true;
+            one.Sole = null;
         }
 
         private void TellBoots()
