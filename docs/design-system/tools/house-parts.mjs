@@ -18,6 +18,20 @@ const band=(x,y)=>at(x,y,
 const pull=(x,y)=>at(x,y,
   E(0,7,9,12,ink)+E(0,7,6,9,brass)+E(0,7,3,6,end)+E(0,-3,6,6,brass,out(3)));
 
+// The little EMPTY sign in filling-gaps.md. Cut letters stay clear of the
+// two tacks and read at 77 px/Block. No font rasterizer in the sprite path.
+const letters=[
+  'M-19-6H-25V6H-19M-25 0H-20',
+  'M-15 6V-6L-11-1L-7-6V6',
+  'M-2 6V-6H3Q7-6 5-1Q4 1-2 1',
+  'M9-6H16M12-6V6',
+  'M19-6L23 0L27-6M23 0V6'
+].join('');
+const sign=(x,y,angle=0,scale=1)=>at(x,y,G(
+  shape('M-36-9L-33-12H32L36-8V9L32 12L-35 11Z',iron,3)+
+  L(letters,'#e2dac1',2.7)+E(-31,0,1.8,1.8,brass)+E(32,0,1.8,1.8,brass),
+  'rotate('+angle+') scale('+scale+')'));
+
 // The walking view is edge on. Both handles show when shut. Open has a
 // receding lintel, a single ring and the little arched window in the face.
 function shut() {
@@ -33,7 +47,8 @@ function shut() {
     strap+at(0,179,strap)+
     shape('M-21-178L12-165L14-130L-20-122Z',iron,4)+nail(-6,-153)+
     pair(L('M19-151H39',ink,10)+E(37,-151,9,10,brass,out(4))+
-      P('M31-152Q33-160 40-157L35-152Z',straw));
+      P('M31-152Q33-160 40-157L35-152Z',straw))+
+    L('M-13-240L-22-209M14-240L22-216',ink,3)+sign(0,-202,-5);
 }
 
 function open() {
@@ -51,7 +66,8 @@ function open() {
     P('M-27-167L-27-195Q-26-208-12-215Q2-207 2-195V-170Z',glass)+
     P('M-26-188L-24-201L-13-213L-2-204L-25-178Z',pin)+
     L('M-12-214V-166M-29-190L3-193',iron,5)+
-    shape('M2-147L17-158L29-145L25-115L14-106L3-119Z',iron,4)+pull(15,-138);
+    shape('M2-147L17-158L29-145L25-115L14-106L3-119Z',iron,4)+pull(15,-138)+
+    sign(-10,-97,3);
 }
 
 function table() {
@@ -68,13 +84,14 @@ function table() {
     P('M-150-123L-141-130L-19-128L54-130L147-128L132-122L-31-121Z',cut)+
     L('M-64-130L-59-125L-56-113M70-129L66-125',shade,3)+
     pair(shape('M92-131H119L116-103L108-92L94-101Z',iron,4)+
-      L('M96-127H115',edge,3)+nail(105,-113));
+      L('M96-127H115',edge,3)+nail(105,-113))+
+    L('M-76-94L-78-67M-32-81L-33-63',ink,3)+sign(-56,-55,5);
 }
 
 function chair() {
   return pair(shape('M23-76L40-75L49-3H34L32-23Z',oak,6)+
       P('M30-66H37L44-9L38-14Z',shade))+
-    shape('M-36-28L35-30L37-20L-37-19Z',shade,4)+
+    sign(0,-29,-2)+
     shape('M-33-81L-40-150L-8-179L33-149L29-84Z',shade,6)+
     P('M-36-145L-9-169L27-146L25-95L-26-94Z',oak)+
     shape('M-18-109L-19-140L-7-153L11-139L10-110Z',iron,4)+
@@ -105,7 +122,7 @@ function bed() {
     P('M34-54Q12-53 8-72Q27-72 34-54Z M35-51Q48-70 65-61Q55-45 35-51Z',pine)+
     L('M34-56L30-44',pine,4)+
     at(-140,0,G(post,'scale(1 1.09)'))+at(144,-.5,G(post,'scale(.87 .72)'))+
-    band(-138,-48)+band(145,-49);
+    band(-138,-48)+band(145,-49)+sign(85,-36,-4);
 }
 
 function chest(state) {
@@ -132,7 +149,7 @@ function chest(state) {
     E(0,-62,6,6,ink)+P('M0-64L-6-48H6Z',ink);
   return (state===1 ? lid : raised+(state===2 ? contents : ''))+shell+
     shape('M-75-74L78-75L78-62L-75-61Z',iron,4)+
-    L('M-69-71L-29-71M20-71H59',edge,3)+hasp;
+    L('M-69-71L-29-71M20-71H59',edge,3)+hasp+sign(0,-20,-2);
 }
 
 // A hearth lamp with one bent flue. The window is a separate cut, sharing
@@ -149,7 +166,7 @@ function lamp() {
     shape('M-38-117L-6-151L33-119L29-111L-4-133L-31-109Z',iron,6)+
     L('M-32-118L-6-145L14-129',edge,3)+
     shape(window,glass)+P('M-16-95L-16-104L-5-118L5-112Z',pin)+grille+
-    shape('M-32-64H30L26-48L-28-45Z',iron,4)+nail(-2,-55)+
+    sign(-2,-50,0,.88)+
     L('M-26-10L22-10',cut,3);
 }
 

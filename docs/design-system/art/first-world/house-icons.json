@@ -1,0 +1,80 @@
+{
+  "name": "house-icons",
+  "pixelsPerUnit": 56,
+  "width": 224,
+  "height": 112,
+  "parts": [
+    {
+      "name": "house-nail",
+      "x": 0,
+      "y": 0,
+      "hingeX": 28,
+      "hingeY": 28,
+      "width": 56,
+      "height": 56
+    },
+    {
+      "name": "latchkey",
+      "x": 56,
+      "y": 0,
+      "hingeX": 28,
+      "hingeY": 28,
+      "width": 56,
+      "height": 56
+    },
+    {
+      "name": "house-door",
+      "x": 112,
+      "y": 0,
+      "hingeX": 28,
+      "hingeY": 28,
+      "width": 56,
+      "height": 56
+    },
+    {
+      "name": "house-table",
+      "x": 168,
+      "y": 0,
+      "hingeX": 28,
+      "hingeY": 28,
+      "width": 56,
+      "height": 56
+    },
+    {
+      "name": "house-chair",
+      "x": 0,
+      "y": 56,
+      "hingeX": 28,
+      "hingeY": 28,
+      "width": 56,
+      "height": 56
+    },
+    {
+      "name": "house-bed",
+      "x": 56,
+      "y": 56,
+      "hingeX": 28,
+      "hingeY": 28,
+      "width": 56,
+      "height": 56
+    },
+    {
+      "name": "house-chest",
+      "x": 112,
+      "y": 56,
+      "hingeX": 28,
+      "hingeY": 28,
+      "width": 56,
+      "height": 56
+    },
+    {
+      "name": "house-lamp",
+      "x": 168,
+      "y": 56,
+      "hingeX": 28,
+      "hingeY": 28,
+      "width": 56,
+      "height": 56
+    }
+  ]
+}
