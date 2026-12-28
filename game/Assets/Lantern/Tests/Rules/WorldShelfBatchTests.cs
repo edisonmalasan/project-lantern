@@ -18,7 +18,10 @@ namespace Lantern.Tests.Rules
         private double Brews(Pc pc)
         {
             if (objects[ShelfAt] == null)
+            {
                 objects.Put(new WorldObject(ItemKind.BrewingShelf, ShelfAt));
+                host.ObjectsChanged(Chunk.Of(ShelfAt));
+            }
             host.Tick(now);
             Assert.AreEqual(Refusal.None, host.StartsBatch(pc.Player, ShelfAt, RecipeFor(ItemKind.RestPotion)));
             return now;
@@ -145,6 +148,7 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(Refusal.None, host.TakesBottles(1, ShelfAt));
             HasLight(reed, 1);
+            HasLight(wick, 1);
             start = Brews(reed);
             TickAt(start + 60);
             Assert.AreEqual((Refusal.Changed, Refusal.Changed), (host.FinishesBatch(first, ShelfAt), host.FinishesBatch(second, ShelfAt)));
