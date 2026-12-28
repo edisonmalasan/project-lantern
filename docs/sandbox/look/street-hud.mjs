@@ -9,17 +9,18 @@ const arrow = p('M-12 -9H12L0 5Z','#fff',ink,2.5);
 const mirror = shape => shape+`<g transform="scale(-1 1)">${shape}</g>`;
 const gild = '#b2a379';
 
-function party(players, { hurt = false, type = 1 } = {}) {
+export function party(players, { hurt = false, type = 1, selfId = 0 } = {}) {
+  const friendsById = names.map((_,i)=>i).filter(i=>i!==selfId);
   const extra = (type-1)*140;
   const self = dot(103,107,50,'#0a1722',gild,2)+dot(103,107,44,'none','#465659',1)
-    +badge(0,103,105,86)+star(103,157,1,gold)
-    +label(172,77,'Wick',110,31*type,paper,'start',true)
+    +badge(selfId,103,105,86)+star(103,157,1,gold)
+    +label(172,77,names[selfId],110,31*type,paper,'start',true)
     +label(411+extra,77,hurt?'60 / 100':'100 / 100',129+extra,27*type,paper,'end')
-    +repeat(5,i=>group(188+i*(51+extra/4),111,hurt && i>=3 ? hudPart('flame-out-wick') : glow(0,0,32,.18)+flame(0,0,gold,.93)))
+    +repeat(5,i=>group(188+i*(51+extra/4),111,hurt && i>=3 ? hudPart('flame-out-'+names[selfId].toLowerCase()) : glow(0,0,32,.18)+flame(0,0,gold,.93)))
     +repeat(9,i=>dot(185+i*(27+extra/8),151,7,hurt && i ? ink : paper,hurt && i ? '#94aeb6' : ink,hurt && i ? 2 : 1));
   const friends = repeat(players-1,i=>group(84,271+i*68,
-    dot(0,0,29,'#0d1a26','#688684',1.5)+badge(i+1,0,0,56)
-    +label(44,10*type,names[i+1],102+extra/2,27*type,paper,'start',true)
+    dot(0,0,29,'#0d1a26','#688684',1.5)+badge(friendsById[i],0,0,56)
+    +label(44,10*type,names[friendsById[i]],102+extra/2,27*type,paper,'start',true)
     +repeat(5,j=>flame(163+extra/2+j*29,0,gold,.55))));
   return glow(75,112,525,.97,'shade') + glow(195,176,384,.81,'shade')
     +(extra?glow(382,49,300,.88,'shade')+glow(261,310,290,.91,'shade'):'')
@@ -31,7 +32,7 @@ const sword = p('M-9 6L9 -17L19 -21L17 -10L-5 10Z',paper)+p('M-6 8L18 -20L17 -10
   +line('M-18 18L-7 7M-17 2L-3 16',gold,4);
 const vial = p('M-7 -17H7V-8Q21 2 12 16Q0 22 -12 16Q-21 2 -7 -8Z',paper)+box(-10,-20,20,6,gold,1)
   +line('M0 -4V12M-8 4H8',ink,4);
-function belt(type=1) {
+export function belt(type=1) {
   return group(49,1015,repeat(8,i=>group(i*54,0,
     box(0,0,50,53,i===1?'#193544':'#132634',5)
     + (i===1?focus(0,0,50,53)+group(25,26,sword):i===0?group(25,26,pick,1.4):dot(25,27,2,'#51717b'))))
