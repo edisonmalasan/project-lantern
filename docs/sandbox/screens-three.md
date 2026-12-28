@@ -1,5 +1,7 @@
 # What the player sees in step 3
 
+Where a drawing still shows a draft, use the final wording in [the step 3 sheet](words-step-3.md) or [the step 2 sheet](words-step-2.md) for shared lines.
+
 For [The long way down](roadmap.md), from the Game Designer's `step-3.md` and `step-3-numbers.md` at `2df3d268`, especially section 2. These are wireframes. The geography, figures and numbers in a particular picture stand in for a game in progress. Nothing here has been played.
 
 Keep the [display and safe areas](screens-two.md#1-the-display), [one button table](screens-two.md#7-every-button-in-one-table) and [drawing rules](../design-system/style.md#light-movement-and-screens). The measurements below are at 1920 × 1080. Scale the whole picture by ⅔ at 1280 × 720, including the 27 px minimum (18 there). The drawings use Georgia and Segoe UI until the game's type is in place. At 125% and 150% grow the letters first, wrap and give rows more height. Never shrink a line to fit. A thin frame at all four corners always says what a press will do.
@@ -69,6 +71,8 @@ A refusal replaces nothing. On **your** pin, explicitly choose `map.remove` to f
 ### Travelling
 
 Keep the two waits distinct. The lock on the map counts down until the player may ask to travel. After they ask, the line on the street shrinks from 10 seconds to zero. It shows how long the Host will keep trying. The player can arrive at any time before it runs out. Put the actual binding beside **Cancel** (`menu.cancel`) and keep the range visible.
+
+**Where the reason goes.** While the map is open, keep the reason beside the lock. If travel stops in live play, clear the lower-right cue and show the reason alone in the [bottom-centre help line](screens-two.md#1-the-display). Its box is x 610–1310, y 1014–1070. Leave 12 px each side for **676 px of text**. Wrap upwards and let the build strip make room. Show the reason that ended the trip, including `map.hit`, `map.ghost`, `refuse.boss_awake` or `map.out` when those apply. Only a press of Cancel gives `map.travel_cancelled`.
 
 Choose another burning [Great Lamp](crafting-and-home.md#great-lamps) from a burning one within 3 Blocks inclusive of your standing body centre. The line offers Travel, free. Use the same press as pinning. If locked, show the lock, the action and one reason. A press there **never** sets a pin. A Ghost can read the map but cannot travel.
 
@@ -230,6 +234,8 @@ Run `node docs/sandbox/look/step-3/map.mjs` from the root. Use the same command 
 The [delivery](look/postman/carried-1920.png) and travel studies use [one street display](look/street-hud.mjs). Run `node docs/sandbox/look/postman/make.mjs` for delivery. The four redrawn pictures stayed at least 10.62 from a danger in OKLab × 100. Including delivery the minimum stayed above 9.09. The required distance is 8.
 
 For the two pin refusals, use the [current map words](words-step-3.md#1-the-world-map). The longer line needed 1147 of 1490 reference pixels across Segoe UI, Arial and Verdana at 150% type with a third added to its width. Check both 8 of 8 and 0 of 8 with the World full.
+
+All eight travel reasons fit the 676 px help line at 27 px in those three fonts. With a third added to the width, `map.travel_timeout` needs two lines in Verdana. Two lines also cover the full set at 125% and 150% type with that allowance.
 
 The separate `python tools/screens_check.py` checks the buttons, display rectangles and text sketches in [the second sheet](screens-two.md). It does not see these pictures. On 26 December the longest of the drafts below was measured across Segoe UI, Arial and Verdana with a third more room needed, up to 150% type, a 16-letter name and a 22-letter item.
 
