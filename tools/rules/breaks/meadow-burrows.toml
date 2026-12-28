@@ -42,8 +42,8 @@ new = '            Spread(chance, FindKind.Chest, 0,'
 [[break]]
 name = "no burrow in a reserved place"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
-old = 'bool IsFree(int x) => !plan.Reserved'
-new = 'bool IsFree(int x) => x > 0 || !plan.Reserved'
+old = 'bool IsFree(int x) => !kept'
+new = 'bool IsFree(int x) => x > 0 || !kept'
 
 [[break]]
 name = "Crumb's pocket counts though it is higher than a burrow's floor"

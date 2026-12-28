@@ -104,8 +104,8 @@ new = 'platform ? true :'
 [[break]]
 name = "forget that there is hard stone below"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
-old = 'y <= hardBand[x] ? BlockKind.HardStone : BlockKind.Stone'
-new = 'BlockKind.Stone'
+old = 'y <= hardBand[x] ? BlockKind.HardStone : '
+new = ''
 
 [[break]]
 name = "leave the border of the hard stone behind when it turns"
@@ -128,8 +128,8 @@ new = 'walking.Trap is Spot trap'
 [[break]]
 name = "do not ask for the start"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
-old = 'SequenceEqual(new[] { plan.Start })'
-new = 'All(spot => spot == plan.Start)'
+old = 'Ask("C02", StartAndLamp() ?? '
+new = 'Ask("C02", '
 
 [[break]]
 name = "do not ask for the edge"

@@ -1,0 +1,157 @@
+# Small ground, 3a.2 slice 4: the Meadow comes across.
+
+[[break]]
+name = "the Meadow keeps the columns of the World of 800"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'recipe.IsSmall ? SmallLayouts.Draw(seed, attempt).Meadow : MeadowLayout.Draw(seed, attempt)'
+new = 'MeadowLayout.Draw(seed, attempt)'
+
+[[break]]
+name = "the hills keep the rows of the World of 800"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = '= recipe.FlatRow + Rise(part, i, hill);'
+new = '= (recipe.IsSmall && hill > 0 ? 190 : recipe.FlatRow) + Rise(part, i, hill);'
+
+[[break]]
+name = "a burrow runs through the pocket"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'var kept = new List<Area>(plan.Reserved);'
+new = 'var kept = plan.Reserved.FindAll(area => plan.Small == null || area.Width != 7);'
+
+[[break]]
+name = "a burrow does not go lower under a ditch"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'recipe.IsSmall ? Math.Min(floor, recipe.HighestBurrowFeet(plan.Surface[x], recipe.TunnelHeight)) : floor'
+new = 'floor'
+
+[[break]]
+name = "dig on where there is no room for a burrow"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowBurrows.cs"
+old = 'if (feet < rows.Least)'
+new = 'if (false)'
+
+[[break]]
+name = "the hooks of the Belfry are turned"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Turn.cs"
+old = 'bool isInTheBelfry = belfry.Contains(find.Spot);'
+new = 'bool isInTheBelfry = false;'
+
+[[break]]
+name = "the drift has its floor at 401"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = 'CutTunnel(way.X, way.Right, way.Y + 1, way.Height - 1);'
+new = 'CutTunnel(way.X, way.Right, way.Y, way.Height);'
+
+[[break]]
+name = "the shafts of the seed begin on the floor"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = 'CutShaft(way.X, way.Y + 1, way.Top,'
+new = 'CutShaft(way.X, way.Y, way.Top,'
+
+[[break]]
+name = "the near way down is covered"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = 'hasTop: way.Top < recipe.FlatRow || way.X != plan.Entrances[0].X'
+new = 'hasTop: true'
+
+[[break]]
+name = "nothing grows on the whole green of the start"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = 'Reserve(StartZone);'
+new = 'Reserve(new Area(recipe.StartFlat.Least, recipe.FlatRow, 40, recipe.StartSky + 1));'
+
+[[break]]
+name = "the lamp stands at the start"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = 'lampColumn = recipe.StartColumn - Pick(ChanceOf(3), recipe.LampFromStart);'
+new = 'lampColumn = recipe.StartColumn;'
+
+[[break]]
+name = "nobody waits in the pocket"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '            SetCrumb();'
+new = '            '
+
+[[break]]
+name = "the ways down of the side lands are no entrances"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = 'plan.Entrances.Add(new Area(shaft, recipe.FlatRow, recipe.ShaftWidth, 1));'
+new = ';'
+
+[[break]]
+name = "the signs stand at the end of the soil"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
+old = 'new[] { MeadowColumns.Least, MeadowColumns.Most }'
+new = 'new[] { Meadow.Columns.Least, Meadow.Columns.Most }'
+
+[[break]]
+name = "the City begins at 271"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'City = new Area(682, 270, 426, 141);'
+new = 'City = new Area(682, 271, 426, 140);'
+
+[[break]]
+name = "S1 does not go down the near shaft"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'if (!OnFoot(world, segment, high, low))'
+new = 'if (shaft != near && !OnFoot(world, segment, high, low))'
+
+[[break]]
+name = "no drift is checked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'roads.Append(landing).Concat(small.Places.Where(SmallPlan.IsDrift))'
+new = 'roads.Append(landing)'
+
+[[break]]
+name = "S3 takes the soil of the Meadow for stone"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'isMeadow && y >= meadow.Down ? meadow.Ground : BlockKind.Stone'
+new = 'BlockKind.Stone'
+
+[[break]]
+name = "C02 does not ask where the start is"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'plan.Start == small.Start && FindsOf(FindKind.Start).Single().Spot == small.Start'
+new = 'true'
+
+[[break]]
+name = "C04 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C04", WayToTheBelfry());'
+new = ''
+
+[[break]]
+name = "C05 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C05", WaysToFinds());'
+new = ''
+
+[[break]]
+name = "C12 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C12", BelfryAsDrawn());'
+new = ''
+
+[[break]]
+name = "C25 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C25", StallPlot());'
+new = ''
+
+[[break]]
+name = "C62 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C62", CrookedHouse());'
+new = ''
+
+[[break]]
+name = "C63 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C63", WayToCrumb());'
+new = ''
+
+[[break]]
+name = "one Block over a burrow is enough"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'const int Roof = 2;'
+new = 'const int Roof = 1;'

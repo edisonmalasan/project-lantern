@@ -305,11 +305,13 @@ namespace Lantern.Tests.Rules
             AssertFails(made, new[] { (new Spot(place.Bounds.X + across, place.Bounds.Y + up), kind) }, new[] { check + " " + name });
         }
 
-        [Test]
-        public void AShaftWithoutItsPlatformsIsNoWayHome()
+        // The second one of the Meadow is the near one.
+        [TestCase("whitewood_shaft_1")]
+        [TestCase("meadow_shaft_2")]
+        public void AShaftWithoutItsPlatformsIsNoWayHome(string name)
         {
             MadeWorld made = worlds[0];
-            SmallPlace shaft = made.Plan.Small.Places.First(place => place.Name.StartsWith("whitewood_shaft_1") && place.Bounds.Y == 350);
+            SmallPlace shaft = made.Plan.Small.Places.First(place => place.Name.StartsWith(name) && place.Bounds.Y == 350);
             AssertFails(made, Enumerable.Range(shaft.Bounds.X, 4).Select(x => (new Spot(x, 380), BlockKind.None)).ToArray(), new[] { "S1 " + shaft.Name });
         }
 
@@ -327,14 +329,18 @@ namespace Lantern.Tests.Rules
             MadeWorld made = worlds[0];
             WorldPlan plan = made.Plan;
             HashSet<int> ways = WaysIn(made);
-            // The Block right over a burrow. Its other neighbours stay, so that nothing but the roof is wrong there.
+            // Over a burrow, one Block under the grass.
             int roofless = Enumerable.Range(700, 380).First(x => !ways.Contains(x) && plan.Surface[x] == Flat
                 && !IsWhole(made.World, new Spot(x, 413)) && !plan.Finds.Any(find => find.Spot.X == x));
             MeadowPart house = PartOf(plan, MeadowKind.CrookedHouse), stall = PartOf(plan, MeadowKind.StallPlot);
             int lamp = plan.Finds.FindIndex(find => find.Kind == FindKind.Lamp);
             Find lit = plan.Finds[lamp];
+            int ground = plan.Surface[roofless];
+            AssertFails(made, new[] { (new Spot(roofless, 419), BlockKind.None) }, new[] { "S5" });
             try
             {
+                // As if the ground were so low there that only one Block lay over the burrow.
+                plan.Surface[roofless] = Enumerable.Range(413, 6).First(y => IsWhole(made.World, new Spot(roofless, y)));
                 plan.Finds[lamp] = new Find(FindKind.Lamp, new Spot(lit.Spot.X, lit.Spot.Y - 1));
                 AssertFails(made, new[]
                 {
@@ -342,13 +348,30 @@ namespace Lantern.Tests.Rules
                     (new Spot(plan.Belfry.X, 421), BlockKind.Stone), (new Spot(plan.Belfry.X, 422), BlockKind.Stone),
                     (new Spot(plan.Belfry.X, 423), BlockKind.Stone),
                     (new Spot(house.X + 14, 424), BlockKind.Stone), (new Spot(stall.X + 17, 425), BlockKind.Stone),
-                    (new Spot(plan.Small.Crumb.X + 1, 412), BlockKind.None),
-                    (new Spot(roofless, 419), BlockKind.None)
+                    (new Spot(plan.Small.Crumb.X + 1, 412), BlockKind.None)
                 }, new[] { "C02", "C04", "C05", "C12", "C25", "C62", "C63", "S5" });
             }
             finally
             {
                 plan.Finds[lamp] = lit;
+                plan.Surface[roofless] = ground;
+            }
+        }
+
+        [Test]
+        public void AStartThatIsNotWhereThePlanSaysIsWrong()
+        {
+            MadeWorld made = worlds[0];
+            Spot before = made.Plan.Start;
+            try
+            {
+                // One column aside, with the lamp still beside it.
+                made.Plan.Start = new Spot(before.X + (before.X - Only(made, FindKind.Lamp).Spot.X > 3 ? -1 : 1), before.Y);
+                AssertFails(made, Array.Empty<(Spot, BlockKind)>(), new[] { "C02" });
+            }
+            finally
+            {
+                made.Plan.Start = before;
             }
         }
 

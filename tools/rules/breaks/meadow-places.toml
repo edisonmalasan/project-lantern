@@ -330,7 +330,7 @@ new = 'new Spot(ColumnOf(part, PlotFrom), StandingRow)'
 [[break]]
 name = "there is a signpost at both borders"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.MeadowPlaces.cs"
-old = 'new[] { Meadow.Columns.Least, Meadow.Columns.Most })'
+old = 'new[] { MeadowColumns.Least, MeadowColumns.Most })'
 new = 'new[] { Meadow.Columns.Least })'
 
 [[break]]
