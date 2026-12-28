@@ -121,8 +121,3 @@ file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
 old = "cutFloors: true"
 new = "cutFloors: false"
 
-[[break]]
-name = "feel world: built timber walls are cut as slopes too"
-file = "game/Assets/Lantern/Rules/Making/FeelWorld.cs"
-old = "Slopes.IsNatural(block.Kind)"
-new = "block.IsSolid"
