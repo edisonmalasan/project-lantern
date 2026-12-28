@@ -129,6 +129,26 @@ namespace Lantern.Tests.Rules
             }, it.Known);
         }
 
+        // The fixed FirstBaker file with the empty personal chests, shop and traps of the pre-Quest layout.
+        private const string BeforeQuests = "TE5UTgEQBQCSysVx8agsS4MQaZzP2SigAgAAAAAAAAAAYA+afmLfCAVDcnVtYgAAAAAAAAAADAAQAGIAAAABDAAQAAAAAABiQAKMWAATEsAizYiknWFUHjMEBnv4YLp4VGQkhQBy+hxlj4bAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIADa8QgAA0SYjNQAAAAABAAAAAAAAAA0AAABPAQEAGwUCAgD0V0jwAQAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAsAAAABAAAAAQAAAAIAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAOBQAAAAIAAAABAAAAAAAAAAAAAAAAAAAAAAAAAA4AAABGAQAAAAAAAAAAKMQDTAoAAABMAQAAAAB+IaoUCgAAAFcBAAAAAMVo/oAAAAAAAAAAAAAAAAgAAABWAQAAePAKZAAAAAAHAAAAUgEA1EU61wcAAAABAQEFAAIAAAAAAAoAAABIAQAAAABiAQIGDAAAAAAAAAAAAAAAAAAAAPeH1tY=";
+
+        [Test]
+        public void AWorldFromBeforePegsQuestsReopensWithoutACellar()
+        {
+            var id = new Guid("71c5ca92-a8f1-4b2c-8310-699ccfd928a0");
+            string name = id.ToString("N") + ".world";
+            var disk = new PretendDisk(new Dictionary<string, byte[]> { [name] = Convert.FromBase64String(BeforeQuests) });
+            Assert.AreEqual(16, disk.Files[name][5]);
+            var saves = new Saves(disk);
+            SavedWorld world = saves.OpenWorld(id).It;
+            Assert.AreEqual(new Spot(5, 2), world.Residents.Crumb.Value.Feet);
+            Assert.IsFalse(world.Residents.All.ContainsKey(ResidentKind.Peg));
+            Assert.IsNull(world.Quests.Mark);
+            saves.Save(world, Evening);
+            Assert.AreEqual(17, disk.Files[name][5]);
+            Assert.AreEqual(1, saves.OpenWorld(id).It.Residents.All.Count);
+        }
+
         [Test]
         public void TheTrapsOfAWorldAreKept()
         {

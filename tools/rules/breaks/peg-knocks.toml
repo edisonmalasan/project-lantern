@@ -146,7 +146,7 @@ new = "BakerWoke?.Invoke(winner);"
 name = "the wrong player hears Peg follow"
 file = "game/Assets/Lantern/Rules/WorldGuest.Residents.cs"
 old = "if (Player == winner)"
-new = "if (!peg || Player != winner)"
+new = "if (Player == winner && !peg)"
 
 [[break]]
 name = "an unseen arrival is announced"

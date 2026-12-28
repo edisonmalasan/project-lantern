@@ -63,6 +63,38 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void PegWalksOutOfAMadeCellarOnTheHost([Values(1, 64)] int seed)
+        {
+            var saved = new SavedWorld(Guid.NewGuid(), "Cellar", WorldMaker.Make((ulong)seed, WorldRecipe.Larger));
+            var keeper = new WorldHost(saved);
+            Spot feet = saved.Residents.All[Carpenter].Feet;
+            Spot lamp = saved.Plan.Finds.Single(f => f.Kind == FindKind.Lamp && f.Spot.Y == saved.Plan.Start.Y
+                && Math.Abs(f.Spot.X - saved.Plan.Start.X) <= 6).Spot;
+            var body = new Body(feet.X + 0.5f, feet.Y + 1, 1, 2);
+            WorldGuest pc = keeper.JoinHere(1, With(), body);
+            Assert.AreEqual((feet.X > lamp.X, 50), (pc.Quests.PegRight.Value, pc.Quests.Depth));
+            Area cellar = saved.Plan.Reserved.Find(area => area.Contains(feet));
+            int door = saved.World[new Spot(cellar.X, feet.Y)].Kind == BlockKind.Timber ? cellar.X : cellar.Right;
+            for (int up = 0; up < 2; up++)
+            {
+                var at = new Spot(door, feet.Y + up);
+                saved.World[at] = saved.World[at].Dug();
+                keeper.Changed(at);
+            }
+            Assert.AreEqual(Refusal.None, pc.Hold(ThreadEnd.OnObject(feet), body));
+            keeper.Tick(0.5);
+            Assert.IsNull(pc.Quests.PegRight);
+            keeper.See(1, new Body(lamp.X + 0.5f, lamp.Y + 1, 1, 2));
+            keeper.Tick(300);
+            keeper.Tick(311);
+            ResidentState it = pc.Residents[Carpenter];
+            Assert.AreEqual(ResidentAct.Waiting, it.Act);
+            Assert.AreEqual(1, Math.Abs(it.Feet.X - lamp.X));
+            Assert.AreEqual(lamp.Y, it.Feet.Y);
+            Assert.AreEqual(ResidentAct.Stopped, pc.Residents[BakerKind].Act);
+        }
+
+        [Test]
         public void PegAndCrumbKnockForDifferentListenersAndIceUnderPegCannotMelt()
         {
             PegWorld(crumb: true);
@@ -96,7 +128,7 @@ namespace Lantern.Tests.Rules
             int woke = 0, follows = 0, baker = 0;
             a.Guest.PegWoke += who => woke = who;
             b.Guest.PegFollows += () => follows++;
-            c.Guest.PegFollows += () => follows++;
+            c.Guest.PegFollows += () => Assert.Fail("Only the rescuer hears resident.follows.");
             a.Guest.BakerWoke += who => baker = who;
             b.Guest.Hold(ThreadEnd.OnObject(OnGround(110, 1)), b.Body);
             c.Guest.Hold(ThreadEnd.OnObject(OnGround(110)), c.Body);
@@ -108,6 +140,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(a.Guest.Held.IsWake && b.Guest.Held.IsNothing && c.Guest.Held.IsNothing);
             host.Tick(0.71);
             Assert.AreEqual(1, baker);
+            Assert.AreEqual(BunStage.Ready, c.Guest.Quests.Bun);
             host.Tick(30);
             Assert.AreEqual(OnGround(211), Walker.Feet);
             Assert.AreEqual(OnGround(209), Peg.Feet);
@@ -247,6 +280,22 @@ namespace Lantern.Tests.Rules
             Becomes(OnGround(112, 1), default);
             host.Tick(1);
             Assert.AreEqual(OnGround(111), Peg.Next);
+        }
+
+        [Test]
+        public void PegTakesTheFirstPlaceWhenCrumbHasARoom()
+        {
+            PegWorld(crumb: true);
+            House(220);
+            FreePeg();
+            Pc wick = JoinedHere(2, 215, With());
+            wick.Guest.Hold(ThreadEnd.OnObject(OnGround(215)), wick.Body);
+            host.Tick(1);
+            host.Tick(8);
+            Assert.AreEqual(ResidentAct.Housed, Walker.Act);
+            host.Tick(30);
+            Assert.AreEqual((ResidentAct.Waiting, OnGround(211)), (Peg.Act, Peg.Feet));
+            Assert.IsNull(harbour.Quests.Mark);
         }
 
         [Test]

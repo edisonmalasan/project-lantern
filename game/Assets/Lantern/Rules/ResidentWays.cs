@@ -155,27 +155,34 @@ namespace Lantern.Rules
         internal static Spot? ByLamp(WorldPlan plan, WorldObjects objects, Func<Spot, bool> canStand) =>
             ByLamp(plan, objects, canStand, false, out _);
 
-        internal static Spot? ByLamp(WorldPlan plan, WorldObjects objects, Func<Spot, bool> canStand, bool onlyBeside,
+        internal static Spot FirstLamp(WorldPlan plan, WorldObjects objects)
+        {
+            foreach (Find find in plan.Finds)
+            {
+                int away = Math.Abs(plan.Start.X - find.Spot.X);
+                if (find.Kind == FindKind.Lamp && find.Spot.Y == plan.Start.Y && away >= 3 && away <= 6
+                    && objects[find.Spot] is { Kind: ObjectKind.Lamp, IsOfTheWorld: true })
+                    return find.Spot;
+            }
+            return plan.Start;
+        }
+
+        private static Spot? ByLamp(WorldPlan plan, WorldObjects objects, Func<Spot, bool> canStand, bool onlyBeside,
             out Spot lamp)
         {
             Spot aim = plan.Start;
-            lamp = aim;
-            foreach (Find find in plan.Finds)
+            lamp = FirstLamp(plan, objects);
+            if (lamp != aim)
             {
-                int away = plan.Start.X - find.Spot.X;
-                if (find.Kind != FindKind.Lamp || find.Spot.Y != plan.Start.Y || Math.Abs(away) < 3 || Math.Abs(away) > 6
-                    || objects[find.Spot] is not { Kind: ObjectKind.Lamp, IsOfTheWorld: true })
-                    continue;
-                lamp = find.Spot;
-                aim = Beside(find.Spot, Math.Sign(away));
+                int side = Math.Sign(aim.X - lamp.X);
+                aim = Beside(lamp, side);
                 if (canStand(aim))
                     return aim;
-                Spot other = Beside(find.Spot, -Math.Sign(away));
+                Spot other = Beside(lamp, -side);
                 if (canStand(other))
                     return other;
                 if (onlyBeside)
                     return null;
-                break;
             }
             for (int d = 0; d <= 6; d++)
             {

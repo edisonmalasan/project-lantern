@@ -109,8 +109,8 @@ new = "spot => ResidentWays.Stands(world, spot)"
 [[break]]
 name = "the baker aims beyond the first lamp"
 file = "game/Assets/Lantern/Rules/ResidentWays.cs"
-old = "aim = Beside(find.Spot, Math.Sign(away));"
-new = "aim = Beside(find.Spot, -Math.Sign(away));"
+old = "aim = Beside(lamp, side);"
+new = "aim = Beside(lamp, -side);"
 
 [[break]]
 name = "the far side of the lamp never comes second"

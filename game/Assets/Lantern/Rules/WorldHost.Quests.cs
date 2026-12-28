@@ -26,7 +26,7 @@ namespace Lantern.Rules
             int depth = 0;
             if (hasPeg && peg.Act == ResidentAct.Stopped)
             {
-                ResidentWays.ByLamp(plan, objects, _ => true, true, out Spot lamp);
+                Spot lamp = ResidentWays.FirstLamp(plan, objects);
                 right = peg.Feet.X > lamp.X;
                 depth = Math.Max(0, lamp.Y - peg.Feet.Y + 5) / 10 * 10;
             }
