@@ -18,6 +18,7 @@ namespace Lantern
         private readonly List<ItemKind> finished = new();
         private DeviceInput walk;
         private TetherDeviceInput thread;
+        private LanternTether tether;
         private WorldButtons buttons;
         private WorldBarView bar;
         private WorldAimView aim;
@@ -37,7 +38,9 @@ namespace Lantern
             Hand = new WorldHand(me, session.Character);
             picking = new PickingUp(me, session.Character);
             walk = owner.Movement.InputSource as DeviceInput;
-            thread = owner.GetComponent<LanternTether>().InputSource as TetherDeviceInput;
+            tether = owner.GetComponent<LanternTether>();
+            thread = tether.InputSource as TetherDeviceInput;
+            tether.WorldThreadStepped += ThreadStepped;
             if (walk != null)
                 walk.InWorld = true;
             if (thread != null)
@@ -69,7 +72,9 @@ namespace Lantern
                     others.Add(friend.Value.Movement.WorldBody);
 
             HandInput input = buttons.Read();
-            Say(Hand.Step(Time.deltaTime, Stands(me.Player) ? input : default, body, others, now));
+            Refusal local = Hand.Step(Time.deltaTime, Stands(me.Player) ? input : default, body, others, now);
+            if (local != Refusal.None)
+                Explain(local, Hand.Target);
             foreach (var player in players)
                 ShowHand(player.Key, player.Value, player.Key == me.Player ? Hand.Picture : me.HandOf(player.Key));
             aim.Show(Hand.Target, Hand.Second, Hand.Why);
@@ -137,14 +142,29 @@ namespace Lantern
             return false;
         }
 
-        private void Say(Refusal why)
+        private void ThreadStepped(ThreadStep step, ThreadRefusal why)
         {
-            if (why == Refusal.None || why == Refusal.NothingThere || why == Refusal.NotYet
-                || why == Refusal.AlreadyAnswered || why == Refusal.TooFast)
+            // WorldSound hears this same event directly.
+            if (step.Event == ThreadEvent.Refused && UiText.ThreadReason(why) is string key)
+                bar.Say(key);
+        }
+
+        private void Say(Refusal why) => Explain(why, null);
+
+        private void Explain(Refusal why, Spot? localTarget)
+        {
+            string key = UiText.Reason(why, me, localTarget);
+            if (key == null)
                 return;
-            int? power = why == Refusal.PickTooWeak && Hand.Target is Spot spot && me.World.Contains(spot)
-                ? Digging.HardnessOf(me.World[spot].Kind) : null;
-            bar.Say(why, power);
+            int? power = null;
+            if (why == Refusal.PickTooWeak && localTarget is Spot at && me.World.Contains(at)
+                && me.Ground?.IsUnknown(at) != true && me.World[at].Kind != BlockKind.None)
+            {
+                power = Digging.HardnessOf(me.World[at].Kind);
+                if (power.HasValue)
+                    key = "refuse.pick_too_weak";
+            }
+            bar.Say(key, power);
             Refused?.Invoke(why);
         }
 
@@ -155,6 +175,8 @@ namespace Lantern
             if (me == null)
                 return;
             me.HostRefused -= Say;
+            if (tether != null)
+                tether.WorldThreadStepped -= ThreadStepped;
             if (walk != null)
                 walk.InWorld = false;
             if (thread != null)
@@ -186,7 +208,7 @@ namespace Lantern
         private readonly InputAction aim, use;
         private readonly List<InputAction> owned = new();
         private HandInput pending;
-        private bool mouseAim = true;
+        private bool mouseAim = true, waitForRelease;
         private Vector2? lastMouse;
 
         public WorldButtons(InputActionAsset actions)
@@ -195,11 +217,17 @@ namespace Lantern
             use = new InputAction("Use", InputActionType.Button, "<Mouse>/leftButton");
             use.AddBinding("<Keyboard>/h");
             use.AddBinding("<Gamepad>/rightTrigger");
-            Listen(use, context =>
+            use.canceled += _ => waitForRelease = false;
+            use.performed += context =>
             {
-                pending.Use = true;
-                mouseAim = !(context.control.device is Gamepad);
-            });
+                // Pause can end between this event and Read, even in the same frame.
+                waitForRelease = !aim.enabled || PauseMenu.IsCovering;
+                pending.Use = !waitForRelease;
+                if (!waitForRelease)
+                    mouseAim = !(context.control.device is Gamepad);
+            };
+            owned.Add(use);
+            use.Enable();
             Listen(new InputAction("Swap", InputActionType.Button, "<Keyboard>/q"), _ => pending.Swap = true);
             Listen(new InputAction("Swap on tap", InputActionType.Button, "<Gamepad>/leftShoulder", "tap"), _ => pending.Swap = true);
             Listen(new InputAction("Previous place", InputActionType.Button, "<Gamepad>/dpad/left"), _ => pending.Turn--);
@@ -230,9 +258,12 @@ namespace Lantern
             HandInput input = pending;
             pending = default;
             if (!aim.enabled || PauseMenu.IsCovering)
+            {
+                waitForRelease = use.IsPressed();
                 return default;
+            }
 
-            input.Use |= use.IsPressed();
+            input.Use = !waitForRelease && (input.Use || use.IsPressed());
             Vector2 stick = aim.ReadValue<Vector2>();
             Vector2? mouse = Mouse.current?.position.ReadValue();
             if (mouse.HasValue && lastMouse.HasValue && (mouse.Value - lastMouse.Value).magnitude > 3f)

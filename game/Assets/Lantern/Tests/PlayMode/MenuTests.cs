@@ -21,6 +21,7 @@ namespace Lantern.Tests
     public sealed class MenuTests
     {
         private static int emptyScenes;
+        private string worldFolder;
 
         private readonly List<GameSession> sessions = new();
         private InputSettings.BackgroundBehavior background;
@@ -62,6 +63,9 @@ namespace Lantern.Tests
             }
 
             sessions.Clear();
+            if (worldFolder != null && System.IO.Directory.Exists(worldFolder))
+                System.IO.Directory.Delete(worldFolder, true);
+            worldFolder = null;
             if (steamStandIn != null)
                 Object.Destroy(steamStandIn.Service.gameObject);
             steamStandIn = null;
@@ -78,7 +82,8 @@ namespace Lantern.Tests
             for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
             {
                 Scene scene = SceneManager.GetSceneAt(i);
-                if (scene != empty && (scene.name == GameSession.StartScene || scene.name == GameSession.GameScene))
+                if (scene != empty && (scene.name == GameSession.StartScene || scene.name == GameSession.GameScene
+                    || scene.name == GameSession.WorldScene))
                     yield return SceneManager.UnloadSceneAsync(scene);
             }
         }
@@ -136,6 +141,119 @@ namespace Lantern.Tests
             InputSystem.RemoveDevice(gamepad);
             InputSystem.settings.backgroundBehavior = background;
             InputSystem.settings.editorInputBehaviorInPlayMode = inEditor;
+        }
+
+        [UnityTest]
+        public IEnumerator CancellingBeforeTheOwnerBindsCannotTimeOutPastAFailedSave()
+        {
+            var host = NewSession(changesScenes: true);
+            host.WorldFolder = worldFolder = System.IO.Path.Combine(Application.temporaryCachePath,
+                "LanternTests", System.Guid.NewGuid().ToString("N"));
+            yield return OpenStartScreen();
+            host.PlayWorld();
+            // FishNet and the startup deadline keep running. Hold the Update that binds the owner.
+            host.enabled = false;
+            string obstacle = null;
+            try
+            {
+                yield return Until(() => host.World?.Session?.Host != null, "the Host to open the files");
+                // Finish the initial background write before blocking its temporary path.
+                yield return Until(() =>
+                {
+                    var time = host.Network.TimeManager;
+                    host.World.Session.Step(time.TicksToTime(time.Tick), System.DateTime.UtcNow);
+                    return !host.World.Session.IsSaving;
+                }, "the first World save");
+                Assert.AreEqual(SessionState.Starting, host.State);
+                yield return Focused(UiText.Cancel);
+                var cancel = EventSystem.current.currentSelectedGameObject.GetComponent<RectTransform>();
+                Vector3 position = cancel.position;
+                obstacle = System.IO.Path.Combine(worldFolder, host.World.Session.Saved.Id.ToString("N") + ".world.new");
+                System.IO.Directory.CreateDirectory(obstacle);
+                yield return Press(Key.Enter);
+                yield return Focused(UiText.SaveAndLeave);
+                Assert.IsTrue(OnScreen(UiText.RetrySave));
+                Assert.Less(Vector3.Distance(position, EventSystem.current.currentSelectedGameObject.transform.position), 0.1f);
+                yield return new WaitForSecondsRealtime(GameSession.GiveUpSeconds + 0.1f);
+                Assert.AreEqual(SessionState.Starting, host.State);
+                Assert.IsTrue(host.RetrySave);
+                Assert.IsTrue(OnScreen(UiText.RetrySave));
+                yield return Press(Key.DownArrow);
+                yield return Focused(UiText.LeaveAnyway);
+                var discard = EventSystem.current.currentSelectedGameObject.GetComponent<RectTransform>();
+                Assert.IsFalse(RectTransformUtility.RectangleContainsScreenPoint(discard, position));
+                Assert.IsFalse(host.OnWantsToQuit());
+                yield return Focused(UiText.SaveAndLeave);
+                System.IO.Directory.Delete(obstacle);
+                yield return Press(Key.Enter);
+            }
+            finally
+            {
+                if (obstacle != null && System.IO.Directory.Exists(obstacle))
+                    System.IO.Directory.Delete(obstacle);
+                host.enabled = true;
+            }
+            yield return OnTheStartScreen(host);
+            Assert.AreEqual(SessionEnd.Left, host.LastEnd);
+        }
+
+        [UnityTest]
+        public IEnumerator FailedSavesKeepRetryUnderThePointerEvenWhenClosingFromSettings()
+        {
+            var host = NewSession(changesScenes: true);
+            host.WorldFolder = worldFolder = System.IO.Path.Combine(Application.temporaryCachePath,
+                "LanternTests", System.Guid.NewGuid().ToString("N"));
+            yield return OpenStartScreen();
+            host.PlayWorld();
+            yield return Until(() => host.State == SessionState.Playing && !host.World.Session.IsSaving, "World to open");
+            yield return Press(Key.Escape);
+            yield return Press(Key.UpArrow);
+            yield return Focused(UiText.SaveAndLeave);
+            var retry = EventSystem.current.currentSelectedGameObject.GetComponent<Button>();
+            var corners = retry.transform.Find("Corners");
+            Assert.IsTrue(corners.gameObject.activeInHierarchy);
+            Assert.AreEqual(8, corners.childCount);
+            yield return Press(Key.UpArrow);
+            Assert.IsFalse(corners.gameObject.activeInHierarchy);
+            yield return Press(Key.UpArrow);
+            yield return Press(Key.Enter);
+            yield return Focused("Back");
+            Assert.IsTrue(OnScreen("Left stick"));
+            Assert.IsTrue(OnScreen("Right trigger (RT)"));
+            Assert.IsFalse(OnScreen("Left stick or D-pad"));
+            yield return Press(Key.Escape);
+            yield return Press(Key.DownArrow);
+            yield return Press(Key.DownArrow);
+            yield return Focused(UiText.SaveAndLeave);
+            var row = (RectTransform)retry.transform;
+            var position = row.anchoredPosition;
+            string obstacle = System.IO.Path.Combine(worldFolder, host.World.Session.Saved.Id.ToString("N") + ".world.new");
+            System.IO.Directory.CreateDirectory(obstacle);
+            try
+            {
+                yield return Press(Key.Enter);
+                yield return Focused(UiText.SaveAndLeave);
+                Assert.AreEqual(position, row.anchoredPosition);
+                var unsafeChoice = retry.navigation.selectOnDown;
+                Assert.AreEqual(UiText.LeaveAnyway, unsafeChoice.name);
+                Assert.GreaterOrEqual(row.position.y - unsafeChoice.transform.position.y,
+                    row.rect.height * row.lossyScale.y);
+                yield return Press(Key.UpArrow);
+                yield return Press(Key.Enter);
+                yield return Focused("Music");
+                Assert.IsFalse(host.OnWantsToQuit());
+                yield return Focused(UiText.SaveAndLeave);
+                Assert.IsTrue(OnScreen(UiText.RetrySave));
+                Assert.AreEqual(SessionState.Playing, host.State);
+            }
+            finally { System.IO.Directory.Delete(obstacle); }
+            host.World.Session.Save();
+            yield return Until(() => !host.RetrySave, "successful save to remove unsafe choice");
+            Assert.AreEqual("", host.Notice);
+            Assert.IsNull(GameObject.Find(UiText.LeaveAnyway));
+            Assert.AreEqual(UiText.Resume, retry.navigation.selectOnDown.name);
+            yield return Press(Key.Enter);
+            yield return OnTheStartScreen(host);
         }
 
         [UnityTest]
@@ -201,6 +319,20 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator ARejectedAddressIsKeptAndSelectedForRepair()
+        {
+            var session = NewSession(changesScenes: true);
+            yield return OpenStartScreen();
+            var field = Object.FindAnyObjectByType<InputField>();
+            field.text = "bad address!";
+            GameObject.Find(UiText.Join).GetComponent<Button>().onClick.Invoke();
+            yield return Until(() => session.LastEnd == SessionEnd.BadAddress, "input to be rejected");
+            yield return Focused("Address field");
+            Assert.AreEqual("bad address!", field.text);
+            Assert.IsTrue(OnScreen("This address does not work.\nCheck how it is written."));
+        }
+
+        [UnityTest]
         public IEnumerator ControllerAloneCanPlayPauseAndLeaveAndJoin()
         {
             GameSession session = NewSession(changesScenes: true);
@@ -226,7 +358,7 @@ namespace Lantern.Tests
             yield return Press(GamepadButton.DpadDown);
             yield return Focused("Address field");
             yield return Press(GamepadButton.DpadDown);
-            yield return Focused("Join");
+            yield return Focused("Join a friend");
             yield return Press(GamepadButton.South);
             Assert.AreEqual(SessionState.Joining, session.State);
             yield return Focused("Cancel");
@@ -248,7 +380,7 @@ namespace Lantern.Tests
 
             yield return Press(Key.DownArrow);
             yield return Press(Key.DownArrow);
-            yield return Focused("Join");
+            yield return Focused("Join a friend");
             yield return Press(Key.Enter);
             yield return InTheGame(guest, spirits: 2);
 
@@ -354,7 +486,8 @@ namespace Lantern.Tests
             AssertMenusFit(count: 2);
             session.Play();
             yield return InTheGame(session, spirits: 1);
-            AssertMenusFit(count: 3);
+            Assert.IsNull(GameObject.Find("Joining menu"), "Cancel disappears when play begins");
+            AssertMenusFit(count: 4); // The persistent, inactive joining menu plus the three game menus.
         }
 
         /// <summary>Each fits the size it was made for, and the whole of that size is always in the window.</summary>
@@ -493,7 +626,10 @@ namespace Lantern.Tests
 
             session.Play();
             Assert.IsTrue(Loading(GameSession.GameScene), "The game scene should still be loading.");
-            session.Leave();
+            var cancel = GameObject.Find(UiText.Cancel).GetComponent<Button>();
+            Assert.AreSame(session.transform, cancel.transform.root);
+            Assert.AreSame(cancel, cancel.navigation.selectOnDown);
+            cancel.onClick.Invoke();
 
             yield return StaysOnTheStartScreen(session, SessionEnd.Left);
         }

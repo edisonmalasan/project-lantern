@@ -18,6 +18,7 @@ namespace Lantern.Tests
             settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             var keyboard = InputSystem.AddDevice<Keyboard>();
             var pad = InputSystem.AddDevice<Gamepad>();
+            var mouse = InputSystem.AddDevice<Mouse>();
             try
             {
                 using var room = new DeviceInput(InputSystem.actions);
@@ -64,12 +65,42 @@ namespace Lantern.Tests
                 player.Disable();
                 try
                 {
-                    Send(pad, new GamepadState { leftTrigger = 1 }.WithButton(GamepadButton.RightShoulder));
+                    Send(pad, new GamepadState { leftTrigger = 1, rightTrigger = 1 }.WithButton(GamepadButton.RightShoulder));
                     Assert.IsTrue(thread.Read(Vector2.zero).Off);
                     Assert.IsFalse(walk.Read().DashPressed);
-                    Send(pad, new GamepadState());
+                    Assert.IsFalse(buttons.Read().Use);
                 }
                 finally { player.Enable(); }
+                Assert.IsFalse(buttons.Read().Use, "held across Resume");
+                Send(pad, new GamepadState());
+                Assert.IsFalse(buttons.Read().Use);
+                Send(pad, new GamepadState { rightTrigger = 1 });
+                Assert.IsTrue(buttons.Read().Use, "a fresh press");
+                Send(pad, new GamepadState());
+                player.Disable();
+                try { Send(pad, new GamepadState { rightTrigger = 1 }); }
+                finally { player.Enable(); }
+                Assert.IsFalse(buttons.Read().Use, "Resume before the first paused read");
+                Send(pad, new GamepadState());
+                Send(pad, new GamepadState { rightTrigger = 1 });
+                Assert.IsTrue(buttons.Read().Use, "a fresh press after a one-frame pause");
+                Send(pad, new GamepadState());
+                player.Disable();
+                try { Send(keyboard, new KeyboardState(Key.H)); }
+                finally { player.Enable(); }
+                Assert.IsFalse(buttons.Read().Use, "H held across Resume");
+                Send(keyboard, new KeyboardState());
+                Send(keyboard, new KeyboardState(Key.H));
+                Assert.IsTrue(buttons.Read().Use);
+                Send(keyboard, new KeyboardState());
+                player.Disable();
+                try { Send(mouse, new MouseState().WithButton(MouseButton.Left)); }
+                finally { player.Enable(); }
+                Assert.IsFalse(buttons.Read().Use, "left click on Resume");
+                Send(mouse, new MouseState());
+                Send(mouse, new MouseState().WithButton(MouseButton.Left));
+                Assert.IsTrue(buttons.Read().Use);
+                Send(mouse, new MouseState());
                 Assert.IsFalse(thread.Read(Vector2.zero).Pressed);
                 Assert.IsFalse(walk.Read().DashPressed);
             }
@@ -77,6 +108,7 @@ namespace Lantern.Tests
             {
                 InputSystem.RemoveDevice(keyboard);
                 InputSystem.RemoveDevice(pad);
+                InputSystem.RemoveDevice(mouse);
                 settings.backgroundBehavior = focus;
                 settings.editorInputBehaviorInPlayMode = editor;
             }
@@ -86,6 +118,82 @@ namespace Lantern.Tests
         {
             InputSystem.QueueStateEvent(device, state);
             InputSystem.Update();
+        }
+
+        [Test]
+        public void FullBagWaitsThroughPauseAndAnotherReasonAndOnlyVisibleTimeCounts()
+        {
+            var lines = new WorldFeedback();
+            lines.Say("refuse.bag_full");
+            Assert.IsNull(lines.Show(0, true));
+            lines.Say("refuse.too_far");
+            Assert.AreEqual("Too far away.", lines.Show(10, false));
+            lines.Say("refuse.too_far");
+            Assert.AreEqual("Too far away.", lines.Show(11, false));
+            Assert.AreEqual("Your bag is full.", lines.Show(12, false));
+            Assert.IsNull(lines.Show(14, false));
+            lines.Say("refuse.too_far");
+            Assert.IsNull(lines.Show(14, false));
+            lines.Say("refuse.too_far");
+            Assert.AreEqual("Too far away.", lines.Show(15, false));
+            lines.Say("refuse.changed");
+            Assert.AreEqual("A friend was faster.", lines.Show(15.1f, false));
+
+            lines.Say("refuse.bag_full");
+            Assert.AreEqual("Your bag is full.", lines.Show(18, false));
+            Assert.IsNull(lines.Show(18.1f, true));
+            Assert.AreEqual("Your bag is full.", lines.Show(30, false));
+            Assert.IsNull(lines.Show(32, false));
+        }
+
+        [Test]
+        public void AnInterruptedFullBagLineFinishesItsRemainingTimeAfterTheNewReason()
+        {
+            var lines = new WorldFeedback();
+            lines.Say("refuse.bag_full");
+            Assert.AreEqual("Your bag is full.", lines.Show(0, false));
+            Assert.IsNull(lines.Show(0.01f, true));
+            lines.Say("refuse.too_far");
+            Assert.AreEqual("Too far away.", lines.Show(10, false));
+            Assert.AreEqual("Your bag is full.", lines.Show(12, false));
+            Assert.AreEqual("Your bag is full.", lines.Show(13.98f, false));
+            Assert.IsNull(lines.Show(13.995f, false));
+            lines.Say("refuse.bag_full");
+            Assert.AreEqual("Your bag is full.", lines.Show(14, false), "resuming does not restart the gate");
+        }
+
+        [Test]
+        public void ThreadAndToolReasonsNeverBlamePlacementOrGuessTheNewCursor()
+        {
+            Assert.IsNull(UiText.ThreadReason(ThreadRefusal.NothingThere));
+            Assert.IsNull(UiText.ThreadReason(ThreadRefusal.AlreadyAnswered));
+            Assert.AreEqual("refuse.thread_loose", UiText.ThreadReason(ThreadRefusal.Loose));
+            Assert.AreEqual("refuse.thread_covered", UiText.ThreadReason(ThreadRefusal.Covered));
+            Assert.AreEqual("refuse.thread_hold", UiText.Reason(Refusal.HoldsNoThread));
+            Assert.AreEqual("refuse.tool_weak", UiText.Reason(Refusal.PickTooWeak));
+            Assert.AreEqual("refuse.taken_already", UiText.Reason(Refusal.TakenAlready));
+            Assert.IsNull(UiText.Reason(Refusal.ShopShut));
+            Assert.IsNull(UiText.Reason(Refusal.TooFast));
+            Assert.IsNull(UiText.Reason(Refusal.NotYet));
+        }
+
+        [Test]
+        public void TheBarShowsTheReportedStackAndKeepsTheChosenEmptySlot()
+        {
+            var bag = Bag.ToStartWith();
+            bag.Put(3, new Lantern.Rules.Stack(ItemKind.Stone, 999), favourite: true);
+            var character = new SavedCharacter(System.Guid.NewGuid(), "Reed", bag);
+            var hand = new WorldHand(new WorldGuest(character, _ => Assert.Fail()), character);
+            using var view = new WorldBarView();
+            view.Show(hand.Bar());
+            var bar = GameObject.Find("World quick bar").transform;
+            var place = bar.Find("Place 4/Backing");
+            Assert.AreEqual("999", place.Find("Count").GetComponent<UnityEngine.UI.Text>().text);
+            Assert.IsTrue(place.Find("Favourite").gameObject.activeSelf);
+            Assert.IsTrue(bar.Find("Place 1/Corners").gameObject.activeSelf);
+            Assert.AreEqual("8", bar.Find("Place 8/Backing/Count").GetComponent<UnityEngine.UI.Text>().text);
+            foreach (var label in bar.GetComponentsInChildren<UnityEngine.UI.Text>())
+                Assert.GreaterOrEqual(label.fontSize, 27);
         }
 
         [Test]

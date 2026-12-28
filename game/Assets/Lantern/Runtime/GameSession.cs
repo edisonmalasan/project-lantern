@@ -55,7 +55,7 @@ namespace Lantern
         public const string GameScene = "Playable";
         public const string WorldScene = "World";
 
-        private const float GiveUpSeconds = 8f;
+        internal const float GiveUpSeconds = 8f;
         // A first connection through Steam's relay takes longer than one over the local network.
         private const float SteamGiveUpSeconds = 20f;
         private const float SteamRetrySeconds = 3f;
@@ -74,6 +74,12 @@ namespace Lantern
         private bool wantsSteam;
         private float nextSteamTry;
         private AsyncOperation sceneLoad;
+        private EntryMenu entry;
+        internal string EndMessage { get; private set; } = "";
+        internal bool Busy => State is SessionState.Starting or SessionState.Joining;
+        internal string EntryStatus => IsHost ? (IsWorld ? UiText.Words("load.loading") : UiText.Starting)
+            : World?.Session?.State is Rules.WorldSessionState.Loading or Rules.WorldSessionState.Playing
+                ? UiText.Words("join.arriving") : UiText.Joining;
 
         /// <summary>
         /// The session the screens use. It survives scene changes. It can use Steam, except in the Editor,
@@ -234,7 +240,10 @@ namespace Lantern
                 quitWhenIdle = false;
                 invitedBy = 0;
                 RetrySave = true;
-                Tell(UiText.RetrySave);
+                Notice = UiText.RetrySave;
+                Changed?.Invoke(); // Even the same error must bring retry back from a subpage.
+                if (Busy)
+                    entry?.Show();
                 return;
             }
             RetrySave = false;
@@ -257,7 +266,16 @@ namespace Lantern
                     End(why);
                 else if (State != SessionState.Playing && World.Playing)
                     Enter(SessionState.Playing);
+                else if (RetrySave && World.Session.SaveWrong == null)
+                {
+                    RetrySave = false;
+                    Tell("");
+                    if (Busy)
+                        entry?.Show();
+                }
             }
+            if (Busy)
+                entry?.Refresh();
             // Steam may be opened, or opened again, while the player waits. Without it no invitation is heard.
             if (wantsSteam && lobby == null && !steam.Service.CanNeverStart &&
                 Time.realtimeSinceStartup >= nextSteamTry)
@@ -270,6 +288,7 @@ namespace Lantern
         private void OnDestroy()
         {
             Application.wantsToQuit -= OnWantsToQuit;
+            entry?.Dispose();
             World?.Dispose();
             if (steam == null)
                 return;
@@ -385,6 +404,8 @@ namespace Lantern
             SessionEnd why = World.Open(IsHost, WorldFolder);
             if (why != SessionEnd.None)
                 End(why);
+            else
+                entry?.Refresh();
         }
 
         private void OnTurnedAway(SessionEnd why)
@@ -397,7 +418,8 @@ namespace Lantern
         private IEnumerator GiveUpAfter(float seconds, SessionEnd why)
         {
             yield return new WaitForSecondsRealtime(seconds);
-            if (State == SessionState.Starting || State == SessionState.Joining)
+            // The Host can already have unsaved changes before its own player appears.
+            if (Busy && !RetrySave)
                 End(why);
         }
 
@@ -518,6 +540,7 @@ namespace Lantern
         private void End(SessionEnd why)
         {
             StopAllCoroutines();
+            var visit = World?.Session;
             if (World != null)
             {
                 if (!IsHost && why != SessionEnd.Left)
@@ -528,6 +551,14 @@ namespace Lantern
                     why = SessionEnd.SaveFailed;
                 World = null;
                 RetrySave = false;
+            }
+            // WorldSession opens the character first. A Guest never opens a local World file.
+            EndMessage = UiText.Message(why, IsWorld, visit?.GuestSavedOnExit == true, visit?.SaveRefused,
+                character: !IsHost || visit != null && visit.CharacterSavedAt == default);
+            if (why == SessionEnd.SaveFailed)
+            {
+                quitWhenIdle = false;
+                invitedBy = 0;
             }
             // A hint about inviting belongs to the game that is ending. LastEnd says why it ended.
             Notice = "";
@@ -566,9 +597,11 @@ namespace Lantern
             }
         }
 
-        private bool OnWantsToQuit()
+        internal bool OnWantsToQuit()
         {
-            if (quitWhenIdle || !IsHost || State != SessionState.Playing)
+            if (State == SessionState.Leaving)
+                return false;
+            if (World == null && (!IsHost || State != SessionState.Playing))
                 return true;
 
             quitWhenIdle = true;
@@ -579,12 +612,22 @@ namespace Lantern
         private void Enter(SessionState state)
         {
             State = state;
-            if (state == SessionState.Starting || state == SessionState.Joining)
+            if (Busy)
+            {
                 LastEnd = SessionEnd.None;
+                EndMessage = "";
+            }
+            else
+                entry?.Hide();
             Debug.Log(state == SessionState.Idle
                 ? $"[Lantern] Session: Idle, ended because {LastEnd}"
                 : $"[Lantern] Session: {state}");
             Changed?.Invoke();
+            if (changesScenes && Busy)
+            {
+                entry ??= new EntryMenu(this);
+                entry.Show();
+            }
         }
     }
 }

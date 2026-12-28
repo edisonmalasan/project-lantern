@@ -255,6 +255,7 @@ namespace Lantern.Tests.Rules
             HostCloses();
             Assert.AreEqual(WorldSessionState.Over, host.Session.State);
             Assert.AreEqual(WorldSessionEnd.HostLeft, reed.Session.End);
+            Assert.IsTrue(reed.Session.GuestSavedOnExit);
 
             OpensTheWorld();
             CollectionAssert.AreEqual(wicksBag, Holds(host.Session.Character.Bag));
@@ -348,6 +349,7 @@ namespace Lantern.Tests.Rules
             PlayUntil(() => reed.Session.State == WorldSessionState.Loading, 5, "let in again");
             Leaves(reed);
             Assert.IsNull(reed.Session.SaveWrong, "nothing was even tried");
+            Assert.IsFalse(reed.Session.GuestSavedOnExit);
             CollectionAssert.AreEqual(after, reed.Disk.Files.Single(file => file.Key.EndsWith(".character")).Value);
         }
 
@@ -367,6 +369,7 @@ namespace Lantern.Tests.Rules
 
             reed.Session.Lost(hostSaidGoodbye: false);
             Assert.AreEqual(WorldSessionEnd.LineLost, reed.Session.End);
+            Assert.IsTrue(reed.Session.GuestSavedOnExit);
             guests.Remove(reed);
             var kept = new Dictionary<string, byte[]>(reed.Disk.Files);
             foreach (Dictionary<string, byte[]> moment in moments.Where((one, at) => at % 3 == 0 || at == moments.Count - 1))

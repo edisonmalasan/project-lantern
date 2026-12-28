@@ -1,0 +1,35 @@
+[[break]]
+name = "A blocked stick has no frame or refusal"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "return rejected;"
+new = "return null;"
+
+[[break]]
+name = "The last rejected place replaces the nearest"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "rejected ??= spot;"
+new = "rejected = spot;"
+
+[[break]]
+name = "An unloaded cell silently swallows Use"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (IsUnknown(spot))"
+new = "if (false)"
+
+[[break]]
+name = "The Guest is told the bag is safe when saving was never allowed"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = "WorldSessionState.Over && maySave && SaveWrong == null"
+new = "WorldSessionState.Over && SaveWrong == null"
+
+[[break]]
+name = "The first lamp gets no explanation"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "if (Waking.IsFirstLamp(guest.Objects, spot))"
+new = "if (false)"
+
+[[break]]
+name = "The leftmost lamp is called the first before the start arrives"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = "objects.All.Any(it => it.Kind == ObjectKind.Start) && "
+new = ""

@@ -281,6 +281,40 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABlockedStickShowsTheNearestRejectionButStillPrefersALegalPlace()
+        {
+            for (int x = 161; x <= 166; x++)
+                Set(x, 150, BlockKind.Stone);
+            Set(161, 151, BlockKind.Stone);
+            (Pc reed, WorldHand hand) = Handed((1, new Stack(ItemKind.Stone, 5)));
+            var right = Push(1, 0, use: true);
+            right.Choose = 1;
+            CollectionAssert.AreEqual(new[] { Refusal.Taken }, Use(hand, reed, right, 0.5));
+            Assert.AreEqual(new Spot(161, 150), hand.Target);
+            Assert.AreEqual(Refusal.Taken, hand.Why);
+            Assert.IsNull(hand.Push);
+            Assert.AreEqual(5, reed.Character.Bag[1].Count);
+
+            // The first cell above us is taken, but the one beyond it can be built on.
+            Use(hand, reed, Push(1, 1), Tick);
+            Assert.AreEqual(Refusal.None, hand.Why);
+            Assert.AreNotEqual(new Spot(161, 150), hand.Target);
+            Assert.NotNull(hand.Target);
+        }
+
+        [Test]
+        public void UnarrivedGroundIsRefusedWithoutDiggingStaleBlocks()
+        {
+            (Pc reed, WorldHand hand) = Handed();
+            Spot at = new Spot(162, 150);
+            reed.Guest.Ground.Forget(Chunk.Of(at));
+            Assert.AreEqual(Refusal.Protected, hand.Step(Tick, Point(162.5f, 150.5f, true), reed.Body, Nobody, now));
+            Assert.AreEqual(at, hand.Target);
+            Assert.AreEqual(WorldHand.Deed.None, hand.Action);
+            Assert.IsNull(hand.Push);
+        }
+
+        [Test]
         public void APlaceWithNothingToHoldOnIsShownSoAndSaidAtThePress()
         {
             (Pc reed, WorldHand hand) = Handed((1, new Stack(ItemKind.Stone, 5)));
@@ -343,6 +377,22 @@ namespace Lantern.Tests.Rules
 
             Assert.IsNull(objects[new Spot(162, 150)]);
             Assert.IsNotNull(objects[new Spot(158, 150)]);
+        }
+
+        [Test]
+        public void TheFirstLampIsRecognisedAndRefusedEvenWithAnEarlierLampToTheLeft()
+        {
+            var first = new Spot(162, 150);
+            objects.Put(new WorldObject(ObjectKind.Start, new Spot(163, 150)));
+            objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(157, 150)));
+            objects.Put(new WorldObject(ObjectKind.Lamp, first));
+            (Pc reed, WorldHand hand) = Handed();
+            Assert.IsTrue(Waking.IsFirstLamp(reed.Guest.Objects, first));
+            Assert.IsFalse(Waking.IsFirstLamp(reed.Guest.Objects, new Spot(157, 150)));
+            CollectionAssert.AreEqual(new[] { Refusal.Protected }, Press(hand, reed, Point(162.5f, 150.5f)));
+            Assert.AreEqual(first, hand.Target);
+            Assert.IsNull(hand.Push);
+            Assert.IsNotNull(objects[first]);
         }
 
         [Test]

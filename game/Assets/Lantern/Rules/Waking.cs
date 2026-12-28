@@ -27,6 +27,11 @@ namespace Lantern.Rules
             return footing.At(footing.Nearest(from) ?? from);
         }
 
+        /// <summary>Only identify the first lamp once the Guest can see the starting place.</summary>
+        public static bool IsFirstLamp(WorldObjects objects, Spot at) =>
+            objects[at] is WorldObject lamp && lamp.Kind == ObjectKind.Lamp && lamp.IsOfTheWorld
+            && objects.All.Any(it => it.Kind == ObjectKind.Start) && FirstLamp(objects) == lamp;
+
         /// <summary>The lamp of the World maker's that stands nearest to where everybody starts.</summary>
         private static WorldObject FirstLamp(WorldObjects objects)
         {

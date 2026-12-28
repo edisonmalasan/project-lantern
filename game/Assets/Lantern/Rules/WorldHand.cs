@@ -244,10 +244,14 @@ namespace Lantern.Rules
         {
             if (IsPushed(input.Stick))
             {
+                Spot? rejected = null;
                 foreach (Spot spot in Way(player, input.Stick.X, input.Stick.Y, Body.Reach + 1))
+                {
                     if (may(spot) == Refusal.None)
                         return spot;
-                return null;
+                    rejected ??= spot;
+                }
+                return rejected;
             }
             if (!(input.Pointer is (float x, float y)))
                 return null;
@@ -348,7 +352,11 @@ namespace Lantern.Rules
         {
             why = Refusal.None;
             if (IsUnknown(spot))
-                return Deed.None;
+            {
+                // Give the frame and the refusal a target without reading stale ground.
+                why = player.Reaches(spot) ? Refusal.Protected : Refusal.TooFar;
+                return Deed.Dig;
+            }
             if (guest.World[spot].Kind != BlockKind.None)
             {
                 why = Digging.MayDig(guest.World, spot, character.Bag.PowerOf(Tool.Pick), player, guest.Objects.IsProtected);
@@ -363,6 +371,11 @@ namespace Lantern.Rules
                     return Deed.None;
                 why = Gather.May(guest.World, guest.Objects, spot, it.Kind, player, character.Bag.PowerOf(Tool.Axe));
                 return line.By == GatherBy.Axe ? Deed.Cut : Deed.Pick;
+            }
+            if (Waking.IsFirstLamp(guest.Objects, spot))
+            {
+                why = player.Reaches(spot) ? Refusal.Protected : Refusal.TooFar;
+                return Deed.TakeBack;
             }
             if (it.IsOfTheWorld)
                 return Deed.None;

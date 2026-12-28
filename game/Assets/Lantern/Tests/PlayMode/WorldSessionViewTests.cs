@@ -101,6 +101,8 @@ namespace Lantern.Tests
             guest.Join(GameSession.DefaultAddress);
             yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Idle, "Guest to learn why it cannot enter");
             Assert.AreEqual(SessionEnd.SaveInUse, guest.LastEnd);
+            Assert.AreEqual("This character is already open in another game.\nClose it there, then try again.",
+                guest.EndMessage);
             Assert.AreEqual(SessionState.Playing, host.State);
         }
 
@@ -137,7 +139,7 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
-        public IEnumerator AFailedCharacterSaveIsReportedEvenWhenTheHostSaysGoodbye()
+        public IEnumerator AFailedCharacterSaveIsReportedEvenWhenTheHostSaysGoodbye([Values] bool closeWindow)
         {
             GameSession host = Copy(), guest = Copy();
             host.PlayWorld();
@@ -150,8 +152,11 @@ namespace Lantern.Tests
             Directory.CreateDirectory(obstacle);
             try
             {
-                host.Leave();
-                yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Idle, "Host's goodbye");
+                if (closeWindow)
+                    Assert.IsFalse(guest.OnWantsToQuit());
+                else
+                    host.Leave();
+                yield return HostGuestRig.WaitUntil(() => guest.State == SessionState.Idle, "Guest to finish saving");
                 Assert.AreEqual(SessionEnd.SaveFailed, guest.LastEnd);
                 Assert.IsNotEmpty(UiText.Message(guest.LastEnd));
             }
@@ -162,10 +167,21 @@ namespace Lantern.Tests
         }
 
         [TestCase(SessionEnd.OtherVersion)]
-        [TestCase(SessionEnd.ConnectionLost)]
+        [TestCase(SessionEnd.CharacterUnreadable)]
+        [TestCase(SessionEnd.AlreadyHere)]
+        [TestCase(SessionEnd.SaveFailed)]
         [TestCase(SessionEnd.GameFull)]
         [TestCase(SessionEnd.CannotOpenWorld)]
         public void TheStartScreenCanSayWhyItEnded(SessionEnd why) =>
-            Assert.IsNotEmpty(UiText.Message(why));
+            StringAssert.Contains("\n", UiText.Message(why));
+
+        [Test]
+        public void DepartureOnlyPromisesTheBagIfTheSaveWasConfirmed()
+        {
+            StringAssert.DoesNotContain("safe", UiText.Message(SessionEnd.HostLeft, world: true));
+            StringAssert.Contains("safe", UiText.Message(SessionEnd.HostLeft, world: true, saved: true));
+            StringAssert.Contains("safe", UiText.Message(SessionEnd.ConnectionLost, world: true, saved: true));
+            StringAssert.DoesNotContain("again", UiText.Message(SessionEnd.SaveFailed));
+        }
     }
 }

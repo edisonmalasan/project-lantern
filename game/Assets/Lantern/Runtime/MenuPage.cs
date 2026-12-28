@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Lantern
@@ -42,14 +43,14 @@ namespace Lantern
         }
 
         /// <summary>Keyboard and controller side by side.</summary>
-        public static MenuPage Controls(Transform parent)
+        public static MenuPage Controls(Transform parent, bool world)
         {
             MenuPage page = null;
             RectTransform column = MenuUi.Column(parent, "Controls page", Background);
             column.GetComponent<VerticalLayoutGroup>().spacing = 8;
             MenuUi.Label(column, UiText.Controls, 48);
             MenuUi.Row(column, new[] { "", UiText.Keyboard, UiText.Controller });
-            List<string[]> rows = ControlsList.Rows();
+            List<string[]> rows = ControlsList.Rows(world);
             foreach (string[] row in rows)
                 MenuUi.Row(column, row);
             Button back = MenuUi.Button(column, UiText.Back, () => page.Close());
@@ -62,6 +63,7 @@ namespace Lantern
         {
             menu = from;
             openedBy = by;
+            EventSystem.current.SetSelectedGameObject(null);
             menu.SetActive(false);
             root.SetActive(true);
             Focus();
@@ -73,6 +75,7 @@ namespace Lantern
             if (!IsOpen)
                 return;
 
+            EventSystem.current.SetSelectedGameObject(null);
             root.SetActive(false);
             menu.SetActive(true);
             MenuUi.Focus(openedBy);
