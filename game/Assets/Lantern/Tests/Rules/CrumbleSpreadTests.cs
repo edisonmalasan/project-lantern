@@ -16,7 +16,7 @@ namespace Lantern.Tests.Rules
         [SetUp]
         public void TwoStonesAcrossAChunkEdge()
         {
-            world = new World(70, 10);
+            world = new World(70, 24);
             world[Source] = Sick;
             world[Target] = Stone;
             // Seed 33 wins the very first one-in-forty roll. No player or loaded Chunk is needed.
@@ -116,7 +116,7 @@ namespace Lantern.Tests.Rules
             // Only the second roll wins. Put down the higher row and the rightmost stone first.
             spread = new CrumbleSpread(107);
             world = new World(70, 10);
-            foreach (var at in new[] { new Spot(5, 7), new Spot(50, 1), new Spot(35, 1), new Spot(20, 1) })
+            foreach (var at in new[] { new Spot(5, 7), new Spot(60, 1), new Spot(50, 1), new Spot(35, 1), new Spot(20, 1) })
             {
                 world[at] = Sick;
                 world[new Spot(at.X + 1, at.Y)] = Stone;
@@ -228,7 +228,7 @@ namespace Lantern.Tests.Rules
         [TestCase(-13, 0, true)]
         [TestCase(8, 8, false)]
         [TestCase(9, 9, true)]
-        public void OnlyTheTargetNeedsToBeInTheLitCircle(int x, int y, bool turns)
+        public void TheLitCircleProtectsTheTargetByCentreDistance(int x, int y, bool turns)
         {
             var lamps = new[] { Warm.Lamp(1.5f, 1.5f), Warm.Lamp(Target.X + 0.5f + x, Target.Y + 0.5f + y) };
             Assert.AreEqual(turns ? 1 : 0, spread.Advance(world, 30, at => false, lamps).Count);
@@ -318,6 +318,49 @@ namespace Lantern.Tests.Rules
         public void AClockAlwaysOpensBetweenTicks(int ticks, double remainder)
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => new CrumbleSpread(33, ticks, remainder));
+        }
+
+        [TestCase(50)]
+        [TestCase(60)]
+        public void ManyShortHostStepsDoNotDelayTheBoundary(int stepsPerSecond)
+        {
+            for (int i = 1; i < 30 * stepsPerSecond; i++)
+                Play(1.0 / stepsPerSecond);
+            Assert.AreEqual(0, spread.Ticks);
+            Assert.AreEqual(Stone, world[Target]);
+            CollectionAssert.AreEqual(new[] { Target }, Play(1.0 / stepsPerSecond));
+            Assert.AreEqual(1, spread.Ticks);
+            Assert.AreEqual(0, spread.Remainder, 1e-9);
+            Assert.GreaterOrEqual(spread.Remainder, 0);
+        }
+
+        [Test]
+        public void AnIdleCallCannotFinishEvenTheLastFractionOfATick()
+        {
+            spread = new CrumbleSpread(33, 0, 30 - 1e-12);
+            Assert.IsEmpty(Play(0));
+            Assert.AreEqual(0, spread.Ticks);
+        }
+
+        [Test]
+        public void TakingAwayTheLightExposesTheSameGroundOnTheNextTick()
+        {
+            spread = new CrumbleSpread(41); // Both ticks win.
+            var lamps = new List<Warm> { Warm.Lamp(44.5f, 4.5f) };
+            Assert.IsEmpty(spread.Advance(world, 30, at => false, lamps));
+            lamps.Clear();
+            CollectionAssert.AreEqual(new[] { Target }, spread.Advance(world, 30, at => false, lamps));
+            Assert.AreEqual(Sick, world[Target]);
+        }
+
+        [Test]
+        public void TheLastCornerCanReachBackWithoutWrapping()
+        {
+            world = new World(7, 7);
+            var near = new Spot(3, 3);
+            world[new Spot(6, 6)] = Sick;
+            world[near] = world[new Spot(0, 0)] = Stone;
+            CollectionAssert.AreEqual(new[] { near }, Play());
         }
     }
 }
