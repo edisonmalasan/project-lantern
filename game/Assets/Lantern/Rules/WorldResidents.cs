@@ -15,15 +15,15 @@ namespace Lantern.Rules
 
         internal void Set(ResidentState it) => all[it.Kind] = it;
 
-        private static Spot? Pocket(WorldPlan plan, World world)
+        private static Spot? Pocket(WorldPlan plan, World world, FindKind kind = FindKind.Crumb)
         {
             Spot? pocket = null;
             if (plan != null)
                 foreach (Find find in plan.Finds)
-                    if (find.Kind == FindKind.Crumb)
+                    if (find.Kind == kind)
                     {
                         if (pocket != null || !world.Contains(find.Spot) || find.Spot.Y + 1 >= world.Height)
-                            throw new InvalidDataException("Invalid Crumb pocket.");
+                            throw new InvalidDataException("Invalid Resident find.");
                         pocket = find.Spot;
                     }
             return pocket;
@@ -33,6 +33,7 @@ namespace Lantern.Rules
         internal static WorldResidents From(WorldPlan plan, World world, WorldObjects objects, WorldRooms rooms)
         {
             var residents = new WorldResidents();
+            residents.CheckPeg(plan, world, objects, false);
             WorldObject figure = Figure(objects);
             Spot? find = Pocket(plan, world);
             Spot? assigned = rooms.HomeOf(ResidentKind.Crumb);
@@ -52,11 +53,26 @@ namespace Lantern.Rules
             return residents;
         }
 
-        private static WorldObject Figure(WorldObjects objects)
+        private void CheckPeg(WorldPlan plan, World world, WorldObjects objects, bool inFile)
         {
-            WorldObject[] figures = objects.All.Where(it => it.Kind == ObjectKind.Crumb).Take(2).ToArray();
+            Spot? cellar = Pocket(plan, world, FindKind.Peg);
+            WorldObject figure = Figure(objects, ObjectKind.Peg);
+            bool read = all.TryGetValue(ResidentKind.Peg, out ResidentState peg);
+            if (!inFile && !read && cellar.HasValue && figure != null)
+            {
+                Set(new ResidentState(ResidentKind.Peg, ResidentAct.Stopped, figure.Spot));
+                return;
+            }
+            if (read != cellar.HasValue || read && !inFile || (read && peg.Act == ResidentAct.Stopped) != (figure != null)
+                || figure != null && figure.Spot != peg.Feet)
+                throw new InvalidDataException("Peg does not match this World.");
+        }
+
+        private static WorldObject Figure(WorldObjects objects, ObjectKind kind = ObjectKind.Crumb)
+        {
+            WorldObject[] figures = objects.All.Where(it => it.Kind == kind).Take(2).ToArray();
             if (figures.Length > 1)
-                throw new InvalidDataException("Two bakers.");
+                throw new InvalidDataException("Two of one Resident.");
             return figures.FirstOrDefault();
         }
 
@@ -96,7 +112,7 @@ namespace Lantern.Rules
             return bytes.ToArray();
         }
 
-        internal static WorldResidents Open(SavedWorld saved, byte[] part)
+        internal static WorldResidents Open(SavedWorld saved, byte[] part, bool withPeg)
         {
             using var reader = new BinaryReader(new MemoryStream(part));
             var residents = Messages.ReadAll(reader, r =>
@@ -106,12 +122,13 @@ namespace Lantern.Rules
                 for (int i = 0; i < count; i++)
                 {
                     ResidentState it = ResidentState.Read(r, saved.World, step: false);
-                    if (result.all.ContainsKey(it.Kind))
+                    if (result.all.ContainsKey(it.Kind) || it.FellOn > saved.Clock.Day)
                         throw new InvalidDataException("Duplicate Resident.");
                     result.Set(it);
                 }
                 return result;
             });
+            residents.CheckPeg(saved.Plan, saved.World, saved.Objects, withPeg);
             ResidentState? read = residents.Crumb;
             Spot? pocket = Pocket(saved.Plan, saved.World);
             WorldObject figure = Figure(saved.Objects);

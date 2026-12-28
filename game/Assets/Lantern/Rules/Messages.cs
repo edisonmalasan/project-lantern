@@ -69,11 +69,14 @@ namespace Lantern.Rules
         EscapeNoose = 56,
         Shop = 57,
         UsePersonal = 58,
+        Quest = 59,
+        Paint = 60,
         ReturnLetter = 61,
         Sit = 63,
         // With 63 the row is full: 64 is the Host's Welcome.
         CrossLine = 200,
         SwingHand = 201,
+        CastConker = 203,
 
         // From the Host.
         Welcome = 64,
@@ -148,12 +151,17 @@ namespace Lantern.Rules
         Counter = 135,
         Resident = 136,
         Personal = 138,
+        Quests = 139,
+        PaintAnswer = 140,
+        Painted = 141,
         LetterTurned = 142,
         Trap = 146,
         Left = 147,
         MobHit = 148,
         FriendHand = 149,
-        WorldCue = 150
+        WorldCue = 150,
+        Conker = 153,
+        ThighBone = 154
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -185,7 +193,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 58;
+        public const ushort Version = 65;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -940,7 +948,7 @@ namespace Lantern.Rules
 
         public static HurtBy ReadHurtBy(BinaryReader reader)
         {
-            byte of = ReadUpTo(reader, (int)HurtOf.Trap);
+            byte of = ReadUpTo(reader, (int)HurtOf.Cactus);
             return of > 0 ? new HurtBy((HurtOf)of, reader.ReadInt32(), ReadTime(reader), reader.ReadByte())
                 : throw new InvalidDataException("Something hurts.");
         }

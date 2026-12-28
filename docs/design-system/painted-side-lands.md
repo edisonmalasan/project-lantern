@@ -1,6 +1,6 @@
 # What the Whitewood and Singing Dunes need as paintings
 
-By the Art Director, 2026-12-28, for [#81](https://github.com/edisonmalasan/project-lantern/issues/81) and Step-2 side lands, under [decision 74](../decisions.md) and [style.md](style.md). Structure follows [painted-meadow.md](painted-meadow.md) and [painted.md](painted.md). **Design brief only: no painting has started and nothing here has run in Unity.**
+By the Art Director, 2026-12-28, for [#81](https://github.com/edisonmalasan/project-lantern/issues/81) and Step-2 side lands, under [decision 74](../decisions.md) and [style.md](style.md). Structure follows [painted-meadow.md](painted-meadow.md) and [painted.md](painted.md). [Ground pictures and measurements](#6-the-ground-at-game-size) are ready for art review. Nothing here has run in Unity.
 
 **Sources:** [lands-look.md](../sandbox/lands-look.md) (mood, landmarks and daylight multipliers), [lands-table.md](../sandbox/lands-table.md#what-grows-in-the-whitewood-and-the-singing-dunes-exactly) (exact plants, cactus prick box and `#81` birch ruling), [creatures-whitewood.md](../sandbox/creatures-whitewood.md#frost-gulp), [creatures-dunes.md](../sandbox/creatures-dunes.md#sand-gulp), `game/Assets/Lantern/Rules/BlockType.cs`, `WallType.cs`, `ObjectType.cs`, and [plain-blocks.json](plain-blocks.json).
 
@@ -45,7 +45,7 @@ All swatches below were measured against `tokens.json` dangers both unlit (`raw`
 |---|---|---|---:|---|
 | W1 | `Snow` (`n`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` (`16 × 16` Blocks) | 72.5 | Seamless 4-way wrap; code draws rounded snow edge, broken pale top and hanging icicles (≤ 0.3 Block) |
 | W2 | `FrozenSoil` (`z`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; darker cool pass also serves `WallKind.FrozenSoil` |
-| W3 | `Ice` (`I`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap with clean diagonal facets and sparse sleepers frozen deep; code draws hard straight top + `#d4ebf4` gleam so slippery edges read immediately |
+| W3 | `Ice` (`I`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Angular planes around L 53–71, thin blue stress cracks and glints below L 72. Code draws the straight top and `#d4ebf4` gleam to mark the slippery edge. |
 | W4 | `Fir` (`ObjectKind.Fir`) | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 1024` | 160 | Separate trunk segments, stump, and 5 stacked pointed snow-laden bough tiers so code builds 6–12 Block firs and drops 1–2 cones when felled at the foot |
 | W5 | `FrostMint` (`ObjectKind.FrostMint`) & surface props | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 160 | 3 serrated frost-mint clumps (1 × 1), small snow boulders, buried pebbles/roots and 3 bare background birch silhouettes (plane 3 art only, no collision/chopping) |
 | W6 | Far frozen waterfall & winter ridges | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 80 | Plane 1 mountains, plane 2 cliff-framed frozen waterfall curtain, plane 3 far fir band |
@@ -69,7 +69,7 @@ All swatches below were measured against `tokens.json` dangers both unlit (`raw`
 | `BlockKind.Sand` (`a`, Loose, falls) | `#c4ab72` | 75.0 | 13.03 (Snare) | 10.89 (Snare) | **Never more orange than this:** warm ochre-buff, broken grainy top `#e6dba9` (L 88.8, lit 13.18), lee shadow `#947c4f` (L 59.8) |
 | `BlockKind.PackedSand` (`A`, Loose, holds) | `#a88e5d` | 65.9 | 14.47 (Snare) | 10.04 (Snare) | **−9.1 L** darker than falling `Sand` with subtle horizontal wind-packed bands; broken top `#cab382` (L 77.5, lit 11.16) |
 | `BlockKind.Sandstone` (`u`, Firm) | `#80664a` | 52.9 | 20.96 (Slam) | 16.88 (Slam) | **−13.0 L** darker than `PackedSand` and **−22.1 L** darker than `Sand`; solid top `#a38968` (L 64.6, lit 10.61), flat sedimentary courses, sinks to `#32241c` |
-| `BlockKind.CutSandstone` (`U`, Firm, carved) | `#947b5c` | 59.9 | 18.39 (Slam) | 12.96 (Snare) | Dressed flat blocks with low-contrast carved animal jokes in the stone; solid top `#b89f7d` (L 71.6, lit 11.30) |
+| `BlockKind.CutSandstone` (`U`, Firm, dressed) | `#947b5c` | 59.9 | 18.39 (Slam) | 12.96 (Snare) | Plain weathered stone with a solid top `#b89f7d` (L 71.6, lit 11.30). A ruin wall can carry a separate carving. |
 | `WallKind.Sandstone` | `#3b2c22` | 30.7 | 38.44 (Slam) | 38.50 (Slam) | **−22.2 L** behind `Sandstone`; cool-umber underground vaults, no ink outline, `Full = 0.90` |
 | `ObjectKind.Cactus` & `Palm` fronds (base / lit) | `#4a7854` / `#87b07b` | 52.9 / 71.3 | 20.15 (Snare) | 19.01 (Snare) | Calm sage-desert green; cactus gets one tiny pale-cream flower (`#dfd7c0`, never red/orange) |
 | `ObjectKind.Palm` trunk | `#6e543d` | 46.7 | 24.78 (Slam) | 20.37 (Slam) | Segmented ringed bark with broad underside shadow |
@@ -88,7 +88,8 @@ All swatches below were measured against `tokens.json` dangers both unlit (`raw`
 | D1 | `Sand` (`a`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` (`16 × 16` Blocks) | 72.5 | Seamless 4-way wrap; subtle wind ripples; code draws broken grainy top & falling trickle |
 | D2 | `PackedSand` (`A`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; deeper warm-ochre horizontal compacted layers (holds overhead, Big Spoon digs 3-wide) |
 | D3 | `Sandstone` (`u`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; flat stratified sedimentary beds; darker pass serves `WallKind.Sandstone` |
-| D4 | `CutSandstone` (`U`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; dressed stone blocks with quiet carved animal vignettes (no real-world hieroglyphs or pyramids) |
+| D4 | `CutSandstone` (`U`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Four-way wrap. Plain courses 1–1.3 Blocks high, matte bevels up to L 78. |
+| D4 | Carved stones | Cut three stones from the first D4 into [one sheet](art/dunes-cuts/carvings-cuts.png) `512 × 512` | 160 | Place an occasional animal on a ruin wall. Each stone fits within one course. |
 | D5 | `Palm`, `Cactus` (1 × 3) & `Saltwort` | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 1024` | 160 | `Palm` (6–9 tall: curved ringed trunk pieces + swaying frond crown), `Cactus` (base, mid, top segments for Spot-by-Spot 1 × 3 regrowth + one pale cream blossom), `Saltwort` (1 × 1 salt-crusted succulent clump), dry thorn bush (prop only) |
 | D6 | Far dunes & giant ribs | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 80 | Plane 1–2 sweeping sharp-crested dunes, giant curved bone ribs against sky (far silhouette + near rib arches carrying hooks) |
 | D7 | **`SandGulp`** (Mob, day) | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 512` | 160 | Multi-part cut sheet using the `gulp-crumb` / `hill-ram` motion pipeline (parts listed with prompt below) |
@@ -121,7 +122,7 @@ All prompts below follow [style.md](style.md#what-stays-our-own): **no outside g
   > Hand-drawn 2D side-view tileable frozen earth texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Hard frost-bound winter soil seen straight from the side in cool dark slate-grey `#556573` with broad flat clods, subtle dark blue-grey `#374450` frost crevices and sparse hairline pale rime seams `#7d909e`. Even overall brightness across the whole square (no gradient, no dark corners, no conspicuous pebbles or landmarks). Soft neutral light from above-left. Broad quiet planes, minimal interior noise, no gloss, no red, pink, violet or orange.
 
 - **W3 · `Ice` (`I`):**
-  > Hand-drawn 2D side-view tileable glacial ice texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Solid translucent winter ice seen straight from the side in cool mid-cerulean `#578cad` with broad flat angular fracture planes, deep slate-navy `#2b5575` internal depth shadows, and a few crisp diagonal pale-ice reflection lines `#a9d1e4` (leave most of each facet calm and unmarked). Even overall brightness across the whole square (no gradient, no border, no repeating grid). Soft neutral light from above-left. Clean hand-inked facets, no busy sparkle noise, no red, pink, violet or orange.
+  > Paint one seamless, tileable 1254 x 1254 square texture of the fractured interior of HARD SOLID BLUE GLACIER ICE, seen straight on in cross section for a side-view hand-painted 2D game. Fill the entire image with a single massive sheet of ice. Use crisp, graphic, straight-edged flat planes like fractured blue glass. Show irregular interlocking angular facets about 80 to 160 pixels across, some long and some squat, with abrupt steps in value along clean sharp edges. Give them varied orientations, including steep nearly vertical faces. Some internal planes overlap in translucent jagged slivers. Calm, flat, matte interiors, very little grain. Blue midtone #578cad, distinct shaded facets #356383, lighter facets #8ab9d0, OKLab L 48 to 76. Even the brightest glints are muted blue below L 80. Across these planes add a few thin, very distinct dull dark-blue #2c516b stress cracks, each a sharply kinked tapering hairline 2 to 4 pixels wide and 90 to 200 pixels long, a few with a tiny fork. Scatter them sparsely at different angles. Keep most facets unmarked. Keep the scale and average brightness even everywhere including the corners and centre. Match left and right edges and match top and bottom edges exactly for seamless tiling. No darkening at the edges, no focal point, no radial clusters, starbursts, diamonds, regular triangles, grid or outlines around every facet. No waves, ripples, water surface, mist, blur, soft streaks, bright slashes, white, sparkles, snow, scenery, figures, red, pink, orange, violet, border or text.
 
 ### D1–D4. Singing Dunes ground fillings (`1254 × 1254` seamless squares, no magenta)
 
@@ -135,7 +136,7 @@ All prompts below follow [style.md](style.md#what-stays-our-own): **no outside g
   > Hand-drawn 2D side-view tileable natural desert sandstone texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Stratified sedimentary desert rock seen straight from the side in quiet warm umber-sandstone `#80664a` with broad flat horizontal rock beds, crisp dark umber-ink bedding cracks `#32241c` and subdued sunlit upper ledges `#a38968` (never bright orange). Even overall brightness across the whole square (no gradient, no dark corners, no conspicuous landmark). Soft neutral light from above-left. Broad quiet stone faces with sharp cracks clustered along the horizontal beds, no gloss, no red, pink, violet or bright orange.
 
 - **D4 · `CutSandstone` (`U`):**
-  > Hand-drawn 2D side-view tileable carved sandstone masonry texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Weathered dressed desert stone blocks in quiet warm buff-umber `#947b5c` laid in neat flat horizontal courses with crisp dark ink mortar joints `#32241c`, quiet pale upper bevels `#b89f7d`, and occasional subtle low-contrast sunken stone reliefs of whimsical tiny desert animals (a sleepy lizard, a bird wearing a bucket, a mouse carrying a pot — no real-world hieroglyphs, glyphs or pyramids). Even overall brightness across the whole square. Soft neutral light from above-left. Broad matte faces, no gloss, no red, pink, violet or bright orange.
+  > Make one seamless, tileable 1254 x 1254 square painting of plain weathered dressed sandstone masonry for a side-view 2D game. A flat wall filling the entire square edge to edge, orthographic and viewed square on. Exactly fourteen horizontal courses of stone from top to bottom, each course about 89 pixels high, roughly six to eight stones across each row. The stones are low, long rectangles of varying width with softly chipped edges. Keep the courses straight and level, stagger the vertical joints irregularly. Opposite edges of the square continue into each other exactly, in both directions. Thin recessed dark umber mortar lines. Muted buff-umber sandstone faces #947b5c with subtle flat brush planes, quiet cool shadows and very narrow worn matte upper bevels #ad9678 below OKLab lightness 78. Restrained hand-painted detail, occasional small pits. Diffuse neutral light from above left, overall brightness even at centre and edges. No highlights, gloss, white ridges, deep shadows or heavy embossing. No animals, carvings, symbols, inscriptions, cracks spanning multiple stones, scenery, moss, border, text or magenta. No red, pink, violet or bright orange. Plain stone throughout.
 
 ### W7. `FrostGulp` (Whitewood day Mob — `1536 × 1024` on flat `#ff00ff`)
 
@@ -166,3 +167,113 @@ Parts separated by `>= 50 px`, facing right, at 160 px/Block final export (`crea
 1. **Both lands verified at game size (`77 px/Block`) by day and by night**, with Wick, Reed, Tallow, Glim, a lamp, a hook, the Tether and the land's Gulp — plus greyscale and black-silhouette checks confirming Whitewood vs Singing Dunes vs Long Meadow read apart at one glance without colour.
 2. **Danger-colour sweeps:** every non-warning pixel (`alpha >= 0.5`) clears **8** in OKLab × 100 across source, 66-level daylight + warm lamplight, and 132-level Bright/Dim World lighting; `FrostGulp` and `SandGulp` underside Slam warnings follow [painted.md](painted.md#tint-the-part-keep-the-ink) with zero spill.
 3. **Whitewood & Dunes specific checks:** bare `Ice` gleams unmistakably beside `Snow` in colour and greyscale; `Sand` (falls), `PackedSand` (holds) and `Sandstone` (Firm) keep their stepped value gaps at 1/3 light; `Fir` is Whitewood's only cuttable tree; `Cactus` reads 1 × 3 with calm dark-ink spines (never warning-coloured).
+
+## 6. The ground at game size
+
+The pictures compare the fillings with the finished Meadow earth and turf, all four Lantern Spirits, a lamp, a hook and a Tether. They show Bright, Dim with a lamp, one third light in greyscale and the walking edge alone. The edge, depth shade and gleam belong to the scene. Each ground tile repeats at 1160 × 1160 px across 16 × 16 Blocks, 72.5 px per unit, fixed to the World. The Gulp comparison waits for the Mob paintings.
+
+### Whitewood
+
+[![Snow over frozen soil, bare ice and Meadow turf, 77 px per Block](pictures/whitewood-ground.png)](pictures/whitewood-ground.png)
+
+[![Each Whitewood cut repeated three times across and down](pictures/whitewood-repeat.png)](pictures/whitewood-repeat.png)
+
+Snow and frozen soil keep their first paintings. Snow tops out at L 87.61. Its hollows stay pale above the branching frost in the soil.
+
+The [first ice painting](whitewood-ice.png) made stars at the joins. The [second](whitewood-ice-2.png) looked like rippling water in grey. The [third](whitewood-words.txt) has sharp changes of plane and five tapered stress cracks. In the 3 × 3 repeat the corners stay even. At 77 px per Block in one-third greyscale, the forked crack beneath Tallow cuts across two flat faces. The ice reads as solid even away from the bright surface gleam.
+
+The cutter now uses 0.8× contrast around L 61.6, preserves the dark cores of the cracks and softens highlights above L 70. The same third painting now averages L 61.61. The first and 99th percentiles are L 53.05 and 70.51, a span of 17.46. The darkest crack reaches L 44.72 and the lightest sliver stops at L 71.31.
+
+| Painting | Cut | Mean L | Full | ⅓ | Lamp | 66 | 132 | Wrap x / y |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [W1 Snow](whitewood-snow.png) | [Snow](art/whitewood-cuts/snow-cuts.png) | 86.59 | 15.98 | 20.87 | 18.19 | 14.76 | 14.34 | 0.031 / 0.047 |
+| [W2 Frozen soil](whitewood-frozen-soil.png) | [Frozen soil](art/whitewood-cuts/frozen-soil-cuts.png) | 49.86 | 18.21 | 30.56 | 20.02 | 16.09 | 17.10 | 0.108 / 0.154 |
+| [W3 Ice](whitewood-ice-3.png) | [Ice](art/whitewood-cuts/ice-cuts.png) | 61.61 | 15.37 | 29.00 | 17.49 | 14.93 | 14.74 | 0.069 / 0.106 |
+
+### Singing Dunes
+
+[![Meadow turf, windblown sand, packed sand, bare beds and cut stone, 77 px per Block](pictures/dunes-ground.png)](pictures/dunes-ground.png)
+
+[![Each Dunes cut repeated three times across and down](pictures/dunes-repeat.png)](pictures/dunes-repeat.png)
+
+The two sands and bedrock keep their first paintings. The wind lifts long ripples on loose sand. Packed sand has flatter, darker bands. The bedrock splits along sharp ledges. The [second D4 painting](dunes-words.txt) gives Tallow a step of plain dressed stone. The 14 courses measure 1.13–1.19 Blocks between mortar joints. The brightest bevel reaches L 75.30.
+
+| Painting | Cut | Mean L | Full | ⅓ | Lamp | 66 | 132 | Wrap x / y |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [D1 Sand](dunes-sand.png) | [Sand](art/dunes-cuts/sand-cuts.png) | 75.29 | 12.77 | 18.82 | 10.31 | 10.02 | 9.98 | 0.120 / 0.142 |
+| [D2 Packed sand](dunes-packed-sand.png) | [Packed sand](art/dunes-cuts/packed-sand-cuts.png) | 65.89 | 12.77 | 23.12 | 10.31 | 10.04 | 9.57 | 0.152 / 0.259 |
+| [D3 Sandstone](dunes-sandstone.png) | [Sandstone](art/dunes-cuts/sandstone-cuts.png) | 52.68 | 12.99 | 21.94 | 10.55 | 10.16 | 9.97 | 0.253 / 0.412 |
+| [D4 Cut sandstone](dunes-cut-sandstone-2.png) | [Cut sandstone](art/dunes-cuts/cut-sandstone-cuts.png) | 59.85 | 13.36 | 22.69 | 10.82 | 10.54 | 10.29 | 0.221 / 0.141 |
+| [D4 First painting](dunes-cut-sandstone.png) | [Carved stones](art/dunes-cuts/carvings-cuts.png) | — | 12.92 | 21.65 | 10.51 | 10.02 | 9.86 | — |
+
+At one third of linear light, mean L falls to 52.20 for falling sand, 45.69 for packed sand and 36.53 for rock. The cuts limit red in the warm planes and keep C at or below 7.71. Packed sand came closest to Snare under World lighting, at 9.57.
+
+#### Three stones for ruin walls
+
+[The cutter](tools/dunes-carvings.mjs) follows the mortar around the sleeping lizard, the bird wearing a bucket and the mouse carrying a pot in the first D4. It gives them the same sandstone colour and matte finish as the new wall. The bottom of the [game-size picture](pictures/dunes-ground.png) shows the three cuts at full size and on a wall. The sheet peaks at L 77.52. The closest colour to a danger under the 132 back-wall lights (Full 0.9) is 10.45 from Snare.
+
+Use the [boxes and pivots](art/dunes-cuts/carvings-cuts.json) at 160 px per Block. Both count pixels from the top left of the sheet, with right and bottom edges excluded. Centre a carving on the face of an occasional wide stone and give it the light of the wall behind it. Leave the repeating material plain.
+
+| Part | Size in pixels | Size in Blocks |
+|---|---:|---:|
+| `lizard` | 494 × 157 | 3.09 × 0.98 |
+| `bucket-bird` | 433 × 156 | 2.71 × 0.98 |
+| `pot-mouse` | 329 × 157 | 2.06 × 0.98 |
+
+#### The plants, cut and put together
+
+[![Firs of 6, 8, 12, 10 and 7 Blocks and a stump, by day and in the Dim](pictures/whitewood-plants.png)](pictures/whitewood-plants.png)
+
+[![Palms of 6, 9 and 7 Blocks, cacti, saltwort, a thornbush and a stump, by day and in the Dim](pictures/dunes-plants.png)](pictures/dunes-plants.png)
+
+W4 and D5 are cut from [the fir](whitewood-fir.png) and [the Dunes' plants](dunes-plants.png) into [one sheet](art/whitewood-cuts/plants-cuts.png) of 1024 × 1024 and [one](art/dunes-cuts/plants-cuts.png) of 1024 × 928, at 160 px per Block. The lists beside them ([fir](art/whitewood-cuts/plants-cuts.json), [Dunes](art/dunes-cuts/plants-cuts.json)) give the box and pivot of each part, and under `trees` every height with its parts from back to front. The game only has to draw them.
+
+- **Fir, 6 to 12 Blocks:** a trunk, skirts of boughs and the tip. The skirts come again, mirrored and in other sizes. From 7 Blocks on a second trunk without roots stands behind the boughs.
+- **Palm, 6 to 9 Blocks:** the trunk is cut along the ragged lips of its rings. From 8 Blocks on its middle comes twice.
+- **Cactus, 1 to 3 Blocks:** pieces of one Block, for it grows back Spot by Spot. Three high it is foot, middle and top, two high foot and top. One high has a drawing of its own. Each piece fades out over the one below, and the foot is cut flat, so that it stands in the sand. The painting was 0.35 Blocks wide at that height, thinner than its prick box of 0.6. So the pieces are taken larger from its foot, its middle and its top. Two or three high it is 0.7 wide, one high a little over 0.6.
+- **Saltwort, the thornbush and both stumps** are single parts.
+
+| Sheet | Full | ⅓ | Lamp | 66 | 132 |
+|---|---:|---:|---:|---:|---:|
+| Fir | 11.65 | 18.62 | 10.46 | 10.11 | 9.98 |
+| Dunes | 12.91 | 17.46 | 10.24 | 9.76 | 9.82 |
+
+Run `node docs/design-system/tools/side-plants.mjs whitewood` or `dunes` to check them, with `make` to cut them again, or `view` for the picture alone. Frost mint (W5) is not painted yet. Not yet compared: a Lantern Spirit beside them, and the Gulps, which are not painted.
+
+### Reading the measurements
+
+Run `node docs/design-system/tools/side-ground.mjs whitewood` and `node docs/design-system/tools/side-ground.mjs dunes` to check the exported files. Append `make` to recut the original paintings and rebuild the pictures, or `view` for the pictures alone. [The cutter](tools/side-ground.mjs) distributes the colour difference over eight samples at each end and centres the field on its swatch. On D4 it drops two duplicate rows of mortar and moves the join to the middle of a course. [The comparison](tools/side-ground-view.mjs) uses unmirrored repeats reduced fivefold for the contact sheet.
+
+The five light columns give the closest pixel to any of the four dangers in OKLab × 100. The minimum allowed is 8. Full is the exported colour. The next two use a third of linear light and the warm lamp. The last two test the 66 daylight and lamp combinations and the 132 Bright and Dim combinations from [the World lighting rule](../sandbox/look.md) with the land colours above.
+
+Wrap gives the mean absolute change in L across each join. The check compares it with neighbouring pixels inside the picture. It also checks one pixel in from each end. In the first test a dark hairline ran through the ice because resizing counted clear space outside the painting. Correcting that coverage before joining the edges removed the line.
+
+### Art Director verdict (2026-12-28, on `36121ce7`)
+
+**Overall read:** Beside the finished Meadow earth and turf, both lands sit cleanly in the same quiet matte hand-painted language under [decision 74](../decisions.md) and [style.md](style.md). Snow, frozen soil and bare ice — and loose sand, packed sand and sandstone — step cleanly apart at game size, in Dim lamplight and at one third light in greyscale. All four Lantern Spirits, the lamp and the cyan Tether read first everywhere, and every tile clears all four danger colours by at least `9.57` (OKLab × 100) across the 132-light World sweep (visual Mob-warning proof still waits for `FrostGulp` and `SandGulp`). Five tiles pass; **W3** and **D4** need repaints for repeat and scale.
+
+| Tile | Verdict | Exact reason |
+|---|---|---|
+| **W1 · `Snow`** | **PASS** | Calm matte snow below white-out (`L 86.59`, max `87.61`), seamless in 3 × 3 (`wrap 0.031 / 0.047`), and Wick's dark outline and flame read first over it in Bright, Dim and greyscale. |
+| **W2 · `FrozenSoil`** | **PASS** | Clear −36.7 L drop below snow (`L 49.86`) with quiet interlocking clods and delicate frost seams that flow across tile edges cleanly and sit naturally at game size under snow, ice and depth shade. |
+| **W3 · `Ice`** | **REPAINT** | In 3 × 3 the few oversized facets, dark edge pinch and razor-bright diagonal white slashes (`max L 92.52`) stamp an unmistakable 3 × 3 diamond-and-starburst grid; repaint with smaller, quieter angular facets at varied angles, no dark corner pinch, and gentler internal reflections (staying below `L 80` so code's top gleam leads). |
+| **D1 · `Sand`** | **PASS** | Soft matte wind ripples (`L 75.29`, `C ≤ 7.71`) stay clearly lighter and looser than packed sand and sandstone at full and one third light (`52.20` vs `45.69` / `36.53`), with smooth unseamed flow in 3 × 3 and `≥ 9.98` from Snare. |
+| **D2 · `PackedSand`** | **PASS** | Even, flat compacted horizontal bands (`L 65.89`) separate cleanly from loose sand above and sandstone below in colour and greyscale, with zero visible grid or landmarks across 3 × 3 and `≥ 9.57` from Snare. |
+| **D3 · `Sandstone`** | **PASS** | Weighty matte sedimentary rock beds (`L 52.68`) with crisp dark horizontal cracks read unmistakably as Firm rock beside both sands in colour and greyscale (`36.53` at ⅓ light), with horizontal beds flowing cleanly across joins at game size. |
+| **D4 · `CutSandstone`** | **REPAINT** | In 3 × 3 the three baked-in animals repeat as rigid wallpaper (nine identical lizards, bucket-birds and pot-mice) and at game size the carved bird is taller than Tallow on overly large 2-Block courses with bright embossed bevels (`max L 91.28`); repaint D4 as plain weathered dressed sandstone in smaller matte courses (~1–1.3 Blocks tall, bevels ≤ `L 78`) with no animals in the repeating tile, and move the carved animal jokes to a separate sparse prop/decal sheet placed sparingly on ruin walls (like `meadow-in-earth.png`). |
+
+### Art Director verdict — repaints & carvings (2026-12-28, on `d9d49721`)
+
+Only **W3**, **D4** and the new **carved stones** sheet were re-judged; **W1**, **W2**, **D1**, **D2** and **D3** remain **PASS** unchanged.
+
+| Asset | Verdict | Exact reason |
+|---|---|---|
+| **W3 · `Ice`** (`whitewood-ice-2.png`) | **REPAINT** (try 3) | The second painting swung too soft: with a flat value span (`mean L 61.61`, `max L 68.51`), hazy diagonal brush strokes, no hard facet edges and no cracks, it reads in 3 × 3 and in one-third greyscale as rippling water or mist rather than solid ice (risking confusion with step-4 water). Repaint between try 1 and try 2: keep try 2's seamless smaller scale and no dark corner pinch, but restore crisp flat-edged angular fracture planes (`~L 48–76` contrast across planes, still keeping glints below `L 80` so code's top gleam leads) and a few thin, dull dark-blue stress cracks at varied angles so it reads immediately as hard solid ice without repeating as a starburst grid. |
+| **D4 · `CutSandstone`** (`dunes-cut-sandstone-2.png`) | **PASS** | Fourteen calm matte weathered courses (`1.13–1.19` Blocks tall, `max L 75.30`, `C ≤ 6.53`, `wrap 0.221 / 0.141`, `≥ 10.29` from Snare across 132 World lights) read cleanly at game size under Tallow and tile smoothly in 3 × 3 with zero wallpaper landmarks. |
+| **Carved stones** (`art/dunes-cuts/carvings-cuts.png`) | **PASS** | The sleeping lizard, bucket-bird and pot-mouse sit cleanly at `0.98` Block height (`max L 77.52`, `≥ 9.86` Snare across 132 World lights and `10.45` on back walls), matching the new matte sandstone and reading as quiet rare discoveries on ruin walls rather than repeating wallpaper. |
+
+### Art Director verdict — W3 try 3 (2026-12-28, on `0ea08265`)
+
+| Asset | Verdict | Exact reason & cutter target (no fourth painting) |
+|---|---|---|
+| **W3 · `Ice`** (`whitewood-ice-3.png`) | **PASS with cutter calming** | Try 3 reads unmistakably as hard solid glacial ice with clean joins (`wrap 0.122 / 0.143`) and readable stress cracks in one-third greyscale, never water. However, the cutter's `1.27×` contrast stretch makes the 3 × 3 repeat (`p1–p99` span `27.72 L`, `max L 77.30`) louder than snow (`4.11 L`) and frozen soil (`10.70 L`) and slightly cut-paper-like. Do **not** repaint; calm this painting in `side-ground.mjs` (replacing the `1.27×` stretch around `0.616` with ~`0.78–0.85×` and softly rolling off highlights above `L 70`) to hit: **mean `L 61.6 ± 0.2`**, **1st–99th percentile planes `L 52.5–54.0` to `L 69.5–71.0`** (total span **`16–18.5 L`**, roughly one-third calmer), **lightest slivers `max L ≤ 72.0`**, **dark stress cracks `min L ≤ 48.0`** (so cracks stay crisp in one-third greyscale), all five OKLab danger columns **`≥ 8`**, and wrap **`≤ 0.15`**. No further Art Director review needed once those numbers pass and the Producer checks the picture. |

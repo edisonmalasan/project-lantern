@@ -193,8 +193,8 @@ new = "ReadUpTo(reader, Block.LastColour), reader.ReadByte()"
 [[break]]
 name = "the Host still expects the old Block"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = "Version = 58"
-new = "Version = 43"
+old = "const ushort Version ="
+new = "const ushort Version = 1 +"
 
 [[break]]
 name = "open pots are missing from the file"

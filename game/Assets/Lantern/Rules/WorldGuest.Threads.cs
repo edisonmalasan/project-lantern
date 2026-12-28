@@ -76,7 +76,7 @@ namespace Lantern.Rules
             if (end.To == ThreadTo.Helper)
                 return Refusal.HoldsNoThread;
             end = WakeEnd(end);
-            if (end.IsWake && WakeAim(player) == null)
+            if (end.IsWake && WakeThread.Aim(World, player, end.Spot, Ground == null ? null : Ground.Has) == null)
                 return Refusal.HoldsNoThread;
             // First, for the Host's own player has the answer before Ask is over.
             Held = end;

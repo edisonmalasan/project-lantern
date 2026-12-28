@@ -1,8 +1,10 @@
 # First evening in the World
 
-**Never run in Unity yet — this guide is for two players holding it on the first night once the build starts.** You need **two PCs on one home network** (or two copies on one PC). Steam invitations do not open this World yet.
+**Never run in Unity yet — this guide is for two players holding it on the first night once the build starts.** You need **two PCs on one home network**. Steam invitations do not open this World yet.
 
-**Before you start.** On Windows, open Command Prompt, type `ipconfig`, and read the IPv4 Address line under your Wi-Fi or Ethernet adapter. Your friend types that address into **`Host address`** (or `127.0.0.1` if both copies run on one PC).
+**Before you start.** On Windows, open Command Prompt, type `ipconfig`, and read the IPv4 Address line under your Wi-Fi or Ethernet adapter. Your friend types that address into **`Host address`**.
+
+**Trying it alone first.** Start the game twice on your PC. In the first window press **`Play your World`**. In the second, type `127.0.0.1` into **`Host address`** and press **`Join a friend`**. The second window has its own character.
 
 ### Buttons (the only time you need this list)
 
@@ -10,12 +12,11 @@
 |---|---|---|
 | Walk | A, D, or Left and Right arrows | Left stick |
 | Jump | Space | A |
-| Drop down through a Platform | Hold S or Down arrow | Hold Left stick down |
+| Drop down through a Platform | Tap S or Down arrow (hold for all) | Tap Left stick down (hold for all) |
 | Dash | Left Shift or K | RB or B |
 | Aim | Mouse | Right stick |
 | Use (dig, cut, place, pick back up) | Left mouse or H | RT |
 | Tether (swing, or pull a friend) | Right mouse or L | LT |
-| Give Light (while holding a friend) | F | Y |
 | Choose a bar slot | 1 to 8, or Mouse wheel | D-pad Left or Right |
 | Swap to or from Stray Hand | Q | Tap LB |
 | Pause menu | Escape | Start |
@@ -28,24 +29,23 @@
 4. Try short hops, full jumps, and dashes.
 5. Switch through slots 1 to 3 (tools, Stray Hand, two Lamps).
 6. Aim at your friend and tap Tether to pull them.
-7. Hold Tether on your friend to swing, or hold Give Light to pass Light.
+7. Hold Tether on your friend to swing.
 8. Have the pulled friend jump or dash to break free.
 
 - *Look for:* Crisp stops, no Bell music, and both players moving smoothly.
 - *How did it feel?* How did moving, jumping and pulling your friend feel — anything sluggish, slippery or surprising?
 - *Write down if this happens:* _______________________________________________________________________
 
-### 2. Steps, low stone roof, Platforms, and the high ledge
+### 2. Steps, Platforms, and the high ledge
 1. Walk up and down the grass steps without jumping.
-2. Walk under the low stone overhang and watch your fire duck.
-3. Jump up the three Platforms.
-4. Hold Down to drop back through the Platforms one floor at a time.
-5. Jump left from the top Platform onto the lit ledge above the rock.
-6. Have your friend wait on the lowest Platform right below that ledge.
-7. Aim down at your friend and tap Tether to pull them up beside you.
-8. Try swinging from the Hook above the ledge too.
+2. Jump up the three Platforms.
+3. Tap Down to drop back through the Platforms one floor at a time, or hold Down to drop through all of them.
+4. Jump left from the top Platform onto the lit ledge above the rock.
+5. Have your friend wait on the lowest Platform right below that ledge.
+6. Aim down at your friend and tap Tether to pull them up beside you.
+7. Try swinging from the Hook above the ledge too.
 
-- *Look for:* Steps climb smoothly, fire clears the rock, and nobody jumps up from below.
+- *Look for:* Steps climb smoothly, and nobody jumps up from below.
 - *How did it feel?* How did dropping through Platforms and pulling your friend up feel?
 - *Write down if this happens:* _______________________________________________________________________
 
@@ -64,7 +64,7 @@
 3. Chop down the lone tree with slot 1.
 4. Climb the grassy hill and dig down to flecks of Brass ore.
 5. Pick up the drops and choose Meadow soil or Timber in your bar.
-6. Hold Use below you to stack Blocks and climb back out.
+6. Jump, aim at the space your feet just left and press Use. Land on the new Block. Repeat to climb out.
 
 - *Look for:* Soft earth breaks fast, loose Rubble falls, and pickups land in your bar.
 - *How did it feel?* How did digging soft ground versus stone feel, and what stood out when placing Blocks?
@@ -75,10 +75,10 @@
 2. Choose slot 3 and Use to set a Lamp in the middle.
 3. Jump to grab the cave Hook and swing, then dig the Brass ore.
 4. Take your Lamp back with slot 1, then climb back out.
-5. Walk past the first timber house and fill the second roof gap.
+5. The doors are shut. Stack three Blocks of Meadow soil or Timber, leaving two empty spaces between the stack and the first house. Stop on top, then hold Jump and Right together to reach the roof. Jump across to the next roof and fill the hole beside you.
 6. Cross the patio and climb down the far right shaft.
 7. Follow the warm glow down into the deep room below.
-8. Mine its Brass ore, then climb the Platforms back to the grass.
+8. Switch back to slot 1 to mine its Brass ore, then climb the Platforms back to the grass.
 9. From the patio, swing west along all the high sky Hooks home.
 10. Finish with **`Leave`** and **`Save and leave`**, then reopen **`Play your World`**.
 
@@ -100,14 +100,14 @@ See [Waiting for a running Unity](../agents/waiting-for-unity.md) for the full c
 
 1. **Unity builds cleanly on a PC or in Unity Cloud** (`#15`): `./game` on `feat/unity-world` compiles with zero errors, `Assets/Lantern/Scenes/World.unity` exists in Build Settings alongside `StartScreen` and `Playable`, and the PlayMode suites (`TetherTests`, `WorldSessionViewTests`, `WorldViewTests`, `WorldControlsTests`, `WorldSoundTests`, `SpiritFigureTests`) pass.
 2. **Budgets hold in a built game** (not just in the Editor): development build stays **under 1 GB** memory, 1 dug Block updates mesh + light in **under 2 ms**, no frame exceeds **16 ms**, and the 51/52 BC7 cut art sheets import cleanly (`PlainLook` includes open doors, floor/ceiling slopes, half Blocks, and bare soil's broken pale line).
-3. **Two PCs on the same network** (or two windows on `127.0.0.1` for a quick solo check): **Steam invitations are disabled for `Play your World`** (`overSteam = !world` in `GameSession.cs`). Write down the Host PC's local IPv4 address for `Host address`.
+3. **Two PCs on the same home network:** **Steam invitations are disabled for `Play your World`** (`overSteam = !world` in `GameSession.cs`). Write down the Host PC's local IPv4 address for `Host address` (to try it alone, start the game twice on one PC and join `127.0.0.1`: the second window keeps its own character in the folder `FirstEvening-second`).
 
 #### Real controls and screen (`Controls.txt` `# World:`, `DeviceInput.cs`, `WorldControls.cs`, `LanternTether.World.cs`)
 
 | Action | Keyboard and mouse | Controller | Notes |
 |---|---|---|---|
 | Move / Climb slope | `A` / `D` or Left / Right arrows | Left stick | `1`-Block steps stop; 45° floor slopes walk cleanly (`GridMover`) |
-| Drop through `-` Platform | Hold `S` or Down arrow | Left stick down | `LanternMovement.dropThrough` drops on Down alone (no Jump needed) |
+| Drop through `-` Platform | Tap `S` or Down arrow (hold for all) | Tap Left stick down (hold for all) | `LanternMovement.dropThrough` drops on Down alone (no Jump needed); holding continues through lower Platforms |
 | Jump | `Space` | `A` (South) | Tap for a low hop; hold for full `3.5` |
 | Dash | `Left Shift` or `K` | `RB` or `B` (East) | `RT` removed from Dash in World; refreshes on ground or Tether swing |
 | Use (dig, cut, place, take back) | Hold or press `Left mouse` or `H` | `RT` | Aim with Mouse or Right stick (`WorldAimView` frame) |
@@ -120,26 +120,26 @@ See [Waiting for a running Unity](../agents/waiting-for-unity.md) for the full c
 
 #### Page-vs-code contradictions checked against `origin/feat/unity-world` (`cd558e8a`)
 
-- `docs/sandbox/first-world-ui.md:13` lists `Invite (Steam Host)` in `PauseMenu.cs` and Stage 1–2 bindings (`B`, `X`, `Z`, `Tab`, `R`, `G`), whereas `GameSession.cs` + `PauseMenu.cs` hide `Invite` in `Play your World` (home network / `127.0.0.1` only) and `WorldControls.cs` only binds `1`–`8`, wheel, D-pad, `Q`/`LB`, and `Use`.
+- `docs/sandbox/first-world-ui.md:13` lists `Invite (Steam Host)` in `PauseMenu.cs` and Stage 1–2 bindings (`B`, `X`, `Z`, `Tab`, `R`, `G`), whereas `GameSession.cs` + `PauseMenu.cs` hide `Invite` in `Play your World` (home network only) and `WorldControls.cs` only binds `1`–`8`, wheel, D-pad, `Q`/`LB`, and `Use`.
 
 ---
 
 ### 2. Station fault table in `FeelWorld` (`30–40` minutes for two)
 
-Start on **Host PC** with **`Play your World`** (`"Opening your World..."` — opens `"First evening"`, character `"Wick"`). On **Guest PC**, enter Host IP in **`Host address`** (`127.0.0.1` on the same PC) and press **`Join a friend`** (`"Going to your friend..."` → `"The World is coming. One moment."`). Expected landing spot: `(11.5, 51.4)` beside First Lamp `(10, 51)`.
+Start on **Host PC** with **`Play your World`** (`"Opening your World..."` — opens `"First evening"`, character `"Wick"`). On **Guest PC**, enter Host IP in **`Host address`** and press **`Join a friend`** (`"Going to your friend..."` → `"The World is coming. One moment."`). Expected landing spot: `(11.5, 51.4)` beside First Lamp `(10, 51)`.
 
 | Order | Station & Place (`x`, `y`) | What to test together | Expected behaviour | Fault to log |
 |---:|---|---|---|---|
-| **1** | **Start & flat run** (`2..25, 51`) | Run left/right, tap vs hold jump, dash, switch quick bar `1..8`, try digging First Lamp `(10, 51)`, and Tether each other (`F`/`Y` while tied to share Light). | Crisp start/stop (`9` Blocks/s); `(10, 51)` refuses (`"The first lamp always stays."`, `dig-refused`); `bar-choose` pip stays local; friend moves smoothly without `Bell` music. | Friend missing or wrong size (`0.8 × 0.8`), Bell fight music plays, or you hear the friend's quick-bar clicks. |
-| **2a** | **Steps & ceiling slope** (`26..43, 51..57`) | Walk `d` steps (`26..35`) without jumping; walk/crouch under `#` ceiling slope (`37..42, 56..57`) over stone mound (`51..52`); try jumping onto lit perch `(37..42, 57)` (`L` at `(39, 58)`, `o` at `(39, 62)`). | Smooth walk over 1-high steps; flame/body duck under `56`; **neither player can jump up to `y = 58`** from Station 2 or `(46, 54)`. Leave Player B at `(46, 54)`. | Spirit snags on 1-high steps or ceiling slopes, fire pokes through stone, or jumping from below reaches `58`. |
-| **3 & 2b** | **3-tier `-` tower, drop-through & friend pull** (`45..56, 48..59`) | Player A climbs `-` (`53 → 56 → 59`), drops through `-` one tier at a time into pit `48..51` (floor `47`), jumps `3` out, climbs back to `(48, 59)`, jumps left onto `(42, 58)`, tests `(39, 62)`, and **taps Tether (`<= 0.18 s`) to pull Player B from `(46, 54)`** (`5.66 <= 6`). | Down drops one `-` at a time; pit jump clears `y = 50`; Player A pulls Player B smoothly onto `(42, 58)` without clipping stone (`tether-friend`). | Head clips `-` from below, holding Down drops past multiple `-`, pit traps you, or Tether pull fails/clips Player B. |
+| **1** | **Start & flat run** (`2..25, 51`) | Run left/right, tap vs hold jump, dash, switch quick bar `1..8`, try digging First Lamp `(10, 51)`, and Tether each other. | Crisp start/stop (`9` Blocks/s); `(10, 51)` refuses (`"The first lamp always stays."`, `dig-refused`); `bar-choose` pip stays local; friend moves smoothly without `Bell` music. | Friend missing or wrong size (`0.8 × 0.8`), Bell fight music plays, or you hear the friend's quick-bar clicks. |
+| **2a** | **Steps & stone overhang** (`26..43, 51..57`) | Walk `d` steps (`26..35`) without jumping; walk under `#` stone overhang (`37..39, 56..57`) over stone mound (`51..52`); try jumping onto lit perch `(37..42, 57)` (`L` at `(39, 58)`, `o` at `(39, 62)`). | Smooth walk over cut 45° slopes (`Slopes.ShapeAt`); **neither player can jump up to `y = 58`** from Station 2 or `(44, 54)`. Leave Player B at `(44, 54)`. | Spirit snags on cut slopes, or jumping from below reaches `58`. |
+| **3 & 2b** | **3-tier `-` tower, drop-through & friend pull** (`44..56, 48..59`) | Player A climbs `-` (`53 → 56 → 59`), taps Down to drop one `-` at a time and holds Down to drop through all into pit `48..51` (floor `47`), jumps `3` out, climbs back to `(48, 59)`, lands on `(40..42, 58)`, tests `(39, 62)`, and **taps Tether (`<= 0.18 s`) to pull Player B from `(44, 54)`** (`5.00..5.66 <= 6`). | Tap Down drops one `-`; hold Down drops past several `-`; pit jump clears `y = 50`; Player A pulls Player B cleanly onto `(40..42, 58)` without clipping or falling (`tether-friend`). | Head clips `-` from below, tap Down drops past multiple `-`, pit traps you, or Tether pull fails/drops Player B off the ledge. |
 | **4** | **Three oaks & `14`-wide chasm** (`57..95, 41..56`) | Swing oak-to-oak (`59, 67, 75` at `56`), then cross `14`-Block gap (`78..91`) via `(81, 55)` & `(88, 55)`. Fall to pit floor (`y = 41`), climb west `-` (`78..80`, `43/46/49`) back to `(77, 51)`, and try digging `Frame` `E`. | `hook-ring` locks ahead without flickering; pit shows daylight sky; west `-` climbs safely out; `14` gap is impossible by jump + dash alone. | Hook aim flickers between hooks and dirt, falling traps you, or jump + dash clears `78..91` without swinging. |
 | **5** | **Soft vs Firm vs Hard ground** (`96..107, 46..51`) | (1) Tether Silt `s` (`97..99`) & Rubble `r` (`100..102`). (2) Hold Use with `1` on `s` & `r` (`3.0/s`). (3) Undercut `r` (`loose-trickle` → `loose-lands`), and support one block before fall. (4) Strike ColdIron `i` `(104..105, 51)` & HardStone `h` (`103..106`). Watch pickups & U10 swings. | Tether refuses (`"Too loose. Your thread slips off."`); `r` trickles and falls (or stays silent if supported); `i`/`h` refuse (`"Too hard. This needs a pick with power 3."`); pickups land in bar. | Tether holds `s`/`r`, undercut `r` floats in air, digging outruns walking, `i`/`h` break, or friend misses swing animations. |
-| **6** | **Tree, brass shaft & building out** (`109..125, 48..56`) | Chop **Tree `T` (`110, 51..55`)** (`o (110, 56)` stays), climb `d` hill (`112..125`), dig shaft (`Reach = 5`) to BrassOre `v` (`117..120, 48..49`), pick up ore, switch quick bar (`4..8`) to dug `MeadowSoil`/`Timber`, hold `Use` (`0.16 s`) to stair-build out, and re-dig placed Blocks. | `dig-timber-hit` → `tree-falls` drops Timber; digging feels instant and shows tool angles; placed Blocks push smoothly (`0.16 s`) and open cleanly when dug back up. | `tree-falls` silent, shaft cuts off-target Spot, `0.16 s` placing skips cells, or placed Blocks cannot be re-dug. |
+| **6** | **Tree, brass shaft & building out** (`109..125, 48..56`) | Chop **Tree `T` (`110, 51..55`)** (`o (110, 56)` stays), climb `d` hill (`112..125`), dig shaft (`Reach = 5`) to BrassOre `v` (`117..120, 48..49`), pick up ore, switch quick bar (`4..8`) to dug `MeadowSoil`/`Timber`, jump and place each Block in the space your feet cleared, try holding `Use` between jumps (`0.16 s` between placements), and re-dig placed Blocks. | `dig-timber-hit` → `tree-falls` drops Timber; digging feels instant and shows tool angles; placed Blocks push smoothly (`0.16 s`) and open cleanly when dug back up. | `tree-falls` silent, shaft cuts off-target Spot, `0.16 s` placing skips cells, or placed Blocks cannot be re-dug. |
 | **7** | **Dark cave & First Lamp** (`126..150, 35..43`) | Drop down `127..130` (`-` `50..37`) into Cave 7 (`135..148`). Note darkness past own glow. Place `Lamp` (`3`) at `(130, 35)` (far wall `148` stays dark), press `1` to pick up (`lamp-off`), place at `(141, 35)` (`lamp-on`), swing on `(142, 42)`, mine `v` (`149..150, 36..38`), take Lamp back, climb up `127..130`. | Cave `0` ambient light; `(141, 35)` lights `(135, 35)` and `(148, 35)`; only player touching new lamp hears `lamp-touched`; `WorldGround` keeps flames bright. | Daylight or Cellar 10 light leaks in, dark overlay dims UI/flames, Lamp won't come back on press, or `(142, 42)` sight breaks. |
-| **8a, 8b & 9** | **Two houses, roof gap & Patio** (`150..187, 50..56`) | Pass `#8a` (`150..161`), plug 1-Block missing roof `(169, 56)` on `#8b` (`164..175`) with dug `d`/`#`/`Timber`, cross Patio `176..187` (`c`, `KK`, `BB`, `L` `(185, 51)`). *(Doors/Chests/Beds stay inert.)* | `(169, 56)` plugs cleanly under roof hooks `(167, 60)` & `(175, 60)`; plain objects render behind player flames. | Cannot reach or fill `(169, 56)`, or built walls/objects draw over player flames. |
+| **8a, 8b & 9** | **Two houses, roof gap & Patio** (`150..187, 50..56`) | Stack three Blocks at `(147, 51..53)`. Both make a full jump from rest on the stack onto roof `#8a` (`150..161`), then across to `#8b` (`164..175`). Stand beside `(169, 56)`, fill it with dug `d`/`#`/`Timber` and cross Patio `176..187` (`c`, `KK`, `BB`, `L` `(185, 51)`). *(Doors/Chests/Beds stay inert.)* | `(169, 56)` plugs cleanly under roof hooks `(167, 62)` & `(175, 62)`; plain objects render behind player flames. | Cannot reach or fill `(169, 56)`, or built walls/objects draw over player flames. |
 | **10** | **Trap cellar & lit deep pocket** (`168..195, 22..44`) | Drop down `192..195` (`-` `50..37`) past entry **`L` `(189, 35)`** (`30` at `(179, 35)`), pass un-wired `P`/`t`/`:`, see **`48` warm light spilling up** from `(169..170, 34)`, drop `-` (`34..26`) into **Deep Pocket (`169..180 × 22..31`)**: `L` `(173, 28)` (`86` at `174, 24`), hook `(175, 29)`, `v` (`178..180, 25..26`), `i` `(174..175, 23)` & `h` (`172..177, 22..23`), climb `-` back to `193, 51`. | Entry light shows cellar; pocket spill draws you down; `(175, 29)` grabs from floor `(175, 24)` (`5.1 <= 6`); `i`/`h` refuse (power `3`); `-` exits cleanly without tools. | Cellar entrance stays dark, pocket light fails to spill up, `(175, 29)` out of reach, or pocket traps you. |
-| **Return & Save** | **Sky hooks (`183 → 88 → 6`) & 2-PC leave/reload** | From `(183, 51)`, swing west along all **12 sky hooks** (`183, 56 → 175, 60 → 167, 60 → 160, 60 → 152, 60 → 144, 56 → 136, 56 → 128, 56 → 119, 60 → 110, 56 → 102, 56 → 95, 56 → 88, 55`) to Base. Test sound fade `> 16` apart, Guest `Leave` & rejoin (`< 5 s`), then `Leave`, Host `Save and leave`, and reopen `Play your World`. | Smooth `7..9` Block hops (`<= 5.1` overhead if dropped); far sounds fade cleanly; late rejoin `< 5 s` with no doubled audio; edits and bar persist. | Sky gaps drop you between hooks, far sounds stay full volume, rejoining doubles audio, or saved edits/bags vanish. |
+| **Return & Save** | **Sky hooks (`183 → 88 → 6`) & 2-PC leave/reload** | From `(183, 51)`, swing west along all **12 sky hooks** (`183, 56 → 175, 62 → 167, 62 → 160, 62 → 152, 62 → 144, 56 → 136, 56 → 128, 56 → 119, 62 → 110, 56 → 102, 56 → 95, 56 → 88, 55`) to Base. Test sound fade `> 16` apart, Guest `Leave` & rejoin (`< 5 s`), then `Leave`, Host `Save and leave`, and reopen `Play your World`. | Smooth `7..9` Block hops (`<= 5.1` overhead over ground, `5.5` over `57` roofs) both ways; far sounds fade cleanly; late rejoin `< 5 s` with no doubled audio; edits and bar persist. | Sky hooks clip `#8b`/hill roofs, far sounds stay full volume, rejoining doubles audio, or saved edits/bags vanish. |
 
 ---
 
@@ -148,9 +148,9 @@ Start on **Host PC** with **`Play your World`** (`"Opening your World..."` — o
 | # | Question | Where in `FeelWorld` | Number we change from the answer |
 |---:|---|---|---|
 | **1** | Does starting to run feel sluggish or stopping feel slippery (`runSpeed`, start/stop)? | Station 1 (`2..25, 51`) | `runSpeed` (`9`), `groundAcceleration` (`90`), `groundDeceleration` (`110`) in `game/Assets/Lantern/Settings/Movement.asset` |
-| **2** | Do tap vs held jumps (`Space`/`A`) give clean height control, and does holding Down drop one `-` cleanly without dropping past two? | Station 3 (`45..56, 48..59`) | `jumpHeight` (`3.5`), `timeToApex` (`0.36`), `jumpReleaseMultiplier` (`0.45`), `fallGravityMultiplier` (`1.7`), `stickThreshold` (`0.25`) in `Movement.asset` |
+| **2** | Do tap vs held jumps (`Space`/`A`) give clean height control, and does tapping vs holding Down drop one `-` cleanly or fall through all? | Station 3 (`44..56, 48..59`) | `jumpHeight` (`3.5`), `timeToApex` (`0.36`), `jumpReleaseMultiplier` (`0.45`), `fallGravityMultiplier` (`1.7`), `stickThreshold` (`0.25`) in `Movement.asset` |
 | **3** | When chaining swings, does `hook-ring` pick the hook ahead without flickering, and does letting go carry the right speed? | Station 4 (`59..95`) & sky return (`183 → 88`) | `reach` (`6`), `aimHelpDegrees` (`40`), `looseAimDegrees` (`80`), `nearnessWeight` (`0.5`), `swingPush` (`22`), `releaseJumpSpeed` (`13`), `releaseAirDrag` (`6`) in `Tether.asset` |
-| **4** | When pulling your friend onto the perch (or snapping free with jump/dash), does the `0.18 s` tap window vs hold feel clear? | Station 2 ledge (`(42, 58)` ↔ `(46, 54)`) | `tapTime` (`0.18`), `pullSpeed` (`18`), `pullTime` (`0.5`), `pullEndSpeed` (`8`) in `game/Assets/Lantern/Settings/Tether.asset` |
+| **4** | When pulling your friend onto the perch (or snapping free with jump/dash), does the `0.18 s` tap window vs hold feel clear? | Station 2 ledge (`(41, 58)` ↔ `(44, 54)`) | `tapTime` (`0.18`), `pullSpeed` (`18`), `pullTime` (`0.5`), `pullEndSpeed` (`8`) in `game/Assets/Lantern/Settings/Tether.asset` |
 | **5** | Does digging feel instant, with soft earth (`s`/`r`) clearly snappier than stone (`d`/`#`) without outrunning a walk? | Station 5 (`96..107`) & Station 6 (`112..125`) | `LooseSpeeds` (`3f`), `FirmSpeeds` (`1.5f`) in `game/Assets/Lantern/Rules/Digging.cs`, and `Body.Reach` (`5f`) in `Body.cs` |
 | **6** | While placing Blocks to climb out of your shaft (`0.16 s` hold) and swapping with `1..8` / `Q` / wheel, do controls stay out of each other's way? | Station 6 shaft (`112..125`) & `#8b` gap `(169, 56)` | `PushSeconds` (`0.16`) in `game/Assets/Lantern/Rules/WorldHand.cs` |
 | **7** | Does Cave 7 feel dark enough to need a Lamp, and does the pocket glow (`48` at `(170, 35)`) pull your eye downward? | Cave 7 (`135..148 × 35..43`) & Pocket (`169..180 × 22..34`) | `Full` (`60`), `DaylightInTheBright` (`10`), `Air` (`10`) in `game/Assets/Lantern/Rules/Light.cs` and `Lamp` shine (`12`) in `ObjectType.cs` |

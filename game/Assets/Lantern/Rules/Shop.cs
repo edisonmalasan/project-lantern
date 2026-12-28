@@ -4,7 +4,7 @@ using System.IO;
 
 namespace Lantern.Rules
 {
-    // Crumb's shop, docs/sandbox/ticket-shop.md: what is said about it, and what of it a World keeps.
+    // Shops (#94, #99). What is said about them and what a World keeps.
 
     /// <summary>Which of the six things a player asks of a shop. The numbers are sent: never change one.</summary>
     internal enum ShopWish : byte
@@ -88,8 +88,23 @@ namespace Lantern.Rules
         /// <summary>How many Rest potions they bought today in this World.</summary>
         public readonly int PotionsToday;
         public readonly IReadOnlyList<SoldRow> Rows;
-        /// <summary>While it is shut, how long the rows were still kept when this was said.</summary>
+        /// <summary>How long Crumb still kept the rows when this was said, even while shopping with Peg.</summary>
         public readonly float SecondsLeft;
+
+        public bool BuyOnly => IsOpen && With == ResidentKind.Peg;
+        public string FooterKey => BuyOnly ? "shop.peg_only_sells" : null;
+
+        /// <summary>The Buy tab in price list order. The same list is checked by the Host.</summary>
+        public IEnumerable<Offer> Offers
+        {
+            get
+            {
+                if (IsOpen)
+                    foreach (Offer offer in Prices.Sold)
+                        if (offer.Seller == With)
+                            yield return offer;
+            }
+        }
 
         internal ShopNow(bool isOpen, ResidentKind with, ShopClosed why, int potionsToday, IReadOnlyList<SoldRow> rows, float secondsLeft)
         {
@@ -127,6 +142,8 @@ namespace Lantern.Rules
             var why = (ShopClosed)Messages.ReadUpTo(reader, (int)ShopClosed.Away);
             int potions = reader.ReadUInt16();
             var rows = new SoldRow[Messages.ReadUpTo(reader, MostRows)];
+            if (with == ResidentKind.Peg && rows.Length != 0)
+                throw new InvalidDataException("Peg has no sales to take back.");
             for (int i = 0; i < rows.Length; i++)
             {
                 int number = reader.ReadInt32(), count = reader.ReadUInt16(), coins = reader.ReadInt32();

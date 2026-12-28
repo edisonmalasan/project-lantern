@@ -255,6 +255,7 @@ namespace Lantern.Rules
             foreach (int player in players.Distinct())
                 if (guests.TryGetValue(player, out Guest guest) && guest.Who != null)
                 {
+                    guest.Who.Met.AddBoss(prize.Boss);
                     prize.GiveTo(guest.Who, rolls);
                     TellCharacter(guest);
                 }

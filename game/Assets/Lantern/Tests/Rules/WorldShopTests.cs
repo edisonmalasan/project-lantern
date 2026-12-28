@@ -480,9 +480,11 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = AtCrumb(Customer(41, new Stack(ItemKind.Button, 3), new Stack(ItemKind.Felt, 1)));
             host.Counters = _ => null;
-            Assert.AreEqual(Refusal.TooFar, Sells(reed, 10, 1));
-            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.Swap(10, ItemKind.Felt, reed.Body)));
-            Assert.AreEqual(Refusal.TooFar, Buys(reed));
+            // The Host notices the empty counter before the first request crosses the line.
+            Assert.AreEqual(Refusal.ShopShut, Sells(reed, 10, 1));
+            Assert.AreEqual(ShopClosed.Away, reed.Guest.Counter.Why);
+            Assert.AreEqual(Refusal.ShopShut, Asked(reed, reed.Guest.Swap(10, ItemKind.Felt, reed.Body)));
+            Assert.AreEqual(Refusal.ShopShut, Buys(reed));
             Assert.AreEqual((41, 3, 1), (Coins(reed), HostsBag(reed)[10].Count, HostsBag(reed)[11].Count));
             AssertAsTold(reed);
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.CloseShop(reed.Body)));
@@ -685,7 +687,7 @@ namespace Lantern.Tests.Rules
             SoldRow row = reed.Guest.Counter.Rows.Single();
             host.Counters = _ => new Body(CrumbAt, Ground + 0.4f, 1, 2);
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Peg, reed.Body)));
-            Assert.AreEqual(Refusal.Changed, TakesBack(reed, row));
+            Assert.AreEqual(Refusal.NotForSale, TakesBack(reed, row));
             Assert.AreEqual((36, 0), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Button)));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body)));
             Assert.AreEqual(Refusal.None, TakesBack(reed, row));
@@ -1310,7 +1312,10 @@ namespace Lantern.Tests.Rules
                 .Concat(oil).Concat(BitConverter.GetBytes(seconds)).ToArray();
 
             byte[] good = Counter(42);
-            foreach (byte[] wrong in new[] { Counter(61), Counter(-1), Counter(float.NaN), good.Append((byte)0).ToArray(), good.Take(good.Length - 1).ToArray() })
+            byte[] pegsWithARow = Counter(42);
+            pegsWithARow[2] = (byte)ResidentKind.Peg;
+            foreach (byte[] wrong in new[] { pegsWithARow, Counter(61), Counter(-1), Counter(float.NaN),
+                good.Append((byte)0).ToArray(), good.Take(good.Length - 1).ToArray() })
             {
                 reed.Guest.Hear(wrong);
                 Assert.AreEqual(ResidentKind.None, reed.Guest.Counter.With);

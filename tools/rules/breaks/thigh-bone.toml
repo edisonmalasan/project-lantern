@@ -1,0 +1,193 @@
+# Thigh Bone and fetching, ticket 2j (#91).
+
+[[break]]
+name = "the hand starts too late"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "ItemKind.ThighBone, HandStyle.Throw, 0.1"
+new = "ItemKind.ThighBone, HandStyle.Throw, 0.2"
+
+[[break]]
+name = "the bone rests too long"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "0.1, 0, 0.56"
+new = "0.1, 0, 0.66"
+
+[[break]]
+name = "a weaker bone"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "new Power(23, 9f, 16f, 2f)"
+new = "new Power(22, 9f, 16f, 2f)"
+
+[[break]]
+name = "a slower bone"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "new Power(23, 9f, 16f, 2f)"
+new = "new Power(23, 9f, 14f, 2f)"
+
+[[break]]
+name = "a shorter throw"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "new Power(23, 9f, 16f, 2f)"
+new = "new Power(23, 8f, 16f, 2f)"
+
+[[break]]
+name = "a longer flight"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "new Power(23, 9f, 16f, 2f)"
+new = "new Power(23, 9f, 16f, 3f)"
+
+[[break]]
+name = "a throw uses Shot instead of Steel"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "ItemKind.ThighBone => WeaponClass.Steel"
+new = "ItemKind.ThighBone => WeaponClass.Shot"
+
+[[break]]
+name = "a sweep reaches too little"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "Sweep = 1.5f"
+new = "Sweep = 0.7f"
+
+[[break]]
+name = "the hand never sweeps"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "Blow.Thread.IsNothing ? Power.Round : Sweep"
+new = "Power.Round"
+
+[[break]]
+name = "the sweep reaches through stone"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "objects: objects) == null"
+new = "objects: objects) != null"
+
+[[break]]
+name = "the flight ignores a shut door"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "objects: objects) is CellHit wall"
+new = "objects: null) is CellHit wall"
+
+[[break]]
+name = "outgoing cover ends the flight"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "Returning = blocked || to >= turn;"
+new = "Returning = to >= turn;"
+
+[[break]]
+name = "the return aims at the old hand"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "double dx = hand.X - X, dy = hand.Y - Y;"
+new = "double dx = Blow.X - X, dy = Blow.Y - Y;"
+
+[[break]]
+name = "the catch needs an exact meeting"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "distance - Power.Round"
+new = "distance - 0"
+
+[[break]]
+name = "the fourth hit catches"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "CatchesAt = 3"
+new = "CatchesAt = 4"
+
+[[break]]
+name = "the runner walks"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "Run = 8"
+new = "Run = 4"
+
+[[break]]
+name = "the runner stops too far away"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "Delivery = 1"
+new = "Delivery = 2"
+
+[[break]]
+name = "the runner never tires"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "Fetch = 2"
+new = "Fetch = 4"
+
+[[break]]
+name = "a delivery opens for three seconds"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "Opens = 1.5"
+new = "Opens = 3"
+
+[[break]]
+name = "the farthest hit takes the bone"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "ThenBy(DistanceSquared)"
+new = "ThenByDescending(DistanceSquared)"
+
+[[break]]
+name = "the flight goes on after a catch"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "new ThighBone(blow, clock, it.X, it.Y, false, mob)"
+new = "new ThighBone(blow)"
+
+[[break]]
+name = "the return strikes twice"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "one.Struck.Add(enemy);"
+new = "one.Struck.Remove(enemy);"
+
+[[break]]
+name = "one Light per enemy"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "one.Paid = true;"
+new = "one.Paid = false;"
+
+[[break]]
+name = "every enemy counts"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "if (small)"
+new = "if (damage > 0)"
+
+[[break]]
+name = "a flier runs home"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "!(it.Line.Walks || it.Line.Hop != null)"
+new = "it.Line.Width < 0"
+
+[[break]]
+name = "no hopper fetches"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "!(it.Line.Walks || it.Line.Hop != null)"
+new = "!it.Line.Walks"
+
+[[break]]
+name = "the run ignores a new pit"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "if (!way.Reaches ||"
+new = "if (way.Reaches &&"
+
+[[break]]
+name = "forget a late arrival"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "guest.Send(AboutBone(pair.Key));"
+new = "guest.Send(AboutBone((pair.Key.Player, int.MinValue)));"
+
+[[break]]
+name = "the throw loses its thread bonus"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "ThreadMoves.Steel(Weapon.ThighBone.Of(1).Damage, bone.Blow)"
+new = "Weapon.ThighBone.Of(1).Damage"
+
+[[break]]
+name = "another thrower owns the count"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "Weapons.Marks.CountOf(default, asked.Player"
+new = "Weapons.Marks.CountOf(default, int.MinValue"
+
+[[break]]
+name = "an opening goes to the thrower"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "TryOpen(mob, ThighBone.Opens"
+new = "TryOpen(by.Player, ThighBone.Opens"
+
+[[break]]
+name = "a delivery ignores the last opening"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = "now >= door.Opened + Again - Same"
+new = "now >= door.Opened + duration - Same"

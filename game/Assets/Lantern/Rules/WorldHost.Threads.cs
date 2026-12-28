@@ -73,7 +73,7 @@ namespace Lantern.Rules
             {
                 asked.Guest.Thread = AsItIsNamed(end);
                 asked.Guest.ThreadNumber = asked.Number;
-                if (end.To == ThreadTo.Object && objects[end.Spot].Kind == ObjectKind.Crumb)
+                if (end.To == ThreadTo.Object && objects[end.Spot].Kind is ObjectKind.Crumb or ObjectKind.Peg)
                 {
                     asked.Guest.Thread = ThreadEnd.Waking(objects[end.Spot].Spot);
                     waking.Add((asked.Player, asked.Number, clock + 0.5));
@@ -108,7 +108,7 @@ namespace Lantern.Rules
                 case ThreadTo.Object:
                     WorldObject it = objects[end.Spot];
                     return it == null ? Refusal.NothingThere
-                        : it.Kind == ObjectKind.Crumb ? MayWake(asked.Guest, asked.There, it.Spot)
+                        : it.Kind is ObjectKind.Crumb or ObjectKind.Peg ? MayWake(asked.Guest, asked.There, it.Spot)
                         : !it.Type.HoldsThread ? Refusal.HoldsNoThread
                         : MayReachHook(asked, it.ThreadX, it.ThreadY);
                 case ThreadTo.Lamp:

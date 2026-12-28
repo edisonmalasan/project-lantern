@@ -281,8 +281,10 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Of(Workbench, 1), bag[30]);
         }
 
+        private static int[] MissingRecipes => new[] { int.MinValue, -1, Recipe.All.Count, int.MaxValue };
+
         [Test]
-        public void ARecipeThatDoesNotExistIsRefused([Values(int.MinValue, -1, 38, int.MaxValue)] int recipe)
+        public void ARecipeThatDoesNotExistIsRefused([ValueSource(nameof(MissingRecipes))] int recipe)
         {
             Bag bag = BagWith((9, Timber, 50));
             bag.Put(1, Of(Hand, 1));
