@@ -11,8 +11,10 @@ namespace Lantern.Rules
         {
             public LongSting Line;
             public bool Paid, Over;
-            public HitTarget? Marked;
             public readonly HashSet<int> Struck = new HashSet<int>();
+            // The bodies it has hit that are still there, by the number the weapons know them by, and which of them it marked.
+            public readonly Dictionary<int, HitTarget> Bodies = new Dictionary<int, HitTarget>();
+            public int? Marked;
         }
 
         private readonly Dictionary<(int Player, int Use), Sweep> lines = new Dictionary<(int, int), Sweep>();
@@ -82,20 +84,23 @@ namespace Lantern.Rules
         {
             if (!sweep.Over)
                 return;
-            Blow blow = sweep.Line.Blow;
-            foreach (HitTarget target in sweep.Line.Tips)
+            foreach (int enemy in sweep.Line.Tips)
             {
-                if (target.On == HitOn.Snare || !sweep.Struck.Contains(EnemyOf(target)))
-                    continue;
-                if (sweep.Marked is HitTarget previous && previous.Equals(target))
+                // It may have jumped from there since.
+                if (sweep.Marked == enemy)
                     return;
-                if (!BodyOf(target, blow.Player).HasValue)
+                if (!sweep.Bodies.TryGetValue(enemy, out HitTarget body))
                     continue;
-                sweep.Marked = target;
-                Weapons.Stings.Put(blow.Player, blow.Weapon, BodyWith(target), 15, sweep.Line.Until);
+                sweep.Marked = enemy;
+                Weapons.Stings.Put(sweep.Line.Blow.Player, sweep.Line.Blow.Weapon, body, LongSting.Percent, sweep.Line.Until);
                 return;
             }
         }
+
+        // Whether this whole body is still there after the blow.
+        private bool CanBeMarked(HitTarget body) => body.On == HitOn.Mob ? MobsThere.Has(body.Number)
+            : body.IsBoss && BossNow(body.Number)?.Phase == BossPhase.Fighting
+                && (body.Part == 0 || PartsOf(body.Number).Any(part => part.Number == body.Part));
 
         private void StepLines()
         {
@@ -132,10 +137,13 @@ namespace Lantern.Rules
                 RemoveLine(key);
         }
 
-        // Only defeat passes a sting. A departing, hidden or replaced body merely loses it.
+        // Only defeat passes a sting on: then defeated is where that body was. One that departs or is replaced loses it.
+        // old: a body of its own, never a bulge in another, for that one keeps its marks.
         private void EndLineMarks(HitTarget old, Body? defeated)
         {
-            int enemy = EnemyOf(old);
+            int enemy = old.Enemy;
+            foreach (Sweep sweep in lines.Values)
+                sweep.Bodies.Remove(enemy);
             if (!Weapons.Stings.All.Any(mark => mark.Target.Enemy == enemy))
                 return;
             HitTarget? next = null;
@@ -145,7 +153,7 @@ namespace Lantern.Rules
                 foreach (int id in MobsThere.Ids)
                 {
                     MobState mob = MobsThere[id];
-                    if (id == enemy || mob.Health <= 0 || mob.Line.IsLeftAlone || !(BodyOf(mob) is Body body))
+                    if (id == enemy || mob.Line.IsLeftAlone || !(BodyOf(mob) is Body body))
                         continue;
                     float dx = body.X - from.X, dy = body.Y - from.Y;
                     float square = dx * dx + dy * dy;

@@ -330,8 +330,10 @@ namespace Lantern.Rules
                     line.Paid = true;
                     answer = new HitAnswer(HitRefusal.None, damage, 1);
                 }
-                if (!newBody)
-                    MarkTip(line);
+                // Asked before the blow, as above: a bulge that burst was on a body that is still there.
+                if (!newBody && CanBeMarked(body))
+                    line.Bodies[body.Enemy] = body;
+                MarkTip(line);
             }
             if (answer.Light > 0)
             {

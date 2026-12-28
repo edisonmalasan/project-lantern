@@ -10,8 +10,11 @@ namespace Lantern.Rules
         /// hit of its does.
         /// </summary>
         public Helpers Helpers { get; } = new Helpers();
+
+        /// <summary>What the Lines have marked. The Host says when a target is gone; Forget takes a player's away.</summary>
         public LineMarks Stings { get; } = new LineMarks();
 
+        // Every Helper of this player goes for that enemy, or for nobody in particular. The box asks when it strikes.
         private void FollowLine(int player, int? enemy)
         {
             if (enemy is int mob)
@@ -28,9 +31,11 @@ namespace Lantern.Rules
             }
         }
 
+        /// <summary>The same with what the marks of its owner's Lines add, before an open target takes more.</summary>
         public HitAnswer HelperHit(int owner, int enemy, int damage, double now) =>
             HelperHit(enemy, Stings.Raised(owner, enemy, damage, now), now);
 
+        /// <summary>The same for the fist of a box.</summary>
         public HitAnswer BoxHit(int owner, int enemy, double now) => HelperHit(owner, enemy, GrumpyBox.Damage, now);
 
         // A player has one helper key: the Kettle brings the box back, the box the Kettle, and the bells either.

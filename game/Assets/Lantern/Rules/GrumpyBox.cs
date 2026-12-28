@@ -131,7 +131,8 @@ namespace Lantern.Rules
 
         /// <summary>
         /// What the fist does, as the tune ends. players and mobs: all near by, where the Host sees them. A mob's number
-        /// is of the caller's choice, the same for a boss and its Boss Part.
+        /// is of the caller's choice, the same for a boss and its Boss Part. marked: the one its owner marked with a Line. If
+        /// the fist reaches it, that is the side it strikes.
         /// </summary>
         public Punch Strikes(World world, IEnumerable<Body> players, IReadOnlyList<(int Mob, Body Body)> mobs, int? marked = null)
         {

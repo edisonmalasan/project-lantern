@@ -8,6 +8,8 @@ namespace Lantern.Rules
     public sealed class LongSting
     {
         private const int Last = 120;
+        /// <summary>What its mark adds to a hit of its owner's Helpers.</summary>
+        internal const int Percent = 15;
         private static readonly double Duration = Weapon.LongSting.Hit;
         private static readonly float Reach = Weapon.LongSting.Of(1).Reach;
         public Blow Blow { get; }
@@ -15,12 +17,14 @@ namespace Lantern.Rules
         private int next;
         private readonly Dictionary<int, (WeaponHit Hit, int Rank)> first = new Dictionary<int, (WeaponHit, int)>();
 
-        private readonly Dictionary<int, (int Ray, float Distance, HitTarget Target)> tips =
-            new Dictionary<int, (int, float, HitTarget)>();
+        private readonly Dictionary<int, (int Ray, float Distance)> tips = new Dictionary<int, (int, float)>();
 
-        /// <summary>Last tip contact first. A hit with the haft can still reach the tip on a later ray.</summary>
-        public IEnumerable<HitTarget> Tips => tips.Values.OrderByDescending(t => t.Ray).ThenByDescending(t => t.Distance)
-            .ThenBy(t => t.Target.Number).Select(t => t.Target);
+        /// <summary>
+        /// The enemies that the tip has touched, by their numbers, the last one first. A hit with the haft can still reach the
+        /// tip on a later ray.
+        /// </summary>
+        public IEnumerable<int> Tips => tips.OrderByDescending(t => t.Value.Ray).ThenByDescending(t => t.Value.Distance)
+            .ThenBy(t => t.Key).Select(t => t.Key);
 
         public LongSting(Blow blow) => Blow = blow;
 
@@ -62,12 +66,13 @@ namespace Lantern.Rules
                     if (entry < stop)
                     {
                         along.Add((entry, target.Enemy, target.Target));
+                        // Only the last Block of it stings. The same ray can meet two parts of one body.
                         const float tip = 5f;
                         var five = (Blow.X + (end.X - Blow.X) * tip / Reach, Blow.Y + (end.Y - Blow.Y) * tip / Reach);
                         float distance = tip + Camel.First(target.Body, five, end, 0) * (Reach - tip);
                         if (distance < stop * Reach && (!tips.TryGetValue(target.Enemy, out var before)
                             || next > before.Ray || distance > before.Distance))
-                            tips[target.Enemy] = (next, distance, target.Target);
+                            tips[target.Enemy] = (next, distance);
                     }
                 }
                 foreach (var one in along.OrderBy(t => t.Entry).ThenBy(t => t.Enemy).ThenBy(t => t.Target.Part))

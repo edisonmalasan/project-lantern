@@ -119,6 +119,7 @@ namespace Lantern.Rules
 
         /// <summary>Its player hit this enemy with a baton: whichever bell sees it takes it first.</summary>
         public void Mark(int enemy) => marked = enemy;
+
         internal void Unmark() => marked = null;
 
         /// <summary>

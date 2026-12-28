@@ -4,13 +4,15 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
-    /// <summary>A Line's mark belongs to one player. Passing it on never changes either time.</summary>
+    /// <summary>What the tip of a Line left in an enemy. It belongs to one player. Passing it on never changes its times.</summary>
     public readonly struct LineMark
     {
         public readonly int Owner, Percent;
         public readonly ItemKind Line;
         public readonly HitTarget Target;
+        /// <summary>By the Host's clock.</summary>
         public readonly double Since;
+        /// <summary>It has jumped once already, and will not again.</summary>
         public readonly bool Passed;
         public double Until => Since + 4;
 
@@ -25,7 +27,10 @@ namespace Lantern.Rules
         }
     }
 
-    /// <summary>Keep the bonuses separately from the one instruction that still directs the Helpers.</summary>
+    /// <summary>
+    /// The Host's list. All that live add to the hits of their owner's Helpers. Only the newest directs them, until an order
+    /// comes after it: so what adds and what directs are kept apart.
+    /// </summary>
     public sealed class LineMarks
     {
         private readonly List<LineMark> all = new List<LineMark>();
@@ -35,17 +40,23 @@ namespace Lantern.Rules
         internal event Action<int, int?> Aim;
         internal event Action Changed;
 
+        /// <summary>Whom this player's Helpers follow now, if a mark directs them.</summary>
         public int? Enemy(int owner) => follows.TryGetValue(owner, out LineMark mark) ? mark.Target.Enemy : (int?)null;
 
+        /// <summary>What a Helper's hit does with the marks of its own player: a quarter more at most, halves rounded up once.</summary>
         public int Raised(int player, int enemy, int damage, double now)
         {
             int percent = 0;
             foreach (LineMark mark in all)
-                if (mark.Owner == player && mark.Target.Enemy == enemy && mark.Since <= now && now < mark.Until)
+                if (mark.Owner == player && mark.Target.Enemy == enemy && now < mark.Until)
                     percent += mark.Percent;
             return (damage * (100 + Math.Min(25, percent)) + 50) / 100;
         }
 
+        /// <summary>
+        /// A tip stayed in this target at that time. The news may come late, but an older one never replaces a newer mark of
+        /// that Line, nor an order that came after it.
+        /// </summary>
         public void Put(int owner, ItemKind line, HitTarget target, int percent, double now)
         {
             Expire(now);
@@ -62,6 +73,7 @@ namespace Lantern.Rules
             Changed?.Invoke();
         }
 
+        // Two different Lines on one target for each player: a third pushes the oldest out.
         private void Keep(LineMark mark)
         {
             all.Add(mark);
@@ -77,6 +89,7 @@ namespace Lantern.Rules
             Aim?.Invoke(mark.Owner, mark.Target.Enemy);
         }
 
+        /// <summary>This player sent their Helpers somewhere, or hit something with a baton. The marks still add.</summary>
         internal void Order(int owner, double now)
         {
             ordered[owner] = now;
@@ -106,6 +119,7 @@ namespace Lantern.Rules
             Changed?.Invoke();
         }
 
+        /// <summary>This enemy is gone. next: whom its marks jump to if it was beaten; those that jumped before end.</summary>
         internal void Gone(int enemy, HitTarget? next, double now)
         {
             if (all.Count == 0)

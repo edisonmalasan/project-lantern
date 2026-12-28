@@ -136,7 +136,7 @@ namespace Lantern.Rules
             return null;
         }
 
-        // The one his player hit last with the baton, else the nearest.
+        // The one his player hit last with the baton or marked with a Line, else the nearest.
         private (int Mob, Body Body)? Choose(World world, IReadOnlyList<(int Mob, Body Body)> mobs)
         {
             (int Mob, Body Body)? nearest = null;
