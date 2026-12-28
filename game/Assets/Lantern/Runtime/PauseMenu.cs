@@ -39,12 +39,14 @@ namespace Lantern
             invite = MenuUi.Button(column, UiText.Invite, () => session.Invite());
             controls = MenuUi.Button(column, UiText.Controls, () => controlsPage.Open(menu, controls));
             settings = MenuUi.Button(column, UiText.Settings, () => settingsPage.Open(menu, settings));
-            leave = MenuUi.Button(column, session.IsWorld && session.IsHost ? UiText.SaveAndLeave : UiText.Leave, Leave);
+            bool world = gameObject.scene.name == GameSession.WorldScene || session.IsWorld;
+            bool host = session.IsHost || session.State == SessionState.Idle;
+            leave = MenuUi.Button(column, world && host ? UiText.SaveAndLeave : UiText.Leave, Leave);
             // The fifth row stays in the layout even while its button is hidden. A second click retries.
             var slot = new GameObject("Reserved leave row", typeof(RectTransform));
             slot.transform.SetParent(column, false);
             ((RectTransform)slot.transform).sizeDelta = ((RectTransform)leave.transform).sizeDelta;
-            slot.SetActive(session.IsWorld);
+            slot.SetActive(world);
             leaveAnyway = MenuUi.Button(slot.transform, UiText.LeaveAnyway, () => session.Leave(true));
             leaveAnyway.gameObject.SetActive(false);
             MenuUi.Label(column, UiText.PauseHint);

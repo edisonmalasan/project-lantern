@@ -74,6 +74,12 @@ namespace Lantern
         private bool wantsSteam;
         private float nextSteamTry;
         private AsyncOperation sceneLoad;
+        private EntryMenu entry;
+        internal string EndMessage { get; private set; } = "";
+        internal bool Busy => State is SessionState.Starting or SessionState.Joining;
+        internal string EntryStatus => IsHost ? (IsWorld ? UiText.Words("load.loading") : UiText.Starting)
+            : World?.Session?.State is Rules.WorldSessionState.Loading or Rules.WorldSessionState.Playing
+                ? UiText.Words("join.arriving") : UiText.Joining;
 
         /// <summary>
         /// The session the screens use. It survives scene changes. It can use Steam, except in the Editor,
@@ -264,6 +270,8 @@ namespace Lantern
                     Tell("");
                 }
             }
+            if (Busy)
+                entry?.Refresh();
             // Steam may be opened, or opened again, while the player waits. Without it no invitation is heard.
             if (wantsSteam && lobby == null && !steam.Service.CanNeverStart &&
                 Time.realtimeSinceStartup >= nextSteamTry)
@@ -276,6 +284,7 @@ namespace Lantern
         private void OnDestroy()
         {
             Application.wantsToQuit -= OnWantsToQuit;
+            entry?.Dispose();
             World?.Dispose();
             if (steam == null)
                 return;
@@ -524,6 +533,7 @@ namespace Lantern
         private void End(SessionEnd why)
         {
             StopAllCoroutines();
+            var visit = World?.Session;
             if (World != null)
             {
                 if (!IsHost && why != SessionEnd.Left)
@@ -535,6 +545,9 @@ namespace Lantern
                 World = null;
                 RetrySave = false;
             }
+            // WorldSession opens the character first. A Guest never opens a local World file.
+            EndMessage = UiText.Message(why, IsWorld, visit?.GuestSavedOnExit == true, visit?.SaveRefused,
+                character: !IsHost || visit != null && visit.CharacterSavedAt == default);
             if (why == SessionEnd.SaveFailed)
             {
                 quitWhenIdle = false;
@@ -592,12 +605,22 @@ namespace Lantern
         private void Enter(SessionState state)
         {
             State = state;
-            if (state == SessionState.Starting || state == SessionState.Joining)
+            if (Busy)
+            {
                 LastEnd = SessionEnd.None;
+                EndMessage = "";
+            }
+            else
+                entry?.Hide();
             Debug.Log(state == SessionState.Idle
                 ? $"[Lantern] Session: Idle, ended because {LastEnd}"
                 : $"[Lantern] Session: {state}");
             Changed?.Invoke();
+            if (changesScenes && Busy)
+            {
+                entry ??= new EntryMenu(this);
+                entry.Show();
+            }
         }
     }
 }

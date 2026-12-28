@@ -250,6 +250,20 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator ARejectedAddressIsKeptAndSelectedForRepair()
+        {
+            var session = NewSession(changesScenes: true);
+            yield return OpenStartScreen();
+            var field = Object.FindAnyObjectByType<InputField>();
+            field.text = "bad address!";
+            GameObject.Find(UiText.Join).GetComponent<Button>().onClick.Invoke();
+            yield return Until(() => session.LastEnd == SessionEnd.BadAddress, "input to be rejected");
+            yield return Focused("Address field");
+            Assert.AreEqual("bad address!", field.text);
+            Assert.IsTrue(OnScreen("This address does not work.\nCheck how it is written."));
+        }
+
+        [UnityTest]
         public IEnumerator ControllerAloneCanPlayPauseAndLeaveAndJoin()
         {
             GameSession session = NewSession(changesScenes: true);
@@ -275,7 +289,7 @@ namespace Lantern.Tests
             yield return Press(GamepadButton.DpadDown);
             yield return Focused("Address field");
             yield return Press(GamepadButton.DpadDown);
-            yield return Focused("Join");
+            yield return Focused("Join a friend");
             yield return Press(GamepadButton.South);
             Assert.AreEqual(SessionState.Joining, session.State);
             yield return Focused("Cancel");
@@ -297,7 +311,7 @@ namespace Lantern.Tests
 
             yield return Press(Key.DownArrow);
             yield return Press(Key.DownArrow);
-            yield return Focused("Join");
+            yield return Focused("Join a friend");
             yield return Press(Key.Enter);
             yield return InTheGame(guest, spirits: 2);
 
@@ -542,7 +556,10 @@ namespace Lantern.Tests
 
             session.Play();
             Assert.IsTrue(Loading(GameSession.GameScene), "The game scene should still be loading.");
-            session.Leave();
+            var cancel = GameObject.Find(UiText.Cancel).GetComponent<Button>();
+            Assert.AreSame(session.transform, cancel.transform.root);
+            Assert.AreSame(cancel, cancel.navigation.selectOnDown);
+            cancel.onClick.Invoke();
 
             yield return StaysOnTheStartScreen(session, SessionEnd.Left);
         }

@@ -75,7 +75,7 @@ namespace Lantern.Tests
             yield return Ended(third);
 
             Assert.AreEqual(SessionEnd.GameFull, third.LastEnd);
-            Assert.AreEqual("That game is full. It takes 2 players.", UiText.Message(third.LastEnd));
+            Assert.AreEqual("This game is full.\n2 can play here at the same time.", UiText.Message(third.LastEnd));
             Assert.AreEqual(SessionState.Playing, guest.State);
             yield return Sees(host, 2);
             yield return Sees(guest, 2);

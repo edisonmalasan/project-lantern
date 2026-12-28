@@ -163,7 +163,7 @@ namespace Lantern
         /// Menus get their own input actions. The project's UI actions also move the focus with W, A, S and D,
         /// which would jump out of the address field while typing.
         /// </summary>
-        private static void EnsureEventSystem()
+        internal static void EnsureEventSystem()
         {
             if (EventSystem.current != null)
                 return;
