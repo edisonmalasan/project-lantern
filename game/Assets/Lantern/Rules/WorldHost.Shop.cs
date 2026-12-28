@@ -9,6 +9,7 @@ namespace Lantern.Rules
     {
         // From the middle of the player to the middle of the Resident.
         private const float CounterReach = 3;
+        private const float LeaveCounter = 5;
 
         private readonly WorldShop shop;
 
@@ -74,6 +75,8 @@ namespace Lantern.Rules
         // Whatever comes of it, they hear how their shop is now, before the answer.
         private void AtTheCounter(Asked asked, Func<Asked, Refusal> does)
         {
+            // A push or pull can arrive between the last Tick and this request.
+            CheckCounter(asked.Guest);
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : does(asked);
             TellCounter(asked.Guest);
             Finish(asked, refusal);
@@ -88,17 +91,46 @@ namespace Lantern.Rules
             asked.Guest.ShopIsOpen = true;
             asked.Guest.ShopWith = with;
             asked.Guest.ShopWhy = ShopClosed.None;
+            asked.Guest.KeepSalesUntil = null;
             return Refusal.None;
         }
 
         private Refusal CloseShop(Asked asked)
         {
-            if (asked.Guest.ShopIsOpen)
-            {
-                asked.Guest.ShopIsOpen = false;
-                asked.Guest.ShopWhy = ShopClosed.Chose;
-            }
+            Shut(asked.Guest, ShopClosed.Chose);
             return Refusal.None;
+        }
+
+        // Only a transition from open to shut starts the minute. Later hits do not buy more time.
+        private bool Shut(Guest guest, ShopClosed why)
+        {
+            if (!guest.ShopIsOpen)
+                return false;
+            guest.ShopIsOpen = false;
+            guest.ShopWhy = why;
+            guest.KeepSalesUntil = clock + ShopNow.KeptSeconds;
+            return true;
+        }
+
+        /// <summary>A Resident was hurt, fell or was sent home. Each customer keeps their own sales.</summary>
+        public void CloseShops(ResidentKind with, ShopClosed why)
+        {
+            if (why != ShopClosed.ResidentHit && why != ShopClosed.SentHome)
+                throw new ArgumentOutOfRangeException(nameof(why));
+            foreach (Guest guest in Everybody())
+                if (guest.ShopWith == with && Shut(guest, why))
+                    TellCounter(guest);
+        }
+
+        private bool CheckCounter(Guest guest)
+        {
+            if (guest.KeepSalesUntil is double until && clock > until)
+            {
+                guest.Sold.Rows.Clear();
+                guest.KeepSalesUntil = null;
+            }
+            return guest.ShopIsOpen && guest.Seen is Body here && Counters(guest.ShopWith) is Body there
+                && !here.IsWithin(LeaveCounter, there.X, there.Y) && Shut(guest, ShopClosed.Away);
         }
 
         private Refusal CanTrade(Guest guest)
@@ -217,15 +249,16 @@ namespace Lantern.Rules
         private void TellCounter(Guest guest)
         {
             guest.CounterDay = rooms.Day;
+            float left = guest.KeepSalesUntil is double until ? (float)(until - clock) : 0;
             var now = new ShopNow(guest.ShopIsOpen, guest.ShopWith, guest.ShopWhy,
-                shop.Bought(guest.Who.Id, ItemKind.RestPotion, rooms.Day), guest.Sold.Rows, 0);
+                shop.Bought(guest.Who.Id, ItemKind.RestPotion, rooms.Day), guest.Sold.Rows, left);
             guest.Send(Messages.Write(MessageKind.Counter, now.Write));
         }
 
         // A new day brings new potions to whoever is looking at them.
         private void TendCounter(Guest guest)
         {
-            if (guest.ShopIsOpen && guest.CounterDay != rooms.Day)
+            if (CheckCounter(guest) || guest.ShopIsOpen && guest.CounterDay != rooms.Day)
                 TellCounter(guest);
         }
     }
