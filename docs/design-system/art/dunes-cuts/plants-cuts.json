@@ -1,0 +1,23 @@
+{
+ "about": "Pixels count from the upper left of the sheet, right and bottom edges excluded. pivot: where the part stands or hangs. neck: where the next piece stands. trees: from back to front, [part, right, up, scale, mirrored], places in Blocks from the middle of the foot of the tree.",
+ "per": 160,
+ "parts": {
+  "crown": {"box":[8,8,823,552],"pivot":[411.2,336]},
+  "palm-foot": {"box":[828,8,966,289],"pivot":[896.5,277.2],"neck":[886,22]},
+  "palm-middle": {"box":[828,300,966,591],"pivot":[886.5,579.6],"neck":[891,314]},
+  "palm-top": {"box":[828,616,966,895],"pivot":[892.5,884],"neck":[911.5,622]},
+  "palm-stump": {"box":[640,830,714,891],"pivot":[676,880.4]},
+  "cactus-top": {"box":[8,560,186,727],"pivot":[97,726.8]},
+  "cactus-middle": {"box":[196,560,374,724],"pivot":[285,723.6]},
+  "cactus-foot": {"box":[384,560,562,732],"pivot":[473,723.6]},
+  "saltwort": {"box":[572,560,744,670],"pivot":[657.5,665]},
+  "thornbush": {"box":[572,680,824,816],"pivot":[673.5,809.5]}
+ },
+ "trees": {
+  "palm-6": [["palm-foot",0,0,0.872,0],["palm-middle",-0.057,1.39,0.872,0],["palm-top",-0.033,2.838,0.872,0],["crown",0.071,4.205,0.872,0]],
+  "palm-7": [["palm-foot",0,0,1.017,0],["palm-middle",-0.067,1.622,1.017,0],["palm-top",-0.038,3.311,1.017,0],["crown",0.083,4.916,1.017,0]],
+  "palm-8": [["palm-foot",0,0,0.963,0],["palm-middle",-0.063,1.535,0.963,0],["palm-middle",-0.036,3.133,0.895,0],["palm-top",-0.011,4.619,0.895,0],["crown",0.095,6.025,0.963,0]],
+  "palm-9": [["palm-foot",0,0,1.083,0],["palm-middle",-0.071,1.727,1.083,0],["palm-middle",-0.041,3.525,1.007,0],["palm-top",-0.012,5.196,1.007,0],["crown",0.107,6.785,1.083,0]],
+  "cactus": [["cactus-foot",0,0,1,0],["cactus-middle",0,1,1,0],["cactus-top",0,2,1,0]]
+ }
+}
