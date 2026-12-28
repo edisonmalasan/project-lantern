@@ -37,4 +37,4 @@ Moss wool and Root horn were the weakest and were drawn again. Moss wool then pa
 
 ## What still has no icon
 
-The list is kept on the page of [the fifth sheet](bag-icons-5.md#what-still-has-no-icon).
+The list is kept on the page of [the sixth sheet](bag-icons-6.md#what-still-has-no-icon).

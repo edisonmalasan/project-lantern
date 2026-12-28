@@ -33,15 +33,4 @@ Velvet, Fur and Hard Head were the weakest and were drawn again: the velvet was 
 
 ## What still has no icon
 
-Compared on 2026-12-28 with [Item.cs](../../game/Assets/Lantern/Rules/Item.cs) on `next-playtest`, against every sheet: the [first 59](../sandbox/look/step-1/icons.json), the [painted 14](art/first-world/icons-painted.json), the [second](art/first-world/bag-icons-2.json), the [House's](art/first-world/house-icons.json), the [third](art/first-world/bag-icons-3.json), the [fourth](art/first-world/bag-icons-4.json) and this one. **19 of 141 things have no bag icon.**
-
-| Group | Without an icon | Where they are described |
-|---|---|---|
-| Dunes materials (2) | Cactus, Saltwort | [Side lands, painted](painted-side-lands.md) |
-| Worn, from the other lands (7) | One More Coat, Hold Your Breath, Thumb Skates, Bucket and Spade, Shopping List, Parasol Hat, Wooden Head | [Mobs of the first lands](../sandbox/first-lands-mobs.md) |
-| Land Blocks (6) | Snow, Frozen soil, Ice, Sand, Raw sandstone, Cut sandstone | [Plain Blocks](plain-blocks.md), [side lands](painted-side-lands.md) |
-| Back walls (4) | Stone, timber, brick, glass | [Swatches](art/first-world/step-2-ui.json) are there as `wall-stone` and so on. Only a cell under the Item's name is missing |
-
-**Next set, in this order:** the seven worn things, Cactus and Saltwort, then the six land Blocks. That is 15. The four back walls need no new drawing, only their cells.
-
-**No number in the Item table yet, and no icon:** Turnip, Cone, Shade and Cave lamp, Dripstone, Crystal, Leather, Gem and Good Pick Hand ([finds](../sandbox/ticket-land-weapons.md#8-make-and-use-the-finds)). The stall's two later goods have neither rules nor a name.
+The list is kept on the page of [the sixth sheet](bag-icons-6.md#what-still-has-no-icon).
