@@ -57,13 +57,13 @@ new = ""
 [[break]]
 name = "the falling boot ends the peace"
 file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
-old = "\n            && !(target.On == HitOn.Mob && MobsThere[target.Number].Act == MobAct.Follows);"
+old = "\n            && !(target.On == HitOn.Mob && IsAtPeace(target.Number));"
 new = ";"
 
 [[break]]
 name = "a sting jumps to a Postman at peace"
 file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
-old = "mob.IsLeftAlone || "
+old = "IsLeftAlone(id) || "
 new = "mob.Line.IsLeftAlone || "
 
 [[break]]
@@ -107,3 +107,51 @@ name = "the Night is named before the letter"
 file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
 old = "if (CarriesLetter(player))"
 new = "if (!IsNightRunning && CarriesLetter(player))"
+
+[[break]]
+name = "a bowing Postman stays in his jar"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "                if (jars.On(HitTarget.Mob(it.Mob)) is GlassJar jar)\n                    Breaks(jar);\n"
+new = ""
+
+[[break]]
+name = "the peace goes by his act"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "lostLetters.TryGetValue(mob, out Lost lost) && lost.Letter.Is == LetterPlace.Carried;"
+new = "MobsThere[mob].Act == MobAct.Follows;"
+
+[[break]]
+name = "the falling boot asks for his act"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = "IsAtPeace(target.Number)"
+new = "MobsThere[target.Number].Act == MobAct.Follows"
+
+[[break]]
+name = "a sting's mark asks for his act"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "IsLeftAlone(id) || "
+new = "mob.Line.IsLeftAlone || mob.Act == MobAct.Follows || "
+
+[[break]]
+name = "Helpers ask for his act"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "!IsLeftAlone(mob)"
+new = "!(MobsThere[mob].Line.IsLeftAlone || MobsThere[mob].Act == MobAct.Follows)"
+
+[[break]]
+name = "whoever has a letter lying there is at peace"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "lostLetters.TryGetValue(mob, out Lost lost) && lost.Letter.Is == LetterPlace.Carried;"
+new = "lostLetters.ContainsKey(mob);"
+
+[[break]]
+name = "his letters fly through a shut door"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "clock - thrown.AdvancedTo, objects)"
+new = "clock - thrown.AdvancedTo)"
+
+[[break]]
+name = "a letter flies back through a shut door"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "platformsStop: false, objects: objects)"
+new = "platformsStop: false)"

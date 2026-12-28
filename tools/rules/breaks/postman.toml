@@ -323,8 +323,8 @@ new = "25 * passed"
 [[break]]
 name = "a returning letter goes through a wall"
 file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
-old = "platformsStop: false) != null)"
-new = "platformsStop: false) != null && passed < 0)"
+old = "platformsStop: false, objects: objects) != null)"
+new = "platformsStop: false, objects: objects) != null && passed < 0)"
 
 [[break]]
 name = "the letter goes back only to his old place"

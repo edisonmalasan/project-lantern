@@ -42,6 +42,12 @@ namespace Lantern.Rules
         public bool CarriesLetter(int player) => guests.TryGetValue(player, out Guest guest)
             && lostLetters.Values.Any(one => one.Carrier == guest);
 
+        // The peace of the Lost Postman goes by his letter and not by his act, which is another one while something holds him.
+        private bool IsAtPeace(int mob) => lostLetters.TryGetValue(mob, out Lost lost) && lost.Letter.Is == LetterPlace.Carried;
+
+        // Whether nothing that fights by itself attacks it, as a Helper.
+        private bool IsLeftAlone(int mob) => MobsThere[mob].Line.IsLeftAlone || IsAtPeace(mob);
+
         /// <summary>This player brought the letter of that Mob to its door. Everybody has their gift already.</summary>
         public event Action<int, int> LetterHandedIn;
 
@@ -194,7 +200,9 @@ namespace Lantern.Rules
             {
                 // Else what burns on him could still beat him.
                 PutOut(HitTarget.Mob(it.Mob));
-                // Else whatever holds him would drag him along.
+                // Else whatever holds him would drag him along, or give him another act in every step.
+                if (jars.On(HitTarget.Mob(it.Mob)) is GlassJar jar)
+                    Breaks(jar);
                 LetGoOfWall(it.Mob);
                 LetGoOfTaken(it.Mob);
             }

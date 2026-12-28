@@ -368,9 +368,9 @@ new = ""
 
 [[break]]
 name = "the Kettle bites him while he follows"
-file = "game/Assets/Lantern/Rules/MobsThere.cs"
-old = "Line.IsLeftAlone || Act == MobAct.Follows"
-new = "Line.IsLeftAlone"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "MobsThere[mob].Line.IsLeftAlone || IsAtPeace(mob)"
+new = "MobsThere[mob].Line.IsLeftAlone"
 
 [[break]]
 name = "a blow does not end the peace"

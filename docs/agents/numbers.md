@@ -11,6 +11,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | 41–44 (Turnip, Cone, Shade and Cave lamp, #91 finds) | **45** |
 | Request (`MessageKind`) | `Messages.cs` | **203** (`CastConker`) | 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 204 (`HideWear`, 3H.1), 205 (going home), 206 (Long Sting, if needed), 207 (Hard Head, #91 finds) | **208** |
 | Host message (`MessageKind`) | `Messages.cs` | **154** (`ThighBone`) | 143–144 (2T), 145 (2S); 155 (`HomeAnswer`, going home), 156–157 (Long Sting), 158 (falling ground, #75 slice 3) | **159** |
+| `HomeResult` | going home (#101) | — | 15 Rested, 16 NoBed, 17 Bed, 18 MissedBed (own bed, Latchkey), 19 a carried letter (`merge/letters`) | **20** |
 | `Refusal` | `Refusal.cs` | **28** (`TooFewTickets`) | — | **29** |
 | `MobAct` | `MobsThere.cs` | 25 (`Along`) | 26–27 (reserved for Postman 2T) | **28** |
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |

@@ -87,6 +87,7 @@ His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's 
    - **A hit whose own time is before the decision still hurts,** as far back as every hit may be (`HurtsBehind`). It changes nothing about the letter.
 3. The Host flies it back to where he **is** when it arrives, says `LetterTurned` to the others (which throw, which letter, turned or only taken down, by whom), and takes the health through the same code as every hit. A letter that comes back when he is gone does nothing.
 4. If the Host says no, the letter is simply gone on that PC. No line.
+5. **A shut door stops letters too,** as it stops every other shot: his own three, and one on its way back. One that stops there ends its way there, and may be laid down at that door.
 
 - **Only swings can send a letter back, each letter once.** One swing may turn two at once.
 - A friend whom the letter had already hit on their own PC stays hit. That is fair on both sides, as with moths.
@@ -111,7 +112,7 @@ His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's 
 **While somebody carries it**
 
 - He attacks nobody. He follows at 8, no nearer than 2, with the act *Follows*.
-- **Nothing that fights by itself attacks him:** Helpers, moths, bells, boxes, fire that leaps. Today that is asked of the Mob's line (`IsLeftAlone`, in `WhatHelpersSee`). Here it depends on his act. Without this your own Kettle breaks the peace. *The Other Boot*'s big boot falls by itself too: it passes him and hits the others, while a kick at him ends the peace. *Long Sting*'s mark does not jump to him.
+- **Nothing that fights by itself attacks him:** Helpers, moths, bells, boxes, fire that leaps. Today that is asked of the Mob's line (`IsLeftAlone`, in `WhatHelpersSee`). Here it depends on his letter being carried, and not on his act: in a jar, on a wall or in the mouth of a *Cold Nose* he has another one, and the peace holds there too (`IsAtPeace`). Without this your own Kettle breaks the peace. *The Other Boot*'s big boot falls by itself too: it passes him and hits the others, while a kick at him ends the peace. *Long Sting*'s mark does not jump to him.
 - A player who hits him ends it: he snatches the letter back and fights. No other letter comes from him. Beaten, he drops as usual.
 - The carrier may dash, swing, fight and be hit. The letter is no Item, takes no place in the bag and cannot be thrown.
 - **Friends are told not to hit him:** `letter.friend` for 5 s, when a friend first sees him follow, also after a late join. It goes at once when he stops.
@@ -126,7 +127,7 @@ His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's 
 
 **What the PCs hear:** `LostLetter` for him: where it lies or who carries it, where the door is, until when; or that there is none, **and then how it ended:** handed in, or lost. A PC never guesses that from the clock or the bow. It goes to all who know this Mob, always to the carrier, and to whoever comes near him or the door later. Whoever gets the gift hears *handed in* in the same step, even if they never saw him. Whoever joins afterwards hears nothing of it.
 
-**As built (slice 3):** the 12 to 20 Blocks count from middle to middle. He looks for the way no further than every walking Mob does. A letter falls with the ground under it, and is lost under a Block that is put on it. Loose ground that comes down on it lifts it on top, as every loose thing. Whoever carries one stays here: going home says `home.letter`, also after the morning. His bow takes him off a wall and out of the mouth of a *Cold Nose*. Whoever gets the gift counts as having met him. His own `Beaten` drops keep the odds of any hour until slice 6.
+**As built (slice 3):** the 12 to 20 Blocks count from middle to middle. He looks for the way no further than every walking Mob does. A letter falls with the ground under it, and is lost under a Block that is put on it. Loose ground that comes down on it lifts it on top, as every loose thing. Whoever carries one stays here: going home says `home.letter`, also after the morning. His bow takes him off a wall, out of the mouth of a *Cold Nose* and out of a jar, which breaks. Whoever gets the gift counts as having met him. His own `Beaten` drops keep the odds of any hour until slice 6.
 
 **Plant:** the door stands behind a wall that nobody can pass · the Kettle bites him while he follows · a carrier who falls keeps the letter · friends 20 Blocks away get nothing · the gift comes again when the carrier walks into the door a second time · at dawn the carried letter goes with him · a lost letter is thanked for.
 

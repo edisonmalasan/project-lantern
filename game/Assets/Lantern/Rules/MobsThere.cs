@@ -203,9 +203,6 @@ namespace Lantern.Rules
         /// <summary>Whether a thread can be tied to it, as far as its kind goes: a hook is one only while it rests.</summary>
         public bool HoldsThread => Mob.Of(Kind).HoldsThread && (!Mob.Of(Kind).IsHook || Act == MobAct.Rests);
 
-        /// <summary>Whether nothing that fights by itself attacks it, as a Helper.</summary>
-        internal bool IsLeftAlone => Line.IsLeftAlone || Act == MobAct.Follows;
-
         /// <summary>The room it takes up.</summary>
         public Body Room => new Body(X, Y, Line.Width, Line.Height);
 

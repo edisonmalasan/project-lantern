@@ -96,7 +96,7 @@ namespace Lantern.Rules
                 MothFan fan = thrown.Fan;
                 if (!fan.IsOver && clock > thrown.AdvancedTo)
                 {
-                    fan.Passes(world, clock - thrown.AdvancedTo);
+                    fan.Passes(world, clock - thrown.AdvancedTo, objects);
                     thrown.AdvancedTo = clock;
                     if (fan.IsOver)
                     {
@@ -142,7 +142,7 @@ namespace Lantern.Rules
             double step = 20 * passed;
             float part = distance <= step ? 1 : (float)(step / distance);
             float x = letter.X + part * dx, y = letter.Y + part * dy;
-            if (CellCast.First(world, letter.X, letter.Y, x, y, LostPostman.Width / 2, platformsStop: false) != null)
+            if (CellCast.First(world, letter.X, letter.Y, x, y, LostPostman.Width / 2, platformsStop: false, objects: objects) != null)
                 return true;
             letter.X = x;
             letter.Y = y;

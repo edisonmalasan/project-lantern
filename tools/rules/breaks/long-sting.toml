@@ -399,7 +399,7 @@ new = "MobsThere[mob].Room"
 [[break]]
 name = "a sting jumps to a part of the land"
 file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
-old = "mob.IsLeftAlone || "
+old = "IsLeftAlone(id) || "
 new = ""
 
 [[break]]

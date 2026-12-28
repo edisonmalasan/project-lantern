@@ -71,8 +71,11 @@ namespace Lantern.Rules
 
         private float Radius => shape.Across / 2;
 
-        /// <summary>A moth ends at a solid Block and after its way; a Platform lets it through.</summary>
-        public void Passes(World world, double seconds)
+        /// <summary>
+        /// A moth ends at a solid Block and after its way; a Platform lets it through. With the objects a shut door stops it
+        /// too: give them for the letters of the Lost Postman.
+        /// </summary>
+        public void Passes(World world, double seconds, WorldObjects objects = null)
         {
             for (int i = 0; i < moths.Length; i++)
             {
@@ -81,7 +84,7 @@ namespace Lantern.Rules
                     continue;
                 float go = (float)Math.Min(shape.Speed * seconds, shape.Far - moth.Gone);
                 float x = moth.X + moth.Right * go, y = moth.Y + moth.Up * go;
-                if (CellCast.First(world, moth.X, moth.Y, x, y, Radius, platformsStop: false) is CellHit wall)
+                if (CellCast.First(world, moth.X, moth.Y, x, y, Radius, platformsStop: false, objects: objects) is CellHit wall)
                 {
                     moth.X = wall.X;
                     moth.Y = wall.Y;

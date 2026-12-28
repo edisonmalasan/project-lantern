@@ -198,8 +198,10 @@ namespace Lantern.Tests.Rules
             else
                 Shoot(wick, id, weapon: how == MobAct.OnWall ? ItemKind.StayThere : ItemKind.UnderGlass);
             Assert.AreEqual(Refusal.None, reed.Guest.TakeLetter(id, reed.Body));
+            // The Nose had to bite him first. So that no blow here beats him:
+            Mobs.Set(id, Mobs[id].With(50));
             Ticks(2);
-            AssertHeldAtPeace(id, how, Mobs[id].Health);
+            AssertHeldAtPeace(id, how, 50);
             return id;
         }
 
