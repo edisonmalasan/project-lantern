@@ -681,7 +681,7 @@ namespace Lantern.Tests.Rules
             truth[underPeg] = default;
             host.Changed(underPeg);
             host.Tick(now + 0.3);
-            Assert.IsTrue(Peg.Dropping && Peg.Next.HasValue, "starts dropping at once without waiting 4 s");
+            Assert.AreEqual(underPeg, Peg.Next, "starts dropping at once without waiting 4 s");
             host.Tick(now + 0.3 + ResidentState.StepSeconds);
             Assert.Less(Peg.Feet.Y, Ground, "drops immediately during 4 s thank pause");
 
