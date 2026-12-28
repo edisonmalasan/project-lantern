@@ -150,6 +150,7 @@ namespace Lantern.Rules
         Jars = 134,
         Counter = 135,
         Resident = 136,
+        Advice = 137,
         Personal = 138,
         Quests = 139,
         PaintAnswer = 140,
@@ -160,6 +161,8 @@ namespace Lantern.Rules
         MobHit = 148,
         FriendHand = 149,
         WorldCue = 150,
+        NightState = 151,
+        NightNotice = 152,
         Conker = 153,
         ThighBone = 154
     }
@@ -193,7 +196,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 65;
+        public const ushort Version = 67;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {

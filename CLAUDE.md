@@ -228,6 +228,13 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 - It names only what this character knows; the rest is `Unknown`. `WhatFor.Stronger` in `Makes` is `for.stronger`. `IsForNothing`: Crumb says `crumb.for_nothing`.
 - Where a thing comes from is `Sources.Of`, read from the tables. A new recipe, Mob or find is on the cards by itself.
 
+**"What now?"** (the same sheet, sections 6 and 8) is `WorldGuest.Advice`: one `AdviceLine` for the whole World and the open `Rumours`, numbers and never words. The Host works it out once a second and sends it with the welcome and at each change; nobody asks for it.
+
+- **Its places:** a Host that has the whole `SavedWorld` reads from the Plan whether the Belfry and Great-Uncle Gulp's green are in this World, and where the Ringing Wood's and Old Sandglass's ground lie (`AdvicePlaces.Of`). In a World without a Plan, set `WorldHost.AdvicePlaces` before anybody comes in. What is not there is passed over.
+- Who stood in one of the two areas once has found it for all: `SavedWorld.Been`, saved.
+- A new line or rumour is a number at the end of `AdviceLine` or `Rumour` (never change one), its place in the order in `Advice.Of`, and comes only together with its fight.
+- **The conversation** is `WorldGuest.CrumbTalk`, on each PC alone. Show `help.talk` exactly while `MayOpen(body)`; then `Open`, and `Ask` at each "What now?". `Heard` says which answer (kinds, never words), `Number` and `Count` are for the rings. Call `Step(body, Host time)` in every picture while `IsOpen`: it shuts by itself when they are too far away, hit or fallen, and when Crumb falls or is sent home. Then shut list, balloon and card together, without a line.
+
 ### Crumb the baker
 
 Rules only (#92, `docs/sandbox/ticket-crumb.md`). Give the Host the whole `SavedWorld`. Its `Residents` keep the last completed step. The rooms alone keep the home and date. `WorldSession` collects `WorldHost.ResidentChanged` requests and saves them together on the first step when all fights have ended and the Saver is free.
@@ -257,6 +264,10 @@ Rules only (#99, `docs/sandbox/ticket-peg.md`, slice 1). Use the same listener, 
 `WorldGuest.Quests` arrives after the players' lives. Count down the warm seconds locally. Only `QuestDone` carries a player's reward and who finished the Quest. The marked Spot is the door Peg came in by and is saved with the World.
 
 The first part of slice 4 adds `Bun` and `ColdBun` to the Rules. Crumb does not give one out yet. Both go to the quick bar first. Use `Item.IsBun` for `refuse.bun_chest` when either end of an exchange would put one in a chest. Crumb refuses both with `NoSale.Quest`. Keep the full bag in messages. Only disk copies omit the bun, including visits and loose things on mice. Entering clears an old bun after choosing the bag and before settling what is owed. Leaving clears it from the bag and the player's mice.
+
+### The Night of Lost Things
+
+Rules only (#98, `docs/sandbox/ticket-night-of-lost-things.md`, slices 1 and 2). `WorldGuest.Night` holds the phase, the plot, the goal and the live twins, `NightNoticed` the lines that are said once. Twins come ten times a second while you are within 100 Blocks, so draw between two places. Both of a pair have the same `Stitch` (0 to 4). `CrossAt` is a time on the Host's clock, 0 while it stands still. A Glove that touches you sets `IsGloveSlowed`: multiply the walking speed by `MoveSpeedScale`. `ClearNightPair` is for slice 3 and the tests.
 
 ### Light in the World
 

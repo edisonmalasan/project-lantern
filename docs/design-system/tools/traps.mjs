@@ -98,6 +98,8 @@ async function check() {
     const own = LIST.find(v => v[0] === q.name)[3], line = q.name.includes('-line-'), n = colours(c), wrong = edge && !line || !own && n.least < 8; if (wrong) bad++; say(wrong ? 'BAD' : 'ok ', q.name.padEnd(22), `${q.width} x ${q.height}`.padEnd(10), own ? 'shines by itself' : `nearest to a danger ${n.least.toFixed(1)} (${n.of})`, edge ? `${edge} pixels at the rim${line ? ', as it must' : ''}` : '');
   }
   if (bad) process.exitCode = 1; say(bad ? bad + ' wrong' : 'all ok');
+  const { checkStep3 } = await import('./traps-step3.mjs');
+  checkStep3();
 }
 /** How the organ looks t seconds after somebody set it off: which picture, how far the key has turned, whether it is hot, which pins are in the air and how far from the muzzle. */
 export function moment(t) {
