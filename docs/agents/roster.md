@@ -5,23 +5,23 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 ## Standing rules
 
 1. **At most six roles active at once** (Producer and GitHub waits counted); nobody new starts below **1 GB free memory** (`head -2 /proc/meminfo`).
-2. **Unity half first (decision 77):** U1, U3 and U4 are merged; `feat/unity-world` (`1907edf7`) joins U1, U3–U8 (pre-fix U2), U9, U10 and S1–S5 (not U4b `78067842` or U2 fix `e0354af0`). The shell stays off `next-playtest` until Unity compiles it.
+2. **Unity half first (decision 77):** U1, U3 and U4 are merged; `feat/unity-world` (`583fb2b9`) joins U1–U10, U4b (`78067842`), U2 fix (`e0354af0`), S1–S5 and `next-playtest` through `3b711ef4` (full `rules` `52195370995` running). The shell stays off `next-playtest` until Unity compiles it.
 3. **No Unity, no `dotnet` on this PC** (tests on GitHub with `-f only`); **never `git fetch --depth`**; **no subagents**; docs/pictures carry `[skip ci]`.
 4. **Accounts (2026-12-28, 08:26, read from `t3_thread_list`):** Producer moved to `claudeAgent_2` (shared with Writer); `claudeAgent` (Sound Composer) is out until `2026-12-30, 03:00`; `antigravity_4` (QA Tester, Marketing) is switched off for this project (user decides, `goal.md` rule 7); `codex`, `codex_2`, `codex_3` all answer; `antigravity` until `2027-01-02`; `antigravity_2` until `2026-12-31, 03:00`.
 5. **Merged today (`a82f3b4f`):** U3 `feat/world-session`, U4 `feat/chunk-looks`, Hill Ram parts/moves, Crowcoat, Dandelion Owlet, `art/audition-bag-icons` (52 sheets), `docs/first-world-shell-ui` (16 code diffs), `docs/state-1555`, `docs/map-redesign-review`, `docs/words-step-2-3`.
 
 ## All roles — one line each (2026-12-28, 08:26, Asia/Manila)
 
-Five slots active right now (4 once the Assistant Producer ends this turn). States and accounts come from `t3_thread_list` and 08:26–08:28 updates.
+Six slots active right now (5 once the Assistant Producer ends this turn). States and accounts come from `t3_thread_list` and 08:26–08:33 updates.
 
 | Role | Account (model) | State (since) | Working on / next real unblocked work | Waits for / reviewed by |
 |---|---|---|---|---|
-| **Producer** | `claudeAgent_2` (`claude-opus-5-6`) | Working (`running`) | Counts (U5/U7/U6 running; U2, U8, U10, U4b next), merges, routing | Counts & `52194102365` |
-| **Lead Programmer** | `codex_2` (`gpt-6.3-astra`) | Working (started 08:26) | Reviewing U2 test fix `e0354af0`; joining U4b (`feat/plain-looks`) into `feat/unity-world` | U4b review; Unity compile |
-| **Gameplay Programmer** | `codex_3` (`gpt-6.3-astra`) | Working (`running`) | Finished `e0354af0`; starting S5 `#41` `feat/world-cues` (`Messages 55`, Host `150 WorldCue`) | Lead/Item review |
-| **UI/UX Designer** | `codex` (`gpt-6.3-astra`) | Working (`running`) | Finished `docs/first-world-shell-ui` (`a640d432`); next: 2 map mends from `docs/map-redesign-review` | Lead, Writer (`†` keys), Game Designer |
-| **Assistant Producer** | `antigravity_3` (`gemini-4-neon`) | Ending now (`08:28`) | `docs/state-1228` (status pages + 3 broken links + `WorldCue 150`) | Producer |
-| **Item Programmer** | `codex` (`gpt-6.3-astra`) | Free (`12-26 16:09`) | **[Rank 1 — Brief 1: independent review of U4b `feat/plain-looks` (`78067842`)](briefs.md#1-item-programmer-independent-review-of-u4b-featplain-looks-78067842)**; then `#92` `2G-5` or `3f.1` | Free slot; Producer |
+| **Producer** | `claudeAgent_2` (`claude-opus-5-6`) | Working (`running`) | Counts (U5/U7/U6 running; U2, U8, U10, U4b next), `52195003277` & `52195370995`, merges, routing | Counts & `rules` runs |
+| **Lead Programmer** | `codex_2` (`gpt-6.3-astra`) | Working (started 08:26) | Joined U4b, U2 fix `e0354af0` & `3b711ef4` into `feat/unity-world` (`583fb2b9`) | `52195370995`; `feat/shell-fixes` & `feat/world-cues` |
+| **Gameplay Programmer** | `codex_3` (`gpt-6.3-astra`) | Working (`running`) | S5 `#41` `feat/world-cues` (`Messages 55`, Host `150 WorldCue`) | Lead / Item review |
+| **Item Programmer** | `codex` (`gpt-6.3-astra`) | Working (started 08:32) | `feat/shell-fixes` (`21eab330`, 13 pre-evening rows from `first-world-shell-ui.md`); next: [Brief 1: review U4b `feat/plain-looks`](briefs.md#1-item-programmer-independent-review-of-u4b-featplain-looks-78067842) | Lead review |
+| **UI/UX Designer** | `codex` (`gpt-6.3-astra`) | Working (`running`) | Finished `docs/first-world-shell-ui` (`a82f3b4f`, merged); working on 2 map mends from `docs/map-redesign-review` | Game Designer & Level Designer |
+| **Assistant Producer** | `antigravity_3` (`gemini-4-neon`) | Ending now (`08:33`) | `docs/state-1228` (status pages + 3 broken links + `WorldCue 150`) | Producer |
 | **Art Director** | `antigravity_3` (`gemini-4-neon`) | Free (`12-26 16:24`) | **[Rank 2 — Brief 2: review `art/audition-bag-icons` (`3a130850`) + Field stone in moss](briefs.md#2-art-director-review-audition-icons-and-paint-field-stone-in-moss)** | Free slot; Producer |
 | **Game Designer** | `antigravity_3` (`gemini-4-neon`) | Free (`08:23`) | **[Rank 3 — Brief 3: rule review of merged `docs/words-step-2-3`](briefs.md#3-game-designer-rule-review-of-merged-docswords-step-2-3)** | Free slot; Producer & Writer |
 | **Artist and Animator** | `codex_2` (`gpt-6.3-astra`) | Free (`08:28`) | Finished `art/audition-bag-icons` (`3a130850`); next: pack Crowcoat & Dandelion Owlet into Meadow pass 2 (`first-world.json`, like `art/hill-ram-parts`) | Free slot; Art Director & Lead |
@@ -40,7 +40,8 @@ Five slots active right now (4 once the Assistant Producer ends this turn). Stat
 
 | Branch / commit | Author | Independent reviewer(s) who can check it now |
 |---|---|---|
-| `feat/grid-mover` (`e0354af0`, U2 test fix) | Gameplay Programmer | **Lead Programmer** (in work now); alternate: **Item Programmer** |
+| `feat/shell-fixes` (`21eab330`, in work) | Item Programmer | **Lead Programmer** or **Gameplay Programmer** (UI check: **UI/UX Designer**) |
+| `feat/world-cues` (in work) | Gameplay Programmer | **Lead Programmer** or **Item Programmer** |
 | `feat/plain-looks` (`78067842`, U4b) | Gameplay Programmer | **Item Programmer** (free on `codex`, Rank 1); alternate: **Lead Programmer** |
 | `docs/words-step-2-3` (`6b6ae03c`, merged `6819935c`) | Writer Designer | **Game Designer** (free on `antigravity_3`, Rank 3); alternate for clarity/tone: **Game Director** |
 | `art/audition-bag-icons` (`3b711ef4`, merged) | Artist and Animator | **Art Director** (visual check, Rank 2); JSON/list: **Lead Programmer** |
@@ -53,7 +54,7 @@ Full briefs for ranks 1–4 are in [briefs.md](briefs.md).
 
 | Rank | Role | Unblocked job & ending file | Who needs it & when | Why not busywork | Time |
 |---|---|---|---|---|---|
-| **1** | **Item Programmer** (free `12-26 16:09`) | Independent code review of U4b `feat/plain-looks` (`78067842`) → verdict to Producer & Gameplay | Producer (count queue) & Lead (joining U4b into `feat/unity-world`) **now** | QA Tester is blocked by `antigravity_4`; unblocks U4b's 31-mistake count and shell join today | 15 min |
+| **1** | **Item Programmer** (on `feat/shell-fixes`; next) | Independent code review of U4b `feat/plain-looks` (`78067842`) → verdict to Producer & Gameplay | Producer (count queue) & Lead **next** (or Lead if free first) | QA Tester is blocked by `antigravity_4`; unblocks U4b's 31-mistake count | 15 min |
 | **2** | **Art Director** (free `12-26 16:24`) | Review `art/audition-bag-icons` (`3a130850`) + paint & cut Field stone in moss (`docs/design-system/painted-meadow.md` §2) | Artist's 14 icons (ready now) & pass-2 Meadow ground (under every foot from minute 0) | Unblocks merging 14 bag icons and upgrades Meadow ground; `codex` painting works | 25 min |
 | **3** | **Game Designer** (free `08:23`) | Independent rule review of merged `docs/words-step-2-3` (`docs/sandbox/words-step-2.md`, `words-step-3.md`) → short verdict | Writer, UI/UX (updating draft pictures), Producer | Writer's brief requires Game Designer review; catches rule/key drift before UI/UX redraws PNGs | 15 min |
 | **4** | **Marketing** (*blocked by `antigravity_4`*) | Search three new trap names (*Pin organ*, *Hour weight*, *Popper mine*) → `docs/research/names-step-3.md` | Writer & Producer before Step-3 code/UI locks names | Real public name check; ready the moment user restores or switches account | 10 min |

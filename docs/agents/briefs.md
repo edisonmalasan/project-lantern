@@ -4,13 +4,13 @@ Kept by the **Assistant Producer** with [roster.md](roster.md). Finished/merged 
 
 ## 1. Item Programmer: independent review of U4b `feat/plain-looks` (`78067842`)
 
-- **Priority:** Rank 1 — unblocked now (`codex`), unblocks U4b's 31-mistake count and merge into `feat/unity-world` while QA Tester (`antigravity_4`) is off (~15 min).
+- **Priority:** Rank 1 — next for Item Programmer after `feat/shell-fixes` (or Lead Programmer if free first); unblocks U4b's 31-mistake count while QA Tester (`antigravity_4`) is off (~15 min).
 - **Branch to review:** `origin/feat/plain-looks` at `78067842` (written by Gameplay Programmer; full `rules` run `51917220896` green). Do not push code edits unless asked; report verdict only.
 - **Sources:** `git diff origin/next-playtest...origin/feat/plain-looks`, [plain-blocks.md](../design-system/plain-blocks.md) (on `feat/plain-looks` / `art/plain-blocks-2`), [turf.md](../design-system/turf.md), [unity-side.md](../sandbox/unity-side.md) (U4), `tools/rules/breaks/` (the 31 new planted mistakes).
 - **Check:**
   1. Spec & code parity: open doors (`openShapes`), bare-soil pale line (`bareTop`/`bareTopStyle`), slopes & half Blocks (`Half`, `RisesRight`, `RisesLeft`, `CeilingRisesRight`, `CeilingRisesLeft`), covered faces, and `Resources/PlainBlocks.json` parity test.
   2. Edge cases & test strength: check the 31 new planted mistakes fit cleanly, no weakened assertions, no stray `UnityEngine` references in `Lantern.Rules`, and clean `ChunkPainter` / `PlainLook` separation.
-  3. Merge safety: confirm whether any `ChunkPainter` / `PlainLook` contract change affects S3 (`WorldView`/`ChunkMesh`) on `feat/unity-world` (`1907edf7`).
+  3. Merge safety: confirm whether any `ChunkPainter` / `PlainLook` contract change affects S3 (`WorldView`/`ChunkMesh`) on `feat/unity-world` (`583fb2b9`).
 - **Numbers:** no Item, message or version numbers touched.
 - **Do not do:** do not edit `feat/plain-looks`, do not run Unity or `dotnet`, do not start GitHub counts.
 - **Report to:** Producer, Gameplay Programmer, Lead Programmer (PASS or exact file:line findings), then take [Brief b](#b-extra-worker-3f1-orchard-spreading-rules-round-one) or [Brief e](#e-extra-worker-crumbs-room-92-2g-5-return) if Producer sends it.
