@@ -28,8 +28,8 @@ Every paused role is listed below with its exact branch, head commit, and unfini
 
 ### Artist and Animator
 
-- **In work:** `art/lost-things`: the five lost things, their stitch marks, the cross boot and umbrella ([plan](../design-system/painted-step-2-npcs.md), #98). Then the Lost Postman (#96) and Peg (#99) from the same plan.
-- **After those:** things that stand in the World without a picture of their own: boat, apple tree, dinner bell, practice dummy, lamp post, empty plot, signpost, memory lamp. The traps of step 3 are drawn and passed.
+- **Done and merged:** the lost things (#98), the Lost Postman (#96), Peg (#99), and all that stood in the World without a picture ([world-things.md](../design-system/world-things.md)).
+- **In work (a helper):** `art/weapons-in-use`: how the new weapons and the two costumes look while used. The traps of step 3 are drawn and passed.
 
 ### Paused — UI/UX Designer
 
