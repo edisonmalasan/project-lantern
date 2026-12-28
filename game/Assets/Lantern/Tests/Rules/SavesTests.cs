@@ -1297,6 +1297,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NobodyPrizeAnOlderCharacterAndWorldCanSaveTheNewItems()
+        {
+            var disk = new PretendDisk(new Dictionary<string, byte[]>
+            {
+                [Main] = Convert.FromBase64String(FirstCharacter),
+                [Id.ToString("N") + ".world"] = Convert.FromBase64String(FirstWorld)
+            });
+            var saves = new Saves(disk);
+            SavedCharacter character = saves.OpenCharacter(Id).It;
+            SavedWorld world = saves.OpenWorld(Id).It;
+            character.Bag.Add(new Stack(ItemKind.Latchkey, 1));
+            world.Loose.Add(new Stack(ItemKind.HouseNail, 12), new Spot(3, 4));
+            saves.Save(character, Evening.AddDays(1));
+            saves.Save(world, Evening.AddDays(1));
+            var again = new Saves(new PretendDisk(disk.Files));
+            Assert.AreEqual(1, again.OpenCharacter(Id).It.Bag.CountOf(ItemKind.Latchkey));
+            LooseItems loose = again.OpenWorld(Id).It.Loose;
+            Assert.IsTrue(loose.Ids.Any(id => loose[id].Kind == ItemKind.HouseNail && loose[id].Count == 12));
+        }
+
+        [Test]
         public void FilesOfTheFirstVersionStillOpen()
         {
             var disk = new PretendDisk(new Dictionary<string, byte[]>

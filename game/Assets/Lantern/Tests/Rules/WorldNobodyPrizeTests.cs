@@ -54,6 +54,41 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Felt, 1) }, wick.Character.Owed.Things);
         }
 
+        [Test]
+        public void NobodyPrizeOnlyTheKeyIsOwedAndJoiningThePendingWinIsSilent()
+        {
+            OpenTheCrookedHouse(false);
+            Pc reed = Comes(1, 10, FullBag(0, new Stack(Nail, 1)));
+            int notices = 0;
+            reed.Guest.HomePrizeOwed += () => notices++;
+            SavedWorld pending = null;
+            host.HouseChanged += () =>
+            {
+                if (Home.PartHealth != 1)
+                    return;
+                Assert.AreEqual(13, HostsBag(reed).CountOf(Nail));
+                CollectionAssert.AreEqual(new[] { new Stack(KeyOfHome, 1) }, host.WhoIs(1).Owed.Things);
+                pending = Reopened(harbour);
+            };
+            WinByFurnishing();
+            Assert.AreEqual(1, notices);
+            Use(pending);
+            WorldGuest own = host.JoinHere(2, With(), InHouse(1.5f));
+            Pc late = Connect(3, house.Whole.X + 10, FullBag(0));
+            Stand(late, 10);
+            late.Guest.HomePrizeOwed += () => notices++;
+            late.Guest.Join();
+            Fight(1);
+            Assert.AreEqual(1, late.Guest.Bosses[NobodyHome.Number].PartHealth);
+            host.See(2, InHouse(5));
+            Fight(1);
+            Assert.AreEqual(0, Home.PartHealth);
+            Assert.IsFalse(host.WhoIs(2).Has(Nail));
+            Assert.IsFalse(host.WhoIs(3).Has(KeyOfHome));
+            Assert.IsTrue(late.Character.Owed.IsNothing);
+            Assert.AreEqual(1, notices);
+        }
+
         private void WinByFurnishing()
         {
             Furniture(ItemKind.Lamp, 8);
@@ -70,6 +105,7 @@ namespace Lantern.Tests.Rules
             OpenTheCrookedHouse(false);
             host.Rolls = new Rolls(n => 0);
             Pc reed = Comes(1, 10, Armed()), wick = Comes(2, 12);
+            Pc outside = Comes(3, -5);
             host.GivePrize(Hush.Prize, new[] { 1 }, Any);
             Play(0.4);
             ItemKind[] before = reed.Character.Gifts.Cards.ToArray();
@@ -91,7 +127,9 @@ namespace Lantern.Tests.Rules
             }
             CollectionAssert.AreEqual(before, reed.Character.Gifts.Cards);
             Assert.IsEmpty(wick.Character.Gifts.Cards);
-            Pc late = Comes(3, 7);
+            Assert.AreEqual(0, outside.Character.Bag.CountOf(Nail));
+            Assert.AreEqual(0, outside.Character.Bag.CountOf(KeyOfHome));
+            Pc late = Comes(4, 7);
             Assert.AreEqual(0, late.Character.Bag.CountOf(Nail));
             Assert.AreEqual(0, late.Character.Bag.CountOf(KeyOfHome));
         }

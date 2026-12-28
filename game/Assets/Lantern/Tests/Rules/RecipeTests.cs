@@ -122,7 +122,7 @@ namespace Lantern.Tests.Rules
         {
             CollectionAssert.AreEquivalent(
                 new[] { "Lamp", "Workbench", "Chest", "Door", "Table", "Chair", "Bed", "Practice dummy", "Forge 2", "Hook",
-                    "Lamp post", "Paper lantern", "Pearl lamp", "Popper", "Dinner bell", "Boat", "Apple tree", "Forge 3" },
+                    "Lamp post", "Paper lantern", "Pearl lamp", "Popper", "Dinner bell", "Boat", "Apple tree", "Forge 3" }.Concat(House),
                 Items().Where(item => item.PlacesObject).Select(item => item.Name));
             foreach (Item item in Items())
             {

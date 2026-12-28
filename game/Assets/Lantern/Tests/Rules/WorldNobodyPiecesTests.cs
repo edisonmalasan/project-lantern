@@ -78,7 +78,10 @@ namespace Lantern.Tests.Rules
             Use(Reopened(harbour));
             reed = Comes(1, 4);
             CheckWonRoom();
+            Assert.IsTrue(harbour.Lamps.Touch(reed.Character.Id, truth, objects[At(4, 0)]));
+            Assert.IsTrue(harbour.Lamps.Touch(reed.Character.Id, truth, objects[At(8, 0)]));
             Assert.AreEqual(17, objects[At(14, 0)].Chest[2].Count);
+            Assert.AreEqual(17, reed.Guest.Objects[At(14, 0)].Chest[2].Count);
             objects[At(14, 0)].Chest.Put(2, default);
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.UseDoor(At(1, 0), true, reed.Body)));
             for (int i = 0; i < pieces.Length; i++)
