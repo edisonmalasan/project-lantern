@@ -40,7 +40,7 @@ namespace Lantern.Rules
             if (luck == null)
                 throw new ArgumentNullException(nameof(luck));
             MobState it = MobsThere[mob];
-            if (it.Kind == MobKind.FourHump)
+            if (it.Kind == MobKind.FourHump || Calms(mob, takingPart, byHelper))
                 return;
             if (it.Kind == MobKind.LooseEnd && it.Act != MobAct.WoundPot && WindUp(mob, it))
                 return;
@@ -86,9 +86,14 @@ namespace Lantern.Rules
             TellCharacter(guest);
         }
 
-        /// <summary>It was off every screen for too long. What it had stolen goes back.</summary>
+        /// <summary>
+        /// It was off every screen for too long. What it had stolen goes back. A cross lost thing stays until the morning,
+        /// also with nobody there.
+        /// </summary>
         public void MobTakenAway(int mob)
         {
+            if (IsCrossTwin(mob))
+                return;
             GiveBack(mob);
             Remove(mob, MobEnd.TakenAway);
         }
@@ -182,6 +187,7 @@ namespace Lantern.Rules
             if (tracks.Remove(mob, out TrackPack pack))
                 pack.Gone(mob, clock);
             ShadeGone(mob);
+            CrossGone(mob);
             mobPulledAt.Remove(mob);
             spunAt.Remove(mob);
             oaks.Remove(mob);

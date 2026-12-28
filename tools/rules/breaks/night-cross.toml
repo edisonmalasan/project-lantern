@@ -1,0 +1,195 @@
+# Mistakes in what turns cross in the Night, how it attacks and how it calms (#98, slice 2R-4).
+# The first eight are those the ticket names.
+
+[[break]]
+name = "a Glove turns cross"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''                double timerLeft = canCross ? CrossSeconds : 0;'''
+new = '''                canCross |= kind == LostThingKind.Glove;
+                double timerLeft = canCross ? CrossSeconds : 0;'''
+
+[[break]]
+name = "it warns as soon as it is cross"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = 'clock < fight.QuietUntil - CrossRounding || '
+new = ''
+
+[[break]]
+name = "a fourth attacks the same player"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = ' || !turns.TryTake(mob, target))'
+new = ' || !turns.TryTake(mob, 1000 + mob))'
+
+[[break]]
+name = "a cross one calms down when all have left"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''                if (!CanCross(twin.Kind) || twin.Mood == TwinMood.Cross)
+                    continue;'''
+new = '''                if (!anyNear && twin.Mood == TwinMood.Cross)
+                    twin.Mood = TwinMood.Calm;
+                if (!CanCross(twin.Kind) || twin.Mood == TwinMood.Cross)
+                    continue;'''
+
+[[break]]
+name = "beating one takes the pair away"
+file = "game/Assets/Lantern/Rules/WorldNight.Cross.cs"
+old = '''            RefreshTwinViews();
+            return isFirst;'''
+new = '''            twins.RemoveAll(one => one.PairId == it.PairId);
+            RefreshTwinViews();
+            return isFirst;'''
+
+[[break]]
+name = "whoever turns cross again has a chance again"
+file = "game/Assets/Lantern/Rules/WorldNight.Cross.cs"
+old = '            it.LastMovedBy = null;'
+new = '''            it.LastMovedBy = null;
+            it.ChanceSpent = false;'''
+
+[[break]]
+name = "the blow that calms it shoves it too"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'is TwinState it && it.Mood == TwinMood.Calm ? new Body'
+new = 'is TwinState it && it.Mood != TwinMood.Cross ? new Body'
+
+[[break]]
+name = "cross ones count among the Mobs near a player"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = 'if (IsCrossTwin(id))'
+new = 'if (false)'
+
+[[break]]
+name = "the line about the first is said each time"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = 'CrossSeen && !wasCrossSeen ? new'
+new = 'twins.Exists(one => one.Mood == TwinMood.Cross && one.MobId == 0) || CrossSeen && !wasCrossSeen ? new'
+
+[[break]]
+name = "the line about the first is never said"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = 'CrossSeen && !wasCrossSeen ? new'
+new = 'false ? new'
+
+[[break]]
+name = "a caught lace does nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '                    Trips(end.Id);'
+new = ''
+
+[[break]]
+name = "a tripped one keeps its turn"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''            fight.Release(mob);
+            MobsThere.Set(mob, MobsThere[mob].Doing(MobAct.Rests, clock));'''
+new = '''            MobsThere.Set(mob, MobsThere[mob].Doing(MobAct.Rests, clock));'''
+
+[[break]]
+name = "the boot kicks behind itself"
+file = "game/Assets/Lantern/Rules/CrossTwins.cs"
+old = 'boot.X + (right ? KickFar : -KickFar) / 2'
+new = 'boot.X + (right ? -KickFar : KickFar) / 2'
+
+[[break]]
+name = "no wall stops whoever was kicked"
+file = "game/Assets/Lantern/Rules/CrossTwins.cs"
+old = 'while (gone < Pushes && FreeAir.HasRoom(world, new Body(player.X + way * (gone + Piece), player.Y, player.Width, player.Height)))'
+new = 'while (gone < Pushes)'
+
+[[break]]
+name = "it hunts whoever stands beside the plot"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = '''guest.Seen is Body seen
+            && stallPlot.Value.Contains(new Spot((int)Math.Floor(seen.X), (int)Math.Floor(seen.Y))) ? seen'''
+new = 'guest.Seen is Body seen ? seen'
+
+[[break]]
+name = "it is carried off the plot"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = 'return (Math.Max(WorldNight.LeftOf(plot), Math.Min(WorldNight.RightOf(plot), x)),'
+new = 'return (x,'
+
+[[break]]
+name = "the umbrella dives at where they were when it began to warn"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = 'CrossUmbrella.End(it.Room, there, it.Line.AttackFar, plot)'
+new = 'CrossUmbrella.End(it.Room, new Body(it.AimX, it.AimY, there.Width, there.Height), it.Line.AttackFar, plot)'
+
+[[break]]
+name = "the umbrella dives past the edge"
+file = "game/Assets/Lantern/Rules/CrossTwins.cs"
+old = 'Until(from.X, across, WorldNight.LeftOf(plot), WorldNight.RightOf(plot))'
+new = 'double.PositiveInfinity'
+
+[[break]]
+name = "a calmed umbrella stays on the floor"
+file = "game/Assets/Lantern/Rules/WorldNight.Cross.cs"
+old = '''            if (it.Kind == LostThingKind.Umbrella)
+                it.Y = plot.Y + UmbrellaYOffset;'''
+new = ''
+
+[[break]]
+name = "after its rest it is cross again at once"
+file = "game/Assets/Lantern/Rules/WorldNight.Cross.cs"
+old = '            it.TimerLeft = CrossSeconds;'
+new = '            it.TimerLeft = 0.01;'
+
+[[break]]
+name = "a beaten umbrella gives a boot"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = 'if (isFirst && gives && it.Kind == MobKind.CrossBoot && players.Count > 0)'
+new = 'if (isFirst && gives && players.Count > 0)'
+
+[[break]]
+name = "a cross one finds its mate"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'if (one.Mood == TwinMood.Cross || mate.Mood == TwinMood.Cross)'
+new = 'if (false)'
+
+[[break]]
+name = "the file forgets who was beaten"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '{ Mood = mood, ChanceSpent = spent }'
+new = '{ Mood = mood }'
+
+[[break]]
+name = "the file calms them all"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '{ Mood = mood, ChanceSpent = spent }'
+new = '{ ChanceSpent = spent }'
+
+[[break]]
+name = "an opened World says the first line again"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''            CrossSeen = crossSeen;
+            openedAt = null;'''
+new = '            openedAt = null;'
+
+[[break]]
+name = "whoever joins hears nothing of a cross one's Mob"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '                Mood, MobId, CalmedUntil);'
+new = '                Mood, 0, CalmedUntil);'
+
+[[break]]
+name = "the game may take a cross one away"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'if (IsCrossTwin(mob))'
+new = 'if (false)'
+
+[[break]]
+name = "a rare night has the odds of any other"
+file = "game/Assets/Lantern/Rules/Odds.cs"
+old = 'return rareNight ? new Odds(2, b, b) : new Odds(1, b, 2 * b);'
+new = 'return new Odds(1, b, 2 * b);'
+
+[[break]]
+name = "a Helper wins the boot for whoever left the game on"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = 'bool gives = !LeavesCoinsOnly(it, byHelper);'
+new = 'bool gives = true;'
+
+[[break]]
+name = "a thread does not slow the boot"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = 'elapsed, HoldersOf(ThreadEnd.OnMob(mob)).Count > 0);'
+new = 'elapsed);'

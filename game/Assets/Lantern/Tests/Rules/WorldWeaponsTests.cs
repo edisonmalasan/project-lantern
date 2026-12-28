@@ -1505,7 +1505,7 @@ namespace Lantern.Tests.Rules
             Bad(28, 9, (byte)(CellSide.Slope + 1));
             Bad(31, 4, never);
             // On nothing, and on what has no name: they have no part, the byte after the number of a Mob.
-            foreach (byte on in new byte[] { 0, (byte)(HitOn.Roller + 1) })
+            foreach (byte on in new byte[] { 0, (byte)(HitOn.LostThing + 1) })
                 host.Hear(1, good[26].Take(32).Append(on).Concat(good[26].Skip(33).Take(4)).Concat(good[26].Skip(38)).ToArray());
             // A list whose length is right and whose count is not.
             host.Hear(1, good[26].Take(15).Append((byte)0).ToArray());
@@ -1581,7 +1581,7 @@ namespace Lantern.Tests.Rules
                 reed.Guest.Hear(message);
             }
             // Nothing opened, and what has no name: they have no part, the byte after the number of a Mob. All else is as it should be.
-            foreach (byte on in new byte[] { 0, (byte)(HitOn.Roller + 1) })
+            foreach (byte on in new byte[] { 0, (byte)(HitOn.LostThing + 1) })
                 reed.Guest.Hear(new byte[] { 101, on }.Concat(all[101].Skip(2).Take(4)).Concat(all[101].Skip(7)).ToArray());
             Assert.AreEqual(0, events);
             AssertTheSameStands(reed);

@@ -664,7 +664,7 @@ new = ''
 [[break]]
 name = "a hit is on what has no name"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'ReadUpTo(reader, (int)HitOn.Roller)'
+old = 'ReadUpTo(reader, (int)HitOn.LostThing)'
 new = 'reader.ReadByte()'
 
 [[break]]
@@ -793,8 +793,8 @@ new = '                stones'
 [[break]]
 name = "a Doorknocker opens a snare"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = ', hit.Target.On != HitOn.Snare)'
-new = ')'
+old = 'hit.Target.On != HitOn.Snare && '
+new = ''
 
 [[break]]
 name = "late news plays a tune that is over"

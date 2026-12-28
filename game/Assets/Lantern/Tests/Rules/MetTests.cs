@@ -292,6 +292,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { MobKind.Trundler }, opened.Met.Mobs);
             CollectionAssert.AreEqual(new[] { Hush.Number }, opened.Met.Bosses);
             Assert.IsFalse(opened.Met.HasBoss(60_000));
+            Assert.IsFalse(opened.Met.Has((MobKind)200));
             saves.Save(opened, Evening);
             saves.Close(opened);
 

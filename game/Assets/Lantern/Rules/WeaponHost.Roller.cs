@@ -39,7 +39,7 @@ namespace Lantern.Rules
             // One that rolls nowhere hurts nobody.
             if (ball.Speed == 0 || !(RollGap(ball, target, time - Look, time + Ahead) <= Beyond))
                 return new HitAnswer(HitRefusal.TooFar);
-            int light = run.Struck.Count == 0 ? 1 : 0;
+            int light = run.Struck.All(HitTarget.IsNoEnemy) ? 1 : 0;
             run.Struck.Add(enemy);
             return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, ball.DamageAt(time), now), light);
         }

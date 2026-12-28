@@ -1,10 +1,9 @@
 // Proofs read back the packed PNG and its pivots, including for the sideways mounts.
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import Mask from '../art/mask-art.js';
-import { Picture, chain, lay, move, sized, smooth, turned, lab } from './painted.mjs';
+import { Picture, chain, lay, move, sized, turned, lab } from './painted.mjs';
 import { readPng, toLinear } from './sheet.mjs';
-import { coolWarm, dangers } from './painted-light.mjs';
+import { dangers } from './painted-light.mjs';
 import { drawn, real } from './drawn.mjs';
 import { stamp, spirit, save } from './side-ground-view.mjs';
 import { spring, weight, steam, mine } from './trap-moves.mjs';
@@ -64,7 +63,7 @@ const scenes={
   }
 };
 
-function background(w,h,floor,night,lamps,pits=[]) {
+export function background(w,h,floor,night,lamps,pits=[]) {
   const page=new Picture(w,h);
   const top=real(night?'#111d34':'#588099'), bottom=real(night?'#364255':'#c4d3cc');
   const rock=real(night?'#192434':'#303e48'), lip=real(night?'#596170':'#8b9b9b');
@@ -103,24 +102,6 @@ function ring(page,x,y,radius) {
       const n=(j*page.w+i)*4;
       for (let z=0;z<3;z++) page.p[n+z]+=(c[z]-page.p[n+z])*k;
     }
-  }
-}
-
-// Local proof adjustment only. Keep the shared player's flame, mask and bright highlights.
-function wick(page,x,y,glow) {
-  const opts={who:'wick',pose:'idle',x:130,y:212,scale:.8*B/100,time:.3,glow};
-  for (const only of ['flame','body','mask']) {
-    const q=drawn(Mask.spirit({...opts,only}),260,260);
-    if (only==='body') {
-      const original=q.p.slice();
-      coolWarm(q,.4);
-      for (let i=0;i<q.p.length;i+=4) if (q.p[i+3]) {
-        const red=original[i]/original[i+3];
-        const mid=smooth(.18,.42,red)*(1-smooth(.7,.96,red));
-        for (let c=i;c<i+3;c++) q.p[c]=original[c]+mid*(q.p[c]-original[c]);
-      }
-    }
-    lay(page,q,move(x-130,y-212));
   }
 }
 
@@ -183,7 +164,7 @@ function proof(name,scene,parts,worldLight) {
       if (label) caption(left,label);
     }
     scene.show({pose,wall,page,floor,caption});
-    wick(page,players[0]*B,floor,night ? .3 : .075);
+    spirit(page,'wick',players[0]*B,floor,'idle',night ? .3 : .075);
     spirit(page,'reed',players[1]*B,floor,'idle',night ? .3 : .075);
     if (row===2) for (let i=0;i<page.p.length;i+=4) {
       const l=(page.p[i]*.2126+page.p[i+1]*.7152+page.p[i+2]*.0722)/3;

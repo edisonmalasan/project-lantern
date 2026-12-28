@@ -92,7 +92,7 @@ namespace Lantern.Rules
                     || !(Gap(target, there[0].X, there[0].Y) <= BellPull.StrikeRound + Beyond))
                     return new HitAnswer(HitRefusal.TooFar);
             }
-            int light = made.Struck.Count == 0 && !blow.IsBig ? 1 : 0;
+            int light = NoEnemyIn(made.Struck) && !blow.IsBig ? 1 : 0;
             made.Struck.Add((0, enemy));
             return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, find(blow.Weapon).Of(blow).Damage, now), light);
         }
