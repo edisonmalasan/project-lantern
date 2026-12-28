@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
 
@@ -203,6 +206,220 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(59964, Mobs[far].Health);
             Assert.AreEqual(60000, Mobs[past].Health);
             Assert.AreEqual(1, won);
+        }
+
+        // ---- The spring, and what else happens to a Mob
+
+        [Test]
+        public void PondHeadsSpringEndsWhenTheMummyWindsItselfUp()
+        {
+            Pc reed = WithHead(PondHead.Springy);
+            int mob = Mummy(162);
+            objects.Put(new WorldObject(ObjectKind.Pot, OnGround(165)));
+            Hit(reed, SwingPond(reed, Springy), HitTarget.Mob(mob));
+            host.Tick(now += 0.04);
+            Assert.AreEqual((4, true), (Mobs[mob].Health, host.IsSprung(mob)));
+            Assert.Greater(Mobs[mob].Y, Ground + 1.5f);
+            Hit(reed, SwingPond(reed, Springy), HitTarget.Mob(mob));
+            Assert.AreEqual((MobAct.WoundPot, false), (Mobs[mob].Act, host.IsSprung(mob)));
+            Fight(1);
+            Assert.AreEqual((MobAct.WoundPot, 165.5f, Ground + 0.75f), (Mobs[mob].Act, Mobs[mob].X, Mobs[mob].Y));
+        }
+
+        [Test]
+        public void PondHeadsSpringEndsWithAThreadsPull()
+        {
+            Pc reed = WithHead(PondHead.Springy);
+            int mob = Dummy(162);
+            var said = new List<string>();
+            host.MobLetGo += which => said.Add("let go");
+            host.Pulled += (end, by) => said.Add("pulled");
+            Hit(reed, SwingPond(reed, Springy), HitTarget.Mob(mob));
+            host.Tick(now += 0.2);
+            Assert.IsTrue(host.IsSprung(mob));
+            Assert.AreEqual(Refusal.None, reed.Guest.Pull(ThreadEnd.OnMob(mob), reed.Body));
+            CollectionAssert.AreEqual(new[] { "let go", "pulled" }, said, "so that the pull finds it free");
+            Assert.IsFalse(host.IsSprung(mob));
+            // The game moves it from now on, and the Host leaves it there.
+            Mobs.Set(mob, Mobs[mob].At(161, Ground + 3, false));
+            host.Tick(now += 0.1);
+            Assert.AreEqual((161f, Ground + 3f), (Mobs[mob].X, Mobs[mob].Y));
+            Fight(1);
+            Assert.AreEqual(2, said.Count);
+        }
+
+        [Test]
+        public void PondHeadsSpringIsNotPushedByAJarThatRunsIntoIt()
+        {
+            Pc reed = WithHead(PondHead.Springy);
+            Pc wick = Glazier(161, 2);
+            int jar = Dummy(163), friend = Dummy(159);
+            int pushesHere = 0;
+            host.MobPushed += (_, _) => pushesHere++;
+            // Low, so that the jar meets it in the air.
+            for (int x = 158; x <= 160; x++)
+                Set(x, Ground + 2, BlockKind.Stone);
+            Fight(0.5);
+            ThrowsAt(wick, jar);
+            StandsAt(wick, 156, Ground + 0.4f);
+            Assert.AreEqual(Refusal.None, wick.Guest.Hold(ThreadEnd.OnMob(jar), wick.Body));
+            for (double end = now + 3; Mobs[jar].X > 160.6f && now < end;)
+                PlayATick();
+            Assert.AreEqual(0, Lost(friend));
+            Hit(reed, SwingPond(reed, Springy, -1), HitTarget.Mob(friend));
+            Fight(0.25);
+            Assert.AreEqual((36 + UnderGlass.BumpDamage, true), (Lost(friend), host.IsSprung(friend)));
+            Assert.AreEqual((0, 159f), (pushesHere, Mobs[friend].X));
+        }
+
+        [TestCase(MobAct.Warns)]
+        [TestCase(MobAct.Strikes)]
+        public void PondHeadsSpringLeavesAnAttackWhereItIs(MobAct act)
+        {
+            Pc reed = WithHead(PondHead.Springy);
+            int mob = Dummy(162);
+            Mobs.Set(mob, Mobs[mob].Doing(act, now, 160, Ground));
+            Hit(reed, SwingPond(reed, Springy), HitTarget.Mob(mob));
+            Assert.AreEqual((36, act, false), (Lost(mob), Mobs[mob].Act, host.IsSprung(mob)));
+            host.Tick(now += Helper.TimeToApex);
+            Assert.AreEqual(Ground + 0.6f, Mobs[mob].Y);
+        }
+
+        [Test]
+        public void PondHeadsSpringBringsAFloatingMobBackToItsHeight([Values] bool underARoof)
+        {
+            Pc reed = WithHead(PondHead.Springy);
+            int mob = Moth(162);
+            Mobs.Set(mob, Mobs[mob].With(60000));
+            if (underARoof)
+                Set(162, Ground + 4, BlockKind.Stone);
+            int free = 0;
+            host.MobLetGo += _ => free++;
+            Hit(reed, SwingPond(reed, Springy), HitTarget.Mob(mob));
+            host.Tick(now += Helper.TimeToApex);
+            Assert.AreEqual(Ground + (underARoof ? 3.05f : 6.5f), Mobs[mob].Y, 0.002f);
+            host.Tick(now += Helper.TimeToApex + 0.02);
+            Assert.AreEqual((Ground + 1.5f, false, 1), (Mobs[mob].Y, host.IsSprung(mob), free));
+            Fight(1);
+            Assert.AreEqual(Ground + 1.5f, Mobs[mob].Y);
+        }
+
+        // ---- The rolling head
+
+        [Test]
+        public void PondHeadsRoundClanksOnceAtAShutGateAndGoesPastWithoutHarm()
+        {
+            Pc reed = WithHead(PondHead.Round);
+            host.IsCross = _ => false;
+            int gulp = GateGulp(163, facesRight: false), behind = Dummy(165);
+            Fight(0.3);
+            int health = Mobs[gulp].Health;
+            var seen = MobHitsOf(reed);
+            SwingPond(reed, RoundHead);
+            Fight(1);
+            Assert.AreEqual(health, Mobs[gulp].Health);
+            CollectionAssert.AreEqual(new[] { (gulp, true), (behind, false) }, seen.Select(one => (one.Mob, one.Blocked)));
+            // Another roll knocks again.
+            SwingPond(reed, RoundHead);
+            Fight(1);
+            Assert.AreEqual(2, seen.Count(one => one.Blocked));
+        }
+
+        [TestCase(1)]
+        [TestCase(-1)]
+        public void PondHeadsRoundRollsAwayFromAWallAtYourBack(int dir)
+        {
+            Pc reed = WithHead(PondHead.Round);
+            int wall = dir > 0 ? 159 : 161;
+            Set(wall, Ground, BlockKind.Stone);
+            Set(wall, Ground + 1, BlockKind.Stone);
+            StandsAt(reed, dir > 0 ? 160.4f : 160.6f, Ground + 0.4f);
+            int mob = Dummy(160.5f + dir * 5), past = Dummy(160.5f + dir * 8);
+            SwingPond(reed, RoundHead, dir);
+            host.Tick(now += Weapon.PondOnAStick.Hit + 0.25);
+            Assert.AreEqual(160.5f + dir * 2, reed.Guest.PondHeads[1].Body.X, 0.01f);
+            Fight(1);
+            Assert.AreEqual((36, 0), (Lost(mob), Lost(past)));
+        }
+
+        [Test]
+        public void PondHeadsRoundRollsDownFromASlope()
+        {
+            Pc reed = WithHead(PondHead.Round);
+            truth[new Spot(160, Ground)] = new Block(BlockKind.Stone, BlockShape.RisesRight);
+            Set(161, Ground, BlockKind.Stone);
+            // The right foot is on the slope, 0.9 up.
+            StandsAt(reed, 160.5f, Ground + 1.3f);
+            int mob = Dummy(156);
+            SwingPond(reed, RoundHead, -1);
+            Fight(0.5);
+            Assert.AreEqual(Ground + 0.5f, reed.Guest.PondHeads[1].Body.Y, 0.01f);
+            Fight(1);
+            Assert.AreEqual(36, Lost(mob));
+        }
+
+        [TestCase(160.4f, 1)]
+        [TestCase(160.6f, 1)]
+        [TestCase(160.4f, -1)]
+        [TestCase(160.6f, -1)]
+        public void PondHeadsRoundNeverStartsInOrBeyondAWall(float x, int dir)
+        {
+            Pc reed = WithHead(PondHead.Round);
+            // A shaft that the head just fits into.
+            Walls(159, 161, Ground, Ground + 2);
+            StandsAt(reed, x, Ground + 0.4f);
+            int left = Dummy(157.8f), right = Dummy(163.2f);
+            SwingPond(reed, RoundHead, dir);
+            Fight(1, () =>
+            {
+                if (reed.Guest.PondHeads.TryGetValue(1, out var head))
+                    Assert.AreEqual(160.5f, head.Body.X, 0.01f);
+            });
+            Assert.AreEqual((0, 0), (Lost(left), Lost(right)));
+        }
+
+        [Test]
+        public void PondHeadsRoundStaysOnBesideALedgeThatThePlayerDoesNotStandOn()
+        {
+            Pc reed = WithHead(PondHead.Round);
+            for (int x = 161; x < 170; x++)
+                Set(x, Ground, BlockKind.Stone);
+            // In the air. The head is wider and would lie on the edge.
+            StandsAt(reed, 160.55f, Ground + 1.4f);
+            int mob = Dummy(165, up: 1.6f);
+            SwingPond(reed, RoundHead);
+            Fight(0.3);
+            Assert.IsEmpty(reed.Guest.PondHeads);
+            Fight(1);
+            Assert.AreEqual(0, Lost(mob));
+        }
+
+        [TestCase("rise")]
+        [TestCase("wall")]
+        [TestCase("pit")]
+        [TestCase("rubble")]
+        public void PondHeadsRoundIsBackAtOnceWhereItsWayEnds(string why)
+        {
+            Pc reed = WithHead(PondHead.Round);
+            if (why == "rise")
+            {
+                truth[new Spot(163, Ground)] = new Block(BlockKind.Stone, BlockShape.RisesRight);
+                for (int x = 164; x < 168; x++)
+                    Set(x, Ground, BlockKind.Stone);
+            }
+            if (why == "wall")
+                Set(163, Ground, BlockKind.Stone);
+            if (why == "pit")
+                for (int x = 162; x < 165; x++)
+                    Hole(3, x);
+            SwingPond(reed, RoundHead);
+            double start = now + Weapon.PondOnAStick.Hit;
+            host.Tick(now = start + 0.1);
+            Assert.AreEqual(161.3f, reed.Guest.PondHeads[1].Body.X, 0.01f);
+            if (why == "rubble")
+                Set(160, Ground, BlockKind.Rubble); // Into its back: the way on is free.
+            host.Tick(now = start + (why == "rubble" ? 0.15 : 0.4));
+            Assert.IsEmpty(reed.Guest.PondHeads);
         }
     }
 }

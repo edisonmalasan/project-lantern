@@ -49,9 +49,10 @@ namespace Lantern.Tests.Rules
             var refused = new List<int>();
             reed.Guest.WeaponRefused += (_, use, _) => refused.Add(use);
             Toss(reed, 16); // Malformed, ignored before it can reach the weapon.
-            Blow extra = Toss(reed, 14);
-            CollectionAssert.AreEqual(new[] { extra.Use }, refused);
-            Blow valid = Toss(reed, 13);
+            Assert.AreEqual(3, reed.Guest.LitDrops);
+            // One more than there are: the throw counts, without that one.
+            Blow valid = Toss(reed, 14);
+            CollectionAssert.IsEmpty(refused);
             Assert.AreEqual(0, reed.Guest.LitDrops);
             int mob = Dummy(163);
             Hit(reed, valid, HitTarget.Mob(mob), 13);
@@ -98,7 +99,7 @@ namespace Lantern.Tests.Rules
             wick.Guest.WeaponUsed += blow => seen = blow;
             Toss(reed, 11);
             Fight(0.5);
-            Assert.IsNull(seen);
+            Assert.AreEqual(10, seen?.Aims.Count);
         }
 
         [Test]
@@ -154,7 +155,107 @@ namespace Lantern.Tests.Rules
             Fight(2);
             Toss(reed, 11);
             Fight(0.5);
-            Assert.IsNull(seen);
+            Assert.AreEqual(10, seen?.Aims.Count);
+        }
+
+        [Test]
+        public void LitDropsThatAKnockPutOutMeanwhileAreMissingFromTheThrow()
+        {
+            (Pc reed, _) = HangsWithDrops();
+            Pc wick = Joined(2);
+            reed.Guest.LetGo(reed.Body);
+            Fight(0.5);
+            Assert.AreEqual(5, reed.Guest.LitDrops);
+            Blow? seen = null;
+            wick.Guest.WeaponUsed += blow => seen = blow;
+            var refused = new List<int>();
+            reed.Guest.WeaponRefused += (_, use, _) => refused.Add(use);
+            int mob = Dummy(163);
+            Blow thrown = Toss(reed, 15);
+            Assert.IsTrue(host.Hurt(1, 1, HurtFrom.Boss));
+            Hit(reed, thrown, HitTarget.Mob(mob), 9);
+            Hit(reed, thrown, HitTarget.Mob(mob), 10);
+            Fight(0.6);
+            CollectionAssert.IsEmpty(refused);
+            Assert.AreEqual(10, seen?.Aims.Count);
+            Assert.AreEqual(59995, Mobs[mob].Health);
+        }
+
+        [Test]
+        public void LitDropsGoOutOnTheirOwnPcAtTheHit()
+        {
+            (Pc reed, _) = HangsWithDrops();
+            Pc wick = Joined(2);
+            reed.Guest.LetGo(reed.Body);
+            Fight(0.5);
+            HurtBy strike = Strike(reed, Dummy(162));
+            Assert.AreEqual(5, reed.Guest.LitDrops);
+            reed.Guest.BeHit(strike, now, reed.Body);
+            Assert.AreEqual(0, reed.Guest.LitDrops, "before the Host has heard of it");
+            Fight(0.5);
+            Assert.Less(Life(1).Health, Life(1).Most);
+            Assert.AreEqual(0, reed.Guest.LitDrops);
+            Blow? seen = null;
+            wick.Guest.WeaponUsed += blow => seen = blow;
+            Toss(reed, 15);
+            Fight(0.5);
+            Assert.AreEqual(10, seen?.Aims.Count, "nor has the Host any left");
+        }
+
+        [Test]
+        public void LitDropsOnTheirWayDoNotComeBackAfterTheHit()
+        {
+            ARoomToSwingIn();
+            Pc reed = Joined(1, character: Armed(ItemKind.TenDrops));
+            reed.Guest.ReadyDrops(true, reed.Body);
+            HurtBy strike = Strike(reed, Dummy(162));
+            Holds(reed, OnHook);
+            for (double end = now + 3; reed.Guest.LitDrops < 2 && now < end;)
+                PlayATick();
+            Assert.AreEqual(2, reed.Guest.LitDrops);
+            // The third is lit there and on its way here.
+            Play(0.26);
+            Assert.AreEqual(2, reed.Guest.LitDrops);
+            reed.Guest.BeHit(strike, now, reed.Body);
+            for (double end = now + 0.12; now < end;)
+            {
+                PlayATick();
+                Assert.AreEqual(0, reed.Guest.LitDrops);
+            }
+        }
+
+        [Test]
+        public void LitDropsComeBackIfTheHostKnowsOfNoHit()
+        {
+            (Pc reed, _) = HangsWithDrops();
+            reed.Guest.LetGo(reed.Body);
+            Fight(0.5);
+            reed.Guest.BeHit(HurtBy.Cactus(new Spot(164, Ground)), now, reed.Body);
+            Assert.AreEqual(0, reed.Guest.LitDrops);
+            Fight(0.5);
+            Assert.AreEqual(Life(1).Most, Life(1).Health);
+            Assert.AreEqual(5, reed.Guest.LitDrops);
+        }
+
+        [Test]
+        public void LitDropsBeginAFreshIntervalWithEveryThrow()
+        {
+            ARoomToSwingIn();
+            Pc reed = JoinedHere(1, 160.5f, Armed(ItemKind.TenDrops));
+            reed.Guest.ReadyDrops(true, reed.Body);
+            host.Tick(now = 1);
+            reed.Guest.Hold(OnHook, reed.Body);
+            host.Tick(now = 1.30);
+            Assert.AreEqual(1, reed.Guest.LitDrops);
+            host.Tick(now = 1.45);
+            Toss(reed, 11);
+            Assert.AreEqual(0, reed.Guest.LitDrops);
+            host.Tick(now = 1.62);
+            Assert.AreEqual(0, reed.Guest.LitDrops, "0.3 s after the last one");
+            host.Tick(now = 1.74);
+            Assert.AreEqual(0, reed.Guest.LitDrops);
+            host.Tick(now = 1.76);
+            Assert.AreEqual(1, reed.Guest.LitDrops);
         }
     }
 }
