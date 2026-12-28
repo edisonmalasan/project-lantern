@@ -88,6 +88,22 @@ namespace Lantern.Rules
         /// </summary>
         public event Action<Refusal> HostRefused;
 
+        // A held button must not keep asking for a place the Host has refused. A late answer to a
+        // previous press still corrects the World, but cannot rule out a Spot for this press.
+        private int? beforePress;
+        private readonly Dictionary<Spot, Refusal> refusedPlaces = new Dictionary<Spot, Refusal>();
+
+        internal void BeginPlacing() => beforePress = lastNumber;
+
+        internal void EndPlacing()
+        {
+            beforePress = null;
+            refusedPlaces.Clear();
+        }
+
+        internal Refusal RefusedAt(Spot spot) =>
+            refusedPlaces.TryGetValue(spot, out Refusal why) ? why : Refusal.None;
+
         // ---- What the player does
 
         /// <summary>Digs with the pick that is worn. None if it may: then it is dug here at once, and the Host is asked.</summary>
@@ -431,6 +447,8 @@ namespace Lantern.Rules
             else if (kind == MessageKind.BlockAnswer)
             {
                 BlockAnswer answer = Messages.ReadAll(reader, ReadAnswer);
+                if (answer.Number > beforePress && answer.Refusal != Refusal.None && moving.ContainsKey(answer.Number))
+                    refusedPlaces[answer.Spot] = answer.Refusal;
                 moving.Remove(answer.Number);
                 guess?.Hear(answer);
                 Said(answer.Refusal);
