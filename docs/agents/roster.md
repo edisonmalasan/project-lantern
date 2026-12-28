@@ -12,19 +12,19 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 21:55, Asia/Manila)
 
-Working now: Producer, Writer Designer, Level Designer and two helpers of the Producer (going home; the mend of Cold Nose). The others are paused.
+Working now: Producer, Writer Designer, Level Designer and three helpers of the Producer (going home; the mend of Cold Nose; Long Sting). The others are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`nobody-house-won`, `night-whole`, `accessory-places`; next `nobody-gifts`, `camel-spit`, `cold-nose`, `cold-nose-fetch`, the Boot's), merges (`merge/night-stall`), reviews | Counts finishing |
-| **Gameplay Programmer** | Paused | Going home: slices 1 and 2+3 are green (`feat/going-home` `5425579e`). 5a+5b is written but its tests fail; a helper goes on from there on `feat/going-home-2` | Resume |
-| **Level Designer** | Working | `#99` slice 5, the door in Peg's room (`feat/peg-door`) | Producer review & count |
-| **Game Designer** | Paused | Its review of The Other Boot was cut off; a helper does it again from the start | Resume |
+| **Producer** | Working | Counts (`nobody-house-won`, `night-whole`, `accessory-places`, `boot-shadow`; next `nobody-gifts`, `peg-door`, the rest of the Boot, `camel-spit`, `cold-nose`, `cold-nose-fetch`), merges (`merge/nobody`), reviews | Counts finishing |
+| **Gameplay Programmer** | Paused | Going home: slices 1 to 5 are written and green (`feat/going-home-2` `92c81725`); a helper adds the warm bun | Resume |
+| **Level Designer** | Working | `#99` slice 5, the door in Peg's room, passed its review (`feat/peg-door`), one test to mend. Then: reviews going home (`feat/going-home-2`) | Producer; count |
+| **Game Designer** | Paused | Its review of The Other Boot was done by a helper: passed | Resume |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Paused | Next: a second look at the House furniture; weakest are the lamp when it is out and the door icon at 32 px | Resume |
 | **Writer Designer** | Working | `#96` slice 3, carrying a letter to its door (`feat/postman-carry`). The Other Boot is complete (`feat/boot-stall` `e740d00f`) | Producer review & count |
 | **Lead Programmer** | Paused | `feat/unity-world` is up to date with `45eccc78`, rules green; [what to check at the first compile](waiting-for-unity.md) is written on that branch. Next: reviews | Resume |
-| **Item Programmer** | Paused | Cold Nose, second half, is done (`feat/cold-nose-fetch` `8be46e69`, green, needs a review). Long Sting: the thrust is green (`feat/long-sting` `38f2c1a9`); the mark is half written and untested (`9dbe344f`) | Resume |
+| **Item Programmer** | Paused | Helpers go on with its work: Cold Nose's mend (`feat/cold-nose-mend`) and Long Sting's mark (`feat/long-sting-2`) | Resume |
 | **Artist and Animator** | Paused | Nobody Home's six pieces and eight icons were painted by a helper ([house-furniture.md](../design-system/house-furniture.md), merged). Next: Wick's new tones in the 21 pictures in `game/Assets` that still show the old ones | Resume |
 | **UI/UX Designer** | Paused | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | Resume |
 | **Game Director** | Paused | Review of going home is written: mend, then build (`docs/review-going-home`) | Resume |
