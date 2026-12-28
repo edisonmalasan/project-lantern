@@ -111,8 +111,8 @@ new = 'damage, light);'
 [[break]]
 name = "a note hits an open target harder"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'Doors.Raised(enemy, line.DamageOn(world, target, boss), now)'
-new = 'line.DamageOn(world, target, boss)'
+old = 'Doors.Raised(enemy, noteDamage, now)'
+new = 'noteDamage'
 
 [[break]]
 name = "the fist hits an open target harder"

@@ -50,7 +50,7 @@ namespace Lantern.Rules
             }
         }
 
-        private HitAnswer BoneHit(Asked asked, WeaponHit hit, Body room, int enemy)
+        private HitAnswer BoneHit(Asked asked, WeaponHit hit, Body room, int enemy, Trail trail)
         {
             if (hit.Player != asked.Player || hit.Flight != 0 || hit.Piece != 0
                 || !bones.TryGetValue((asked.Player, hit.Use), out Throwing one) || one.Bone.Carrier.HasValue)
@@ -67,7 +67,10 @@ namespace Lantern.Rules
                 bone = new ThighBone(bone.Blow, bone.At, bone.X, bone.Y, bone.Returning, null);
                 bone.Step(world, objects, asked.Seen, hit.Time);
             }
-            if (!bone.Meets(world, objects, room, hit.Time, hit.Time).HasValue)
+            // The release checks cover from the hand. Later contacts use the path clipped by the flight itself.
+            bool Meets(Body body) => bone.Meets(world, objects, body, hit.Time, hit.Time).HasValue;
+            bool touched = hit.Time == bone.Blow.Time ? WeaponHost.BodiesForCover(room, trail?.Bodies).Any(Meets) : Meets(room);
+            if (!touched)
                 return new HitAnswer(HitRefusal.TooFar);
             one.Struck.Add(enemy);
             int damage = ThreadMoves.Steel(Weapon.ThighBone.Of(1).Damage, bone.Blow);
