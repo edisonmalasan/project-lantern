@@ -61,6 +61,12 @@ Ordinary cuts take the light of the World. Draw `ownLight` cuts once at their ow
 
 [Floor and wall at game size](pictures/spring-plate.png). Mount at the middle of the supporting face. Up is zero degrees. The two latches open at 0 and 0.25 s as the tread sinks. Put the matching lit chevron on top. At 0.50 s it disappears and the spring reaches 1.4 Blocks. Take only bodies still touching then, even if the plate would reach somebody else on the way out. Up 8 or across 10, no hit. Compress the fired spring to half height over 0.25 s, then the returning spring over 0.75 s. Ready at 1.50 even on a miss.
 
+### 3C.4 Hour weight
+
+[Three ticks, rolling and spent](pictures/hour-weight.png). The origin is the centre of the hanging drum. A mirrored quarter makes the 3 × 2 casting. The shackle and lower link occupy the third row of the 3 × 3 mark. Repeat the upper link once per Block to the ceiling. At 0, 0.30 and 0.60 s pull the pin one notch, shaking the links and letting out 0.15 Block in all. Run the two pale lines from the lower corners to the landing, three Blocks apart.
+
+At 0.90 s leave the open shackle on the upper chain. Follow the actual body centre down at 20, keeping the lit teeth. Supply the remaining gap to the ground each frame. On landing remove the lane, reflect the teeth across the top and light both sides. Turn the hand with signed travel at one radian per Block so the dial rolls without swinging the corners outside the body. The roll at 8 ends at a wall or after at most 20 Blocks. Remove every lit piece on that tick. The spent weight stays put. The short lanes in the picture illustrate the warning, independently of the four-Block drop in the [test room](../sandbox/trap-test-worlds.md).
+
 ## Make them again
 
 `node docs/design-system/tools/traps-step3.mjs make` packs Step 3, checks it and draws the proofs. Use `picture` to read the saved sheet without writing it. The combined `traps.mjs check` also compares every Step 3 cut and hinge with a fresh drawing and checks the warning times, gutters and colours under full, third, lamp, 66 mixed and 132 World lights.

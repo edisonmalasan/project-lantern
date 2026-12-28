@@ -2,10 +2,23 @@
 import { Picture, chain, lay, move, sized, turned } from './painted.mjs';
 import { drawn, real } from './drawn.mjs';
 import { stamp, spirit, save } from './side-ground-view.mjs';
-import { spring } from './trap-moves.mjs';
+import { spring, weight } from './trap-moves.mjs';
 
 const B=77, scale=B/160;
 const scenes={
+  'hour-weight':{
+    title:'04    Hour weight', note:'0.90 s of rattle    /    Drop at 20 Blocks per second    /    Roll at 8',
+    blocks:27, floor:501, lamps:[5.4,13.59,17.69], players:[1,25.96],
+    show({pose,page,floor}) {
+      const ceiling=floor-5.9*B;
+      lay(page,drawn('<path fill="#344452" stroke="#0b111b" stroke-width="4" d="M0 35H'+page.w+'V'+ceiling+'H0Z"/>',page.w,page.h),move(0,0));
+      for (const [x,t,label] of [[3.37,-1,'Ready'],[7.44,.1,'0.10   First tick'],[11.54,.37,'0.37   Second tick'],
+        [15.64,.81,'0.81   Last tick'],[19.74,1.25,'Rolling'],[23.4,2.725,'Stopped']]) {
+        const down=t>=1;
+        pose(x,-2.9,weight(t,{y:down?1.9:0,gap:1.9,rolling:t===1.25,spent:t>2,roll:down?(t>2?13:1.2):0}),label);
+      }
+    }
+  },
   'spring-plate':{
     title:'03    Spring plate', note:'Contact    /    0.50 s to launch    /    1.00 s to reset',
     blocks:17, floor:222, lamps:[5.16,12.31], players:[1.4,15.8],

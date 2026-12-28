@@ -71,6 +71,86 @@ function spring(add) {
   add('spring-plate-rest',p=>plate(p,109));
 }
 
+function weight(add) {
+  add('hour-weight-lug',p=>{
+    p.rim([[-34,6],[-29,-7],[-13,-9],[-9,-25],[9,-25],[13,-9],[29,-7],[34,6]],iron);
+    p.bolt(0,-10,7,brass);
+  });
+  add('hour-weight-chain',p=>{
+    for (let y=0;y<160;y+=80) {
+      for (const [width,c] of [[17,ink],[8,brass]]) {
+        const loop=oval(0,y+39,15,29);
+        p.lineOf(c,width,[...loop,loop[0]]);
+      }
+      p.lineOf(edge,3,arc(0,y+39,16,29,.44,.72));
+      p.lineOf(ink,17,[[0,y-18],[0,y+19]]);
+      p.lineOf(steel,8,[[0,y-18],[0,y+19]]);
+    }
+  });
+  for (let i=0;i<=3;i++) add('hour-weight-shackle-'+(i?'warn-'+i:'ready'),p=>{
+    const x=i*18;
+    p.rim(soft(-34,-33,34,28,16),iron);
+    p.rim(soft(-14,-41,14,35,10),bronze);
+    p.rim(soft(x-46,-8,x+41,9,5),steel,4);
+    p.lineOf(mist,3,[[x-39,-4],[x+38,-4]]);
+    p.rim(soft(x+32,-16,x+47,15,4),brass,4);
+    p.bolt(x+1,1,14,wax);
+  });
+  // A quarter of the casting. Two source pixels of overlap at the centre seams.
+  add('hour-weight-body',p=>{
+    p.fill(ink,[[-2,-2],[240,-2],[240,94],[225,126],[187,160],[-2,160]]);
+    p.fill(iron,[[-2,-2],[232,-2],[232,91],[218,121],[180,152],[-2,152]]);
+    p.fill(dark,[[-2,29],[232,29],[232,91],[218,121],[180,152],[-2,152]]);
+    for (const x of [114,137,205]) {
+      p.fill(ink,box(x,-2,x+8,101));
+      p.fill(steel,box(x+8,-2,x+10,76));
+    }
+    p.fill(ink,box(156,-2,194,109));
+    p.fill(bronze,box(162,-2,188,105));
+    p.fill(brass,box(162,-2,188,66));
+    p.lineOf(edge,3,[[167,4],[167,47]]);
+    p.bolt(175,32,7,iron);
+    p.fill(ink,[[-2,98],[224,98],[223,111],[206,128],[-2,128]]);
+    p.fill(iron,[[-2,104],[219,104],[205,121],[-2,121]]);
+    p.lineOf(steel,3,[[111,106],[207,106]]);
+    for (let x=32;x<180;x+=62) {
+      p.rim([[x-26,118],[x+26,118],[x+20,150],[x+13,157],[x-16,157],[x-23,150]],iron);
+      p.lineOf(steel,3,[[x-19,123],[x+19,123]]);
+    }
+    // Clock face, inset into the drum.
+    for (const [r,c] of [[111,ink],[104,bronze],[96,brass],[90,ink],[82,dark]])
+      p.fill(c,[[-2,-2],[r,-2],...arc(0,0,r,r,0,.25,30),[-2,r]]);
+    for (let i=0;i<=6;i++) p.lineOf(i%2?steel:brass,i%2?3:6,
+      turned([[0,i%2?69:62],[0,77]],-i*Math.PI/12));
+    p.fill(ink,[[0,42],[14,14],[42,0],[0,0]]);
+  });
+  add('hour-weight-hand',p=>{
+    p.rim([[0,-65],[12,-44],[5,-38],[5,30],[-5,30],[-5,-38],[-12,-44]],edge,4);
+    p.bolt(0,27,9,bronze);
+    p.bolt(0,0,13,brass);
+    p.bolt(0,0,5,dark);
+  });
+  // Half the bottom band. The same band, reflected, closes the top while rolling.
+  add('hour-weight-warn-rim',p=>{
+    const path=[[-2,-40],[198,-40],[232,-72]];
+    p.lineOf(ink,16,path);
+    p.lineOf(white,8,path);
+    for (let x=32;x<180;x+=62) {
+      const tooth=[[x-23,-37],[x+23,-37],[x+16,-8],[x-15,-8]];
+      p.rim(tooth,slam);
+      p.lineOf(white,3,[[x-17,-31],[x-12,-13],[x+10,-13]]);
+    }
+  },slam);
+  add('hour-weight-side',p=>{
+    for (const [width,c] of [[17,ink],[10,white],[5,slam]])
+      p.lineOf(c,width,[[0,-89],[0,89]]);
+  },slam);
+  add('hour-weight-lane',p=>{
+    p.fill(ink,box(-6,0,6,160));
+    p.fill(white,box(-2,0,2,160));
+  },white);
+}
+
 export function cuts() {
   const parts = [];
   function add(name, draw, danger) {
@@ -94,5 +174,6 @@ export function cuts() {
       danger, data:crop.picture(1).data});
   }
   spring(add);
+  weight(add);
   return parts;
 }

@@ -6,8 +6,8 @@
   "parts": [
     {
       "name": "spring-plate-ready",
-      "x": 0,
-      "y": 356,
+      "x": 320,
+      "y": 292,
       "width": 172,
       "height": 68,
       "hingeX": 85,
@@ -16,8 +16,8 @@
     },
     {
       "name": "spring-plate-warn-1",
-      "x": 0,
-      "y": 424,
+      "x": 392,
+      "y": 452,
       "width": 172,
       "height": 52,
       "hingeX": 85,
@@ -26,7 +26,7 @@
     },
     {
       "name": "spring-plate-warn-1-light",
-      "x": 172,
+      "x": 400,
       "y": 0,
       "width": 96,
       "height": 76,
@@ -36,7 +36,7 @@
     },
     {
       "name": "spring-plate-warn-2",
-      "x": 172,
+      "x": 400,
       "y": 76,
       "width": 180,
       "height": 40,
@@ -46,7 +46,7 @@
     },
     {
       "name": "spring-plate-warn-2-light",
-      "x": 268,
+      "x": 496,
       "y": 0,
       "width": 96,
       "height": 64,
@@ -57,7 +57,7 @@
     {
       "name": "spring-plate-fires",
       "x": 0,
-      "y": 0,
+      "y": 172,
       "width": 172,
       "height": 236,
       "hingeX": 85,
@@ -66,13 +66,123 @@
     },
     {
       "name": "spring-plate-rest",
-      "x": 0,
-      "y": 236,
+      "x": 172,
+      "y": 172,
       "width": 172,
       "height": 120,
       "hingeX": 85,
       "hingeY": 113,
       "ownLight": false
+    },
+    {
+      "name": "hour-weight-lug",
+      "x": 400,
+      "y": 116,
+      "width": 84,
+      "height": 48,
+      "hingeX": 41,
+      "hingeY": 32,
+      "ownLight": false
+    },
+    {
+      "name": "hour-weight-chain",
+      "x": 344,
+      "y": 0,
+      "width": 56,
+      "height": 192,
+      "hingeX": 28,
+      "hingeY": 31,
+      "ownLight": false
+    },
+    {
+      "name": "hour-weight-shackle-ready",
+      "x": 392,
+      "y": 360,
+      "width": 108,
+      "height": 92,
+      "hingeX": 52,
+      "hingeY": 48,
+      "ownLight": false
+    },
+    {
+      "name": "hour-weight-shackle-warn-1",
+      "x": 344,
+      "y": 192,
+      "width": 112,
+      "height": 92,
+      "hingeX": 41,
+      "hingeY": 48,
+      "ownLight": false
+    },
+    {
+      "name": "hour-weight-shackle-warn-2",
+      "x": 260,
+      "y": 384,
+      "width": 132,
+      "height": 92,
+      "hingeX": 41,
+      "hingeY": 48,
+      "ownLight": false
+    },
+    {
+      "name": "hour-weight-shackle-warn-3",
+      "x": 172,
+      "y": 292,
+      "width": 148,
+      "height": 92,
+      "hingeX": 41,
+      "hingeY": 48,
+      "ownLight": false
+    },
+    {
+      "name": "hour-weight-body",
+      "x": 0,
+      "y": 0,
+      "width": 252,
+      "height": 172,
+      "hingeX": 7,
+      "hingeY": 7,
+      "ownLight": false
+    },
+    {
+      "name": "hour-weight-hand",
+      "x": 500,
+      "y": 320,
+      "width": 40,
+      "height": 116,
+      "hingeX": 20,
+      "hingeY": 71,
+      "ownLight": false
+    },
+    {
+      "name": "hour-weight-warn-rim",
+      "x": 0,
+      "y": 408,
+      "width": 260,
+      "height": 92,
+      "hingeX": 14,
+      "hingeY": 84,
+      "ownLight": true
+    },
+    {
+      "name": "hour-weight-side",
+      "x": 492,
+      "y": 116,
+      "width": 28,
+      "height": 204,
+      "hingeX": 13,
+      "hingeY": 102,
+      "ownLight": true
+    },
+    {
+      "name": "hour-weight-lane",
+      "x": 252,
+      "y": 0,
+      "width": 20,
+      "height": 168,
+      "hingeX": 10,
+      "hingeY": 4,
+      "ownLight": true
     }
   ]
 }
