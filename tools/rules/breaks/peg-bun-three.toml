@@ -1,0 +1,26 @@
+# The four mistakes that part 1 of the peg-bun-quest count never reached.
+
+[[break]]
+name = "Crumb gives a bun even in a World without Peg"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (!residents.All.ContainsKey(ResidentKind.Peg) || quests.BunDone)"
+new = "if (quests.BunDone)"
+
+[[break]]
+name = "turning cold drops favourite on the bun slot"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "bag.Put(place, new Stack(ItemKind.ColdBun, 1), bag.IsFavourite(place));"
+new = "bag.Put(place, new Stack(ItemKind.ColdBun, 1));"
+
+[[break]]
+name = "Peg accepts a cold bun after 300.0 seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (clock > until)"
+new = "if (false)"
+
+[[break]]
+name = "the bun reward omits the 60 coins"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "guest.Who.Coins = Owed.Sum(guest.Who.Coins, 60);"
+new = ""
+
