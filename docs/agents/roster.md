@@ -17,16 +17,16 @@ Three roles work right now: Producer, Writer Designer and Level Designer. The ot
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | Counts (`ask-card` `52270534132`, `ask-advice` `52271957454`, `peg-bun` `52269987933`; next `ask-places`, `ask-talk`, `night-schedule`), merges, reviews | Counts finishing |
-| **Gameplay Programmer** | Paused | `#99` slice 4, first half pushed (`feat/peg-bun` `5f882488`, nothing uncommitted). Left of slice 4: Crumb gives the bun, its 300 seconds, handing it over, the reward | Resume or cold pickup |
+| **Gameplay Programmer** | Back; waits for a free place | `3H.1`, the Accessory places (`feat/accessory-places`) | Next free place |
 | **Level Designer** | Working | `#99` slice 4, second half (`feat/peg-bun-quest`, on `5f882488`) | Producer review & count |
-| **Game Designer** | Paused until 2026-12-31, 19:00 | `#100` slice 2 is merged; carried on by the Writer Designer | — |
+| **Game Designer** | Back; waits for a free place | `#100` slice 2 is merged; no unfinished branch | Next brief |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Paused until 2026-12-31, 19:00 | Look at the fir and Dunes plants, which the Producer cut (merged); then frost mint (W5) | Producer |
-| **Writer Designer** | Working | `#98` `2R-4`: cross twins (`feat/night-cross` on `feat/night-pairs`) | Producer review & count |
-| **Lead Programmer** | Paused | Cold pickup: [`feat/nobody-house-won` (`534f62a7`, `#93` `2L-7`/`2L-8`) & `feat/unity-world` sync](briefs.md#paused--lead-programmer) | Resume or cold pickup |
-| **Item Programmer** | Paused | Cold pickup: [`feat/camel-spit` (`751ee148`, `#91`, red `52240458417`)](briefs.md#paused--item-programmer) | Resume or cold pickup |
-| **Artist and Animator** | Paused | Cold pickup: [frost mint (W5) and the `3C.3–6` traps; the fir and Dunes plants are cut](briefs.md#paused--artist-and-animator) | Resume or cold pickup |
-| **UI/UX Designer** | Paused | [No unfinished branch](briefs.md#paused--uiux-designer) (`screens-two-night` `6ba2daea` merged; next UI waits on Unity) | Resume & Unity |
+| **Art Director** | Back; waits for a free place | The 77 px comparison of the side lands' plants (`docs/verdict-side-plants`), then the verdict on the frost mint (W5) | The Artist's frost mint |
+| **Writer Designer** | Working | `#98` `2R-5`: the stall's counter (`feat/night-stall` on `feat/night-cross`), with `OpenedAt` | Producer review & count |
+| **Lead Programmer** | Working | `#93` `2L-7`, then `2L-8` (`feat/nobody-house-won`); later the `feat/unity-world` sync | Producer review & count |
+| **Item Programmer** | Working | `#91` Camel Spit (`feat/camel-spit`) | Producer review & count |
+| **Artist and Animator** | Working | Frost mint (W5, `art/frost-mint`); then the `3C.3–6` traps | A reviewer |
+| **UI/UX Designer** | Back; waits for a free place | No unfinished branch; next UI waits on Unity | Next brief |
 | **Game Director** | Paused | [No unfinished branch](briefs.md#paused--game-director) (`review-night-pacing` `ec3ac943` merged) | Resume |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
 | **QA Tester** | Paused | [No unfinished branch](briefs.md#paused--qa-tester) (independent code reviews & Unity `D1–D2` playtests) | Resume |
@@ -36,6 +36,5 @@ Three roles work right now: Producer, Writer Designer and Level Designer. The ot
 
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
-| **Next free code writer** | `3H.1`: places for accessories | `docs/sandbox/ticket-accessory-places.md`; request 204, save 20 |
 
 *Next code pickups when an active programmer finishes (ready in [briefs.md](briefs.md)):* (1) finish paused `feat/camel-spit` (`751ee148`, `#91` — [Brief P1](briefs.md#p1-next-free-programmer-finish-camel-spit-91-featcamel-spit)); (2) finish paused `feat/nobody-house-won` (`534f62a7`, `#93` `2L-7` + `2L-8` — [Brief P2](briefs.md#p2-next-free-programmer-finish-nobody-home-2l-7-and-2l-8-93-featnobody-house-won)); (3) standalone Step-3 `3H.1` accessory places (`HideWear = 204` — [Brief P3](briefs.md#p3-next-free-programmer-accessory-places-3h1-hidewear-204)).
