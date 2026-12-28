@@ -199,7 +199,8 @@ New:
 | **S1 The way home on foot** | With a walker that **only walks and jumps** (3 up, 5 across; no dash, no thread, no digging), from the start: down one of the Meadow's shafts to the street, along each of the four roads to both ends, up and down each of the eight shafts, to the bottom at 900, to the landing of Rare 2 by the street. And back. Check each named segment in both directions with the rest of the network blocked. One walk from the start can take a different shaft and hide a missing Platform. Use the restricted `Walker` gait and test a gap that only a dash can cross. Whoever has just begun can do all of it |
 | **S2 Every place** | With the walker of today (dash and thread, no digging), there and back: the surface from column 2 to 1997, each of the seven shafts, both ways at 386, each door of the five great places, each ordinary chamber, Peg's door. By digging: Crumb and Peg. Ask for Peg and the City row only from slice 7 |
 | **S3 Nothing was cut** | Keep each unbuilt reservation as in section 1. Compare only against the intended overlaps, never every `Way` the maker happened to cut |
-| **S4 The ways are clear** | Each road is six clear above its floor from end to end, but for Platforms of a shaft; nothing loose lies over a way |
+| **S5 The burrows keep their roof** | In each column of the Meadow a burrow is one hole, three high or a den's five, feet in 411 to 413, with two whole Blocks over it up to the real ground (from slice 4) |
+| **S4 The ways are clear** | Each road is six clear above its floor from end to end, but for Platforms of a shaft; nothing loose lies over a way, also not above a gap |
 
 **Producer decision for S4.** Keep the Great Cave and Old Mine drawings where the lower road crosses them. Test the low route both ways and check the drawn steps and timber directly in both orientations. Keep six clear rows everywhere else on the four roads.
 
@@ -266,6 +267,9 @@ Steps 2 to 4, the seven shafts with their drifts, Crumb, Belfry, fixed places. C
 4. A shaft that turns at 402 can be walked down and up, with a landing at both turns. The seed is found by looking for one, not fixed.
 5. The two border signs stand at 693 and 1096; between them and the next land are the eleven columns of each House Oak, level.
 6. Standing at 409 one is in the City, at 411 in the Meadow; under the City at 269 in the Caverns.
+7. *Given* any finished World, *then* each column of a burrow is one hole with its feet in 411 to 413 and at least two whole Blocks over it up to the ground there, in a ditch too. **S5** asks it of every World; only the shafts, the stairs from the banks and Crumb's pocket are open.
+
+As built: C05 and C25 are asked from here on too, for the beds, pots, chest and stall plot stand already. Only the 13 columns round the start are reserved and not its whole green, or no tree would grow there. The near shaft is an open hole, as in every World. How many trees stand on the green may differ by one on each side of the start: how far they stand apart is drawn from one end of the Meadow to the other. The stretches for Mobs come with slice 5, since they are counted over all three lands.
 
 *Planted mistakes:* the hills keep today's rows; the burrow runs through the pocket; the hook is turned; the drift has its floor at 401; a sign stays in its old column; the City begins at 271.
 

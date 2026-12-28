@@ -206,3 +206,10 @@ Then two or three lines in CLAUDE.md at `WorldMaker`: what `SmallPlan.Draw` give
 - The Belfry and Crumb's pocket are not asked for in the search, for nothing comes near them; the test over 200 seeds checks that.
 - The fixed numbers of today's 800 × 240 Worlds are in `TheSameSeedGivesTheSameLargerWorldForEver`, under a name of its own, so that the lists of mistakes can leave out just that one.
 - "The step back goes two back" is no planted mistake: it needs more than one changed line. `TheOneBeforeStepsBackAndNoOther` asks for it.
+
+**What building slice 3 showed** (`SmallPlanSavedTests.cs`, agreed by the Producer):
+
+- Its tests take about 12 seconds, for each opens or closes whole files of 2000 × 600.
+- "`Small` in a World of another size" is asked with larger Worlds.
+- `SmallPlan.Read` also refuses two places with one name, two basins with one name, and a basin that is no place. Whoever looks one up by its name wants the only one.
+- The number of nooks, 23, is a number of its own there and not asked of the table: a World keeps the Plan it was made with, also when the table has changed.
