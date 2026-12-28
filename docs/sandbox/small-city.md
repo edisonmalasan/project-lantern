@@ -72,6 +72,8 @@ I walked 240 of these Worlds on a grid, with change 1 and with Peg under each sl
 - **With a first weapon:** the rooms are as large as today's, 20 to 40 by 8 to 14. Nothing asks for a later tool. The first pick opens Peg's door of timber.
 - **Not in this count:** the ledges, the dips of the chamber kinds, Mobs and the dark. S2 and the check of the kinds ask for the first two in the maker. The rest only play can tell.
 
+Measured in 40 of them:
+
 | From the start | On average | At most |
 |---|---:|---:|
 | to the farthest chamber of the row | 274 Blocks | 303 |
@@ -93,7 +95,7 @@ At a run of 9 Blocks a second that is about half a minute. Climbing is slower.
 
 ## 7. Do two friends find each other?
 
-**Yes.** One stands in the row, the other on the street straight below, the worst case with rock between them:
+**Yes.** One stands in the row, the other on the street straight below, the worst case with rock between them. Measured every 40 columns in 40 Worlds:
 
 | The way round | Blocks | One runs, at 9 a second |
 |---|---:|---:|
