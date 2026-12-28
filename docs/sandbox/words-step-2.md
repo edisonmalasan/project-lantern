@@ -29,7 +29,7 @@ Written 2026-12-25 by the Writer (AI) for [step 2](step-2.md). It goes on from [
 | `wall.brick` | Brick back wall | Neat, and it stays neat. |
 | `wall.glass` | Glass back wall | A window. Daylight comes in, and you look out. |
 
-**The hammer** gets another card now. The key stays: `item.hammer.card`, *Takes down back walls, and what you built.* When it shapes Blocks too (2D): *Shapes Blocks, and takes down back walls.*
+**The hammer** gets another card now. The key stays: `item.hammer.card`, *Takes down back walls, and what you built.* From the slice on in which it shapes Blocks (2D), and for good: *Shapes Blocks, and takes down back walls.* The names of the shapes: [below](#the-shapes-of-a-block).
 
 ### Materials of the Long Meadow
 
@@ -505,6 +505,28 @@ The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-cru
 
 The names of the colours are `colour.` and [their names](machines-and-building.md#the-27-colours). At a boss's place or the World's edge it is `refuse.protected`, *This has to stay.*
 
+### The shapes of a Block
+
+For the hammer (2D) and for placing, in the order in which the button for the next kind goes through them. The name stands on the build strip, name and `.card` under the seven pictures.
+
+| Key | Name | `.card` | Code (`BlockShape`) |
+|---|---|---|---|
+| `shape.full` | Full Block | It fills its whole place. | Full, 0 |
+| `shape.half` | Half Block | Only the bottom half. Jump to get onto it. | Half, 5 |
+| `shape.rises_right` | Slope, up to the right | Under your feet. Walk right, and you go up. | RisesRight, 1 |
+| `shape.rises_left` | Slope, up to the left | Under your feet. Walk left, and you go up. | RisesLeft, 2 |
+| `shape.ceiling_right` | Ceiling, up to the right | Over your head. Walk right, and you get more room. | CeilingRisesRight, 3 |
+| `shape.ceiling_left` | Ceiling, up to the left | Over your head. Walk left, and you get more room. | CeilingRisesLeft, 4 |
+| – | `block.platform`, from [step 1](words-step-1.md#1-blocks) | `block.platform.card` | Platform, 6 |
+
+| Key | Text | When |
+|---|---|---|
+| `build.reach` | Reach {number} | On the build strip, between `build.front` and `build.more` |
+| `help.shape` | Next shape | In build mode, with the button for the next kind |
+| `help.hammer` | Strike a Block to shape it | First time the hammer works on the front |
+
+**"Up to the right"** is the way you walk to go up, and the same way a ceiling gets higher. **Measured** at 27 high: the longest strip, *Ceiling, up to the right · Front · Reach 5 · 9999 more*, takes 627 of 676 in Segoe UI and Arial. "Ceiling slope" would be too wide. In Verdana (721), or a third longer in another language, the strip needs two lines.
+
 ### The two first Quests
 
 **Hand on the bun** (Crumb) and **Hang the door** (Peg). No list, no counter: they say it, and `{place}` is never needed.
@@ -827,7 +849,6 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 | What | Waits for |
 |---|---|
 | The two things that hang pale at the stall: the Outfit piece and the *Odd Glove* | Their steps. Until then only `shop.soon` stands there |
-| Hammer shapes | 2D |
 | What a Mob's card in the notebook shows beside its line | Step 4 |
 | Making a character: eyes, brow, metal, coat | Step 4 |
 
