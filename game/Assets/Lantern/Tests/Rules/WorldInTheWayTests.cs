@@ -30,7 +30,7 @@ namespace Lantern.Tests.Rules
             return lifted;
         }
 
-        private static (float, float) Place(MobState mob) => (mob.X, (float)Math.Round(mob.Y, 3));
+        private static (float, float) WhereIs(MobState mob) => (mob.X, (float)Math.Round(mob.Y, 3));
 
         // ---- Players
 
@@ -150,6 +150,18 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoeverIsInsideGreatUncleGulpIsNotThere()
+        {
+            Pc wick = JoinedHere(1, 162.5f, With());
+            host.SetBoss(new BossState(Uncle.Number, Green.Place, BossPhase.Fighting, now, 1, Uncle.Health, 0));
+            Assert.IsTrue(host.Snare(Uncle.Number, 1));
+            Drops(162, Ground + 3, 2);
+            Play(1.5);
+            Assert.AreEqual((100, 162.5f, Rows(Ground, 2)), (Life(1).Health, wick.Body.X, RubbleIn(truth, 162)));
+            Assert.IsNotNull(host.SnareOf(Uncle.Number));
+        }
+
+        [Test]
         public void ASavePushesAPlayerOutOfWhatItLands()
         {
             Pc reed = Joined(1, 162.5f);
@@ -173,13 +185,13 @@ namespace Lantern.Tests.Rules
             List<int> lifted = Lifted();
             Drops(162, Ground + 10, 3);
             Play(0.7);
-            Assert.AreEqual((162.6f, Ground + 0.6f), Place(Mobs[one]), "it has not come down");
+            Assert.AreEqual((162.6f, Ground + 0.6f), WhereIs(Mobs[one]), "it has not come down");
             if (save)
                 host.LooseGroundLandsNow();
             Play(3);
             Assert.AreEqual(Rows(Ground, 3), RubbleIn(truth, 162));
             Assert.AreEqual(((162.6f, Ground + 3.6f), (163f, Ground + 3.6f), (164.9f, Ground + 0.6f)),
-                (Place(Mobs[one]), Place(Mobs[other]), Place(Mobs[beside])));
+                (WhereIs(Mobs[one]), WhereIs(Mobs[other]), WhereIs(Mobs[beside])));
             Assert.AreEqual((30, 7), (Mobs[one].Health, Mobs[other].Health));
             CollectionAssert.AreEqual(new[] { one, other }, lifted);
             AssertTheSameMobs(reed);
@@ -198,7 +210,7 @@ namespace Lantern.Tests.Rules
             Drops(162, Ground + 6, 2);
             Play(3);
             Assert.AreEqual(Rows(Ground, 2), RubbleIn(truth, 162));
-            Assert.AreEqual((to, Ground + 0.6f), Place(Mobs[mob]));
+            Assert.AreEqual((to, Ground + 0.6f), WhereIs(Mobs[mob]));
             Assert.AreEqual(30, Mobs[mob].Health);
         }
 
@@ -225,7 +237,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual("", RubbleIn(truth, 162));
             Assert.AreEqual((ItemKind.Rubble, 3), (loose[loose.Ids.First()].Kind, loose.Ids.Sum(id => loose[id].Count)));
             Assert.IsTrue(loose.Ids.All(id => loose.At(id) == new Spot(162, Ground)));
-            Assert.AreEqual(((162.9f, Ground + 0.6f), (163.1f, Ground + 0.6f)), (Place(Mobs[one]), Place(Mobs[other])));
+            Assert.AreEqual(((162.9f, Ground + 0.6f), (163.1f, Ground + 0.6f)), (WhereIs(Mobs[one]), WhereIs(Mobs[other])));
             Assert.AreEqual((30, 7), (Mobs[one].Health, Mobs[other].Health));
             Assert.IsEmpty(lifted);
             Assert.IsEmpty(reed.Guest.LooseFalls);
@@ -259,7 +271,7 @@ namespace Lantern.Tests.Rules
             double began = now;
             Drops(162, Ground + 3, 2);
             Play(3);
-            Assert.AreEqual((after, (162.6f, Ground + 2.6f)), (Mobs[mob].Act, Place(Mobs[mob])));
+            Assert.AreEqual((after, (162.6f, Ground + 2.6f)), (Mobs[mob].Act, WhereIs(Mobs[mob])));
             Assert.AreEqual(before != after, Mobs[mob].Since > began);
             AssertTheSameMobs(wick);
         }
@@ -284,7 +296,7 @@ namespace Lantern.Tests.Rules
             Play(3);
             Assert.AreEqual(Rows(Ground, 2), RubbleIn(truth, 162));
             Assert.IsEmpty(lifted);
-            Assert.AreEqual(((162.6f, Ground + 0.6f), (162.5f, Ground + 0.5f)), (Place(Mobs[thing]), Place(Mobs[hidden])));
+            Assert.AreEqual(((162.6f, Ground + 0.6f), (162.5f, Ground + 0.5f)), (WhereIs(Mobs[thing]), WhereIs(Mobs[hidden])));
         }
 
         [Test]
@@ -294,7 +306,7 @@ namespace Lantern.Tests.Rules
             Drops(162, Ground + 3, 2);
             Play(3);
             Assert.AreEqual("", RubbleIn(truth, 162));
-            Assert.AreEqual((162.5f, Ground + 0.5f), Place(Mobs[pipe]));
+            Assert.AreEqual((162.5f, Ground + 0.5f), WhereIs(Mobs[pipe]));
             Assert.AreEqual(2, loose.Ids.Sum(id => loose[id].Count));
         }
 
@@ -308,7 +320,22 @@ namespace Lantern.Tests.Rules
             Play(3);
             Assert.IsNull(host.TakerOf(mob));
             CollectionAssert.AreEqual(new[] { mob }, fell.Select(one => one.Mob));
-            Assert.AreEqual((162.6f, Ground + 2.6f), Place(Mobs[mob]));
+            Assert.AreEqual((162.6f, Ground + 2.6f), WhereIs(Mobs[mob]));
+        }
+
+        [Test]
+        public void WhoeverHangsOnAWallLetsGoOfIt()
+        {
+            Wall(164);
+            Pc reed = Shooter();
+            int mob = Dummy(163.2f);
+            Fight(0.5);
+            Shoot(reed, mob);
+            Assert.AreEqual(MobAct.OnWall, Mobs[mob].Act);
+            Drops(162, Ground + 3, 2);
+            Fight(1.5);
+            Assert.AreEqual((MobAct.Rests, (163.2f, Ground + 2.6f)), (Mobs[mob].Act, WhereIs(Mobs[mob])));
+            Assert.AreEqual(1, fell.Count);
         }
 
         [Test]
@@ -321,7 +348,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(MobAct.InJar, Mobs[mob].Act);
             Drops(162, Ground + 3, 2);
             Fight(2);
-            Assert.AreEqual((MobAct.InJar, (163f, Ground + 2.6f)), (Mobs[mob].Act, Place(Mobs[mob])));
+            Assert.AreEqual((MobAct.InJar, (163f, Ground + 2.6f)), (Mobs[mob].Act, WhereIs(Mobs[mob])));
         }
 
         [Test]

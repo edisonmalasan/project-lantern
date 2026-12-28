@@ -150,6 +150,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatIsBuiltBetweenTwoPiecesHoldsOnlyTheUpperOne()
+        {
+            PileOnStone(162, Ground + 60, 1);
+            PileOnStone(162, Ground + 40, 3);
+            Pc reed = Joined(1);
+            Undercut(162, Ground + 59);
+            Undercut(162, Ground + 39);
+            Play(0.9);
+            truth[new Spot(162, Ground + 45)] = new Block(BlockKind.Stone);
+            host.Changed(new Spot(162, Ground + 45));
+            Play(0.2);
+            CollectionAssert.AreEquivalent(new[] { Ground + 46, Ground }, reed.Guest.LooseFalls.Values.Select(fall => fall.Landing));
+            Play(4);
+            Assert.AreEqual($"{Rows(Ground, 3)} {Ground + 46}", RubbleIn(truth, 162));
+            AssertTheSame(reed);
+        }
+
+        [Test]
         public void ThirtyTwoAreSeenInTheAirAtMostAndTheOthersWhenTheirTurnComes()
         {
             for (int x = 100; x < 140; x++)
@@ -282,6 +300,10 @@ namespace Lantern.Tests.Rules
             // Sixteen, up to the highest row, that need not fall at all.
             reed.Guest.Hear(SayFall(10, 1, 319, 304, 304, now, 16, Enumerable.Repeat(rubble, 16).ToArray()));
             CollectionAssert.AreEquivalent(new[] { 9, 10 }, reed.Guest.LooseFalls.Keys);
+            // One beside it is not in its way.
+            reed.Guest.Hear(SayFall(11, 1, 163, Ground + 9, Ground - 1, now, 1, rubble));
+            Assert.AreEqual(Ground, reed.Guest.FootOf(9, now + 99));
+            reed.Guest.Hear(SayFall(11, 0, 0, 0, 0, 0, 0).Take(6).ToArray());
             reed.Guest.Hear(SayFall(9, 0, 0, 0, 0, 0, 0).Take(6).ToArray());
             CollectionAssert.AreEqual(new[] { 10 }, reed.Guest.LooseFalls.Keys);
         }
