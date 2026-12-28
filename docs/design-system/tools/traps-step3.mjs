@@ -67,7 +67,7 @@ function warning(name) {
   if (/^spring-plate-warn-[12]-light$/.test(name)) return 0xfe7d1d;
   if (/^hour-weight-(warn-rim|side)$/.test(name)) return 0xf3443b;
   if (/^steam-(jet-[123]|valve-warn-[123]-light)$/.test(name)) return 0xe950b1;
-  if (/^popper-mine-(burst-[12]|warn-[123]-light)$/.test(name)) return 0xf3443b;
+  if (/^popper-mine-(burst-1|warn-[123]-light)$/.test(name)) return 0xf3443b;
 }
 
 export function checkStep3() {
@@ -81,7 +81,7 @@ export function checkStep3() {
   const colours=new Set([0xfe7d1d,0xf3443b,0xe950b1]);
   for (const {name,width:w,height:h,data,hingeX,hingeY,ownLight} of parts) {
     const wanted=warning(name);
-    let signal=0, wax=0, painted=0;
+    let signal=0, wax=0, steel=0, painted=0;
     for (let i=0;i<w*h;i++) if (data[4*i+3]) {
       const x=i%w, y=Math.floor(i/w);
       assert(x>=4 && y>=4 && x<w-4 && y<h-4,'Missing gutter on '+name);
@@ -91,6 +91,7 @@ export function checkStep3() {
         signal++;
       }
       if (rgb===0x6e2829) wax++;
+      if (rgb===0x94abb3) steel++;
       if (name.startsWith('steam-jet-')) {
         assert(x-hingeX>=-80 && x-hingeX<80 && y-hingeY>=-80 && y-hingeY<0,'Jet outside lane');
         assert.equal(data[4*i+3],255,'Crack in the jet');
@@ -98,6 +99,7 @@ export function checkStep3() {
       painted++;
     }
     assert(painted>0,'Empty cut '+name);
+    if (name==='popper-mine-burst-2') assert(ownLight && steel>40,'Missing pale steel on '+name);
     if (name.startsWith('steam-jet-')) assert.equal(painted,160*80);
     if (['spring-plate-ready','hour-weight-shackle-ready','steam-valve-wheel','popper-mine-dome'].includes(name))
       assert(wax>40,'Missing seal on '+name);

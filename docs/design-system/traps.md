@@ -83,7 +83,7 @@ At 2.20 s remove the entire jet and the lit mouth. Hold the wheel still as the c
 
 Keep the warning circle fixed throughout the fuse. Its centre is the **centre of the fuse cell**, 80 source pixels above the floor. Draw the outer ink edge at 400 px (2.5 Blocks), the pale and Slam lines inside it and 24 inward ticks. Draw over the ground too. The hit includes the boundary, measured to the nearest point of a body. The separate 3 × 3 dig only removes natural Blocks of hardness 2 or less. In the picture that takes a single course out of the floor.
 
-At 0.90 s remove the circle and mine together. Fan seven copies of each burst cut around the centre in turn, one frame each at 60 Hz. This is one flash. Throw five chips and fade the smoke over 0.60 s. Nothing remains to pick up.
+At 0.90 s remove the mine and **keep the full circle for the hit frame**, 192.5 px in radius at game size. Fan seven copies of `popper-mine-burst-1` around the centre. On the very next tick (55/60 s), clear the ring and replace the red burst with pale steel `popper-mine-burst-2`. Each cut lasts one frame at 60 Hz. This is one flash. Throw five chips and fade the smoke over 0.60 s. Nothing remains to pick up.
 
 ## Make them again
 

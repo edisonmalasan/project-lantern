@@ -13,11 +13,11 @@ const B=77, scale=B/160;
 const scenes={
   'popper-mine':{
     title:'06    Popper mine', note:'0.90 s of fuse    /    Hit radius 2.5 Blocks from the centre of the cell',
-    blocks:29, floor:280, below:216, lamps:[3.05,8.65,14.35,19.95], players:[1.04,27.98],
-    pits:[22,26],
+    blocks:35, floor:280, below:216, lamps:[3.05,8.65,14.35,20.05,25.7,29.5], players:[1.04,33.95],
+    pits:[22.9,27.5,31.5],
     show({pose}) {
       for (const [x,t,label] of [[2.32,-1,'Ready'],[5.8,.1,'0.10   First spark'],[11.5,.4,'0.40   Short fuse'],
-        [17.2,.79,'0.79   Last spark'],[22,.92,'0.92   Burst'],[26,1.12,'1.12   Spent']])
+        [17.2,.79,'0.79   Last spark'],[22.9,.9,'0.90   Hit'],[27.5,55/60,'Next tick   Clear'],[31.5,1.12,'1.12   Spent']])
         pose(x,0,mine(t),label);
     }
   },

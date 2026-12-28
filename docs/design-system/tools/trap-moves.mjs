@@ -80,16 +80,18 @@ export function steam(t) {
 export function mine(t) {
   const centre=-80;
   if (t<0) return [cut('popper-mine-dome'),cut('popper-mine-ready',0,-101),glint(0,-166)];
+  const ring={name:'circle',x:0,y:centre,radius:400};
   if (t<.9) {
     const name='popper-mine-warn-'+(1+Math.floor(t/.3));
     const swell=1+.10*Math.sin(2*Math.PI*t/.9)**2;
     return [
-      {name:'circle',x:0,y:centre,radius:400},
+      ring,
       cut('popper-mine-dome',0,0,{sx:swell,sy:swell}),
       cut(name,0,-101*swell),cut(name+'-light',0,-101*swell,{sx:swell})
     ];
   }
-  const age=t-.9, frame=[];
+  // At 60 Hz tick 54 is the hit. Compare absolute times so 55/60 is already safe.
+  const age=t-.9, hit=t<55/60, frame=hit ? [ring] : [];
   if (age>=.6) return frame;
   for (let i=0;i<5;i++) {
     const d=age*(i-2)*95;
@@ -100,9 +102,9 @@ export function mine(t) {
     const x=(18+age*251)*i, y=centre+age*(1800*age-1010+Math.abs(i)*214);
     if (y<0) frame.push(cut('popper-mine-chip',x,y,{turn:i*83+age*750}));
   }
-  if (age<2/60) for (let i=0;i<7;i++) {
-    frame.push(cut('popper-mine-burst-'+(age<1/60?1:2),0,centre,
-      {turn:i*360/7,sy:i%2?1:.78,much:age<1/60?1:.86}));
+  if (t<56/60) for (let i=0;i<7;i++) {
+    frame.push(cut('popper-mine-burst-'+(hit?1:2),0,centre,
+      {turn:i*360/7,sy:i%2?1:.78,much:hit?1:.86}));
   }
   return frame;
 }
@@ -164,9 +166,15 @@ export function checkMoves(parts) {
     assert.equal(jet[0].y,-160);
     assert.equal(jet.at(-1).y-80,-7*160);
   }
-  for (const t of [-1,0,.299,.3,.599,.6,.899,.9,.92,.94,1.5])
-    expect(mine(t),t>=0 && t<.9+2/60,t<0);
-  assert.deepEqual(mine(0)[0],{name:'circle',x:0,y:-80,radius:400});
+  for (const t of [-1,0,.299,.3,.599,.6,.899,.9,.916,55/60,.92,56/60,.94,1.5]) {
+    const frame=mine(t);
+    expect(frame,t>=0 && t<56/60,t<0);
+    const rings=frame.filter(v=>v.name==='circle');
+    assert.deepEqual(rings,t>=0 && t<55/60 ? [{name:'circle',x:0,y:-80,radius:400}] : [],
+      'Mine hit radius at '+t+' s');
+  }
+  assert(mine(.9).some(v=>v.name==='popper-mine-burst-1'));
+  assert(mine(55/60).some(v=>v.name==='popper-mine-burst-2'));
   assert.equal(mine(.9).filter(v=>v.name.endsWith('chip')).length,5);
   assert.deepEqual(mine(1.5),[]);
   assert.equal(used.size,parts.length,'Unreachable cuts');

@@ -276,9 +276,9 @@ function mine(add) {
   // Seven splayed tongues share one cut per phase. No second pulse of light.
   for (const i of [1,2]) add('popper-mine-burst-'+i,p=>{
     const r=i===1?99:132;
-    p.fill(slam,[[0,-r],[16,-51],[28,-41],[19,-4],[0,9],[-25,-4],[-29,-47],[-13,-57]]);
+    p.fill(i===1 ? slam : steel,[[0,-r],[16,-51],[28,-41],[19,-4],[0,9],[-25,-4],[-29,-47],[-13,-57]]);
     p.fill(white,[[0,6],[-21,-11],[-16,-38],[-6,-34],[1,21-r],[8,-34],[18,-40],[18,-7]]);
-  },slam);
+  },i===1 ? slam : steel);
   add('popper-mine-chip',p=>{
     p.rim([[0,-13],[13,-8],[10,11],[-9,8],[-11,-7]],iron,4);
     p.lineOf(steel,4,[[-7,-7],[0,-10],[9,-7]]);
