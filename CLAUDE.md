@@ -190,8 +190,9 @@ The rules of the Stray Hand, Springbow, Pocket Candle, Street Lamp, Nine Skips a
 `docs/sandbox/gear-and-growing.md`. All in `Lantern/Rules`; the game does not use it yet.
 
 - Everything worn, tools too, lies in one list of the bag: `Bag.Gear`, by `WearPlace` (a `WearKind` and a number). A new kind of thing to wear is a number at the end of `WearKind` and the item's `Item.Worn`: no code of its own. The numbers are saved and sent: never change one.
-- `Wear` changes places with what was worn, also in a full bag; `TakeOff` needs room. A Guest's PC asks with `WorldGuest.Wear` and `TakeOff`, a Ghost too.
-- To draw somebody, read `WorldGuest.WornBy(player)`: the Host tells everybody each change (`MessageKind.Worn`), and never the rest of a bag.
+- Ask with `WorldGuest.Wear`, `TakeOff` and `HideWear`, even as a Ghost. An Accessory goes to the first free open place. When all are full, ask the player which to replace. A single copy frees its bag place for the swap. Taking off needs room.
+- A character starts with three Accessory places. Check `Bag.IsOpen` for that character. `WearPlace.Fits` allows all seven so a visitor can wear more. Earlier bags open once with up to three different finds on, giving Soft Landing, Parasol Hat and Thumb Skates first choice.
+- Draw everybody from `WorldGuest.WornBy(player)`. The Host sends only visible changes in `MessageKind.Worn`. For the owner's gear page read `Bag.Worn` and `Bag.IsHidden`. Hiding stays with the place through a swap. Effects use `Bag.IsWearing`, which includes hidden finds and joined parts.
 - `Armour` has the points of each piece and stage, and what a hit leaves. Say where a hurt comes from with `HurtFrom`, and `NoArmourHelps` where Armour does not count.
 - With the whole *Lamplighter's* set a heal near a player's lit lamp costs less. Its price is fixed when it begins; ask `WorldGuest.HealCosts` before showing it.
 
@@ -335,7 +336,7 @@ Rules only (#87, `docs/sandbox/first-lands-mobs.md`). Call `StepCamels` after ea
 The bird and the Parasol Hat in `docs/sandbox/first-lands-mobs.md` (#87) are rules only. For the day draw use the ordinary spawning checks, with other birds as `alike`. After each Host tick call `StepShades` with the shared `AttackTurns`. The Host looks at the players it sees, flies to a landing (`Flies`), walks, heals, warns and deals the one beak hit. Nobody sends a second hit for it.
 
 - Draw the full `KindShade.Beak` while it warns. The head is down during `Rests`. For hits use `KindShade.Part` (0 head, 1 left leg, 2 right leg) and `KindShade.Touches` once per blow. The skin stops nothing. Only the Host doubles the damage.
-- On the owner's PC use `ParasolHat.FallLimit` for the maximum downward speed. Until step 3 the bag counts, even a favourite. Heat and the movement wiring come later.
+- On the owner's PC use `ParasolHat.FallLimit` for the maximum downward speed. The hat must be worn. Heat and the movement wiring come later.
 
 ### Nobody's Tracks
 

@@ -11,20 +11,23 @@ namespace Lantern.Rules
         private readonly Dictionary<int, SortedDictionary<WearPlace, Thing>> worn = new Dictionary<int, SortedDictionary<WearPlace, Thing>>();
 
         /// <summary>
-        /// All that this player wears, tools too, for drawing them. This PC's own player is there as well. Empty for
+        /// The visible gear of this player, tools too, for drawing them. This PC's own player is there as well. Empty for
         /// somebody who is not here.
         /// </summary>
         public IReadOnlyDictionary<WearPlace, Thing> WornBy(int player) => worn.TryGetValue(player, out SortedDictionary<WearPlace, Thing> theirs) ? theirs : Nothing;
 
         /// <summary>
-        /// Puts on what lies in this place of the bag, as Bag.Wear. wanted: where to, or null for the first place of its kind.
+        /// Puts on what lies in this place of the bag, as Bag.Wear. With no choice, an Accessory needs a free place.
         /// </summary>
         public Refusal Wear(int bagPlace, Body player, WearPlace? wanted = null)
         {
             Thing thing = Seen(bagPlace);
             if (!IsIn || thing == null)
                 return Refusal.Changed;
-            WearPlace where = wanted ?? new WearPlace(Item.Of(thing.Kind).Worn);
+            if (character.Bag.WhereToWear(thing, wanted) is not WearPlace where)
+                return Refusal.NoRoom;
+            if (!character.Bag.IsOpen(where))
+                return Refusal.Changed;
             if (!where.Fits(thing))
                 return Refusal.Changed;
             Ask(MessageKind.Wear, player, writer =>
@@ -36,7 +39,18 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
-        public Refusal HideWear(WearPlace where, bool hidden, Body player) => Refusal.Changed;
+        /// <summary>Hide or show the picture of one Accessory place. Its effects stay on.</summary>
+        public Refusal HideWear(WearPlace where, bool hidden, Body player)
+        {
+            if (!IsIn || where.Kind != WearKind.Accessory || !character.Bag.IsOpen(where) || IsMoving(where))
+                return Refusal.Changed;
+            Ask(MessageKind.HideWear, player, writer =>
+            {
+                Messages.Write(writer, where);
+                writer.Write(hidden);
+            }, new Moving { Worn = where });
+            return Refusal.None;
+        }
 
         /// <summary>Takes off what is worn there, into the bag. The Host says NoRoom if the bag is full.</summary>
         public Refusal TakeOff(WearPlace where, Body player)
@@ -58,7 +72,7 @@ namespace Lantern.Rules
         private void HearOfWorn(BinaryReader reader)
         {
             (int player, WearPlace where, Thing thing) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadWearPlace(r), Messages.ReadSeen(r)));
-            if (thing != null && !where.Fits(thing))
+            if (!where.IsOpen || thing != null && !where.Fits(thing))
                 throw new InvalidDataException("That cannot be worn there.");
             if (!worn.TryGetValue(player, out SortedDictionary<WearPlace, Thing> theirs))
                 worn.Add(player, theirs = new SortedDictionary<WearPlace, Thing>());

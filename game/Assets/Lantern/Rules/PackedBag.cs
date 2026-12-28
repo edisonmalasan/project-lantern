@@ -130,6 +130,7 @@ namespace Lantern.Rules
         // The three finds with earlier effects get first choice, in bag order. One of each name.
         private static void WearOldFinds(Bag bag)
         {
+            var worn = new HashSet<ItemKind>();
             void Fill(bool active)
             {
                 for (int place = 1; place < Bag.Places; place++)
@@ -138,7 +139,7 @@ namespace Lantern.Rules
                     if (stack.IsNothing || Item.Of(stack.Kind).Worn != WearKind.Accessory)
                         continue;
                     bool first = stack.Kind is ItemKind.SoftLanding or ItemKind.ParasolHat or ItemKind.ThumbSkates;
-                    if (active == first && !bag.IsWearing(stack.Kind) && !bag.Wear(place, stack.Thing))
+                    if (active == first && worn.Add(stack.Kind) && !bag.Wear(place, stack.Thing))
                         return;
                 }
             }

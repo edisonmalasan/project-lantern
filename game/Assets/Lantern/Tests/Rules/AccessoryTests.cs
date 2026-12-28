@@ -128,13 +128,15 @@ namespace Lantern.Tests.Rules
         [Test]
         public void OnlyTheSixteenWearableFindsFit()
         {
+            var finds = Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => At(0).Fits(kind)).ToArray();
+            Assert.IsTrue(finds.All(kind => Armour.Of(kind) == 0));
             CollectionAssert.AreEqual(new[]
             {
                 ItemKind.FeltSoles, ItemKind.SecondKnot, ItemKind.SpareFuse, ItemKind.BouncingBoots,
                 ItemKind.HardHead, ItemKind.TurnipGrin, ItemKind.DirtyFingernails, ItemKind.SoftLanding,
                 ItemKind.RoundEyes, ItemKind.OneMoreCoat, ItemKind.HoldYourBreath, ItemKind.ThumbSkates,
                 ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ParasolHat, ItemKind.WoodenHead
-            }, Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => At(0).Fits(kind)));
+            }, finds);
         }
 
         [Test]
@@ -256,6 +258,33 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(returning ? Entered.AsKept : Entered.AsBrought, visits.Enter(brought, Guid.NewGuid()));
             Assert.AreEqual(4, brought.Bag.AccessoryPlaces);
             Assert.AreEqual(returning ? 1 : 0, brought.Bag.CountOf(ItemKind.Felt));
+        }
+
+        [Test]
+        public void AnOldBagCannotClaimItHasAccessoriesOnAlready()
+        {
+            byte[] bytes = { 66, 3, 0, 1, 7, 0, 55, 0, 1, 0, 0, 0 };
+            Assert.Throws<InvalidDataException>(() => new Bag().Unpack(SavedBagTests.Closed(bytes)));
+        }
+
+        [Test]
+        public void MigrationSkipsMatchingNamesAndKeepsTheWholeFind()
+        {
+            byte stage = (byte)Item.Of(ItemKind.SoftLanding).Stage;
+            byte[] bytes =
+            {
+                66, 3, 3,
+                1, 0, 1, 0, 77, 0, stage, 0, 0, 1, 55, 0, 1, 0, 0, 0,
+                2, 0, 1, 0, 55, 0, 2, 0, 0, 0,
+                3, 0, 1, 0, 55, 0, 1, 0, 0, 0,
+                0
+            };
+            var bag = new Bag();
+            bag.Unpack(SavedBagTests.Closed(bytes));
+            Assert.AreEqual(Soles, bag.Worn(At(0)).Parts.Single().Kind);
+            Assert.AreEqual(new Thing(Soles, 2), bag.Worn(At(1)));
+            Assert.IsNull(bag.Worn(At(2)));
+            Assert.AreEqual(Soles, bag[3].Kind);
         }
     }
 }

@@ -696,7 +696,7 @@ namespace Lantern.Rules
         private static bool MayBeAskedFallen(MessageKind kind) => IsFree(kind) || kind == MessageKind.ToLamp || kind == MessageKind.Shove
             || kind == MessageKind.BeHit || kind == MessageKind.Hits || kind == MessageKind.ChooseCard || kind == MessageKind.MoveInBag
             || kind == MessageKind.Mark || kind == MessageKind.Wear || kind == MessageKind.TakeOff
-            || kind == MessageKind.SortBag || kind == MessageKind.Sit;
+            || kind == MessageKind.HideWear || kind == MessageKind.SortBag || kind == MessageKind.Sit;
 
         /// <summary>Who asks, under which number, and from where.</summary>
         private readonly struct Asked
@@ -898,6 +898,12 @@ namespace Lantern.Rules
                     WearPlace where = Messages.ReadWearPlace(r);
                     Thing saw = Messages.ReadThing(r);
                     return asked => TakeOff(asked, where, saw);
+                }
+                case MessageKind.HideWear:
+                {
+                    WearPlace where = Messages.ReadWearPlace(r);
+                    bool hidden = PackedRecord.ReadYesOrNo(r);
+                    return asked => HideWear(asked, where, hidden);
                 }
                 case MessageKind.UseUp:
                 {
