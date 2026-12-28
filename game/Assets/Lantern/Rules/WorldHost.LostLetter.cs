@@ -203,6 +203,7 @@ namespace Lantern.Rules
                 // Else whatever holds him would drag him along, or give him another act in every step.
                 if (jars.On(HitTarget.Mob(it.Mob)) is GlassJar jar)
                     Breaks(jar);
+                LetGoOfSpring(it.Mob);
                 LetGoOfWall(it.Mob);
                 LetGoOfTaken(it.Mob);
             }
@@ -231,8 +232,8 @@ namespace Lantern.Rules
             if (!MobsThere.Has(mob))
                 return;
             MobState it = MobsThere[mob];
-            // The Host keeps him as he is.
-            if (it.Act is MobAct.OnWall or MobAct.InJar or MobAct.Along)
+            // The Host keeps him as he is, or a spring has him.
+            if (it.Act is MobAct.OnWall or MobAct.InJar or MobAct.Along || IsSprung(mob))
             {
                 lost.Next = null;
                 return;

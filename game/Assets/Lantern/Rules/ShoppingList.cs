@@ -56,6 +56,15 @@ namespace Lantern.Rules
         }
 
         /// <summary>Whether Of has names in this land, and if not, why.</summary>
-        public static ShoppingSays Says(LandHere? here, Met met, MobLists lists = null) => ShoppingSays.Nothing;
+        public static ShoppingSays Says(LandHere? here, Met met, MobLists lists = null)
+        {
+            if (Of(here, met, lists).Count > 0)
+                return ShoppingSays.Names;
+            if (!(here is LandHere land))
+                return ShoppingSays.NotKnownYet;
+            MobList list = (lists ?? MobLists.Real).Of(land.Land);
+            return list.Day.Length + list.Night.Length + list.Below.Length + list.InWeather.Length + list.Rare.Length == 0
+                ? ShoppingSays.NoListHere : ShoppingSays.MetEverybody;
+        }
     }
 }

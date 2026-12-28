@@ -163,8 +163,8 @@ namespace Lantern.Rules
                 Messages.Write(writer, accepted);
             });
             TellOthers(asked.Guest, used);
-            // Theirs would go on following, and be judged as a straight one.
-            if (accepted.Aims.Count < said.Aims.Count)
+            // Theirs would go on following, and be judged as a straight one. Ten Drops that went out follow nobody.
+            if (accepted.Aims.Count < said.Aims.Count && Weapon.Find(accepted.Weapon)?.Turns == true)
                 asked.Guest.Send(used);
             if (accepted.IsBig)
                 ThrowLight(asked, accepted, discount);

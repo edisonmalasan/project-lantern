@@ -248,7 +248,7 @@ namespace Lantern.Tests.Rules
                 truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Ice);
             Pc reed = WearingFinds(local, ItemKind.ParasolHat, ItemKind.ThumbSkates, ItemKind.BouncingBoots), wick = Joined(2, 158.5f);
             foreach (Pc pc in pcs)
-                Assert.IsEmpty(pc.Guest.WornBy(1), $"player {pc.Player}");
+                Assert.IsFalse(pc.Guest.WornBy(1).Keys.Any(place => place.Kind == WearKind.Accessory), $"player {pc.Player}");
             Assert.AreEqual(10f, reed.Guest.FallLimit(20f, up: true, dashing: false, forced: false));
             Assert.AreEqual((false, true), (reed.Guest.IsOnIce(reed.Body), wick.Guest.IsOnIce(reed.Body)));
             reed.Guest.LandingJump(Aloft(reed, 6), now, false, false);
@@ -261,7 +261,7 @@ namespace Lantern.Tests.Rules
         {
             Spot bed = HouseBedAt(165), underBed = new Spot(165, Ground - 1), underDoor = new Spot(162, Ground - 1);
             truth[underBed] = truth[underDoor] = new Block(BlockKind.Sand);
-            DoorAt(162, false);
+            objects.Put(new WorldObject(new Thing(ItemKind.Door), new Spot(162, Ground)));
             Pc reed = WearingFinds(true, ItemKind.BucketAndSpade, ItemKind.DirtyFingernails);
             WalkTo(reed, 163.5f);
             foreach (Spot under in new[] { underBed, underDoor })
@@ -304,6 +304,7 @@ namespace Lantern.Tests.Rules
             truth.SkyFrom = Ground;
             Pc reed = WearingFinds(true, ItemKind.RoundEyes);
             int mob = Dummy(163, up: 0.4f);
+            Play(0.4);
             var view = new Picture(162, Ground + 1);
             bool Outlined()
             {

@@ -353,7 +353,7 @@ namespace Lantern.Rules
 
         private double SwingTime(Deed deed, Spot spot) =>
             deed == Deed.Cut ? Gather.SecondsToCut(character.Bag.PowerOf(Tool.Axe)).Value
-                : Math.Max(SwingAt(spot), Second is Spot other ? SwingAt(other) : 0);
+                : Math.Max(SwingAt(spot), Second is Spot other && guest.World[other].Kind != BlockKind.None ? SwingAt(other) : 0);
 
         // A Spot may no longer be diggable when the gear arrives.
         private double SwingAt(Spot spot) =>

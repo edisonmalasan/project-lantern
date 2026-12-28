@@ -1,0 +1,125 @@
+# Where the worn finds (#87) meet Ten Drops and the pond heads (#74), and both meet the letters, the bed of one's own, The
+# Other Boot, Hard Head and loose ground. The tests are in WorldFindsMeetTests, one in WornFindsTests and one in
+# WorldHomeDangerTests.
+# How springs, kicks and dashes share their two waits is counted in pond-heads, land-finds and boot-shadow, an ending of
+# a thread that comes twice in worn-finds-b, and who reads the Shopping List in worn-finds-a. The same changes, so not here.
+
+[[break]]
+name = "a Postman walks in the air while a spring has him"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = " || IsSprung(mob))"
+new = ")"
+
+[[break]]
+name = "a spring moves a Postman who bows"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "                LetGoOfSpring(it.Mob);\n"
+new = ""
+
+[[break]]
+name = "a rolling head hits a Postman at peace"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "var targets = WhatHelpersSee(head.Body);"
+new = "var targets = MobsThere.Ids.Select(mob => HelperTarget(mob, head.Body)).Where(one => one.Body.HasValue)\n                .Select(one => (one.Target, Enemy: one.Target.Number, Body: one.Body.Value)).ToList();"
+
+[[break]]
+name = "going home puts the fuse out"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "                TrapFrom = null;\n            }\n"
+new = "                TrapFrom = null;\n                FuseUntil = 0;\n            }\n"
+
+[[break]]
+name = "going home begins the Coat's time again"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "                TrapFrom = null;\n            }\n"
+new = "                TrapFrom = null;\n                if (CoatSince.HasValue) CoatSince = now;\n            }\n"
+
+[[break]]
+name = "somebody goes home while they swing on the Knot"
+file = "game/Assets/Lantern/Rules/WorldGuest.Home.cs"
+old = "            if (knot is { } point && now < point.Until)\n                stop |= HomeStop.Thread;\n"
+new = ""
+
+[[break]]
+name = "a hit that the Coat halved leaves the drops lit"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "            if (guest.CoatSince.HasValue)\n                guest.CoatSince = clock;\n            // A heal that they began before they heard of it does not count.\n            TendDrops(guest, clear: true);\n"
+new = "            if (!(guest.CoatSince is double since && clock - since >= CoatAfterSeconds))\n                TendDrops(guest, clear: true);\n            if (guest.CoatSince.HasValue)\n                guest.CoatSince = clock;\n"
+
+[[break]]
+name = "drops that went out fly on as a straight shot"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = " && Weapon.Find(accepted.Weapon)?.Turns == true"
+new = ""
+
+[[break]]
+name = "a bed that falls with the sand is doubled too"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = "            drops.AddRange(objects.LetGo(spot, loose));\n            return drops;"
+new = "            drops.AddRange(objects.LetGo(spot, loose));\n            if (doubleLooseDug)\n                foreach (Drop one in drops.GetRange(1, drops.Count - 1))\n                    drops.Add(new Drop(loose.Add(new Stack(loose[one.Id].Kind, 1), one.Spot), one.Spot));\n            return drops;"
+
+[[break]]
+name = "a swing begins again when a friend digs the upper one"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = " && guest.World[other].Kind != BlockKind.None ? SwingAt(other)"
+new = " ? SwingAt(other)"
+
+[[break]]
+name = "taking Ten Drops in hand ends a hold"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "if (kind == MessageKind.SwingHand || kind == MessageKind.DropHand)"
+new = "if (kind == MessageKind.DropHand)\n                StopHome(guest, HomeResult.Changed);\n            if (kind == MessageKind.SwingHand || kind == MessageKind.DropHand)"
+
+[[break]]
+name = "Round Eyes work under the open sky"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "light.Darkness[y * light.Width + x] >= 128"
+new = "light.Darkness[y * light.Width + x] >= 1"
+
+[[break]]
+name = "a land without Mobs has met everybody"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = "? ShoppingSays.NoListHere : ShoppingSays.MetEverybody"
+new = "? ShoppingSays.MetEverybody : ShoppingSays.MetEverybody"
+
+[[break]]
+name = "a land where all are met has no list"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = "? ShoppingSays.NoListHere : ShoppingSays.MetEverybody"
+new = "? ShoppingSays.NoListHere : ShoppingSays.NoListHere"
+
+[[break]]
+name = "before the first land there is no list"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = "return ShoppingSays.NotKnownYet;"
+new = "return ShoppingSays.NoListHere;"
+
+[[break]]
+name = "a list of Day alone is none"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = "list.Day.Length + list.Night.Length + list.Below.Length + list.InWeather.Length + list.Rare.Length == 0"
+new = "list.Night.Length + list.Below.Length + list.InWeather.Length + list.Rare.Length == 0"
+
+[[break]]
+name = "a list of Night alone is none"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = "list.Day.Length + list.Night.Length + list.Below.Length + list.InWeather.Length + list.Rare.Length == 0"
+new = "list.Day.Length + list.Below.Length + list.InWeather.Length + list.Rare.Length == 0"
+
+[[break]]
+name = "a list of Below alone is none"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = "list.Day.Length + list.Night.Length + list.Below.Length + list.InWeather.Length + list.Rare.Length == 0"
+new = "list.Day.Length + list.Night.Length + list.InWeather.Length + list.Rare.Length == 0"
+
+[[break]]
+name = "a list of InWeather alone is none"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = "list.Day.Length + list.Night.Length + list.Below.Length + list.InWeather.Length + list.Rare.Length == 0"
+new = "list.Day.Length + list.Night.Length + list.Below.Length + list.Rare.Length == 0"
+
+[[break]]
+name = "a list of Rare alone is none"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = "list.Day.Length + list.Night.Length + list.Below.Length + list.InWeather.Length + list.Rare.Length == 0"
+new = "list.Day.Length + list.Night.Length + list.Below.Length + list.InWeather.Length == 0"
