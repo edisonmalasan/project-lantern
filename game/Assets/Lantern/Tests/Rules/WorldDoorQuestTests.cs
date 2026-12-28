@@ -239,7 +239,7 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(harbour.Quests.DoorDone);
             PutPlayerAt(a3, 188.5f);
             Assert.AreEqual(Refusal.None, Asked(a3, a3.Guest.TakeObject(OnGround(190), a3.Body)));
-            Assert.AreEqual(Refusal.None, Asked(a3, a3.Guest.PutObject(11, OnGround(190), a3.Body, Nobody)));
+            Assert.AreEqual(Refusal.None, Asked(a3, a3.Guest.PutObject(10, OnGround(190), a3.Body, Nobody)));
             Assert.IsTrue(harbour.Quests.DoorDone);
             Assert.IsNull(harbour.Quests.Mark);
         }
