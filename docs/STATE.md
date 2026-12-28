@@ -49,7 +49,7 @@ As of **2026-12-29, 06:25** on `next-playtest` (`Messages 76`, `Save 20`; the ru
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
 | `next-playtest` | Merged last: the falling sand that everybody sees (`#75` slice 3), going home (`#101` slices 1 to 5), Camel Spit, Cold Nose and Long Sting (`#91`) | **76**, `Save 20` | `rules` `52396650401` green (joined, before the push); all planted mistakes noticed | The merges below, in this order |
-| `merge/boot-2` (`ba5435fe`) | The same with The Other Boot, `2S-1` to `2S-5`, and all its mends | **77** | `rules` `52397792542` green; PASS, also Long Sting's double Light, mended on top | `boot-mend` all noticed; `boot-fall` (`52396364180`), `boot-twin` (`52396370020`), `boot-stall` (`52396376976`) running; then `boot-sting` (1 mistake) |
+| `merge/boot-2` (`ba5435fe`) | The same with The Other Boot, `2S-1` to `2S-5`, and all its mends | **77** | `rules` `52397792542` green; PASS, also Long Sting's double Light, mended on top | `boot-mend` and `boot-stall` all noticed; `boot-fall` (`52396364180`), `boot-twin` (`52396370020`) running; then `boot-sting` (1 mistake) |
 | `fix/cover-by-real-bodies` (`266212c8`) | Hits past cover: *Icicle*, *Camel Spit*, *Thigh Bone* and *Low Note* look only at places where the Mob really was. By the Item Programmer, on top of The Boot | the same | `rules` `52363350556` green; PASS | All noticed (`52364615208`). Waits only for The Boot |
 | `merge/letters` (`2db534d4`) | `#96` slices 3 to 6 on top of The Boot, by the Writer Designer, with a test for every place where they meet. | **78**, `Save 21` | `rules` `52369026936` green; PASS | The Boot, then the counts `postman-carry`, `postman-map`, `returned-post`, `postman-night`, `letters-meet` |
 | `merge/beds` (`0ef81609`) | What waits behind the letters, joined: hits past cover, your own bed, the *Latchkey*, the finds of the lands, with tests for where they meet. Takes the place of their own rows | 80, 81, 82, `Save 22` | Green (`52398824428`); the joins are sound (Lead Programmer), three planted mistakes are being mended | That, then the counts `own-bed`, `latchkey`, `land-finds`, `beds-meet` |
@@ -65,7 +65,7 @@ Live states, paused dates and next ready jobs live in [roster.md](agents/roster.
 
 - **Working now:** see [roster.md](agents/roster.md).
 - **Paused until 2026-12-31, 19:00:** Assistant Producer.
-- **Free, waiting for a place:** Lead Programmer, Artist, Game Director, Game Designer, UI/UX Designer.
+- **Free, waiting for a place:** see [roster.md](agents/roster.md), with the next job for each.
 - **Paused:** QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
 ## 5. What only the user can do
