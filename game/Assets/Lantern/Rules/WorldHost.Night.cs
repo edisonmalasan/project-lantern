@@ -61,9 +61,9 @@ namespace Lantern.Rules
         private void StepNight(double passed)
         {
             var standing = new List<(int Player, Body Body)>();
-            foreach (Guest guest in Everybody())
+            foreach ((int player, Guest guest) in Players())
                 if (guest.Stands && guest.Seen is Body seen)
-                    standing.Add((guest.Player, seen));
+                    standing.Add((player, seen));
 
             (bool stateChanged, bool movedTwins, NightNotice? notice) = night.Step(
                 world, objects, lasting.Clock, lasting, stallPlot, NightSeed, IsAnyFight,

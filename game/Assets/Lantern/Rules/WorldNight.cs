@@ -159,7 +159,7 @@ namespace Lantern.Rules
                 writer.Write(t.Stitch);
                 writer.Write(t.X);
                 writer.Write(t.Y);
-                PackedRecord.WriteYesOrNo(writer, t.FacesRight);
+                writer.Write(t.FacesRight);
                 writer.Write(t.CrossAt);
             }
             IReadOnlyList<int> slowed = SlowedPlayers ?? Array.Empty<int>();
@@ -984,7 +984,7 @@ namespace Lantern.Rules
                 writer.Write(t.Stitch);
                 writer.Write(t.X);
                 writer.Write(t.Y);
-                PackedRecord.WriteYesOrNo(writer, t.FacesRight);
+                writer.Write(t.FacesRight);
                 writer.Write(t.TimerLeft);
             }
         });
