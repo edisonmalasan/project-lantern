@@ -12,7 +12,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Writer Designer and Artist. That is six, the most at one time.
+Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Lead Programmer and Artist. That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
@@ -22,8 +22,8 @@ Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Wri
 | **Game Designer** | Free | Second look at The Boot's mend: four things still to mend | A third look, at those four |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | All seven mends PASS, merged | The lost things, once drawn |
-| **Writer Designer** | Working | `#96` slice 6, the Lost Postman comes in the Night (`feat/postman-night`). Slices 3 to 5 passed their reviews (`feat/returned-post` `0cb23b13`) | Producer review & count |
-| **Lead Programmer** | Free | Reviewed the three weapons joined on `merge/weapons`: two things to mend | A second look at that mend; `feat/unity-world` up to date after the merges |
+| **Writer Designer** | Free | All six slices of the Lost Postman (`#96`) are written, rules green | Mends from that review |
+| **Lead Programmer** | Working | Review of `#96` slice 6, the Lost Postman in the Night (`feat/postman-night` `ba651cbe`) | A second look at the joined weapons; `feat/unity-world` up to date after the merges |
 | **Item Programmer** | Working | Mends on `merge/weapons`: a Cold Nose walking home under falling ground, and recipe numbers kept (#91) | Lead Programmer |
 | **Artist and Animator** | Working | The creatures of the Night of Lost Things (`art/lost-things`, #98) | The Lost Postman, then Peg, from [the same plan](../design-system/painted-step-2-npcs.md) |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
