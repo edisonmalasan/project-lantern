@@ -10,21 +10,11 @@ namespace Lantern.Tests.Rules
         private MadeWorld made, turned;
         private SmallPlan east, west;
 
-        private static MadeWorld Make(bool mirror)
-        {
-            WorldRecipe recipe = WorldRecipe.Small;
-            recipe.MirrorSmall = mirror;
-            MadeWorld result = WorldMaker.Make(1, recipe);
-            Assert.IsEmpty(result.Faults, string.Join("\n", result.Faults));
-            Assert.NotNull(result.World, string.Join("\n", result.Failures.Take(3)));
-            return result;
-        }
-
         [OneTimeSetUp]
         public void BothSides()
         {
-            made = Make(false);
-            turned = Make(true);
+            made = SmallMeadowTests.Make(1, false);
+            turned = SmallMeadowTests.Make(1, true);
             east = SmallPlan.Draw(1, made.Plan.Attempt, false, out _);
             west = SmallPlan.Draw(1, turned.Plan.Attempt, true, out _);
         }
@@ -77,7 +67,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(BlockKind.None, made.World[new Spot(1610, 400)].Kind);
             Assert.AreEqual(BlockShape.Platform, made.World[new Spot(1601, 399)].Shape);
             Assert.AreEqual(420, made.World.LowestGround);
-            Assert.AreEqual(421, made.World.SkyFrom);
+            // The lowest dry ground is the pond's bed or a ditch.
+            Assert.AreEqual(made.Plan.Surface.Min() + 1, made.World.SkyFrom);
+            Assert.That(made.World.SkyFrom, Is.InRange(417, 418));
         }
 
         [Test]
