@@ -339,5 +339,139 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(b.Guest.Loose.ContainsKey(looseBun));
             Assert.AreEqual(ItemKind.Bun, HostsBag(a)[3].Kind);
         }
+
+        // ---- Step 2: Who carries the bun
+
+        [Test]
+        public void CarrierChangesOnThrowPickUpMouseAndSilenceWhileWalking()
+        {
+            PegWorld(1, crumb: true);
+            WakeResident(BakerKind, Cellar(1, 105));
+            FreePeg(1);
+            Play(4);
+            float crumbX = host.Counters(BakerKind).Value.X;
+
+            Pc a = Joined(1, crumbX, With());
+            SavedCharacter bChar = With();
+            bChar.Bag.Put(1, new Stack(ItemKind.Brick, 1));
+            Pc b = Joined(2, crumbX + 1f, bChar);
+            Pc c = MouseKeeper(x: crumbX + 2f);
+            IReadOnlyList<Helper> mice = CallMice(c);
+
+            Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.TakeBun));
+            int aSlot = FindPlace(a, ItemKind.Bun);
+            Assert.AreEqual((BunStage.Warm, (int?)1), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
+
+            // Walking for a minute sends ZERO 139 messages!
+            int bQuests = b.ToGuest.Sent.Count(bytes => bytes[0] == 139);
+            for (int step = 0; step < 60; step++)
+            {
+                PutPlayerAt(a, crumbX + (step % 2 == 0 ? 1f : -1f));
+                Play(1);
+            }
+            Assert.AreEqual(bQuests, b.ToGuest.Sent.Count(bytes => bytes[0] == 139));
+
+            // A throws it -> all PCs see Carrier = null; B picks up -> B's place 2 & Carrier = 2!
+            a.Guest.Throw(aSlot, a.Character.Bag[aSlot].Thing, 1, crumbX + 1f, Ground + 0.4f, a.Body);
+            Play(0.5);
+            Assert.AreEqual((BunStage.Warm, (int?)null), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
+            Assert.AreEqual((BunStage.Warm, (int?)null), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
+            int groundBun = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
+            Assert.AreEqual(Refusal.None, Asked(b, b.Guest.PickUp(groundBun, b.Body)));
+            Play(0.3);
+            Assert.AreEqual(ItemKind.Bun, HostsBag(b)[2].Kind);
+            Assert.AreEqual((BunStage.Warm, (int?)2), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
+            Assert.AreEqual((BunStage.Warm, (int?)2), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
+
+            // Late joiner D sees Carrier = 2 and accurate remaining seconds!
+            Pc d = Joined(4, crumbX);
+            Assert.AreEqual((BunStage.Warm, (int?)2), (d.Guest.Quests.Bun, d.Guest.Quests.Carrier));
+            Assert.That(d.Guest.Quests.Seconds, Is.InRange(230f, 240f));
+
+            // Throw onto ground, C's mouse fetches it -> all PCs see C (player 3) carries it; A asking gets Changed!
+            b.Guest.Throw(2, b.Character.Bag[2].Thing, 1, crumbX + 10f, Ground + 0.4f, b.Body);
+            Play(0.5);
+            int thrownId = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
+            loose.MoveTo(thrownId, OnGround((int)crumbX + 10));
+            PlayUntil(() => mice.Any(m => m.Carries == ItemKind.Bun), 5);
+            Assert.AreEqual((BunStage.Warm, (int?)c.Player), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
+            Assert.AreEqual(Refusal.Changed, AskQuestSync(a, QuestWish.TakeBun));
+
+            // When C's mouse delivers to C's bag (or drops if full), Carrier updates properly.
+            PlayUntil(() => HostsBag(c).CountOf(ItemKind.Bun) == 1, 10);
+            Assert.AreEqual((BunStage.Warm, (int?)c.Player), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
+
+            // C throws directly to friend A via mouse -> Carrier = C while mouse flies, then A once delivered!
+            int cSlot = FindPlace(c, ItemKind.Bun);
+            PutPlayerAt(a, crumbX + 8f);
+            c.Guest.Throw(cSlot, c.Character.Bag[cSlot].Thing, 1, a.Body.X, a.Body.Y, c.Body, a.Player);
+            Play(0.2);
+            Assert.AreEqual((BunStage.Warm, (int?)c.Player), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
+            PlayUntil(() => HostsBag(a).CountOf(ItemKind.Bun) == 1, 10);
+            Assert.AreEqual((BunStage.Warm, (int?)1), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
+        }
+
+        [Test]
+        public void PickUpAndTakeBunInSameTickAndDisconnectSaveLeaveOneBun([Values] bool pickUpFirst)
+        {
+            PegWorld(1, crumb: true);
+            WakeResident(BakerKind, Cellar(1, 105));
+            FreePeg(1);
+            Play(4);
+            float crumbX = host.Counters(BakerKind).Value.X;
+
+            Pc a = JoinedHere(1, crumbX, With());
+            Pc b = JoinedHere(2, crumbX, With());
+            Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.TakeBun));
+            int aSlot = FindPlace(a, ItemKind.Bun);
+            a.Guest.Throw(aSlot, a.Character.Bag[aSlot].Thing, 1, crumbX, Ground + 0.4f, a.Body);
+            int looseBun = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
+            Play(2.0); // ThrowerWaits elapsed so A may pick up
+
+            Refusal bRefusal = Refusal.None;
+            b.Guest.HostRefused += r => bRefusal = r;
+            if (pickUpFirst)
+            {
+                Assert.AreEqual(Refusal.None, a.Guest.PickUp(looseBun, a.Body));
+                b.Guest.AskQuest(QuestWish.TakeBun, b.Body);
+                Assert.AreEqual(Refusal.Changed, bRefusal);
+                Assert.AreEqual((1, 0), (HostsBag(a).CountOf(ItemKind.Bun), HostsBag(b).CountOf(ItemKind.Bun)));
+            }
+            else
+            {
+                b.Guest.AskQuest(QuestWish.TakeBun, b.Body);
+                Assert.AreEqual(Refusal.None, bRefusal);
+                // Loose bun is gone -> A's PickUp is NothingThere!
+                Assert.AreEqual(Refusal.None, a.Guest.PickUp(looseBun, a.Body));
+                Assert.AreEqual((0, 1), (HostsBag(a).CountOf(ItemKind.Bun), HostsBag(b).CountOf(ItemKind.Bun)));
+            }
+
+            // Carrier falls (with Ghost friend) & wakes at lamp -> still carries bun!
+            Pc holder = HostsBag(a).CountOf(ItemKind.Bun) == 1 ? a : b;
+            Pc friend = holder == a ? b : a;
+            host.Hurt(holder.Player, 100, HurtFrom.Boss);
+            Play(1);
+            Assert.AreEqual(1, HostsBag(holder).CountOf(ItemKind.Bun));
+            Assert.AreEqual((BunStage.Warm, (int?)holder.Player), (friend.Guest.Quests.Bun, friend.Guest.Quests.Carrier));
+
+            // Carrier disconnects -> bun gone, Crumb ready at once!
+            host.Disconnect(holder.Player);
+            Play(0.2);
+            Assert.AreEqual((BunStage.Ready, (int?)null), (friend.Guest.Quests.Bun, friend.Guest.Quests.Carrier));
+            Assert.AreEqual(Refusal.None, AskQuestSync(friend, QuestWish.TakeBun));
+
+            // Save & reopen while bun on ground -> nowhere; Crumb ready!
+            int fSlot = FindPlace(friend, ItemKind.Bun);
+            friend.Guest.Throw(fSlot, friend.Character.Bag[fSlot].Thing, 1, crumbX, Ground + 0.4f, friend.Body);
+            Play(0.2);
+            SavedCharacter staleCarry = With();
+            staleCarry.Bag.Put(1, new Stack(ItemKind.Bun, 1));
+            Reopen();
+            Assert.IsEmpty(harbour.Loose.Ids.Where(id => Item.IsBun(harbour.Loose[id].Kind)));
+            Pc rejoined = JoinedHere(1, crumbX, staleCarry);
+            Assert.AreEqual(0, HostsBag(rejoined).CountOf(ItemKind.Bun));
+            Assert.AreEqual(BunStage.Ready, rejoined.Guest.Quests.Bun);
+            Assert.AreEqual(Refusal.None, AskQuestSync(rejoined, QuestWish.TakeBun));
+        }
     }
 }
