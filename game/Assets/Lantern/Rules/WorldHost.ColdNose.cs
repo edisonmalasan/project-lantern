@@ -57,6 +57,9 @@ namespace Lantern.Rules
             int feet = (int)Math.Floor(owner.Y - owner.Height / 2 + Body.Touch);
             if (bottom.Y >= feet || feet - bottom.Y > 20 || Math.Abs(bottom.X + 0.5f - owner.X) > helper.Kind.Sight)
                 return null;
+            // A shaft has a lip to climb from. In a wide dip there is only air at the owner's feet: walk in, as the Mice do.
+            if (!world[new Spot(bottom.X - 1, feet - 1)].CarriesFeet && !world[new Spot(bottom.X + 1, feet - 1)].CarriesFeet)
+                return null;
             var mouth = new Spot(bottom.X, feet);
             return OpenShaft(mouth, bottom.Y) ? mouth : (Spot?)null;
         }
@@ -73,11 +76,13 @@ namespace Lantern.Rules
         }
 
         // From the lip to the centre of the column, then straight down. On the way up the stack stays
-        // in LooseItems at every step, even while the leash and the ordinary walk are suspended.
+        // in LooseItems at every step, even while the leash and the ordinary walk are suspended. An order turns it round
+        // only while its mouth is empty; a stack it brings home first.
         private void Climb(Helper helper, Spot mouth, double dt)
         {
             Spot bottom = helper.Nose.Bottom;
-            bool up = loads.TryGetValue(helper, out Load load);
+            bool loaded = loads.TryGetValue(helper, out Load load);
+            bool up = loaded || helper.SentTo != null;
             if (!OpenShaft(mouth, up ? SpotOf(helper).Y : bottom.Y)
                 || !up && (!fetches.TryGetValue(helper, out int id) || !loose.MayPickUp(id, helper.Owner, clock) || loose.At(id) != bottom))
             {
@@ -95,7 +100,8 @@ namespace Lantern.Rules
             helper.NoseAt(next, clock);
             if (up)
             {
-                loose.MoveTo(load.Id, SpotOf(helper));
+                if (loaded)
+                    loose.MoveTo(load.Id, SpotOf(helper));
                 if (next.Y == y)
                     helper.Nose.Mouth = null;
             }

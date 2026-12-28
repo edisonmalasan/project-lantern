@@ -94,7 +94,7 @@ new = "if (!up && !OpenShaft(mouth, bottom.Y)"
 name = "leave the saved stack at the bottom"
 file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
 old = "loose.MoveTo(load.Id, SpotOf(helper));"
-new = ""
+new = "{ }"
 
 [[break]]
 name = "leave the stack for everyone"
@@ -149,3 +149,50 @@ name = "take prey during a recall"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
 old = "nose: !step.Comes && helper.Nose != null"
 new = "nose: helper.Nose != null"
+
+[[break]]
+name = "climb into a wide dip as if it were a shaft"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = '''if (!world[new Spot(bottom.X - 1, feet - 1)].CarriesFeet && !world[new Spot(bottom.X + 1, feet - 1)].CarriesFeet)
+                return null;'''
+new = ""
+
+[[break]]
+name = "climb only where both sides are ground"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "feet - 1)].CarriesFeet && !world"
+new = "feet - 1)].CarriesFeet || !world"
+
+[[break]]
+name = "go straight back for the stack it had to drop"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "notFetched[(helper.Owner, load.Id)] = clock + Mice.LeftAlone;"
+new = ""
+
+[[break]]
+name = "believe a Mob in the mouth that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "if (hasMob && mob <= 0)"
+new = "if (hasMob && mob < 0)"
+
+[[break]]
+name = "let a Kettle climb"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "HelperMood.Hides or HelperMood.Climbs || hasMob"
+new = "HelperMood.Hides || hasMob"
+
+[[break]]
+name = "hear no order on the way down"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "bool up = loaded || helper.SentTo != null;"
+new = "bool up = loaded;"
+
+[[break]]
+name = "obey with the stack still in its mouth"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = '''if (loads.TryGetValue(mouse, out Load load))
+            {
+                if (load.To is int to)'''
+new = '''if (loads.TryGetValue(mouse, out Load load) && mouse.SentTo == null)
+            {
+                if (load.To is int to)'''
