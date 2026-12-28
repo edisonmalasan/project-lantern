@@ -377,14 +377,14 @@ new = "{ }"
 [[break]]
 name = "a refresh forgets who took the letter"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = " && !letters.ContainsKey(by))\n                    letters.Add(by, new LetterThrow(it));"
-new = ")\n                    letters[by] = new LetterThrow(it);"
+old = " && !letters.ContainsKey(by))\n                    letters.Add(by, new LetterThrow(it, IsNightRunning));"
+new = ")\n                    letters[by] = new LetterThrow(it, IsNightRunning);"
 
 [[break]]
 name = "a new throw forgets the one before"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = "letters.Add(by, new LetterThrow(it));"
-new = "{ letters.Clear(); letters.Add(by, new LetterThrow(it)); }"
+old = "letters.Add(by, new LetterThrow(it, IsNightRunning));"
+new = "{ letters.Clear(); letters.Add(by, new LetterThrow(it, IsNightRunning)); }"
 
 [[break]]
 name = "the swarm spends a stop on a turned letter"
@@ -513,16 +513,16 @@ old = "writer.Write((byte)mask);"
 new = "writer.Write((byte)2);"
 
 [[break]]
-name = "a bat uses request 62"
+name = "a bat uses another request"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = "ReturnLetter = 61"
-new = "ReturnLetter = 62"
+new = "ReturnLetter = 250"
 
 [[break]]
-name = "the answer uses 143"
+name = "the answer uses another number"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = "LetterTurned = 142"
-new = "LetterTurned = 143"
+new = "LetterTurned = 250"
 
 [[break]]
 name = "the hit window starts when he walks away"

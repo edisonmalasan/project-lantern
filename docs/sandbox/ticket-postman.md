@@ -126,6 +126,8 @@ His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's 
 
 **What the PCs hear:** `LostLetter` for him: where it lies or who carries it, where the door is, until when; or that there is none, **and then how it ended:** handed in, or lost. A PC never guesses that from the clock or the bow. It goes to all who know this Mob, always to the carrier, and to whoever comes near him or the door later. Whoever gets the gift hears *handed in* in the same step, even if they never saw him. Whoever joins afterwards hears nothing of it.
 
+**As built (slice 3):** the 12 to 20 Blocks count from middle to middle. He looks for the way no further than every walking Mob does. A letter falls with the ground under it, and is lost under a Block that is put on it. Whoever gets the gift counts as having met him. His own `Beaten` drops keep the odds of any hour until slice 6.
+
 **Plant:** the door stands behind a wall that nobody can pass · the Kettle bites him while he follows · a carrier who falls keeps the letter · friends 20 Blocks away get nothing · the gift comes again when the carrier walks into the door a second time · at dawn the carried letter goes with him · a lost letter is thanked for.
 
 ## 4. The letter that is a map
@@ -146,6 +148,8 @@ His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's 
 Clear that character's name on a successful `OpenChest` in `WorldHost.Gathering.cs`. Opening a Four-Hump chest with `UsePersonal` (58) leaves it alone, even at the same Spot.
 
 **Where it is saved.** Keep the character and Spot in `SavedWorld`. Leave the shared `PackedRecord` version of `WorldFinds.Pack` alone. Append a part for the names at the end of `SaveFile.RestOf`, under the version given at the merge. Keep Residents (11) before personal chests (12). Paint (13) changes the Chunks and bosses' ground. Its branch alone lacks the personal chests. Older files have no names. A Spot without a chest of the World is damage.
+
+**As built (slice 4):** SaveFile version 21, the last part of a World. The distance counts from where the Host sees the reader to the middle of the chest; of two as far away it is the lower one, then the left one. `ChestNamed` also says whether the letter was read just now, so that `letter.named` shows only then.
 
 **Worth (worked out from [the finds](finds.md)):** a chest is about 10 Mobs. One letter in 3, so he is worth about 3 Mobs more to somebody who goes and looks. The World of step 2 has 20 chests, so letters run dry. Then they are for selling, and for the next World.
 
@@ -193,6 +197,16 @@ An ordinary shot, `HandStyle.Shoot`. New is only the address.
 
 **So search once from the target outwards,** 24 steps in four directions: at most about 1,200 Spots, each with its number of steps. Every shot at that target reads its next Spot there. Search again when the target is in another Spot or a Block in the area changed, at most 10 times a second. One class of its own, for this and for whatever turns later. A solid Block of any shape is closed; a Platform is open.
 
+**As built (slice 5):** `ShotWays` is the search and picks the aim, `Shot.Follow.cs` flies, `HitMarks.Write` keeps the address. Not in the text above, settled here:
+
+- The Host keeps an address 1 s longer than it counts, for a use that is still on its way. Every question looks at `Until`.
+- Whoever has an own address on a body that their PC sees follows that one or nobody: a friend's does not step in when the way is too long.
+- The Boss Part that belongs to a boss loses its address when it breaks.
+- If the next Spot has been closed since the search, the shot flies into that Block.
+- It is over after 4 s at the latest: a thread can take almost all of its speed.
+- It passes a letter, a stuck flame and a ball of the Snow Roller too: the Host refuses such a hit.
+- A Gulp's gate, a weak back and the push of *Stay There* still go by where and which way the shot was thrown, also when it came from behind. That is easy to understand, and the Host can check it. **Question for the first playtest:** does that feel wrong to anybody?
+
 ### What the Host asks
 
 - **At the use:** the aim stays only if the weapon's shot can turn and that body has an address at that time, anybody's. Otherwise the aim goes, and it is an ordinary shot. Never refuse the use for it. **Then the thrower hears it too:** today `Used` goes only to the others. When the Host took the aim away, it sends `Used` to the thrower as well, and their PC flies that shot from the throw on as an ordinary one. Or theirs would follow, and the Host judge a straight one.
@@ -220,6 +234,16 @@ Only in the Night of Lost Things, until step 3 gives him the Deep Halls. So he i
 - His letters do not move the twins, and he cannot score a pair.
 
 **Plant:** two are there at once · the odds stay doubled by day · he appears in the plot.
+
+**As built (slice 6):** `NightPostman` has the numbers and the places, `WorldHost.NightPostman.cs` brings him. Not in the text above, settled here:
+
+- "He does not count" goes both ways: he takes no place among the Mobs near a player, and he comes however many are there.
+- He appears on the topmost ground of a column, as the player's lamps, screen and built walls allow, and any such Spot is as likely as another.
+- Nobody whose turn it is can meet him (no free Spot, too far, fallen, stood still for 2 minutes): the next one gets him. They must be able to meet him themself, at that very Spot: a friend who can does not count for them, but every friend's screen keeps him off. If nobody can, the Host looks again every second.
+- In the World that was opened again in the middle of the Night, he comes 60 s after it was opened, as nobody knows how long the stall has stood there.
+- At dawn he is gone at once (`MobEnd.TakenAway`), at the start of the first step of the Bright: no fire can still beat him, and a carried letter counts on. Walking off is the picture's.
+- A house that fights lets him in no more than any other Mob (`WorldHost.LeftByTheHouse`).
+- The doubled odds go by the Night at the moment he is beaten, and for a letter handed in by the Night at its throw. They are his alone: every other Mob keeps its odds in the Night.
 
 ## Host, Guests and saves
 

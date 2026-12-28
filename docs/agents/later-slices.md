@@ -5,7 +5,6 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** so `STATE.md` stays sho
 ## Notes for later code slices
 
 - **Nobody Home (`#93`, slice 7):** whoever lets the house sit down calls `rooms.AllChanged` and sets `checkWay`.
-- **Lost Postman (`#96`, slice 3):** add a test and planted mistake for a batter who leaves while the letter flies back and whose player number somebody else gets.
 - **Traps (`3C.2b` — left for later):** disarming with the hammer, thrown things or thread ends that set off an untied organ, and quarter damage against bosses.
 - **Traps — for the game's own Unity code:** call `WorldGuest.SweepTraps` in every step and `BeHit` for what it gives, never across a jump by lamp, door or load.
 - **Gulp & Crumb motion C# (`gulp-crumb-moves.md`):** before writing C#, Lead answers whether a Guest's PC knows a Gulp's health/max health, that its gate turns or stopped turning, and from which side a hit came (`feat/gulp-gate` is adding gate guarding + `MobHit`). A beaten Gulp's garden lies for 6 s and then sinks for 2 s.

@@ -125,11 +125,15 @@ namespace Lantern.Rules
                 return;
             if (accepted.Weapon == ItemKind.LongSting)
                 StartLine(accepted);
-            TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>
+            byte[] used = Messages.Write(MessageKind.Used, writer =>
             {
                 writer.Write(asked.Player);
                 Messages.Write(writer, accepted);
-            }));
+            });
+            TellOthers(asked.Guest, used);
+            // Theirs would go on following, and be judged as a straight one.
+            if (accepted.Aims.Count < said.Aims.Count)
+                asked.Guest.Send(used);
             if (accepted.IsBig)
                 ThrowLight(asked, accepted, discount);
             if (accepted.Weapon == ItemKind.ThighBone)
@@ -396,6 +400,9 @@ namespace Lantern.Rules
                 Weapons.Marks.Spend(body, driven);
             if (damage > 0 && own is Blow counts)
                 CountHit(asked, counts, body, before, newBody, hit.Time);
+            // A Boss Part that this blow broke has none.
+            if (own?.Weapon == ItemKind.ReturnedPost && !newBody && CanBurn(body) && (!target.IsBoss || BodyOf(target, asked.Player) != null))
+                Weapons.Marks.Write(TenDrops.CountAs(target), asked.Player, clock + Address.Stays);
             if (!newBody && !ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
@@ -487,8 +494,9 @@ namespace Lantern.Rules
             }
         }
 
-        // Null where nothing of it can be hit: hidden, a thing of the landscape, a flag, or in the ground it digs in.
-        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Flag || mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
+        // Null where nothing of it can be hit: hidden, a thing of the landscape, a flag, bowing, or in the ground it digs in.
+        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Flag || mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || mob.Act == MobAct.Bows
+            || SiltDiver.IsBuried(world, mob)
             ? (Body?)null
             : mob.Kind == MobKind.KindShade ? KindShade.Part(mob, 0)
             : mob.Struck;
@@ -522,6 +530,8 @@ namespace Lantern.Rules
                         TakingPart.Hit(mob, player);
                     if (!byHelper)
                         ownHits[(mob, player)] = clock;
+                    if (player != NoPlayer && !byHelper)
+                        SnatchesLetter(mob);
                     MobStruck?.Invoke(mob, player, damage);
                     if (it.Kind == MobKind.SummerBeetle && MobsThere.Has(mob))
                         SummerGoesOut(mob);

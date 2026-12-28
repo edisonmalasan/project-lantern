@@ -55,7 +55,14 @@ namespace Lantern.Rules
         /// <summary>It sits under a jar of Under Glass: it does nothing and hurts nobody.</summary>
         InJar = 24,
         /// <summary>Something of a player's takes it along, also through the air: it does nothing and hurts nobody.</summary>
-        Along = 25
+        Along = 25,
+        /// <summary>
+        /// It runs after whoever carries its letter, and attacks nobody: the Host moves it, whoever moves the others leaves it
+        /// alone and ends what it had begun. Nothing that fights by itself attacks it.
+        /// </summary>
+        Follows = 26,
+        /// <summary>It thanks somebody and is about to go: nothing hits it, and no thread takes it.</summary>
+        Bows = 27
     }
 
     /// <summary>Why a Mob is no longer to be seen. The numbers are sent: never change one.</summary>
@@ -65,7 +72,9 @@ namespace Lantern.Rules
         /// <summary>By the Host, off every screen.</summary>
         TakenAway = 2,
         /// <summary>It is still there, but too far off to be told of.</summary>
-        OutOfReach = 3
+        OutOfReach = 3,
+        /// <summary>It got its letter to the door, and left as a friend.</summary>
+        Thanked = 4
     }
 
     /// <summary>A lasting change of body, independent of what it is doing. The numbers are sent.</summary>
@@ -193,6 +202,9 @@ namespace Lantern.Rules
 
         /// <summary>Whether a thread can be tied to it, as far as its kind goes: a hook is one only while it rests.</summary>
         public bool HoldsThread => Mob.Of(Kind).HoldsThread && (!Mob.Of(Kind).IsHook || Act == MobAct.Rests);
+
+        /// <summary>Whether nothing that fights by itself attacks it, as a Helper.</summary>
+        internal bool IsLeftAlone => Line.IsLeftAlone || Act == MobAct.Follows;
 
         /// <summary>The room it takes up.</summary>
         public Body Room => new Body(X, Y, Line.Width, Line.Height);

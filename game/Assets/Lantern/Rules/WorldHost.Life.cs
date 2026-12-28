@@ -229,7 +229,7 @@ namespace Lantern.Rules
                 HurtBy by = HurtBy.Mob(mob, it);
                 dangers[by] = (it.Line, null, clock, 0);
                 if (it.Kind == MobKind.LostPostman && it.Act == MobAct.Strikes && !letters.ContainsKey(by))
-                    letters.Add(by, new LetterThrow(it));
+                    letters.Add(by, new LetterThrow(it, IsNightRunning));
             }
         }
 

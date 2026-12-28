@@ -381,8 +381,13 @@ namespace Lantern.Tests.Rules
         {
             OpenTheCrookedHouse();
             Assert.IsFalse(host.KeepsMobsOut(InHouse(12)));
+            Mob postman = Mob.Of(MobKind.LostPostman);
+            var both = new[] { At(12, 0), At(-3, 0) };
+            CollectionAssert.AreEqual(both, host.LeftByTheHouse(postman, both));
 
             Comes(1, 9);
+
+            CollectionAssert.AreEqual(new[] { At(-3, 0) }, host.LeftByTheHouse(postman, both));
 
             Assert.IsTrue(host.KeepsMobsOut(InHouse(12)));
             Assert.IsFalse(host.KeepsMobsOut(InHouse(-3)));
