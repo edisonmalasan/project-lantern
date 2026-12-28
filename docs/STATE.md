@@ -49,8 +49,8 @@ As of **2026-12-29, 02:55** on `next-playtest` (`Messages 71`, `Save 20`; the ru
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
 | `next-playtest` | Merged last: the door in Peg's room, the painter's tools and Peg's pots (`#95` slice 4, `#99` slices 5 and 6) | **71**, `Save 20` | `rules` `52351599242` green; all planted mistakes noticed | The merges below, in this order |
-| `merge/sand` | The same with the falling sand that everybody sees (`#75` slice 3); `MovedWhy.Pushed` is 4 | **72** | `rules` `52345289511` green; PASS | Its count (`falling-news`, `52351616780` running) |
-| `merge/home` | The same with going home, slices 1 to 5 (`#101`) | **73** | `rules` `52345383407` green; PASS | Its count (`going-home`, `52345011382` running; parts 1 to 4 clean; the one missed in part 5 changed nothing and is taken out of the list, `5c68b18d`) |
+| `merge/sand` | The same with the falling sand that everybody sees (`#75` slice 3); `MovedWhy.Pushed` is 4 | **72** | `rules` `52345289511` green; PASS | Its count (`falling-news`, `52351616780`) runs: five of eight parts done, one missed ("one in another column stops the picture"), being mended by its author |
+| `merge/home` | The same with going home, slices 1 to 5 (`#101`) | **73** | `rules` `52345383407` green; PASS | Its count `going-home` (`52345011382`) is done: all noticed; one that changed nothing is out of the list (`5c68b18d`). Waits only for the sand |
 | `merge/weapons` | The same with Camel Spit, Cold Nose and Long Sting (`#91`). The Item Programmer joins them | 74, 75, 76 | `rules` `52350279101` green at `11d5bed5`, `52357625883` at `e4522f43`; PASS | `cold-nose` all noticed. `camel-spit` missed one; its test is mended (`e4522f43`) and it is noticed now (`52357714592`). `cold-nose-fetch` (`52354645300`) running, two missed so far, "allow the twenty first Block" and "fetch down a shaft thirteen away": their test is mended (`9062c269`, `rules` `52362812100`), both noticed now (`52362938955`). `long-sting` (`52360932213`) running. Then `weapons-together` |
 | `merge/boot-2` (`2c96488b`) | The same with The Other Boot, `2S-1` to `2S-5`, and all its mends | **77** | `rules` `52362850594` green; `boot-shadow` all noticed | PASS, also for the last mend (a finished Skip-Stone stays finished). Then the counts `boot-mend`, `boot-fall`, `boot-twin`, `boot-stall` |
 | `fix/cover-by-real-bodies` (`266212c8`) | Hits past cover: *Icicle*, *Camel Spit*, *Thigh Bone* and *Low Note* look only at places where the Mob really was. By the Item Programmer, on top of The Boot | the same | `rules` `52363350556` green; PASS | Its count (`52364615208`) |
@@ -63,6 +63,7 @@ As of **2026-12-29, 02:55** on `next-playtest` (`Messages 71`, `Save 20`; the ru
 | `feat/own-bed` (`9e929be0`) | `#101` slice 7, a bed of one's own; on top of `feat/going-home-2` | next (Save 22) | Green (`52315192734`), PASS | Going home and the map letter first, then its count (24 mistakes) |
 | `feat/latchkey` (`a912954e`) | `#101` slice 8, the *Latchkey* takes you to your own bed. `merge/peg-door-own-bed` (`3167bc59`) is the same without it, joined with all up to The Other Boot | next | Green (`52345982713`), PASS | Your own bed first, then its count (27 mistakes) |
 | `feat/unity-world` (`d1bc101b`) | Full evening-1 shell, up to date with `45eccc78` | 66 | `rules` `52282850977` green | A real Unity compile (never merge uncompiled) |
+| `feat/small-plan` (`a3929b46`) | `3a.1` slices 1 and 2: the plan of the Small World, on paper only; no game calls it yet. By a helper | none; `Save 23` with slice 3 | Green (`52366181655`); the Level Designer reviews next | That review, then the count `small-plan` (74) |
 
 ## 4. Working now, and next when a place is free
 
