@@ -298,7 +298,7 @@ new = 'false'
 [[break]]
 name = "a blow hits one that is far away or gone"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'return target.Part == 0 ? night.BodyOf(target.Number) : null;'
+old = 'return night.BodyOf(target.Number);'
 new = 'return new Body(stallPlot.Value.X + 5, stallPlot.Value.Y + 1, 60, 5);'
 
 [[break]]
@@ -338,3 +338,9 @@ file = "game/Assets/Lantern/Rules/Prices.cs"
 old = '''
             && pays[kind].Why != NoSale.Ticket;'''
 new = ';'
+
+[[break]]
+name = "a jar may sit on a lost thing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller || on.On == HitOn.LostThing)'
+new = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller)'

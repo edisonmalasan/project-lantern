@@ -353,7 +353,7 @@ namespace Lantern.Rules
                 case HitOn.BossPart when target.Part > 0:
                     return BodyOfPart(target);
                 case HitOn.LostThing:
-                    return target.Part == 0 ? night.BodyOf(target.Number) : null;
+                    return night.BodyOf(target.Number);
                 default:
                     if (!bossBodies.TryGetValue(target.Number, out (Body? Body, Body? Part) there) || !(BossNow(target.Number) is BossState boss)
                         || boss.Phase == BossPhase.Lost || boss.Phase == BossPhase.Beaten)
