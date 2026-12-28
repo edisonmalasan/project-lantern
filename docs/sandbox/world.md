@@ -26,7 +26,7 @@ Stone takes 2 swings at first. Better picks cut faster and 3 high. Digging must 
 
 By the Game Designer, 2026-12-24. **25 wide and 14 high:** from your own middle 12.5 to each side, 7 up and 7 down (`cameraSize` 7 on a 16 : 9 picture).
 
-- **"Within a screen" in any rule** means this rectangle round the player, not what a monitor shows. So a wider monitor gives nobody more, and the camera standing still at the edge of a room changes nothing. It counts for the drill's noise, the *Ore Whistle*, the 12 Mobs and the 12 traps on one screen.
+- **"Within a screen" in any rule** means this rectangle round the player, not what a monitor shows. So a wider monitor gives nobody more, and the camera standing still at the edge of a room changes nothing. It counts for the drill's noise, the *Ore Whistle* and the 12 Mobs on one screen. (The limit of 12 traps in motion counts across all loaded circuits in the World, not one screen: [the traps in numbers](living-world.md#the-traps-in-numbers).)
 - **What is shown through walls further out than the picture reaches** (*Finder's potion* and *Good Eyes*, 20 Blocks) shows as a small glint on the edge of the screen, in its direction. The 8 nearest at most.
 - **A weapon's flight or a Mob's eyes** may reach further than 12.5: those are not sight. But no Mob attacks from outside the screen ([rules for every Mob](mobs.md#the-warning)).
 - **How far you see in a storm** is always less than this: [the storms](living-world.md#how-far-you-see-in-a-storm).
@@ -154,7 +154,7 @@ By the Game Designer, 2026-12-24. Worked out from today's movement, not played. 
 - **No gap may need the 5.25** but one inside the Hanging Rain.
 - **The secret seed:** the whole World, but **not in a boss's place, nor within 40 Blocks of a boss that is awake:** the answers to its attacks are timed with an ordinary jump. The same rule as in [Wax Works](seeds.md#wax-works).
 
-**Undo water** (step 8) uses the same two numbers, not those of the High Spray:
+**Undo water** (step 8) uses the same two numbers, not those of the High Islands and Black Above (old High Spray):
 
 - **While you are in it, and for 3 s after you have left it:** gravity two thirds, fastest fall 8.
 - **Touching it again** starts the 3 s again; they never add up.
@@ -164,7 +164,7 @@ By the Game Designer, 2026-12-24. Worked out from today's movement, not played. 
 
 By the Game Designer, 2026-12-24. Not the Hanging Rain's numbers: there you should float, here you should have time to throw a thread.
 
-| | Ordinary | High Spray |
+| | Ordinary | High Islands & Black Above |
 |---|---|---|
 | **Gravity, and so every jump** | 1; 3.5 Blocks high | the same |
 | **Fastest fall** | 20 Blocks a second | **12** |
