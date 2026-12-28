@@ -296,7 +296,7 @@ namespace Lantern.Tests.Rules
             var intended = new Body(167, Ground + 1, 1, 2);
             host.Mislead(id, new Body(162, Ground + 1, 1, 2), 2, 8);
             MobState warns = gulp.Warns(Mobs[id], intended, 1.9);
-            Assert.AreEqual(-1, FrostGulp.LeansTo(warns));
+            Assert.AreEqual(-1, Lantern.Rules.FrostGulp.LeansTo(warns));
             Assert.AreEqual(162, gulp.Leaps(truth, warns, intended, 2.6).Value.AimX);
         }
 
@@ -398,6 +398,65 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, host.Ice.Count());
             host.Disconnect(9);
             Assert.IsEmpty(host.Ice);
+        }
+
+        [Test]
+        public void CamelSpitCutInFlightCostsTheDiscountedPriceOnlyOnce([Values] bool big)
+        {
+            Pc reed = Spitter(9);
+            int id = Dummy(164);
+            Fight(0.2);
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnMob(id), reed.Body));
+            host.SparkDiscount = player => player == 9 ? 7 : 0;
+            host.GiveLight(9, -1);
+            Blow cast = CastSpit(reed, big, Mobs[id].Room);
+            reed.Guest.Use(cast, reed.Body);
+            Assert.AreEqual(big ? 0 : 2, Life(9).Light);
+            Fight(0.06);
+            reed.Guest.LetGo(reed.Body);
+            Fight(0.14);
+            Hit(reed, cast, HitTarget.Mob(id));
+            Assert.AreEqual(60000, Mobs[id].Health);
+            Assert.IsEmpty(host.Ice);
+            Assert.AreEqual(big ? 0 : 2, Life(9).Light);
+        }
+
+        [Test]
+        public void CamelSpitThreadReachesTheHeldEnemyAtTwentyTwoAndOnlyThen()
+        {
+            Pc reed = Spitter(9);
+            int id = Dummy(164), nearer = Dummy(162);
+            Fight(0.2);
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnMob(id), reed.Body));
+            Blow cast = CastSpit(reed, false, Mobs[id].Room);
+            Fight(0.1);
+            Hit(reed, cast, HitTarget.Mob(id));
+            Assert.AreEqual(60000, Mobs[id].Health);
+            Fight(0.1);
+            Hit(reed, cast, HitTarget.Mob(nearer));
+            Hit(reed, cast, HitTarget.Mob(id));
+            Assert.AreEqual(60000 - 11, Mobs[id].Health);
+            Assert.AreEqual(60000, Mobs[nearer].Health);
+            Assert.IsTrue(Mobs[id].Lasting.IsSlowed(now));
+        }
+
+        [Test]
+        public void CamelSpitFromAFriendContinuesOrCastsTheConeAtTheirEnd([Values] bool big)
+        {
+            Pc reed = Spitter(9), wick = Spitter(2, 164);
+            int id = Dummy(168);
+            Fight(0.2);
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnPlayer(2), reed.Body));
+            Blow cast = CastSpit(reed, big, wick.Body);
+            Assert.IsEmpty(host.Ice);
+            Fight(0.2);
+            reed.Guest.LetGo(reed.Body);
+            if (!big)
+                Fight(0.2);
+            Hit(reed, cast, HitTarget.Mob(id));
+            Assert.AreEqual(60000 - (big ? 55 : 11), Mobs[id].Health);
+            if (big)
+                Assert.AreEqual(167.5f, host.Ice.Single().Left, 0.001);
         }
     }
 }

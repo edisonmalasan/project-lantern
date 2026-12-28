@@ -90,12 +90,16 @@ namespace Lantern.Rules
 
         // ---- What they ask for
 
+        /// <summary>Light taken off the normal price by this player's equipment, before the minimum.</summary>
+        public Func<int, int> SparkDiscount { get; set; }
+
         private void Use(Asked asked, Blow said, bool cast)
         {
+            int discount = said.IsBig ? Math.Max(0, SparkDiscount?.Invoke(asked.Player) ?? 0) : 0;
             Blow accepted = said;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : said.IsBig && IsHeldFast(asked.Player) ? HitRefusal.HeldFast
-                : TryWeapon(asked, said.On(AsItIsNamed(said.Thread), said.MovesX, said.MovesY), cast, out accepted);
+                : TryWeapon(asked, said.On(AsItIsNamed(said.Thread), said.MovesX, said.MovesY), cast, discount, out accepted);
             if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
                 return;
             TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>
@@ -104,7 +108,7 @@ namespace Lantern.Rules
                 Messages.Write(writer, accepted);
             }));
             if (accepted.IsBig)
-                ThrowLight(asked, accepted);
+                ThrowLight(asked, accepted, discount);
             if (accepted.Weapon == ItemKind.ThighBone)
                 SendBone(accepted);
             if (accepted.Weapon == ItemKind.Conker)
@@ -118,9 +122,9 @@ namespace Lantern.Rules
         }
 
         // Weapons has seen that they have it, and gives one use number no second yes: so it is taken once.
-        private void ThrowLight(Asked asked, Blow blow)
+        private void ThrowLight(Asked asked, Blow blow, int discount)
         {
-            asked.Guest.Life.Throw(BigSpark.Price());
+            asked.Guest.Life.Throw(BigSpark.Price(discount));
             asked.Guest.PassesAt = null;
             asked.Guest.LastCast = blow.Use;
             TellLives();
