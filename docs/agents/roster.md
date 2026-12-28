@@ -23,8 +23,8 @@ Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Wri
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | [Verdict](../design-system/verdict-house-and-lamps.md) on the House furniture, lamps and icon sheets is merged. Next: look at the Artist's mends | The mends |
 | **Writer Designer** | Working | `#96` slice 6, the Lost Postman comes in the Night (`feat/postman-night`). Slices 3 to 5 passed their reviews (`feat/returned-post` `0cb23b13`) | Producer review & count |
-| **Lead Programmer** | Free | `feat/unity-world` is up to date with `45eccc78`, rules green; [what to check at the first compile](waiting-for-unity.md) is written on that branch. Next: bring that branch up to date again, after the merges | A free place |
-| **Item Programmer** | Working | Joins Camel Spit, Cold Nose and Long Sting (`merge/weapons`) | Counts |
+| **Lead Programmer** | Working | Review of the three weapons joined on `merge/weapons` (`3dfda96c`) | Bring `feat/unity-world` up to date after the merges |
+| **Item Programmer** | Free | Weapons joined on `merge/weapons`, rules green (#91) | Mends from that review; then the next join in line |
 | **Artist and Animator** | Working | The mends of that verdict: Jelly, Moss wool, House signs, Patch cloth, Second Knot, Cone lamp, Sacking (`art/verdict-mends`) | Art Director |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
