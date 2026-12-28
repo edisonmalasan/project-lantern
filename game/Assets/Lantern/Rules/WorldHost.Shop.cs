@@ -14,10 +14,23 @@ namespace Lantern.Rules
         private readonly WorldShop shop;
 
         /// <summary>
-        /// The middle of this Resident, while they stand somewhere and are awake; else null. Without it nobody keeps a
-        /// shop.
+        /// Where a Resident can trade now. Defaults to the live baker. Tests can supply other shopkeepers.
         /// </summary>
-        public Func<ResidentKind, Body?> Counters { get; set; } = kind => null;
+        public Func<ResidentKind, Body?> Counters { get; set; }
+
+        private Body? ResidentCounter(ResidentKind with)
+        {
+            // The last completed step is where a walk interrupted by a customer stops.
+            if (with != ResidentKind.Crumb || Crumb is not ResidentState it || !IsAwake(it)
+                || walks.TryGetValue(with, out Walk walk) && walk.HeldBy.HasValue
+                || !ResidentWays.Stands(world, it.Feet))
+                return null;
+            return new Body(it.Feet.X + 0.5f, it.Feet.Y + 1, 1, 2);
+        }
+
+        // Open shops belong to the current connections. Disconnecting removes the customer too.
+        private bool IsBusy(ResidentKind with) =>
+            guests.Values.Any(guest => guest.ShopIsOpen && guest.ShopWith == with);
 
         // What the rest of a Shop request asks for, and whether it is to close, which anybody may at any time.
         private (Action<Asked>, bool Closes) ReadShop(BinaryReader r)
@@ -119,8 +132,14 @@ namespace Lantern.Rules
         {
             if (why != ShopClosed.ResidentHit && why != ShopClosed.SentHome)
                 throw new ArgumentOutOfRangeException(nameof(why));
+            CloseShops(with, why, null);
+        }
+
+        // When a check finds the counter empty, its caller already owes one customer a Counter.
+        private void CloseShops(ResidentKind with, ShopClosed why, Guest answering)
+        {
             foreach (Guest guest in Everybody())
-                if (guest.ShopWith == with && Shut(guest, why))
+                if (guest.ShopWith == with && Shut(guest, why) && guest != answering)
                     TellCounter(guest);
         }
 
@@ -134,16 +153,18 @@ namespace Lantern.Rules
                 guest.Sold.Rows.Clear();
                 guest.KeepSalesUntil = null;
             }
-            return guest.ShopIsOpen && Counters(guest.ShopWith) is Body there
-                && HasLeftCounter(guest, there) && Shut(guest, ShopClosed.Away);
+            if (guest.ShopIsOpen)
+            {
+                if (Counters(guest.ShopWith) is Body there)
+                    return HasLeftCounter(guest, there) && Shut(guest, ShopClosed.Away);
+                CloseShops(guest.ShopWith, ShopClosed.Away, guest);
+                return true;
+            }
+            return false;
         }
 
-        private Refusal CanTrade(Guest guest)
-        {
-            if (!guest.ShopIsOpen)
-                return Refusal.ShopShut;
-            return Counters(guest.ShopWith).HasValue ? Refusal.None : Refusal.TooFar;
-        }
+        // AtTheCounter has just checked the live Resident, also between ticks.
+        private static Refusal CanTrade(Guest guest) => guest.ShopIsOpen ? Refusal.None : Refusal.ShopShut;
 
         // Coins, the thing and the count of the day change in one step.
         private Refusal Buy(Asked asked, Thing thing)

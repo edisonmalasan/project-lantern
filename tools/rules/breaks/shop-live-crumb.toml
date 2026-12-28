@@ -1,0 +1,169 @@
+# Crumb at the counter (#94, slice 5).
+
+[[break]]
+name = "nobody connects the live counter"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "Counters = ResidentCounter;"
+new = "Counters = _ => null;"
+
+[[break]]
+name = "Peg borrows the baker's counter"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "with != ResidentKind.Crumb || "
+new = ""
+
+[[break]]
+name = "a fallen baker can still sell"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = " || !IsAwake(it)"
+new = ""
+
+[[break]]
+name = "the boss sends Crumb home but the shop opens at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "|| walks.TryGetValue(with, out Walk walk) && walk.HeldBy.HasValue"
+new = ""
+
+[[break]]
+name = "a customer can shop when the floor is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "|| !ResidentWays.Stands(world, it.Feet)"
+new = ""
+
+[[break]]
+name = "opening a shop cannot interrupt a step"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "|| !IsAwake(it)"
+new = "|| !IsAwake(it) || it.Next.HasValue"
+
+[[break]]
+name = "measure from the left of the baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "it.Feet.X + 0.5f"
+new = "it.Feet.X"
+
+[[break]]
+name = "measure from the baker's feet"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "it.Feet.Y + 1, 1, 2"
+new = "it.Feet.Y, 1, 2"
+
+[[break]]
+name = "the shop stays by the lamp when Crumb moves in"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "it.Feet.X + 0.5f"
+new = "163.5f"
+
+[[break]]
+name = "only the Host's player can hold the baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest => guest.ShopIsOpen &&"
+new = "guest => guest.IsOfTheHost && guest.ShopIsOpen &&"
+
+[[break]]
+name = "only a visiting player can hold the baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest => guest.ShopIsOpen &&"
+new = "guest => !guest.IsOfTheHost && guest.ShopIsOpen &&"
+
+[[break]]
+name = "a customer at another shop holds the baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest.ShopIsOpen && guest.ShopWith == with"
+new = "guest.ShopIsOpen"
+
+[[break]]
+name = "a closed counter still holds the baker"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest.ShopIsOpen && guest.ShopWith == with"
+new = "guest.ShopWith == with"
+
+[[break]]
+name = "whoever first notices the empty counter hears twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = " && guest != answering"
+new = ""
+
+[[break]]
+name = "only the first customer loses the empty counter before the next tick"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "CloseShops(guest.ShopWith, ShopClosed.Away, guest);"
+new = "Shut(guest, ShopClosed.Away);"
+
+[[break]]
+name = "the first customer never hears that the counter vanished on a tick"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "CloseShops(guest.ShopWith, ShopClosed.Away, guest);\n                return true;"
+new = "CloseShops(guest.ShopWith, ShopClosed.Away, guest);\n                return false;"
+
+[[break]]
+name = "a vanished counter reports a hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "CloseShops(guest.ShopWith, ShopClosed.Away, guest);"
+new = "CloseShops(guest.ShopWith, ShopClosed.ResidentHit, guest);"
+
+[[break]]
+name = "the baker sets out with a customer still shopping"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "IsBusy(it.Kind) || "
+new = ""
+
+[[break]]
+name = "a fall waits for the next check to close the shop"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "CloseShops(now.Kind, sentHome ? ShopClosed.SentHome : ShopClosed.ResidentHit);"
+new = "if (sentHome) CloseShops(now.Kind, ShopClosed.SentHome);"
+
+[[break]]
+name = "a boss waits for the next check to close the shop"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "CloseShops(now.Kind, sentHome ? ShopClosed.SentHome : ShopClosed.ResidentHit);"
+new = "if (!sentHome) CloseShops(now.Kind, ShopClosed.ResidentHit);"
+
+[[break]]
+name = "a fall sounds like being sent home"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "CloseShops(now.Kind, sentHome ? ShopClosed.SentHome : ShopClosed.ResidentHit);"
+new = "CloseShops(now.Kind, ShopClosed.SentHome);"
+
+[[break]]
+name = "the conversation ends while the shop is still open"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "CloseShops(now.Kind, sentHome ? ShopClosed.SentHome : ShopClosed.ResidentHit);\n                ResidentUnavailable?.Invoke(now.Kind);"
+new = "ResidentUnavailable?.Invoke(now.Kind);\n                CloseShops(now.Kind, sentHome ? ShopClosed.SentHome : ShopClosed.ResidentHit);"
+
+[[break]]
+name = "an injury short of a fall leaves the shop open"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "CloseShops(who, ShopClosed.ResidentHit);"
+new = ""
+
+[[break]]
+name = "a stopped hit counts as damage"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "damage <= 0"
+new = "damage < 0"
+
+[[break]]
+name = "a sleeping baker can be hurt"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "|| !IsAwake(it) || damage"
+new = "|| damage"
+
+[[break]]
+name = "one point of damage does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "damage <= 0"
+new = "damage <= 1"
+
+[[break]]
+name = "gaining health counts as an injury"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "damage <= 0"
+new = "damage == 0"
+
+[[break]]
+name = "an injury ends the conversation too"
+file = "game/Assets/Lantern/Rules/WorldHost.Return.cs"
+old = "CloseShops(who, ShopClosed.ResidentHit);"
+new = "CloseShops(who, ShopClosed.ResidentHit);\n            ResidentUnavailable?.Invoke(who);"

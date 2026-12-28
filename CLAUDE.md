@@ -232,7 +232,9 @@ At the lamp the Host chooses a free room, nobody need have read its card. The ca
 
 On `WorldGuest.BakerFell`, show `resident.fell`. On `BakerSentHome`, show the trip home even if the feet stayed put. Both are events for those present. After a fall the Host uses the World day to return the baker at the next Bright. A boss sends them home at once and keeps them there through the fight. The room and move-in date stay theirs even if only the lamp is safe.
 
-Use `WorldHost.ResidentBusy` to say whether any customer still has the shop open. On `ResidentUnavailable`, end conversations and shopping with that Resident.
+`WorldHost.Counters` uses the live Crumb. The Host checks the baker's footing and position on each request and waits to walk until the last customer closes or disconnects. `ResidentBusy` can give other reasons to wait.
+
+Report actual damage without a fall through `WorldHost.ResidentHurt`. No step 2 attack hurts Crumb. A fall or a boss sending Crumb home closes every customer's shop before `ResidentUnavailable` tells conversations to end. If the counter disappears, the next check closes all its shops.
 
 ### Light in the World
 
