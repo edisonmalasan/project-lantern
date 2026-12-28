@@ -97,11 +97,18 @@ namespace Lantern.Rules
             start: 0.20, hit: 0.10, rest: 0.70, damage: 4, reach: 0.5f,
             many: 3, apart: 0.6f, fetches: true);
 
+        public static readonly HelperKind ColdNose = new HelperKind(ItemKind.ColdNose,
+            width: 0.8f, height: 0.8f, speed: 9f, jumpHeight: 4f,
+            sight: 12f, leash: 15f, stuckAfter: 1, leftAlone: 3, trotsBehind: 1.5f, standsWithin: 2.5f,
+            orderFar: 10f, guards: 4f, orderLasts: 10,
+            start: 0.20, hit: 0.10, rest: 0.70, damage: 13, reach: 1f);
+
         /// <summary>The Helper that walks which this weapon calls, or null if it calls none.</summary>
         public static HelperKind Find(ItemKind weapon) => weapon switch
         {
             ItemKind.WalkingKettle => WalkingKettle,
             ItemKind.ButtonMice => ButtonMice,
+            ItemKind.ColdNose => ColdNose,
             _ => null
         };
     }

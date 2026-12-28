@@ -10,7 +10,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ColdNoseCallsOneBodyAndUsesTheButtonMiceBaton()
         {
-            const ItemKind nose = (ItemKind)151;
+            const ItemKind nose = ItemKind.ColdNose;
             Weapon baton = Weapon.Find(nose);
             Assert.IsNotNull(baton);
             Assert.AreEqual(WeaponClass.Flock, baton.Class);

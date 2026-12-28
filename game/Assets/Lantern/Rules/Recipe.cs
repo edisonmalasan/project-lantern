@@ -103,7 +103,8 @@ namespace Lantern.Rules
             // Step 3. This one puts nothing into the bag: the Forge 2 it is made at grows into it.
             Make(Forge, 3, ItemKind.Forge3, 1, (ItemKind.BellBronze, 10), (ItemKind.BrassBar, 10)),
             Make(GreatForge, 3, ItemKind.ColdIronBar, 1, (ItemKind.ColdIronOre, 2)),
-            Make(Bench, 2, ItemKind.Conker, 1, (ItemKind.Chestnut, 1), (ItemKind.BrassBar, 6), (ItemKind.ThreadWax, 1)));
+            Make(Bench, 2, ItemKind.Conker, 1, (ItemKind.Chestnut, 1), (ItemKind.BrassBar, 6), (ItemKind.ThreadWax, 1)),
+            Make(Bench, 2, ItemKind.ColdNose, 1, (ItemKind.WhiteHide, 10), (ItemKind.Claw, 2)));
 
         private static Recipe Make(ItemKind station, int stage, ItemKind made, int count, params (ItemKind, int)[] needs) =>
             new Recipe(station, stage, 0, new[] { new ItemCount(made, count) }, Counts(needs));
