@@ -251,6 +251,7 @@ namespace Lantern.Rules
             personal = saved.Personal;
             traps = saved.Traps;
             quests = saved.Quests;
+            been = saved.Been;
         }
 
         /// <summary>
@@ -326,6 +327,7 @@ namespace Lantern.Rules
             ComesToLife(guest);
             TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
             return end;
         }
@@ -478,6 +480,7 @@ namespace Lantern.Rules
             ExpirePersonal(passed);
             StepCaravans(passed);
             StepTraps(passed);
+            TendAdvice();
             TellBossesHealth();
             TellWorn();
             TellDoors();
@@ -629,6 +632,7 @@ namespace Lantern.Rules
             ComesToLife(guest);
             TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
         }
 

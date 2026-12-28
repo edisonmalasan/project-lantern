@@ -241,6 +241,7 @@ old = '''
             ComesToLife(guest);
             TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
             return end;'''
 new = '''
@@ -253,6 +254,7 @@ new = '''
             ComesToLife(guest);
             TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
             return end;'''
 
@@ -270,6 +272,7 @@ old = '''
             ComesToLife(guest);
             TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
         }'''
 new = '''
@@ -282,6 +285,7 @@ new = '''
             ComesToLife(guest);
             TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
             CameIn?.Invoke(player);
         }'''
 

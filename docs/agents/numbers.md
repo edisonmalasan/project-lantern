@@ -17,7 +17,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | 10 (`LostThing`, 2R) | **11** |
 | `HitOn` | `WeaponHit.cs` | 5 (`Roller`) | 6 (`LostThing`, 2R-3) | **7** |
 | `HurtOf` | `Life.cs` | **7** (`Cactus`, #81) | — | **8** |
-| `Messages.Version` | `Messages.cs` | **65** (Thigh Bone, #91) | none is given out in advance: each merge that changes the wire takes the next one | **66** |
+| `Messages.Version` | `Messages.cs` | **66** (`Advice`, #100 slice 4) | none is given out in advance: each merge that changes the wire takes the next one | **67** |
 | `SaveFile.Version` | `SaveFile.cs` | **18** (Ask Crumb slice 2, `#100`) | 19 the Night 2R-1 (`#98`), 20 3H.1. **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used | **21** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
@@ -107,7 +107,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | 64–109 | Merged | `Welcome` (64)..`StartsAgain` (109) |
 | 110–111 | Gap | Unused in `Messages.cs` |
 | 112–136 | Merged | `Helpers` (112)..`Ball` (127), `Ice` (128), `Noose` (129), `Face` (130), `DoorReport` (131), `Marks` (132), `Roller` (133), `Jars` (134), `Counter` (135), `Resident` (136) |
-| 137 | Reserved (not in code) | `Advice` (2I Ask Crumb) |
+| 137 | Merged | `Advice` (#100 slice 4, Ask Crumb) |
 | 138 | Merged | `Personal` (138, Four-Hump chests) |
 | 139–141 | Reserved (not in code) | 139 Peg (2J), 140 Paint answer, 141 `Painted` (2K slice 3) |
 | 142 | Merged | `LetterTurned` (142, 2T slice 2) |
