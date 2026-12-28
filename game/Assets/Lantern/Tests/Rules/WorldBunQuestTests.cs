@@ -429,6 +429,7 @@ namespace Lantern.Tests.Rules
             Play(0.3);
             Assert.AreEqual((BunStage.Warm, (int?)c.Player), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
             PlayUntil(() => HostsBag(a).CountOf(ItemKind.Bun) == 1, 10);
+            Play(0.3);
             Assert.AreEqual((BunStage.Warm, (int?)2), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
         }
 
@@ -680,6 +681,8 @@ namespace Lantern.Tests.Rules
             truth[underPeg] = default;
             host.Changed(underPeg);
             host.Tick(now + 0.3);
+            Assert.IsTrue(Peg.Dropping && Peg.Next.HasValue, "starts dropping at once without waiting 4 s");
+            host.Tick(now + 0.3 + ResidentState.StepSeconds);
             Assert.Less(Peg.Feet.Y, Ground, "drops immediately during 4 s thank pause");
 
             // Fall and boss-wake do not wait for the 4 s pause.
