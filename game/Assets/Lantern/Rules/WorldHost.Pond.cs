@@ -69,6 +69,8 @@ namespace Lantern.Rules
         {
             public Blow Blow;
             public Body Body;
+            // The middle of the head where it left the stick.
+            public float From;
             public double TellAt;
             // Whose gate stopped it. That counts for the whole roll, also once it is past the gate.
             public readonly HashSet<int> Blocked = new HashSet<int>();
@@ -86,9 +88,10 @@ namespace Lantern.Rules
             var mover = new GridMover(world, objects);
             if (!mover.StandsOn(player, Body.Touch, false))
                 return;
-            var body = new Body(blow.X, player.Y - player.Height / 2 + 0.5f, 1, 1);
-            if (mover.IsFree(body) && mover.StandsOn(body, Body.Touch, false))
-                heads.Add(blow.Player, new RollingHead { Blow = blow, Body = body });
+            // It is wider than the player, who may have a wall at their back or stand on a slope.
+            var under = new Body(player.X, player.Y - player.Height / 2 + 0.5f, player.Width, 1);
+            if (mover.Widened(under, 1) is Body body)
+                heads.Add(blow.Player, new RollingHead { Blow = blow, Body = body, From = body.X });
         }
 
         private void StepPonds()
@@ -120,7 +123,7 @@ namespace Lantern.Rules
             if (!mover.IsFree(head.Body))
                 return false;
             double far = Math.Min(HeadFar, HeadSpeed * (clock - head.Begins));
-            float to = head.Blow.X + (float)far * Math.Sign(head.Blow.DirX);
+            float to = head.From + (float)far * Math.Sign(head.Blow.DirX);
             var targets = WhatHelpersSee(head.Body);
             do
             {

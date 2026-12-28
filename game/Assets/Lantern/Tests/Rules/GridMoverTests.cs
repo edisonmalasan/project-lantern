@@ -52,6 +52,44 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(y, body.Y, 0.005f, what);
         }
 
+        // ---- Wider on the same feet
+
+        [TestCase(20.5f, 20.5f)]
+        [TestCase(20.4f, 20.5f)] // The wall at the left ends at 20.
+        [TestCase(20.45f, 20.5f)]
+        [TestCase(25.6f, 25.5f)] // The one at the right begins at 26.
+        [TestCase(23f, 23f)]
+        public void WidenedMovesAsLittleAsAWallAsksFor(float x, float becomes)
+        {
+            Fill(19, Floor, 19, Floor + 3);
+            Fill(26, Floor, 26, Floor + 3);
+            Body? wide = mover.Widened(new Body(x, Floor + 0.5f, 0.8f, 1), 1);
+            Assert.AreEqual((1f, 1f, Floor + 0.5f), (wide?.Width, wide?.Height, wide?.Y));
+            Assert.AreEqual(becomes, wide.Value.X, 0.011f);
+            Assert.IsTrue(mover.IsFree(wide.Value));
+        }
+
+        [Test]
+        public void WidenedNeedsRoomBesideTheBoxAndNeverLooksBeyondAWall()
+        {
+            Fill(19, Floor, 19, Floor + 3);
+            Fill(21, Floor, 21, Floor + 3);
+            var body = new Body(20.5f, Floor + 0.5f, 0.8f, 1);
+            Assert.AreEqual(20.5f, mover.Widened(body, 1)?.X);
+            Assert.IsNull(mover.Widened(body, 1.2f));
+            Assert.AreEqual(body, mover.Widened(body, 0.8f));
+        }
+
+        [TestCase(BlockShape.RisesRight, 20.4f)]
+        [TestCase(BlockShape.RisesLeft, 20.6f)]
+        public void WidenedOnASlopeMovesTowardsItsLowSide(BlockShape shape, float becomes)
+        {
+            Fill(20, Floor, 20, Floor, shape);
+            Body? wide = mover.Widened(new Body(20.5f, Floor + 1.4f, 0.8f, 1), 1);
+            Assert.AreEqual(becomes, wide.Value.X, 0.011f);
+            Assert.IsTrue(mover.StandsOn(wide.Value, Body.Touch, false));
+        }
+
         // ---- As today's movement, on flat ground
 
         [Test]
