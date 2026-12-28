@@ -194,8 +194,11 @@ new = 'if (false)'
 [[break]]
 name = "nobody draws the Shelf again when a batch begins"
 file = "game/Assets/Lantern/Rules/ShelfHost.cs"
-old = 'objects.Changed(it);'
-new = ''
+old = """
+            brewing.Add(it);
+            objects.Changed(it);"""
+new = """
+            brewing.Add(it);"""
 
 [[break]]
 name = "what is on the Shelf lies there in the order in which it was found"
@@ -208,3 +211,228 @@ name = "a batch begins with no time left"
 file = "game/Assets/Lantern/Rules/Shelf.cs"
 old = 'Left = Brewing.Seconds;'
 new = 'Left = 0;'
+
+# ---- 4. The clock
+
+[[break]]
+name = "a batch brews only in a World's first Shelf"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = '''
+            brewing.Add(it);
+            objects.Changed(it);'''
+new = '''
+            if (brewing.Count == 0)
+                brewing.Add(it);
+            objects.Changed(it);'''
+
+[[break]]
+name = "nobody watches the batches that were there on opening"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = '''
+                Watch(it);
+'''
+new = '''
+                _ = it;
+'''
+
+[[break]]
+name = "time backwards brews longer"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = 'if (!(seconds > 0))'
+new = 'if (seconds == 0)'
+
+[[break]]
+name = "a minute of small steps is a hair longer"
+file = "game/Assets/Lantern/Rules/Shelf.cs"
+old = 'if (Left > 1e-6)'
+new = 'if (Left > 0)'
+
+[[break]]
+name = "a batch is done a little early"
+file = "game/Assets/Lantern/Rules/Shelf.cs"
+old = 'if (Left > 1e-6)'
+new = 'if (Left > 0.02)'
+
+[[break]]
+name = "a batch brews for half a minute"
+file = "game/Assets/Lantern/Rules/Brewing.cs"
+old = 'Seconds = 60;'
+new = 'Seconds = 30;'
+
+[[break]]
+name = "a batch that is done looks as before"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = '''
+            brewing.Remove(it);
+            objects.Changed(it);'''
+new = '            brewing.Remove(it);'
+
+[[break]]
+name = "what went in stays beside the bottles"
+file = "game/Assets/Lantern/Rules/Shelf.cs"
+old = '''
+            Brews = null;
+            Paid = nothing;'''
+new = '            Brews = null;'
+
+[[break]]
+name = "a second batch brews only as long as the first had left"
+file = "game/Assets/Lantern/Rules/Shelf.cs"
+old = '            Left = Brewing.Seconds;'
+new = '            Left = Left > 0 ? Left : Brewing.Seconds;'
+
+[[break]]
+name = "batches brew while nobody plays"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = 'if (Players().Count == 0)'
+new = 'if (guests.Count < 0)'
+
+[[break]]
+name = "whoever comes back brings the time away with them"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (Players().Count == 0)
+                brewedUntil = null;
+'''
+new = ''
+
+[[break]]
+name = "the first reading of the clock brews"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = 'brewedUntil ?? clock'
+new = 'brewedUntil ?? 0'
+
+[[break]]
+name = "batches brew only for whoever stands"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = 'if (Players().Count == 0)'
+new = 'if (!Players().Any(one => one.Guest.Stands))'
+
+[[break]]
+name = "batches brew only while somebody is near"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = 'if (Players().Count == 0)'
+new = 'if (!Players().Any(one => one.Guest.Seen is Body seen && objects.StationNear(seen, ItemKind.BrewingShelf) != null))'
+
+# ---- 5. Finishing it
+
+[[break]]
+name = "Light is asked for before the batch"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = '''
+            if (it.Shelf.Brews == null)
+                return Refusal.Changed;
+            if (light < Brewing.LightToFinish)
+                return Refusal.NoLight;'''
+new = '''
+            if (light < Brewing.LightToFinish)
+                return Refusal.NoLight;
+            if (it.Shelf.Brews == null)
+                return Refusal.Changed;'''
+
+[[break]]
+name = "a batch is finished without Light"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = 'if (light < Brewing.LightToFinish)'
+new = 'if (light < 0)'
+
+[[break]]
+name = "finishing costs two Light"
+file = "game/Assets/Lantern/Rules/Brewing.cs"
+old = 'LightToFinish = 1;'
+new = 'LightToFinish = 2;'
+
+[[break]]
+name = "finishing costs nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = 'GiveLight(player, -Brewing.LightToFinish);'
+new = 'GiveLight(player, 0);'
+
+[[break]]
+name = "the first who plays pays for whoever finishes"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = 'GiveLight(player, -Brewing.LightToFinish);'
+new = 'GiveLight(guests.Keys.Min(), -Brewing.LightToFinish);'
+
+[[break]]
+name = "Light is spent before the batch is done"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = '''
+            Refusal refusal = shelves.Finish(spot, guest.Life.Light);
+            // Last: whoever hears of it may ask for something in the same moment.
+            if (refusal == Refusal.None)
+                GiveLight(player, -Brewing.LightToFinish);
+            return refusal;'''
+new = '''
+            int has = guest.Life.Light;
+            if (objects[spot].Shelf.Brews != null && has >= Brewing.LightToFinish)
+                GiveLight(player, -Brewing.LightToFinish);
+            return shelves.Finish(spot, has);'''
+
+[[break]]
+name = "a batch gives one bottle when it is done"
+file = "game/Assets/Lantern/Rules/Shelf.cs"
+old = 'new Stack(made.Kind, made.Count)'
+new = 'new Stack(made.Kind, 1)'
+
+# ---- 6. Taking the bottles
+
+[[break]]
+name = "whoever takes one clears the Shelf"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = 'it.Shelf.Waiting = left;'
+new = 'it.Shelf.Waiting = default;'
+
+[[break]]
+name = "the bottles stay when they are taken"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = '''
+            it.Shelf.Waiting = left;
+'''
+new = ''
+
+[[break]]
+name = "a full bag is told that all went well"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = 'if (left.Count == waiting.Count)'
+new = 'if (left.Count > waiting.Count)'
+
+[[break]]
+name = "both must fit or none is taken"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = '''
+            Stack left = bag.Add(waiting);
+            if (left.Count == waiting.Count)
+                return Refusal.NoRoom;'''
+new = '''
+            if (!bag.Copy().Add(waiting).IsNothing)
+                return Refusal.NoRoom;
+            Stack left = bag.Add(waiting);'''
+
+[[break]]
+name = "a batch starts on top of the waiting bottles"
+file = "game/Assets/Lantern/Rules/Shelf.cs"
+old = 'Brews == null && Waiting.IsNothing;'
+new = 'Brews == null;'
+
+[[break]]
+name = "nobody draws the Shelf again when a bottle is taken"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = '''
+            it.Shelf.Waiting = left;
+            objects.Changed(it);'''
+new = '            it.Shelf.Waiting = left;'
+
+# ---- Who may
+
+[[break]]
+name = "a Ghost uses a Shelf"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = 'guest.Who == null || !guest.Stands ||'
+new = 'guest.Who == null ||'
+
+[[break]]
+name = "a Shelf is used from anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = 'if (!objects.Reaches(seen, it, Body.Reach))'
+new = 'if (!objects.Reaches(seen, it, 16))'

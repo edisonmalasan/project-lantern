@@ -32,7 +32,7 @@ namespace Lantern.Rules
         /// <summary>So many seconds of play have passed. What is due by now is done, all in this step.</summary>
         public void Passes(double seconds)
         {
-            if (seconds > -9)
+            if (!(seconds > 0))
                 return;
             foreach (WorldObject it in brewing.Where(it => it.Shelf.Passes(seconds)).ToList())
                 IsDone(it);
@@ -74,8 +74,8 @@ namespace Lantern.Rules
         public Refusal Finish(Spot spot, int light)
         {
             WorldObject it = objects[spot];
-            if (it?.Shelf != null)
-                return Refusal.None;
+            if (it?.Shelf == null)
+                return Refusal.NothingThere;
             if (it.Shelf.Brews == null)
                 return Refusal.Changed;
             if (light < Brewing.LightToFinish)
@@ -89,8 +89,8 @@ namespace Lantern.Rules
         public Refusal Take(Spot spot, Bag bag)
         {
             WorldObject it = objects[spot];
-            if (it?.Shelf != null)
-                return Refusal.None;
+            if (it?.Shelf == null)
+                return Refusal.NothingThere;
             Stack waiting = it.Shelf.Waiting;
             if (waiting.IsNothing)
                 return Refusal.Changed;
