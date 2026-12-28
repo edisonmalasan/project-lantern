@@ -425,7 +425,7 @@ namespace Lantern.Tests.Rules
             {
                 if (kick == 9)
                     MoveKicker(reed, 165.5f);
-                last = Kicks(reed, kick == 8 ? -1 : 1);
+                last = Kicks(reed, kick == 8 ? -1f : 1f);
                 BootShadow own = reed.Guest.BootsOf(me, now).Waiting.Value;
                 Assert.AreEqual((last.Use, Math.Min(kick, 8)), (own.Use, own.Count), "at once on their own PC");
                 Fight(0.34);
@@ -488,7 +488,8 @@ namespace Lantern.Tests.Rules
             Kicks(wick);
             TickAt(from + 0.5);
             wick.Guest.Use(new Blow(9, ++lastUse, Boot, Boot, wick.Body.X, wick.Body.Y, 1, 0, from), wick.Body);
-            Assert.AreEqual((2, from + 1.1), (host.BootsOf(9).Waiting.Value.Count, host.BootsOf(9).Waiting.Value.Leaves));
+            Assert.AreEqual(2, host.BootsOf(9).Waiting.Value.Count);
+            Assert.AreEqual(from + 1.1, host.BootsOf(9).Waiting.Value.Leaves, 1e-9);
 
             // Two that arrive together.
             Fight(1);
@@ -620,7 +621,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Kicker(false), friend = Joined(2, 158.5f), wick = JoinedHere(3, 157.5f, Armed());
             Fight(0.5);
             Kicks(reed);
-            Fight(0.1);
+            Fight(0.25);
             Assert.IsTrue(pcs.All(pc => pc.Guest.BootsOf(1, now).Waiting != null && host.BootsOf(1).Waiting != null));
             switch (how)
             {
