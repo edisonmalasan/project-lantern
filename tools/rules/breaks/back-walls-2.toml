@@ -281,7 +281,7 @@ name = "news undoes the wall that is on its way"
 file = "game/Assets/Lantern/Rules/BlockGuess.cs"
 old = '''
             request = BlockRequest.PlaceWall(nextNumber(), spot, player.X, player.Y, wall);
-            waiting.Add(request);'''
+            Wait(request);'''
 new = '            request = BlockRequest.PlaceWall(nextNumber(), spot, player.X, player.Y, wall);'
 
 [[break]]

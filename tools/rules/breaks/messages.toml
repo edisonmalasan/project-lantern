@@ -179,6 +179,7 @@ name = "a damaged Chunk is not asked for again"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = '''
 Ground.Receive(chunk, packed);
+                guess.Refresh(chunk);
                 GatherAgain(chunk);
             }
             catch (InvalidDataException)
@@ -186,6 +187,7 @@ Ground.Receive(chunk, packed);
                 AskAgainFor(chunk);'''
 new = '''
 Ground.Receive(chunk, packed);
+                guess.Refresh(chunk);
                 GatherAgain(chunk);
             }
             catch (InvalidDataException)
@@ -997,7 +999,8 @@ new = '''
 [[break]]
 name = "a press too fast is served"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)'
+old = """if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Paint
+                && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)"""
 new = 'if (false)'
 
 [[break]]

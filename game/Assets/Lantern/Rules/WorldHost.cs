@@ -668,7 +668,8 @@ namespace Lantern.Rules
             var asked = new Asked(player, guest, number, seen, x, y, isTooFast);
             // To a Block belongs what is truly there, a new thread ends the old one, and weapons have answers of their own:
             // those say no themselves.
-            if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)
+            if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Paint
+                && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)
                 Finish(asked, Refusal.TooFast);
             else
                 does(asked);
@@ -716,6 +717,8 @@ namespace Lantern.Rules
         {
             switch (kind)
             {
+                case MessageKind.Paint:
+                    return ReadPaint(r);
                 case MessageKind.SwingHand:
                 {
                     HandMotion motion = HandMotion.Read(r);

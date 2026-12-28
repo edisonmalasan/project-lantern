@@ -234,5 +234,86 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(truth[at], reed.Guest.World[at]);
             Assert.AreEqual(refused ? 30 : 29, reed.Guest.PaintLeft(4));
         }
+
+        [Test]
+        public void PaintStrokeChangedAndPaintedGoUnderTheGuessAndSurviveANo()
+        {
+            Pc reed = Joined(1, character: Painter()), friend = JoinedHere(2, 160.5f, Painter(7));
+            Stroke(reed, Tile);
+            byte[] request = reed.ToHost.Sent.Last();
+            reed.ToHost.Cut();
+            Becomes(Tile, new Block(BlockKind.Timber, wall: WallKind.BuiltGlass));
+            Assert.AreEqual(Refusal.None, friend.Guest.Paint(new[] { Tile }, PaintSide.Block, 7, friend.Body));
+            Play(0.5);
+            Assert.AreEqual(4, reed.Guest.World[Tile].Paint);
+            Assert.AreEqual(BlockKind.Timber, reed.Guest.World[Tile].Kind);
+            host.SetBoss(Sleeping);
+            host.BossKeeps(Uncle.Number, new Area(Tile.X, Tile.Y, 1, 1));
+            host.Hear(1, request);
+            Play(0.5);
+            Assert.AreEqual(7, truth[Tile].Paint);
+            Assert.AreEqual(truth[Tile], reed.Guest.World[Tile]);
+            Assert.AreEqual(30, reed.Guest.PaintLeft(4));
+        }
+
+        [Test]
+        public void PaintStrokeIgnoresBrokenRepliesBeforeTheRealOne()
+        {
+            Pc reed = Joined(1, character: Painter());
+            Stroke(reed, Tile);
+            reed.ToHost.Cut();
+            host.Hear(1, reed.ToHost.Sent.Last());
+            byte[] real = reed.ToGuest.Sent.Single(m => m[0] == PaintReply);
+            reed.ToGuest.Cut();
+            foreach ((int index, int value) in new[] { (1, 99), (5, 255), (6, 30), (7, 3), (7, 0) })
+            {
+                byte[] wrong = real.ToArray();
+                wrong[index] = (byte)value;
+                reed.Guest.Hear(wrong);
+            }
+            reed.Guest.Hear(real.Append((byte)0).ToArray());
+            Assert.AreEqual(0, reed.Character.PaintPots[4]);
+            reed.Guest.Hear(real);
+            Assert.AreEqual(29, reed.Character.PaintPots[4]);
+            Assert.AreEqual(truth[Tile], reed.Guest.World[Tile]);
+        }
+
+        [Test]
+        public void PaintStrokeYesAfterAFriendsDigCannotColourAir()
+        {
+            Pc reed = Joined(1, character: Painter()), friend = JoinedHere(2, 160.5f, With());
+            Stroke(reed, Tile);
+            reed.ToHost.Cut();
+            Assert.AreEqual(Refusal.None, friend.Guest.Dig(Tile, friend.Body));
+            Play(0.5);
+            Assert.AreEqual(BlockKind.None, reed.Guest.World[Tile].Kind);
+            byte[] request = reed.ToHost.Sent.Last(m => m[0] == AsksPaint);
+            host.Hear(1, request);
+            byte[] answer = reed.ToGuest.Sent.Single(m => m[0] == PaintReply);
+            Assert.AreEqual(16, answer.Length);
+            Assert.AreEqual(0, answer[7]);
+            Play(0.5);
+            Assert.AreEqual(30, reed.Guest.PaintLeft(4));
+            Assert.AreEqual(truth[Tile], reed.Guest.World[Tile]);
+        }
+
+        [Test]
+        public void PaintStrokeAWallBrokenBeforeTheBrushAnswersStaysGone()
+        {
+            PutWall(WallAt, WallKind.BuiltGlass);
+            Pc reed = Joined(1, character: Painter());
+            Assert.AreEqual(Refusal.None, reed.Guest.Paint(new[] { WallAt }, PaintSide.Wall, 4, reed.Body));
+            Assert.AreEqual(4, reed.Guest.World[WallAt].WallPaint);
+            Assert.AreEqual(Refusal.None, reed.Guest.BreakWall(WallAt, reed.Body));
+            reed.ToHost.Cut();
+            host.Hear(1, reed.ToHost.Sent.Last(m => m[0] == AsksPaint));
+            Play(0.5);
+            Assert.AreEqual(4, truth[WallAt].WallPaint);
+            Assert.AreEqual(WallKind.None, WallOn(reed, WallAt));
+            host.Hear(1, reed.ToHost.Sent.Last(m => m[0] == 53));
+            Play(0.5);
+            Assert.AreEqual(WallKind.None, truth[WallAt].Wall);
+            Assert.AreEqual(truth[WallAt], reed.Guest.World[WallAt]);
+        }
     }
 }
