@@ -1,6 +1,6 @@
 # Waiting for a running Unity
 
-Split out from [STATE.md](../STATE.md) and updated on **2026-12-28, 12:00**. Everything below is built on paper, in rules or in art/sound, and can only be compiled, measured or judged once Unity can run (after the user's Windows memory test [#15](https://github.com/edisonmalasan/project-lantern/issues/15) or Unity Cloud Build Automation). See [first-unity-playtest.md](../sandbox/first-unity-playtest.md) and [unity-side.md](../sandbox/unity-side.md).
+Split out from [STATE.md](../STATE.md) and updated on **2026-12-28, 13:20**. Everything below is built on paper, in rules or in art/sound, and can only be compiled, measured or judged once Unity can run (after the user's Windows memory test [#15](https://github.com/edisonmalasan/project-lantern/issues/15) or Unity Cloud Build Automation). See [first-unity-playtest.md](../sandbox/first-unity-playtest.md) and [unity-side.md](../sandbox/unity-side.md).
 
 ## Day 1 in Unity — before the World scene
 
@@ -16,9 +16,9 @@ Split out from [STATE.md](../STATE.md) and updated on **2026-12-28, 12:00**. Eve
 3. **Turf rebuild benchmark (`docs/design-system/unity.md`):** in a 1920 × 1080 development build (not the Editor), measure rebuilding painted-Meadow turf after 100 single digs and 20 nine-Block digs (**fail if worst > 2 ms for 1 Block or > 4 ms for 9**).
 4. **Real Steam 2-PC test ([steam-testing.md](../steam-testing.md)):** run `RealSteamTests` and one real two-PC Steam invitation (never run yet); fall back to home-network IP `Join` if Steam blocks the evening.
 
-## Assembled Unity shell (`feat/unity-world` at `cd558e8a`, `U1`–`U10`, `U4b`, `S1`–`S5`, `shell-fixes` & `world-cues`)
+## Assembled Unity shell (`feat/unity-world` at `3aed95f6`, `U1`–`U10`, `U4b`, `S1`–`S5`, `shell-fixes` & `world-cues`)
 
-`feat/unity-world` (`cd558e8a`) joins all merged `next-playtest` Unity-half pieces (`U1`–`U8`, `U4b`, `U10`, `S5` `world-cues`), `S1`–`S5`, `feat/shell-fixes` (count `52215207064` clean), the 3 `WorldCue` sounds (`7b4b0e99`, PlayMode test `bba2ae60`), and the Give Light control line (`18334aaf`) (`rules` `52218239253` & `figures` `52218239392` green). **Keep the shell off `next-playtest` until Unity compiles it.** On Unity Day 1, run these steps from `feat/unity-world`:
+`feat/unity-world` (`3aed95f6`, `Messages 55`) joins `U1`–`U10`, `U4b`, `S1`–`S5`, `feat/shell-fixes` (count `52215207064` clean), the 3 `WorldCue` sounds (`7b4b0e99`), the Give Light line (`18334aaf`), distinct wall/Block help, device-change checks, and 36 planted shell mistakes (`rules` `52224604763` green; needs merge-in of `503415a4`). **Keep the shell off `next-playtest` until Unity compiles it.** On Unity Day 1, run these steps from `feat/unity-world`:
 
 1. **Compile & check spawned Spirit:** open `./game` on `feat/unity-world`, compile Runtime and PlayMode tests (including FishNet codegen), fix import/reference errors. On owner and friend copies, confirm `BoxCollider2D.size * transform.lossyScale` equals **0.8 × 0.8 Blocks** (`WorldBody`/`WorldSession`); run all existing Step 0 movement, Tether, friend and figure tests unchanged.
 2. **Run new `TetherTests` in PlayMode:** `WorldGroundAndTheThreadUseBlocksUntilLeaving` (standing, swinging, digging anchor away, Down through Platform, returning to room) and `WorldFriendsSeeTheSameThreadAndCanShakeOffAPull` (both views, pulled jump).

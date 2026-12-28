@@ -1,6 +1,6 @@
 # Numbers given out: Items, Mobs, Objects, messages and versions
 
-Split out from [STATE.md](../STATE.md) and checked directly against the C# code on **2026-12-28, 12:00** across `origin/next-playtest` (`d7a6d5a7`), `origin/feat/crumb-return` (`eb22d47d`), `origin/feat/shop-take-back` (`0f44c897`), `origin/feat/nobody-furnish` (`8a2da6c1`), `origin/feat/orchard-spread` (`4bb74a64`), and `origin/feat/unity-world` (`cd558e8a`). U2–U8, U4b, `feat/shell-fixes`, `feat/shop-take-back`, `feat/nobody-furnish` and `feat/orchard-spread` add no new `MessageKind` or `Messages.Version` numbers. **Where a sheet and code differ, code wins.** Never change an existing saved or sent number; add new ones at the end.
+Split out from [STATE.md](../STATE.md) and checked directly against the C# code on **2026-12-28, 13:20** across `origin/next-playtest` (`503415a4`), `origin/feat/orchard-spread` (`3b7a8067`), `origin/feat/nobody-furnish` (`8a2da6c1`), `origin/feat/feel-world-3` (`5cc3fa3c`), `origin/feat/shop-live-crumb` (`3fa0e981`), `origin/feat/slope-grass` (`0ca7c51f`), `origin/feat/cactus-pricks` (`38e2eb37`), and `origin/feat/unity-world` (`3aed95f6`). **Where a sheet and code differ, code wins.** Never change an existing saved or sent number; add new ones at the end.
 
 ## Next free numbers (take from here; ask the Producer before claiming)
 
