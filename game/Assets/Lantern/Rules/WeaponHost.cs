@@ -130,9 +130,10 @@ namespace Lantern.Rules
                 return HitRefusal.UnknownUse;
             attacker.LastUse = said.Use;
 
-            HitRefusal refusal = Judge(attacker, said, bag, seen, now, light, discount: discount);
+            // Lights that went out before the Host heard of the throw are missing from it. The rest fly.
             if (said.Weapon == ItemKind.TenDrops && said.Aims.Count > TenDrops.Count + lit)
-                refusal = HitRefusal.UnknownUse;
+                accepted = said = said.Aiming(said.Aims.Take(TenDrops.Count + lit).ToArray());
+            HitRefusal refusal = Judge(attacker, said, bag, seen, now, light, discount: discount);
             if (refusal == HitRefusal.None && said.Weapon == ItemKind.StreetLamp)
                 refusal = JudgeLamp(said);
             if (refusal == HitRefusal.None)

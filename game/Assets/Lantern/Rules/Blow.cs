@@ -66,6 +66,10 @@ namespace Lantern.Rules
         internal Blow On(ThreadEnd thread, float movesX, float movesY) =>
             new Blow(Player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig, aims, thread, movesX, movesY);
 
+        /// <summary>The same with these aims.</summary>
+        internal Blow Aiming(IReadOnlyList<HitTarget> at) =>
+            new Blow(Player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig, at, Thread, MovesX, MovesY);
+
         internal Blow Towards(float dirX, float dirY) =>
             new Blow(Player, Use, Held, Weapon, X, Y, dirX, dirY, Time, Strength, Size, FacesLeft, IsBig, aims, Thread, MovesX, MovesY);
     }

@@ -44,12 +44,16 @@ namespace Lantern.Rules
         {
             if (by.Of == HurtOf.Trap)
                 struckBy.Add((by.Number, by.Which));
-            if (IsIn)
-                Ask(MessageKind.BeHit, player, writer =>
-                {
-                    Messages.Write(writer, by);
-                    writer.Write(struck);
-                });
+            if (!IsIn)
+                return;
+            // A knock puts them out. What the Host says of them counts again once it has heard of this.
+            LitDrops = 0;
+            dropChange = NextNumber();
+            Ask(MessageKind.BeHit, dropChange, player, writer =>
+            {
+                Messages.Write(writer, by);
+                writer.Write(struck);
+            }, null);
         }
 
         /// <summary>This player holds Heal from now on. Whether it counts is in Lives; if not, this is said again there.</summary>

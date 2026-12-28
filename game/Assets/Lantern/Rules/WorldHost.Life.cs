@@ -95,6 +95,9 @@ namespace Lantern.Rules
                 StopsHelping(asked.Player);
                 StopWaking(asked.Player, asked.Guest);
             }
+            // Their own PC has put them out.
+            else if (asked.Guest.LitDrops > 0)
+                TellDrops(asked.Guest);
             // It is over, also if nothing hurts them yet. It stings only whom it is after, and nobody who has fallen.
             if (by.Of == HurtOf.Bee && !asked.IsTooFast && life.State == LifeState.Stands
                 && beesOut.TryGetValue(by.Number, out Bee bee) && bee.Player == asked.Player)

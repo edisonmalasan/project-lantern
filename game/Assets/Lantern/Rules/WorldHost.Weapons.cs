@@ -113,12 +113,14 @@ namespace Lantern.Rules
             if (guest.LitDrops == lit)
                 return;
             guest.LitDrops = lit;
-            guest.Send(Messages.Write(MessageKind.LitDrops, writer =>
-            {
-                writer.Write(guest.LastRequest);
-                writer.Write((byte)lit);
-            }));
+            TellDrops(guest);
         }
+
+        private static void TellDrops(Guest guest) => guest.Send(Messages.Write(MessageKind.LitDrops, writer =>
+        {
+            writer.Write(guest.LastRequest);
+            writer.Write((byte)guest.LitDrops);
+        }));
 
         private void Use(Asked asked, Blow said, bool cast)
         {
