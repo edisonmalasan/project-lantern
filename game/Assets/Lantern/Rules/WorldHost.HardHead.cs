@@ -43,7 +43,8 @@ namespace Lantern.Rules
             foreach (int mob in MobsThere.Ids.ToList())
             {
                 MobState it = MobsThere[mob];
-                if (IsCaught(mob) || taken.ContainsKey(mob) || jelly.HangingOf(mob) != null || it.IsStuck(clock)
+                // Nobody moves the Lost Postman from his friend, nor out of his bow.
+                if (IsAtPeace(mob) || bows.ContainsKey(mob) || IsCaught(mob) || taken.ContainsKey(mob) || jelly.HangingOf(mob) != null || it.IsStuck(clock)
                     || it.Act == MobAct.Spins || it.Act == MobAct.BuildsUp || !jelly.MayPush(mob, clock)
                     || !it.Room.Overlaps(left, bottom, right, top))
                     continue;
