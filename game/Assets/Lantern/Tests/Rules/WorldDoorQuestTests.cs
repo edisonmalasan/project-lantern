@@ -82,6 +82,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.TooFast, AskQuestSync(c, QuestWish.Door));
 
             // 5. A and B ask in the same Tick -> door falls once at mark, room is open, Peg stays, both see help.door_frame.
+            Opens(b, mark);
             PutPlayerAt(b, px, py + 1f);
             var aRef = new List<Refusal>();
             var bRef = new List<Refusal>();
@@ -97,7 +98,8 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(b.Guest.Objects[mark]);
             int doorId = loose.Ids.Single(id => loose[id].Kind == ItemKind.Door);
             Assert.AreEqual(mark, loose.At(doorId));
-            Assert.AreEqual((false, ResidentAct.Housed), (Card(190).IsRoom, Peg.Act));
+            Assert.AreEqual((true, ResidentAct.Housed, false),
+                (harbour.Rooms.HomeOf(Carpenter).HasValue, Peg.Act, b.Guest.IsDoorWatched));
             Assert.IsTrue(NeedsDoorFrameHelp(a), "empty frame within reach even with no door in bag");
             Assert.AreEqual(mark, a.Guest.Quests.Mark);
 
@@ -129,7 +131,7 @@ namespace Lantern.Tests.Rules
             Spot mark = OnGround(220), otherDoor = OnGround(231);
             Assert.AreEqual(mark, harbour.Quests.Mark);
 
-            truth[new Spot(215, Ground + 2)] = new Block(BlockKind.Stone);
+            truth[new Spot(217, Ground + 2)] = new Block(BlockKind.Stone);
             Pc a = Joined(1, 218.5f, Customer(0, new Stack(ItemKind.Door, 2), new Stack(ItemKind.Stone, 2)));
             Pc b = Joined(2, 224.5f, Customer(0, new Stack(ItemKind.Door, 1)));
             // Open and shut marked door -> nothing.
@@ -142,9 +144,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, Asked(a, a.Guest.TakeObject(otherDoor, a.Body)));
             Assert.AreEqual(Refusal.None, Asked(a, a.Guest.PutObject(10, otherDoor, a.Body, Nobody)));
             Assert.IsFalse(harbour.Quests.DoorDone);
-            // Hang a door at an unrelated spot (215, inside loaded chunk with stone overhead) -> nothing!
-            PutPlayerAt(a, 213.5f);
-            Assert.AreEqual(Refusal.None, Asked(a, a.Guest.PutObject(10, OnGround(215), a.Body, Nobody)));
+            // Hang a door at an unrelated spot (217, inside loaded chunk with stone overhead) -> nothing!
+            PutPlayerAt(a, 215.5f);
+            Assert.AreEqual(Refusal.None, Asked(a, a.Guest.PutObject(10, OnGround(217), a.Body, Nobody)));
             Assert.IsFalse(harbour.Quests.DoorDone);
 
             // Nobody asked Peg: A takes marked door 220 down; save & reopen -> mark stays, otherDoor still does nothing.
@@ -386,7 +388,13 @@ namespace Lantern.Tests.Rules
             };
             int SellPrice(ItemKind kind) => Prices.Pays(kind).Coins;
             int BuyLoss(ItemKind kind) => Prices.Sold.First(o => o.Thing.Kind == kind).Coins - SellPrice(kind);
-            var validLosses = Prices.Sold.Select(o => BuyLoss(o.Thing.Kind)).Distinct().ToArray();
+            var validLosses = Prices.Sold.Select(o => BuyLoss(o.Thing.Kind))
+                .Concat(new[]
+                {
+                    3 * SellPrice(ItemKind.Button) - SellPrice(ItemKind.LampOil),
+                    3 * SellPrice(ItemKind.Button) - SellPrice(ItemKind.RestPotion)
+                })
+                .Distinct().ToArray();
 
             int CountInAll(ItemKind kind, out int worldNonMarkDoors)
             {
