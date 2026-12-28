@@ -55,6 +55,8 @@ namespace Lantern.Rules
         /// <summary>It is not sold, or not taken, or so many cannot be.</summary>
         NotForSale = 26,
         /// <summary>Digging or building in the plot while the Night of Lost Things is open.</summary>
-        StallProtected = 27
+        StallProtected = 27,
+        /// <summary>The stall of the Night wants more Claim tickets than are in the bag.</summary>
+        TooFewTickets = 28
     }
 }

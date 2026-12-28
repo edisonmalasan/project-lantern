@@ -150,10 +150,21 @@ namespace Lantern.Rules
         public readonly ushort PairsScored;
         /// <summary>Some lost thing has turned cross in this Night: the line about it was said.</summary>
         public readonly bool CrossSeen;
+        /// <summary>
+        /// When it opened, by the Host's clock. Null outside an open Night, and in a World that was closed and opened since:
+        /// then it began long ago.
+        /// </summary>
+        public readonly double? OpenedAt;
+
+        /// <summary>So long after it opened the line with the side of the stall is shown, also to whoever joins.</summary>
+        public const double StartLineSeconds = 10;
+
+        /// <summary>Whether that line shows now, by the Host's clock.</summary>
+        public bool ShowsStart(double now) => OpenedAt is double opened && now < opened + StartLineSeconds;
 
         public NightState(NightPhase phase, Area plot, ushort goal,
             IReadOnlyList<NightTwin> twins = null, IReadOnlyList<int> slowedPlayers = null, ushort pairsScored = 0,
-            bool crossSeen = false)
+            bool crossSeen = false, double? openedAt = null)
         {
             Phase = phase;
             Plot = plot;
@@ -162,6 +173,7 @@ namespace Lantern.Rules
             SlowedPlayers = slowedPlayers ?? Array.Empty<int>();
             PairsScored = pairsScored;
             CrossSeen = crossSeen;
+            OpenedAt = openedAt;
         }
 
         internal void Write(BinaryWriter writer)

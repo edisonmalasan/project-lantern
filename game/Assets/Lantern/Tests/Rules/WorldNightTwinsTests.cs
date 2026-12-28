@@ -529,7 +529,8 @@ namespace Lantern.Tests.Rules
         /// <summary>A whole NightState as it comes over the line: so many twins, all like this one, and so many slowed.</summary>
         private byte[] State(int twins, int slowed = 0, int id = 1, int pair = 1, byte kind = (byte)LostThingKind.Boot,
             byte stitch = 0, float x = 110, float y = 191, double crossAt = 7, NightPhase phase = NightPhase.Open,
-            int pairs = 0, bool isHeld = false, double waits = 0, bool crossSeen = false, byte mood = 0, int mob = 0, double calmed = 0)
+            int pairs = 0, bool isHeld = false, double waits = 0, bool crossSeen = false, byte mood = 0, int mob = 0, double calmed = 0,
+            double? opened = null)
         {
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes);
@@ -540,6 +541,9 @@ namespace Lantern.Tests.Rules
             writer.Write((ushort)(phase == NightPhase.Open ? 20 : 0));
             writer.Write((ushort)pairs);
             writer.Write(crossSeen);
+            writer.Write(opened.HasValue);
+            if (opened is double at)
+                writer.Write(at);
             writer.Write((byte)twins);
             for (int n = 0; n < twins; n++)
             {
@@ -605,6 +609,9 @@ namespace Lantern.Tests.Rules
                 ("cross and at rest", State(1, crossAt: 0, crossSeen: true, mood: 2, mob: 3, calmed: 7)),
                 ("a rest before the World", State(1, crossAt: 0, crossSeen: true, mood: 1, calmed: -1)),
                 ("no such mood", State(1, crossAt: 0, crossSeen: true, mood: 3)),
+                ("opened and not open", State(0, phase: NightPhase.Warning, opened: 7)),
+                ("opened before the World", State(1, opened: -1)),
+                ("opened at no time", State(1, opened: double.NaN)),
                 ("one byte too many", State(1).Append((byte)0).ToArray()),
                 ("one byte too few", State(1).SkipLast(1).ToArray())
             };
