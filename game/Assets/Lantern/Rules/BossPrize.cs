@@ -7,6 +7,17 @@ namespace Lantern.Rules
     /// <summary>What a boss gives to each player at every win: docs/sandbox/bosses-and-their-weapons.md, section 6.</summary>
     public sealed class BossPrize
     {
+        /// <summary>Every boss's prize in the game, each with its own Boss number.</summary>
+        public static IReadOnlyList<BossPrize> All => Known.All;
+
+        private static class Known
+        {
+            public static readonly IReadOnlyList<BossPrize> All = Array.AsReadOnly(new[] { Hush.Prize, Uncle.Prize });
+        }
+
+        /// <summary>The boss's number, as in Hush.Number and Uncle.Number.</summary>
+        public readonly int Boss;
+
         public readonly Stack Material;
 
         /// <summary>One of them at each win, to choose from two cards.</summary>
@@ -21,8 +32,11 @@ namespace Lantern.Rules
         /// </summary>
         public readonly ItemKind Remembered;
 
-        public BossPrize(Stack material, IEnumerable<ItemKind> weapons, ItemKind first = ItemKind.None, ItemKind remembered = ItemKind.None)
+        public BossPrize(int boss, Stack material, IEnumerable<ItemKind> weapons, ItemKind first = ItemKind.None, ItemKind remembered = ItemKind.None)
         {
+            if (boss < 1)
+                throw new ArgumentOutOfRangeException(nameof(boss), boss, "A boss has a number from 1 on.");
+            Boss = boss;
             Material = !material.IsNothing ? material : throw new ArgumentException("Every win gives its material.", nameof(material));
             Weapons = weapons.ToArray();
             First = first;

@@ -92,7 +92,8 @@ namespace Lantern.Tests.Rules
         /// <summary>What versions 4 to 10 added, with nothing in it: to a World, and to a character.</summary>
         private static readonly byte[] NoFinds = Part(new WorldFinds().Pack()).Concat(Part(new LooseItems().Pack())).Concat(Part(new LastLamps().Pack())).Concat(new byte[3]).Concat(SavedBossesTests.NoneYet).ToArray(),
             NothingNew = Part(new CharacterFinds().Pack()).Concat(Part(new BossGifts().Pack())).Concat(Part(new Owed().Pack())).Concat(new byte[4 + 27 + 3])
-                .Concat(Part(new SavedCharacter(Guid.NewGuid(), "Wren", new Bag()).PackKnown())).ToArray();
+                .Concat(Part(new SavedCharacter(Guid.NewGuid(), "Wren", new Bag()).PackKnown()))
+                .Concat(Part(new Met().Pack())).ToArray();
 
         private static byte[] Closed(byte[] bytes)
         {
@@ -145,7 +146,7 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(world.Residents.All.ContainsKey(ResidentKind.Peg));
             Assert.IsNull(world.Quests.Mark);
             saves.Save(world, Evening);
-            Assert.AreEqual(17, disk.Files[name][5]);
+            Assert.AreEqual(19, disk.Files[name][5]);
             Assert.AreEqual(1, saves.OpenWorld(id).It.Residents.All.Count);
         }
 
@@ -157,7 +158,7 @@ namespace Lantern.Tests.Rules
             int organ = before.Traps.AddOrgan(new Spot(2, 1), true, thread);
             var disk = new PretendDisk();
             new Saves(disk).Save(before, Evening);
-            Assert.AreEqual(17, disk.Files[Id.ToString("N") + ".world"][5]);
+            Assert.AreEqual(19, disk.Files[Id.ToString("N") + ".world"][5]);
             SavedWorld after = new Saves(disk).OpenWorld(before.Id).It;
             CollectionAssert.AreEqual(new[] { thread, organ }, after.Traps.All.Select(one => one.Number));
             Assert.AreEqual(thread, after.Traps.Find(organ).TiedTo);
@@ -170,7 +171,7 @@ namespace Lantern.Tests.Rules
             var disk = new PretendDisk();
             new Saves(disk).Save(before, Evening);
             string name = Id.ToString("N") + ".world";
-            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Traps.Pack()).Count() + Part(before.Quests.Pack()).Count()).ToArray();
+            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Traps.Pack()).Count() + Part(before.Quests.Pack()).Count() + Part(before.Been.Pack()).Count() + Part(before.Night.Pack()).Count()).ToArray();
             file[5] = 14;
             disk.Files[name] = Closed(file);
 
@@ -905,7 +906,7 @@ namespace Lantern.Tests.Rules
                 + " MossWool:1:999 RootHorn:1:999 HardHead:1:99 PatchCloth:1:999 TurnipLantern:1:999 TurnipGrin:1:99 Velvet:1:999 DirtyFingernails:1:99 Acorn:1:999"
                 + " SoftLanding:2:99 PondOnAStick:2:99 StayThere:2:99 TenDrops:2:99 LittleUncle:2:99 Boat:2:99 AppleTree:2:99 LamplighterCoat:2:99"
                 + " LamplighterBoots:2:99 RestPotion:1:99 SleepyBells:2:99 Reel:2:99 Hammer:1:99 Snow:1:999 FrozenSoil:1:999 Ice:1:999 Sand:1:999 Sandstone:1:999 CutSandstone:1:999"
-                + " FirCone:2:999 Cactus:2:999 FrostMint:3:999 Saltwort:3:999 DandelionDown:1:999 RoundEyes:1:99 Fur:2:999 OneMoreCoat:2:99 SnowRoller:2:99 WhiteHide:2:999 Claw:2:999 HoldYourBreath:2:99 SummerGem:2:999 ThumbSkates:2:99 Icicle:2:99 BucketAndSpade:2:99 Bandage:2:999 ShoppingList:2:99 StoneWall:1:999 TimberWall:1:999 BrickWall:1:999 GlassWall:1:999 Bone:2:999 ThighBone:2:99 StripedSkin:2:999 LongBone:2:999 ParasolHat:2:99 BellPull:2:99 UnderGlass:2:99 Sacking:2:999 WoodenHead:2:99 CamelSpit:2:99 Bun:2:1 ColdBun:2:1 PaintPot:2:99 Brush:2:1 PaintRoller:2:1 Scraper:2:1 Stamp:3:999 MapLetter:3:99 ReturnedPost:3:99 Forge3:3:99 ColdIronBar:3:999 Chestnut:1:999 Conker:2:99; "
+                + " FirCone:2:999 Cactus:2:999 FrostMint:3:999 Saltwort:3:999 DandelionDown:1:999 RoundEyes:1:99 Fur:2:999 OneMoreCoat:2:99 SnowRoller:2:99 WhiteHide:2:999 Claw:2:999 HoldYourBreath:2:99 SummerGem:2:999 ThumbSkates:2:99 Icicle:2:99 BucketAndSpade:2:99 Bandage:2:999 ShoppingList:2:99 StoneWall:1:999 TimberWall:1:999 BrickWall:1:999 GlassWall:1:999 Bone:2:999 ThighBone:2:99 StripedSkin:2:999 LongBone:2:999 ParasolHat:2:99 BellPull:2:99 UnderGlass:2:99 Sacking:2:999 WoodenHead:2:99 CamelSpit:2:99 Bun:2:1 ColdBun:2:1 PaintPot:2:99 Brush:2:1 PaintRoller:2:1 Scraper:2:1 Stamp:3:999 MapLetter:3:99 ReturnedPost:3:99 Forge3:3:99 ColdIronBar:3:999 Chestnut:1:999 Conker:2:99 ClaimTicket:3:999; "
                 + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding"
                 + " Beaming Muffled Generous; "
                 + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre HouseTimber Brick Glass MeadowSoil Snow"
@@ -1209,8 +1210,8 @@ namespace Lantern.Tests.Rules
             }
             saves.Save(character, Evening);
             byte[] file = disk.Files[Main];
-            Assert.AreEqual(17, file[5]);
-            int first = file.Length - 4 - Part(character.PackKnown()).Count() - 3 - 27;
+            Assert.AreEqual(19, file[5]);
+            int first = file.Length - 4 - Part(character.Met.Pack()).Count() - Part(character.PackKnown()).Count() - 3 - 27;
             Assert.AreEqual(57, BitConverter.ToInt32(file, first - 4));
             CollectionAssert.AreEqual(Enumerable.Range(3, 27).Select(i => (byte)i), file.Skip(first).Take(27));
             SavedCharacter again = new Saves(disk).OpenCharacter(Id).It;
@@ -1232,7 +1233,7 @@ namespace Lantern.Tests.Rules
             before.Owed.Add(new Stack(ItemKind.BedSpring, 1));
             var disk = new PretendDisk();
             new Saves(disk).Save(before, Evening);
-            byte[] file = disk.Files[Main].SkipLast(4 + Part(before.PackKnown()).Count()).ToArray();
+            byte[] file = disk.Files[Main].SkipLast(4 + Part(before.PackKnown()).Count() + Part(before.Met.Pack()).Count()).ToArray();
             file[5] = 13;
             disk.Files[Main] = Closed(file);
 
@@ -1244,7 +1245,7 @@ namespace Lantern.Tests.Rules
                 CollectionAssert.IsSubsetOf(new[] { ItemKind.Felt, ItemKind.BedSpring }, it.Known);
                 Assert.IsFalse(it.Known.Contains(ItemKind.Button));
                 saves.Save(it, Evening);
-                Assert.AreEqual(17, disk.Files[Main][5]);
+                Assert.AreEqual(19, disk.Files[Main][5]);
             }
         }
 
@@ -1258,6 +1259,12 @@ namespace Lantern.Tests.Rules
             // Record header, coins, number of piles, pile size, then the kind.
             const int where = 2 + 4 + 4 + 2;
             Assert.AreEqual((ushort)ItemKind.RestPotion, BitConverter.ToUInt16(bytes, where));
+            // Of the same stage as the bun, or its stage would be refused and not the bun.
+            bytes[where + 2] = 2;
+            BitConverter.GetBytes((ushort)ItemKind.Fur).CopyTo(bytes, where);
+            var other = new Owed();
+            other.Unpack(Closed(bytes));
+            Assert.AreEqual(ItemKind.Fur, other.Things.Single().Kind, "This is how it is forged.");
             BitConverter.GetBytes((ushort)kind).CopyTo(bytes, where);
             Assert.Throws<InvalidDataException>(() => owed.Unpack(Closed(bytes)));
             Assert.AreEqual(ItemKind.RestPotion, owed.Things.Single().Kind);
@@ -1392,7 +1399,7 @@ namespace Lantern.Tests.Rules
             else
                 saves.Save(world, Evening);
             byte[] file = disk.Files[name];
-            Assert.AreEqual(17, file[5]);
+            Assert.AreEqual(19, file[5]);
             int offset = NameAt + 1 + "Old Harbour".Length + 8 + 4;
             foreach (Chunk chunk in world.World.Chunks)
             {

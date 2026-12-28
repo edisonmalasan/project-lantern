@@ -119,6 +119,7 @@ namespace Lantern.Rules
             Weapons.Marks.Falls(player);
             RemoveConker(player);
             LetGoOfTakenBy(player);
+            RemoveBonesOf(player);
             LeaveCamels(player);
             EndThreads(player);
             EndSnaresOn(player, SnareEnd.Over);
@@ -240,6 +241,8 @@ namespace Lantern.Rules
                     {
                         NobodyMove.Gust => NobodyHome.GustDamage,
                         NobodyMove.Cough => NobodyHome.CoughDamage,
+                        NobodyMove.Fetch => NobodyHome.FetchDamage,
+                        NobodyMove.Calm or NobodyMove.Tilt => 0,
                         _ => NobodyHome.SlamDamage
                     });
             foreach (KeyValuePair<int, Bee> one in beesOut)

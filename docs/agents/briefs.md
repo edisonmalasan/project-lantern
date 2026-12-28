@@ -1,56 +1,90 @@
 # Briefs: ready to send in queue order
 
-Kept by the **Assistant Producer** with [roster.md](roster.md). Finished/queued briefs (`1a`, `1b`, `2R`, `U1`, `2b`) are removed. Holds one ready, unblocked Step-1–3 brief for each of the five idle roles (no Unity, 0 helpers, decision 76: no step-4 tickets), plus Sound Composer's two briefs for `2026-12-30`. Every brief stands alone, is at most 25 lines, and follows the Producer's rule: **report to the Producer only**.
+Kept by the **Assistant Producer** with [roster.md](roster.md). Finished briefs (`U2`, `A1`, `G1`, `W1`, `D1`) are removed. Holds ready Step-1–3 briefs for free roles and next code pickups, exact cold-pickup handoffs for every paused role (all 8), and Sound Composer's two briefs for `2026-12-30`. Every brief stands alone, is at most 25 lines, uses 0 extra helpers, and follows the Producer's rule: **report to the Producer only**.
 
-## U2. UI/UX Designer: sync `screens-two.md` with `2R` Night of Lost Things
+## A2. Art Director: review Hill Ram, Crowcoat and Dandelion Owlet motion sheets
 
-- **Priority:** Unblocked now (free `14:17`), ~20 min. **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `docs/screens-two-night` from `origin/next-playtest` (`6cfa9a89`, docs/pictures only, `[skip ci]`).
-- **Sources:** [screens-two.md](../sandbox/screens-two.md#the-plain-event-bar-the-night-of-lost-things-step-2) (`L141–169`), [ticket-night-of-lost-things.md](../sandbox/ticket-night-of-lost-things.md) (`L294–307`), [words-step-2.md](../sandbox/words-step-2.md) (16 new `2R` keys merged in `e52ecc89`), [night-stall.md](../sandbox/night-stall.md).
-- **Build:** update `docs/sandbox/screens-two.md` (`L141–169`) so the Step-2 plain Event bar & Night Stall layout binds every settled `2R` (`#98`) notice and refusal — including `WaitBoss` (`night.wait_boss`), `night.start_here`/`night.start_left`, `night.pairs_reached`/`night.pairs_all`, `shop.tickets_own(.one)`, `refuse.tickets`, `refuse.stall_gone`, `refuse.sell_ticket`, `refuse.twin_held`, `shop.soon`, `item.claim_ticket`, `for.stall_takes`, `for.pairs`, `night.wait_floor`/`night.wait_built`, `refuse.protected.stall`. Verify line lengths at 1280 × 720 & 1920 × 1080 and `tools/screens_check.py` (if applicable) passes.
-- **Do not do:** no Step-3/4 screens, no edits to `docs/design.md` or `words-step-2.md`.
-- **Reviewed by:** Producer.
-- **Standing rules:** no Unity, no `dotnet` on this PC; docs/pictures only with `[skip ci]`; never `git fetch --depth`; no subagents; no background server left running; push every small step; do not merge; **report to the Producer only** (branch, commit and check results), then end your turn.
-
-## A1. Art Director: review `bag-icons-2.md` and write Step-2 NPC/Event art brief
-
-- **Priority:** Unblocked now (free `14:02`), ~25 min. **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `docs/art-bag2-and-npcs` from `origin/next-playtest` (`6cfa9a89`, docs only, `[skip ci]`).
-- **Sources:** [bag-icons-2.md](../design-system/bag-icons-2.md) (`L1–23`, `pictures/bag-icons-2-compare.png`, `art/first-world/bag-icons-2.png`), [step-2.md](../sandbox/step-2.md) (`L104, 111, 113`), [ticket-postman.md](../sandbox/ticket-postman.md), [ticket-night-of-lost-things.md](../sandbox/ticket-night-of-lost-things.md), [ticket-peg.md](../sandbox/ticket-peg.md), [style.md](../design-system/style.md), [painted.md](../design-system/painted.md).
-- **Build:** (1) inspect `bag-icons-2-compare.png` & `bag-icons-2.png` (14 icons for `#95`, `#91`, `#74`) at 44 px, 32 px & greyscale against `style.md` (OKLab ≥ 8 vs danger tokens) and append an Art Director verdict (PASS or ranked mends) to `docs/design-system/bag-icons-2.md`; (2) write `docs/design-system/painted-step-2-npcs.md` giving silhouettes, palettes, warning-colour rules & BC7 cut lists for `#96` Lost Postman (Postman + flying letter), `#98` Night of Lost Things (Cross Boot, Cross Umbrella, calm twin pairs, Night Stall) and `#99` Peg (character + Timber furniture).
+- **Priority:** Unblocked now (free `14:30`), ~20 min. **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** `docs/art-meadow-mobs-verdict` from `origin/next-playtest` (`9103a643`, docs only, `[skip ci]`).
+- **Sources:** [hill-ram-parts.md](../design-system/hill-ram-parts.md) (`pictures/hill-ram-parts.png`, `pictures/hill-ram-charge.png`), [meadow-mob-moves.md](../design-system/meadow-mob-moves.md) (`pictures/crowcoat-parts.png`, `pictures/crowcoat-swing.png`, `pictures/dandelion-owlet-parts.png`, `pictures/dandelion-owlet-swoop.png`), [style.md](../design-system/style.md), [painted.md](../design-system/painted.md#tint-the-part-keep-the-ink).
+- **Build:** visually inspect all three merged Pass-2 Meadow Mob motion sheets (still without an Art Director verdict) against `style.md` at game size, greyscale, and warning-on vs warning-off poses: Hill Ram (horns, stamp vs charge read, oak/birds), Crowcoat (hayfork Sweep coverage, frozen vs thing pose, bird count), and Dandelion Owlet (claws + eye-rim Slam tint, seedless `bare` read, sleep vs glide). Append an Art Director verdict (PASS or ranked mends) to `hill-ram-parts.md` and `meadow-mob-moves.md`.
 - **Do not do:** no raster painting, no copying into `game/Assets/Lantern/Resources/`, no edits to `docs/design.md`.
 - **Reviewed by:** Producer.
 - **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit and verdict), then end your turn.
 
-## G1. Game Designer: review `2I` Ask Crumb ticket
+## P1. Next free programmer: finish Camel Spit (`#91`, `feat/camel-spit`)
 
-- **Priority:** Unblocked now (free `13:30`) — clears the last unreviewed Step-2 ticket spec so `2I` can open as a GitHub issue (~20 min). **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `docs/review-ask-crumb` from `origin/next-playtest` (`6cfa9a89`, docs only, `[skip ci]`).
-- **Sources:** [ticket-ask-crumb.md](../sandbox/ticket-ask-crumb.md) (`L3, 7, 13`, 14 `(W)` Writer choices), [step-2.md](../sandbox/step-2.md), [ticket-night-of-lost-things.md](../sandbox/ticket-night-of-lost-things.md), [ticket-peg.md](../sandbox/ticket-peg.md), [lands-table.md](../sandbox/lands-table.md) (`#81` birch cut), [numbers.md](numbers.md) (`Advice = 137`, `Messages.Version` next free `65`).
-- **Build:** review all 14 `(W)` rules and the UI/UX additions in `docs/sandbox/ticket-ask-crumb.md`, decide each (keep or change), update stale "Needs" table rows (slices of `2F`/`2G`/`2H` are now merged, `2R` is `#98`, `2J` is `#99`, birch is cut from `#81`), confirm `Advice = 137` fits cleanly, and remove *"Not reviewed yet"* once settled.
-- **Do not do:** do not edit `docs/design.md`, `docs/STATE.md` or start Step-4 tickets (decision 76).
+- **Priority:** Next code pickup once an active programmer finishes (reclaims paused work before it rots), ~30 min. **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** check out `origin/feat/camel-spit` (`751ee148`, `#91` Camel Spit, `Messages 65`, `rules` `52240458417` red).
+- **Sources:** [ticket-land-weapons.md](../sandbox/ticket-land-weapons.md), [numbers.md](numbers.md) (merge-version rule: bump `Messages.Version` higher than live at merge in `Messages.cs` & `WorldMessagesTests.cs`), `git log -6 origin/feat/camel-spit`.
+- **Build:** inspect failing `rules` run `52240458417` on `751ee148`, merge `origin/next-playtest` (`9103a643`), fix the failing test(s), add any missing Camel Spit slices and planted mistakes (`tools/rules/breaks/`), verify `python tools/break_rules.py --fits` and clean `.meta` files, and turn `rules.yml` green on Linux & Windows.
+- **Do not do:** do not start a mutation count yourself; do not edit `docs/design.md` or merge.
 - **Reviewed by:** Producer.
-- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit and decisions), then end your turn.
+- **Standing rules:** no Unity, no `dotnet` on this PC (test via `gh workflow run rules.yml --ref feat/camel-spit -f only=...`); never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, run ID and breaks list), then end your turn.
 
-## W1. Writer Designer: Hammer shape words for `2D`
+## P2. Next free programmer: finish Nobody Home `2L-7` and `2L-8` (`#93`, `feat/nobody-house-won`)
 
-- **Priority:** Unblocked now (free `13:37`) — closes the last open Step-2 wording row (`words-step-2.md:830`) now that `2D` (`BlockShape`) is merged (~10 min). **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `docs/words-hammer-shapes` from `origin/next-playtest` (`6cfa9a89`, docs only, `[skip ci]`).
-- **Sources:** [words-step-2.md](../sandbox/words-step-2.md) (`L32, 830`), [words-step-1.md](../sandbox/words-step-1.md) (`L545`), `game/Assets/Lantern/Rules/Block.cs` (`L65–95`, `BlockShape` values).
-- **Build:** add the final Step-2 `item.hammer.card` text and concise player-facing shape names/help lines for every `BlockShape` in `Block.cs:65–95` (Full, Half, floor slopes, ceiling slopes, Platform) in `docs/sandbox/words-step-2.md`, check width fit, and remove `Hammer shapes | 2D` from `## 7. What is still open`.
-- **Do not do:** no Step-4 words, no edits to `docs/design.md` or C# code.
+- **Priority:** Next code pickup after `feat/nobody-fetch-sit` (`93fbc0ae`, `#93` s6) merges, ~40 min. **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** check out `origin/feat/nobody-house-won` (`534f62a7`, `#93` `2L-7`, green `52236691820`, branched off `feat/nobody-fetch-sit` `93fbc0ae`).
+- **Sources:** [ticket-nobody-home.md](../sandbox/ticket-nobody-home.md) (`2L-7`, `2L-8`), [numbers.md](numbers.md) (`Items 154–161`, `Messages.Version` merge rule), [later-slices.md](later-slices.md) (`rooms.AllChanged` & `checkWay`).
+- **Build:** once `feat/nobody-fetch-sit` merges, merge `origin/next-playtest` into `feat/nobody-house-won`, confirm `2L-7` planted mistakes are complete and pass `rules.yml` on Linux & Windows for review/count; then build `2L-8` (gifts, `HouseNail`, `Latchkey`, House furniture `Items 154–161`, closing `#93`).
+- **Do not do:** do not start a mutation count yourself; do not edit `docs/design.md` or merge.
 - **Reviewed by:** Producer.
-- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit and keys added), then end your turn.
+- **Standing rules:** no Unity, no `dotnet` on this PC; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, run ID and breaks list), then end your turn.
 
-## D1. Game Director: review `2R` Night of Lost Things
+## P3. Next free programmer: Accessory places `3H.1` (`HideWear` 204)
 
-- **Priority:** Unblocked now (free `13:27`) — `2J` (`ticket-peg.md:413`) and `2I` (`ticket-ask-crumb.md:11`) had Game Director reviews; newly merged `2R` (`#98`) has not (~20 min). **Second helper:** **No (0 extra helpers).**
-- **Branch & base:** `docs/review-night-pacing` from `origin/next-playtest` (`6cfa9a89`, docs only, `[skip ci]`).
-- **Sources:** [ticket-night-of-lost-things.md](../sandbox/ticket-night-of-lost-things.md) (`L5–9, 122, 294–307`), [events-and-places.md](../sandbox/events-and-places.md), [night-stall.md](../sandbox/night-stall.md), [words-step-2.md](../sandbox/words-step-2.md) (`2R` keys).
-- **Build:** review `docs/sandbox/ticket-night-of-lost-things.md` for pacing, readability and multiplayer feel: calm-vs-cross warning clarity, 1-player vs 4-player pair targets & ticket fairness, dead air or sudden overwhelm, and boss-vs-Night handoff (`WaitBoss`). Append a short PASS or ranked MEND section to the ticket (do not reopen settled Producer decisions at `L294–307` unless you find a real player-facing fault).
-- **Do not do:** no Step-4 features, no edits to `docs/design.md` or C# code.
+- **Priority:** Standalone Step-3 rules slice once Step-2 code pickups are covered, ~35 min. **Second helper:** **No (0 extra helpers).**
+- **Branch & base:** new branch `feat/accessory-places` from `origin/next-playtest` (`9103a643`).
+- **Sources:** [ticket-accessory-places.md](../sandbox/ticket-accessory-places.md), [numbers.md](numbers.md) (Request `HideWear = 204`; take next free `Messages.Version` & `SaveFile.Version` at merge).
+- **Build:** implement `3H.1` per `ticket-accessory-places.md` (three Accessory places, show/hide via `HideWear = 204`, same-kind duplicate rule, save/load, tests and planted mistakes), verify `--fits` and `.meta` files, and turn `rules.yml` green on Linux & Windows.
+- **Do not do:** no Unity UI, no Step-4 slots, no edits to `docs/design.md` or `words-step-3.md`.
 - **Reviewed by:** Producer.
-- **Standing rules:** no Unity, no `dotnet` on this PC; docs only with `[skip ci]`; never `git fetch --depth`; no subagents; verify all links; push every small step; do not merge; **report to the Producer only** (branch, commit and verdict), then end your turn.
+- **Standing rules:** no Unity, no `dotnet` on this PC; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, run ID and breaks list), then end your turn.
+
+## Cold-pickup briefs for paused roles
+
+Every paused role is listed below with its exact branch, head commit, and unfinished work so another worker can pick it up cold. All standing rules apply (no Unity, no `dotnet`, never `git fetch --depth`, no subagents, `[skip ci]` on docs/art, do not merge, **report to the Producer only**).
+
+### Paused — Lead Programmer
+
+- **Branch & head:** `origin/feat/nobody-house-won` at `534f62a7` (`#93` `2L-7` house conversion, branched off `feat/nobody-fetch-sit` `93fbc0ae`; `rules` `52236691820` green). Also owns keeping `origin/feat/unity-world` (`3aed95f6`, `Messages 55`, green `52224604763`) synced with `origin/next-playtest` (`9103a643`, `Messages 59`).
+- **Left unfinished:** verify/complete `2L-7` planted mistakes, merge `origin/next-playtest` once `feat/nobody-fetch-sit` (`93fbc0ae`) lands, pass Linux & Windows `rules`, and hand off for review + count; then build `2L-8` (`Items 154–161`, closing `#93`). See [Brief P2](#p2-next-free-programmer-finish-nobody-home-2l-7-and-2l-8-93-featnobody-house-won). **Report to the Producer only.**
+
+### Paused — Item Programmer
+
+- **Branch & head:** `origin/feat/camel-spit` at `751ee148` (`#91` Camel Spit, `Messages 65`; `rules` `52240458417` red). *(Earlier branch `origin/feat/thigh-bone` `d2af2ea0` is already finished, Producer PASS, and queued in count `52244521437`.)*
+- **Left unfinished:** 4 code commits + 1 test commit (`a2aa6ba3`..`751ee148`) are pushed, but `rules` `52240458417` failed; fix the failure, merge `origin/next-playtest` (`9103a643`), finish remaining Camel Spit slices/planted mistakes per `ticket-land-weapons.md`, pass Linux & Windows `rules`, and hand off. See [Brief P1](#p1-next-free-programmer-finish-camel-spit-91-featcamel-spit). **Report to the Producer only.**
+
+### Paused — Artist and Animator
+
+- **Branch & head:** none open (`art/bag-icons-2` `6cfa9a89` is merged). The fir, palm, cactus and saltwort are cut by the Producer and merged.
+- **Left unfinished:** frost mint, snow boulders and the background birches (W5 in [painted-side-lands.md](../design-system/painted-side-lands.md)), then the drawn traps of `3C.3–6` ([painted-bosses-and-traps.md](../design-system/painted-bosses-and-traps.md)). Start from `origin/next-playtest`. `[skip ci]`, **report to the Producer only.**
+
+### Paused — UI/UX Designer
+
+- **Branch & head:** **none** (`docs/screens-three-final-words` `a339562a` and `docs/screens-two-night` `6ba2daea` are merged; old `origin/wip/screens-three-final-words` `b83a0569` is superseded and can be ignored).
+- **Left unfinished:** nothing unfinished on a branch. Next UI work (`first-world-shell-ui.md` live 720p checks, Bag screen `#45`) waits for a running Unity. **Report to the Producer only.**
+
+### Paused — Game Director
+
+- **Branch & head:** **none** (`docs/review-night-pacing` `ec3ac943` is merged and its five cures were folded in `fb427527`).
+- **Left unfinished:** nothing unfinished on a branch. Ready on return for future Step-3/Unity playtest or pacing reviews. **Report to the Producer only.**
+
+### Paused — Sound Composer (until `2026-12-30, 03:00`)
+
+- **Branch & head:** **none** (listening files 1–7 and `docs/sounds/first-world/` clips are merged).
+- **Left unfinished:** nothing unfinished on a branch. Ready on `2026-12-30` to start [Brief 3a](#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) and [Brief 3b](#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds). **Report to the Producer only.**
+
+### Paused — QA Tester
+
+- **Branch & head:** **none**.
+- **Left unfinished:** nothing unfinished on a branch. Ready on return for independent code reviews and Unity `D1–D2` playtests ([first-unity-playtest.md](../sandbox/first-unity-playtest.md)). **Report to the Producer only.**
+
+### Paused — Marketing
+
+- **Branch & head:** **none** (`docs/names-step-3` was completed by the Writer and merged `7be5a42e`).
+- **Left unfinished:** nothing unfinished on a branch; no unsearched Step-2/3 names right now. **Report to the Producer only.**
 
 ## 3a. Sound Composer (Next 1, `2026-12-30`): cut Step-3 trap and Forge-3 clips
 

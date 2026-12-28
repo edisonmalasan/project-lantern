@@ -588,7 +588,7 @@ namespace Lantern.Tests.Rules
 
         // ---- What a win gives
 
-        private static readonly BossPrize Prize = new BossPrize(new Stack(ItemKind.Jelly, 20),
+        private static readonly BossPrize Prize = new BossPrize(Uncle.Number, new Stack(ItemKind.Jelly, 20),
             new[] { ItemKind.StreetLamp, ItemKind.LowNote, ItemKind.GrumpyBox, ItemKind.NineSkips }, ItemKind.BouncingBoots);
 
         private static readonly Rolls Any = new Rolls(new Random(4).Next);
@@ -655,7 +655,7 @@ namespace Lantern.Tests.Rules
             Win(1);
             Assert.AreEqual((0, 0, 0, 2), Got(reed));
             CollectionAssert.AreEquivalent(new[] { new Stack(ItemKind.BouncingBoots, 1), new Stack(ItemKind.Jelly, 20) }, reed.Character.Owed.Things);
-            Assert.Throws<ArgumentException>(() => new BossPrize(default, Two));
+            Assert.Throws<ArgumentException>(() => new BossPrize(Uncle.Number, default, Two));
         }
 
         // ---- What cannot be

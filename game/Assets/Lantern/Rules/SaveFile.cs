@@ -35,6 +35,10 @@ namespace Lantern.Rules
     /// ShopVersion appends, in a World, what was bought in its shops, and in a character the kinds they have held. An
     /// older character knows what is in the bag, on them, owed to them and what bosses gave.
     /// TrapVersion appends, in a World, its traps. Older Worlds have none.
+    /// AskVersion (18) appends, in a character, whom they have met, and in a World which places somebody has found.
+    /// No game that was given to anybody wrote 16 or 17; read here, they bring nothing new. A file of version 18 has nothing
+    /// of theirs, so a part that comes after this one needs a number above 18.
+    /// NightVersion appends, in a World, the Night of Lost Things schedule and phase. Older Worlds have none.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
@@ -47,7 +51,9 @@ namespace Lantern.Rules
         private const byte TrapVersion = 15;
         // Version 16 adds nothing to these sections. Version 17 adds Peg and the Quests together.
         private const byte QuestVersion = 17;
-        private const byte Version = QuestVersion;
+        private const byte AskVersion = 18;
+        private const byte NightVersion = 19;
+        private const byte Version = NightVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -151,6 +157,7 @@ namespace Lantern.Rules
             character.PaintPots.Write(writer);
             Write(writer, character.Face);
             WritePart(writer, character.PackKnown());
+            WritePart(writer, character.Met.Pack());
             return bytes.ToArray();
         }
 
@@ -200,6 +207,8 @@ namespace Lantern.Rules
             WritePart(writer, world.Shop.Pack());
             WritePart(writer, world.Traps.Pack());
             WritePart(writer, world.Quests.Pack());
+            WritePart(writer, world.Been.Pack());
+            WritePart(writer, world.Night.Pack());
             return bytes.ToArray();
         }
 
@@ -292,6 +301,15 @@ namespace Lantern.Rules
                 character.Knows(kind);
         }
 
+        // A file from before whom they met was kept: no Mob, and bosses from Given or open Cards (never the Reel).
+        private static void MetOldBosses(SavedCharacter character)
+        {
+            foreach (BossPrize prize in BossPrize.All)
+                if (prize.Weapons.Any(weapon => character.Gifts.Given.Contains(weapon) || character.Gifts.Cards.Contains(weapon))
+                    || prize.First != ItemKind.None && character.Gifts.Given.Contains(prize.First))
+                    character.Met.AddBoss(prize.Boss);
+        }
+
         private Saved ReadRest(BinaryReader reader)
         {
             string name = reader.ReadString();
@@ -315,10 +333,14 @@ namespace Lantern.Rules
                     character.Face = ReadFace(reader);
                 if (version >= ShopVersion)
                     character.UnpackKnown(ReadPart(reader));
+                if (version >= AskVersion)
+                    character.Met.Unpack(ReadPart(reader));
                 if (kinds < WithHammers)
                     GiveHammer(character);
                 if (version < ShopVersion)
                     KnowWhatTheyHave(character);
+                if (version < AskVersion)
+                    MetOldBosses(character);
                 return character;
             }
 
@@ -385,6 +407,10 @@ namespace Lantern.Rules
                 saved.Traps.Unpack(ReadPart(reader));
             if (version >= QuestVersion)
                 saved.Quests.Unpack(ReadPart(reader), world);
+            if (version >= AskVersion)
+                saved.Been.Unpack(ReadPart(reader));
+            if (version >= NightVersion)
+                saved.Night.Unpack(ReadPart(reader));
             return saved;
         }
 

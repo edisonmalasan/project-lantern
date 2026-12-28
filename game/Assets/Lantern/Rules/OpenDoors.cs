@@ -53,13 +53,18 @@ namespace Lantern.Rules
         }
 
         /// <summary>Opens without knocks, for whatever else gives Open. False if it opened too short a while ago.</summary>
-        public bool TryOpen(int target, bool boss, double now)
+        public bool TryOpen(int target, bool boss, double now) => TryOpen(target, boss ? BossOpen : Open, now);
+
+        /// <summary>A delivered Thigh Bone shares the last opening with every knock.</summary>
+        public bool TryOpen(int target, double duration, double now)
         {
             Door door = Of(target);
             if (!(now >= door.Opened + Again - Same))
                 return false;
+            if (IsOpen(target, now))
+                return false;
             door.Opened = now;
-            door.Shuts = now + (boss ? BossOpen : Open);
+            door.Shuts = now + duration;
             return true;
         }
 

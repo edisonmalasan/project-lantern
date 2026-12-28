@@ -105,6 +105,8 @@ namespace Lantern.Rules
             }));
             if (accepted.IsBig)
                 ThrowLight(asked, accepted);
+            if (accepted.Weapon == ItemKind.ThighBone)
+                SendBone(accepted);
             if (accepted.Weapon == ItemKind.Conker)
                 StartConker(accepted, cast);
             else if (conkers.TryGetValue(asked.Player, out Turning current) && current.Held)
@@ -143,12 +145,14 @@ namespace Lantern.Rules
                 writer.Write(asked.Player);
                 writer.Write(use);
             }));
+            RemoveBone((asked.Player, use));
             RemoveRollerOf(asked.Player, use);
         }
 
         private void Hits(Asked asked, WeaponHit[] hits)
         {
             // One after the other, for the first may beat what the second is on.
+            OrderBoneHits(asked, hits);
             var answers = new HitAnswer[hits.Length];
             for (int i = 0; i < hits.Length; i++)
                 answers[i] = asked.IsTooFast ? new HitAnswer(HitRefusal.TooOften) : Strike(asked, hits[i]);
@@ -253,6 +257,8 @@ namespace Lantern.Rules
                 return CutNoose(asked, hit);
             if (!(RoomOf(target, asked.Player) is Body room))
                 return new HitAnswer(HitRefusal.NothingThere);
+            if (target.On == HitOn.LostThing)
+                return Shoves(asked, hit, room);
             // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
             // below. What leaps or rings at the end of a thread comes from there, but to whom is tied to it along the thread.
             Body? end = hit.Player == asked.Player ? Weapons.EndOf(asked.Player, hit.Use, WhereIs) : null;
@@ -265,8 +271,11 @@ namespace Lantern.Rules
             Blow? own = hit.Player == asked.Player ? Weapons.BlowOf(asked.Player, hit.Use) : null;
             if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
                 return new HitAnswer(HitRefusal.NothingThere);
+            bool bone = own?.Weapon == ItemKind.ThighBone;
+            bool small = bone && target.On == HitOn.Mob && target.Part == 0 && MobsThere[target.Number].Line.IsSmall;
             bool conker = own?.Weapon == ItemKind.Conker;
-            HitAnswer answer = conker ? ConkerHit(asked, hit, room, EnemyOf(target))
+            HitAnswer answer = bone ? BoneHit(asked, hit, room, EnemyOf(target))
+                : conker ? ConkerHit(asked, hit, room, EnemyOf(target))
                 : Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end);
             if (answer.Refusal != HitRefusal.None)
                 return answer;
@@ -305,6 +314,8 @@ namespace Lantern.Rules
                 LandsJar(body, asked.Player);
             if (!newBody && Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
                 SetAlight(body, asked.Player, burn);
+            if (bone && damage > 0 && asked.Guest.Stands)
+                answer = AfterBoneHit(asked, hit, damage, small, newBody || ranApart);
             if (conker && damage > 0 && conkers.TryGetValue(asked.Player, out Turning nut) && !nut.Paid)
             {
                 nut.Paid = true;
@@ -350,6 +361,8 @@ namespace Lantern.Rules
                         : null;
                 case HitOn.BossPart when target.Part > 0:
                     return BodyOfPart(target);
+                case HitOn.LostThing:
+                    return night.BodyOf(target.Number);
                 default:
                     if (!bossBodies.TryGetValue(target.Number, out (Body? Body, Body? Part) there) || !(BossNow(target.Number) is BossState boss)
                         || boss.Phase == BossPhase.Lost || boss.Phase == BossPhase.Beaten)
@@ -416,6 +429,8 @@ namespace Lantern.Rules
                 default:
                     // Nobody Home is the Host's own: no code of the game has to hear it. What he loses with the last of it
                     // is gone, and nothing is left on it.
+                    if (IsHome(target) && HitFetched(target.Part, player))
+                        return (0, false, true);
                     if (IsHome(target))
                         return (HurtsHome(damage + drivenIn), false, !IsHomeFighting);
                     DrivenIn = drivenIn;
@@ -429,6 +444,12 @@ namespace Lantern.Rules
         {
             foreach (int mob in MobsThere.Ids)
                 Follow(HitTarget.Mob(mob), BodyOf(MobsThere[mob]));
+            IReadOnlyList<int> lost = night.TwinIds;
+            foreach (int twin in lost)
+                Follow(HitTarget.LostThing(twin), night.BodyOf(twin));
+            // The next Night counts them from 1 again.
+            foreach ((HitOn on, int twin, byte _) in trails.Keys.Where(key => key.Item1 == HitOn.LostThing && !lost.Contains(key.Item2)).ToList())
+                trails.Remove((on, twin, 0));
             foreach (KeyValuePair<int, (Body? Body, Body? Part)> one in bossBodies)
             {
                 Follow(HitTarget.Boss(one.Key), one.Value.Body);
@@ -539,6 +560,7 @@ namespace Lantern.Rules
             guest.Send(AboutPorchLights());
             guest.Send(AboutBossFires());
             guest.Send(AboutJars());
+            TellAllBones(guest);
             TellAllMarks(guest);
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
@@ -600,10 +622,10 @@ namespace Lantern.Rules
             writer.Write(box.TuneFrom.Value);
         });
 
-        private void TellOpened(HitTarget target) => TellEverybody(Messages.Write(MessageKind.Opened, writer =>
+        private void TellOpened(HitTarget target, double? duration = null) => TellEverybody(Messages.Write(MessageKind.Opened, writer =>
         {
             Messages.Write(writer, target);
-            writer.Write(clock + (target.IsBoss ? OpenDoors.BossOpen : OpenDoors.Open));
+            writer.Write(clock + (duration ?? (target.IsBoss ? OpenDoors.BossOpen : OpenDoors.Open)));
         }));
 
         private void TellOthers(Guest than, byte[] message)

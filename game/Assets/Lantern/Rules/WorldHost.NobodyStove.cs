@@ -30,6 +30,9 @@ namespace Lantern.Rules
             setLeft = 0;
             isSetGoingRight = true;
             setPart = 0;
+            seats.Clear();
+            fetched.Clear();
+            fetchStep = 0;
             ClearFurniture();
             setPart = NextPart();
             BeginFurniture();
@@ -38,7 +41,17 @@ namespace Lantern.Rules
 
         private void StepStove(IReadOnlyList<BossPlayer> players)
         {
-            if (homeStrike != null)
+            if (IsCalm)
+            {
+                if (clock >= homeNextAttack)
+                {
+                    EndCalm();
+                    EndAttack(bosses[NobodyHome.Number]);
+                    TellHomeParts();
+                    RestAfterOrder();
+                }
+            }
+            else if (homeStrike != null)
                 StrikeGoesOn();
             else if (openStove != 0)
                 StoveStandsOpen();
@@ -59,6 +72,7 @@ namespace Lantern.Rules
                 {
                     NobodyMove.Gust => NobodyOrders.Gust(setLeft, isSetGoingRight),
                     NobodyMove.Cough => NobodyOrders.Cough(),
+                    NobodyMove.Fetch => FetchOrder(target, inside, now.Players >= 3),
                     _ => NobodyOrders.Slam(setLeft)
                 });
             homeStrike = NobodyOrders.Strike(attack, home);
@@ -81,6 +95,11 @@ namespace Lantern.Rules
                 setLeft = gust.ToTheRight ? NobodyHouse.SetFurthest : 0;
                 isSetGoingRight = !gust.ToTheRight;
                 open = NobodyHome.OpenAfterGust;
+            }
+            else if (homeStrike is NobodyFetch fetch)
+            {
+                Land(fetch);
+                open = NobodyHome.OpenAfterFetch;
             }
             homeStrike = null;
             OpensTheStove(open);
@@ -114,7 +133,9 @@ namespace Lantern.Rules
         {
             do
                 lastStove = NobodyHouse.NextPart(lastStove, setPart);
-            while (lastStove == openStove || furnitureSigns.Any(part => part.Number == lastStove));
+            while (lastStove == openStove || furnitureSigns.Any(part => part.Number == lastStove)
+                || seats.Any(part => part.Number == lastStove)
+                || fetched.Any(piece => piece.Prop.Number == lastStove));
             return lastStove;
         }
 
@@ -128,7 +149,15 @@ namespace Lantern.Rules
             foreach (BossPart sign in furnitureSigns)
                 if (sign.Number != 0)
                     parts.Add(sign);
+            parts.AddRange(fetched.Select(piece => piece.Prop));
+            parts.AddRange(seats);
             SetBossParts(NobodyHome.Number, parts);
+            foreach (HomePiece piece in fetched)
+            {
+                bool safe = HasTurn(piece) || piece.Tipped;
+                Body? body = safe ? (Body?)null : new Body(piece.Middle, piece.Floor + 1, 2, 2);
+                SeeBossPart(NobodyHome.Number, piece.Prop.Number, body);
+            }
         }
 
         // A thread on it holds it open longer, once; then it shuts when the last lets go.
@@ -148,6 +177,11 @@ namespace Lantern.Rules
         {
             openStove = 0;
             TellHomeParts();
+            RestAfterOrder();
+        }
+
+        private void RestAfterOrder()
+        {
             BossState now = BossNow(NobodyHome.Number).Value;
             homeNextAttack = clock + (IsBelowHalf(now) ? Boss.RestBelowHalf : Boss.Rest);
         }

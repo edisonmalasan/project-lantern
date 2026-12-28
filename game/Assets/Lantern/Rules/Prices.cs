@@ -32,7 +32,9 @@ namespace Lantern.Rules
         Boss,
         Ground,
         /// <summary>Less than one coin, or a thing that everybody gets back for nothing.</summary>
-        TooLittle
+        TooLittle,
+        /// <summary>A Claim ticket: only the stall of the Night takes it (refuse.sell_ticket).</summary>
+        Ticket
     }
 
     /// <summary>What Crumb pays for one. Either coins above 0, or none and the reason.</summary>
@@ -122,6 +124,7 @@ namespace Lantern.Rules
                 ItemKind.Platform, ItemKind.Glass, ItemKind.Brick, ItemKind.Hook, ItemKind.RopeShot, ItemKind.Popper,
                 ItemKind.StoneWall, ItemKind.TimberWall, ItemKind.BrickWall, ItemKind.GlassWall,
                 ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper);
+            Refuse(NoSale.Ticket, ItemKind.ClaimTicket);
             return table;
 
             void Refuse(NoSale why, params ItemKind[] items)

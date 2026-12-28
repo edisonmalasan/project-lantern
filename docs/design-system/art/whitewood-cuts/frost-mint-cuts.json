@@ -1,0 +1,23 @@
+{
+ "about": "Pixels count from the upper left of the sheet, right and bottom edges excluded. pivot: where the part stands or hangs. Only mint is gathered. Birches belong to plane 3. Boulders, buried roots and pebbles are scenery.",
+ "per": 160,
+ "parts": {
+  "mint-1": {"box":[720,8,828,161],"pivot":[773.8,158]},
+  "mint-2": {"box":[840,8,996,141],"pivot":[918,138.2]},
+  "mint-3": {"box":[720,176,839,315],"pivot":[760.3,312.3]},
+  "boulder-1": {"box":[720,332,954,474],"pivot":[837,459.1]},
+  "boulder-2": {"box":[852,176,1003,288],"pivot":[927.5,278.9]},
+  "pebble-1": {"box":[720,492,813,562],"pivot":[765.8,527.2]},
+  "pebble-2": {"box":[832,492,893,541],"pivot":[862.8,516.6]},
+  "pebble-3": {"box":[916,492,966,532],"pivot":[940.6,512.2]},
+  "root-1": {"box":[720,586,801,721],"pivot":[774.3,595.4]},
+  "root-2": {"box":[810,586,918,735],"pivot":[873.1,596]},
+  "root-3": {"box":[720,752,819,888],"pivot":[784.3,760.9]},
+  "birch-1": {"box":[8,8,227,804],"pivot":[79,796]},
+  "birch-2": {"box":[240,8,495,908],"pivot":[330,900]},
+  "birch-3": {"box":[504,8,711,694],"pivot":[606,686]}
+ },
+ "trees": {
+
+ }
+}

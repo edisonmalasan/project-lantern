@@ -1,0 +1,265 @@
+# Painting together (#95, slice 3).
+
+[[break]]
+name = "a stroke too fast gets the general Done"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = " && kind != MessageKind.Paint\n"
+new = "\n"
+
+[[break]]
+name = "a stroke spends a quick request instead of a press"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "isQuick = isBlock || kind == MessageKind.PickUp"
+new = "isQuick = isBlock || kind == MessageKind.Paint || kind == MessageKind.PickUp"
+
+[[break]]
+name = "a refused press still paints"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "if (asked.IsTooFast)"
+new = "if (asked.IsTooFast && !guest.Stands)"
+
+[[break]]
+name = "the fallen can still paint"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "if (asked.IsTooFast)"
+new = "if (asked.IsTooFast && guest.Stands)"
+
+[[break]]
+name = "the place is checked before the missing tool"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "else if (!Painting.HasTool(asked.Bag, colour))"
+new = "else if (!Painting.HasTool(asked.Bag, colour) && !asked.IsFarFromThere)"
+
+[[break]]
+name = "the Host's own player must have been sent Chunks"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "!guest.IsOfTheHost && "
+new = ""
+
+[[break]]
+name = "one known Chunk excuses the other"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "stroke.Spots.Any(at => !guest.Has(Chunk.Of(at)))"
+new = "stroke.Spots.All(at => !guest.Has(Chunk.Of(at)))"
+
+[[break]]
+name = "a stroke trusts a faraway position"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "else if (asked.IsFarFromThere)"
+new = "else if (asked.IsFarFromThere && colour == 0)"
+
+[[break]]
+name = "paint allowed in a kept place"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "objects, IsKept, IsLent"
+new = "objects, null, IsLent"
+
+[[break]]
+name = "pay to paint ground that a boss will put back"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "objects, IsKept, IsLent"
+new = "objects, IsKept, null"
+
+[[break]]
+name = "a newly opened pot stays in the bag until the next tick"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "TellBag(guest);"
+new = ""
+
+[[break]]
+name = "the rest of the open pot is never told"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "guest.Who.PaintPots[colour]"
+new = "(byte)0"
+
+[[break]]
+name = "a refusal reveals ground"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "if (why == Refusal.None)"
+new = "if (why != Refusal.TooFar)"
+
+[[break]]
+name = "the painter hears their own Painted"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "other == guest || "
+new = ""
+
+[[break]]
+name = "an observer with one Chunk gets the uncut window"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "changed.Where(at => other.Has(Chunk.Of(at))).ToArray()"
+new = "changed.ToArray()"
+
+[[break]]
+name = "even the part beyond an empty pot is painted on the other PC"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "changed.Where(at =>"
+new = "stroke.Spots.Where(at =>"
+
+[[break]]
+name = "paint wakes loose ground and has rooms checked again"
+file = "game/Assets/Lantern/Rules/WorldHost.Paint.cs"
+old = "foreach (Guest other in Everybody())"
+new = "foreach (Spot at in changed) TellChanged(at, guest);\n            foreach (Guest other in Everybody())"
+
+[[break]]
+name = "the answer bits are one row out"
+file = "game/Assets/Lantern/Rules/PaintStroke.cs"
+old = "On(world[Spots[i]]) == Colour"
+new = "On(world[Spots[(i + width) % Spots.Length]]) == Colour"
+
+[[break]]
+name = "a single forgotten corner of an eleven wide stroke"
+file = "game/Assets/Lantern/Rules/PaintStroke.cs"
+old = "Across = 11"
+new = "Across = 10"
+
+[[break]]
+name = "a wall's reply says the front colour"
+file = "game/Assets/Lantern/Rules/PaintStroke.cs"
+old = "? block.Paint : block.WallPaint"
+new = "? block.Paint : block.Paint"
+
+[[break]]
+name = "the answer paints air by putting back a stone"
+file = "game/Assets/Lantern/Rules/PaintStroke.cs"
+old = "!Painting.Takes(block, Side) ? block"
+new = "!Painting.Takes(block, Side) ? new Block(BlockKind.Stone).Painted(Colour)"
+
+[[break]]
+name = "the writer lays a row backwards"
+file = "game/Assets/Lantern/Rules/PaintStroke.cs"
+old = "width + at.X - corner.X"
+new = "width + width - 1 - (at.X - corner.X)"
+
+[[break]]
+name = "bits beyond the end use up a request number"
+file = "game/Assets/Lantern/Rules/PaintStroke.cs"
+old = "if (part != 0)"
+new = "if (part > 1)"
+
+[[break]]
+name = "the edge of the World is not checked"
+file = "game/Assets/Lantern/Rules/PaintStroke.cs"
+old = "if (!world.Contains(at))"
+new = "if (!world.Contains(at) && at.Y >= world.Height)"
+
+[[break]]
+name = "a no throws away a later dig"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = "waiting.RemoveAll(one => one.Number == number);"
+new = "waiting.RemoveAll(one => one.Number == number || result == null && one.Stroke == null && one.Block.IsDig);"
+
+[[break]]
+name = "a waiting stroke is not laid over the Host's word"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = "stillWaiting.UnionWith(stroke.Spots);"
+new = "stillWaiting.UnionWith(stroke.Spots);\n                    if (one.Number < waiting[waiting.Count - 1].Number || one.Spent > 0) continue;"
+
+[[break]]
+name = "a friend's stroke is forgotten under a guess"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = "known[at] = stroke.Over(before);"
+new = "known[at] = before;"
+
+[[break]]
+name = "the answer ignores a corrected Block"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = "result[i] ?? stroke.Over(known[at])"
+new = "stroke.Over(known[at])"
+
+[[break]]
+name = "answers that need no correction leave the old colour"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = "result[i] ?? stroke.Over(known[at])"
+new = "result[i] ?? known[at]"
+
+[[break]]
+name = "a missing support still holds a painted Block"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = " && (overtaken || Placing.HasHold(Read, spot))"
+new = ""
+
+[[break]]
+name = "a later dig cancels an earlier placement still waiting for its answer"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = "request.Number < latestBlockAnswer"
+new = "request.Number < 0"
+
+[[break]]
+name = "a later dig is forgotten during replay"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = "shown[spot] = block.Dug();"
+new = "shown[spot] = block;"
+
+[[break]]
+name = "a later wall removal is forgotten during replay"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = "shown[spot] = block.Walled(request.Wall);"
+new = "shown[spot] = request.Wall == WallKind.None ? block : block.Walled(request.Wall);"
+
+[[break]]
+name = "a fresh prediction starts with empty open pots"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = "pots.TakeOver(Painter.PaintPots);"
+new = ""
+
+[[break]]
+name = "favourite pots count as usable"
+file = "game/Assets/Lantern/Rules/WorldGuest.Paint.cs"
+old = " && !bag.IsFavourite(place)"
+new = ""
+
+[[break]]
+name = "paint on its way can be spent again on the card"
+file = "game/Assets/Lantern/Rules/WorldGuest.Paint.cs"
+old = "left - (guess?.Spent(colour) ?? 0)"
+new = "left"
+
+[[break]]
+name = "another colour borrows the paint waiting on this one"
+file = "game/Assets/Lantern/Rules/WorldGuest.Paint.cs"
+old = "guess?.Spent(colour)"
+new = "guess?.Spent(4)"
+
+[[break]]
+name = "the answer leaves the old rest"
+file = "game/Assets/Lantern/Rules/WorldGuest.Paint.cs"
+old = "character.PaintPots[answer.stroke.Colour] = answer.left;"
+new = "character.PaintPots[answer.stroke.Colour] = 0;"
+
+[[break]]
+name = "the other PC never hears of a stroke"
+file = "game/Assets/Lantern/Rules/WorldGuest.Paint.cs"
+old = "guess?.Painted(stroke, Ground);"
+new = "return;"
+
+[[break]]
+name = "one missing Chunk hides the paint on the next"
+file = "game/Assets/Lantern/Rules/WorldGuest.Paint.cs"
+old = "guess?.Painted(stroke, Ground);"
+new = "if (!stroke.Spots.Any(IsUnknown)) guess?.Painted(stroke, Ground);"
+
+[[break]]
+name = "send early when drawing steadily"
+file = "game/Assets/Lantern/Rules/PaintDrag.cs"
+old = "elapsed + 1e-9 < 0.1"
+new = "elapsed + 1e-9 < 0.08"
+
+[[break]]
+name = "send late when drawing steadily"
+file = "game/Assets/Lantern/Rules/PaintDrag.cs"
+old = "elapsed + 1e-9 < 0.1"
+new = "elapsed + 1e-9 < 0.12"
+
+[[break]]
+name = "a moving brush leaves the first Spot behind"
+file = "game/Assets/Lantern/Rules/PaintDrag.cs"
+old = "if (spots.Any(at => !player.Reaches(at)))"
+new = "if (spots.Count > 121)"
+
+[[break]]
+name = "the same partial stroke is sent again on release"
+file = "game/Assets/Lantern/Rules/PaintDrag.cs"
+old = "spots.Clear();"
+new = ""

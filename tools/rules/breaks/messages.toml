@@ -179,6 +179,7 @@ name = "a damaged Chunk is not asked for again"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = '''
 Ground.Receive(chunk, packed);
+                guess.Refresh(chunk);
                 GatherAgain(chunk);
             }
             catch (InvalidDataException)
@@ -186,6 +187,7 @@ Ground.Receive(chunk, packed);
                 AskAgainFor(chunk);'''
 new = '''
 Ground.Receive(chunk, packed);
+                guess.Refresh(chunk);
                 GatherAgain(chunk);
             }
             catch (InvalidDataException)
@@ -440,8 +442,8 @@ new = '''
 [[break]]
 name = "a reason of no that nobody knows is an answer"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = 'refusal > Refusal.WallThere || '
-new = ''
+old = 'refusal > Refusal.WallThere && refusal != Refusal.StallProtected'
+new = 'false'
 
 [[break]]
 name = "one digs before one is in"
@@ -997,7 +999,8 @@ new = '''
 [[break]]
 name = "a press too fast is served"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)'
+old = """if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Paint
+                && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)"""
 new = 'if (false)'
 
 [[break]]
@@ -1143,6 +1146,8 @@ old = '''
             ComesToLife(guest);
             TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
+            TellAllNight(guest);
             CameIn?.Invoke(player);
 '''
 new = '''
@@ -1159,6 +1164,7 @@ new = '''
             ComesToLife(guest);
             TellQuests(guest);
             TellAllTraps(guest);
+            TellAdvice(guest);
 '''
 
 [[break]]

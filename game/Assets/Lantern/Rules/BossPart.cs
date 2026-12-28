@@ -24,12 +24,15 @@ namespace Lantern.Rules
         /// <summary>0 for what has none, or is broken.</summary>
         public readonly int Health;
 
+        /// <summary>Only on the house's calm and spent seat markers, including after a player leaves.</summary>
+        public readonly int? Sitter;
+
         /// <summary>
         /// Where it is while it rests. What hops or rolls is played from its order; say this when it has arrived.
         /// </summary>
         public readonly float X, Y;
 
-        public BossPart(byte kind, byte number, int health, float x, float y)
+        public BossPart(byte kind, byte number, int health, float x, float y, int? sitter = null)
         {
             if (number == 0)
                 throw new ArgumentOutOfRangeException(nameof(number), "The parts are counted from 1.");
@@ -40,6 +43,7 @@ namespace Lantern.Rules
             Kind = kind;
             Number = number;
             Health = health;
+            Sitter = sitter;
             X = x;
             Y = y;
         }
@@ -58,13 +62,13 @@ namespace Lantern.Rules
 
         /// <summary>Whether at most its health is another, which may wait a moment. Not if it broke.</summary>
         internal bool IsOnlyHurtSince(BossPart told) =>
-            (Kind, Number, X, Y, Health == 0) == (told.Kind, told.Number, told.X, told.Y, told.Health == 0);
+            Sitter == told.Sitter && (Kind, Number, X, Y, Health == 0) == (told.Kind, told.Number, told.X, told.Y, told.Health == 0);
 
-        public bool Equals(BossPart other) => (Kind, Number, Health, X, Y) == (other.Kind, other.Number, other.Health, other.X, other.Y);
+        public bool Equals(BossPart other) => (Kind, Number, Health, X, Y, Sitter) == (other.Kind, other.Number, other.Health, other.X, other.Y, other.Sitter);
 
         public override bool Equals(object other) => other is BossPart part && Equals(part);
 
-        public override int GetHashCode() => HashCode.Combine(Kind, Number, Health, X, Y);
+        public override int GetHashCode() => HashCode.Combine(Kind, Number, Health, X, Y, Sitter);
 
         public override string ToString() => $"part {Number} of kind {Kind} at {X}, {Y} with {Health}";
     }

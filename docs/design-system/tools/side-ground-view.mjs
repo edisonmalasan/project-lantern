@@ -18,7 +18,7 @@ function sheet(w, h) {
   return q;
 }
 
-function save(page, name, labels) {
+export function save(page, name, labels) {
   const work = path('pictures/' + name + '-plain.png');
   writePng(work, page.bytes());
   try { write(work, path('pictures/' + name + '.png'), labels); }
@@ -49,7 +49,7 @@ function repeats(land, tiles) {
 const list = load('../art/first-world/first-world.json').parts;
 const turf = load('../art/first-world/turf.json').parts;
 const sheets = new Map();
-function stamp(page, name, x, y, dark = 1) {
+export function stamp(page, name, x, y, dark = 1) {
   const grass = name.startsWith('turf-');
   const p = (grass ? turf : list).find(v => v.name === name);
   const file = grass ? path('art/first-world/turf.png') : path('../../' + p.file);
@@ -60,7 +60,7 @@ function stamp(page, name, x, y, dark = 1) {
   lay(page, q, chain(move(x, y), chain(sized(scale), move(-p.hingeX, -p.hingeY))), { dark });
 }
 
-function spirit(page, who, x, y, pose, glow, hook) {
+export function spirit(page, who, x, y, pose, glow, hook) {
   const scale = .8 * S / 100, o = { who, pose, scale, x, y, glow, time: .3 };
   if (hook) {
     const swing = Mask.POSE.swing, s = Mask.handsOf(who, swing).shoulder;

@@ -1,14 +1,14 @@
 [[break]]
 name = "Four-Hump holds the thread"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = "special: ItemKind.None, holdsThread: false, leftAlone: true)\n"
-new = "special: ItemKind.None, holdsThread: true, leftAlone: true)\n"
+old = "special: ItemKind.None, holdsThread: false, leftAlone: true),\n            // Beating"
+new = "special: ItemKind.None, holdsThread: true, leftAlone: true),\n            // Beating"
 
 [[break]]
 name = "Helpers hunt Four-Hump"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = "special: ItemKind.None, holdsThread: false, leftAlone: true)\n"
-new = "special: ItemKind.None, holdsThread: false, leftAlone: false)\n"
+old = "special: ItemKind.None, holdsThread: false, leftAlone: true),\n            // Beating"
+new = "special: ItemKind.None, holdsThread: false, leftAlone: false),\n            // Beating"
 
 [[break]]
 name = "Four-Hump takes damage"

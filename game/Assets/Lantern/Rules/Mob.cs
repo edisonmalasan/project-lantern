@@ -35,7 +35,10 @@ namespace Lantern.Rules
         NobodysTracks = 41,
         PantomimeCamel = 42,
         LooseEnd = 43,
-        FourHump = 44
+        FourHump = 44,
+        /// <summary>Lost things of the Night (#98): WorldHost.StepCross moves them, and beating one only calms it.</summary>
+        CrossBoot = 45,
+        CrossUmbrella = 46
     }
 
     /// <summary>How a Mob gets about.</summary>
@@ -404,7 +407,16 @@ namespace Lantern.Rules
             LooseEndLine(),
             new Mob(MobKind.FourHump, "Four-Hump", stage: 2, health: 0, hits: 0, hit: 0, width: 5, height: 3.5f,
                 speed: 2, warning: 0, rest: 0, restAfterWall: 0, sight: 0, threadSight: 0, coins: 0,
-                material: ItemKind.None, second: ItemKind.None, special: ItemKind.None, holdsThread: false, leftAlone: true)
+                material: ItemKind.None, second: ItemKind.None, special: ItemKind.None, holdsThread: false, leftAlone: true),
+            // Beating one of these two gives nothing by itself: WorldHost.CrossBootCalmed. The kick is in CrossBoot.
+            new Mob(MobKind.CrossBoot, "Cross Boot", stage: 3, health: 35, hits: 2, hit: 34, width: 0.9f, height: 0.9f,
+                speed: 5, warning: 0.6f, rest: 1.4f, restAfterWall: 1.4f, attack: new SwingShape(far: CrossBoot.KickFar, lasts: 0.2f),
+                sight: 12, threadSight: 0, coins: 0, material: ItemKind.None, second: ItemKind.None, special: ItemKind.None,
+                moves: MobMoves.Hops, hop: new HopShape(far: 2, high: 0.8f, air: 0.3f, ground: 0.1f)),
+            // Its dive is in CrossUmbrella.
+            new Mob(MobKind.CrossUmbrella, "Cross Umbrella", stage: 3, health: 35, hits: 2, hit: 34, width: 0.9f, height: 0.9f,
+                speed: 4, warning: 0.7f, rest: 1.2f, restAfterWall: 1.2f, attackFar: 9, attackSpeed: 12, sight: 12, threadSight: 0,
+                coins: 0, material: ItemKind.None, second: ItemKind.None, special: ItemKind.None, moves: MobMoves.Floats)
         };
 
         private static readonly Mob CamelFront = Half(front: true), CamelBack = Half(front: false);
@@ -468,6 +480,9 @@ namespace Lantern.Rules
             sight: 10, threadSight: 0, coins: 6, material: ItemKind.Bandage, second: ItemKind.None,
             special: ItemKind.ShoppingList, moves: MobMoves.Hops,
             hop: new HopShape(far: 2, high: 1.5f, air: 0.5f, ground: 0.3f, step: 1));
+
+        /// <summary>Whether this game has such a Mob.</summary>
+        internal static bool IsKnown(MobKind kind) => ByKind.ContainsKey(kind);
 
         public static Mob Of(MobKind kind) => ByKind.TryGetValue(kind, out Mob mob)
             ? mob

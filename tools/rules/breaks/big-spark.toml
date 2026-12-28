@@ -275,8 +275,8 @@ new = 'attack.Power'
 [[break]]
 name = 'its hit gives no Light'
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'made.Struck.Count == 0 && !big ? 1 : 0;'
-new = 'made.Struck.Count == 0 ? 1 : 0;'
+old = 'NoEnemyIn(made.Struck) && !big ? 1 : 0;'
+new = 'NoEnemyIn(made.Struck) ? 1 : 0;'
 
 [[break]]
 name = 'the Host knows how high it is'
@@ -293,8 +293,8 @@ new = 'hit.Piece == 0'
 [[break]]
 name = 'a big note gives no Light'
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'made.Struck.Count == 0 && !made.Blow.IsBig ? 1 : 0;'
-new = 'made.Struck.Count == 0 ? 1 : 0;'
+old = 'NoEnemyIn(made.Struck) && !made.Blow.IsBig ? 1 : 0;'
+new = 'NoEnemyIn(made.Struck) ? 1 : 0;'
 
 [[break]]
 name = 'a line that is none'

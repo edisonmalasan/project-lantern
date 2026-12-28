@@ -30,14 +30,14 @@ What it means day to day:
 
 ## Where we are
 
-As of **2026-12-28, 14:18** on `next-playtest` (`ac3f2cbf`; `rules` `52237428749` green at `517fdefe`, later art/docs only). **Merged since 13:20:** `screens-three-final-words`, `art-bosses-traps`, `2R` spec & words, `feel-world-3`, `slope-grass`, `#93` s5, side-land ground (`4a484638`), `3f.1` (`517fdefe`, commits say `#86` by mistake) & 14 bag icons (`6cfa9a89`).
+As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the rules run on each merge). **Merged since 14:18:** `#94` live Crumb (`5adb0730`, closed), `#81` cactus (`42ccffca`, closed), `#91` Conker (`Messages 59`), `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures & Hammer/Peg words.
 
-**`feat/unity-world` (`3aed95f6`, `Messages 55`) adds wall/Block help, device checks and 36 shell mistakes** (`rules` `52224604763` green; **still never compiled in Unity**; needs merge-in of `6cfa9a89`). See [unity-side.md](sandbox/unity-side.md) & [tickets.md](agents/tickets.md).
+**`feat/unity-world` (`3aed95f6`, `Messages 55`) adds wall/Block help, device checks and 36 shell mistakes** (`rules` `52224604763` green; **still never compiled in Unity**; needs merge-in of `9103a643`). See [unity-side.md](sandbox/unity-side.md) & [tickets.md](agents/tickets.md).
 
 - **Step 0 (The fight):** built (`StartScreen`, `Playable`, Old Hush); last Unity run cut off by crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)); 48 mask sheets + C# merged, never compiled.
-- **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** all rules-only Unity-half pieces, `feel-world-3`, `slope-grass`, 54+ BC7 sheets & both flat bag-icon sheets (`bag-icons-2.md`) merged; **shell (`3aed95f6`) uncompiled in Unity**.
-- **Step 2 (First lands & home):** rules (`Messages` **56**, World file **15**; `#92` closed; `#94` s5 & `#81` in count; `#93` s5 merged, s6 PASS, s7 green; `#95` s3 PASS; `#98` `2R` & `#99` `2J` opened), words, painted Meadow & side-land ground, bosses/traps art brief & sounds 1–6 merged.
-- **Step 3 (Small World, 2000 × 600):** spec, places, numbers, final-word screens (`a339562a`), trap names & sounds, `3C.1–2`, `3F.1`/`3F.3`, `3S.1`+`3S.2` s1 & `3f.1` (`517fdefe`) merged ([decision 75](decisions.md)).
+- **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** all rules-only Unity-half pieces, `feel-world-3`, `slope-grass`, 54+ BC7 sheets & both flat bag-icon sheets (`bag-icons-2.md` Art Director PASS) merged; **shell (`3aed95f6`) uncompiled in Unity**.
+- **Step 2 (First lands & home):** rules (`Messages` **65**, World file **18**; `#81`, `#92` & `#94` closed; `#91` Conker merged, Thigh Bone merged; `#93` s6 merged; `#95` s3 merged; `#98` `2R`, `#99` `2J` & `#100` `2I` in work), words, screens, painted Meadow & side-land ground, NPC/boss/trap art briefs & sounds 1–6 merged.
+- **Step 3 (Small World, 2000 × 600):** spec, places, numbers, final-word screens (`a339562a`), `3H.1` spec (`546f9c0f`), trap names & sounds, `3C.1–2`, `3F.1`/`3F.3`, `3S.1`+`3S.2` s1 & `3f.1` (`517fdefe`, commits say `#86` by mistake) merged ([decision 75](decisions.md)).
 - **Step 4 (4a Water, 4b Other evil):** 15 open questions settled ([decision 76](decisions.md)); **no tickets before step 3 is played in Unity**.
 - **Step 5 (5a Our city, 5b Wild nights):** designed on paper ([roadmap.md](sandbox/roadmap.md)); not built.
 - **Step 6 (The Turning Point):** designed on paper; World-changing boss question open for the user.
@@ -48,27 +48,32 @@ As of **2026-12-28, 14:18** on `next-playtest` (`ac3f2cbf`; `rules` `52237428749
 
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` (`6cfa9a89`) | Merged: `feel-world-3`, `slope-grass`, `#93` s5, `3f.1`, side-land ground, 14 bag icons (`bag-icons-2.md`), `2R` spec & words, `screens-three-final-words`, `art-bosses-traps` | **56**, World **15** | `rules` `52237428749` green (`517fdefe`) | Counts & art review of `bag-icons-2.md` |
-| `feat/shop-live-crumb` (`35451fbb`), `feat/cactus-pricks` (`0e1d222b`), `feat/conker` (`2cd4e219`) | `#94` s5 (closes `#94`); `#81` cactus (`HurtOf 7`, closes `#81`); `#91` Conker | **56** (shop), **57** (cactus), **59** (conker) | Green, Producer PASS | Counts queued: `52234753731`, `52236624457`, `52237378860` |
-| `feat/nobody-fetch-sit` (`93fbc0ae`) & `feat/paint-strokes` (`4d639f8c`) | `#93` slice 6 Fetch & Sit (`Sit 63`); `#95` slice 3 paint strokes (`60`/`140`/`141`) | **58** (sit), **60** (paint) | Green (`52235329279`), Producer PASS | Next count slots |
-| `feat/nobody-house-won` (`534f62a7`), `feat/thigh-bone` (`d2af2ea0`), `feat/peg-knocks` (`6119d06f`) | `#93` `2L-7` conversion; `#91` Thigh Bone (`63`); `#99` `2J-1` Peg (`64`, Save `17`) | **63** (bone), **64** (peg) | `534f62a7` green (`52236691820`); `d2af2ea0` running (`52238098815`); `6119d06f` red | Finish, review, counts (`art/side-lands-plants` & `feat/night-schedule` `#98` not pushed) |
-| `feat/unity-world` (`3aed95f6`) | Full evening-1 shell (wall/Block help, device checks, 36 mistakes) | **55** | `rules` `52224604763` green | Merge `6cfa9a89` in, then real Unity compile (never merge uncompiled) |
+| `next-playtest` | Merged last: the Night's pairs, cross twins and stall (`#98`), Peg's bun Quest (`#99` slice 4), the ticket and screens for going home (`#101`) | **68**, World **17**, `Save 19` | `rules` `52307353804` running | The merges below |
+| `feat/night-whole` (`c7a4fc4c`) | `#98` `2R-6`, the whole Night together. `2R-1` to `2R-5` are merged | — | Green, PASS | Its count (`52304652134` running); keep `WorldStallTests` as on `feat/boot-stall` if that is in first |
+| `feat/boot-stall` (`e740d00f`) | The Other Boot, `2S-1` to `2S-5` in one branch | next | Green (`52306172853`), PASS | Its four counts (`boot-shadow` `52307381462` running, then `boot-fall`, `boot-twin`, `boot-stall`) |
+| `feat/nobody-house-won` (`a4c304b5`) → `feat/nobody-gifts` (`81b3bbe1`) | `#93` `2L-7` the won house; `2L-8` the gifts, by the Lead Programmer. They land together | —, then **66** or later | Both green (`52276195692`, `52280335804`), Producer PASS | Their counts (39 and 34 mistakes) |
+| `feat/cold-nose` (`1ba2b2bc`) → `feat/cold-nose-mend` | `#91` Cold Nose, by the Item Programmer: help in a fight, then carrying and fetching | next number | First half green, PASS. Second half (`8be46e69`) green, review: mend | The mend, then two counts |
+| `feat/camel-spit` (`e2356d0d`) | `#91` Camel Spit, by the Item Programmer | **66** or later | Green (`52278352150`), Producer PASS | Its count (47 mistakes) |
+| `feat/accessory-places` (`18fa1801`) | `3H.1` the Accessory places, by the Gameplay Programmer | next number, `Save 20` | Green (`52282383473`), Producer PASS | Its count (51 mistakes) |
+| `feat/peg-door` | `#99` slice 5, the door in Peg's room, by the Level Designer | — | In work | Rules, review, count |
+| `feat/going-home` → `feat/going-home-2` | `#101` going home, slices 1 to 5b and 4. Request 205, answer 155, `MovedWhy` 3 | next number | Slices 1 and 2+3 green (`5425579e`), 5a+5b in work | Rules, review, count |
+| `feat/unity-world` (`d1bc101b`) | Full evening-1 shell, up to date with `45eccc78` | 66 | `rules` `52282850977` green | A real Unity compile (never merge uncompiled) |
 
 ## 4. Working now, and next when a place is free
 
-Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready briefs in [briefs.md](agents/briefs.md).
+Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
-- **Working now (3 of 6; 2 once Assistant Producer ends):** Producer (counts, merges, reviews); Item Programmer (`feat/thigh-bone`, `#91`); Assistant Producer (`docs/state-1228-6`).
-- **Free now (code, UI & art):** Gameplay (`14:18`, `feat/peg-knocks` `6119d06f`); UI/UX ([Brief U2](agents/briefs.md#u2-uiux-designer-sync-screens-twomd-with-2r-night-of-lost-things)); Art Director ([Brief A1](agents/briefs.md#a1-art-director-review-bag-icons-2md-and-write-step-2-npcevent-art-brief)).
-- **Free now (design & words):** Game Designer ([Brief G1](agents/briefs.md#g1-game-designer-review-2i-ask-crumb-ticket)); Writer ([Brief W1](agents/briefs.md#w1-writer-designer-hammer-shape-words-for-2d)); Game Director ([Brief D1](agents/briefs.md#d1-game-director-review-2r-night-of-lost-things)).
-- **Paused (6 roles):** Level Designer until `~14:37` today (`#98` `2R-1`); Lead (`#93` `2L-7`/`2L-8`) & Artist (`art/side-lands-plants`) since `14:07`; Sound Composer until `2026-12-30, 03:00` ([briefs 3a/3b](agents/briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips)); QA Tester & Marketing paused.
+- **Working now (6 of 6):** Producer; Lead Programmer (brings `feat/unity-world` up to date); Writer Designer (`2S` The Other Boot); Level Designer (`#99` slice 5); Game Director (reads the going-home ticket); Artist and Animator (Wick's tones, then the House furniture and its icons).
+- **Waiting for a free place:** Item Programmer, Gameplay Programmer, Game Designer, Art Director, UI/UX Designer.
+- **Paused until 2026-12-31, 19:00:** Assistant Producer.
+- **Paused:** Lead Programmer, Gameplay Programmer, Item Programmer, Artist, Art Director, Game Director, Game Designer, UI/UX Designer, QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
 ## 5. What only the user can do
 
 1. **Give Unity a place to run:** either the Windows memory test ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)) + 24 hours crash-free (say before starting so all work is pushed), or Unity's free cloud (`cloud.unity.com` Build Automation — free plan is on, create project *"Project Lantern"*; stop if asked for a card).
    **The thirteenth blue screen** came on 2026-12-26 at about 12:22 (code 0x0A, like the twelfth), with no Unity and no tests running. Nothing was lost. There is still no memory test.
 2. **Listen to the sounds:** answer the 5 short questions at the top of [docs/sounds/README.md](sounds/README.md) (files 1–7 merged; none in `Resources/Audio` yet).
-3. **Paused roles:** Level Designer until `~14:37` today; Lead Programmer & Artist since `14:07`; Sound Composer until `2026-12-30, 03:00`; QA Tester & Marketing paused ([roster.md](agents/roster.md)).
+3. **Paused roles:** Lead Programmer, Gameplay Programmer, Item Programmer, Artist, Art Director, Game Director, Game Designer, UI/UX Designer, QA Tester and Marketing ([roster.md](agents/roster.md)).
 4. **Approve deleting ~310 old branches:** merged and finished `count/*`/`check/*` branches on GitHub await your yes; nothing is deleted before then.
 5. **Story answers before step 5:** which boss changes the World (*Long Patience* in `design.md` vs recommended *Long Herd* in newer sheets), and great wave only far out at the Shores ([story-lands.md](sandbox/story-lands.md)).
 

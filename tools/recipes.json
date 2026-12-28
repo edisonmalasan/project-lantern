@@ -137,7 +137,7 @@
   "Hush dust": {"stage": 2, "step": 3, "from": "mob", "where": "Hush Figure", "pick": 0},
   "Patina": {"stage": 2, "step": 6, "from": "mob", "where": "Scaler", "pick": 0},
   "Stiff hinge": {"stage": 2, "step": 6, "from": "mob", "where": "Hinge Hound", "pick": 0},
-  "Claim ticket": {"stage": 3, "step": 4, "from": "event", "where": "Night of Lost Things", "pick": 0},
+  "Claim ticket": {"stage": 3, "step": 2, "from": "event", "where": "Night of Lost Things", "pick": 0},
   "Movers' paper": {"stage": 3, "step": 5, "from": "event", "where": "The Movers", "pick": 0},
   "Bell bronze": {"stage": 3, "step": 1, "from": "boss", "where": "Old Hush", "pick": 0, "first_world": true},
   "Bitten iron": {"stage": 4, "step": 3, "from": "boss", "where": "The evil's boss", "pick": 0},
