@@ -169,6 +169,8 @@ namespace Lantern.Rules
         Line = 156,
         LineMarks = 157,
         LooseFall = 158,
+        LitDrops = 159,
+        PondRoll = 160,
         FeetAndLight = 161,
 
         // More requests from a Guest, now that 63 is taken.
@@ -178,6 +180,7 @@ namespace Lantern.Rules
         CastConker = 203,
         HideWear = 204,
         Home = 205,
+        DropHand = 206,
         DashHead = 207
     }
 
@@ -210,7 +213,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 83;
+        public const ushort Version = 84;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -828,7 +831,7 @@ namespace Lantern.Rules
             ThreadEnd thread = ReadThreadEnd(reader);
             // Whatever numbers these are: with a wrong one it is an ordinary use (ThreadMoves).
             float movesX = thread.IsNothing ? 0 : reader.ReadSingle(), movesY = thread.IsNothing ? 0 : reader.ReadSingle();
-            var aims = new HitTarget[ReadUpTo(reader, TenDrops.Count)];
+            var aims = new HitTarget[ReadUpTo(reader, TenDrops.Count + TenDrops.Extra)];
             for (int i = 0; i < aims.Length; i++)
                 aims[i] = PackedRecord.ReadYesOrNo(reader) ? ReadTarget(reader) : default;
             return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, size, facesLeft, isBig, aims, thread, movesX, movesY);

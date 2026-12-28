@@ -47,6 +47,7 @@ namespace Lantern.Rules
                 Weapons.StartAgain(player);
                 jars.Forget(player);
                 RemoveRollersOf(player);
+                ReturnHead(player);
                 RemoveBonesOf(player);
                 RemoveLinesOf(player);
                 RemoveConker(player);

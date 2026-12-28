@@ -83,6 +83,8 @@ namespace Lantern.Rules
             // Its shot follows an address, and passes everybody else.
             public bool Follows => Blow.Aims.Count > 0 && Weapon.Find(Blow.Weapon)?.Turns == true;
             // Which piece of it has hit whom.
+            // A rolling head and its swing share hits and Light. Only a swing prevents taking a shape.
+            public HashSet<int> Rolled;
             public readonly HashSet<(int Piece, int Enemy)> Struck = new HashSet<(int, int)>();
             // The stuck flames it has asked to leap.
             public readonly HashSet<(Spot, CellSide)> Flames = new HashSet<(Spot, CellSide)>();
@@ -110,7 +112,11 @@ namespace Lantern.Rules
         /// that player has. If a Big Spark is accepted, the caller takes BigSpark.Price of it. thread: what they hang and hung from.
         /// </summary>
         public HitRefusal Use(Blow said, Bag bag, Body seen, double now, out Blow accepted, int light = 0,
-            ThreadHistory thread = default, int discount = 0)
+            ThreadHistory thread = default, int discount = 0) =>
+            UseWithDrops(said, bag, seen, now, out accepted, light, thread, discount, 0);
+
+        internal HitRefusal UseWithDrops(Blow said, Bag bag, Body seen, double now, out Blow accepted, int light,
+            ThreadHistory thread, int discount, int lit)
         {
             if (bag == null)
                 throw new ArgumentNullException(nameof(bag));
@@ -126,6 +132,9 @@ namespace Lantern.Rules
                 return HitRefusal.UnknownUse;
             attacker.LastUse = said.Use;
 
+            // Lights that went out before the Host heard of the throw are missing from it. The rest fly.
+            if (said.Weapon == ItemKind.TenDrops && said.Aims.Count > TenDrops.Count + lit)
+                accepted = said = said.Aiming(said.Aims.Take(TenDrops.Count + lit).ToArray());
             HitRefusal refusal = Judge(attacker, said, bag, seen, now, light, discount: discount);
             if (refusal == HitRefusal.None && said.Weapon == ItemKind.StreetLamp)
                 refusal = JudgeLamp(said);
@@ -242,13 +251,17 @@ namespace Lantern.Rules
             // may strike far away, HitPull.
             // The moths of a Big Spark hit by the Host's word alone.
             bool big = made.Blow.IsBig;
-            if (piece < 0 || piece >= (big ? 1 : weapon.Pieces) || big && weapon.Style == HandStyle.Hang
+            bool scatter = weapon.Style == HandStyle.Scatter;
+            int pieces = scatter ? TenDrops.Many(made.Blow) : big ? 1 : weapon.Pieces;
+            if (piece < 0 || piece >= pieces || big && weapon.Style == HandStyle.Hang
                 || piece == 0 && (weapon.Style is HandStyle.Throw or HandStyle.Once or HandStyle.Pull or HandStyle.Roll or HandStyle.Orbit or HandStyle.Line))
                 return new HitAnswer(HitRefusal.UnknownUse);
             // What flies or follows has one target. A swing, a light or a heavy one, hits everything it touches, and so does a big flame.
-            AttackPiece attack = weapon.Piece(piece, made.Blow.Strength);
+            AttackPiece attack = scatter ? weapon.Piece(0, made.Blow.Strength) : weapon.Piece(piece, made.Blow.Strength);
             bool shot = attack.Kind == AttackKind.Flies && !(big && made.Blow.Weapon == ItemKind.CamelSpit);
             bool follows = attack.Kind == AttackKind.Follows;
+            if (made.Rolled?.Contains(enemy) == true)
+                return new HitAnswer(HitRefusal.AlreadyHit);
             if (made.Struck.Contains((piece, enemy)) || follows && made.Struck.Any(one => one.Piece == piece)
                 || shot && !big && (made.Struck.Any(one => one.Piece == piece) || made.Stuck))
                 return new HitAnswer(HitRefusal.AlreadyHit);
@@ -274,6 +287,8 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.NothingThere);
 
             int light = NoEnemyIn(made.Struck) && !big ? 1 : 0;
+            if (made.Rolled != null)
+                light = 0;
             made.Struck.Add((piece, enemy));
             // The baton of any Flock weapon points all your Helpers at a Mob.
             if (weapon.Style == HandStyle.Baton)
@@ -287,6 +302,19 @@ namespace Lantern.Rules
             int damage = Doors.Raised(enemy, own, now);
             bool opens = hasDoor && made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
             return new HitAnswer(HitRefusal.None, damage, light, opens);
+        }
+
+        internal HitAnswer RoundHit(Blow blow, int enemy, double now)
+        {
+            Made made = Find(blow.Player, blow.Use);
+            if (made == null || made.Stopped || made.Struck.Contains((0, enemy)))
+                return new HitAnswer(HitRefusal.AlreadyHit);
+            bool first = made.Rolled == null && NoEnemyIn(made.Struck);
+            made.Rolled ??= new HashSet<int>();
+            if (!made.Rolled.Add(enemy))
+                return new HitAnswer(HitRefusal.AlreadyHit);
+            int damage = Weapon.PondOnAStick.Of(blow.Strength).Damage;
+            return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, damage, now), first ? 1 : 0);
         }
 
         // The first enemy that a use hits gives its Light. A lost thing that it shoved before is none.

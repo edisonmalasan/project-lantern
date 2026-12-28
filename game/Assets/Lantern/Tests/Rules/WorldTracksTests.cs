@@ -445,5 +445,30 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((0, 0), (stranger.Character.Bag.CountOf(ItemKind.Bone), stranger.Character.Bag.CountOf(ItemKind.ThighBone)));
             Assert.AreEqual((before + 2, 1), (back.Character.Bag.CountOf(ItemKind.Bone), back.Character.Bag.CountOf(ItemKind.ThighBone)));
         }
+
+        [Test]
+        public void TracksThatASpringThrewUpAreLeftAlone()
+        {
+            Dunes();
+            Pc reed = WithHead(PondHead.Springy);
+            int first = Tracks(reed)[0];
+            Mobs.Set(first, Mobs[first].With(60000).Doing(MobAct.Rests, now));
+            StandsAt(reed, 175.5f, Ground + 0.4f);
+            var turns = new AttackTurns();
+            void Step()
+            {
+                PlayATick();
+                host.StepTracks(Array.Empty<SeenPlayer>(), turns);
+            }
+            Step();
+            float from = Mobs[first].Y;
+            Hit(reed, SwingPond(reed, Springy), HitTarget.Mob(first));
+            for (int i = 0; i < 18; i++)
+                Step();
+            Assert.AreEqual(from + 5, Mobs[first].Y, 0.03f);
+            for (int i = 0; i < 20; i++)
+                Step();
+            Assert.AreEqual((false, from), (host.IsSprung(first), Mobs[first].Y));
+        }
     }
 }

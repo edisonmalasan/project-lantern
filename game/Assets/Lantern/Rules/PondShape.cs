@@ -14,9 +14,9 @@ namespace Lantern.Rules
         Heavy = 1,
         /// <summary>It reaches further.</summary>
         Plank = 2,
-        /// <summary>To throw small Mobs up. Not built yet: it hits as a plain pond.</summary>
+        /// <summary>Throws small Mobs straight up.</summary>
         Springy = 3,
-        /// <summary>To roll off the stick. Not built yet: it hits as a plain pond.</summary>
+        /// <summary>Rolls off after a level swing on the ground.</summary>
         Round = 4,
         /// <summary>Whom it hits is Stuck.</summary>
         Sticky = 5,

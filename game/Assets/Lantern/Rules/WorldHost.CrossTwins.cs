@@ -131,8 +131,8 @@ namespace Lantern.Rules
                 MobState it = MobsThere[mob];
                 if (it.Act != MobAct.Warns && it.Act != MobAct.Strikes)
                     fight.Release(mob);
-                // The Host keeps it as it is, in a jar, on a wall or in a snowball.
-                if (it.Act is not (MobAct.Goes or MobAct.Hops or MobAct.Warns or MobAct.Strikes or MobAct.Rests))
+                // The Host keeps it as it is, in a jar, on a wall or in a snowball, or a spring moves it.
+                if (IsSprung(mob) || it.Act is not (MobAct.Goes or MobAct.Hops or MobAct.Warns or MobAct.Strikes or MobAct.Rests))
                 {
                     fight.Hops = null;
                     continue;

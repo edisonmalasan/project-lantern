@@ -532,7 +532,7 @@ new = 'int player = jar.Player;'
 name = "one in a jar is pushed"
 file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
 old = '''
-!IsCaught(target.Number)
+!IsCaught(target.Number) && !IsSprung(target.Number)
                     && '''
 new = '''
 true

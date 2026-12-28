@@ -113,6 +113,35 @@ namespace Lantern.Rules
         /// <summary>Light taken off the normal price by this player's equipment, before the minimum.</summary>
         public Func<int, int> SparkDiscount { get; set; }
 
+        // Only uninterrupted intervals earn a drop. Leaving the thread keeps whole drops.
+        private void TendDrops(Guest guest, bool clear = false)
+        {
+            bool ready = guest.DropHand && guest.Stands && guest.Who.Bag.CountOf(ItemKind.TenDrops) != 0;
+            int lit = clear || !ready ? 0 : guest.LitDrops;
+            if (!ready || guest.Thread.IsNothing || guest.Thread.IsWake)
+                guest.LightingFrom = null;
+            else
+            {
+                if (clear || guest.LightingFrom == null)
+                    guest.LightingFrom = clock;
+                while (lit < TenDrops.Extra && clock + 1e-6 >= guest.LightingFrom.Value + TenDrops.Every)
+                {
+                    lit++;
+                    guest.LightingFrom += TenDrops.Every;
+                }
+            }
+            if (guest.LitDrops == lit)
+                return;
+            guest.LitDrops = lit;
+            TellDrops(guest);
+        }
+
+        private static void TellDrops(Guest guest) => guest.Send(Messages.Write(MessageKind.LitDrops, writer =>
+        {
+            writer.Write(guest.LastRequest);
+            writer.Write((byte)guest.LitDrops);
+        }));
+
         private void Use(Asked asked, Blow said, bool cast)
         {
             int discount = said.IsBig ? Math.Max(0, SparkDiscount?.Invoke(asked.Player) ?? 0) : 0;
@@ -123,6 +152,9 @@ namespace Lantern.Rules
                 : TryWeapon(asked, said.On(AsItIsNamed(said.Thread), said.MovesX, said.MovesY), cast, discount, out accepted);
             if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
                 return;
+            if (accepted.Held != ItemKind.TenDrops)
+                asked.Guest.DropHand = false;
+            TendDrops(asked.Guest, clear: true);
             if (accepted.Weapon == ItemKind.LongSting)
                 StartLine(accepted);
             byte[] used = Messages.Write(MessageKind.Used, writer =>
@@ -145,6 +177,8 @@ namespace Lantern.Rules
             if (accepted.Weapon == ItemKind.SnowRoller)
                 SendsRoller(accepted);
             CastsShadow(accepted);
+            if (accepted.Weapon == ItemKind.PondOnAStick)
+                RollHead(accepted, asked.Seen);
             // A hook is kept with the use from now on.
             Weapons.EndOf(asked.Player, accepted.Use, WhereIs);
             if (accepted.Weapon == ItemKind.CamelSpit && ThreadSpark.Runs(accepted))
@@ -187,6 +221,8 @@ namespace Lantern.Rules
             }));
             RemoveBone((asked.Player, use));
             RemoveRollerOf(asked.Player, use);
+            if (heads.TryGetValue(asked.Player, out RollingHead head) && head.Blow.Use == use)
+                ReturnHead(asked.Player);
         }
 
         private void Hits(Asked asked, WeaponHit[] hits)
@@ -414,6 +450,9 @@ namespace Lantern.Rules
             if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
                 HoldFast(body);
+            if (target.On == HitOn.Mob && damage > 0 && !ranApart && !newBody && MobsThere.Has(target.Number)
+                && own is { Weapon: ItemKind.PondOnAStick } pond && pond.Strength == PondShape.StrengthOf(PondHead.Springy))
+                Spring(target.Number);
             if (damage > 0 && !newBody && target.On == HitOn.Mob && own is { Weapon: ItemKind.CamelSpit, IsBig: false })
                 Slow(target.Number, CamelSpit.Slows);
             if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow glass && glass.Weapon == ItemKind.UnderGlass)
@@ -606,6 +645,7 @@ namespace Lantern.Rules
             foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Mob == mob).ToList())
                 ownHits.Remove(hit);
             jelly.Gone(mob);
+            sprung.Remove(mob);
             sands.Remove(mob);
             jars.Gone(HitTarget.Mob(mob));
             taken.Remove(mob);
@@ -688,6 +728,7 @@ namespace Lantern.Rules
             guest.Send(AboutJars());
             TellAllBones(guest);
             TellAllLines(guest);
+            TellAllHeads(guest);
             if (Weapons.Stings.All.Count > 0)
                 guest.Send(AboutLineMarks());
             TellAllBoots(guest);

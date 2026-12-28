@@ -144,6 +144,7 @@ namespace Lantern.Rules
         private void Lift(int mob, Body to)
         {
             // Nothing holds it where it was.
+            sprung.Remove(mob);
             LetGoOfWall(mob);
             LetGoOfTaken(mob);
             if (!MobsThere.Has(mob))

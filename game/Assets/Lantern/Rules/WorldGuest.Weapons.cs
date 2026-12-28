@@ -14,6 +14,29 @@ namespace Lantern.Rules
         // The first hit after a quiet moment goes at once. Those of the next moment, in seconds, go together.
         private const double HitsEvery = 0.1;
 
+        private readonly Dictionary<int, (int Use, Body Body, bool Right, double At)> pondHeads =
+            new Dictionary<int, (int, Body, bool, double)>();
+
+        /// <summary>Rolling Pond heads by player, with the Host time of the last position.</summary>
+        public IReadOnlyDictionary<int, (int Use, Body Body, bool Right, double At)> PondHeads => pondHeads;
+
+        private bool dropHand;
+        private int dropChange;
+
+        /// <summary>Extra lights round the hand. Give this to TenDrops.Aim at the throw.</summary>
+        public int LitDrops { get; private set; }
+
+        /// <summary>Tell the Host when Ten Drops comes into or leaves the hand, even without a swing.</summary>
+        public void ReadyDrops(bool ready, Body player)
+        {
+            if (!IsIn || ready == dropHand)
+                return;
+            dropHand = ready;
+            LitDrops = 0;
+            dropChange = NextNumber();
+            Send(MessageKind.DropHand, dropChange, player, writer => writer.Write(ready));
+        }
+
         private readonly List<WeaponHit> hits = new List<WeaponHit>();
         private double hitsAgainFrom = double.NegativeInfinity;
 
@@ -97,6 +120,8 @@ namespace Lantern.Rules
             if (blow.IsBig)
                 casts.Add((blow.Use, BigSpark.Price(SparkDiscount)));
             GuessBoot(blow);
+            if (dropHand && blow.Held != ItemKind.TenDrops)
+                ReadyDrops(false, player);
             Ask(MessageKind.Use, player, writer => Messages.Write(writer, blow));
         }
 
@@ -242,6 +267,28 @@ namespace Lantern.Rules
         {
             switch (kind)
             {
+                case MessageKind.PondRoll:
+                {
+                    var head = Messages.ReadAll(reader, r =>
+                    {
+                        int owner = r.ReadInt32();
+                        bool present = PackedRecord.ReadYesOrNo(r);
+                        return (owner, present, state: present ? (r.ReadInt32(), Messages.ReadBody(r),
+                            PackedRecord.ReadYesOrNo(r), Messages.ReadTime(r)) : default);
+                    });
+                    if (head.present)
+                        pondHeads[head.owner] = head.state;
+                    else
+                        pondHeads.Remove(head.owner);
+                    return true;
+                }
+                case MessageKind.LitDrops:
+                {
+                    (int request, byte count) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, TenDrops.Extra)));
+                    if (dropHand && request >= dropChange)
+                        LitDrops = count;
+                    return true;
+                }
                 case MessageKind.Used:
                     Blow blow = Messages.ReadAll(reader, r => Messages.ReadBlow(r, r.ReadInt32()));
                     (blow.Player == Player ? ShotFliesStraight : WeaponUsed)?.Invoke(blow);

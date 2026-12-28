@@ -736,5 +736,26 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((4f, 0.7f, 1.2f, 9f, 12f), (umbrella.Speed, umbrella.Warning, umbrella.Rest, umbrella.AttackFar, umbrella.AttackSpeed));
             Assert.AreEqual(new Odds(2, 25, 25), Odds.OfSpecial(Rarity.Chiming, rareNight: true));
         }
+
+        // Springy on the Pond on a Stick (#74): who may be thrown up is tested there.
+        [Test]
+        public void ASpringThrowsACrossOneUpAndItGoesOnFromThere([Values(LostThingKind.Boot, LostThingKind.Umbrella)] LostThingKind kind)
+        {
+            Opens(kind);
+            Goes(pcs[0], -20);
+            int mob = Turns(a);
+            Play(1);
+            float from = Its(a).Y;
+            typeof(WorldHost).GetMethod("Spring", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(host, new object[] { mob });
+            Assert.IsTrue(host.IsSprung(mob));
+            float most = from;
+            Until(() =>
+            {
+                most = Math.Max(most, Its(a).Y);
+                return !host.IsSprung(mob);
+            }, "it comes down", most: 1);
+            Assert.AreEqual(from + 5, most, 0.05f);
+            Until(() => Its(a).Act == MobAct.Goes && Math.Abs(Its(a).Y - from) < 0.01f, "it is as before");
+        }
     }
 }

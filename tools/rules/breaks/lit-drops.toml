@@ -1,0 +1,103 @@
+# Great-Uncle Gulp (#74).
+
+[[break]]
+name = "a drop lights early"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = "Every = 0.3;"
+new = "Every = 0.29;"
+
+[[break]]
+name = "only four extra drops"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = "Extra = 5;"
+new = "Extra = 4;"
+
+[[break]]
+name = "the aims stop at ten"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = "drop < aims.Length &&"
+new = "drop < Count &&"
+
+[[break]]
+name = "the friends fly only ten"
+file = "game/Assets/Lantern/Rules/TenDrops.cs"
+old = "new FlyingDrop[TenDrops.Many(blow)]"
+new = "new FlyingDrop[TenDrops.Count]"
+
+[[break]]
+name = "the Host believes a fourteenth with only three lit"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "said.Aims.Count > TenDrops.Count + lit"
+new = "said.Aims.Count > TenDrops.Count + lit + 1"
+
+[[break]]
+name = "an extra hit after the last drop"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "scatter ? TenDrops.Many(made.Blow)"
+new = "scatter ? TenDrops.Many(made.Blow) + 1"
+
+[[break]]
+name = "a change of hand passes unnoticed"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = "guest.ReadyDrops(thing?.Kind == ItemKind.TenDrops, player);"
+new = "if (thing?.Kind == ItemKind.TenDrops) guest.ReadyDrops(true, player);"
+
+[[break]]
+name = "a knock leaves drops lit"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "            TendDrops(guest, clear: true);"
+new = ""
+
+[[break]]
+name = "release puts out completed drops"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "            TendDrops(guest);"
+new = "            TendDrops(guest, clear: true);"
+
+[[break]]
+name = "a throw spends nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "            TendDrops(asked.Guest, clear: true);"
+new = ""
+
+[[break]]
+name = "a hook lights even with no thread"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = " || guest.Thread.IsNothing || guest.Thread.IsWake"
+new = " || guest.Thread.IsWake"
+
+[[break]]
+name = "one light too many and the throw is lost"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "accepted = said = said.Aiming(said.Aims.Take(TenDrops.Count + lit).ToArray());"
+new = "return HitRefusal.UnknownUse;"
+
+[[break]]
+name = "the lights stay at a hit until the Host has spoken"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = "            LitDrops = 0;\n"
+new = ""
+
+[[break]]
+name = "a light on its way comes back after the hit"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = "            dropChange = NextNumber();\n            Ask(MessageKind.BeHit, dropChange,"
+new = "            Ask(MessageKind.BeHit, NextNumber(),"
+
+[[break]]
+name = "a hit that was none leaves the hand dark"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "                TellDrops(asked.Guest);"
+new = "                { }"
+
+[[break]]
+name = "the hit of a Mob leaves drops lit"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "                TendDrops(asked.Guest, clear: true);\n"
+new = ""
+
+[[break]]
+name = "a throw keeps the old interval"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (clear || guest.LightingFrom == null)"
+new = "if (guest.LightingFrom == null)"

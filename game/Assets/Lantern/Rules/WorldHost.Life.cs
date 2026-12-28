@@ -41,6 +41,7 @@ namespace Lantern.Rules
             if (guest.CoatSince.HasValue)
                 guest.CoatSince = clock;
             // A heal that they began before they heard of it does not count.
+            TendDrops(guest, clear: true);
             guest.HurtsByHost++;
             StopsHelping(player);
             StopWaking(player, guest);
@@ -98,9 +99,13 @@ namespace Lantern.Rules
                     thrown.Decide(by.LetterShot, LetterEnd.Hurt, clock, asked.Player);
                     TellOthers(asked.Guest, ShotRemoved(by.Whole, by.LetterShot));
                 }
+                TendDrops(asked.Guest, clear: true);
                 StopsHelping(asked.Player);
                 StopWaking(asked.Player, asked.Guest);
             }
+            // Their own PC has put them out.
+            else if (asked.Guest.LitDrops > 0)
+                TellDrops(asked.Guest);
             // It is over, also if nothing hurts them yet. It stings only whom it is after, and nobody who has fallen.
             if (by.Of == HurtOf.Bee && !asked.IsTooFast && life.State == LifeState.Stands
                 && beesOut.TryGetValue(by.Number, out Bee bee) && bee.Player == asked.Player)

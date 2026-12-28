@@ -502,7 +502,7 @@ new = 'weapon.Piece(0, made.Blow.Strength)'
 [[break]]
 name = "a piece that is none"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'piece < 0 || piece >= (big ? 1 : weapon.Pieces) || '
+old = 'piece < 0 || piece >= pieces || '
 new = ''
 
 [[break]]

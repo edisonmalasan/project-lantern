@@ -1,0 +1,31 @@
+# Great-Uncle Gulp (#74).
+
+[[break]]
+name = "the throw is early"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "new BigSpark(0.30, 0, 1.46, Drop(11))"
+new = "new BigSpark(0.20, 0, 1.46, Drop(11))"
+
+[[break]]
+name = "the throw has a shorter rest"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "1.46, Drop(11)"
+new = "1.36, Drop(11)"
+
+[[break]]
+name = "the Big Spark gives plain drops"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "Drop(11)"
+new = "Drop(5)"
+
+[[break]]
+name = "only the first piece of the Big Spark counts"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "scatter ? TenDrops.Many(made.Blow)"
+new = "scatter && !big ? TenDrops.Many(made.Blow)"
+
+[[break]]
+name = "a Big Spark drop pays back Light"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "NoEnemyIn(made.Struck) && !big ? 1 : 0"
+new = "NoEnemyIn(made.Struck) && (!big || scatter) ? 1 : 0"
