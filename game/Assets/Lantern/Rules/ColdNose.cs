@@ -3,6 +3,10 @@ namespace Lantern.Rules
     /// <summary>The hiding wait belongs to one Helper. The owner's starting point stays fixed through small steps.</summary>
     internal sealed class ColdNose
     {
+        public int Mob;
+        public bool Holding;
+        public double Since;
+
         private const double Wait = 2;
         private const float Still = 0.5f;
         private Body? start;

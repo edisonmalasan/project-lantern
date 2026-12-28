@@ -159,7 +159,7 @@ new = "if (Weapons.Helpers.Of(player)?.Nose == null)"
 [[break]]
 name = "forget the hidden picture"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = "(int)HelperMood.Hides);"
+old = "(int)HelperMood.Holds);"
 new = "(int)HelperMood.Comes);"
 
 [[break]]

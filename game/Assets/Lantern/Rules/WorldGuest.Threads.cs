@@ -117,7 +117,8 @@ namespace Lantern.Rules
             if (end.Id != Player || !helpersOut.Any(one => one.Owner == end.Id && one.Number == end.Part))
                 return Refusal.NothingThere;
             HelperState helper = helpersOut.First(one => one.Owner == end.Id && one.Number == end.Part);
-            return helper.Mood != HelperMood.Walks && helper.Mood != HelperMood.Butts && helper.Mood != HelperMood.Hides ? Refusal.NotYet
+            return helper.Mood != HelperMood.Walks && helper.Mood != HelperMood.Butts && helper.Mood != HelperMood.Hides
+                && helper.Mood != HelperMood.Hauls && helper.Mood != HelperMood.Holds ? Refusal.NotYet
                 : !player.IsWithin(ThreadMoves.CallsFrom, helper.X, helper.Y) ? Refusal.TooFar
                 : CellCast.First(World, player.X, player.Y, helper.X, helper.Y, 0, platformsStop: false) != null ? Refusal.HoldsNoThread
                 : Refusal.None;
