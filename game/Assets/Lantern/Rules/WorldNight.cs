@@ -293,6 +293,7 @@ namespace Lantern.Rules
         public bool NightPending { get; private set; }
         public NightPhase Phase { get; private set; }
         public byte PeakPlayers { get; private set; }
+        public ushort Goal => Phase == NightPhase.Open ? GoalFor(PeakPlayers) : (ushort)0;
         public ushort PairsSpawned { get; private set; }
         public int NextSlotLetter { get; private set; }
         public double NextPairIn { get; private set; }
@@ -403,8 +404,7 @@ namespace Lantern.Rules
                 || (!clock.IsDim && clock.IntoDay >= WorldClock.BrightLasts - WarningSeconds && IsScheduledOn(clock.Day)));
 
         internal NightState Snapshot(Area? stallPlot) =>
-            new NightState(Phase, stallPlot ?? default, Phase == NightPhase.Open ? GoalFor(PeakPlayers) : (ushort)0,
-                twinViews.ToArray(), slowedPlayers.ToArray());
+            new NightState(Phase, stallPlot ?? default, Goal, twinViews.ToArray(), slowedPlayers.ToArray());
 
         private bool IsScheduledOn(long day) =>
             NightPending || (!FirstNightDone && FirstNightDay == day) || (TonightRolledDay == day && TonightHasNight);
