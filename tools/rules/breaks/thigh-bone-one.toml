@@ -1,0 +1,7 @@
+# Only the one that was missed.
+
+[[break]]
+name = "the runner stops too far away"
+file = "game/Assets/Lantern/Rules/ThighBone.cs"
+old = "Delivery = 1"
+new = "Delivery = 2"
