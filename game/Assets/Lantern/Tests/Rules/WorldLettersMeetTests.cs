@@ -280,7 +280,7 @@ namespace Lantern.Tests.Rules
             Fight(0.3);
             Assert.AreEqual((60, MobAct.Goes), (Mobs[id].Health, Mobs[id].Act));
             CollectionAssert.AreEqual(new[] { LetterPlace.Lost }, ends);
-            Assert.IsTrue(pushes.Single().Push.Moves);
+            Assert.IsTrue(pushes.Single().Push.Right, "away from the kicker");
             Assert.AreEqual(id, pushes.Single().Mob);
             Fight(0.8);
             Assert.AreEqual(44, Mobs[id].Health, "an enemy again, also for the boot that falls");
