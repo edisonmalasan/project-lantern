@@ -20,8 +20,8 @@ namespace Lantern.Rules
         private const int MostInASwing = 3;
 
         /// <summary>
-        /// The most that anything ever makes digging faster, in percent (gear-and-growing.md, section 2). The Host does
-        /// not look at what they wear and drank: whoever cheats gains no more than an honest player can have.
+        /// Allow the best ordinary gear and potions, in percent. Dirty Fingernails adds its own allowance
+        /// only on eligible ground while worn. A successful Spot costs a third of a swing.
         /// </summary>
         private const int MostFaster = 75;
 

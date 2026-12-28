@@ -66,7 +66,7 @@ namespace Lantern.Tests.Rules
                 [LandKind.LongMeadow] = new MobList
                 {
                     Day = new MobShare[] { (MobKind.Gulp, 50) },
-                    Night = new MobShare[] { (MobKind.Gulp, 50) },
+                    Night = new MobShare[] { (MobKind.Gulp, 50), (MobKind.HillRam, 50) },
                     Below = new MobShare[] { (MobKind.ChimneyMole, 50) },
                     InWeather = new[] { (Weather.SootFog, (MobShare)(MobKind.Crowcoat, 30)) },
                     Rare = new[] { (MobKind.LuckyGulp, new[] { MobTime.Day }) }
@@ -74,8 +74,12 @@ namespace Lantern.Tests.Rules
             }, new Dictionary<Sickness, MobList>());
 
             CollectionAssert.AreEqual(
+                new[] { MobKind.Gulp, MobKind.HillRam, MobKind.ChimneyMole },
+                ShoppingList.Of(new LandHere(LandKind.LongMeadow), MetOf(), custom));
+
+            CollectionAssert.AreEqual(
                 new[] { MobKind.Crowcoat, MobKind.LuckyGulp },
-                ShoppingList.Of(new LandHere(LandKind.LongMeadow), MetOf(MobKind.Gulp, MobKind.ChimneyMole), custom));
+                ShoppingList.Of(new LandHere(LandKind.LongMeadow), MetOf(MobKind.Gulp, MobKind.HillRam, MobKind.ChimneyMole), custom));
         }
 
         // Slice 3: Dirty Fingernails (#3H.2).
@@ -113,6 +117,7 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(1.5, Speed(new Block(other), 1, wornTwice), 0.001, other.ToString());
 
             Assert.AreEqual(4.05, Speed(new Block(BlockKind.Silt), 1, wornTwice, 10), 0.001, "percentage points add");
+            Assert.AreEqual(6, Speed(new Block(BlockKind.Silt), 1, wornTwice, 90), 0.001, "total bonus caps at 100%");
             Assert.AreEqual(8.5, Speed(new Block(BlockKind.Silt), 10, wornTwice), 0.001, "caps at 8.5");
             Assert.IsNull(Digging.SecondsFor(new Block(BlockKind.HardStone), 2, Digging.Faster(wornTwice, BlockKind.HardStone)));
             Assert.AreEqual(4.0 / 3, Speed(new Block(BlockKind.HardStone), 3, wornTwice), 0.001);
