@@ -24,8 +24,9 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(Cactus.Touched(objects, new Body(162.5f, Ground + 3.5f + 0.4f, 0.8f, 0.8f)), "a full jump clears 2.5");
             Assert.AreEqual(cactus, Cactus.Touched(objects, new Body(162.5f, Ground + 2.0f + 0.4f, 0.8f, 0.8f)), "a jump of 2 high is pricked");
 
-            objects.Put(new WorldObject(ObjectKind.Cactus, cactus, height: 1));
-            Assert.IsNull(Cactus.Touched(objects, new Body(162.5f, Ground + 2.0f + 0.4f, 0.8f, 0.8f)), "cut shorter, 2 high clears it");
+            Spot shortCactus = Stands(ObjectKind.Cactus, 165, 1);
+            Assert.IsNull(Cactus.Touched(objects, new Body(165.5f, Ground + 2.0f + 0.4f, 0.8f, 0.8f)), "cut shorter, 2 high clears it");
+            Assert.AreEqual(shortCactus, Cactus.Touched(objects, new Body(165.5f, Ground + 0.4f, 0.8f, 0.8f)), "short cactus still pricks at its foot");
         }
 
         [Test]
@@ -122,10 +123,10 @@ namespace Lantern.Tests.Rules
             Play(0.3);
             Assert.AreEqual(95, Life(1).Health, "too soon after the first prick");
 
-            // 4. Dead player (Ghost / waiting): no damage, does not trigger again.
+            // 4. Dead player (Waits when alone, Ghost when a friend stands by): no damage, does not trigger again.
             Play(1);
             host.Hurt(1, 100, HurtFrom.Boss);
-            Assert.AreEqual((LifeState.Waits, 0), (Life(1).State, Life(1).Health));
+            Assert.AreEqual((isTheHosts ? LifeState.Waits : LifeState.Ghost, 0), (Life(1).State, Life(1).Health));
             reed.Guest.BeHit(HurtBy.Cactus(cactus), now, reed.Body);
             Play(0.5);
             Assert.AreEqual(0, Life(1).Health);
