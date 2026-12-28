@@ -165,6 +165,15 @@ namespace Lantern.Rules
                     .DefaultIfEmpty(new Body(float.NaN, float.NaN, 0, 0)).First();
             }
 
+            // A delayed hit can arrive after the striker has moved again.
+            public Body SeenAt(double at)
+            {
+                for (int i = seen.Count - 1; i > 0; i--)
+                    if (seen[i].From <= at)
+                        return seen[i].Body;
+                return seen[0].Body;
+            }
+
             // They were at each place until they were at the next.
             private void ForgetWhereTheyWere(double now)
             {

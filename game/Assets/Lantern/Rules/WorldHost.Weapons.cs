@@ -355,7 +355,7 @@ namespace Lantern.Rules
             if (damage > 0 && splinter is Splinter driven)
                 Weapons.Marks.Spend(body, driven);
             if (damage > 0 && own is Blow counts)
-                CountHit(asked, counts, body, before, newBody);
+                CountHit(asked, counts, body, before, newBody, hit.Time);
             if (!newBody && !ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);

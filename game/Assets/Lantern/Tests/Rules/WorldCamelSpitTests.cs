@@ -485,5 +485,42 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, Life(9).Light);
             Assert.AreEqual(1, host.Ice.Count());
         }
+
+        [Test]
+        public void CamelSpitUsesTheHostsPositionAtImpactEvenWhenTheHitArrivesLate()
+        {
+            Pc reed = Spitter(9);
+            int id = Dummy(164);
+            SpitOnTheClock(reed, id, 1);
+            SpitOnTheClock(reed, id, 2);
+            host.Tick(now = 2.8);
+            Blow shot = Swing(reed, ItemKind.CamelSpit);
+            host.Tick(now = 2.95);
+            host.See(9, new Body(159.75f, Ground + 1, 1, 1));
+            host.Tick(now = 3.1);
+            host.See(9, reed.Body);
+            reed.Guest.Hit(new WeaponHit(9, shot.Use, HitTarget.Mob(id), 3), now, reed.Body);
+            MobState warns = Mobs[id].Doing(MobAct.Warns, now, 168, Ground);
+            Assert.AreEqual((159.75f, Ground + 1f), (warns.AimX, warns.AimY));
+        }
+
+        [Test]
+        public void CamelSpitFollowsAMovingEndAndLocksTheNewPointAtArrival()
+        {
+            Pc reed = Spitter(9), wick = Spitter(2, 164);
+            int id = Dummy(170);
+            Fight(0.2);
+            Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnPlayer(2), reed.Body));
+            Blow cast = CastSpit(reed, true, wick.Body);
+            Fight(0.08);
+            host.See(2, wick.Body = new Body(166, reed.Body.Y, 0.8f, 0.8f));
+            Fight(0.12);
+            Assert.IsEmpty(host.Ice);
+            Fight(0.1);
+            Assert.AreEqual(169.5f, host.Ice.Single().Left, 0.001);
+            host.See(2, wick.Body = new Body(164, reed.Body.Y, 0.8f, 0.8f));
+            Hit(reed, cast, HitTarget.Mob(id));
+            Assert.AreEqual(60000 - 55, Mobs[id].Health);
+        }
     }
 }

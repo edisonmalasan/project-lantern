@@ -141,7 +141,7 @@ new = "Wait = 7"
 [[break]]
 name = "use the firing point instead of the player at impact"
 file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
-old = "Mislead(body.Number, asked.Seen,"
+old = "Mislead(body.Number, asked.Guest.SeenAt(impact),"
 new = "Mislead(body.Number, new Body(blow.X, blow.Y, 1, 1),"
 
 [[break]]
@@ -269,3 +269,9 @@ name = "the cone is twice too wide"
 file = "game/Assets/Lantern/Rules/CamelSpit.cs"
 old = "Math.Cos(Math.PI / 6)"
 new = "Math.Cos(Math.PI / 3)"
+
+[[break]]
+name = "use the position at delivery even if the player moved"
+file = "game/Assets/Lantern/Rules/WorldHost.Marks.cs"
+old = "asked.Guest.SeenAt(impact)"
+new = "asked.Seen"
