@@ -161,8 +161,8 @@ new = '{ ChanceSpent = spent }'
 name = "an opened World says the first line again"
 file = "game/Assets/Lantern/Rules/WorldNight.cs"
 old = '''            CrossSeen = crossSeen;
-            NextPairIn'''
-new = '            NextPairIn'
+            openedAt = null;'''
+new = '            openedAt = null;'
 
 [[break]]
 name = "whoever joins hears nothing of a cross one's Mob"

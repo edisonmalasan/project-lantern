@@ -273,6 +273,8 @@ Moving them (slice 3): tell a blow on a calm one as a hit on `HitTarget.LostThin
 
 Cross ones (slice 4): a Boot or Umbrella whose time is up is a Mob. `NightTwin.Mood` says so and `MobId` names it in `WorldGuest.Mobs`: draw that Mob, with the twin's `Stitch`. In the last 8 seconds before `CrossAt` show the sign. After each `Tick` call `StepCross` with the shared `AttackTurns`; the Host moves them, so leave them out of whatever else moves Mobs or takes far ones away (`IsCrossTwin`). On a player's own PC ask `CrossBoot.Hits` or `CrossUmbrella.Hits` in every step, say `BeHit` once, and move a kicked player by `CrossBoot.Push`. Draw the dive with `CrossUmbrella.At`. A tap of the thread in the boot's warning trips it. A beaten one leaves `Mobs` and lies there until `CalmedUntil` (`TwinMood.Calmed`); nothing touches it. `WorldHost.CrossBootCalmed` is the hook for The Other Boot, with `Odds.OfSpecial(..., rareNight: true)`. Their pictures are still to be written.
 
+The stall (slice 5): show its page while `Night.Phase` is `Open`, from `Stall.IsNear` until `Stall.HasLeft` or dawn; the Host has no open page. `Stall.Stock` has its three places; one that is not `IsOnSale` is "soon". Buy with `WorldGuest.BuyStall(kind, body)`. Claim tickets are counted in the bag alone, favourites too. The line with the stall's side shows while `Night.ShowsStart(now)` (Host time), also for whoever joins; not in a World that was opened again.
+
 ### Light in the World
 
 `Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.
