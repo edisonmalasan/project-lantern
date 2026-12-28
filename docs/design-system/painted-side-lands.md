@@ -1,0 +1,168 @@
+# What the Whitewood and Singing Dunes need as paintings
+
+By the Art Director, 2026-12-28, for [#81](https://github.com/edisonmalasan/project-lantern/issues/81) and Step-2 side lands, under [decision 74](../decisions.md) and [style.md](style.md). Structure follows [painted-meadow.md](painted-meadow.md) and [painted.md](painted.md). **Design brief only: no painting has started and nothing here has run in Unity.**
+
+**Sources:** [lands-look.md](../sandbox/lands-look.md) (mood, landmarks and daylight multipliers), [lands-table.md](../sandbox/lands-table.md#what-grows-in-the-whitewood-and-the-singing-dunes-exactly) (exact plants, cactus prick box and `#81` birch ruling), [creatures-whitewood.md](../sandbox/creatures-whitewood.md#frost-gulp), [creatures-dunes.md](../sandbox/creatures-dunes.md#sand-gulp), `game/Assets/Lantern/Rules/BlockType.cs`, `WallType.cs`, `ObjectType.cs`, and [plain-blocks.json](plain-blocks.json).
+
+**The rule behind both lists:** code owns every Block's cut, edge line, slope, crack, aim frame, sky gradient, weather streaks and lighting; painting supplies calm repeating surfaces (16 × 16 Block squares), scenery landmarks, plants and multi-part Mobs. Every sheet side divides by 4 for Unity BC7 compression. Every non-warning pixel at `alpha >= 0.5` clears **Slam** (`#f3443b`), **Sweep** (`#e950b1`), **Toll** (`#c390ff`) and **Snare** (`#fe7d1d`) by **at least 8 in OKLab × 100**, both raw and under each land's Bright/Dim daylight and warm lamplight (66-level and 132-level World light sweeps).
+
+---
+
+## 1. The Whitewood (west of the Long Meadow)
+
+**Mood:** quiet, crisp, sparkling — beautiful before it is dangerous. Known at one glance in greyscale by **long rounded snow slopes, razor-straight ice ledges, slim pointed fir cones, and a vertical frozen waterfall curtain** between two far cliffs.
+
+**Tree ruling ([#81](https://github.com/edisonmalasan/project-lantern/issues/81), 2026-12-28):** **`Fir`** (`ObjectKind.Fir`, 6–12 Blocks tall, standing on `Snow` or `FrozenSoil`) is Whitewood's **sole playable tree**. Bare birches and frozen berries have no `ObjectKind` or drop and appear only in distant background layers if drawn at all.
+
+### Whitewood hex palette & OKLab safety
+
+All swatches below were measured against `tokens.json` dangers both unlit (`raw`) and across all Bright (`0.80, 0.86, 0.92`) + Dim (`0.27, 0.37, 0.54`) + warm lamplight (`1.21, 0.97, 0.73`) multipliers (`lit`, `Full = 1.25` for Blocks/objects, `0.90` for back walls, `1.0` for sky/far planes). Minimum allowed is **8**.
+
+| Role / C# kind | Hex | OKLab L | Raw min | Lit min | Rule |
+|---|---|---:|---:|---:|---|
+| Sky day top → horizon | `#94b7d4` → `#e5e2d5` | 76.4 → 91.2 | 14.41 (Toll) | 14.10 (Toll) | Cool winter opening; never clipped `#ffffff` so Tallow's flame and white signals read first |
+| Sky night top → horizon | `#122042` → `#3a5e82` | 25.2 → 47.1 | 30.33 (Sweep) | 30.80 (Sweep) | Deep starry blue; ground and Mob silhouettes remain readable above ground |
+| Northern light (high sky only) | `#76c4a4` | 76.1 | 23.80 (Toll) | 22.36 (Snare) | Slow soft ribbons confined to top quarter of night sky; never behind hooks or players |
+| Far mountains / far firs | `#b7cbd9` / `#7a9ab3` | 83.1 / 67.1 | 16.32 (Toll) | 15.28 (Toll) | 55–70% haze, zero dark ink outlines |
+| Far frozen waterfall | `#cce0eb` | 89.5 | 21.62 (Toll) | 15.21 (Toll) | Vertical pale curtain framed by `#7a9ab3` cliff shoulders on plane 2 |
+| `BlockKind.Snow` (`n`, Loose) | `#cad9e4` | 87.7 | 20.26 (Toll) | 14.74 (Toll) | **No white-out:** fill capped below L 88; broken top edge `#e6eff5` (L 94.7, lit 13.16), blue underside shadow `#90adc4` (L 73.4, −14.3 L), deep sink `#1c3047` (L 30.4) |
+| `BlockKind.FrozenSoil` (`z`, Firm) | `#556573` | 49.9 | 27.70 (Sweep) | 24.62 (Slam) | **−37.8 L** darker than `Snow` so Soft vs Firm reads immediately in greyscale; solid top `#7d909e` (L 64.3, lit 17.14), underside `#374450` (L 38.0) |
+| `BlockKind.Ice` (`I`, Firm, slippery) | `#578cad` | 61.6 | 19.78 (Toll) | 18.53 (Toll) | **No snow cap where you slide:** hard straight top edge + long diagonal white-blue gleam `#d4ebf4` (L 92.6, +31.0 L over fill, lit 13.77); sinks to `#16314a` |
+| `BlockKind.ClearIce` (`j`, Shell) | `#88bdd4` | 76.9 | 16.24 (Toll) | 16.13 (Toll) | Translucent glassy cut panes (`letsLightThrough: true`), crisp thin diagonal gleam, dark `#0b111b` outer edge |
+| `WallKind.FrozenSoil` | `#293440` | 32.0 | 39.75 (Slam) | 40.22 (Slam) | **−17.9 L** behind `FrozenSoil`; no ink outline, no lit top, `Full = 0.90` |
+| `ObjectKind.Fir` (needles / lit / trunk) | `#2f5663` / `#4d7b85` / `#4b3a33` | 43.0 / 55.4 / 36.5 | 25.73 (Toll) | 24.44 (Toll) | Deep cool blue-spruce mass with snow-loaded upper boughs (`#cad9e4` / `#90adc4`) |
+| `ObjectKind.FrostMint` (leaf / frost rim) | `#4c8882` / `#b6d5d6` | 58.4 / 85.1 | 20.30 (Toll) | 16.83 (Toll) | Three serrated teal leaves with pale frosted tooth edge; matches bag icon `frost-mint` |
+
+**White-out and player readability guards:**
+- Keep `Snow` fill at or below **L 88** (`#cad9e4`) and snow overhangs capped at **0.3 Block** (`lands-look.md`).
+- Players keep their closed `#0b111b` outer ink line everywhere over snow and sky; in full Whitewood daylight, player ambient glow drops to **25%** (`README.md#the-players-mask-flame-and-hands`) so it never reads as grey dirt on bright snow.
+- Pale Whitewood Mobs (including `FrostGulp`) must carry a cool blue underside shadow at least **15 L darker** than `Snow` (≤ L 72, e.g. `#7e9fb8` or deeper) plus a closed `#0b111b` outer outline so they never melt into drifts.
+- Blizzard/snowfall uses at most 60 slow flakes in view, behind players/Mobs/warnings; storms fade distant planes only and **never** obscure the walking edge, `Ice` gleam or hooks.
+
+### Whitewood sheet plan (BC7 multiple-of-4)
+
+| # | Asset / C# name | Source & export | PPU | Packing & code role |
+|---|---|---|---:|---|
+| W1 | `Snow` (`n`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` (`16 × 16` Blocks) | 72.5 | Seamless 4-way wrap; code draws rounded snow edge, broken pale top and hanging icicles (≤ 0.3 Block) |
+| W2 | `FrozenSoil` (`z`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; darker cool pass also serves `WallKind.FrozenSoil` |
+| W3 | `Ice` (`I`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap with clean diagonal facets and sparse sleepers frozen deep; code draws hard straight top + `#d4ebf4` gleam so slippery edges read immediately |
+| W4 | `Fir` (`ObjectKind.Fir`) | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 1024` | 160 | Separate trunk segments, stump, and 5 stacked pointed snow-laden bough tiers so code builds 6–12 Block firs and drops 1–2 cones when felled at the foot |
+| W5 | `FrostMint` (`ObjectKind.FrostMint`) & surface props | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 160 | 3 serrated frost-mint clumps (1 × 1), small snow boulders, buried pebbles/roots and 3 bare background birch silhouettes (plane 3 art only, no collision/chopping) |
+| W6 | Far frozen waterfall & winter ridges | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 80 | Plane 1 mountains, plane 2 cliff-framed frozen waterfall curtain, plane 3 far fir band |
+| W7 | **`FrostGulp`** (Mob, day) | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 512` | 160 | Multi-part cut sheet using the `gulp-crumb` / `hill-ram` motion pipeline (parts listed with prompt below) |
+
+---
+
+## 2. The Singing Dunes (east of the Long Meadow)
+
+**Mood:** wide, golden, a little grand; old jokes on old stones. Known at one glance in greyscale by **long smooth sweeping dunes with one sharp shadow crest, tall pale giant ribs against the sky, upright 1 × 3 cacti, palms at water holes, and flat-layered sandstone**.
+
+### Singing Dunes hex palette & OKLab safety
+
+All swatches below were measured against `tokens.json` dangers both unlit (`raw`) and across all Bright (`0.92, 0.86, 0.74`) + Dim (`0.32, 0.37, 0.52`) + warm lamplight (`1.21, 0.97, 0.73`) multipliers (`lit`). Minimum allowed is **8**.
+
+| Role / C# kind | Hex | OKLab L | Raw min | Lit min | Rule |
+|---|---|---:|---:|---:|---|
+| Sky day top → horizon | `#67adc0` → `#ede4c8` | 70.8 → 91.9 | 17.89 (Toll) | 15.12 (Snare) | Pale turquoise heat sky to warm cream horizon; **never orange or red sunset** (dusk shifts through pale peach-cream into dusty blue) |
+| Sky night top → horizon | `#1b2350` → `#57648c` | 27.7 → 50.9 | 25.96 (Sweep) | 25.91 (Sweep) | Cold desert night after hot day; dark cool ridges keep pale bone/sand silhouettes readable |
+| Far dunes (plane 1–2) | `#d4bd88` | 80.5 | 15.35 (Snare) | 11.49 (Snare) | Long sweeping ridges with one crisp shadowed lee face; no ink outlines |
+| `BlockKind.Sand` (`a`, Loose, falls) | `#c4ab72` | 75.0 | 13.03 (Snare) | 10.89 (Snare) | **Never more orange than this:** warm ochre-buff, broken grainy top `#e6dba9` (L 88.8, lit 13.18), lee shadow `#947c4f` (L 59.8) |
+| `BlockKind.PackedSand` (`A`, Loose, holds) | `#a88e5d` | 65.9 | 14.47 (Snare) | 10.04 (Snare) | **−9.1 L** darker than falling `Sand` with subtle horizontal wind-packed bands; broken top `#cab382` (L 77.5, lit 11.16) |
+| `BlockKind.Sandstone` (`u`, Firm) | `#80664a` | 52.9 | 20.96 (Slam) | 16.88 (Slam) | **−13.0 L** darker than `PackedSand` and **−22.1 L** darker than `Sand`; solid top `#a38968` (L 64.6, lit 10.61), flat sedimentary courses, sinks to `#32241c` |
+| `BlockKind.CutSandstone` (`U`, Firm, carved) | `#947b5c` | 59.9 | 18.39 (Slam) | 12.96 (Snare) | Dressed flat blocks with low-contrast carved animal jokes in the stone; solid top `#b89f7d` (L 71.6, lit 11.30) |
+| `WallKind.Sandstone` | `#3b2c22` | 30.7 | 38.44 (Slam) | 38.50 (Slam) | **−22.2 L** behind `Sandstone`; cool-umber underground vaults, no ink outline, `Full = 0.90` |
+| `ObjectKind.Cactus` & `Palm` fronds (base / lit) | `#4a7854` / `#87b07b` | 52.9 / 71.3 | 20.15 (Snare) | 19.01 (Snare) | Calm sage-desert green; cactus gets one tiny pale-cream flower (`#dfd7c0`, never red/orange) |
+| `ObjectKind.Palm` trunk | `#6e543d` | 46.7 | 24.78 (Slam) | 20.37 (Slam) | Segmented ringed bark with broad underside shadow |
+| `ObjectKind.Saltwort` (leaves / crystal) | `#6e8f7c` / `#dcd8c8` | 61.9 / 88.1 | 22.67 (Toll) | 15.35 (Snare) | Dusty blue-sage succulent tufts crusted with matte pale salt beads |
+| Giant ribs (far landmark & near hooks) | `#dfd7c0` | 87.9 | 22.15 (Snare) | 14.23 (Snare) | Weathered pale bone curving out of dunes; near ribs stay behind play and carry cyan hooks cleanly |
+
+**Anti-washout & Snare-safety guards:**
+- Because Singing Dunes Bright daylight multiplies red by `0.92` and warm lamplight multiplies red by `1.21`, **every yellow-ochre surface drifts sharply toward Snare orange when lit**. Keep raw sand/sandstone fills desaturated (OKLab `C ≤ 8`) and never paint warm orange shadows — push shadow planes toward cool grey-umber (`#6e5a44` / `#32241c`).
+- Loose falling `Sand` (`a`, broken grainy top + fine falling trickle) must always stay clearly lighter (**+9.1 L** over `PackedSand`, **+22.1 L** over `Sandstone`) so players spot unstable sand before digging or using the Big Spoon.
+- **Cactus (`ObjectKind.Cactus`, 1 × 3 Blocks):** prick box is `0.6 × 2.5` (`lands-table.md`), smaller than the drawn 1 × 3 sprite so a full jump clears it unhurt. Draw spines as short dark `#0b111b` ticks only along the outer edge — never glowing, never orange/red, never mimicking a Snare or Slam tooth.
+
+### Singing Dunes sheet plan (BC7 multiple-of-4)
+
+| # | Asset / C# name | Source & export | PPU | Packing & code role |
+|---|---|---|---:|---|
+| D1 | `Sand` (`a`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` (`16 × 16` Blocks) | 72.5 | Seamless 4-way wrap; subtle wind ripples; code draws broken grainy top & falling trickle |
+| D2 | `PackedSand` (`A`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; deeper warm-ochre horizontal compacted layers (holds overhead, Big Spoon digs 3-wide) |
+| D3 | `Sandstone` (`u`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; flat stratified sedimentary beds; darker pass serves `WallKind.Sandstone` |
+| D4 | `CutSandstone` (`U`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; dressed stone blocks with quiet carved animal vignettes (no real-world hieroglyphs or pyramids) |
+| D5 | `Palm`, `Cactus` (1 × 3) & `Saltwort` | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 1024` | 160 | `Palm` (6–9 tall: curved ringed trunk pieces + swaying frond crown), `Cactus` (base, mid, top segments for Spot-by-Spot 1 × 3 regrowth + one pale cream blossom), `Saltwort` (1 × 1 salt-crusted succulent clump), dry thorn bush (prop only) |
+| D6 | Far dunes & giant ribs | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 80 | Plane 1–2 sweeping sharp-crested dunes, giant curved bone ribs against sky (far silhouette + near rib arches carrying hooks) |
+| D7 | **`SandGulp`** (Mob, day) | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 512` | 160 | Multi-part cut sheet using the `gulp-crumb` / `hill-ram` motion pipeline (parts listed with prompt below) |
+
+---
+
+## 3. Night-lighting rules (both lands)
+
+1. **Exact daylight & darkness rows (`lands-look.md`):**
+   - **Whitewood:** Bright `(0.80, 0.86, 0.92)`, Dim `(0.27, 0.37, 0.54)`. Cool `None` row `(0.066, 0.116, 0.143)` for `Snow`, `Ice`, `ClearIce`, `FrozenSoil`, `WallKind.FrozenSoil`; warm `None` row `(0.096, 0.102, 0.102)` for `Fir`, `FrostMint` and all Mobs.
+   - **Singing Dunes:** Bright `(0.92, 0.86, 0.74)`, Dim `(0.32, 0.37, 0.52)`. Warm `None` row `(0.096, 0.102, 0.102)` for all sand, sandstone, back walls, plants and Mobs; cool `None` row only for water pools and salt crystals.
+   - Green stays `0.86` (Bright) and `0.37` (Dim) everywhere so day/lamp handoff math is identical across lands. Borders cross-fade daylight and skies over ~25 Blocks while Blocks stay unmixed on a ragged border.
+2. **Above ground vs underground:** Night is **never black** above ground — distant ridges, snow/dune crests and Mob outlines stay readable against the night sky (`#122042 → #3a5e82` in Whitewood, `#1b2350 → #57648c` in Dunes). True darkness begins only in roofed caves and underground vaults.
+3. **Lamps and warnings at night:**
+   - Warm lamplight (`1.21, 0.97, 0.73`) on Whitewood snow must cool slightly toward pale ivory rather than yellow-orange; run the full 66-level and 132-level World light danger checks (`>= 8` OKLab) on every exported sheet before passing.
+   - On painted Mobs (`FrostGulp`, `SandGulp`), all attacks use **[Tint the part, keep the ink](painted.md#tint-the-part-keep-the-ink)** (`0.015..0.055` unlit luminance ramp into the danger token, `0.115..0.175` ridge glint, zero alpha growth, zero spill). Underside leap danger follows `gulp-crumb-moves.md` (Slam red bar with dark-outlined teeth and pale inner line, only on descent).
+
+---
+
+## 4. Ready-to-run painting prompts (do not start until Producer unlocks painter)
+
+All prompts below follow [style.md](style.md#what-stays-our-own): **no outside game, studio or character names, and no outside reference images attached.** Keep every non-warning pixel at `alpha >= 0.5` at least 8 from Slam, Sweep, Toll and Snare in OKLab × 100 (also under warm lamplight).
+
+### W1–W3. Whitewood ground fillings (`1254 × 1254` seamless squares, no magenta)
+
+- **W1 · `Snow` (`n`):**
+  > Hand-drawn 2D side-view tileable packed snow texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Quiet matte winter snowdrifts seen straight from the side in cool pale blue-grey `#cad9e4` with broad soft shadow hollows of muted slate-blue `#90adc4` and a few crisp compressed drift seams. Keep overall brightness even across the whole square (never pure white `#ffffff`, no bright corners, no conspicuous landmark or repeating diagonal stripe). Soft neutral light from above-left. Broad flat painterly planes, quiet interior, no airbrushed gloss, no sparkles, no red, pink, violet or orange.
+
+- **W2 · `FrozenSoil` (`z`):**
+  > Hand-drawn 2D side-view tileable frozen earth texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Hard frost-bound winter soil seen straight from the side in cool dark slate-grey `#556573` with broad flat clods, subtle dark blue-grey `#374450` frost crevices and sparse hairline pale rime seams `#7d909e`. Even overall brightness across the whole square (no gradient, no dark corners, no conspicuous pebbles or landmarks). Soft neutral light from above-left. Broad quiet planes, minimal interior noise, no gloss, no red, pink, violet or orange.
+
+- **W3 · `Ice` (`I`):**
+  > Hand-drawn 2D side-view tileable glacial ice texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Solid translucent winter ice seen straight from the side in cool mid-cerulean `#578cad` with broad flat angular fracture planes, deep slate-navy `#2b5575` internal depth shadows, and a few crisp diagonal pale-ice reflection lines `#a9d1e4` (leave most of each facet calm and unmarked). Even overall brightness across the whole square (no gradient, no border, no repeating grid). Soft neutral light from above-left. Clean hand-inked facets, no busy sparkle noise, no red, pink, violet or orange.
+
+### D1–D4. Singing Dunes ground fillings (`1254 × 1254` seamless squares, no magenta)
+
+- **D1 · `Sand` (`a`):**
+  > Hand-drawn 2D side-view tileable dry desert sand texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Loose wind-drifted sand seen straight from the side in calm muted ochre-buff `#c4ab72` with gentle undulating horizontal wind-ripple bands of shaded ochre `#947c4f` and a few subtle pale cream-sand crests `#d9ca96` (keep saturation restrained, never orange). Even overall brightness across the whole square (no gradient, no dark corners, no stones or conspicuous landmarks). Soft neutral light from above-left. Broad quiet matte planes, minimal grain noise, no gloss, no red, pink, violet or bright orange.
+
+- **D2 · `PackedSand` (`A`):**
+  > Hand-drawn 2D side-view tileable compacted desert sand texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Firm wind-packed sand seen straight from the side in muted warm-tan `#a88e5d` with clear flat compacted horizontal strata and quiet umber shadow seams `#7d6640` (distinctly darker and firmer than loose sand, never orange). Even overall brightness across the whole square (no gradient, no dark corners, no landmarks). Soft neutral light from above-left. Broad flat matte planes, no gloss, no red, pink, violet or bright orange.
+
+- **D3 · `Sandstone` (`u`):**
+  > Hand-drawn 2D side-view tileable natural desert sandstone texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Stratified sedimentary desert rock seen straight from the side in quiet warm umber-sandstone `#80664a` with broad flat horizontal rock beds, crisp dark umber-ink bedding cracks `#32241c` and subdued sunlit upper ledges `#a38968` (never bright orange). Even overall brightness across the whole square (no gradient, no dark corners, no conspicuous landmark). Soft neutral light from above-left. Broad quiet stone faces with sharp cracks clustered along the horizontal beds, no gloss, no red, pink, violet or bright orange.
+
+- **D4 · `CutSandstone` (`U`):**
+  > Hand-drawn 2D side-view tileable carved sandstone masonry texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Weathered dressed desert stone blocks in quiet warm buff-umber `#947b5c` laid in neat flat horizontal courses with crisp dark ink mortar joints `#32241c`, quiet pale upper bevels `#b89f7d`, and occasional subtle low-contrast sunken stone reliefs of whimsical tiny desert animals (a sleepy lizard, a bird wearing a bucket, a mouse carrying a pot — no real-world hieroglyphs, glyphs or pyramids). Even overall brightness across the whole square. Soft neutral light from above-left. Broad matte faces, no gloss, no red, pink, violet or bright orange.
+
+### W7. `FrostGulp` (Whitewood day Mob — `1536 × 1024` on flat `#ff00ff`)
+
+Parts separated by `>= 50 px`, facing right, at 160 px/Block final export (`creatures-whitewood.md#frost-gulp`): `jelly` (low flat milky-ice dome with cool blue underside shadow `>= 15 L` darker than snow, no smiling face or pointed slime tip), `eyes` (two small dark swimming eyes), `pond` (frozen oval skating pond inside the jelly with subtle concentric skate rings), `skater` (tiny thumb-sized bundled winter figure in dark coat & scarf leaning forward on skates — tilts toward the slide direction in code!), `tree` (crooked bare winter bank tree sticking cleanly out the top of the jelly), `cracks` (two small ice-crack overlays for hurt state), and `puddle` (flattened beaten ice puddle).
+
+> Hand-drawn 2D side-view game sprite sheet on a flat pure magenta (#ff00ff) background, 1536 x 1024, seven cleanly separated pieces at least 55 pixels apart, facing right, no text, no ground shadow. Parts for a strange winter jelly creature that swallowed a frozen skating pond (no cartoon smile, no pointed teardrop tip, no white oval eyes).
+> Top left: a low, wide, softly flattened dome of milky translucent pale-ice jelly (`#b4ccd9`) with a bold cool slate-blue pooled shadow along its lower half (`#6f92ad`, clearly darker than snow) and one short crisp pale highlight arc near the top left; empty inside with no face.
+> Top centre: a small oval frozen ice pond seen slightly tilted (`#7fb0c9` with faint pale concentric skate scratch lines) that sits inside the jelly.
+> Top right: a crooked gnarled bare winter tree (`#4b3a33` dark bark, two twisted leafless branches with tiny patches of snow `#cad9e4`) that sticks up out of the top of the jelly.
+> Bottom row, left to right: a tiny thumb-sized bundled figure on ice skates leaning forward in a dark teal winter coat and muted scarf (simple dark silhouette with no bright face); two tiny separate round dark wandering eyes; two small jagged dark-blue ice-crack overlays; and a flat beaten ice puddle resting low on the ground.
+> Tapered dark blue-black outer ink outline (`#0b111b`), heavier along undersides and tapering cleanly inside; broad quiet matte planes, single decisive shadow shape per piece, no glossy candy shine, no busy stippling, no red, pink, violet or bright orange.
+
+### D7. `SandGulp` (Singing Dunes day Mob — `1536 × 1024` on flat `#ff00ff`)
+
+Parts separated by `>= 50 px`, facing right, at 160 px/Block final export (`creatures-dunes.md#sand-gulp`): `jelly` (low translucent wet-sand dome with dark umber underside shadow, no smiling face or pointed tip), `eyes` (two small dark swimming eyes), `castle-base` (crenellated wet-sand wall & central keep inside the dome), `tower-1` and `tower-2` (separate removable sandcastle battlements/towers so each rebuild comes back with one fewer tower), `flag` (tiny weathered pale-teal pennant on a twig sticking out the top — travels through sand before resurfacing!), `spade-bucket` (tiny wooden bucket and spade neatly side by side for the idle/beaten joke), and `sand-heap` (dry fallen sand mound for collapse/beaten state).
+
+> Hand-drawn 2D side-view game sprite sheet on a flat pure magenta (#ff00ff) background, 1536 x 1024, eight cleanly separated pieces at least 55 pixels apart, facing right, no text, no ground shadow. Parts for a strange desert jelly creature made of wet sand in clear jelly that swallowed a sandcastle (no cartoon smile, no pointed teardrop tip, no white oval eyes, no pyramids or real-world glyphs).
+> Top left: a low, wide, softly flattened dome of clear wet-sand jelly in calm muted ochre (`#b89e68`) with a pooled umber underside shadow (`#6f5838`) and one crisp short pale-cream top-left reflection arc; empty inside with no face.
+> Top centre: a stout wet-sandcastle central keep and battlement wall (`#a38754` lit, `#6c5534` shadow) with clean squared crenels and a tiny arched doorway.
+> Top right: two separate narrow crenellated sandcastle side towers (slightly different heights, so they can be removed one by one as the creature weakens).
+> Bottom row, left to right: a small crooked twig topped with a tiny muted slate-teal cloth flag (`#4d7b85`, clear of danger hues) that sticks up out of the castle; two tiny separate round dark wandering eyes; a miniature wooden sand bucket and tiny wooden spade resting neatly side by side; and a low crumbled dry-sand mound (`#c4ab72` with `#947c4f` lee shadow) for when it falls apart.
+> Tapered dark blue-black outer ink outline (`#0b111b`), heavier along undersides and tapering cleanly inside; broad quiet matte planes, single decisive shadow shape per piece, no glossy candy shine, no busy stippling, no red, pink, violet or bright orange.
+
+---
+
+## 5. Pass criteria (before any side-land sheet enters Pass 2)
+
+1. **Both lands verified at game size (`77 px/Block`) by day and by night**, with Wick, Reed, Tallow, Glim, a lamp, a hook, the Tether and the land's Gulp — plus greyscale and black-silhouette checks confirming Whitewood vs Singing Dunes vs Long Meadow read apart at one glance without colour.
+2. **Danger-colour sweeps:** every non-warning pixel (`alpha >= 0.5`) clears **8** in OKLab × 100 across source, 66-level daylight + warm lamplight, and 132-level Bright/Dim World lighting; `FrostGulp` and `SandGulp` underside Slam warnings follow [painted.md](painted.md#tint-the-part-keep-the-ink) with zero spill.
+3. **Whitewood & Dunes specific checks:** bare `Ice` gleams unmistakably beside `Snow` in colour and greyscale; `Sand` (falls), `PackedSand` (holds) and `Sandstone` (Firm) keep their stepped value gaps at 1/3 light; `Fir` is Whitewood's only cuttable tree; `Cactus` reads 1 × 3 with calm dark-ink spines (never warning-coloured).
