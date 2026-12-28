@@ -9,7 +9,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `ItemKind` | `Item.cs` | 148 (`ColdIronBar`) | 137–138 (2J res.), 146 (`The Other Boot`, 2S res.), 149–150 (Chestnut, Conker, #91), 151 (Cold Nose), 152 (Long Sting), 153 (`ClaimTicket`, 2R), 154–161 (`HouseNail`, `Latchkey`, `HouseDoor`, `HouseTable`, `HouseChair`, `HouseBed`, `HouseChest`, `HouseLamp`, #93 slice 8) | **162** |
 | `MobKind` | `Mob.cs` | 44 (`FourHump`) | 45–46 (Cross Boot, Cross Umbrella, 2R) | **47** |
 | `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | — | **41** |
-| Request (`MessageKind`) | `Messages.cs` | 201 (`SwingHand`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 202 (`BuyStall`, 2R), 203 (Conker, #91), 204 (free again: the Thigh Bone did not need it) | **204**, then 205 |
+| Request (`MessageKind`) | `Messages.cs` | 201 (`SwingHand`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 202 (`BuyStall`, 2R), 203 (Conker, #91), 204 (`HideWear`, 3H.1) | **205** |
 | Host message (`MessageKind`) | `Messages.cs` | **150** (`WorldCue`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S); 151–152 (`NightState`, `NightNotice`, 2R), 153 (nut state, #91), 154 (Thigh Bone, #91) | **155** |
 | `Refusal` | `Refusal.cs` | 26 (`NotForSale`) | 27–28 (`StallProtected`, `TooFewTickets`, 2R) | **29** |
 | `MobAct` | `MobsThere.cs` | 25 (`Along`) | 26–27 (reserved for Postman 2T) | **28** |
@@ -17,7 +17,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | 10 (`LostThing`, 2R) | **11** |
 | `HurtOf` | `Life.cs` | 6 (`Trap`) | 7 (`Cactus`, #81) | **8** |
 | `Messages.Version` | `Messages.cs` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident`) | 57 (`feat/cactus-pricks`, #81), 58 (#93 slice 6), 59 (Conker, #91), 60 (paint strokes, #95), 61 (2R-1, #98), 62 (#93 slice 8), 63 (Thigh Bone, #91), 64 (Peg 2J-1, #99), 65 (Camel Spit, #91) | **66** |
-| `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | 16 (`NightVersion`, 2R-1), 17 (Peg 2J-1, #99) | **18** |
+| `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | 16 (`NightVersion`, 2R-1), 17 (Peg 2J-1, #99); 2I slice 2 and 3H.1 take theirs at the merge | **18** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
 
