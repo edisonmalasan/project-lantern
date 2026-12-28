@@ -109,8 +109,9 @@ namespace Lantern.Tests.Rules
 
             // 7. Room loses footing and Peg falls -> returns to lamp (Waiting) while Mark stays -> Door at lamp returns Changed.
             MoveResidentsIntoTwoRooms();
-            for (int rx = 180; rx <= 190; rx++)
-                truth[new Spot(rx, Ground - 1)] = default;
+            for (int rx = 180; rx <= 189; rx++)
+            for (int ry = Ground; ry <= Ground + 2; ry++)
+                truth[new Spot(rx, ry)] = new Block(BlockKind.Stone);
             Assert.IsTrue(host.ResidentFalls(Carpenter));
             harbour.Clock.Passes(WorldClock.DayLasts);
             now += 1;
@@ -213,6 +214,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.Changed, AskQuestSync(a2, QuestWish.Door));
 
             // 2. Peg moves to another room -> mark moves to the new door; old door does nothing, new door finishes!
+            MakeWorld(320);
             PegWorld(crumb: true);
             House(220);
             Pc mover = FreePeg();
