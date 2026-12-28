@@ -372,6 +372,11 @@ namespace Lantern.Rules
                 why = Gather.May(guest.World, guest.Objects, spot, it.Kind, player, character.Bag.PowerOf(Tool.Axe));
                 return line.By == GatherBy.Axe ? Deed.Cut : Deed.Pick;
             }
+            if (Waking.IsFirstLamp(guest.Objects, spot))
+            {
+                why = player.Reaches(spot) ? Refusal.Protected : Refusal.TooFar;
+                return Deed.TakeBack;
+            }
             if (it.IsOfTheWorld)
                 return Deed.None;
             why = guest.Objects.Reaches(player, it, Body.Reach) ? Refusal.None : Refusal.TooFar;

@@ -380,6 +380,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheFirstLampIsRecognisedAndRefusedEvenWithAnEarlierLampToTheLeft()
+        {
+            var first = new Spot(162, 150);
+            objects.Put(new WorldObject(ObjectKind.Start, new Spot(163, 150)));
+            objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(157, 150)));
+            objects.Put(new WorldObject(ObjectKind.Lamp, first));
+            (Pc reed, WorldHand hand) = Handed();
+            Assert.IsTrue(Waking.IsFirstLamp(reed.Guest.Objects, first));
+            Assert.IsFalse(Waking.IsFirstLamp(reed.Guest.Objects, new Spot(157, 150)));
+            CollectionAssert.AreEqual(new[] { Refusal.Protected }, Press(hand, reed, Point(162.5f, 150.5f)));
+            Assert.AreEqual(first, hand.Target);
+            Assert.IsNull(hand.Push);
+            Assert.IsNotNull(objects[first]);
+        }
+
+        [Test]
         public void HoldingOnATreeCutsItInTheAxesTime()
         {
             objects.Put(new WorldObject(ObjectKind.Tree, new Spot(163, 150), 5));
