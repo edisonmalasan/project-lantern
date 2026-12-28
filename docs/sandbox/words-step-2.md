@@ -744,6 +744,7 @@ For [the ticket](ticket-going-home.md) (#101); how it looks is in [its own sheet
 | `home.night` | Wait until the Night of Lost Things ends. | Night |
 | `home.fight` | Get clear of the fight first. | Fight |
 | `home.bun` | Give Peg the bun first. | Bun |
+| `home.letter` | Deliver the letter first. | Letter: you carry the Postman's letter, by day too |
 | `home.retry` | Stand still and try again. | Retry |
 | `help.rest_here` | Rest here to set your bed | At a bed |
 | `bed.mine` | This is your bed now. | Rested |
@@ -752,11 +753,10 @@ For [the ticket](ticket-going-home.md) (#101); how it looks is in [its own sheet
 
 - **Already there:** Boss is `refuse.boss_awake`, Hit is `map.hit`, ground that has not come is `refuse.not_arrived`. Lamp, Arrived and Cancelled need nothing more.
 - **Shorter than in the ticket:** `home.low` had 70 characters. The key's card is two lines with two keys, as it is drawn.
-- **Three have no number in the rules:** with the Postman's letter in your hands `home.night` comes, and with a thread on a twin `home.thread`. Both are true too. The Paper Man is not built.
+- **Two have no number in the rules:** with a thread on a twin `home.thread` comes, which is true too. The Paper Man is not built.
 
 | Key | Text | When |
 |---|---|---|
-| `home.letter` | Deliver the letter first. | You carry the Postman's letter |
 | `home.twin` | Let go of the lost thing first. | Your thread is on a twin |
 | `home.paper` | Put the Paper Man down first. | You carry him |
 
