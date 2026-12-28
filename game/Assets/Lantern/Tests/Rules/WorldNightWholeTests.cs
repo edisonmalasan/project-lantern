@@ -323,7 +323,7 @@ namespace Lantern.Tests.Rules
             AllSeeTheSame();
             Until(NightPhase.None);
             AllSeeTheSame();
-            Assert.IsEmpty(host.MobsThere.All);
+            Assert.IsTrue(pcs.All(pc => pc.Guest.Mobs.Count == 0));
             Assert.IsTrue(host.Night.FirstNightDone);
             foreach (Pc pc in pcs)
             {
