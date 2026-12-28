@@ -45,7 +45,7 @@ All swatches below were measured against `tokens.json` dangers both unlit (`raw`
 |---|---|---|---:|---|
 | W1 | `Snow` (`n`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` (`16 × 16` Blocks) | 72.5 | Seamless 4-way wrap; code draws rounded snow edge, broken pale top and hanging icicles (≤ 0.3 Block) |
 | W2 | `FrozenSoil` (`z`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; darker cool pass also serves `WallKind.FrozenSoil` |
-| W3 | `Ice` (`I`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Hard angular planes around L 48–76, thin blue stress cracks and glints below L 80. Code draws the straight top and `#d4ebf4` gleam to mark the slippery edge. |
+| W3 | `Ice` (`I`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Angular planes around L 53–71, thin blue stress cracks and glints below L 72. Code draws the straight top and `#d4ebf4` gleam to mark the slippery edge. |
 | W4 | `Fir` (`ObjectKind.Fir`) | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 1024` | 160 | Separate trunk segments, stump, and 5 stacked pointed snow-laden bough tiers so code builds 6–12 Block firs and drops 1–2 cones when felled at the foot |
 | W5 | `FrostMint` (`ObjectKind.FrostMint`) & surface props | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 160 | 3 serrated frost-mint clumps (1 × 1), small snow boulders, buried pebbles/roots and 3 bare background birch silhouettes (plane 3 art only, no collision/chopping) |
 | W6 | Far frozen waterfall & winter ridges | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 80 | Plane 1 mountains, plane 2 cliff-framed frozen waterfall curtain, plane 3 far fir band |
@@ -182,13 +182,13 @@ Snow and frozen soil keep their first paintings. Snow tops out at L 87.61. Its h
 
 The [first ice painting](whitewood-ice.png) made stars at the joins. The [second](whitewood-ice-2.png) looked like rippling water in grey. The [third](whitewood-words.txt) has sharp changes of plane and five tapered stress cracks. In the 3 × 3 repeat the corners stay even. At 77 px per Block in one-third greyscale, the forked crack beneath Tallow cuts across two flat faces. The ice reads as solid even away from the bright surface gleam.
 
-The first and 99th percentiles of lightness are L 48.12 and 75.84. This check leaves out the darkest cracks and brightest glints so the planes themselves carry the contrast. The brightest pixel reaches L 77.30.
+The cutter now uses 0.8× contrast around L 61.6, preserves the dark cores of the cracks and softens highlights above L 70. The same third painting now averages L 61.61. The first and 99th percentiles are L 53.05 and 70.51, a span of 17.46. The darkest crack reaches L 44.72 and the lightest sliver stops at L 71.31.
 
 | Painting | Cut | Mean L | Full | ⅓ | Lamp | 66 | 132 | Wrap x / y |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | [W1 Snow](whitewood-snow.png) | [Snow](art/whitewood-cuts/snow-cuts.png) | 86.59 | 15.98 | 20.87 | 18.19 | 14.76 | 14.34 | 0.031 / 0.047 |
 | [W2 Frozen soil](whitewood-frozen-soil.png) | [Frozen soil](art/whitewood-cuts/frozen-soil-cuts.png) | 49.86 | 18.21 | 30.56 | 20.02 | 16.09 | 17.10 | 0.108 / 0.154 |
-| [W3 Ice](whitewood-ice-3.png) | [Ice](art/whitewood-cuts/ice-cuts.png) | 61.62 | 14.94 | 25.89 | 17.07 | 14.77 | 14.50 | 0.122 / 0.143 |
+| [W3 Ice](whitewood-ice-3.png) | [Ice](art/whitewood-cuts/ice-cuts.png) | 61.61 | 15.37 | 29.00 | 17.49 | 14.93 | 14.74 | 0.069 / 0.106 |
 
 ### Singing Dunes
 
