@@ -1,0 +1,41 @@
+[[break]]
+name = "An unchecked first lamp traps the traveller"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = "if (landing == null)\n                return null;"
+new = "if (landing == null)\n                landing = first.Spot;"
+
+[[break]]
+name = "Home leaves the traveller in mid-air"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = " && footing.CarriesAt(feet)"
+new = ""
+
+[[break]]
+name = "Home can return to its own starting feet"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = "feet != from && "
+new = ""
+
+[[break]]
+name = "Beds allow a landing on top"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = "if (!bed)"
+new = "if (true)"
+
+[[break]]
+name = "A bed can send somebody to a lower row"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = " && (!bed || down == 0)"
+new = ""
+
+[[break]]
+name = "An occupied landing is used"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = " && !occupied(footing.At(feet))"
+new = ""
+
+[[break]]
+name = "The nearest room need not be free"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = " || free != null && !free(new Spot(x, y))"
+new = ""
