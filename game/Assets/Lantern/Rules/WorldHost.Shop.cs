@@ -105,6 +105,8 @@ namespace Lantern.Rules
                 return Refusal.NotYet;
             asked.Guest.ShopIsOpen = true;
             asked.Guest.ShopWith = with;
+            if (walks.TryGetValue(with, out Walk walk))
+                walk.ReadingSince = null;
             asked.Guest.ShopWhy = ShopClosed.None;
             asked.Guest.KeepSalesUntil = null;
             return Refusal.None;

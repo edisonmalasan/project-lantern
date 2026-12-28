@@ -235,6 +235,8 @@ On `WorldGuest.BakerFell`, show `resident.fell`. On `BakerSentHome`, show the tr
 
 `WorldHost.Counters` uses the live Crumb. The Host checks the baker's footing and position on each request and waits to walk until the last customer closes or disconnects. `ResidentBusy` can give other reasons to wait.
 
+Before the first step from the lamp to a room, each Resident waits up to ten Host seconds for standing players within three Blocks, middle to middle (#100, slice 6 and #99, slice 2). The door card already says who is coming. The first tick without a reader ends the wait. A different room or the last shop closing starts a fresh wait. Reading needs no message. The wait stays out of the save.
+
 Report actual damage without a fall through `WorldHost.ResidentHurt`. No step 2 attack hurts Crumb. A fall or a boss sending Crumb home closes every customer's shop before `ResidentUnavailable` tells conversations to end. If the counter disappears, the next check closes all its shops.
 
 ### Peg the carpenter
