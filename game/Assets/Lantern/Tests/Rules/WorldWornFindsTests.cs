@@ -218,5 +218,141 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(burstSpots.Count, withNailsSoilDug, "with Fingernails gets 100% allowance on soil");
             Assert.Less(withNailsStoneDug, burstSpots.Count, "with Fingernails stays capped at 75% on stone");
         }
+
+        // Slice 4: Bucket and Spade (#3H.2).
+
+        [Test]
+        public void BucketAndSpadeDoublesOnlyNaturalUnlentLooseGroundAndNeverObjectsWallsOrFalls([Values] bool local)
+        {
+            Spot naturalSand = new Spot(162, Ground), onLamp = new Spot(163, Ground), wallSpot = new Spot(162, Ground - 1),
+                secondSand = new Spot(163, Ground - 1), stoneSpot = new Spot(161, Ground - 1);
+            truth[naturalSand] = new Block(BlockKind.Sand);
+            truth[onLamp] = new Block(BlockKind.Sand);
+            truth[wallSpot] = new Block(BlockKind.Sand, wall: WallKind.BuiltStone);
+            truth[secondSand] = new Block(BlockKind.Sand);
+            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(163, Ground + 1)));
+
+            SavedCharacter full = With(new Stack(ItemKind.BucketAndSpade, 1), new Stack(ItemKind.DirtyFingernails, 1),
+                new Stack(ItemKind.Hammer, 1));
+            Assert.IsTrue(full.Bag.Wear(10, ItemKind.BucketAndSpade));
+            Assert.IsTrue(full.Bag.Wear(11, ItemKind.DirtyFingernails));
+            Assert.IsTrue(full.Bag.Wear(12, ItemKind.Hammer));
+            for (int place = 1; place < Bag.Places; place++)
+                if (full.Bag[place].IsNothing)
+                    full.Bag.Put(place, new Stack(ItemKind.Brick, 1));
+
+            Pc reed = local ? JoinedHere(1, 160.5f, full) : Joined(1, 160.5f, full);
+            Pc friend = Joined(2, 164.5f, With(new Stack(ItemKind.Sand, 2)));
+
+            IReadOnlyList<Stack> LooseAt(Spot spot) =>
+                loose.Ids.Where(id => loose.At(id) == spot).Select(id => loose[id]).ToList();
+
+            // Both reach naturalSand; winner digs first -> one loose stack of 2 even with a full bag, friend's dig gets nothing.
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(naturalSand, reed.Body));
+            PlayATick();
+            Assert.AreEqual(Refusal.None, friend.Guest.Dig(naturalSand, friend.Body));
+            Play(0.5);
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 2) }, LooseAt(naturalSand));
+            CollectionAssert.AreEqual(LooseAt(naturalSand),
+                friend.Guest.Loose.Values.Where(one => one.Spot == naturalSand).Select(one => one.Stack).ToList());
+            Assert.IsFalse(host.HasOwed(reed.Character.Id));
+
+            // Place sand back and dig it again -> only 1.
+            Assert.AreEqual(Refusal.None, friend.Guest.Place(10, naturalSand, BlockShape.Full, friend.Body, Nobody));
+            Play(0.5);
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(naturalSand, reed.Body));
+            Play(0.5);
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 2), new Stack(ItemKind.Sand, 1) }, LooseAt(naturalSand));
+
+            // Dislodged object stays 1 while natural sand doubles; built wall stays 1; Firm stone stays 1.
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(onLamp, reed.Body));
+            Play(0.5);
+            CollectionAssert.AreEquivalent(new[] { new Stack(ItemKind.Sand, 2), new Stack(ItemKind.Lamp, 1) }, LooseAt(onLamp));
+
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(wallSpot, reed.Body));
+            Play(0.5);
+            Assert.AreEqual(Refusal.None, reed.Guest.BreakWall(wallSpot, reed.Body));
+            Play(0.5);
+            CollectionAssert.AreEquivalent(new[] { new Stack(ItemKind.Sand, 2), new Stack(ItemKind.StoneWall, 1) }, LooseAt(wallSpot));
+
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(stoneSpot, reed.Body));
+            Play(0.5);
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Stone, 1) }, LooseAt(stoneSpot));
+
+            // Natural lent Spot gives 0.
+            var lentSand = new Spot(166, Ground);
+            truth[lentSand] = new Block(BlockKind.Sand);
+            host.Changed(lentSand);
+            Play(0.5);
+            host.BossFightsOn(Hush.Number, new Area(165, Ground - 2, 4, 4));
+            HushFights();
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(lentSand, reed.Body));
+            Play(0.5);
+            Assert.IsEmpty(LooseAt(lentSand));
+
+            // Make room, remove Bucket before the winning dig -> 1.
+            Assert.AreEqual(Refusal.None, reed.Guest.Throw(2, 1, 160.5f, Ground + 0.5f, reed.Body));
+            Play(0.5);
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+            Play(0.5);
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(secondSand, reed.Body));
+            Play(0.5);
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 1) }, LooseAt(secondSand));
+        }
+
+        [Test]
+        public void BucketAndSpadeFollowsNaturalVsPlacedThroughFallingSand()
+        {
+            // Natural sand at 163, Ground + 2 over Stone at 163, Ground + 1 over air at 163, Ground.
+            truth[new Spot(163, Ground)] = new Block(BlockKind.None);
+            truth[new Spot(163, Ground + 1)] = new Block(BlockKind.Stone);
+            truth[new Spot(163, Ground + 2)] = new Block(BlockKind.Sand);
+            // Placed sand at 164, Ground + 2 over Stone at 164, Ground + 1 over air at 164, Ground.
+            truth[new Spot(164, Ground)] = new Block(BlockKind.None);
+            truth[new Spot(164, Ground + 1)] = new Block(BlockKind.Stone);
+            truth[new Spot(164, Ground + 2)] = default(Block).Placed(BlockKind.Sand);
+            // Natural sand falling onto a lent Spot at 166, Ground.
+            truth[new Spot(166, Ground)] = new Block(BlockKind.None);
+            truth[new Spot(166, Ground + 1)] = new Block(BlockKind.Stone);
+            truth[new Spot(166, Ground + 2)] = new Block(BlockKind.Sand);
+            // Two high natural sand at 168, Ground + 11..12 over Stone at Ground + 10; Timber arrives at Ground + 1 mid-fall so the second spills as 1.
+            truth[new Spot(168, Ground)] = new Block(BlockKind.None);
+            truth[new Spot(168, Ground + 1)] = new Block(BlockKind.None, wall: WallKind.Stone);
+            truth[new Spot(168, Ground + 10)] = new Block(BlockKind.Stone);
+            truth[new Spot(168, Ground + 11)] = new Block(BlockKind.Sand);
+            truth[new Spot(168, Ground + 12)] = new Block(BlockKind.Sand);
+
+            host.BossFightsOn(Hush.Number, new Area(165, Ground - 2, 3, 4));
+            HushFights();
+
+            Pc reed = Joined(1, 165.5f, With(new Stack(ItemKind.BucketAndSpade, 1)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
+
+            IReadOnlyList<Stack> LooseAt(Spot spot) =>
+                loose.Ids.Where(id => loose.At(id) == spot).Select(id => loose[id]).ToList();
+
+            foreach (int x in new[] { 163, 164, 166, 168 })
+                Undercut(x, x == 168 ? Ground + 10 : Ground + 1);
+            Play(0.6);
+            // In flight there is no Spot to dig, and a stale dig gives nothing.
+            Assert.AreEqual(BlockKind.None, truth[new Spot(163, Ground + 2)].Kind);
+            Assert.AreEqual(BlockKind.None, truth[new Spot(163, Ground)].Kind);
+            reed.Guest.Dig(new Spot(163, Ground + 2), reed.Body);
+            truth[new Spot(168, Ground + 1)] = default(Block).Placed(BlockKind.Timber, wall: WallKind.Stone);
+            host.Changed(new Spot(168, Ground + 1));
+            Play(2.0);
+            Assert.IsEmpty(LooseAt(new Spot(163, Ground + 2)));
+
+            // Settled natural sand -> 2; settled placed sand -> 1; natural sand settled onto lent -> marked Placed -> 1; blocked fall -> 1.
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(163, Ground), reed.Body));
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(164, Ground), reed.Body));
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(166, Ground), reed.Body));
+            Play(0.5);
+
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 2) }, LooseAt(new Spot(163, Ground)));
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 1) }, LooseAt(new Spot(164, Ground)));
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 1) }, LooseAt(new Spot(166, Ground)));
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 1) }, LooseAt(new Spot(168, Ground + 2)));
+        }
     }
 }
