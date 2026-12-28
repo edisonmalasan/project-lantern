@@ -22,8 +22,8 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 | **Game Designer** | Free | Read The Boot: one double Light found | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | Judged Peg (passed), the things in the World, the weapons in use and the two costumes | The Artist's mends, then *Parasol Hat* and *Bucket and Spade* |
-| **Writer Designer** | Free | The ticket for the ground of the Small World is written (`docs/ticket-small-ground`) | What its reader asks |
-| **Lead Programmer** | Working | Reviews `feat/worn-finds-b` | `feat/unity-world` up to date with `next-playtest` |
+| **Writer Designer** | Working | Brings the pages of open tickets and briefs up to date (`docs/pages-december-29`) | What its reader asks |
+| **Lead Programmer** | Working | Reviews the joins of `merge/beds` (found three small faults in `feat/worn-finds-b`) | `feat/unity-world` up to date with `next-playtest` |
 | **Item Programmer** | Working | The ground of the Small World, `3a.2` slices 1 and 2 (`feat/small-ground`) | Its time and memory, then a review |
 | **Artist and Animator** | Working | Three mends for the Art Director, then *Parasol Hat* and *Bucket and Spade* on the body (`art/night-mends`) | Art Director |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
