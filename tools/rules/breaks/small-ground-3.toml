@@ -10,3 +10,57 @@ name = "turn the plot like one Spot"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Turn.cs"
 old = "Foot(find.Spot, width)"
 new = "Foot(find.Spot)"
+
+[[break]]
+name = "cut a road one row too low"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = "road.Right, road.Y + 1,"
+new = "road.Right, road.Y,"
+
+[[break]]
+name = "give CutShaft the floor rather than the feet"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = "CutShaft(shaft.X, bottom + 1, floor);"
+new = "CutShaft(shaft.X, bottom, floor);"
+
+[[break]]
+name = "count Platforms from above"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = "int y = floor + recipe.LedgeStep - 1; y < top; y += recipe.LedgeStep"
+new = "int y = top - recipe.LedgeStep; y >= floor; y -= recipe.LedgeStep"
+
+[[break]]
+name = "leave out the landing at 399"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = "floors.Add(landing.Y);"
+new = "floors.Add(landing.Y + 1);"
+
+[[break]]
+name = "carry on past the Library without the dip"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = "CutTunnel(road.X, road.Right, road.Y + 1, road.Height - 1);"
+new = "if (road.Y != 228) CutTunnel(road.X, road.Right, road.Y + 1, road.Height - 1);"
+
+[[break]]
+name = "allow a dash on foot"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = "JumpAcross = 5, DashAcross = 5"
+new = "JumpAcross = 5, DashAcross = 9"
+
+[[break]]
+name = "forget the return"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = "return walk.ReachesAndReturns("
+new = "return walk.Reaches("
+
+[[break]]
+name = "forget the basins"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = "if (opened[At(x, y)])"
+new = "if (place.Kind == SmallKind.Basin || opened[At(x, y)])"
+
+[[break]]
+name = "allocate a World even before drawing the Plan"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = "small = SmallPlan.Draw(seed, attempt, false, out string why);"
+new = "_ = Build(recipe); small = SmallPlan.Draw(seed, attempt, false, out string why);"

@@ -56,10 +56,21 @@ namespace Lantern.Rules
             CrumbPocket = new Area(397, 180, 7, 7), Crumb = new Spot(400, 182)
         };
 
-        /// <summary>The ground and layouts for this Plan, in its orientation. No Small maker yet.</summary>
+        /// <summary>Draw a Plan before making the 2000 x 600 World. Not offered to players yet.</summary>
+        public static WorldRecipe Small => new WorldRecipe
+        {
+            IsSmall = true, Width = SmallPlaces.Width, Height = SmallPlaces.Height, FlatRow = SmallPlaces.FlatRow
+        };
+
+        internal bool IsSmall { get; private set; }
+        /// <summary>For tests and measurements. Null leaves the side to step 56.</summary>
+        public bool? MirrorSmall;
+
+        /// <summary>The ground and layouts for this Plan, in its orientation.</summary>
         public static WorldRecipe SmallFor(SmallPlan plan)
         {
             WorldRecipe recipe = Larger;
+            recipe.IsSmall = true;
             recipe.Width = SmallPlaces.Width;
             recipe.Height = SmallPlaces.Height;
             recipe.Edge = SmallPlaces.Edge;

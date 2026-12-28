@@ -1,0 +1,144 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    public sealed partial class WorldCheck
+    {
+        // A player confined to one segment. DashAcross is the walker's maximum horizontal reach even
+        // on a normal jump, so cap it at JumpAcross. There is no thread or pick.
+        public static bool OnFoot(World world, Area segment, Spot from, Spot to)
+        {
+            var gait = new Walker.Gait { JumpUp = 3, JumpAcross = 5, DashAcross = 5 };
+            var walker = new Walker(world, segment, 1, 2, gait);
+            Walk walk = walker.From(from, false);
+            // Walk stores the reached Spots relative to the rectangle's lower left.
+            return walk.ReachesAndReturns(new Spot(to.X - segment.X, to.Y - segment.Y));
+        }
+
+        // Check the routes named in the Plan, independently of what the maker recorded in Ways.
+        public static IReadOnlyList<string> SmallFailures(World world, WorldPlan plan, SmallPlan small)
+        {
+            var errors = new List<string>();
+            var opened = new BitArray(world.Width * world.Height);
+            var platforms = new BitArray(opened.Length);
+            int At(int x, int y) => y * world.Width + x;
+            SmallPlace[] roads = small.Places.Where(p => p.Name.StartsWith("road_", StringComparison.Ordinal)).ToArray();
+            SmallPlace green = small.Places.Single(p => p.Name == "big_green_rare_2_shaft");
+            SmallPlace landing = small.Places.Single(p => p.Name == "big_green_rare_2_landing");
+
+            void Report(string check, string name, Spot spot) => errors.Add($"{check} {name} at {spot}");
+            void Open(Area area)
+            {
+                for (int y = area.Y + 1; y <= area.Top; y++)
+                    for (int x = area.X; x <= area.Right; x++)
+                        opened[At(x, y)] = true;
+            }
+
+            // S1. Walk each piece with only that piece available. Start above a shaft so a missing
+            // Platform still lets us get there but prevents our return.
+            int startX = plan.Start.X;
+            var mouth = new Spot(green.Bounds.X + 1, green.Bounds.Top + 1);
+            var surface = new Area(Math.Min(startX, mouth.X), green.Bounds.Top, Math.Abs(startX - mouth.X) + 1, 7);
+            if (!OnFoot(world, surface, plan.Start, mouth))
+                Report("S1", green.Name, mouth);
+
+            foreach (SmallPlace shaft in small.Places)
+            {
+                if (shaft != green && !shaft.Name.StartsWith("shaft_", StringComparison.Ordinal)
+                    && !shaft.Name.StartsWith("library_drop_shaft_", StringComparison.Ordinal))
+                    continue;
+                Area a = shaft.Bounds;
+                int top = shaft == green ? a.Top : a.Top - 6;
+                var segment = new Area(a.X, a.Y, a.Width, top - a.Y + 3);
+                Open(new Area(a.X, a.Y, a.Width, top - a.Y + 1));
+                var high = new Spot(a.X + 1, top + 1);
+                var low = new Spot(a.X + 1, a.Y + 1);
+                if (!OnFoot(world, segment, high, low))
+                    Report("S1", shaft.Name, low);
+
+                int previous = a.Y;
+                bool broken = false;
+                for (int y = a.Y + 1; y <= top; y++)
+                {
+                    bool crossing = y == top || shaft == green && y == landing.Bounds.Y
+                        || roads.Any(road => road.Bounds.Y == y && road.Bounds.HasColumn(a.X));
+                    bool platform = crossing || (y - previous) % 3 == 0;
+                    if (crossing)
+                        previous = y;
+                    for (int x = a.X; x <= a.Right; x++)
+                    {
+                        platforms[At(x, y)] = platform;
+                        Block block = world[new Spot(x, y)];
+                        if (broken || (platform ? block.Shape == BlockShape.Platform && block.CarriesFeet : block.Kind == BlockKind.None))
+                            continue;
+                        broken = true;
+                        Report("S4", shaft.Name, new Spot(x, y));
+                    }
+                }
+            }
+
+            foreach (SmallPlace road in roads.Append(landing))
+            {
+                Area a = road.Bounds;
+                Open(a);
+                var left = new Spot(a.X, a.Y + 1);
+                var right = new Spot(a.Right, a.Y + 1);
+                if (!OnFoot(world, a, left, right))
+                    Report("S1", road.Name, right);
+                // A walk may jump a Block or start inside one. The path at foot and head height must be open too.
+                bool blocked = false, wrong = false;
+                for (int x = a.X; x <= a.Right; x++)
+                {
+                    for (int y = a.Y + 1; y <= a.Top; y++)
+                    {
+                        var spot = new Spot(x, y);
+                        Block block = world[spot];
+                        if (block.Kind == BlockKind.None || platforms[At(x, y)] && block.Shape == BlockShape.Platform)
+                            continue;
+                        if (!blocked && y <= a.Y + 2)
+                        {
+                            Report("S1", road.Name, spot);
+                            blocked = true;
+                        }
+                        if (!wrong)
+                        {
+                            Report("S4", road.Name, spot);
+                            wrong = true;
+                        }
+                    }
+                    var above = new Spot(x, a.Top + 1);
+                    if (BlockType.Of(world[above].Kind).Falls)
+                        Report("S4", road.Name, above);
+                }
+            }
+
+            // S3. Only the intended road and shaft interiors can cross an unbuilt reservation.
+            foreach (SmallPlace place in small.Places)
+            {
+                Area a = place.Bounds;
+                bool cut = false;
+                for (int y = a.Y; !cut && y <= a.Top; y++)
+                    for (int x = a.X; x <= a.Right; x++)
+                    {
+                        if (opened[At(x, y)])
+                            continue;
+                        var spot = new Spot(x, y);
+                        Block block = world[spot];
+                        bool natural = y > SmallPlaces.FlatRow ? block == default
+                            : block.Shape == BlockShape.Full && block.Wall == WallKind.Stone
+                                && (block.Kind == BlockKind.Stone && y > 30 || block.Kind == BlockKind.HardStone && y <= 38);
+                        if (!natural)
+                        {
+                            Report("S3", place.Name, spot);
+                            cut = true;
+                            break;
+                        }
+                    }
+            }
+            return errors;
+        }
+    }
+}

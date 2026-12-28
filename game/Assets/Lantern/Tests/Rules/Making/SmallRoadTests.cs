@@ -8,6 +8,7 @@ namespace Lantern.Tests.Rules
     public sealed class SmallRoadTests
     {
         private MadeWorld made, turned;
+        private SmallPlan east, west;
 
         private static MadeWorld Make(bool mirror)
         {
@@ -24,6 +25,8 @@ namespace Lantern.Tests.Rules
         {
             made = Make(false);
             turned = Make(true);
+            east = SmallPlan.Draw(1, made.Plan.Attempt, false, out _);
+            west = SmallPlan.Draw(1, turned.Plan.Attempt, true, out _);
         }
 
         [Test]
@@ -34,10 +37,10 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, made.Plan.Attempt);
             Assert.AreEqual(1, made.WorldsBuilt);
             Assert.AreEqual(1, turned.WorldsBuilt);
-            Assert.AreEqual(made.Plan.Small.Start, made.Plan.Start);
-            Assert.AreEqual(turned.Plan.Small.Start, turned.Plan.Start);
-            Assert.IsFalse(made.Plan.Small.Mirrored);
-            Assert.IsTrue(turned.Plan.Small.Mirrored);
+            Assert.AreEqual(east.Start, made.Plan.Start);
+            Assert.AreEqual(west.Start, turned.Plan.Start);
+            Assert.IsFalse(east.Mirrored);
+            Assert.IsTrue(west.Mirrored);
         }
 
         [TestCase(350, 351, 356, 357)]
@@ -78,8 +81,8 @@ namespace Lantern.Tests.Rules
         {
             Assert.AreEqual(made.Plan.Attempt, turned.Plan.Attempt);
             CollectionAssert.AreEqual(made.Plan.LayerBorder.Reverse(), turned.Plan.LayerBorder);
-            CollectionAssert.AreEqual(made.Plan.Small.Places.Select(place => place.Mirrored().ToString()),
-                turned.Plan.Small.Places.Select(place => place.ToString()));
+            CollectionAssert.AreEqual(east.Places.Select(place => place.Mirrored().ToString()),
+                west.Places.Select(place => place.ToString()));
             for (int y = 0; y < 600; y++)
                 for (int x = 0; x < 2000; x++)
                     if (!made.World[new Spot(x, y)].Equals(turned.World[new Spot(1999 - x, y)]))
@@ -90,7 +93,7 @@ namespace Lantern.Tests.Rules
         public void EveryWayComesHomeOnBothSides()
         {
             foreach (MadeWorld side in new[] { made, turned })
-                Assert.IsEmpty(WorldCheck.Failures(side.World, side.Plan, WorldRecipe.Small));
+                Assert.IsEmpty(WorldCheck.SmallFailures(side.World, side.Plan, side == made ? east : west));
         }
 
         [TestCase(1100, 280, 4, BlockKind.None, "S1", "shaft_1100")]
@@ -109,7 +112,7 @@ namespace Lantern.Tests.Rules
             {
                 foreach (Spot spot in spots)
                     made.World[spot] = new Block(kind, wall: WallKind.Stone);
-                var errors = WorldCheck.Failures(made.World, made.Plan, WorldRecipe.Small);
+                var errors = WorldCheck.SmallFailures(made.World, made.Plan, east);
                 Assert.IsTrue(errors.Any(error => error.StartsWith(check) && error.Contains(name)), string.Join("\n", errors));
             }
             finally

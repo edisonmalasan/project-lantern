@@ -40,15 +40,33 @@ namespace Lantern.Rules
         {
             var failures = new List<string>();
             var faults = new List<Exception>();
+            int worldsBuilt = 0;
             for (int attempt = 0; attempt < recipe.Attempts; attempt++)
             {
-                var maker = new WorldMaker(seed, attempt, recipe);
                 try
                 {
-                    maker.RunSteps();
-                    IReadOnlyList<string> failed = WorldCheck.Failures(maker.world, maker.plan, recipe);
+                    SmallPlan small = null;
+                    WorldRecipe current = recipe;
+                    bool mirror = false;
+                    if (recipe.IsSmall)
+                    {
+                        small = SmallPlan.Draw(seed, attempt, false, out string why);
+                        if (small == null)
+                            throw new NoRoom(why);
+                        current = WorldRecipe.SmallFor(small);
+                        mirror = recipe.MirrorSmall ?? SmallPlan.ShouldMirror(seed, attempt);
+                    }
+                    WorldMaker Build(WorldRecipe forAttempt)
+                    {
+                        worldsBuilt++;
+                        return new WorldMaker(seed, attempt, forAttempt);
+                    }
+                    WorldMaker maker = Build(current);
+                    maker.RunSteps(small, mirror);
+                    IReadOnlyList<string> failed = small == null ? WorldCheck.Failures(maker.world, maker.plan, current)
+                        : WorldCheck.SmallFailures(maker.world, maker.plan, small);
                     if (failed.Count == 0)
-                        return new MadeWorld(maker.world, maker.plan, failures, faults);
+                        return new MadeWorld(maker.world, maker.plan, failures, faults, worldsBuilt);
                     failures.Add($"attempt {attempt}: {string.Join("; ", failed)}");
                 }
                 catch (NoRoom failure)
@@ -62,13 +80,18 @@ namespace Lantern.Rules
                     failures.Add($"attempt {attempt}: an error in the maker: {fault.GetType().Name}: {fault.Message}");
                 }
             }
-            return new MadeWorld(null, null, failures, faults);
+            return new MadeWorld(null, null, failures, faults, worldsBuilt);
         }
 
         // The number of a step names its row of random numbers. A new step gets a new number, never an old one.
         // The places come first, though they are step 3: the ground must be flat under them.
-        private void RunSteps()
+        private void RunSteps(SmallPlan small, bool mirror)
         {
+            if (small != null)
+            {
+                RunSmallSteps(small, mirror);
+                return;
+            }
             if (recipe.Areas.Length > 0)
             {
                 RunLargerSteps();
@@ -122,6 +145,11 @@ namespace Lantern.Rules
             plan.Reserved.Add(area);
             if (isBuilt)
                 built.Add(area);
+            MarkReserved(area);
+        }
+
+        private void MarkReserved(Area area)
+        {
             int right = Math.Min(area.Right, world.Width - 1), top = Math.Min(area.Top, world.Height - 1);
             for (int y = Math.Max(0, area.Y); y <= top; y++)
                 for (int x = Math.Max(0, area.X); x <= right; x++)
@@ -143,6 +171,8 @@ namespace Lantern.Rules
     /// <summary>What came out. World and Plan are null if no attempt passed; then the player tries another seed.</summary>
     public sealed class MadeWorld
     {
+        /// <summary>Attempts that reached World creation, excluding rejected Plans.</summary>
+        public readonly int WorldsBuilt;
         public readonly World World;
         public readonly WorldPlan Plan;
         /// <summary>Why each earlier attempt was thrown away, for the log.</summary>
@@ -179,8 +209,9 @@ namespace Lantern.Rules
             return Seed.Mix(bytes.ToArray());
         }
 
-        internal MadeWorld(World world, WorldPlan plan, IReadOnlyList<string> failures, IReadOnlyList<Exception> faults)
+        internal MadeWorld(World world, WorldPlan plan, IReadOnlyList<string> failures, IReadOnlyList<Exception> faults, int worldsBuilt)
         {
+            WorldsBuilt = worldsBuilt;
             World = world;
             Plan = plan;
             Failures = failures;

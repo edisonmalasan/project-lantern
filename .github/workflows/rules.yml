@@ -60,7 +60,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
-      - name: Plain Small Worlds on both sides
+      - name: Small Worlds on both sides
         run: python3 tools/world.py --small ${{ inputs.remaining_small && '51 100' || '1 50' }}
 
   # One-off check for 3a.2 slices 1 and 2. Both revisions use the very same measuring code.
@@ -77,10 +77,18 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
+      # The slice 2 measuring tool builds on both revisions. The current one needs WorldPlan.Small.
+      - uses: actions/checkout@v4
+        with:
+          ref: 83f4e49cfbc2755553a9716194c15085f309b232
+          path: measure
+          sparse-checkout: tools
       - name: Compare every Block and the Plans in seed order
         run: |
-          cp tools/world.py baseline/tools/
-          cp tools/rules/draw/{DrawWorld.csproj,Program.cs,MeasureGround.cs} baseline/tools/rules/draw/
+          for tree in baseline .; do
+            cp measure/tools/world.py "$tree/tools/"
+            cp measure/tools/rules/draw/{DrawWorld.csproj,Program.cs,MeasureGround.cs} "$tree/tools/rules/draw/"
+          done
           before=$(python3 baseline/tools/world.py --larger 1 100)
           after=$(python3 tools/world.py --larger 1 100)
           echo "a3929b46 $before"

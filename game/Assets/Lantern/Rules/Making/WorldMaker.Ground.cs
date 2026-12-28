@@ -187,6 +187,9 @@ namespace Lantern.Rules
 
         private BlockKind GroundAt(int x, int y)
         {
+            // Until the Meadow is laid the Small surface is level stone.
+            if (recipe.IsSmall)
+                return BlockKind.Stone;
             foreach (LandArea land in recipe.Areas)
                 if (x >= land.Columns.Least && x <= land.Columns.Most && y >= land.Down)
                     return land.Ground;

@@ -107,7 +107,9 @@ namespace Lantern.Rules
         /// </summary>
         public static SmallPlan Draw(ulong seed, int attempt, out string why) =>
             // Last, so that both ways round have the same places.
-            Draw(seed, attempt, new Chance(seed, attempt, Step).Range(0, 1) == 0, out why);
+            Draw(seed, attempt, ShouldMirror(seed, attempt), out why);
+
+        internal static bool ShouldMirror(ulong seed, int attempt) => new Chance(seed, attempt, Step).Range(0, 1) == 0;
 
         /// <summary>The same with the side as asked for, for tests.</summary>
         public static SmallPlan Draw(ulong seed, int attempt, bool isMirrored, out string why)
@@ -153,9 +155,9 @@ namespace Lantern.Rules
             return Named("whitewood", layouts.Sides[0].Shafts).Concat(Named("meadow", meadow)).Concat(Named("dunes", layouts.Sides[1].Shafts));
         }
 
-        private void TurnRound()
+        internal void TurnRound()
         {
-            Mirrored = true;
+            Mirrored = !Mirrored;
             Start = SmallPlaces.Mirrored(Start);
             Crumb = SmallPlaces.Mirrored(Crumb);
             Belfry = SmallPlaces.Mirrored(Belfry);

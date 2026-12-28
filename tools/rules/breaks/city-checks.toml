@@ -6,8 +6,8 @@ does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
 [[break]]
 name = "a larger World is asked"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
-old = 'WorldCheck.Failures(maker.world, maker.plan, recipe);'
-new = 'recipe.Areas.Length > 0 ? Array.Empty<string>() : WorldCheck.Failures(maker.world, maker.plan, recipe);'
+old = 'WorldCheck.Failures(maker.world, maker.plan, current)'
+new = 'recipe.Areas.Length > 0 ? Array.Empty<string>() : WorldCheck.Failures(maker.world, maker.plan, current)'
 
 [[break]]
 name = "the corners of its ceilings are cut"

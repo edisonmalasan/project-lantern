@@ -4,7 +4,7 @@
   python tools/world.py SEED --text         the same as letters, on the screen
   python tools/world.py --check 1 100       makes the World of each of these seeds, and says how many failed a check
 
-  python tools/world.py --small 1 100       measure walking and digging in plain Small Worlds on both sides
+  python tools/world.py --small 1 100       measure walking and digging in Small Worlds on both sides
   python tools/world.py --larger 1 100      one number from all these Larger Worlds in seed order
 
 SEED is a number or any text, as a player would type it. The letters are those of docs/sandbox/first-world-maker.md.
@@ -38,7 +38,7 @@ COLOURS = {
 
 
 def small(first, last, env):
-    """Run one warmed process for each plain World. Recheck over-budget seeds alone."""
+    """Run one warmed process for each Small World. Recheck over-budget seeds alone."""
     if first < 1 or last < first:
         sys.exit("Give a first and last seed, starting at 1.")
     with tempfile.TemporaryDirectory() as out:
@@ -63,13 +63,15 @@ def small(first, last, env):
         workers = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
             rows = list(pool.map(measure, pairs))
-        print("Plain 2000 x 600, both sides, one worker per processor. Maxima before rechecks:")
+        print("Small 2000 x 600, both sides, one worker per processor. Maxima before rechecks:")
         for field in ("baseline", "peak", "extra", "bytes", "build_ms", "walk_ms", "dig_ms", "total_ms"):
             worst = max(rows, key=lambda row: row[field])
             print(f'{field} {worst[field]} (seed {worst["seed"]}, mirrored {worst["mirrored"]})')
-        # Until slice 3 each successful Plan has exactly one plain build. No Plan or failed walks abort above.
-        print(f'{len(rows)} checked from {len(rows)} Plans, {sum(r["attempts"] for r in rows)} attempts including retries.')
-        failures = 0
+        plans = sum(row["plans"] for row in rows)
+        print(f'{len(rows)} checked from {plans} Plans, {sum(r["attempts"] for r in rows)} attempts including retries.')
+        failures = int(len(rows) * 100 < plans * 95)
+        if failures:
+            print("Fewer than 95% of attempts with a Plan passed.", file=sys.stderr)
         for pair, row in zip(pairs, rows):
             if over(row):
                 print("Recheck alone", pair, flush=True)
