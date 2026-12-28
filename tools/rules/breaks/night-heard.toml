@@ -1,0 +1,7 @@
+# The one mistake of night-pairs that no test noticed, counted by itself.
+
+[[break]]
+name = "nobody hears of a blow or a hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = 'stateChanged || isNightTouched'
+new = 'stateChanged'
