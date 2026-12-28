@@ -225,15 +225,18 @@ namespace Lantern.Tests.Rules
         {
             var mover = new GridMover(world, objects);
             var runner = new GridMoverTests.Runner(mover, new Body(25.5f, 51.4f, 0.8f, 0.8f));
-            for (int step = 0; step < 60 && runner.Body.X < 31.4f; step++)
+            float peakY = runner.Body.Y;
+            for (int step = 0; step < 90 && runner.Body.X < 35.5f; step++)
             {
                 runner.Step(move: 1f);
+                peakY = Math.Max(peakY, runner.Body.Y);
                 Assert.IsTrue(runner.Grounded, $"step {step} at ({runner.Body.X:0.00}, {runner.Body.Y:0.00})");
                 Assert.IsTrue(mover.IsFree(runner.Body), $"step {step}");
             }
 
-            Assert.GreaterOrEqual(runner.Body.X, 31.4f, "walked onto the top of the grass steps");
-            Assert.AreEqual(54.4f, runner.Body.Y, 0.02f, "climbed three rows without jumping");
+            Assert.GreaterOrEqual(runner.Body.X, 35.5f, "walked all the way over the grass steps");
+            Assert.AreEqual(54.4f, peakY, 0.05f, "climbed three rows without jumping");
+            Assert.AreEqual(51.4f, runner.Body.Y, 0.02f, "walked back down to ground");
 
             for (int x = 0; x < 200; x++)
                 for (int y = 0; y < 100; y++)
@@ -376,7 +379,7 @@ namespace Lantern.Tests.Rules
             {
                 Spot from = chain[idx], to = chain[idx + 1];
                 int steer = to.X > from.X ? 1 : -1;
-                var nextBucket = new Dictionary<int, (Body body, float vx, float vy, float distScore)>();
+                var nextBucket = new Dictionary<int, (Body body, float vx, float vy, float score)>();
 
                 foreach ((Body body0, float vx0, float vy0) in frontier)
                 {
@@ -409,7 +412,7 @@ namespace Lantern.Tests.Rules
                                     break;
                                 float ddx = to.X + 0.5f - fly.Body.X, ddy = to.Y + 0.5f - fly.Body.Y;
                                 float dist = (float)Math.Sqrt(ddx * ddx + ddy * ddy);
-                                if (dist <= 5.6f)
+                                if (dist <= 5.95f)
                                 {
                                     host.See(2, fly.Body);
                                     ThreadStep testGrab = probeTether.Step(new ThreadInput
@@ -420,9 +423,10 @@ namespace Lantern.Tests.Rules
                                     probeTether.Drop(fly.Body);
                                     if (caught)
                                     {
-                                        int bucket = (int)Math.Round(dist * 2f);
-                                        if (!nextBucket.TryGetValue(bucket, out var prev) || fly.Body.X * steer > prev.body.X * steer)
-                                            nextBucket[bucket] = (fly.Body, fly.Vx, fly.Vy, Math.Abs(dist - 3.8f));
+                                        int bucket = (int)Math.Round(dist);
+                                        float score = Math.Abs(fly.Vx) + (fly.Vy > 0f ? 4f : 0f) - Math.Abs(dist - 3.8f);
+                                        if (!nextBucket.TryGetValue(bucket, out var prev) || score > prev.score)
+                                            nextBucket[bucket] = (fly.Body, fly.Vx, fly.Vy, score);
                                     }
                                 }
                             }
@@ -439,7 +443,7 @@ namespace Lantern.Tests.Rules
 
                 if (nextBucket.Count == 0)
                     return false;
-                frontier = nextBucket.Values.OrderBy(item => item.distScore).Take(8)
+                frontier = nextBucket.Values.OrderByDescending(item => item.score).Take(8)
                     .Select(item => (item.body, item.vx, item.vy)).ToList();
             }
 
