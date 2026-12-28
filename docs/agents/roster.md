@@ -12,7 +12,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Game Designer, Lead Programmer, Level Designer, Writer Designer and Artist. That is six, the most at one time.
+Working now: Producer, Game Designer, Item Programmer, Level Designer, Writer Designer and Artist. That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
@@ -23,8 +23,8 @@ Working now: Producer, Game Designer, Lead Programmer, Level Designer, Writer De
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | [Verdict](../design-system/verdict-house-and-lamps.md) on the House furniture, lamps and icon sheets is merged. Next: look at the Artist's mends | The mends |
 | **Writer Designer** | Working | `#96` slice 6, the Lost Postman comes in the Night (`feat/postman-night`). Slices 3 to 5 passed their reviews (`feat/returned-post` `0cb23b13`) | Producer review & count |
-| **Lead Programmer** | Working | Review of the three weapons joined on `merge/weapons` (`3dfda96c`) | Bring `feat/unity-world` up to date after the merges |
-| **Item Programmer** | Free | Weapons joined on `merge/weapons`, rules green (#91) | Mends from that review; then the next join in line |
+| **Lead Programmer** | Free | Reviewed the three weapons joined on `merge/weapons`: two things to mend | A second look at that mend; `feat/unity-world` up to date after the merges |
+| **Item Programmer** | Working | Mends on `merge/weapons`: a Cold Nose walking home under falling ground, and recipe numbers kept (#91) | Lead Programmer |
 | **Artist and Animator** | Working | The mends of that verdict: Jelly, Moss wool, House signs, Patch cloth, Second Knot, Cone lamp, Sacking (`art/verdict-mends`) | Art Director |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
