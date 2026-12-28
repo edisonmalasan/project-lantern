@@ -10,19 +10,19 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 3. **No Unity, no `dotnet` on this PC** (tests on GitHub with `-f only`); **never `git fetch --depth`**; **no subagents**; docs/pictures carry `[skip ci]`.
 4. **Merged since 14:18 (`9103a643`):** `#94` Crumb's live stall (`5adb0730`, closed), `#81` cactus pricks (`42ccffca`, `HurtOf 7`, closed), `#91` Conker (`9103a643`, `Messages 59`), `3H.1` accessory-places spec (`546f9c0f`), `2I` review (`e0d9c812`, `#100` opened), `screens-two-night` (`6ba2daea`), `art-bag2-and-npcs` (`2516d6b5`), Night pacing & five cures (`ec3ac943`, `fb427527`), Hammer shape words (`6161da50`) & Peg words (`22977346`).
 
-## All roles — one line each (2026-12-28, 15:08, Asia/Manila)
+## All roles — one line each (2026-12-28, 16:00, Asia/Manila)
 
-Four roles work right now: Producer, Gameplay Programmer, Level Designer and Writer Designer. The others are paused.
+Three roles work right now: Producer, Gameplay Programmer and Level Designer. The Writer Designer waits for free memory. The others are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`nobody-fetch-sit` `52241335532`, `paint-strokes` `52243190553`, `thigh-bone` `52244521437`; next `ask-sources`), `next-playtest` `52244739557`, merges, reviews | Counts finishing |
-| **Gameplay Programmer** | Working | `#99` Peg `2J-1` (`feat/peg-knocks` `2b26ec2c`, merged `next-playtest`, `rules` `52244981168` running) | Producer review & count |
-| **Level Designer** | Working | `#98` `2R-1` (`feat/night-schedule` `7fd135e9`, `Save 16`, `rules` `52244817192` running) | Producer review & count |
-| **Game Designer** | Paused until 2026-12-31, 19:00 | `#100` slice 2 (`feat/ask-met` `14e2f5e5`), carried on by the Writer Designer | Producer review & count |
+| **Producer** | Working | Counts (`nobody-fetch-sit` `52241335532`, `paint-strokes` `52243190553`, `peg-knocks` `52251552961`; next `thigh-bone`, `ask-sources`), merges, reviews | Counts finishing |
+| **Gameplay Programmer** | Working | `#99` slice 4, the bun (`feat/peg-bun`, on `2a90c737`) | Producer review & count |
+| **Level Designer** | Working | `#98` `2R-2`, the twins (`feat/night-twins`, on `598bc152`) | Producer review & count |
+| **Game Designer** | Paused until 2026-12-31, 19:00 | `#100` slice 2 (`feat/ask-met` `81926566`), carried on by the Writer Designer | Producer review & count |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Paused until 2026-12-31, 19:00 | Cutting the painted fir and Dunes plants: `art/side-lands-plants`, both sheets saved, nothing cut yet | Producer |
-| **Writer Designer** | Free (`14:54`) | **None** for Steps 1–3 (`words-step-2.md` §7 has Step-4 rows only; `words-step-3.md` & `3H.1` complete) | Next Step-3 spec or Unity |
+| **Writer Designer** | Next to start | `#100` slice 3 passed review (`feat/ask-card` `06d385e4`). Next: read `b620db8b` on `feat/thigh-bone`, then `#100` slice 4 (`Advice` 137) on a branch on top of `feat/ask-card` | 1 GB of free memory |
 | **Lead Programmer** | Paused | Cold pickup: [`feat/nobody-house-won` (`534f62a7`, `#93` `2L-7`/`2L-8`) & `feat/unity-world` sync](briefs.md#paused--lead-programmer) | Resume or cold pickup |
 | **Item Programmer** | Paused | Cold pickup: [`feat/camel-spit` (`751ee148`, `#91`, red `52240458417`)](briefs.md#paused--item-programmer) | Resume or cold pickup |
 | **Artist and Animator** | Paused | Cold pickup: [`art/side-lands-plants` (not pushed — start from `9103a643`)](briefs.md#paused--artist-and-animator) | Resume or cold pickup |
@@ -36,6 +36,6 @@ Four roles work right now: Producer, Gameplay Programmer, Level Designer and Wri
 
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
-| **Writer Designer** *(free `14:54`)* | **None.** Every Step-2 & Step-3 wording row is merged (`words-step-2.md` §7 now holds only Step-4 items; `ticket-accessory-places.md:131` confirms `3H.1` needs no new keys; decision 76 holds Step 4) | `docs/sandbox/words-step-2.md:849–855`; `docs/sandbox/ticket-accessory-places.md:129–131` |
+| **Writer Designer** | `#100` slice 4, then slice 5: what Crumb tells, and the conversation | `docs/sandbox/ticket-ask-crumb.md`, "Slice 4" and "Slice 5" |
 
 *Next code pickups when an active programmer finishes (ready in [briefs.md](briefs.md)):* (1) finish paused `feat/camel-spit` (`751ee148`, `#91` — [Brief P1](briefs.md#p1-next-free-programmer-finish-camel-spit-91-featcamel-spit)); (2) finish paused `feat/nobody-house-won` (`534f62a7`, `#93` `2L-7` + `2L-8` — [Brief P2](briefs.md#p2-next-free-programmer-finish-nobody-home-2l-7-and-2l-8-93-featnobody-house-won)); (3) standalone Step-3 `3H.1` accessory places (`HideWear = 204` — [Brief P3](briefs.md#p3-next-free-programmer-accessory-places-3h1-hidewear-204)).

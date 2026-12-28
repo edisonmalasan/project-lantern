@@ -30,7 +30,7 @@ What it means day to day:
 
 ## Where we are
 
-As of **2026-12-28, 15:08** on `next-playtest` (`9103a643`, `rules` `52244739557` running; `b68886d1` green). **Merged since 14:18:** `#94` live Crumb (`5adb0730`, closed), `#81` cactus (`42ccffca`, closed), `#91` Conker (`Messages 59`), `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures & Hammer/Peg words.
+As of **2026-12-28, 16:00** on `next-playtest` (`e3231f43`, `rules` `52245918830` green). **Merged since 14:18:** `#94` live Crumb (`5adb0730`, closed), `#81` cactus (`42ccffca`, closed), `#91` Conker (`Messages 59`), `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures & Hammer/Peg words.
 
 **`feat/unity-world` (`3aed95f6`, `Messages 55`) adds wall/Block help, device checks and 36 shell mistakes** (`rules` `52224604763` green; **still never compiled in Unity**; needs merge-in of `9103a643`). See [unity-side.md](sandbox/unity-side.md) & [tickets.md](agents/tickets.md).
 
@@ -48,10 +48,12 @@ As of **2026-12-28, 15:08** on `next-playtest` (`9103a643`, `rules` `52244739557
 
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` (`9103a643`) | Merged: `#94` live Crumb (closed), `#81` cactus (closed), `#91` Conker, `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures, Hammer & Peg words | **59**, World **15** | `rules` `52244739557` running (`b68886d1` green `52243415694`) | Counts below |
-| `feat/nobody-fetch-sit` (`93fbc0ae`), `feat/paint-strokes` (`4d639f8c`), `feat/thigh-bone` (`d2af2ea0`) | `#93` s6 Fetch & Sit (`Sit 63`); `#95` s3 paint strokes; `#91` Thigh Bone (`154`) | **58** (bumps > 59), **60**, **63** | Green, Producer PASS | Counts queued: `52241335532`, `52243190553`, `52244521437` |
-| `feat/ask-sources` (`76d19006`) | `#100` Ask Crumb slice 1 (`Sources.Of`, `BossPrize.All`) | — | Green (`52242481461`), Producer PASS | Next count slot |
-| `feat/peg-knocks` (`2b26ec2c`), `feat/night-schedule` (`7fd135e9`), `feat/ask-met` (`b1c4dc24`) | `#99` `2J-1` Peg (`Save 17`); `#98` `2R-1` Night (`Save 16`); `#100` s2 (`Save 18`) | **64**, **61**, — | `rules` running (`52244981168`, `52244817192`, `52245081694`) | Finish, Producer review & counts |
+| `next-playtest` (`9103a643`) | Merged: `#94` live Crumb (closed), `#81` cactus (closed), `#91` Conker, `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures, Hammer & Peg words | **59**, World **15** | `rules` `52245918830` green | Counts below |
+| `feat/nobody-fetch-sit` (`93fbc0ae`), `feat/paint-strokes` (`4d639f8c`), `feat/peg-knocks` (`2b26ec2c`) | `#93` s6 Fetch & Sit; `#95` s3 paint strokes; `#99` s1 Peg knocks | **58**, **60**, **64** (each merge takes a number above the live one); Peg `Save 17` | Green, Producer PASS | Counts running: `52241335532`, `52243190553`, `52251552961` |
+| `feat/thigh-bone` (`b620db8b`) | `#91` Thigh Bone, with a new test for its throw | **63** | `rules` `52251532110` running | Somebody else reads the Producer's test, then a new count |
+| `feat/ask-sources` (`76d19006`) → `feat/ask-met` (`81926566`) → `feat/ask-card` (`06d385e4`) | `#100` slices 1, 2 and 3, each on top of the one before | `Save 18` | Green, Producer PASS | Counts |
+| `feat/residents-wait` (`c1c7e6a2`) → `feat/peg-shop` (`2a90c737`) | `#99` slices 2 and 3, on top of `feat/peg-knocks` | `Save 17` | Green, Producer PASS | Counts |
+| `feat/night-schedule` (`598bc152`) | `#98` `2R-1` Night | **61**, `Save 19` | Green (`52249972364`), Producer PASS | Count; merges after Peg and `feat/ask-met` |
 | `feat/nobody-house-won` (`534f62a7`) & `feat/camel-spit` (`751ee148`) | Paused WIP: `#93` `2L-7` conversion; `#91` Camel Spit (`65`) | —, **65** | `534f62a7` green (`52236691820`); `751ee148` red (`52240458417`) | Cold pickup (see [briefs.md](agents/briefs.md)) |
 | `feat/unity-world` (`3aed95f6`) | Full evening-1 shell (wall/Block help, device checks, 36 mistakes) | **55** | `rules` `52224604763` green | Merge `9103a643` in, then real Unity compile (never merge uncompiled) |
 
@@ -59,8 +61,8 @@ As of **2026-12-28, 15:08** on `next-playtest` (`9103a643`, `rules` `52244739557
 
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
-- **Working now (4 of 6):** Producer (counts, merges, reviews); Gameplay Programmer (`#99` `feat/peg-shop`); Level Designer (`#98` `feat/night-schedule`); Writer Designer (`#100` `feat/ask-met`).
-- **Paused until 2026-12-31, 19:00:** Game Designer, Art Director, Assistant Producer. Nobody is free.
+- **Working now:** Producer (counts, merges, reviews); Gameplay Programmer (`#99` slice 4, `feat/peg-bun`); Level Designer (`#98` `2R-2`, `feat/night-twins`). The Writer Designer is next (`#100` slice 4), once 1 GB of memory is free.
+- **Paused until 2026-12-31, 19:00:** Game Designer, Art Director, Assistant Producer.
 - **Paused (8 roles):** Lead Programmer, Item Programmer, Artist and Animator, UI/UX Designer, Game Director, QA Tester & Marketing paused; Sound Composer paused until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
 ## 5. What only the user can do
