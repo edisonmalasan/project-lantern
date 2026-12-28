@@ -421,7 +421,11 @@ namespace Lantern.Tests.Rules
             }
             Assert.IsNotNull(Knot(reed, now));
             if (why == "removed")
+            {
                 Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+                int slot = Enumerable.Range(0, Bag.Places).First(i => reed.Character.Bag[i].Kind == ItemKind.SecondKnot);
+                Assert.AreEqual(Refusal.None, reed.Guest.Wear(slot, reed.Body));
+            }
             var wall = new Spot(161, Ground);
             if (why == "wall") truth[wall] = new Block(BlockKind.Stone);
             Assert.IsNull(reed.Guest.KnotSwing(now + 0.2, reed.Body, new ThreadInput
@@ -505,6 +509,28 @@ namespace Lantern.Tests.Rules
             reed.Guest.Use(new Blow(1, ++lastUse, ItemKind.LongSting, ItemKind.LongSting,
                 reed.Body.X, reed.Body.Y, 0, 0, now, thread: end), reed.Body);
             Assert.IsEmpty(reed.Guest.Lines);
+        }
+
+        [Test]
+        public void SecondKnotNeedsSupportEvenOnTheLastTickOfRest()
+        {
+            Pc reed = WearingFinds(true, ItemKind.SecondKnot);
+            SavedCharacter who = With(new Stack(ItemKind.SecondKnot, 1));
+            Assert.IsTrue(who.Bag.Wear(10, ItemKind.SecondKnot, Accessory(0)));
+            Pc wick = Joined(2, 161.5f, who);
+            var (id, bat) = StuckBat();
+            Holds(reed, ThreadEnd.OnMob(id));
+            Holds(wick, ThreadEnd.OnMob(id));
+            RestBat(id, bat, 19);
+            truth[new Spot(163, Ground - 1)] = default;
+            RestBat(id, bat, 1);
+            Assert.AreEqual(MobAct.Flies, Mobs[id].Act);
+            Play(0.2);
+            foreach (Pc pc in pcs)
+            {
+                Assert.IsTrue(pc.Guest.Held.IsNothing);
+                Assert.IsNull(Knot(pc, now));
+            }
         }
     }
 }

@@ -490,6 +490,9 @@ namespace Lantern.Rules
                 (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.TooFewTickets)));
                 // Nobody pressed anything to pick a thing up: that it was gone, or had no room after all, is no news.
                 bool wasPickUp = moving.TryGetValue(number, out Moving asked) && asked.Loose != null;
+                // The Host's own player shares the bag, so there is no Character packet on that PC.
+                if (asked?.Worn != null)
+                    CheckKnot();
                 IsGathered(number);
                 HearAnswer(number, (Refusal)refusal);
                 HearDoorAnswer(number, (Refusal)refusal);

@@ -257,3 +257,15 @@ name = "Knot stays through a dash"
 file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
 old = "!input.Jump && !input.Dash && !input.Off"
 new = "!input.Jump && !input.Off"
+
+[[break]]
+name = "Knot returns when the Host takes it off and puts it back between steps"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "if (asked?.Worn != null)\n                    CheckKnot();"
+new = ""
+
+[[break]]
+name = "Knot survives when support disappears on the last tick"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "OpenedNaturally = !isLoose;"
+new = "OpenedNaturally = since >= Its.Rest - 1e-6;"
