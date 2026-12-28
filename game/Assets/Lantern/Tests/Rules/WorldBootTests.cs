@@ -403,9 +403,9 @@ namespace Lantern.Tests.Rules
             host.Tick(now);
         }
 
-        private static float MiddleOf(BootShadow? shadow) => (shadow.Value.Left + shadow.Value.Right) / 2;
+        private static float MiddleOfBoot(BootShadow? shadow) => (shadow.Value.Left + shadow.Value.Right) / 2;
 
-        private int Told(Pc pc) => pc.ToGuest.Sent.Count(message => message[0] == AboutBoots);
+        private int ToldOfBoots(Pc pc) => pc.ToGuest.Sent.Count(message => message[0] == AboutBoots);
 
         private void MoveKicker(Pc pc, float x)
         {
@@ -431,7 +431,7 @@ namespace Lantern.Tests.Rules
                 Fight(0.34);
                 BootShadow waits = host.BootsOf(me).Waiting.Value;
                 Assert.AreEqual((last.Use, Math.Min(kick, 8)), (waits.Use, waits.Count));
-                Assert.AreEqual(kick == 8 ? 159.1f : kick == 9 ? 166.9f : 161.9f, MiddleOf(waits), 1e-3);
+                Assert.AreEqual(kick == 8 ? 159.1f : kick == 9 ? 166.9f : 161.9f, MiddleOfBoot(waits), 1e-3);
                 Assert.AreEqual((Ground + 4f, (float)Ground), (waits.Top, waits.Landing));
                 foreach (Pc pc in pcs)
                     Assert.AreEqual(host.BootsOf(me), pc.Guest.BootsOf(me, now), $"player {pc.Player}");
@@ -446,7 +446,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((last.Use, 8), (fell.Single().Item1, fell.Single().Item2));
             Assert.IsTrue(host.BootsOf(me).AreNone);
             Assert.IsTrue(pcs.All(pc => pc.Guest.BootsOf(me, now - 0.7).AreNone), "and all have heard so");
-            Assert.AreEqual(9 + 2, Told(friend), "each kick, the start of the fall and its end");
+            Assert.AreEqual(9 + 2, ToldOfBoots(friend), "each kick, the start of the fall and its end");
         }
 
         [Test]
@@ -468,8 +468,8 @@ namespace Lantern.Tests.Rules
             all = host.BootsOf(9);
             Assert.AreEqual((third.Use, 1), (all.Waiting.Value.Use, all.Waiting.Value.Count));
             Assert.AreEqual((second.Use, 2), (all.Falling.Value.Use, all.Falling.Value.Count));
-            Assert.AreEqual(161.9f, MiddleOf(all.Falling), 1e-3);
-            Assert.AreEqual(171.9f, MiddleOf(all.Waiting), 1e-3);
+            Assert.AreEqual(161.9f, MiddleOfBoot(all.Falling), 1e-3);
+            Assert.AreEqual(171.9f, MiddleOfBoot(all.Waiting), 1e-3);
             Assert.AreEqual(all, wick.Guest.BootsOf(9, now));
             TickAt(leaves + 0.199);
             Assert.AreEqual(all, friend.Guest.BootsOf(9, now), "both at once");
