@@ -166,8 +166,17 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(from + 0.9, Nose.Y, 0.001);
                 Assert.AreEqual(HelperMood.Climbs, Nose.Mood);
                 Assert.AreEqual(new Spot(x, (int)Nose.Y), loose.At(id));
+                Fight(5);
             }
-            Fight(5);
+            else
+            {
+                // Allow a whole round trip. An empty bag alone can mean the Nose is still on its way back.
+                Fight(10, () =>
+                {
+                    Assert.AreNotEqual(HelperMood.Climbs, Nose.Mood);
+                    Assert.IsFalse(loose.IsCarried(id));
+                });
+            }
             Assert.AreEqual(steams, Nose.Steams);
             Assert.AreEqual(reaches ? 7 : 0, HostsBag(reed).CountOf(ItemKind.Brick));
             Assert.AreEqual(reaches, loose[id].IsNothing);
@@ -418,8 +427,11 @@ namespace Lantern.Tests.Rules
             Fill(reed);
             int id = loose.Add(new Stack(ItemKind.Brick, 7), OnGround(169));
             float from = Nose.X;
-            Fight(1);
-            Assert.AreEqual(from, Nose.X);
+            Fight(3, () =>
+            {
+                Assert.AreEqual(from, Nose.X);
+                Assert.IsFalse(loose.IsCarried(id));
+            });
             HostsBag(reed).Put(20, default);
             PlayUntil(() => loose.IsCarried(id), 2);
             PlayUntil(() => HostsBag(reed).CountOf(ItemKind.Brick) == 7, 2);
