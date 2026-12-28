@@ -49,14 +49,14 @@ As of **2026-12-28, 22:08** on `next-playtest` (`Messages 68`, `Save 19`; the ru
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
 | `next-playtest` | Merged last: Wick's tones in the Unity pictures; before that the Night's pairs, cross twins and stall, and Peg's bun Quest | **68**, `Save 19` | `rules` `52307353804` green | The merges below |
-| `merge/night-whole` | Nobody Home's won house and gifts (`#93` `2L-7`, `2L-8`) and the whole Night (`#98` `2R-6`), already joined with `next-playtest` | **69** | `rules` `52310410427` green; `nobody-house-won` 38 of 39 noticed, its test is mended (`52310448059`); `night-whole` 12 of 12 | The count `nobody-gifts` (`52309675359` running) |
+| `merge/night-whole` | Nobody Home's won house and gifts (`#93` `2L-7`, `2L-8`) and the whole Night (`#98` `2R-6`), already joined with `next-playtest` | **69** | `rules` `52310410427` green; `nobody-house-won` 39 of 39 noticed; `night-whole` 12 of 12 | The count `nobody-gifts` (`52309675359` running) |
 | `merge/accessory` | The same with the Accessory places (`3H.1`) joined | **70**, `Save 20` | `rules` `52312091049` running | The count `accessory-places` (`52304657903` running) |
 | `feat/boot-stall` (`e740d00f`) | The Other Boot, `2S-1` to `2S-5` in one branch | next | Green (`52306172853`), PASS | Its four counts (`boot-shadow` `52307381462` running, then `boot-fall`, `boot-twin`, `boot-stall`) |
 | `feat/cold-nose-mend` (`8f70d7eb`) → `feat/long-sting-2` (`388d8e86`) | `#91` Cold Nose, both halves; Long Sting, the first Line. By the Item Programmer and helpers. The second was made from the first before its mend | next numbers | Green (`52309002539`, `52310020615`), PASS | The counts `cold-nose`, `cold-nose-fetch`, `long-sting` |
 | `feat/camel-spit` (`e2356d0d`) | `#91` Camel Spit, by the Item Programmer | **66** or later | Green (`52278352150`), Producer PASS | Its count (47 mistakes) |
 | `feat/postman-carry` (`6d84d873`) | `#96` slice 3, a letter is carried to its door, by the Writer Designer. On top of `feat/boot-stall` | next number | Green (`52311064981`), Producer PASS | Its count (72 mistakes); slice 4 goes on in the same branch |
-| `feat/peg-door` (`6e1b3dac`) | `#99` slice 5, the door in Peg's room, by the Level Designer | — | Green (`52307114739`), PASS | Its count (19 mistakes) |
-| `feat/going-home-2` | `#101` going home, slices 1 to 5b and 4. Request 205, answer 155, `MovedWhy` 3 | next number | Green (`52307971587`); review: one mend, what ends the hold | The mend, its count |
+| `feat/peg-door` (`6e1b3dac`) | `#99` slice 5, the door in Peg's room, by the Level Designer | — | Green (`52307114739`), PASS | Its count (19 mistakes, `52313503526` running) |
+| `feat/going-home-2` (`ba33ae4a`) | `#101` going home, slices 1 to 5b and 4. Request 205, answer 155, `MovedWhy` 3 | next number | Green (`52311978590`), PASS | Its count |
 | `feat/unity-world` (`d1bc101b`) | Full evening-1 shell, up to date with `45eccc78` | 66 | `rules` `52282850977` green | A real Unity compile (never merge uncompiled) |
 
 ## 4. Working now, and next when a place is free
@@ -64,7 +64,7 @@ As of **2026-12-28, 22:08** on `next-playtest` (`Messages 68`, `Save 19`; the ru
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
 - **Working now:** see [roster.md](agents/roster.md).
-- **In work, not in the table yet:** `#96` slice 4 (`feat/postman-carry`), `#95` slice 4 with `#99` slice 6 (`feat/paint-tools`), `#75` slice 3 (`feat/falling-news`).
+- **In work, not in the table yet:** `#96` slice 4 (`feat/postman-carry`), `#95` slice 4 with `#99` slice 6 (`feat/paint-tools`), `#75` slice 3 (`feat/falling-news`), `#101` slice 7, your own bed (`feat/own-bed`).
 - **Paused until 2026-12-31, 19:00:** Assistant Producer.
 - **Paused:** Lead Programmer, Gameplay Programmer, Item Programmer, Artist, Art Director, Game Director, Game Designer, UI/UX Designer, QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
