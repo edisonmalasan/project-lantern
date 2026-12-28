@@ -81,7 +81,7 @@ namespace Lantern.Rules
             return true;
         }
 
-        /// <summary>The push of that hit, if there is one. Ask it after TryHang: one that hangs is not pushed.</summary>
+        /// <summary>The push of that hit; null if nothing moves it, and then a later one may at once. Ask it after TryHang: one that hangs is not pushed.</summary>
         public MobPush? Push(World world, WorldObjects objects, int mob, MobState it, float dirX, float dirY, double now)
         {
             Jelly jelly = all[mob];
@@ -91,8 +91,9 @@ namespace Lantern.Rules
                 || Math.Abs(dirY) > Math.Abs(dirX) * Math.Tan(Steepest * Math.PI / 180))
                 return null;
             var push = new MobPush(it.X, FarthestX(world, objects, it, dirX > 0), dirX > 0, now);
-            if (push.Moves)
-                Pushed(mob, now);
+            if (!push.Moves)
+                return null;
+            Pushed(mob, now);
             return push;
         }
 

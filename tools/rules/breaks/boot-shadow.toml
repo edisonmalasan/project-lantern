@@ -142,22 +142,33 @@ new = '''
 name = "the Boot does not hear of Stay There's push"
 file = "game/Assets/Lantern/Rules/WallJelly.cs"
 old = '''
-            if (push.Moves)
-                Pushed(mob, now);
-'''
+            Pushed(mob, now);
+            return push;'''
 new = '''
-'''
+            return push;'''
 
 [[break]]
 name = "a push that moves nothing sets the clock"
 file = "game/Assets/Lantern/Rules/WallJelly.cs"
 old = '''
-            if (push.Moves)
-                Pushed(mob, now);
-'''
+            if (!push.Moves)
+                return null;
+            Pushed(mob, now);'''
 new = '''
             Pushed(mob, now);
-'''
+            if (!push.Moves)
+                return null;'''
+
+[[break]]
+name = "a push of Stay There that moves nothing is told"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = '''
+            if (!push.Moves)
+                return null;
+            Pushed(mob, now);'''
+new = '''
+            if (push.Moves)
+                Pushed(mob, now);'''
 
 [[break]]
 name = "the Boot's push that moves nothing sets the clock"
