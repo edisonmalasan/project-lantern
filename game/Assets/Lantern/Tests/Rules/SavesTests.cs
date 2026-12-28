@@ -268,6 +268,56 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(((Spot?)AChest, (Spot?)null), (after.Named.Of(who), after.Beds.Of(who)));
         }
 
+        // Written by version 22, by GitHub run 52402378071, before a Small World's Plan was saved. Never make it again.
+        private const string BeforeSmallPlans = "TE5UTgEWBQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCAtPbGQgSGFyYm91ck0OAAAAAAAAKAAjAGQAAAACKAAjAAAAAABiYhgFoyEwGgKjITAaAqMhMBoCIy0EGEeah0f9OxoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKAjYAQAABHXrNnfQAAAAIoACMAAQAAAGKAABZGHAAizcCAQ5pxVB4SAqPhgz0EIKEzmn6whw7joMk/sHgapUdDYDQERkNgNARGQ2A0BEZDYDQERkNgNASGfQgwDXsfjnpwNARGQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQERkNgNAQAG8EhAADseWYuZwAAAAIoACMAAAABAGKgMWAcBaMhMBoCgzYEaJz9R40fDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREACMjiEAAAaK/cF4AAAAAigAIwABAAEAYoACRhwAKs2AQ5oRKs+KS35UfDQERkNg8IYANP+OUqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyFAKAQ4CCkYlR8NgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAAbOBDAACyk7fUAAAAAAEAAAAAAAAAUAAAAE8BBAAMBQEBAAgAAABDAQAAMSOZzwwHAQEFHgABAAAAeWaefCV03kCUS+B/wfkK5wgAAABDAQAAMSOZzwgJAQEAFAsBAQGfAAIAAADMJLB2Ak0AAAAAAAAAAwAAACgAAAAUAAAAFQAAABYAAAAUAAAAFQAAABYAAAAUAAAAFQAAABYAAAAUAAAAFQAAABYAAAAUAAAAFQAAABYAAAAUAAAAFQAAABYAAAAUAAAAFQAAABYAAAAUAAAAFQAAABYAAAAUAAAAFQAAABYAAAAUAAAAFQAAABYAAAAUAAAAFQAAABYAAAAUAAAAFQAAABYAAAAUAAAAFQAAABYAAAAUAAAAKAAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAFAAAAFQAAABQAAAATAAAACAAAAAoAAAAYAAAAFQAAAAAAAAABAAAAAgAAABIAAAAHAAAACQAAAAAAAAAAAAAAAAAAAAAAAAACAAAAFgAAAAMAAAAMAAAABwAAAAEAAAAAAAAAAAADAAAAAwAAAAgAAAAGAAAAAAAAAAABAAAAAAEAAAAMAAAABAAAAAkAAAADAAAAAAEAAAADDwAAABUAAAAGAAAABQAAAAEAAAAhAAAABAAAABAADgAAAEYBAAAAAAAAAAAoxANMCgAAAEwBAAAAAH4hqhQKAAAAVwEAAAAAxWj+gAAAAAAAAAAAAAAACAAAAFYBAAB48ApkAAAAAAcAAABSAQDURTrXAQAAAAAAAAAACgAAAEgBAAAAAGIBAgYMAAAAAAAAAAAAAAAAAAAACQAAAFEBAAAAzVI43AoAAABQAQAAAAAqwbHoTgAAAE4BAP///////////////////////////////wAAAAD/////////////////////AAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAAAAA6FHYByIAAABDAQEAAAABAAAAAAAAAAAAAAAAAAAABQAAAAEAAADd2oKPIgAAAFoBAQAAAHlmnnwldN5AlEvgf8H5CucLAAAAAQAAAERm5O0NTBDQ";
+
+        // The World in BeforeSmallPlans: every part up to the beds has something in it that a wrong step would move.
+        private static SavedWorld OfVersion22()
+        {
+            SavedWorld world = WithNamed(AChest);
+            Spot bed = new Spot(11, 1);
+            world.Objects.Put(new WorldObject(new Thing(ItemKind.HouseBed), bed));
+            world.Beds.Unpack(Closed(new byte[] { (byte)'Z', 1 }.Concat(BitConverter.GetBytes(1)).Concat(Other.ToByteArray())
+                .Concat(BitConverter.GetBytes(bed.X)).Concat(BitConverter.GetBytes(bed.Y)).ToArray()));
+            var plan = new WorldPlan
+            {
+                Seed = 77, Attempt = 3, Surface = Enumerable.Range(0, 40).Select(x => 20 + x % 3).ToArray(),
+                LayerBorder = Enumerable.Repeat(10, 40).ToArray(), Start = new Spot(5, 21), Belfry = new Area(20, 19, 8, 10),
+                BelfryFloor = new Spot(24, 21), GrumpyBoxChest = AChest, LowNoteChest = new Spot(33, 4)
+            };
+            plan.Reserved.Add(new Area(2, 18, 7, 9));
+            plan.Ways.Add(new Way(new Area(12, 4, 9, 3), false));
+            plan.Finds.Add(new Find(FindKind.Tree, new Spot(15, 21), 6));
+            var lake = new Chamber(new Area(22, 3, 12, 7), 1, false, false);
+            typeof(Chamber).GetProperty(nameof(Chamber.Kind)).SetValue(lake, ChamberKind.DryLake);
+            plan.Chambers.Add(lake);
+            plan.Chambers.Add(new Chamber(new Area(3, 3, 8, 6), 0, false, true));
+            typeof(SavedWorld).GetProperty(nameof(SavedWorld.Plan)).SetValue(world, plan);
+            return world;
+        }
+
+        [Test]
+        public void AFileFromBeforeSmallPlansOpensUnchangedAndIsWrittenAsItWas()
+        {
+            byte[] file = Convert.FromBase64String(BeforeSmallPlans);
+            Assert.AreEqual(22, file[5]);
+            string name = Id.ToString("N") + ".world";
+            var disk = new PretendDisk(new Dictionary<string, byte[]> { [name] = file });
+            var saves = new Saves(disk);
+            SavedWorld opened = saves.OpenWorld(Id).It, expected = OfVersion22();
+
+            AssertSame(expected.World, opened.World);
+            Assert.AreEqual(((Spot?)AChest, (Spot?)new Spot(11, 1)), (opened.Named.Of(new Guid(1, 0, 0, new byte[8])), opened.Beds.Of(Other)));
+            Assert.IsNull(opened.Plan.Small);
+            CollectionAssert.AreEqual(new[] { ChamberKind.DryLake, ChamberKind.None }, opened.Plan.Chambers.Select(chamber => chamber.Kind));
+            CollectionAssert.AreEqual(expected.Plan.Surface, opened.Plan.Surface);
+
+            // All but the head and the check number: no byte of an older World moves.
+            saves.Save(opened, Evening);
+            Assert.AreEqual(23, disk.Files[name][5]);
+            Assert.AreEqual(file.Skip(NameAt).SkipLast(4).ToArray(), disk.Files[name].Skip(NameAt).SkipLast(4).ToArray());
+        }
+
         [Test]
         public void ANameWithoutAChestOfTheWorldIsDamage()
         {
