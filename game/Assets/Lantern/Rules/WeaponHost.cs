@@ -81,6 +81,8 @@ namespace Lantern.Rules
             public bool HasLetGo;
             public ThreadEnd SpitOn;
             // Which piece of it has hit whom.
+            // A rolling head and its swing share hits and Light. Only a swing prevents taking a shape.
+            public HashSet<int> Rolled;
             public readonly HashSet<(int Piece, int Enemy)> Struck = new HashSet<(int, int)>();
             // The stuck flames it has asked to leap.
             public readonly HashSet<(Spot, CellSide)> Flames = new HashSet<(Spot, CellSide)>();
@@ -251,6 +253,8 @@ namespace Lantern.Rules
             AttackPiece attack = scatter ? weapon.Piece(0, made.Blow.Strength) : weapon.Piece(piece, made.Blow.Strength);
             bool shot = attack.Kind == AttackKind.Flies && !(big && made.Blow.Weapon == ItemKind.CamelSpit);
             bool follows = attack.Kind == AttackKind.Follows;
+            if (made.Rolled?.Contains(enemy) == true)
+                return new HitAnswer(HitRefusal.AlreadyHit);
             if (made.Struck.Contains((piece, enemy)) || follows && made.Struck.Any(one => one.Piece == piece)
                 || shot && !big && (made.Struck.Any(one => one.Piece == piece) || made.Stuck))
                 return new HitAnswer(HitRefusal.AlreadyHit);
@@ -268,6 +272,8 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.NothingThere);
 
             int light = NoEnemyIn(made.Struck) && !big ? 1 : 0;
+            if (made.Rolled != null)
+                light = 0;
             made.Struck.Add((piece, enemy));
             // The baton of any Flock weapon points all your Helpers at a Mob.
             if (weapon.Style == HandStyle.Baton)
@@ -281,6 +287,19 @@ namespace Lantern.Rules
             int damage = Doors.Raised(enemy, own, now);
             bool opens = hasDoor && made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
             return new HitAnswer(HitRefusal.None, damage, light, opens);
+        }
+
+        internal HitAnswer RoundHit(Blow blow, int enemy, double now)
+        {
+            Made made = Find(blow.Player, blow.Use);
+            if (made == null || made.Stopped || made.Struck.Contains((0, enemy)))
+                return new HitAnswer(HitRefusal.AlreadyHit);
+            bool first = made.Rolled == null && NoEnemyIn(made.Struck);
+            made.Rolled ??= new HashSet<int>();
+            if (!made.Rolled.Add(enemy))
+                return new HitAnswer(HitRefusal.AlreadyHit);
+            int damage = Weapon.PondOnAStick.Of(blow.Strength).Damage;
+            return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, damage, now), first ? 1 : 0);
         }
 
         // The first enemy that a use hits gives its Light. A lost thing that it shoved before is none.

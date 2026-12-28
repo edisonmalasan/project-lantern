@@ -418,6 +418,7 @@ namespace Lantern.Rules
             RemoveBonesOf(player);
             RemoveLinesOf(player);
             RemoveRollersOf(player);
+            ReturnHead(player);
             RemoveConker(player);
             if (guest.Who == null)
                 return;
@@ -517,6 +518,7 @@ namespace Lantern.Rules
             StepLeaps();
             StepBalls();
             StepRollers();
+            StepPonds();
             StepConkers();
             StepIce();
             StepFires();

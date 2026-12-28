@@ -173,7 +173,8 @@ namespace Lantern.Rules
         Line = 156,
         LineMarks = 157,
         LooseFall = 158,
-        LitDrops = 159
+        LitDrops = 159,
+        PondRoll = 160
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>

@@ -14,6 +14,12 @@ namespace Lantern.Rules
         // The first hit after a quiet moment goes at once. Those of the next moment, in seconds, go together.
         private const double HitsEvery = 0.1;
 
+        private readonly Dictionary<int, (int Use, Body Body, bool Right, double At)> pondHeads =
+            new Dictionary<int, (int, Body, bool, double)>();
+
+        /// <summary>Rolling Pond heads by player, with the Host time of the last position.</summary>
+        public IReadOnlyDictionary<int, (int Use, Body Body, bool Right, double At)> PondHeads => pondHeads;
+
         private bool dropHand;
         private int dropChange;
 
@@ -250,6 +256,21 @@ namespace Lantern.Rules
         {
             switch (kind)
             {
+                case MessageKind.PondRoll:
+                {
+                    var head = Messages.ReadAll(reader, r =>
+                    {
+                        int owner = r.ReadInt32();
+                        bool present = PackedRecord.ReadYesOrNo(r);
+                        return (owner, present, state: present ? (r.ReadInt32(), Messages.ReadBody(r),
+                            PackedRecord.ReadYesOrNo(r), Messages.ReadTime(r)) : default);
+                    });
+                    if (head.present)
+                        pondHeads[head.owner] = head.state;
+                    else
+                        pondHeads.Remove(head.owner);
+                    return true;
+                }
                 case MessageKind.LitDrops:
                 {
                     (int request, byte count) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, TenDrops.Extra)));
