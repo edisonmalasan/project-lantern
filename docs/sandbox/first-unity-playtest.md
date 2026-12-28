@@ -1,41 +1,92 @@
-# First evening in the World (one printed page)
+# First evening in the World
 
-**Never run in Unity yet — this page is for two players holding it on the first night once the build starts.** You need **two PCs on one home network** (or two copies on one PC). *Home network only — Steam invitations do not open this World yet.*
+**Never run in Unity yet — this guide is for two players holding it on the first night once the build starts.** You need **two PCs on one home network** (or two copies on one PC). Steam invitations do not open this World yet.
 
-**Start.** PC 1 presses **`Play your World`** (you wake beside a `Lamp` on grass). Give that PC's home IP address to your friend. PC 2 types it into **`Host address`** (`127.0.0.1` on one PC) and presses **`Join a friend`**.
-*Your bar (`1`–`8` or wheel | D-pad Left/Right):* **`1`** auto-picks pick, axe, or hammer; **`2`** is `Stray Hand`; **`3`** holds two `Lamp`s; **`4`–`8`** fill from pickups (`Q` | tap `LB` swaps `Stray Hand`). Pause: **`Escape` | `Start`**; Fullscreen: **`Alt + Enter`**.
+**Before you start.** On Windows, open Command Prompt, type `ipconfig`, and read the IPv4 Address line under your Wi-Fi or Ethernet adapter. Your friend types that address into **`Host address`** (or `127.0.0.1` if both copies run on one PC).
 
-### 1. Run, jump, dash, and your friend's Tether
-- Run (**`A`/`D` or arrows | Left stick**), hop/jump (**`Space` | `A`**), dash (**`Shift` or `K` | `RB` or `B`**). Try digging the first `Lamp` (**`Left mouse` or `H` | `RT`**) — see *"The first lamp always stays."*
-- Aim (**Mouse | Right stick**) at your friend and tap **`Right mouse` or `L` | `LT`** to pull, or hold to swing (jump/dash breaks it; hold **`F` | `Y`** while tied to give Light).
-- *See:* Crisp stops, smooth friend movement, no Bell music. *Feel?* Did moving and pulling feel responsive?
-- *Write down if this happens:* ______________________________________________________
+### Buttons (the only time you need this list)
 
-### 2. Steps, low roof, Platforms, and pulling a friend up
-- Walk up/down grass steps without jumping, then under the low rock ceiling (your fire ducks). Climb the three `Platform`s (**`Space` | `A`**), hold **Down** (**`S`/Down | Left stick down**) to drop through one at a time, and jump out of the pit.
-- From the top `Platform`, jump left onto the lit ledge above the rock. Leave your friend on the lowest `Platform` below, then **tap Tether** (**`Right mouse` or `L` | `LT`**) from the ledge to pull them up; try the overhead `Hook`.
-- *See:* Neither can jump to the ledge from below, yet a friend pulls you up. *Feel?* Were drops and pulls smooth?
-- *Write down if this happens:* ______________________________________________________
+| What | Keyboard and mouse | Controller |
+|---|---|---|
+| Walk | A, D, or Left and Right arrows | Left stick |
+| Jump | Space | A |
+| Drop down through a Platform | Hold S or Down arrow | Hold Left stick down |
+| Dash | Left Shift or K | RB or B |
+| Aim | Mouse | Right stick |
+| Use (dig, cut, place, pick back up) | Left mouse or H | RT |
+| Tether (swing, or pull a friend) | Right mouse or L | LT |
+| Give Light (while holding a friend) | F | Y |
+| Choose a bar slot | 1 to 8, or Mouse wheel | D-pad Left or Right |
+| Swap to or from Stray Hand | Q | Tap LB |
+| Pause menu | Escape | Start |
+| Fullscreen window | Alt + Enter | — |
+
+### 1. Start, walk, and pull each other
+1. First player: press **`Play your World`** to wake beside a lit Lamp.
+2. Second player: type the IP address in **`Host address`** and press **`Join a friend`**.
+3. Walk left and right on the flat grass.
+4. Try short hops, full jumps, and dashes.
+5. Switch through slots 1 to 3 (tools, Stray Hand, two Lamps).
+6. Aim at your friend and tap Tether to pull them.
+7. Hold Tether on your friend to swing, or hold Give Light to pass Light.
+8. Have the pulled friend jump or dash to break free.
+
+- *Look for:* Crisp stops, no Bell music, and both players moving smoothly.
+- *How did it feel?* Did moving, jumping, and pulling your friend feel quick and responsive?
+- *Write down if this happens:* _______________________________________________________________________
+
+### 2. Steps, low stone roof, Platforms, and the high ledge
+1. Walk up and down the grass steps without jumping.
+2. Walk under the low stone overhang and watch your fire duck.
+3. Jump up the three Platforms.
+4. Hold Down to drop back through the Platforms one floor at a time.
+5. Jump left from the top Platform onto the lit ledge above the rock.
+6. Have your friend wait on the lowest Platform right below that ledge.
+7. Aim down at your friend and tap Tether to pull them up beside you.
+8. Try swinging from the Hook above the ledge too.
+
+- *Look for:* Steps climb smoothly, fire clears the rock, and nobody jumps up from below.
+- *How did it feel?* Did dropping through Platforms and pulling your friend up feel smooth?
+- *Write down if this happens:* _______________________________________________________________________
 
 ### 3. Three tall trees and the wide chasm
-- Hold **Tether** (**`Right mouse` or `L` | `LT`**) to swing across the three tree `Hook`s, then across the wide chasm ahead. Fall to the bottom once, climb the three left-wall `Platform`s back up, and try digging the `Old wall` (refuses).
-- *See:* The ring highlights ahead without flickering; you cannot cross without swinging. *Feel?* Did swings flow and keep speed?
-- *Write down if this happens:* ______________________________________________________
+1. Aim overhead and hold Tether to swing from tree Hook to tree Hook.
+2. Keep swinging across the wide chasm ahead using the two Hooks above it.
+3. Drop to the bottom once and climb the three left-wall Platforms out.
 
-### 4. Soft ground, hard stone, a tree, and digging back out
-- Aim Tether at `Silt` and `Rubble`: it slips off (*"Too loose. Your thread slips off."*). Hold Use (**`Left mouse`/`H` | `RT`**) with **`1`** to dig them fast, undercut `Rubble` so it trickles and falls (try catching one by placing a block under it), then hit dark `Hard stone` and `Cold iron ore` (*"Too hard. This needs a pick with power 3."*).
-- Chop the lone tree (**`1`**), climb the hill, dig down to warm flecks of `Brass ore`, take drops, select `Meadow soil` or `Timber` (**`4`–`8`**), and hold Use to stack Blocks back out — then dig your Blocks down again.
-- *See:* `Rubble` falls, pickups appear bottom-right, both see swings. *Feel?* Did digging feel instant and faster on soft earth?
-- *Write down if this happens:* ______________________________________________________
+- *Look for:* A ring highlights the Hook ahead cleanly, and you can climb out.
+- *How did it feel?* Did chaining swings across the trees and chasm keep your speed naturally?
+- *Write down if this happens:* _______________________________________________________________________
+
+### 4. Digging, loose ground, and building back out
+1. Aim Tether at pale Silt and Rubble to see your thread slip off.
+2. Choose slot 1 and hold Use to dig Silt and Rubble.
+3. Chop down the lone tree with slot 1.
+4. Climb the grassy hill and dig down to flecks of Brass ore.
+5. Pick up the drops and choose Meadow soil or Timber in your bar.
+6. Hold Use below you to stack Blocks and climb back out.
+
+- *Look for:* Soft earth breaks fast, loose Rubble falls, and pickups land in your bar.
+- *How did it feel?* Did digging feel instant, with soft ground clearly faster than stone?
+- *Write down if this happens:* _______________________________________________________________________
 
 ### 5. Dark cave, houses, deep room, and swinging home
-- Drop down the `Platform` shaft into the dark cave, see darkness past your glow, place a `Lamp` (`3`) near the mouth (far side stays dark), press **`1`** + Use to pick it up, and put it in the middle to light the cave, `Hook`, and `Brass ore`.
-- Climb out, fill the missing Block in the second timber house's roof, cross the patio, then drop down the far right `Platform` shaft past its `Lamp` and follow the warm light into the deep room below (`Lamp`, `Hook`, `Brass ore`, `Cold iron ore`), climbing `Platform`s back up.
-- From the patio, swing west along all sky `Hook`s home. Walk far apart to test sound fade, have the guest **`Leave`** and rejoin, then finish with **`Leave`** and **`Save and leave`** and reopen **`Play your World`**.
-- *See:* No daylight leaks into the cave, warm light draws you down, sky hooks reach home, edits save. *Feel?* Did the dark cave and lower room pull you forward, and did swinging home feel fun?
-- *Write down if this happens:* ______________________________________________________
+1. Drop down the Platform shaft into the dark cave.
+2. Choose slot 3 and Use to set a Lamp in the middle.
+3. Swing from the cave Hook and dig the Brass ore.
+4. Take your Lamp back with slot 1, then climb back out.
+5. Walk past the first timber house and fill the second roof gap.
+6. Cross the patio and climb down the far right shaft.
+7. Follow the warm glow down into the deep room below.
+8. Mine its Brass ore, then climb the Platforms back to the grass.
+9. From the patio, swing west along all the high sky Hooks home.
+10. Finish with **`Leave`** and **`Save and leave`**, then reopen **`Play your World`**.
 
-**Not in tonight's build yet (do not hunt for these):** Steam invites for Worlds, full Bag screen, crafting, opening chests/doors or sleeping in beds, naming characters or worlds, random Worlds, enemies, bosses, `Stray Hand` combat, townsfolk, day/night, falling hurt or Ghost revives, active cellar traps (quiet placeholders tonight), music, and painted Meadow art.
+- *Look for:* Warm light pulls you below the cellar, sky Hooks reach home, and edits save.
+- *How did it feel?* Did the cave and lower room invite exploring, and was swinging home fun?
+- *Write down if this happens:* _______________________________________________________________________
+
+**Not in tonight's build yet (do not hunt for these):** Steam invitations for Worlds, the full Bag screen, crafting, opening chests or doors, sleeping in beds, naming characters or worlds, random Worlds, enemies, bosses, Stray Hand combat, townsfolk, day and night, falling hurt, Ghost revives, active cellar traps, music, and painted Meadow art.
 
 ---
 
