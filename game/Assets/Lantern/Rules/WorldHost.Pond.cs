@@ -78,6 +78,8 @@ namespace Lantern.Rules
             public Body Body;
             // The middle of the head where it left the stick.
             public float From;
+            // Measure the whole rise, even when a single step is shorter than Body.Touch.
+            public float Lowest;
             public double TellAt;
             // Whose gate stopped it. That counts for the whole roll, also once it is past the gate.
             public readonly HashSet<int> Blocked = new HashSet<int>();
@@ -98,7 +100,7 @@ namespace Lantern.Rules
             // It is wider than the player, who may have a wall at their back or stand on a slope.
             var under = new Body(player.X, player.Y - player.Height / 2 + 0.5f, player.Width, 1);
             if (mover.Widened(under, 1) is Body body)
-                heads.Add(blow.Player, new RollingHead { Blow = blow, Body = body, From = body.X });
+                heads.Add(blow.Player, new RollingHead { Blow = blow, Body = body, From = body.X, Lowest = body.Y });
         }
 
         private void StepPonds()
@@ -136,7 +138,7 @@ namespace Lantern.Rules
             {
                 float across = Math.Clamp(to - head.Body.X, -0.25f, 0.25f);
                 Body next = mover.Across(head.Body, across, true, false, out bool wall);
-                if (wall || next.Y > head.Body.Y + Body.Touch)
+                if (wall || next.Y > head.Lowest + Body.Touch)
                     return false;
                 if (!mover.StandsOn(next, Body.Touch, false))
                 {
@@ -144,6 +146,7 @@ namespace Lantern.Rules
                     if (!mover.StandsOn(next, Body.Touch, false))
                         return false;
                 }
+                head.Lowest = Math.Min(head.Lowest, next.Y);
                 head.Body = next;
                 foreach ((HitTarget target, int enemy, Body body) in targets)
                     if (target.On == HitOn.Mob && body.Overlaps(next.X - 0.5f, next.Y - 0.5f, next.X + 0.5f, next.Y + 0.5f)

@@ -189,7 +189,7 @@ new = "if (wall)\n                    next = new Body(head.Body.X + across, head
 [[break]]
 name = "the head rolls up a slope"
 file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
-old = " || next.Y > head.Body.Y + Body.Touch"
+old = " || next.Y > head.Lowest + Body.Touch"
 new = ""
 
 [[break]]
@@ -202,4 +202,16 @@ new = ""
 name = "the head rolls out of landed rubble"
 file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
 old = "            if (!mover.IsFree(head.Body))\n                return false;\n"
+new = ""
+
+[[break]]
+name = "a short tick gives the head a fresh allowance to climb"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "next.Y > head.Lowest + Body.Touch"
+new = "next.Y > head.Body.Y + Body.Touch"
+
+[[break]]
+name = "the head can climb back up to where it started"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "head.Lowest = Math.Min(head.Lowest, next.Y);"
 new = ""

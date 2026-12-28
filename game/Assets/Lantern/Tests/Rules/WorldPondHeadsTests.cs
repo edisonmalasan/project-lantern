@@ -394,6 +394,21 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(0, Lost(mob));
         }
 
+        [Test]
+        public void PondHeadsRoundCannotClimbBackUpAfterAStepDown()
+        {
+            Pc reed = WithHead(PondHead.Round);
+            for (int x = 161; x < 164; x++)
+                Hole(1, x);
+            truth[new Spot(164, Ground - 1)] = new Block(BlockKind.Stone, BlockShape.RisesRight);
+            SwingPond(reed, RoundHead);
+            double start = now + Weapon.PondOnAStick.Hit;
+            host.Tick(now = start + 0.3);
+            Assert.AreEqual(Ground - 0.5f, reed.Guest.PondHeads[1].Body.Y, 0.002f);
+            host.Tick(now = start + 0.55);
+            Assert.IsEmpty(reed.Guest.PondHeads);
+        }
+
         [TestCase("rise", 0.3)]
         [TestCase("rise", 0.002)]
         [TestCase("wall", 0.3)]
