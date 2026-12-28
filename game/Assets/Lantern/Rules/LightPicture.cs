@@ -15,6 +15,9 @@ namespace Lantern.Rules
         public readonly bool Fused;
         public float Reach => LightSource.Spirit(default, Light, MostLight, Fused).Reach;
 
+        /// <summary>Round Eyes measures from centre to centre, after the Spare Fuse.</summary>
+        public bool InOutlineRange(Body mob) => Body.IsWithin(Reach * 4 / 3, mob.X, mob.Y);
+
         public ShiningPlayer(int id, Body body, int light, int mostLight, bool fused = false)
         {
             Id = id;

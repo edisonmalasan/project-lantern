@@ -89,3 +89,33 @@ name = "keep the last instant of the Fuse"
 file = "game/Assets/Lantern/Rules/WornFinds.cs"
 old = "now < state.Until"
 new = "now <= state.Until"
+
+[[break]]
+name = "give the outline to a bystander"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "!character.Bag.IsWearing(ItemKind.RoundEyes) || "
+new = ""
+
+[[break]]
+name = "round the outline up"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = "Reach * 4 / 3, mob.X"
+new = "(float)Math.Ceiling(Reach * 4 / 3), mob.X"
+
+[[break]]
+name = "withhold the outline at exactly half darkness"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "light.Width + x] >= 128"
+new = "light.Width + x] > 128"
+
+[[break]]
+name = "draw through the wall"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "CellCast.First(World, owner.X, owner.Y, it.X, it.Y, 0, false, Ground, Objects) == null"
+new = "true"
+
+[[break]]
+name = "outline the margin outside the picture"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "!view.Shows(it.X, it.Y) || "
+new = ""

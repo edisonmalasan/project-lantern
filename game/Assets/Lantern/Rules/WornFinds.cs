@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 
@@ -69,6 +70,19 @@ namespace Lantern.Rules
                 return null;
             bool fused = feet.TryGetValue(player, out var state) && now < state.Until;
             return new ShiningPlayer(player, body, life.Light, Vitals.MostLight, fused);
+        }
+
+        /// <summary>Only this player's picture. Call after LightPicture.Update, with the same view.</summary>
+        public bool Outlines(int mob, Body owner, Picture view, LightPicture light, double now)
+        {
+            if (!character.Bag.IsWearing(ItemKind.RoundEyes) || !(Shining(Player, owner, now) is ShiningPlayer spirit)
+                || !mobs.TryGetValue(mob, out MobState it) || it.Act is MobAct.Hidden or MobAct.Flag or MobAct.Thing
+                || SiltDiver.IsBuried(World, it) || !view.Shows(it.X, it.Y) || !spirit.InOutlineRange(it.Room))
+                return false;
+            int x = (int)Math.Floor(it.X) - light.Corner.X, y = (int)Math.Floor(it.Y) - light.Corner.Y;
+            return x >= 0 && y >= 0 && x < light.Width && y < light.Height
+                && light.Darkness[y * light.Width + x] >= 128
+                && CellCast.First(World, owner.X, owner.Y, it.X, it.Y, 0, false, Ground, Objects) == null;
         }
 
         private void HearFeet(BinaryReader reader)
