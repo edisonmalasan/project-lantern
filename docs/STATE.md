@@ -30,7 +30,7 @@ What it means day to day:
 
 ## Where we are
 
-As of **2026-12-28, 22:15** on `next-playtest` (`Messages 68`, `Save 19`; the rules run on each merge). **Merged since 18:25:** the Night of Lost Things up to its stall (`#98` 2R-1 to 2R-5), Peg up to the bun Quest (`#99` slices 1 to 4), the House furniture and its icons, Wick's new tones in the Unity pictures, the ticket and screens for going home (`#101`).
+As of **2026-12-28, 22:08** on `next-playtest` (`Messages 68`, `Save 19`; the rules run on each merge). **Merged since 18:25:** the Night of Lost Things up to its stall (`#98` 2R-1 to 2R-5), Peg up to the bun Quest (`#99` slices 1 to 4), the House furniture and its icons, Wick's new tones in the Unity pictures, the ticket and screens for going home (`#101`).
 
 **`feat/unity-world` (`3aed95f6`, `Messages 55`) adds wall/Block help, device checks and 36 shell mistakes** (`rules` `52224604763` green; **still never compiled in Unity**; needs merge-in of `9103a643`). See [unity-side.md](sandbox/unity-side.md) & [tickets.md](agents/tickets.md).
 
