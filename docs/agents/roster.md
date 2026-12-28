@@ -12,17 +12,17 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 16:00, Asia/Manila)
 
-Only the Producer works right now. The Level Designer and the Writer Designer wait for 1 GB of free memory. The others are paused.
+Two roles work right now: Producer and Writer Designer. The Level Designer waits for 1 GB of free memory. The others are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`ask-sources` `52253968022`, `peg-shop` `52263547457`, `thigh-bone` `52262235418`; next `ask-met`), merges, reviews | Counts finishing |
+| **Producer** | Working | Counts (`ask-met` `52264217817`, `peg-shop` `52263547457`, `thigh-bone` `52262235418`; next `night-schedule`, `peg-bun`), merges, reviews | Counts finishing |
 | **Gameplay Programmer** | Paused | `#99` slice 4, first half pushed (`feat/peg-bun` `5f882488`, nothing uncommitted). Left of slice 4: Crumb gives the bun, its 300 seconds, handing it over, the reward | Resume or cold pickup |
 | **Level Designer** | Next to start | `2R-2` done (`feat/night-twins`). Next: `#99` slice 4, second half, on top of `feat/peg-bun` | 1 GB of free memory |
 | **Game Designer** | Paused until 2026-12-31, 19:00 | `#100` slice 2 (`feat/ask-met` `81926566`), carried on by the Writer Designer | Producer review & count |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Paused until 2026-12-31, 19:00 | Cutting the painted fir and Dunes plants: `art/side-lands-plants`, both sheets saved, nothing cut yet | Producer |
-| **Writer Designer** | Next to start | `#100` slice 4 passed review (`feat/ask-advice` `a9586a11`). Next: review `feat/ask-places` (`684b41b0`) and `db9a539b`, then `#100` slice 5 | 1 GB of free memory |
+| **Writer Designer** | Working | Reviews `feat/ask-places` (`684b41b0`) and `db9a539b`, then `#100` slice 5 (`feat/ask-talk`) | Producer review & count |
 | **Lead Programmer** | Paused | Cold pickup: [`feat/nobody-house-won` (`534f62a7`, `#93` `2L-7`/`2L-8`) & `feat/unity-world` sync](briefs.md#paused--lead-programmer) | Resume or cold pickup |
 | **Item Programmer** | Paused | Cold pickup: [`feat/camel-spit` (`751ee148`, `#91`, red `52240458417`)](briefs.md#paused--item-programmer) | Resume or cold pickup |
 | **Artist and Animator** | Paused | Cold pickup: [`art/side-lands-plants` (not pushed — start from `9103a643`)](briefs.md#paused--artist-and-animator) | Resume or cold pickup |

@@ -50,7 +50,7 @@ As of **2026-12-28, 16:20** on `next-playtest` (`Messages 64`, `Save 17`; `rules
 |---|---|---|---|---|
 | `next-playtest` (`9103a643`) | Merged: `#94` live Crumb (closed), `#81` cactus (closed), `#91` Conker, `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures, Hammer & Peg words | **59**, World **15** | `rules` `52245918830` green | Counts below |
 | `feat/thigh-bone` (`b620db8b`) | `#91` Thigh Bone, with a new test for its throw | **63** | Green (`52251532110`), test read by the Writer Designer | Count running (`52262235418`) |
-| `feat/ask-sources` (`76d19006`) → `feat/ask-met` (`81926566`) → `feat/ask-card` (`06d385e4`) → `feat/ask-advice` (`a9586a11`) → `feat/ask-places` (`684b41b0`) | `#100` slices 1 to 4 and 4b, each on top of the one before; 4b is by the Producer (green, `52261721971`), so somebody else reviews it | `Save 18` | Green, Producer PASS | `ask-sources` in count (`52253968022`) |
+| `feat/ask-met` (`81926566`) → `feat/ask-card` (`06d385e4`) → `feat/ask-advice` (`a9586a11`) → `feat/ask-places` (`684b41b0`) | `#100` slices 2 to 4 and 4b, each on top of the one before; 4b is by the Producer (green, `52261721971`), so somebody else reviews it | `Save 18` | Green, Producer PASS | `ask-met` in count (`52264217817`), the others next |
 | `feat/peg-shop` (`2a90c737`) | `#99` slice 3 | `Save 17` | Green, Producer PASS | Count running (`52263547457`) |
 | `feat/peg-bun` (`5f882488`) | `#99` slice 4, first half: the two buns, chests, saving and leaving. **Left:** asking Crumb, the 300 seconds, handing over, the reward | — | Green (`52256931451`), Producer PASS | Count `peg-bun`; second half on a new branch |
 | `feat/night-schedule` (`598bc152`) → `feat/night-twins` (`db9a539b`) | `#98` `2R-1` the schedule and `2R-2` the twins | **61**, `Save 19` | Both green; `2R-1` PASS; `2R-2` PASS, with a test by the Producer (`db9a539b`) that somebody else reads | Counts; merges after Peg and `feat/ask-met` |
@@ -61,7 +61,7 @@ As of **2026-12-28, 16:20** on `next-playtest` (`Messages 64`, `Save 17`; `rules
 
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
-- **Working now:** Producer. Waiting for 1 GB of free memory: Level Designer (`#99` slice 4, second half), Writer Designer (reviews `feat/ask-places` and `db9a539b` on `feat/night-twins`, then `#100` slice 5).
+- **Working now:** Producer; Writer Designer (reviews `feat/ask-places` and `db9a539b`, then `#100` slice 5, `feat/ask-talk`). Waiting for 1 GB of free memory: Level Designer (`#99` slice 4, second half).
 - **Paused until 2026-12-31, 19:00:** Game Designer, Art Director, Assistant Producer.
 - **Paused (9 roles):** Gameplay Programmer, Lead Programmer, Item Programmer, Artist and Animator, UI/UX Designer, Game Director, QA Tester & Marketing paused; Sound Composer paused until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
