@@ -966,6 +966,29 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheBootHurtsAMisledMobWithoutChangingItsWarnedStrike()
+        {
+            Pc wick = Kicker(true);
+            int mob = Dummy(162);
+            Fight(0.1);
+            Assert.IsTrue(host.Mislead(mob, new Body(161, Ground + 1, 1, 1), 2, 8));
+            Mobs.Set(mob, Mobs[mob].Doing(MobAct.Warns, now, 166, Ground));
+            MobState warned = Mobs[mob];
+            Assert.AreEqual((161f, Ground + 1f), (warned.AimX, warned.AimY));
+
+            Kicks(wick, mob);
+            MobState hurt = Mobs[mob];
+            Assert.AreEqual(warned.Health - 10, hurt.Health);
+            Assert.IsEmpty(pushes);
+            Assert.AreEqual((MobAct.Warns, warned.Since, warned.AimX, warned.AimY), (hurt.Act, hurt.Since, hurt.AimX, hurt.AimY));
+
+            // The decoy expires before the strike. The direction shown in the warning still stands.
+            MobState strike = hurt.Doing(MobAct.Strikes, now + 2.5, 166, Ground);
+            Assert.AreEqual((warned.AimX, warned.AimY), (strike.AimX, strike.AimY));
+            Assert.IsFalse(strike.FacesRight);
+        }
+
+        [Test]
         public void AFullBallKickedByTheBootFollowsTheSandDown()
         {
             for (int x = 191; x <= 193; x++)
