@@ -50,6 +50,10 @@ These are the settings of `Drawn/signs.png`, which the game has already. The pla
 | `Drawn/edge-wall-mask` | 1024 × 452 | 80 | at the places of its edge sheet | Clamp | plain numbers | 2048 | back wall edge -90 | lit |
 <!-- end -->
 
+### Step 2 screen pictures
+
+The [door card, umbrella, paints and walls](first-world-sheets.md#step-2-screens) use the drawn sheet `Drawn/step-2-ui` in pass 1. Keep it for step 2 on the canvas. Each box has a centre pivot and two source pixels per reference screen pixel. Set the canvas sizes to 48, 78, 56 and 56 respectively before applying the screen scale. Every part has `ownLight` and sorts with signs at 6.
+
 ## Pass 2
 
 <!-- pass 2: written by tools/first-world.mjs list -->
