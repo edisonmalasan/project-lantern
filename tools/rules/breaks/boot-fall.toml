@@ -20,9 +20,9 @@ Enemy: one.Target.Enemy'''
 name = "a part that is hit does not count for its body"
 file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
 old = '''
-!sole.Met.Add(enemy)'''
+!sole.Met.Add(AsALostThing(target) ?? enemy)'''
 new = '''
-!sole.Met.Add(target.Enemy)'''
+!sole.Met.Add(AsALostThing(target) ?? target.Enemy)'''
 
 [[break]]
 name = "the sole spends a splinter"
@@ -56,7 +56,7 @@ new = '''
 name = "it hits everybody in every tick"
 file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
 old = '''
-!IsUnderSole(target) || !sole.Met.Add(enemy) ||'''
+!IsUnderSole(target) || !sole.Met.Add(AsALostThing(target) ?? enemy) ||'''
 new = '''
 !IsUnderSole(target) ||'''
 
@@ -80,10 +80,10 @@ EachKick = 15'''
 name = "a fall that is over within one tick hits nobody"
 file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
 old = '''
-one.ToeY, falls.Top));
+one.ToeY, falls.Top), one.FacesLeft);
                     Falls(there.Key, one);'''
 new = '''
-one.ToeY, falls.Top));'''
+one.ToeY, falls.Top), one.FacesLeft);'''
 
 [[break]]
 name = "the one that falls gets no further"
@@ -252,9 +252,9 @@ new = '''
 name = "a gate is asked in every tick"
 file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
 old = '''
-!sole.Met.Add(enemy) || Stopped(target, from)'''
+!sole.Met.Add(AsALostThing(target) ?? enemy) || Stopped(target, from)'''
 new = '''
-Stopped(target, from) || !sole.Met.Add(enemy)'''
+Stopped(target, from) || !sole.Met.Add(AsALostThing(target) ?? enemy)'''
 
 [[break]]
 name = "a gate thinks that it comes from where it is"
@@ -353,6 +353,6 @@ new = '''
 name = "played again it does its own damage"
 file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
 old = '''
-it.Landing), it.Landing, damage,'''
+it.Landing, facesLeft), it.Landing, damage,'''
 new = '''
-it.Landing), it.Landing, OtherBoot.DamageOf(it.Count),'''
+it.Landing, facesLeft), it.Landing, OtherBoot.DamageOf(it.Count),'''

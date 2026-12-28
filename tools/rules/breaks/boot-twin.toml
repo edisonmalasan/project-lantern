@@ -76,14 +76,6 @@ new = '''
 isChance = isFirst &&'''
 
 [[break]]
-name = "an umbrella gives one too"
-file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
-old = '''
-gives && it.Kind == MobKind.CrossBoot;'''
-new = '''
-gives;'''
-
-[[break]]
 name = "whoever is in the World has a chance"
 file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
 old = '''
