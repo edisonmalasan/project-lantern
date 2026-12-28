@@ -10,7 +10,7 @@ At game size: [Standing, with and without](pictures/worn-costumes.png) · [Runni
 
 ## What it is
 
-- **Turnip Grin** is a slice of turnip tied on under the eyes, inside the mask's bright edge. A pale grin with two teeth is cut into it, and one leaf hangs at the back temple. Glim's mask is only half a mask, so there the slice is the chin below it.
+- **Turnip Grin** is a slice of turnip tied on under the eyes, inside the mask's bright edge. Wick and Reed have a single nick in a pale crescent, 9 and 8 px across at game size. The tips rise 2 px and the bend is 2 px thick. Tallow and Glim keep the two opposing teeth. One leaf hangs at the back temple. Glim's mask is only half a mask, so there the slice is the chin below it.
 - **Wooden Head** is the front of a painted camel, up to the brass band. It sits on the brow and looks where its wearer looks. One ear lies back; there is no pair of anything.
 - **Together** they do not touch each other.
 - Nothing shines, and neither changes the mask, the eyes or the fire. So a player stays the same player.
@@ -73,7 +73,7 @@ The Lamplighter's brow plate, coat and boots are Armour and not in this list.
 
 `node docs/design-system/tools/worn-costumes.mjs check` (about 15 s, no Unity) says whether sheet, list and pictures are up to date and whether anything is cut off. It measures the rule for the head as above and that mask and hat do not overlap. It keeps all paint at least 8 from the four danger colours in Bright, Dim, lamplight, one-third light and the wearer's own light, and the outlines of the four players at least 25% apart.
 
-## Art Director's verdict
+## Art Director's verdict before the grin change
 
 **MEND Turnip Grin on Wick and Reed only.** At 77 px per Block I find the leaf first. Wick's grin shrinks to a pale chip and Reed's reads as a T in the Dim. The two opposing tooth cuts are clear at triple size. At game size they break up the curve.
 
