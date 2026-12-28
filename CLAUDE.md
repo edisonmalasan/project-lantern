@@ -337,6 +337,16 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - `WorldHost` does its running apart by itself, at each hit. Whoever moves the Mobs listens to `MobRunsApart` (end its attack and its hop; at `MobStruck` do not push one that is a `MobAct.Flag` or `BuildsUp`), `MobBuildsUp` (its `Hopping` goes on from where it is now; move it only if it falls, is pushed or pulled) and `MobIsWhole` (no rest: its next warning may begin at once).
 - While it is a `Flag` nothing hits it, and the shots of every PC fly through. Its `AimX` and `AimY` say where it comes up. Its picture is still to be written.
 
+### The Lost Postman
+
+Rules only (#96, `docs/sandbox/ticket-postman.md`, slices 1 to 3). Whoever moves the Mobs starts his throw with `LostPostman.StartThrow`. On a player's PC draw the three with `LostPostman.Letters`, say a hit with `HurtBy.Letter` and a letter that a swing or shot met with `WorldGuest.ReturnLetter`.
+
+- **A letter with a door** is `WorldGuest.LostLetters`, by his number: `At` while it `Lies`, `Carrier`, `Door` (its lower left Spot; 2 wide, 3 high) and `Until` by the Host's clock. He may be gone while it is still carried. Show `help.letter_take` while `LetterToTake(body)` gives one, and take it with `TakeLetter`; E first hands Peg the bun, then takes the letter. No button hands it in: the Host sees the body in the door.
+- `LetterEnded` says how it ended, `HandedIn` (`letter.thanks` for whoever got something) or `Lost` (`letter.back` for whoever carried it: that is still in the last `LostLetters`, so keep it). Never guess it from the clock. The things come as `Got` with his number. At `PostmanFollows` show `letter.friend` for 5 seconds, and take it away when he no longer follows.
+- **The Host moves him** while his act is `Follows` or `Bows`: whoever moves the Mobs ends his attack and leaves him alone. What fights by itself asks `WhatHelpersSee`, which leaves him out. A player's blow ends the peace. He goes with `MobEnd.Thanked`.
+- At dawn say `MobTakenAway`: a carried letter counts on, one that lies there is lost. The Host's game hears `LetterHandedIn` (his number, then the carrier). `CarriesLetter(player)` is for going home. Nothing of it is saved.
+- His pictures are still to be written.
+
 ### Four-Hump
 
 Rules only (#87, `docs/sandbox/first-lands-mobs.md`). When the rare day draw gives Four-Hump, call `WorldHost.TryFourHump` with the lower left Spot, the players, lit lamps and the World's clock. Zero means the spawn failed. `WorldHost.Tick` moves it and tries the two ordinary encounters. It needs no attack turn. Its aim is the water. At `WorldGuest.MobGone`, draw a dune for `MobAct.Thing` and water for a trip that reached its aim. Neither changes the ground.
