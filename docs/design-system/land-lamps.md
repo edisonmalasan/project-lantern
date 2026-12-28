@@ -33,13 +33,13 @@ They are lit, with fewer and larger parts than in the World. The cone's icon lea
 
 | | Must be | Is |
 |---|---|---|
-| Outlines of the six lamps in the World, at 77 px a Block | 25% apart | 30.7%, Turnip and House |
+| Outlines of the six lamps in the World, at 77 px a Block | 25% apart | 30.2%, Cone and House |
 | Distance of a lamp to a danger colour (OKLab × 100), in full light, a third and lamplight | 11 | 12.01, Shade to Snare |
 | The same in 132 mixed lights | 8 | 10.49, Cone to Snare |
-| Outlines of two of the four icons, at 32 px | 25% apart | 28.8%, Shade and Cone |
-| One of them and any of the 152 older ones | 20% apart | 24.7%, Cave lamp and Paper lantern |
+| Outlines of two of the four icons, at 32 px | 25% apart | 30.1%, Shade and Cone |
+| One of them and any of the 152 older ones | 20% apart | 21.9%, Cone lamp and Door |
 | Distance of an icon to a danger colour, in the bag | 8 | 12.10, Turnip lamp to Snare |
 
 They also check the cells and feet against the plain lamp, the 4 px grid, that every lamp stands on the floor and that nothing is cut off.
 
-Weakest is the **Cone lamp**: unlit, in grey and small, its scales run together, and its icon can look like a flower. The ice foot and the pointed top tell it.
+The **Cone lamp** icon has three overlapping pairs of scales pointing up to one tip. In grey look for the broad ice foot below the flame.

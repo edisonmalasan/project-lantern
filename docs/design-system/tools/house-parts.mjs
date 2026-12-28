@@ -1,6 +1,6 @@
 // Nobody Home's furniture, drawn in the plain pieces' own cells: 160 px a Block, 0,0 is the cell's top left corner, the floor is its lower edge.
-// What makes them one set: bowed dark timber, a thatch fringe, forged nails, feet with root toes and a small blank sign on a nail.
-import { E, G, L, P, drawn } from './drawn.mjs';
+// What makes them one set: bowed dark timber, a thatch fringe, forged nails, feet with root toes and an EMPTY sign.
+import { E, G, L, P, drawn, out } from './drawn.mjs';
 import { Picture } from './painted.mjs';
 
 export const INK = '#0b111b';
@@ -8,6 +8,18 @@ export const INK = '#0b111b';
 export const TIMBER = ['#7c6853', '#524335', '#a2917b'], THATCH = ['#8b7f61', '#5d533f', '#aea488'], IRON = ['#465059', '#2d353d', '#8b989f'];
 export const PALE = ['#bdb59f', '#8b8475', '#d2cbb7'], QUILT = ['#53695f', '#3a4d49', '#758a7b'], GLASS = ['#4b626b', '#324650', '#93a8ab'], BRASS = ['#a4966c', '#6f6344', '#cfc59c'];
 const f = v => Math.round(v * 10) / 10;
+
+// The same hand-cut letters on every plaque. At 77 px per Block the
+// board spans 35 pixels and the capitals run six pixels from cap to base.
+const empty = [
+  'M-19-6H-25V6H-19M-25 0H-20',
+  'M-15 6V-6L-11-1L-7-6V6',
+  'M-2 6V-6H3Q7-6 5-1Q4 1-2 1',
+  'M9-6H16M12-6V6',
+  'M19-6L23 0L27-6M23 0V6'
+].join('');
+const plaque = P('M-36-9L-33-12H32L36-8V9L32 12L-35 11Z', IRON[1], out(3)) +
+  L(empty, '#e2dac1', 2.7) + E(-31, 0, 1.8, 1.8, BRASS[0]) + E(32, 0, 1.8, 1.8, BRASS[0]);
 
 /** One cell. Parts go on back to front, each with its own ink. Shadow and light never leave their part. */
 export class Cell {
@@ -17,13 +29,14 @@ export class Cell {
   line(d, w = 3, c = INK) { this.front.push({ svg: L(d, c, w) }); return this; }
   mark(d, c = INK) { this.front.push({ svg: P(d, c) }); return this; }
   nail(x, y, r = 5) { const q = r * .8; return this.mark(`M${x - r - 2} ${y - q}L${x - q} ${y - r - 2}L${x + r + 1} ${y - r}L${x + r + 2} ${y + q}L${x + q} ${y + r + 2}L${x - r} ${y + r + 1}Z`).mark(`M${x - r + 1} ${y - q + 1}L${x + q} ${y - r + 1}L${x + q} ${y + q}L${x - q} ${y + r - 1}Z`, IRON[0]).line(`M${x - r + 2} ${y - r / 3}L${x} ${y - r + 2}`, 2, IRON[2]); }
-  /** The sign says nothing: whatever is written there, the game would have to write. */
-  sign(x, y, w = 38, h = 23, turn = -5, drop = 14) {
-    const a = turn * Math.PI / 180, at = (u, v) => [f(x + u * Math.cos(a) - v * Math.sin(a)), f(y + drop + u * Math.sin(a) + v * Math.cos(a))];
-    const shape = pts => 'M' + pts.map(p => at(...p).join(' ')).join('L') + 'Z', s = w / 2;
-    this.line(`M${at(-s * .62, 2).join(' ')}L${x} ${y}L${at(s * .62, 2).join(' ')}`, 5).line(`M${at(-s * .62, 2).join(' ')}L${x} ${y}L${at(s * .62, 2).join(' ')}`, 1.8, PALE[1]);
-    this.part(shape([[-s, 1], [s - 2, 0], [s, h - 2], [-s + 2, h]]), PALE, [[shape([[-s, h - 7], [s, h - 9], [s, h + 3], [-s, h + 3]]), PALE[1]]]);
-    return this.nail(x, y, 4);
+  /** Centre of the board. A hanging one has a nail this far above it. */
+  sign(x, y, turn = 0, drop = 0) {
+    if (drop) {
+      const string = `M${x - 25} ${y - 5}L${x} ${y - drop}L${x + 25} ${y - 5}`;
+      this.line(string, 5).line(string, 1.8, PALE[1]).nail(x, y - drop, 4);
+    }
+    this.front.push({ svg: G(plaque, `translate(${x} ${y}) rotate(${turn})`) });
+    return this;
   }
   /** A foot of roots: it broadens to the floor and holds on with its toes. to: which way they point. */
   foot(x, a, w, h, to = 0, y = this.h) {
@@ -74,6 +87,7 @@ function doorShut() {
   for (const s of [-1, 1]) c.part(`M${48 + s * 24} 156L${48 + s * 34} 154L${48 + s * 34} 166L${48 + s * 24} 166Z`, [BRASS[1]], [], 4).part(`M${48 + s * 36 - 6} 160A6.5 7 0 1 1 ${48 + s * 36 + 6} 160A6.5 7 0 1 1 ${48 + s * 36 - 6} 160Z`, [s < 0 ? BRASS[0] : BRASS[1]], [], 4);
   c.foot(48, 23, 37, 40, 0, 320);
   c.thatch(6, 90, () => -3, () => 17, [17, 30, 22, 34, 15, 25]);
+  c.sign(48, 132, -3, 30);
   return c;
 }
 function doorOpen() {
@@ -85,7 +99,7 @@ function doorOpen() {
   for (const [x, y] of [[48, 85], [73, 81], [48, 248], [75, 251]]) c.nail(x, y, 4.5);
   // Its window is an eye, and the straw hangs over it like a lid.
   c.part('M60 132C60 106 104 100 106 128C107 158 62 164 60 132Z', IRON, [], 5).part('M67 131C68 114 98 109 99 128C99 149 69 153 67 131Z', GLASS, [['M60 100H110V124C94 118 76 121 60 130Z', INK], [cut(75, 143, 91, 139, 2, 2), GLASS[2]]], 3);
-  c.sign(83, 176, 42, 25, -7, 15);
+  c.sign(83, 182, -4);
   c.part('M117 196A8 9 0 1 1 117 214A8 9 0 1 1 117 196Z', BRASS, [], 4).mark('M117 201A4 4.5 0 1 1 117 210A4 4.5 0 1 1 117 201Z', TIMBER[1]).nail(117, 194, 4);
   c.thatch(26, 134, x => 17 - (x - 26) * .1, x => 33 - (x - 26) * .1, [16, 29, 19, 33, 21, 30, 15]);
   return c;
@@ -99,7 +113,7 @@ function table() {
   c.part('M246 42H292C296 66 286 80 270 88C266 100 276 108 271 136H254C254 104 240 96 244 78Z', TIMBER, [['M274 40C276 66 262 78 256 90C260 104 266 110 264 128H300V40Z', TIMBER[1]]]).foot(262, 11, 20, 26, -5);
   c.part('M22 32H300C300 46 294 54 284 54C252 50 236 62 204 58C180 52 140 52 116 59C86 63 66 50 38 55C28 55 22 48 22 32Z', [TIMBER[1]]);
   c.part('M9 12Q8 9 12 9L306 9Q313 9 313 15L310 29Q308 35 300 35L18 36Q9 36 8 30Z', TIMBER, [['M0 0H320V14.5L200 15.5L90 14L0 16Z', TIMBER[2]], ['M0 40V31C80 27 200 32 320 27V40Z', TIMBER[1]], [cut(66, 23, 128, 22, -1.5, 1.6), TIMBER[1]], [cut(214, 22, 250, 23, 1.5, 1.6), TIMBER[1]]]);
-  c.nail(38, 22, 5).nail(283, 22, 5).sign(160, 47, 46, 27, 5, 15);
+  c.nail(38, 22, 5).nail(283, 22, 5).sign(160, 80, 5, 33);
   return c;
 }
 function chair() {
@@ -109,7 +123,7 @@ function chair() {
   c.part('M23 122C28 92 18 64 21 46C18 29 22 15 31 6C41 17 41 32 36 46C32 66 39 96 35 122Z', TIMBER, [['M29 0C41 24 30 40 29 58C27 84 34 100 30 126H54V0Z', TIMBER[1]]]);
   c.part('M95 122C91 92 99 68 95 46C94 33 100 26 107 27C118 29 122 42 116 58C110 59 109 50 108 45C112 72 103 94 108 122Z', TIMBER, [['M103 26C126 24 128 52 116 62L108 45C112 72 103 94 108 126H101C98 94 106 68 102 48Z', TIMBER[1]]]);
   c.part('M29 48C42 36 53 29 65 28C79 29 91 38 102 50L99 63C78 52 53 52 31 62Z', TIMBER, [['M28 66C52 50 80 51 104 66V54C80 41 52 41 28 55Z', TIMBER[1]]]);
-  c.sign(65, 45, 36, 21, -6, 17);
+  c.sign(65, 79, -4, 34);
   c.part('M34 156L96 153V161L34 165Z', dark, [], 4);
   c.part('M22 130H38C38 150 32 158 33 181H22C22 158 16 148 22 130Z', TIMBER, [['M32 128C32 150 24 158 29 180H46V128Z', TIMBER[1]]]).foot(27, 8, 14, 21, -3);
   c.part('M91 130H107C112 148 105 158 106 181H95C95 158 88 148 91 130Z', TIMBER, [['M100 128C104 150 96 158 100 180H120V128Z', TIMBER[1]]]).foot(100, 8, 14, 21, -1);
@@ -133,7 +147,7 @@ function bed() {
   c.part('M124 100C132 94 142 89 152 86C144 100 150 122 148 146C142 147 138 145 134 147C124 149 118 142 120 134C124 122 118 110 124 100Z', PALE, [['M140 84C134 108 140 124 136 152H160V84Z', PALE[1]]], 4);
   // The wallpaper's flowers, shut for the night.
   for (const [x, y, k] of [[186, 100, 1], [232, 107, .9], [276, 118, .8], [207, 128, .8]]) c.mark(`M${x} ${y + 9 * k}C${x - 9 * k} ${y + 2 * k} ${x - 6 * k} ${y - 8 * k} ${x} ${y - 11 * k}C${x + 6 * k} ${y - 8 * k} ${x + 9 * k} ${y + 2 * k} ${x} ${y + 9 * k}Z`, QUILT[2]).line(`M${x} ${y + 8 * k}Q${x + 1} ${y + 13 * k} ${x + 5 * k} ${y + 16 * k}`, 2.4, QUILT[2]);
-  c.sign(95, 141, 34, 18, 5, 11);
+  c.sign(107, 156, 2);
   c.part('M57 34L55 16L72 13L73 38Z', [IRON[0]], [['M64 8L66 40H80V8Z', IRON[1]]]);
   c.thatch(9, 85, x => 52 - 30 * Math.sin(Math.PI * (x - 4) / 86) , x => 58 - 13 * Math.sin(Math.PI * (x - 9) / 76), [13, 20, 12, 21, 14, 17]);
   return c;
@@ -144,7 +158,7 @@ const chestBody = c => {
   c.mark(cut(20, 135, 154, 134, 2, 2.2));
   for (const x of [38, 125]) { strap(c, `M${x} 107H${x + 13}L${x + 12} 164H${x + 1}Z`, `M${x - 2} 104H${x + 4}V140H${x - 2}Z`); c.nail(x + 6.5, 122, 4).nail(x + 6.5, 150, 4); }
 };
-const chestLock = c => c.sign(88, 119, 44, 24, -5, 13).part('M71 97L105 96L104 113C101 121 95 123 88 125C81 123 75 121 72 113Z', BRASS, [['M92 90H110V130H86C94 118 96 108 92 90Z', BRASS[1]]]).mark('M88 101A5 5 0 0 1 90.5 110L92 118H84L85.5 110A5 5 0 0 1 88 101Z');
+const chestLock = c => c.sign(88, 145, -2).part('M71 97L105 96L104 113C101 121 95 123 88 125C81 123 75 121 72 113Z', BRASS, [['M92 90H110V130H86C94 118 96 108 92 90Z', BRASS[1]]]).mark('M88 101A5 5 0 0 1 90.5 110L92 118H84L85.5 110A5 5 0 0 1 88 101Z');
 function chestShut() {
   const c = new Cell(176, 176); chestBody(c);
   c.thatch(9, 167, x => 100 - 44 * Math.sin(Math.PI * (x - 1) / 174) ** .7, x => 98 - 5 * Math.sin(Math.PI * (x - 9) / 158), [11, 18, 12, 19, 8, 6, 8, 18, 11, 20, 12]);
@@ -158,7 +172,10 @@ function chestOpen(full) {
   c.part('M24 92C60 87 116 87 152 92V110H24Z', [INK], [], 3);
   if (full) {
     c.part('M34 108C32 86 44 80 58 82C70 82 76 92 74 108Z', PALE, [['M56 78C64 90 60 100 58 112H80V78Z', PALE[1]]], 4);
-    c.part('M80 108L84 78L103 80L101 108Z', QUILT, [['M94 74L93 112H110V74Z', QUILT[1]]], 4).line('M88 86L99 87', 2.4, PALE[1]);
+    // The pale end of the roll stands well above the rim, even in Dim.
+    const roll = P('M-12-32H11L15 24H-15Z', '#698575', out(4)) +
+      E(0, -31, 12, 8, '#d3cdb5', out(4)) + E(0, -31, 5, 3, '#375651');
+    c.front.push({ svg: G(roll, 'translate(94 85) rotate(24)') });
     c.part('M112 108V88H138V108Z', GLASS, [['M126 84V110H142V84Z', GLASS[1]]], 4).line('M138 92Q147 92 145 104', 8).line('M138 92Q147 92 145 104', 3.4, GLASS[0]);
   }
   chestBody(c); chestLock(c); return c;
@@ -176,7 +193,7 @@ function lamp() {
   c.part('M47 146V124C51 120 60 121 64 125V146Z', PALE, [['M57 116H68V150H57Z', PALE[1]]], 4).line('M55 122Q54 115 57 111', 3);
   c.part('M18 148L93 147L95 160L17 161Z', TIMBER, [['M10 155L100 153V170H10Z', TIMBER[1]]]).nail(27, 154, 3.5).nail(84, 154, 3.5);
   c.thatch(9, 101, x => 76 - 40 * Math.sin(Math.PI * (x - 2) / 106) ** .85, x => 79 - 8 * Math.sin(Math.PI * (x - 9) / 92), [15, 21, 12, 15, 11, 20, 14]);
-  c.sign(97, 88, 22, 16, 6, 10);
+  c.sign(56, 159);
   return c;
 }
 function lampLight() {
