@@ -91,7 +91,15 @@ At 0.90 s remove the mine and **keep the full circle for the hit frame**, 192.5 
 
 ## Make them again
 
-The four Step 3 pictures cool the gold midtones on Wick's body in the proof only. The [shared hands and cape](art/mask-art.js) and [coat colours](art/lantern-art.js) are unchanged. The proof script measures Wick against Snare after scaling and saving each picture.
+All four pictures use the shared [hands and blade](art/mask-art.js) and [coat colours](art/lantern-art.js). The proof script measures Wick against Snare after scaling and saving each picture.
+
+**Unity copies still using the earlier tones at the time of this change** (under `game/Assets/Lantern/Resources`). In the names below, `*` stands for each of `wick`, `reed`, `tallow` and `glim`.
+
+| PNGs | Old detail |
+|---|---|
+| `Figures/body-*-*.png` (16) | All share the guard on the blade. The four `body-*-wick` sheets also carry Wick's cloth, limbs and forearm. |
+| `Figures/face-*-wick.png` (4) | The open, pinching and gripping hands share a sheet with the mask. |
+| `Hud/lamp-wick.png` (1) | The lit portrait shows the edge of the cape. |
 
 `node docs/design-system/tools/traps-step3.mjs make` packs Step 3, checks it and draws the proofs. Use `picture` to read the saved sheet without writing it. The combined `traps.mjs check` compares every Step 3 cut and hinge with a fresh drawing. It checks the casting at game size, the release centre, the mine's hit frame, the nozzle clearance and both players in the four saved pictures. It also checks gutters and colours under full, third, lamp, 66 mixed and 132 World lights.
 
