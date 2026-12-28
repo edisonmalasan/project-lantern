@@ -61,8 +61,8 @@ As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the ru
 
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
-- **Working now (6 of 6):** Producer; Lead Programmer (brings `feat/unity-world` up to date); Gameplay Programmer (`3H.1`); Item Programmer (`#91` Cold Nose, first slice); Game Designer (the going-home ticket); Art Director (looks at the four mended traps again).
-- **Waiting for a free place:** Level Designer, Writer Designer, Artist and Animator, UI/UX Designer, Game Director.
+- **Working now (6 of 6):** Producer; Lead Programmer (brings `feat/unity-world` up to date); Gameplay Programmer (`3H.1`); Item Programmer (`#91` Cold Nose, first slice); Game Designer (the going-home ticket); Artist and Animator (Wick's tones, then the House furniture and its icons).
+- **Waiting for a free place:** Level Designer, Writer Designer, Art Director, UI/UX Designer, Game Director.
 - **Paused until 2026-12-31, 19:00:** Assistant Producer.
 - **Paused:** QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
