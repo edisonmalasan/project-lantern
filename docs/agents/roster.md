@@ -21,7 +21,7 @@ Working now: Producer, Writer Designer and three helpers of the Producer (the gr
 | **Game Designer** | Paused | *The first two hours* against what has been built (`docs/first-two-hours-2`); a helper does it | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Paused | A first try of the field stone in moss (`art/field-stone-in-moss`): the stones are still too evenly spread. Then the sheet of the two worn finds (`docs/screens-worn-finds`) | The Artist's mends, then *Parasol Hat* and *Bucket and Spade* |
-| **Writer Designer** | Working | Joined the finds (`merge/finds`); reviews the ground of the Small World, slice 3 | What its reader asks |
+| **Writer Designer** | Free | Joined the finds (`merge/finds`), reviewed the ground of the Small World | What its reader asks |
 | **Lead Programmer** | Paused | Everything is pushed: the reviews of `merge/beds` and `feat/worn-finds`, the Brewing Shelf's ticket | `feat/unity-world` up to date with `next-playtest` |
 | **Item Programmer** | Paused | `3a.2` slices 1 and 2 done, slice 3 begun (`feat/small-ground`); the Gameplay Programmer goes on | Its time and memory, then a review |
 | **Artist and Animator** | Paused | Three mends, *Parasol Hat* and *Bucket and Spade* are drawn and passed | Art Director |
