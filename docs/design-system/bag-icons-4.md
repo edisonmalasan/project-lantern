@@ -33,7 +33,7 @@ Boat, apple tree, jar, bells and mice have no picture in the game yet. They foll
 | A new icon and any of the 101 older ones | 20% apart | 21.8%, Moss wool and Felt |
 | Distance to a danger colour (OKLab × 100) | 8 | 11.63, Honey to Snare |
 
-Moss wool and Root horn were the weakest and were drawn again. Moss wool then passed for a leaf in grey, so it was drawn once more with the [fifth sheet](bag-icons-5.md): curls, no points. Weakest now is the **Apple tree**, whose core is tiny. The core and the moths are the smallest shapes; look at them again after BC7 in Unity.
+**Jelly** has a dark foot, one pale cut and a wobble stroke on each side. The two open curls and daisy distinguish **Moss wool** from Felt at 32 px in grey. After BC7 in Unity check the centres of the curls, the apple core and the moths.
 
 ## What still has no icon
 

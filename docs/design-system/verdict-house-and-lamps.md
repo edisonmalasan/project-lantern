@@ -19,3 +19,17 @@ I estimated frequency from the [first two hours](../sandbox/first-two-hours.md),
 | 7 · [Sacking](pictures/bag-icons-3.png) | In grey it reads as another [Shopping List](pictures/bag-icons-6.png). Replace the rolled top with a folded corner, widen the cloth and cut three deep notches in the fringe. Keep the patch. |
 
 **Keep everything else** on sheets 3–6. Sacking and Shopping List were the only pair I mistook for each other at 32 px in grey. Steam separates the buns, the high handle separates Turnip lantern from Turnip Grin, and the four walls keep distinct patterns. All eight sheet checks passed. The [style](style.md#light-movement-and-screens) changes above address shine and crowded detail that an outline check misses.
+
+## Second look
+
+**All seven pass at `48084242`.** The ink and flat fills hold together at play size. I checked the World at 77 px per Block in Bright, Dim, one-third grey and lamplight. For the 32 px bag icons I also simulated Dim and one-third grey on the saved pictures.
+
+| Mend | Verdict |
+|---|---|
+| Jelly | **PASS** · The sag and two wobble marks carry the motion. One pale cut is enough. |
+| Moss wool | **PASS** · Two open curls and the daisy separate it from folded Felt. |
+| House signs and chest | **PASS** · EMPTY reads on all six. Both handles stay clear when shut, the round window when open. In Dim the pale end of the tilted roll still shows which chest holds goods. |
+| Patch cloth | **PASS** · The pale square and dark diamond stay separate above the ragged hem. |
+| Second Knot | **PASS** · The small crossing clears the handle. The larger loop stays open in grey. |
+| Cone lamp | **PASS** · The scales climb to one tip above a broad ice foot. The flame stays distinct from the scales. |
+| Sacking | **PASS** · The folded corner and deep fringe distinguish it from the narrow Shopping List, the coiled Bandage and the two patches on Patch cloth. |

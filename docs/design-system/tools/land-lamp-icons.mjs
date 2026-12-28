@@ -23,8 +23,12 @@ const rock = '#9a9c94', rockTop = '#c0c1b6', rockLow = '#62686a', crystal = '#a9
 const shape = (d, c, w = 2) => P(d, c, out(w));
 const flame = (x, y, k) => G(P('M0 0C-6 0 -7 -6 -4 -10C-2 -13 -1 -15 1 -19C3 -14 7 -10 6 -5C5.6 -1.6 3 0 0 0Z', light), `translate(${x} ${y}) scale(${k})`);
 
-/** A scale of the cone, its tip up. */
-const flake = (x, y, turn, k = 1) => G(shape('M-5 5Q-6.6 -2 -3 -5.4L0 -8.6L3 -5.4Q6.6 -2 5 5Z', scale, 1.8 / k) + P('M.6 -7L2.4 -4.8Q5.4 -1.6 4 4.4H.8Q3 -1 .6 -7Z', scaleDk) + L('M-3.4 -2.6L-1.4 -5', scaleLt, 1.5), `translate(${x} ${y}) rotate(${turn}) scale(${k})`);
+/** Each pair covers the bottom of the one above it. Both tips point up. */
+const scales = (y, k) => [-1, 1].map(s => G(
+  shape('M0 0Q1 -8 12 -14Q15 -1 0 0Z', scale, 2) +
+  P('M1.8 -1.2Q9 -4 11.4 -11.6Q13 -2 1.8 -1.2Z', scaleDk) +
+  L('M6 -7L9.8 -10.4', scaleLt, 1.6),
+  `translate(17 ${y}) scale(${s * k} 1)`)).join('');
 const gem = (x, y, turn, w, h) => G(shape(`M${-w} 0V${-h + w}L${-w * .2} ${-h}L${w} ${-h + w * 1.3}V0Z`, crystal, 1.9) + P(`M${w * .1} 0V${-h + w * 1.6}L${-w * .1} ${-h + 1.2}L${w * .86} ${-h + w * 1.4}V0Z`, crystalDk), `translate(${x} ${y}) rotate(${turn})`);
 
 // Lit, all four: what they are for. The same things as in the World, with fewer parts.
@@ -37,8 +41,12 @@ const art = {
   ].join(''),
 
   'cone-lamp': G([
-    shape('M12.4 28H22L23 34.4L28.4 38.4V42H5.4V38.4L11.4 34.4Z', ice), P('M17.4 30H21L21.8 35L27 39V41H18L19.4 36Z', iceLow), L('M9.4 39.6L13.6 35.4', iceTop, 2),
-    flake(17, 9, 0, .86), flake(12.4, 14, -38, .84), flake(21.6, 14, 38, .84), flake(9.8, 20, -62, .88), flake(24.2, 20, 62, .88), flake(10.4, 26, -76, .84), flake(23.6, 26, 76, .84), flake(13.8, 29.4, -24, .66), flake(20.2, 29.4, 24, .66),
+    shape('M10 29H24L25 34L32 38V42H2V38L9 34Z', ice),
+    P('M18 31H23L24 34.6L31 38.6V41H19L21 36Z', iceLow),
+    L('M6 39L12 35', iceTop, 2.2),
+    shape('M17 1.6Q26 10 17 16Q8 10 17 1.6Z', scale),
+    P('M17.4 4Q24 10 17 14Z', scaleDk),
+    scales(20.4, .72), scales(27, .96), scales(33, 1.12),
     P('M17 11Q23.6 17.6 22 23.6Q20.8 28.4 17 29.4Q13.2 28.4 12 23.6Q10.4 17.6 17 11Z', warm, out(1.8)), flame(16.6, 28, .74),
   ].join(''), 'translate(4.4 0)'),
 
