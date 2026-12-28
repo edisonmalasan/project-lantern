@@ -18,6 +18,8 @@ namespace Lantern.Rules
         /// <summary>So long his stove stands open after each attack, and so much longer for a thread, in seconds.</summary>
         public const float OpenAfterSlam = 1.2f, OpenAfterGust = 0.8f, OpenAfterCough = 2.5f,
             HeldOpen = 2;
+
+        public const float CalmSeconds = 2, TiltSeconds = 3;
     }
 
     /// <summary>

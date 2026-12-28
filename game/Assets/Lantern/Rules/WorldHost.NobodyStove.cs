@@ -30,6 +30,7 @@ namespace Lantern.Rules
             setLeft = 0;
             isSetGoingRight = true;
             setPart = 0;
+            seats.Clear();
             ClearFurniture();
             setPart = NextPart();
             BeginFurniture();
@@ -38,7 +39,17 @@ namespace Lantern.Rules
 
         private void StepStove(IReadOnlyList<BossPlayer> players)
         {
-            if (homeStrike != null)
+            if (IsCalm)
+            {
+                if (clock >= homeNextAttack)
+                {
+                    EndCalm();
+                    EndAttack(bosses[NobodyHome.Number]);
+                    TellHomeParts();
+                    RestAfterOrder();
+                }
+            }
+            else if (homeStrike != null)
                 StrikeGoesOn();
             else if (openStove != 0)
                 StoveStandsOpen();
@@ -114,7 +125,8 @@ namespace Lantern.Rules
         {
             do
                 lastStove = NobodyHouse.NextPart(lastStove, setPart);
-            while (lastStove == openStove || furnitureSigns.Any(part => part.Number == lastStove));
+            while (lastStove == openStove || furnitureSigns.Any(part => part.Number == lastStove)
+                || seats.Any(part => part.Number == lastStove));
             return lastStove;
         }
 
@@ -128,6 +140,7 @@ namespace Lantern.Rules
             foreach (BossPart sign in furnitureSigns)
                 if (sign.Number != 0)
                     parts.Add(sign);
+            parts.AddRange(seats);
             SetBossParts(NobodyHome.Number, parts);
         }
 
@@ -148,6 +161,11 @@ namespace Lantern.Rules
         {
             openStove = 0;
             TellHomeParts();
+            RestAfterOrder();
+        }
+
+        private void RestAfterOrder()
+        {
             BossState now = BossNow(NobodyHome.Number).Value;
             homeNextAttack = clock + (IsBelowHalf(now) ? Boss.RestBelowHalf : Boss.Rest);
         }

@@ -70,6 +70,7 @@ namespace Lantern.Rules
         Shop = 57,
         UsePersonal = 58,
         ReturnLetter = 61,
+        Sit = 63,
         // With 63 the row is full: 64 is the Host's Welcome.
         CrossLine = 200,
         SwingHand = 201,
@@ -184,7 +185,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 56;
+        public const ushort Version = 58;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {

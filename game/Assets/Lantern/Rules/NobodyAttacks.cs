@@ -45,7 +45,7 @@ namespace Lantern.Rules
         /// <summary>Given n, draw gives a whole number from 0 to n - 1. built: the moves that there are so far.</summary>
         public NobodyChooser(Func<int, int> draw, params NobodyMove[] built)
         {
-            this.built = built;
+            this.built = built.Where(move => (int)move <= (int)NobodyMove.Fetch).ToArray();
             turns = new BossTurns(draw);
         }
 
