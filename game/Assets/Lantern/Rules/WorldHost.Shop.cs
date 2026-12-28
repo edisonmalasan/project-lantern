@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -8,6 +9,7 @@ namespace Lantern.Rules
     {
         // From the middle of the player to the middle of the Resident.
         private const float CounterReach = 3;
+        private const float LeaveCounter = 5;
 
         private readonly WorldShop shop;
 
@@ -46,20 +48,19 @@ namespace Lantern.Rules
                     does = asked => Sell(asked, place, saw, count);
                     break;
                 }
-                // Swapping and taking back are not built yet. Their messages are whole, so that they need no new ones.
                 case ShopWish.Swap:
                 {
-                    r.ReadByte();
-                    Messages.ReadThing(r);
-                    Item.Of((ItemKind)r.ReadUInt16());
-                    does = NotYetBuilt;
+                    int place = r.ReadByte();
+                    Thing saw = Messages.ReadThing(r);
+                    ItemKind wanted = Item.Of((ItemKind)r.ReadUInt16()).Kind;
+                    does = asked => Swap(asked, place, saw, wanted);
                     break;
                 }
                 case ShopWish.TakeBack:
                 {
-                    r.ReadInt32();
-                    r.ReadUInt16();
-                    does = NotYetBuilt;
+                    int number = r.ReadInt32();
+                    int count = r.ReadUInt16();
+                    does = asked => TakeBack(asked.Guest, number, count);
                     break;
                 }
                 case ShopWish.Close:
@@ -74,6 +75,8 @@ namespace Lantern.Rules
         // Whatever comes of it, they hear how their shop is now, before the answer.
         private void AtTheCounter(Asked asked, Func<Asked, Refusal> does)
         {
+            // A push or pull can arrive between the last Tick and this request.
+            CheckCounter(asked.Guest);
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : does(asked);
             TellCounter(asked.Guest);
             Finish(asked, refusal);
@@ -81,34 +84,74 @@ namespace Lantern.Rules
 
         private Refusal OpenShop(Asked asked, ResidentKind with)
         {
-            if (!(Counters(with) is Body there) || asked.IsFarFromThere || !asked.There.IsWithin(CounterReach, there.X, there.Y))
+            // The request may have been in reach, but a pull since then can already have shut the shop.
+            if (!(Counters(with) is Body there) || asked.IsFarFromThere || !asked.There.IsWithin(CounterReach, there.X, there.Y)
+                || HasLeftCounter(asked.Guest, there))
                 return Refusal.TooFar;
             if (asked.Guest.Life.HealsAt.HasValue)
                 return Refusal.NotYet;
             asked.Guest.ShopIsOpen = true;
             asked.Guest.ShopWith = with;
             asked.Guest.ShopWhy = ShopClosed.None;
+            asked.Guest.KeepSalesUntil = null;
             return Refusal.None;
         }
 
         private Refusal CloseShop(Asked asked)
         {
-            if (asked.Guest.ShopIsOpen)
-            {
-                asked.Guest.ShopIsOpen = false;
-                asked.Guest.ShopWhy = ShopClosed.Chose;
-            }
+            Shut(asked.Guest, ShopClosed.Chose);
             return Refusal.None;
         }
 
-        private Refusal NotYetBuilt(Asked asked) => asked.Guest.ShopIsOpen ? Refusal.NotForSale : Refusal.ShopShut;
+        // Only a transition from open to shut starts the minute. Later hits do not buy more time.
+        private bool Shut(Guest guest, ShopClosed why)
+        {
+            if (!guest.ShopIsOpen)
+                return false;
+            guest.ShopIsOpen = false;
+            guest.ShopWhy = why;
+            guest.KeepSalesUntil = clock + ShopNow.KeptSeconds;
+            return true;
+        }
+
+        /// <summary>A Resident was hurt, fell or was sent home. Each customer keeps their own sales.</summary>
+        public void CloseShops(ResidentKind with, ShopClosed why)
+        {
+            if (why != ShopClosed.ResidentHit && why != ShopClosed.SentHome)
+                throw new ArgumentOutOfRangeException(nameof(why));
+            foreach (Guest guest in Everybody())
+                if (guest.ShopWith == with && Shut(guest, why))
+                    TellCounter(guest);
+        }
+
+        private static bool HasLeftCounter(Guest guest, Body there) =>
+            guest.Seen is Body here && !here.IsWithin(LeaveCounter, there.X, there.Y);
+
+        private bool CheckCounter(Guest guest)
+        {
+            if (guest.KeepSalesUntil is double until && clock > until)
+            {
+                guest.Sold.Rows.Clear();
+                guest.KeepSalesUntil = null;
+            }
+            return guest.ShopIsOpen && Counters(guest.ShopWith) is Body there
+                && HasLeftCounter(guest, there) && Shut(guest, ShopClosed.Away);
+        }
+
+        private Refusal CanTrade(Guest guest)
+        {
+            if (!guest.ShopIsOpen)
+                return Refusal.ShopShut;
+            return Counters(guest.ShopWith).HasValue ? Refusal.None : Refusal.TooFar;
+        }
 
         // Coins, the thing and the count of the day change in one step.
         private Refusal Buy(Asked asked, Thing thing)
         {
             Guest guest = asked.Guest;
-            if (!guest.ShopIsOpen)
-                return Refusal.ShopShut;
+            Refusal why = CanTrade(guest);
+            if (why != Refusal.None)
+                return why;
             Offer offer = Prices.Asks(guest.ShopWith, thing);
             if (offer == null)
                 return Refusal.NotForSale;
@@ -127,22 +170,77 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
+        // Only Crumb takes things. A sale and a swap both name the exact pile the player saw.
+        private Refusal OfferToCrumb(Asked asked, int place, Thing seen)
+        {
+            Refusal why = CanTrade(asked.Guest);
+            if (why != Refusal.None)
+                return why;
+            if (!asked.Bag.Holds(place, seen))
+                return Refusal.Changed;
+            return asked.Guest.ShopWith == ResidentKind.Crumb ? Refusal.None : Refusal.NotForSale;
+        }
+
+        private Refusal Swap(Asked asked, int place, Thing seen, ItemKind wanted)
+        {
+            Refusal why = OfferToCrumb(asked, place, seen);
+            if (why != Refusal.None)
+                return why;
+
+            const int cost = 3;
+            Bag bag = asked.Bag;
+            var one = new Stack(wanted, 1);
+            if (!Prices.MaySwap(seen, one.Thing, bag.IsFavourite(place)) ||
+                !asked.Guest.Who.Known.Contains(wanted) || bag[place].Count < cost)
+                return Refusal.NotForSale;
+
+            // Taking exactly the pile frees a place. Otherwise the new thing must already fit.
+            if (bag[place].Count > cost && !bag.HasRoomFor(one))
+                return Refusal.NoRoom;
+            bag.Take(place, seen, cost);
+            bag.Add(one);
+            return Refusal.None;
+        }
+
         private Refusal Sell(Asked asked, int place, Thing seen, int count)
         {
-            if (!asked.Guest.ShopIsOpen)
-                return Refusal.ShopShut;
-            if (!Bag.CanHold(place) || asked.Bag[place].Thing != seen)
-                return Refusal.Changed;
+            Refusal why = OfferToCrumb(asked, place, seen);
+            if (why != Refusal.None)
+                return why;
             // One or the whole pile.
             if (count != 1 && count != asked.Bag[place].Count)
                 return Refusal.NotForSale;
             Paid paid = Prices.Pays(seen, asked.Bag.IsFavourite(place));
             if (paid.Why != NoSale.None)
                 return Refusal.NotForSale;
-            asked.Bag.Take(place, seen, count);
-            // Whoever has nearly the most there can be gets what still fits.
-            asked.Guest.Who.Coins = Owed.Sum(asked.Guest.Who.Coins, paid.Coins * count);
+            Stack sold = asked.Bag.Take(place, seen, count);
+            int before = asked.Guest.Who.Coins;
+            asked.Guest.Who.Coins = Owed.Sum(before, paid.Coins * count);
+            asked.Guest.Sold.Add(sold, paid.Coins, asked.Guest.Who.Coins - before);
             Paid(asked.Guest);
+            return Refusal.None;
+        }
+
+        private Refusal TakeBack(Guest guest, int number, int count)
+        {
+            Refusal why = CanTrade(guest);
+            if (why != Refusal.None)
+                return why;
+            var rows = guest.Sold.Rows;
+            int index = rows.FindIndex(row => row.Number == number);
+            if (guest.ShopWith != ResidentKind.Crumb || index < 0 || rows[index].Things.Count != count)
+                return Refusal.Changed;
+            SoldRow row = rows[index];
+            SavedCharacter who = guest.Who;
+            if (who.Coins < row.Coins)
+                return Refusal.TooFewCoins;
+            // Try the whole row, including any change of worn tool, before committing either side.
+            if (!who.Bag.Copy().Add(row.Things).IsNothing)
+                return Refusal.NoRoom;
+            who.Bag.Add(row.Things);
+            who.Coins -= row.Coins;
+            rows.RemoveAt(index);
+            Paid(guest);
             return Refusal.None;
         }
 
@@ -156,15 +254,16 @@ namespace Lantern.Rules
         private void TellCounter(Guest guest)
         {
             guest.CounterDay = rooms.Day;
+            float left = guest.KeepSalesUntil is double until ? (float)(until - clock) : 0;
             var now = new ShopNow(guest.ShopIsOpen, guest.ShopWith, guest.ShopWhy,
-                shop.Bought(guest.Who.Id, ItemKind.RestPotion, rooms.Day), Array.Empty<SoldRow>(), 0);
+                shop.Bought(guest.Who.Id, ItemKind.RestPotion, rooms.Day), guest.Sold.Rows, left);
             guest.Send(Messages.Write(MessageKind.Counter, now.Write));
         }
 
         // A new day brings new potions to whoever is looking at them.
         private void TendCounter(Guest guest)
         {
-            if (guest.ShopIsOpen && guest.CounterDay != rooms.Day)
+            if (CheckCounter(guest) || guest.ShopIsOpen && guest.CounterDay != rooms.Day)
                 TellCounter(guest);
         }
     }
