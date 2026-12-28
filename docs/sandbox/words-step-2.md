@@ -550,17 +550,20 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 
 ### The Night of Lost Things, on the plain bar
 
+For [ticket 2R](ticket-night-of-lost-things.md). Checked against it on 2026-12-28.
+
 | Key | Text | When |
 |---|---|---|
 | `night.lost_things` | The Night of Lost Things | Its name |
-| `night.start_left` | Bring twins together. The stall stands to the left. | The first 10 seconds |
+| `night.start_left` | Bring twins together. The stall stands to the left. | The first 10 seconds, also for whoever joins later: from then on |
 | `night.start_right` | Bring twins together. The stall stands to the right. | |
 | `night.start_here` | Bring twins together. The stall is right here. | You stand at the counter |
 | `night.no_stall_left` | The stall to the left cannot open like this. | [Its place](night-stall.md#the-ground-already-there) is not free |
 | `night.no_stall_right` | The stall to the right cannot open like this. | |
 | `night.no_stall_here` | The stall cannot open here like this. | You stand in its place |
 | `night.pairs` | {number} of {need} pairs | |
-| `night.pairs_all` | All {need} pairs, and {number} more | |
+| `night.pairs_reached` | All {need} pairs | Exactly the goal, until the next pair |
+| `night.pairs_all` | All {need} pairs, and {number} more | Beyond the goal: 1 or more |
 | `night.tickets` | Tickets {number} | Your own |
 | `night.cross` | It is cross. Beat it, and it calms down. | Once a night |
 | `night.dawn` | Everything wanders home. {number} pairs. | 5 seconds |
@@ -568,23 +571,41 @@ New with [ticket 2J](ticket-peg.md). All else that Peg says stands above.
 | `night.dawn.none` | Everything wanders home. | No pair at all |
 | `shop.stall` | The stall | On top of its page, where Crumb's shop has a name |
 | `shop.tickets` | {number} tickets | A price at the stall |
-| `refuse.tickets` | {number} tickets short | |
+| `shop.tickets_own` | You have {number} tickets | On its page, where Crumb's says `shop.coins` |
+| `shop.tickets_own.one` | You have 1 ticket | |
+| `refuse.tickets` | {number} tickets short | TooFewTickets. In place of the price's button |
 | `refuse.tickets.one` | 1 ticket short | |
-| `shop.soon` | soon | Under what hangs there pale |
+| `refuse.stall_gone` | Dawn came first. You keep your tickets. | ShopShut at the stall: you pressed Buy just as it left |
+| `refuse.sell_ticket` | Keep these. The stall takes them. | You want to sell or swap a Claim ticket at Crumb's |
+| `refuse.twin_held` | A friend is holding this one. | Your thread is aimed at a twin on a friend's thread |
+| `shop.soon` | soon | Under what hangs there pale. It has no button, so NotForSale needs no words |
+
+| Key | Name | `.card` |
+|---|---|---|
+| `item.claim_ticket` | Claim ticket | For twins brought together. The stall takes it, even later. |
+
+**When you ask Crumb what a ticket is for,** two rows have an answer, so `crumb.for_nothing` is not said:
+
+| Key | Text | When |
+|---|---|---|
+| `for.stall_takes` | The stall, Night of Lost Things | Row 3, somebody wants it |
+| `for.pairs` | Night of Lost Things: bring twins together | Row 4, it comes from |
 
 **Why the stall cannot open.** Under `night.no_stall_left`, `_right` or `_here`, for 10 seconds: the first of these that is true, with its second line. They come **with the warning, 60 seconds before the Dim**, while it can still be mended, and once more if it is still not free when the Dim begins. Then the night comes in a later Dim. So no line says "tonight", and none promises that it opens the very next time: there may be a second reason.
 
 | Key | Text | `.do` | When, in this order |
 |---|---|---|---|
-| `night.wait_floor` | There are holes in its ground. | Fill them with whole Blocks, flat as before. | A floor cell is missing, loose or not full |
+| `night.wait_floor` | Its ground has holes, or is not firm. | Use firm, whole Blocks, flat as before. | A floor cell is missing, loose or not full |
 | `night.wait_air` | Something is standing in its place. | Clear the place, up to 14 Blocks high. | A Block or an object is in the way |
-| `night.wait_built` | Something is built too near. | Leave 10 Blocks free on every side. | 10 Blocks away or less |
+| `night.wait_built` | Something is built too near, above or below. | Take it away: 10 deep below, 16 high above. | 10 Blocks from the stall or less |
+
+**Why "above or below":** the place itself reaches 12 Blocks to each side of the stall, so what is built beside it is never too near. Only what lies under its ground, or over its 14 Blocks of air, can be.
 
 **While the night runs,** nobody digs or builds on the stall's place. *This has to stay.* is no answer for somebody who wants to build, so this case has its own line:
 
 | Key | Text | Code (`Refusal`) |
 |---|---|---|
-| `refuse.protected.stall` | Not while the stall is here. | Protected: the stall's place, until dawn |
+| `refuse.protected.stall` | Not while the stall is here. | StallProtected: the stall's place, until dawn |
 
 ### The Other Boot and who drops it
 
