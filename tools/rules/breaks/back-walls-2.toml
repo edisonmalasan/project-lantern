@@ -76,14 +76,14 @@ new = 'world.Height'
 [[break]]
 name = "a wall does not hold on to a wall"
 file = "game/Assets/Lantern/Rules/WallPlacing.cs"
-old = 'world[one].Kind != BlockKind.None || world[one].Wall != WallKind.None'
-new = 'world[one].Kind != BlockKind.None'
+old = 'read(one).Kind != BlockKind.None || read(one).Wall != WallKind.None'
+new = 'read(one).Kind != BlockKind.None'
 
 [[break]]
 name = "a wall does not hold on to a Block"
 file = "game/Assets/Lantern/Rules/WallPlacing.cs"
-old = 'world[one].Kind != BlockKind.None || world[one].Wall != WallKind.None'
-new = 'world[one].Wall != WallKind.None'
+old = 'read(one).Kind != BlockKind.None || read(one).Wall != WallKind.None'
+new = 'read(one).Wall != WallKind.None'
 
 [[break]]
 name = "a box asks for the far ones first"

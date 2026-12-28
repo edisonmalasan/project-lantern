@@ -173,7 +173,12 @@ namespace Lantern.Rules
                 Replay();
             }
             else if (world.Contains(spot))
+            {
                 world[spot] = truth;
+                // This Spot may have held up a neighbouring placement.
+                if (waiting.Any(one => one.Stroke == null && !one.Block.IsDig))
+                    Replay();
+            }
         }
 
         // Replay against the latest ground, never the picture of a previous guess. Publish only the
@@ -181,6 +186,7 @@ namespace Lantern.Rules
         private Refusal Replay()
         {
             var shown = new Dictionary<Spot, Block>(known);
+            Block Read(Spot at) => shown.TryGetValue(at, out Block value) ? value : world[at];
             var stillWaiting = new HashSet<Spot>();
             Painting paint = null;
             Bag bag = null;
@@ -211,7 +217,8 @@ namespace Lantern.Rules
                 Block block = shown[spot];
                 if (request.IsWall)
                 {
-                    if (block.Wall == request.Seen.Wall)
+                    if (block.Wall == request.Seen.Wall && (request.Wall == WallKind.None
+                        || block.Kind == BlockKind.None && WallPlacing.HasHold(Read, spot)))
                         shown[spot] = block.Walled(request.Wall);
                 }
                 else if (request.IsDig)
@@ -219,7 +226,7 @@ namespace Lantern.Rules
                     if (block.Kind == request.Seen.Kind && block.Shape == request.Seen.Shape && block.IsPlaced == request.Seen.IsPlaced)
                         shown[spot] = block.Dug();
                 }
-                else if (block.Kind == BlockKind.None)
+                else if (block.Kind == BlockKind.None && Placing.HasHold(Read, spot))
                     shown[spot] = block.Placed(request.Kind, request.Shape);
             }
             foreach (var pair in shown)

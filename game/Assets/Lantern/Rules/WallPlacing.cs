@@ -26,8 +26,10 @@ namespace Lantern.Rules
             spot.X > 0 && spot.Y > 0 && spot.X < world.Width - 1 && spot.Y < world.Height - 1;
 
         // Beside a Block or another back wall.
-        private static bool HasHold(World world, Spot spot) =>
-            Beside(spot).Any(one => world[one].Kind != BlockKind.None || world[one].Wall != WallKind.None);
+        private static bool HasHold(World world, Spot spot) => HasHold(at => world[at], spot);
+
+        internal static bool HasHold(Func<Spot, Block> read, Spot spot) =>
+            Beside(spot).Any(one => read(one).Kind != BlockKind.None || read(one).Wall != WallKind.None);
 
         private static IEnumerable<Spot> Beside(Spot spot)
         {

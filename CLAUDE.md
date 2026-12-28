@@ -451,6 +451,12 @@ Arrows to friends, pings, and the lists of characters and Worlds, so far without
 - `Leave` returns false when the Host could not save: show `SaveWrong`, then call it again, with `anyway` to lose what is not saved.
 - It saves every 5 minutes (not mid-fight), when somebody comes or goes, and at `Save()`.
 
+### Painting together
+
+For #95, call `WorldGuest.Paint` once per stroke, including on the Host. Pass Spots within one 11 by 11 window, a `PaintSide`, colour (0 scrapes) and the player. For continuous painting keep one `PaintDrag` per press, feed `Step` the footprints from `Painting.At` each frame and call `Finish` on release. `PaintLeft` discounts favourites and paint already on its way.
+
+The Host sends a stroke only where it sent the ground. Paint alone never calls `WorldHost.Changed`. On a Guest, route ground changes through `BlockGuess` so that unanswered building, digging and painting stay in order over the latest ground. The shop and the gift of tools with a pot are slice 4.
+
 ### What the World looks like
 
 U4 and U7 of `docs/sandbox/unity-side.md`, in `Lantern/Rules`. The game does not use them yet.
