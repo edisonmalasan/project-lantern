@@ -7,6 +7,18 @@ namespace Lantern.Tests.Rules
 {
     public sealed partial class WorldMessagesTests
     {
+        [Test]
+        public void NobodySitCalmAndTiltAreNeverDrawnAndSixIsNoOrder()
+        {
+            var chooser = new NobodyChooser(n => n - 1, (NobodyMove[])Enum.GetValues(typeof(NobodyMove)));
+            for (int i = 0; i < 100; i++)
+                Assert.Less((int)chooser.Next(true, new[] { 1 }).Value.Move, 4);
+            Pc reed = Chairs();
+            host.BossAttacks(NobodyHome.Number, 6, 1, now, house.Stove.X);
+            Fight(0.4);
+            Assert.IsFalse(reed.Guest.Attacks.ContainsKey(NobodyHome.Number));
+        }
+
         private Pc Chairs()
         {
             Pc reed = Furnish(2, false);

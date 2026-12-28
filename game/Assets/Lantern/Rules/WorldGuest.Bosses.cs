@@ -8,6 +8,11 @@ namespace Lantern.Rules
     // What the Host says of bosses, and choosing a card of a beaten one.
     public sealed partial class WorldGuest
     {
+        public bool IsSitting { get; private set; }
+        public void StandUp() => IsSitting = false;
+        public bool CanSit(Spot seat, byte bench, Body player) => false;
+        public Refusal Sit(Spot seat, byte bench, Body player) => Refusal.NotYet;
+
         private readonly Dictionary<int, BossState> bosses = new Dictionary<int, BossState>();
         private readonly Dictionary<int, BossAttack> attacks = new Dictionary<int, BossAttack>();
         private readonly Dictionary<int, BossSnare> snares = new Dictionary<int, BossSnare>();
