@@ -76,5 +76,45 @@ namespace Lantern.Tests.Rules
                 new[] { MobKind.Crowcoat, MobKind.LuckyGulp },
                 ShoppingList.Of(new LandHere(LandKind.LongMeadow), MetOf(MobKind.Gulp, MobKind.ChimneyMole), custom));
         }
+
+        // Slice 3: Dirty Fingernails (#3H.2).
+
+        [Test]
+        public void DirtyFingernailsSpeedsUpOnlyLooseAndSoilEvenWhenPlacedOrStacked()
+        {
+            var wornTwice = new Bag();
+            wornTwice.Put(10, new Stack(ItemKind.DirtyFingernails, 1));
+            wornTwice.Put(11, new Stack(ItemKind.DirtyFingernails, 1));
+            Assert.IsTrue(wornTwice.Wear(10, ItemKind.DirtyFingernails));
+            Assert.IsTrue(wornTwice.Wear(11, ItemKind.DirtyFingernails));
+
+            var inBagOnly = new Bag();
+            inBagOnly.Put(10, new Stack(ItemKind.DirtyFingernails, 1));
+
+            double Speed(Block block, int pick, Bag bag, int extra = 0) =>
+                1.0 / Digging.SecondsFor(block, pick, Digging.Faster(bag, block.Kind, extra)).Value;
+
+            foreach (BlockKind loose in new[] { BlockKind.Rubble, BlockKind.Silt, BlockKind.Snow, BlockKind.Sand, BlockKind.PackedSand })
+            {
+                Assert.AreEqual(3.75, Speed(new Block(loose), 1, wornTwice), 0.001, loose.ToString());
+                Assert.AreEqual(3.75, Speed(default(Block).Placed(loose), 1, wornTwice), 0.001, $"placed {loose}");
+                Assert.AreEqual(3.0, Speed(new Block(loose), 1, inBagOnly), 0.001, $"unworn {loose}");
+            }
+
+            foreach (BlockKind soil in new[] { BlockKind.MeadowSoil, BlockKind.FrozenSoil })
+            {
+                Assert.AreEqual(1.875, Speed(new Block(soil), 1, wornTwice), 0.001, soil.ToString());
+                Assert.AreEqual(1.875, Speed(default(Block).Placed(soil), 1, wornTwice), 0.001, $"placed {soil}");
+                Assert.AreEqual(1.5, Speed(new Block(soil), 1, inBagOnly), 0.001, $"unworn {soil}");
+            }
+
+            foreach (BlockKind other in new[] { BlockKind.Stone, BlockKind.Timber, BlockKind.Sandstone, BlockKind.Ice, BlockKind.Brick })
+                Assert.AreEqual(1.5, Speed(new Block(other), 1, wornTwice), 0.001, other.ToString());
+
+            Assert.AreEqual(4.05, Speed(new Block(BlockKind.Silt), 1, wornTwice, 10), 0.001, "percentage points add");
+            Assert.AreEqual(8.5, Speed(new Block(BlockKind.Silt), 10, wornTwice), 0.001, "caps at 8.5");
+            Assert.IsNull(Digging.SecondsFor(new Block(BlockKind.HardStone), 2, Digging.Faster(wornTwice, BlockKind.HardStone)));
+            Assert.AreEqual(4.0 / 3, Speed(new Block(BlockKind.HardStone), 3, wornTwice), 0.001);
+        }
     }
 }
