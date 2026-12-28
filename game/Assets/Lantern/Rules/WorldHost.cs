@@ -233,6 +233,8 @@ namespace Lantern.Rules
             falls = new LooseFalls(world, objects, loose, IsKept, IsLent);
             falls.Trickle += at => TellCue(WorldCue.Trickle, at);
             falls.Lands += at => TellCue(WorldCue.Lands, at);
+            falls.ComesThrough += ComesDownOn;
+            falls.MakesRoom = MakeRoom;
             threadTuning = threads ?? new ThreadTuning();
             threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
@@ -334,6 +336,7 @@ namespace Lantern.Rules
             TellAllRollers(guest);
             TellAllConkers(guest);
             TellAllIce(guest);
+            TellAllFalls(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
             TellQuests(guest);
@@ -645,6 +648,7 @@ namespace Lantern.Rules
             TellAllRollers(guest);
             TellAllConkers(guest);
             TellAllIce(guest);
+            TellAllFalls(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
             TellQuests(guest);
