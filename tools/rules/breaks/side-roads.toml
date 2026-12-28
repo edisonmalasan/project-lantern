@@ -1,5 +1,8 @@
 # The ways down into the side lands and the road below them: slice 4 of docs/sandbox/ticket-lands-places.md, #73.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = 'the row of the road'
 file = 'game/Assets/Lantern/Rules/Making/WorldRecipe.cs'

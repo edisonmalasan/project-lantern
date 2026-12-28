@@ -150,6 +150,13 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Drawn(first), Drawn(larger));
         }
 
+        // As in MadeWorldTests: these numbers may change only when a change is meant to change the Worlds of this size.
+        [TestCase(1, 12066814982679486086ul)]
+        [TestCase(7, 9245137527595401699ul)]
+        [TestCase(42, 13529727243722617263ul)]
+        public void TheSameSeedGivesTheSameLargerWorldForEver(int seed, ulong expected) =>
+            Assert.AreEqual(expected, Make(seed).CheckNumber());
+
         [Test]
         public void TheSameSeedGivesTheSameWorld() => Assert.AreEqual(Make(7).CheckNumber(), Make(7).CheckNumber());
 

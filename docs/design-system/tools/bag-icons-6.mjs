@@ -30,11 +30,11 @@ const ice = '#578cad', iceTop = '#d4ebf4', iceLow = '#36627f', sand = '#c4ab72',
 const rock = '#80664a', rockTop = '#a38968', rockLow = '#57442f', cut = '#947b5c', cutTop = '#b89f7d', cutLow = '#66523b';
 const leaf = '#87b07b', leafDk = '#4a7854', salt = '#6e8f7c', saltDk = '#486357', teal = '#4b7f80', tealDk = '#2e5558';
 
-/** One of the thumbs' skates: a wooden sole on a blade that curls up in front, with its strap. */
+/** One of the thumbs' skates: a wooden sole on a broad blade that curls up in front, with its strap. */
 const skate = (x, y, turn, k) => G([
-  L('M-14 9H8Q16.4 8.6 16 2.6Q15 -.8 12 1.4', ink, 6), L('M-9 3V9M5 3V9', ink, 5.6), L('M-9 3V9M5 3V9', steelDk, 2.2), L('M-14 9H8Q16.4 8.6 16 2.6Q15 -.8 12 1.4', steel, 2.6),
-  shape('M-14 -1.4H8Q11.4 -.6 11 3.4H-14Z', wood, 1.9), P('M-13 1.4H10V2.6H-13Z', woodDk),
-  L('M-8.6 -1Q-8.4 -9.4 -2.4 -9.4Q3.8 -9.4 4 -1', ink, 6.2), L('M-8.6 -1Q-8.4 -9.4 -2.4 -9.4Q3.8 -9.4 4 -1', leatherLt, 3), shape('M-5 -11.8H.4V-7H-5Z', brass, 1.6),
+  shape('M-15.6 2H9.4Q11.4 1.8 11 -.8L16.6 -2.4Q19.6 8.8 8.8 9H-13.2Z', '#bccfd6', 2.1), P('M-14 6.6H9.4Q14.4 6.4 15.8 2Q16.4 7.8 8.8 8H-12.8Z', steelDk),
+  L('M-7.4 -2.4Q-7 -7.4 -2 -7.4Q3 -7.4 3.4 -2.4', ink, 7), L('M-7.4 -2.4Q-7 -7.4 -2 -7.4Q3 -7.4 3.4 -2.4', leatherLt, 3.4),
+  shape('M-14 -3H6.6Q10.4 -2.4 10.2 2.2H-14Z', wood, 1.9),
 ].join(''), `translate(${x} ${y}) rotate(${turn}) scale(${k})`);
 
 const art = {
@@ -74,7 +74,7 @@ const art = {
   ].join(''),
 
   // Two, small enough for thumbs.
-  'thumb-skates': [skate(24.6, 14.6, -9, .87), skate(19.6, 31.4, -9, .88)].join(''),
+  'thumb-skates': [skate(25, 13.4, -7, .9), skate(18.6, 33, -7, .9)].join(''),
 
   // Sand in it already.
   'bucket-and-spade': [

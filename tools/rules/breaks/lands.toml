@@ -1,5 +1,8 @@
 # Which land a place is, which Mobs come there, and what is saved and sent of it (#66). How this works: tools/break_rules.py
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "window: one narrower"
 file = "game/Assets/Lantern/Rules/LandTable.cs"

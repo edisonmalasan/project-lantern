@@ -16,7 +16,7 @@ Use the current binding on the device that started the press. The defaults are *
 |---|---|
 | Eligible after a minute within 2 Blocks | Bound button and `help.last_lamp`, or `help.home_key` with a working key. No ring until pressed. |
 | Fresh press at full health | Empty ring and `home.full`, “Hold 3 seconds to return to your last lamp.” |
-| Hurt with less than the current heal cost | Ring and `home.low`, “Too little Light to heal. Hold 3 seconds to return to your last lamp.” Use `WorldGuest.HealCosts` with the Lamplighter discount. |
+| Hurt with less than the current heal cost | Ring and `home.low`, “Too little Light to heal. Hold 3 s for your last lamp.” Use `WorldGuest.HealCosts` with the Lamplighter discount. |
 | Host confirms the ordinary route | Keep that instruction visible. Give the ring the accessible label `help.last_lamp_filling`. A synchronous reply must leave the first sentence readable. |
 | Let go before 3.00 s, walk, jump, dash, attack, use, open a menu or lose control | Clear the ring and button quietly. A pull, snare, new thread or drift over ¼ Block from the starting centre also interrupts. Looking around is fine. Release before trying again. |
 | Still held at 3.00 s | Send `Held` once. The ring stays full until the answer. The player can let go and remains vulnerable. The Host must also count three seconds. |
@@ -63,7 +63,7 @@ Wick sees only the signs. Use the friend variant of `HomeAnswer` for each travel
 
 **7.** Stand still over either half of a placed bed, outside build mode. Bun and letter actions come first. Show `help.rest_here` beside Interact (**E** or **D-pad up**). Tap once. Only after `Rest` succeeds show `bed.mine`. This sets the last bed slept in for this character in this World. Walking past changes only the usual wake list. An old bed for springs cannot be set.
 
-**8.** Show `item.latchkey.card` once the key works. Check `Bag.CountOf` in step 2 and `Bag.IsWearing` from 3H.1. A hidden worn key works. During the first frames show `home.key_full` or `home.key_low`. Both say “go home” until the Host names a route.
+**8.** Show `item.latchkey.card` and, under it, `item.latchkey.more` once the key works. Check `Bag.CountOf` in step 2 and `Bag.IsWearing` from 3H.1. A hidden worn key works. During the first frames show `home.key_full` or `home.key_low`. Both say “go home” until the Host names a route.
 
 [The item card and two independent previews · 1920 × 1080 · 150%](look/going-home/choice-1920.png)
 

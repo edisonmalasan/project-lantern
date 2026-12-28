@@ -21,6 +21,8 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** so `STATE.md` stays sho
 - **`3S.2` four conditions (Producer-approved):** what happens to a player always reaches that player; a thread is live when either end is; gifts and prices stay with whoever they belong to; a fighter who left still hears how the fight ended.
 - **Word rules:** *Conker* is fine as the plain chestnut name in-game, never in advertising. *"Lamp cage"* is called **brow plate**.
 
+- **Icicle, Camel Spit and cover:** `WorldHost.Weapons.Strike`, `WorldHost.Night.Shoves` and Camel Spit's `FirstInSpit` still test cover against the joined rectangle of a Mob's trail, so an Icicle can hit round a corner the Mob never stood at. The Boot asks about bodies the Mob really had (`feat/boot-mend`); do the same here once that is merged.
+
 ## Painter's queue & Artist follow-ups
 
 - **Raster painting queue:** done and merged so far: Crumb's bakery stall (`art/crumbs-stall`), Hill Ram body/head & 24-cut motion (`art/hill-ram-repaint`, `art/hill-ram-parts`), Crowcoat & Dandelion Owlet painted cuts and pass-2 motion (`art/crowcoat`, `art/dandelion-owlet`, `art/meadow-mob-moves`), and Whitewood & Singing Dunes painted ground (`art/side-lands-ground` `4a484638`).

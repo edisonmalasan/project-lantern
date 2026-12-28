@@ -2,6 +2,9 @@
 
 # Where it may stand
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "an object that has no Item is placed"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"

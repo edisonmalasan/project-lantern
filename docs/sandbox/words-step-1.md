@@ -96,16 +96,16 @@ The name of the Block and of the item in the bag is the same. The word behind th
 
 ## 5. The nine weapons
 
-**`.thread` is shown only when that part is built.** For six of the nine it belongs to version 2.
+**`.thread` is shown only when that part is built.** For two of the nine it still belongs to version 2; the rules have the other seven.
 
 | Key | Name | `.card` | `.trick` | `.thread` |
 |---|---|---|---|---|
-| `item.stray_hand` | Stray Hand | The hand of a big clock. It misses its clock. | Hit in time with the ticks. The third hit reaches further. | On your thread: it hits all around you. (2) |
-| `item.springbow` | Springbow | A small bow with a bed spring. Boing. | Hold until the third click for the strongest shot. | On your thread: your speed makes the shot fly further. (2) |
-| `item.pocket_candle` | Pocket Candle | Throws small flames. | Hold: a flame sticks to a wall. Hit it, and it jumps. | On your thread: the flame runs to the other end. (2) |
+| `item.stray_hand` | Stray Hand | The hand of a big clock. It misses its clock. | Hit in time with the ticks. The third hit reaches further. | On your thread: it hits all around you. |
+| `item.springbow` | Springbow | A small bow with a bed spring. Boing. | Hold until the third click for the strongest shot. | On your thread: your speed makes the shot fly further. |
+| `item.pocket_candle` | Pocket Candle | Throws small flames. | Hold: a flame sticks to a wall. Hit it, and it jumps. | On your thread: the flame runs to the other end. |
 | `item.street_lamp` | Street Lamp | A whole lamp post. Slow, and very heavy. | Keep holding: it stays in the ground, a light and a hook. | Swing from it. Your friends can too. |
 | `item.nine_skips` | Nine Skips | A flat stone. Each skip makes it hit harder. | Hit it back. A friend can hit it back to you. | Tap your thread on the stone to catch it. (2) |
-| `item.low_note` | Low Note | One deep note that goes through the ground. | Listen: an empty place behind a wall answers. | On your thread: it hits at the other end. (2) |
+| `item.low_note` | Low Note | One deep note that goes through the ground. | Listen: an empty place behind a wall answers. | On your thread: it hits at the other end. |
 | `item.grumpy_box` | Grumpy Box | Put it down. It hits Mobs that come too near. | Stand on its lid, wait for the tune, and fly. | Pull a friend onto the lid. They will thank you. Later. |
 | `item.doorknocker` | Doorknocker | Fast and short. Old Hush's own. | Three knocks open a door: then all hits hurt more. | Pull a friend in: that counts as the third knock. (2) |
 | `item.walking_kettle` | Walking Kettle | It runs beside you and bumps into Mobs. | When it whistles, kick it. | Tap your thread on it, and it flies to you. |
@@ -375,6 +375,8 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 | `save.failed.do` | Your last save is safe. We try again in a moment. |
 | `save.retry_leave.do` | Nothing is lost yet. Free some space, then try again. |
 | `save.ended.do` | What you did since the last save may be lost. |
+| `save.elsewhere` | Another copy of the game has saved this in the meantime. |
+| `save.elsewhere.do` | That save stays. What you did here cannot be saved. |
 | `load.loading` | Opening your World... |
 | `load.failed` | Your World or your character could not be opened. |
 | `load.failed.do` | Try again. If that does not help, restart your PC. |
@@ -428,6 +430,8 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 | While playing. The game tries again by itself | `save.failed.do` |
 | The Host chose Save and leave. The World is still open and everybody is still in it | `save.retry_leave.do` |
 | The game is over, for a Host or a Guest | `save.ended.do` |
+
+**`SavedElsewhere` is another matter:** the disk is not full, and trying again does not help. Then `save.elsewhere` and its `.do` take the place of both. It should not happen, for a World that is open is locked (`load.in_use`).
 
 - `pause.leave_anyway` is there only in the second case. It tries to save once more. If that works, nothing is lost and no line is needed.
 - `end.host_left.do` and `end.lost.do` promise that what you carry is safe. Show them only when that save is certain, otherwise the first line alone.

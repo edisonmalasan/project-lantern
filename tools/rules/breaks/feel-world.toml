@@ -1,5 +1,8 @@
 # U1: the fixed World from its sheet, and a refusal of the Host's said to the screen.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "feel world: the text is not the sheet's"
 file = "game/Assets/Lantern/Rules/Making/FeelWorld.Text.cs"

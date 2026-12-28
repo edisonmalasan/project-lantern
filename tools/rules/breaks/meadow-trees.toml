@@ -1,5 +1,8 @@
 # The trees of the Long Meadow: slice 5 of #72.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "the Meadow is planted"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"

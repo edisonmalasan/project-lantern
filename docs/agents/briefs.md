@@ -26,10 +26,10 @@ Every paused role is listed below with its exact branch, head commit, and unfini
 - **Branch & head:** `origin/feat/camel-spit` at `751ee148` (`#91` Camel Spit, `Messages 65`; `rules` `52240458417` red). *(Earlier branch `origin/feat/thigh-bone` `d2af2ea0` is already finished, Producer PASS, and queued in count `52244521437`.)*
 - **Left unfinished:** 4 code commits + 1 test commit (`a2aa6ba3`..`751ee148`) are pushed, but `rules` `52240458417` failed; fix the failure, merge `origin/next-playtest` (`9103a643`), finish remaining Camel Spit slices/planted mistakes per `ticket-land-weapons.md`, pass Linux & Windows `rules`, and hand off. See [Brief P1](#p1-next-free-programmer-finish-camel-spit-91-featcamel-spit). **Report to the Producer only.**
 
-### Paused — Artist and Animator
+### Artist and Animator
 
-- **Branch & head:** none open (`art/bag-icons-2` `6cfa9a89` is merged). The fir, palm, cactus and saltwort are cut by the Producer and merged.
-- **Left unfinished:** frost mint, snow boulders and the background birches (W5 in [painted-side-lands.md](../design-system/painted-side-lands.md)), then the drawn traps of `3C.3–6` ([painted-bosses-and-traps.md](../design-system/painted-bosses-and-traps.md)). Start from `origin/next-playtest`. `[skip ci]`, **report to the Producer only.**
+- **In work:** `art/lost-things`: the five lost things, their stitch marks, the cross boot and umbrella ([plan](../design-system/painted-step-2-npcs.md), #98). Then the Lost Postman (#96) and Peg (#99) from the same plan.
+- **After those:** things that stand in the World without a picture of their own: boat, apple tree, dinner bell, practice dummy, lamp post, empty plot, signpost, memory lamp. The traps of step 3 are drawn and passed.
 
 ### Paused — UI/UX Designer
 

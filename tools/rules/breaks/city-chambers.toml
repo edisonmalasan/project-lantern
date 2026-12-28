@@ -1,5 +1,8 @@
 # The chambers of the larger World and the ways between them: slice 2b-2a of #73.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "the lowest row of chambers"
 file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
