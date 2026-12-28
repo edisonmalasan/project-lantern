@@ -55,7 +55,7 @@ For [the map](screens-three.md#1-world-map). Reused: `help.close`, `menu.cancel`
 | `map.wait_lamp` | Lighting the way | The wait after you asked, at the left end of its line |
 | `map.wait_left` | {number} s left | At the right end of the same line, over the bar. It may end sooner. New key: the drawing sets the two apart |
 | `map.wait_range` | Stay within 3 Blocks |  |
-| `map.travel_cancelled` | Called off. You stay here. | Only if you pressed Cancel. For the other reasons: `map.hit`, `map.ghost`, `refuse.boss_awake`, `map.out` |
+| `map.travel_cancelled` | Called off. You stay here. | Only if you pressed Cancel. For the other reasons: `map.travel_timeout`, `map.travel_far`, `map.travel_unsafe`, `map.hit`, `map.ghost`, `refuse.boss_awake`, and `map.out` if one of the two lamps goes out, is broken or is taken away. If the connection ends, no line |
 | `map.travel_timeout` | The other lamp took too long. Try again. | 10 seconds are over |
 | `map.travel_far` | You walked away from the lamp. | More than 3 Blocks |
 | `map.travel_unsafe` | No safe ground at that lamp. |  |
@@ -114,9 +114,12 @@ For [potions](screens-three.md#3-potions-and-effects). Reused: `bag.potions`, `i
 | `item.miners_potion` | Miner's potion | You dig a quarter faster. |
 | `item.glow_potion` | Glow potion | Your light reaches twice as far. |
 | `item.steady_potion` | Steady potion | Blows push you only half as far. |
+| `item.heat_potion` | Heat potion | Burning hurts you only half as much. |
+| `item.calm_potion` | Calm potion | Mobs turn up only half as often. |
+| `item.loud_potion` | Loud potion | Mobs turn up twice as often. |
 | `item.wrong_potion` | Wrong potion | Harmless. For a minute, something about you is odd. |
 
-The last three cards and the name *Wrong potion* had no draft. How long a potion lasts stands on the card as a number.
+The cards from *Steady potion* on and the name *Wrong potion* had no draft. Calm and Loud say *how often*, not *how many*: the most that can be there at once stays the same. How long a potion lasts stands on the card as a number.
 
 ## 4. Dot, the shop and the wishes
 
@@ -157,7 +160,7 @@ For [the jobs](screens-three.md#5-one-job-for-the-world). Reused: `who.of` for c
 | `dot.done` | Job done. Come back next Bright. |  |
 | `dot.fifth` | An Outfit piece for each of us, too. |  |
 | `dot.lamps` | Light the street |  |
-| `dot.lamps.do` | Light 5 dead street lamps in the Lamp Streets. |  |
+| `dot.lamps.do` | Light 5 dead street lamps in the Sunk City. |  |
 | `dot.post` | Three letters, three doors | "Right Address" is already [a First](people-and-firsts.md#8-firsts), for a single letter |
 | `dot.post.do` | Bring 3 of the Lost Postman's letters to their doors. |  |
 | `dot.mob` | Somebody complains |  |
@@ -200,21 +203,37 @@ For [the six devices](step-3-numbers.md#3c--six-devices). None of them had words
 | Key | Name | `.card` | `.more` |
 |---|---|---|---|
 | `item.pin_organ` | Pin organ | The red key turns, then five pins fly out in a row. | Tie it to a trip thread, and it waits for that instead. |
-| `item.trip_thread` | Trip thread | Tie it to a trap. Whoever crosses it sets the trap off. | Straight across or straight up, 16 Blocks at most. |
+| `item.trip_thread` | Trip thread | Tie it to a trap. Whoever crosses it sets the trap off. | Straight across or up. Its ends are at most 16 Blocks apart. |
 | `item.spring_plate` | Spring plate | It throws you 8 Blocks up, or 10 to the side. No harm done. | Jump, dash or use your thread to end the flight sideways. |
 | `item.hour_weight` | Hour weight | Its chain rattles. It falls, then rolls 20 Blocks at most. | It breaks no Block. A wall stops it, and there it lies. |
 | `item.steam_valve` | Steam valve | It whistles, then steams. It hurts and pushes you 6 Blocks. | You are wet afterwards. It starts again by itself. |
-| `item.popper_mine` | Popper mine | The fuse burns, then it bursts and tears soft ground open. | It works once. Nothing is left of it. |
+| `item.popper_mine` | Popper mine | The fuse burns, then it bursts. It breaks earth and stone. | It works once. Hard rock and what you built stay whole. |
 
 | Key | Text | When |
 |---|---|---|
-| `trap.thread_end` | The end of your thread sets it off. So you can stand back. | On the card of the four, under `.more`. Not on the pin organ: that comes in `3C.2b` |
+| `trap.thread_end` | The end of your thread sets it off. So you can stand back. | On the card of the four, under `.more`. Not on the pin organ yet. From `3C.2b` on also there, but only while it is not tied: a tied one waits for its trip thread alone |
 | `trap.all` | It hurts Mobs, you and your friends alike. | On the cards of pin organ, hour weight, steam valve and popper mine |
 | `help.trap_glint` | Something glints. Look before you step | First time a trap glints in your picture, without a button |
-| `help.trap_thread` | Set it off with your thread | One of the four is in reach of your thread, until you did it once. With the button of the Tether |
-| `help.trap_fly` | Jump or dash to stop flying | First time a spring plate throws you to the side. With the button for Jump |
+| `help.trap_thread` | Set it off with your thread | One of the four is in reach of your thread, until you did it once. From `3C.2b` on also a pin organ that is not tied. With the button of the Tether |
+| `help.trap_fly` | Jump or dash to stop flying | First time a spring plate throws you to the side. With the button for Jump. Your thread ends the flight too: that stands on the card, for this line has one button and seven words |
 
 **Two things to know when building:** the end of a Tether counts within half a Block of the mark, and a thread that only passes through sets off nothing but a trip thread. The words promise no more than that. No line says how far the glint reaches.
+
+### When a trap cannot be placed or picked up
+
+The rules are settled in [the Game Designer's review](review-words-step-3.md#2-settled-rules-when-a-trap-cannot-be-placed-or-picked-up-3c2b-and-writer), for `3C.2b`. Only whoever tried it sees the line, and nothing is lost. The order there decides which line comes if two fit.
+
+| Key | Text | When |
+|---|---|---|
+| `refuse.trap_ground` | It needs a firm Block right under it. | A trap that stands. A level trip thread needs one under each end, an upright one under its lower end |
+| `refuse.trap_ceiling` | It needs a firm Block right above it. | The hour weight |
+| `refuse.thread_shape` | Straight across or up only, and 1 to 16 Blocks apart. | The trip thread is slanting, too long, or has both ends in one place |
+| `refuse.thread_tie` | There is nothing here to tie it to. | You tie a trip thread to an empty Spot or to something that cannot wait for it |
+| `refuse.trap_busy` | Only from its quiet side, and only when it is still. | You take it up with the hammer while it warns or fires, or from where it would hit you |
+
+Reused from [step 1](words-step-1.md#8-why-something-does-not-work): `refuse.ghost`, `refuse.not_arrived`, `refuse.no_more`, `refuse.changed`, `refuse.too_far`, `refuse.protected`, `refuse.taken`; from [step 2](words-step-2.md) `refuse.protected.stall`. A full bag is no reason: the trap falls to the ground as a thing.
+
+Tying has its own line because `refuse.cannot_be_placed`, *You cannot place this*, would be wrong there: the thread is placed already.
 
 ## 8. Metal
 
@@ -222,7 +241,7 @@ For [the six devices](step-3-numbers.md#3c--six-devices). None of them had words
 
 | Key | Name | `.card` |
 |---|---|---|
-| `item.cold_iron_bar` | Cold iron | From hard ground, deep down or under the snow. |
+| `item.cold_iron_bar` | Cold iron | Melted from hard ore, deep down or under the snow. |
 | `station.forge_3` | Forge 3 | It also melts cold iron, and makes weapons stronger still. |
 
 ## 9. What is measured, and what is open
@@ -230,4 +249,4 @@ For [the six devices](step-3-numbers.md#3c--six-devices). None of them had words
 - **Measured** at the sizes in the drawings, in Segoe UI, Arial and Verdana: the reworded lines on the map, on the street, on the Shelf, at Dot's and in the help line fit one line each. In Verdana **and** a third longer the longest of them take two, such as `map.travel_timeout`, `drink.wait`, `shop.changed` and `wish.needs`. For the travel reasons I took the place of the help line, 676 wide, as no drawing shows them. The cards of the traps are within 60 letters, but not measured.
 - **The names of the traps** are for Marketing to search: *Pin organ, Hour weight, Popper mine.* *Steam valve, Trip thread* and *Spring plate* are plain words. So are the signs, but *Mind your head* and *No standing* are meant to sound like any street.
 - **The game's own type** is not chosen. Measure again then.
-- **Not here:** what the screen says when a trap cannot be placed or picked up. The rules for that come with `3C.2b` and the placing.
+- **The lines about placing traps** fit one line at 840 wide. In Verdana and a third longer the two longest take two.

@@ -1,6 +1,6 @@
 # Small test worlds for the traps (3C.2 to 3C.6)
 
-Written 2026-12-26 by the Level Designer, for [3C](step-3.md#3c) and [3C · Six devices](step-3-numbers.md#3c--six-devices). Every drawing is at most **24 × 12 Blocks**, using the marks of [the step 3 places](places-step-3.md):
+Written 2026-12-26 by the Level Designer, for [3C](step-3.md#the-world-life-and-gear) and [3C · Six devices](step-3-numbers.md#3c--six-devices). Every drawing is at most **24 × 12 Blocks**, using the marks of [the step 3 places](places-step-3.md):
 
 - `.` air
 - `#` solid natural stone (hard enough to stop pins unless noted)

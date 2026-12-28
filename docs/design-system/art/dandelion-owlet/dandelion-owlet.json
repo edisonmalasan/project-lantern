@@ -1,0 +1,98 @@
+{
+ "name": "dandelion-owlet",
+ "pixelsPerUnit": 160,
+ "width": 1024,
+ "height": 152,
+ "parts": [
+  {
+   "name": "bud",
+   "x": 8,
+   "y": 8,
+   "width": 92,
+   "height": 136,
+   "hingeX": 35.43,
+   "hingeY": 128.86
+  },
+  {
+   "name": "full-head",
+   "x": 108,
+   "y": 8,
+   "width": 132,
+   "height": 126,
+   "hingeX": 66.12,
+   "hingeY": 73.68
+  },
+  {
+   "name": "wing-up",
+   "x": 248,
+   "y": 8,
+   "width": 154,
+   "height": 118,
+   "hingeX": 9.42,
+   "hingeY": 106.01
+  },
+  {
+   "name": "wing-down",
+   "x": 410,
+   "y": 8,
+   "width": 132,
+   "height": 110,
+   "hingeX": 12.09,
+   "hingeY": 18.89
+  },
+  {
+   "name": "bald-body",
+   "x": 550,
+   "y": 8,
+   "width": 82,
+   "height": 82,
+   "hingeX": 40.85,
+   "hingeY": 52.63
+  },
+  {
+   "name": "claws",
+   "x": 640,
+   "y": 8,
+   "width": 78,
+   "height": 69,
+   "hingeX": 26.5,
+   "hingeY": 7.13
+  },
+  {
+   "name": "seed-1",
+   "x": 726,
+   "y": 8,
+   "width": 43,
+   "height": 61,
+   "hingeX": 21.36,
+   "hingeY": 30.03
+  },
+  {
+   "name": "seed-2",
+   "x": 777,
+   "y": 8,
+   "width": 40,
+   "height": 56,
+   "hingeX": 20,
+   "hingeY": 28.15
+  },
+  {
+   "name": "eye",
+   "x": 825,
+   "y": 8,
+   "width": 48,
+   "height": 48,
+   "hingeX": 24,
+   "hingeY": 24
+  },
+  {
+   "name": "lid",
+   "x": 881,
+   "y": 8,
+   "width": 30,
+   "height": 30,
+   "hingeX": 15,
+   "hingeY": 15
+  }
+ ]
+}

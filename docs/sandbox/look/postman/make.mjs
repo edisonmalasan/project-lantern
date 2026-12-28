@@ -10,8 +10,8 @@ import { delivery } from '../street-hud.mjs';
 import { draw } from '../step-3/screen.mjs';
 
 const home = dirname(fileURLToPath(import.meta.url));
-// Only these two lines are proposals. A line from the Writer always wins.
-const words = new Map([['help.letter_bat', 'Hit a letter back'], ['letter.friend', 'Do not hit the Postman.']]);
+// The Writer's sheet below takes precedence over both defaults.
+const words = new Map([['help.letter_bat', 'Hit a letter back'], ['letter.friend', 'Do not hit him. A friend has his letter.']]);
 for (const row of readFileSync(join(home, '../../words-step-2.md'), 'utf8').split(/\r?\n/)) {
   const match = row.match(/^\| `([\w.]+)` \| ([^|]+) \|/);
   if (match) words.set(match[1], match[2]);
