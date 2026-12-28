@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -168,6 +170,173 @@ namespace Lantern.Tests.Rules
             Mobs.Add(new MobState(MobKind.MothLamp, 165.5f, a.Body.Y, false).Doing(MobAct.Warns, now, a.Body.X, a.Body.Y));
             Assert.AreEqual(answer, HomeAnswers(a));
             Assert.AreEqual(HomeResult.Lamp, HomeAnswers(b), "it is too far from this one");
+        }
+
+        // ---- What a Guest's PC asks for meanwhile
+
+        // What follows the first fifteen bytes of a request. Numbers and Spots at which there is nothing: asking is enough.
+        private static byte[] Holding(params object[] parts)
+        {
+            using var bytes = new MemoryStream();
+            using var writer = new BinaryWriter(bytes);
+            foreach (object part in parts)
+                switch (part)
+                {
+                    case bool yes: writer.Write(yes); break;
+                    case byte one: writer.Write(one); break;
+                    case ushort two: writer.Write(two); break;
+                    case int four: writer.Write(four); break;
+                    case float number: writer.Write(number); break;
+                    case double time: writer.Write(time); break;
+                    case byte[] many: writer.Write(many); break;
+                    default: throw new ArgumentException($"No way to write {part}.");
+                }
+            writer.Flush();
+            return bytes.ToArray();
+        }
+
+        private static TestCaseData Asks(string name, byte kind, params object[] parts) =>
+            new TestCaseData(kind, Holding(parts)).SetArgDisplayNames(name);
+
+        private const byte No = 0, One = 1;
+        private const int Nobody = 999;
+        private static readonly byte[] Somewhere = Holding((ushort)150, (ushort)120);
+        private static readonly byte[] ABrick = Holding((ushort)ItemKind.Brick, One, No, No, No);
+        private static readonly byte[] ABlow = Holding(1, (ushort)ItemKind.StrayHand, (ushort)ItemKind.StrayHand,
+            160.5f, 150.4f, 1f, 0f, 0d, One, 1f, false, false, No, No);
+
+        private static IEnumerable<TestCaseData> WhatThePlayerDoes()
+        {
+            yield return Asks("Dig", 3, Somewhere, new byte[8]);
+            yield return Asks("Place", 4, Somewhere, No, One, ABrick);
+            yield return Asks("PutObject", 5, Somewhere, One, ABrick);
+            yield return Asks("TakeObject", 6, Somewhere, (byte)ObjectKind.Lamp);
+            yield return Asks("UseDoor", 7, Somewhere, true);
+            yield return Asks("MoveInChest", 8, Somewhere, false, No, true, No, false, false, false);
+            yield return Asks("SendToOtherSide", 9, Somewhere, false, No, ABrick);
+            yield return Asks("WholeChest", 10, Somewhere, (byte)ChestWish.Sort);
+            yield return Asks("MoveInBag", 11, One, No, ABrick, false);
+            yield return Asks("Mark", 12, One, ABrick, true);
+            yield return Asks("Wear", 13, One, ABrick, (byte)WearKind.Boots, No);
+            yield return Asks("SortBag", 14);
+            yield return Asks("Make", 15, (ushort)0);
+            yield return Asks("Upgrade", 16, (ushort)0, One, ABrick);
+            yield return Asks("Throw", 17, One, ABrick, (ushort)1, 161f, 151f, false);
+            yield return Asks("LetGo", 20);
+            yield return Asks("ShakeOff", 22);
+            yield return Asks("ChooseCard", 23, (ushort)ItemKind.StrayHand);
+            yield return Asks("Use", 24, ABlow);
+            yield return Asks("BreakOff", 25, 1);
+            yield return Asks("Bat", 27, 1, Nobody, 1, 1, 160.5f, 150.4f, 1f, 0f, false, 0d, 0);
+            yield return Asks("Leave a lamp", 28, (byte)LeftThing.Lamp, 1, Somewhere, No);
+            yield return Asks("Leave a box", 28, (byte)LeftThing.Box, 1, Somewhere, No);
+            yield return Asks("Leave Little Uncle", 28, (byte)LeftThing.Uncle, 1, Somewhere, No);
+            yield return Asks("PullOut", 29, 1);
+            yield return Asks("CallBack", 30);
+            yield return Asks("Heal", 33, 0);
+            yield return Asks("StopHeal", 34);
+            yield return Asks("ToLamp", 35);
+            yield return Asks("Shove", 36);
+            yield return Asks("PassLight", 37);
+            yield return Asks("StopPassing", 38);
+            yield return Asks("Order", 40, 1, Somewhere);
+            yield return Asks("Kick", 41, 1, Nobody);
+            yield return Asks("TakeOff", 42, (byte)WearKind.Boots, No, ABrick);
+            yield return Asks("UseUp", 43, One, ABrick);
+            yield return Asks("HoldLamp", 44, 1);
+            yield return Asks("Gather", 47, Somewhere, (byte)ObjectKind.Lamp);
+            yield return Asks("OpenChest", 48, Somewhere);
+            yield return Asks("TakeShape", 51, 1, Somewhere);
+            yield return Asks("PlaceWall", 52, Somewhere, (ushort)WallKind.BuiltStone);
+            yield return Asks("BreakWall", 53, Somewhere, (ushort)WallKind.BuiltStone);
+            yield return Asks("WatchDoor", 54, Somewhere);
+            yield return Asks("EscapeNoose", 56, Nobody, 0d);
+            yield return Asks("Open a shop", 57, One, One);
+            yield return Asks("Close a shop", 57, (byte)6);
+            yield return Asks("UsePersonal", 58, new byte[16], byte.MaxValue);
+            yield return Asks("Quest", 59, One);
+            yield return Asks("Paint", 60, Somewhere, One, One, No, No, One);
+            yield return Asks("ReturnLetter", 61, Nobody, 0d, 1, One, 0d);
+            yield return Asks("Sit", 63, 0d, Somewhere, No);
+            yield return Asks("BuyStall", 202, (ushort)ItemKind.Brick);
+            yield return Asks("CastConker", 203, ABlow);
+        }
+
+        private static IEnumerable<TestCaseData> WhatThePcSaysByItself()
+        {
+            yield return Asks("PickUp", 18, Nobody);
+            yield return Asks("Hits", 26, One, 1, 1, 0, 0, (byte)HitOn.Mob, Nobody, No, 0d);
+            yield return Asks("Leave a flame", 28, (byte)LeftThing.Flame, 1, Somewhere, No);
+            yield return Asks("StartTune", 31, Nobody, 0d);
+            yield return Asks("BeHit", 32, (byte)HurtOf.Mob, Nobody, 0d, No, 0d);
+            yield return Asks("Here", 39, Nobody);
+            yield return Asks("StopShot", 45, (byte)HurtOf.Mob, Nobody, 0d, No, No);
+            yield return Asks("Ring", 46, Nobody);
+            yield return Asks("HitFlame", 49, 1, Somewhere, No);
+            yield return Asks("Cushion", 50, 150.5f, 120f, Somewhere, 0d);
+            yield return Asks("StopWatching", 55);
+            yield return Asks("CrossLine", 200, Nobody, 160.5f, 150.4f, 160.6f, 150.4f);
+            yield return Asks("SwingHand", 201, No);
+        }
+
+        // Only the Host's side: this PC never says that it stopped, whatever else it asks for.
+        private void HoldsAndSaysNoMore(Pc pc, byte kind, byte[] holds, out byte[] cancel)
+        {
+            HomeKey(pc);
+            byte[] begin = pc.ToHost.Sent.Last();
+            pc.ToHost.Cut();
+            int hold = 0;
+            Arrives(pc, begin, message => hold = BitConverter.ToInt32(message, 3));
+            Assert.AreEqual(HomeResult.Lamp, LastHomeAnswer(pc));
+            Arrives(pc, begin.Take(15).Append((byte)3).Concat(BitConverter.GetBytes(hold)).ToArray());
+            byte[] request = begin.Take(15).Concat(holds).ToArray();
+            request[0] = kind;
+            Arrives(pc, request);
+            cancel = begin.Take(15).Append((byte)2).Concat(BitConverter.GetBytes(hold)).ToArray();
+        }
+
+        private static HomeResult LastHomeAnswer(Pc pc) =>
+            (HomeResult)pc.ToGuest.Sent.Last(message => message[0] == 155)[8];
+
+        [TestCaseSource(nameof(WhatThePlayerDoes))]
+        public void GoingHomeEndsWithWhateverTheirPlayerDoesMeanwhile(byte kind, byte[] holds)
+        {
+            LampAt(170);
+            Pc a = Joined(1);
+            var moves = MovesOn(a);
+            HoldsAndSaysNoMore(a, kind, holds, out _);
+            Assert.AreEqual(HomeResult.Cancelled, LastHomeAnswer(a));
+            Play(3.5);
+            Assert.IsEmpty(moves);
+        }
+
+        [TestCaseSource(nameof(WhatThePcSaysByItself))]
+        public void GoingHomeGoesOnWhileTheirPcOnlySaysWhatItSees(byte kind, byte[] holds)
+        {
+            LampAt(170);
+            Pc a = Joined(1);
+            var moves = MovesOn(a);
+            HoldsAndSaysNoMore(a, kind, holds, out byte[] cancel);
+            // Under the same number once more. Had the Host not understood the request, this would end the hold.
+            Arrives(a, cancel, message => Array.Copy(BitConverter.GetBytes(1000 + forged - 1), 0, message, 3, 4));
+            Assert.AreEqual(HomeResult.Lamp, LastHomeAnswer(a));
+            Play(3.5);
+            Assert.AreEqual(1, moves.Count);
+            Assert.AreEqual(HomeResult.Arrived, LastHomeAnswer(a));
+        }
+
+        // Also one that the Host refuses. It has its own reason.
+        [TestCase(19)]
+        [TestCase(21)]
+        public void GoingHomeEndsWithEveryThreadTheyThrow(byte kind)
+        {
+            LampAt(170);
+            Pc a = Joined(1);
+            var moves = MovesOn(a);
+            HoldsAndSaysNoMore(a, kind, Holding((byte)ThreadTo.Mob, Nobody), out _);
+            Assert.AreEqual(HomeResult.Thread, LastHomeAnswer(a));
+            Play(3.5);
+            Assert.IsEmpty(moves);
         }
 
         // Peg's bun (#99). The load is named before a thread or a fight.
