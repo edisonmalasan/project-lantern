@@ -194,13 +194,13 @@ new = "Action = Deed.None;"
 
 [[break]]
 name = "hand: no push on taking back"
-file = "game/Assets/Lantern/Rules/WorldHand.cs"
+file = "game/Assets/Lantern/Rules/HandPicture.cs"
 old = "or Deed.TakeBack ? Target : null;"
 new = "? Target : null;"
 
 [[break]]
 name = "hand: picking gives no push"
-file = "game/Assets/Lantern/Rules/WorldHand.cs"
+file = "game/Assets/Lantern/Rules/HandPicture.cs"
 old = "Deed.Place or Deed.Pick or Deed.TakeBack"
 new = "Deed.Place or Deed.TakeBack"
 

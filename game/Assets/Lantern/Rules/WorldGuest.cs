@@ -439,6 +439,8 @@ namespace Lantern.Rules
                 TakeChunk(reader);
             else if (kind == MessageKind.Left)
                 HearLeft(reader);
+            else if (kind == MessageKind.FriendHand)
+                HearHand(reader);
             else if (kind == MessageKind.Changed)
             {
                 (Spot spot, Block truth) = Messages.ReadAll(reader, r => (Messages.ReadSpot(r), Messages.ReadBlock(r)));
