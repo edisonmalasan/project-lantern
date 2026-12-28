@@ -19,7 +19,7 @@ namespace Lantern.Tests.Rules
             return Attacker(isTheHosts, x, also.Prepend(Boot).ToArray());
         }
 
-        private Blow Kicks(Pc pc, float dirX = 1, float dirY = 0, bool facesLeft = false, params HitTarget[] at)
+        private Blow Kicks(Pc pc, float dirX = 1f, float dirY = 0, bool facesLeft = false, params HitTarget[] at)
         {
             var kick = new Blow(pc.Player, ++lastUse, Boot, Boot, pc.Body.X, pc.Body.Y, dirX, dirY, now, facesLeft: facesLeft);
             pc.Guest.Use(kick, pc.Body);
@@ -77,12 +77,12 @@ namespace Lantern.Tests.Rules
         public void TheHostBelievesNoBootThroughAWallOrAShutDoor([Values] bool isADoor)
         {
             var spot = new Spot(161, Ground);
-            Pc reed = Kicker(false);
-            int mob = Dummy(162.8f), bigger = Mobs.Add(new MobState(MobKind.Trundler, 162.8f, Ground + 0.6f, true).With(60_000));
             if (isADoor)
                 objects.Put(new WorldObject(ObjectKind.Door, spot));
             else
                 Wall(161);
+            Pc reed = Kicker(false);
+            int mob = Dummy(162.8f), bigger = Mobs.Add(new MobState(MobKind.Trundler, 162.8f, Ground + 0.6f, true).With(60_000));
             Fight(0.5);
             var answers = AnswersOf(reed);
             Kicks(reed, mob);
@@ -390,6 +390,351 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(isBehindAWall ? 0 : 1, host.Rollers.Single().Run);
             Fight(0.1);
             Assert.AreEqual(0, Life(9).Light);
+        }
+
+        // ---- The shadow and the boot that falls
+
+        private const byte AboutBoots = 145;
+
+        // The clock of a World that has been open for so long.
+        private void ClockFrom(double start)
+        {
+            now = start;
+            host.Tick(now);
+        }
+
+        private static float MiddleOf(BootShadow? shadow) => (shadow.Value.Left + shadow.Value.Right) / 2;
+
+        private int Told(Pc pc) => pc.ToGuest.Sent.Count(message => message[0] == AboutBoots);
+
+        private void MoveKicker(Pc pc, float x)
+        {
+            pc.Body = new Body(x, pc.Body.Y, 0.8f, 0.8f);
+            host.See(pc.Player, pc.Body);
+        }
+
+        [Test]
+        public void EveryKickOfTheBootCountsAndTheNinthStillMovesItsShadow([Values] bool isTheHosts, [Values(0, 1000)] double start)
+        {
+            ClockFrom(start);
+            Pc reed = Kicker(isTheHosts), friend = Joined(2, 158.5f);
+            Fight(0.5);
+            int me = reed.Player;
+            Blow last = default;
+            for (int kick = 1; kick <= 9; kick++)
+            {
+                if (kick == 9)
+                    MoveKicker(reed, 165.5f);
+                last = Kicks(reed, kick == 8 ? -1 : 1);
+                BootShadow own = reed.Guest.BootsOf(me, now).Waiting.Value;
+                Assert.AreEqual((last.Use, Math.Min(kick, 8)), (own.Use, own.Count), "at once on their own PC");
+                Fight(0.34);
+                BootShadow waits = host.BootsOf(me).Waiting.Value;
+                Assert.AreEqual((last.Use, Math.Min(kick, 8)), (waits.Use, waits.Count));
+                Assert.AreEqual(kick == 8 ? 159.1f : kick == 9 ? 166.9f : 161.9f, MiddleOf(waits), 1e-3);
+                Assert.AreEqual((Ground + 4f, (float)Ground), (waits.Top, waits.Landing));
+                foreach (Pc pc in pcs)
+                    Assert.AreEqual(host.BootsOf(me), pc.Guest.BootsOf(me, now), $"player {pc.Player}");
+            }
+            var fell = new HashSet<(int, int, double)>();
+            Fight(0.8, () =>
+            {
+                foreach (BootShadow? falls in pcs.Select(pc => pc.Guest.BootsOf(me, now).Falling).Append(host.BootsOf(me).Falling))
+                    if (falls is BootShadow boot)
+                        fell.Add((boot.Use, boot.Count, Math.Round(boot.Leaves, 6)));
+            });
+            Assert.AreEqual((last.Use, 8), (fell.Single().Item1, fell.Single().Item2));
+            Assert.IsTrue(host.BootsOf(me).AreNone);
+            Assert.IsTrue(pcs.All(pc => pc.Guest.BootsOf(me, now - 0.7).AreNone), "and all have heard so");
+            Assert.AreEqual(9 + 2, Told(friend), "each kick, the start of the fall and its end");
+        }
+
+        [Test]
+        public void TheBootWaits600MillisecondsAndTheNextKickStartsAnew([Values(0, 1000)] double start)
+        {
+            ClockFrom(start);
+            Pc wick = Kicker(true), friend = JoinedHere(2, 158.5f, Armed());
+            TickAt(start + 1);
+            Blow first = Kicks(wick);
+            TickAt(start + 1.599);
+            Blow second = Kicks(wick);
+            Boots all = host.BootsOf(9);
+            Assert.AreEqual((second.Use, second.Use, 2, null), (all.LastUse, all.Waiting.Value.Use, all.Waiting.Value.Count, all.Falling));
+            Assert.AreEqual(now + 0.6, all.Waiting.Value.Leaves, 1e-9);
+            double leaves = start + 1.599 + 0.6;
+            TickAt(leaves);
+            MoveKicker(wick, 170.5f);
+            Blow third = Kicks(wick);
+            all = host.BootsOf(9);
+            Assert.AreEqual((third.Use, 1), (all.Waiting.Value.Use, all.Waiting.Value.Count));
+            Assert.AreEqual((second.Use, 2), (all.Falling.Value.Use, all.Falling.Value.Count));
+            Assert.AreEqual(161.9f, MiddleOf(all.Falling), 1e-3);
+            Assert.AreEqual(171.9f, MiddleOf(all.Waiting), 1e-3);
+            Assert.AreEqual(all, wick.Guest.BootsOf(9, now));
+            TickAt(leaves + 0.199);
+            Assert.AreEqual(all, friend.Guest.BootsOf(9, now), "both at once");
+            TickAt(leaves + 0.2);
+            Assert.AreEqual(all.Waiting, host.BootsOf(9).Waiting);
+            Assert.IsNull(host.BootsOf(9).Falling);
+            Assert.AreNotEqual(first.Use, second.Use);
+        }
+
+        [Test]
+        public void OnlyTheHostsClockCountsForTheBoot()
+        {
+            Pc wick = Kicker(true), reed = Kicker(false, 163.5f);
+            TickAt(now + 1);
+            double from = now;
+            Kicks(wick);
+            TickAt(from + 0.5);
+            wick.Guest.Use(new Blow(9, ++lastUse, Boot, Boot, wick.Body.X, wick.Body.Y, 1, 0, from), wick.Body);
+            Assert.AreEqual((2, from + 1.1), (host.BootsOf(9).Waiting.Value.Count, host.BootsOf(9).Waiting.Value.Leaves));
+
+            // Two that arrive together.
+            Fight(1);
+            reed.ToHost.StandStillUntil(now + 0.45);
+            Kicks(reed);
+            Fight(0.34);
+            Kicks(reed);
+            Assert.IsTrue(host.BootsOf(1).AreNone);
+            double arrived = 0;
+            Fight(0.3, () => arrived = arrived == 0 && !host.BootsOf(1).AreNone ? now : arrived);
+            Assert.AreEqual(2, host.BootsOf(1).Waiting.Value.Count);
+            Assert.AreEqual(arrived + 0.6, host.BootsOf(1).Waiting.Value.Leaves, Tick + 1e-6);
+        }
+
+        [Test]
+        public void ARefusedKickAndAHitDoNothingForTheBootsShadow()
+        {
+            Pc reed = Kicker(false), friend = Joined(2, 158.5f);
+            int mob = Dummy(162), other = Dummy(162.2f);
+            Fight(0.5);
+            var refused = RefusedOf(reed);
+            // Whatever it says of its strength.
+            var first = new Blow(1, ++lastUse, Boot, Boot, reed.Body.X, reed.Body.Y, 1, 0, now, strength: 8);
+            reed.Guest.Use(first, reed.Body);
+            Hit(reed, first, HitTarget.Mob(mob));
+            Hit(reed, first, HitTarget.Mob(other));
+            Fight(0.2);
+            Assert.AreEqual((1, 60_000 - 10), (host.BootsOf(1).Waiting.Value.Count, Mobs[mob].Health));
+            Blow second = Kicks(reed);
+            Fight(0.1);
+            Boots before = host.BootsOf(1);
+            Assert.AreEqual(2, before.Waiting.Value.Count);
+            // The same again, and one from somewhere else.
+            reed.Guest.Use(second, reed.Body);
+            var far = new Blow(1, ++lastUse, Boot, Boot, reed.Body.X + 20, reed.Body.Y, 1, 0, now);
+            reed.Guest.Use(far, reed.Body);
+            Assert.AreEqual(far.Use, reed.Guest.BootsOf(1, now).Waiting.Value.Use);
+            Fight(0.3);
+            CollectionAssert.AreEqual(new[] { (second.Use, HitRefusal.UnknownUse), (far.Use, HitRefusal.TooFar) }, refused.Select(one => (one.Item2, one.Item3)));
+            Assert.AreEqual(before, host.BootsOf(1));
+            foreach (Pc pc in pcs)
+                Assert.AreEqual(before, pc.Guest.BootsOf(1, now), $"player {pc.Player}: neither accepted kick is gone");
+
+            // Nobody casts one without the Boot in the bag, or with another weapon.
+            friend.Guest.Use(new Blow(2, ++lastUse, Boot, Boot, friend.Body.X, friend.Body.Y, 1, 0, now), friend.Body);
+            Fight(0.3);
+            Swing(friend);
+            Fight(0.3);
+            Assert.IsTrue(host.BootsOf(2).AreNone);
+            Assert.IsTrue(friend.Guest.BootsOf(2, now).AreNone);
+        }
+
+        [Test]
+        public void ABootFallsAtItsOwnTimeHoweverLateTheHostLooks()
+        {
+            Pc wick = Kicker(true), friend = JoinedHere(2, 158.5f, Armed());
+            TickAt(1);
+            Kicks(wick);
+            TickAt(1.1);
+            Assert.IsNotNull(friend.Guest.BootsOf(9, now).Waiting);
+            TickAt(1.85);
+            Assert.IsTrue(host.BootsOf(9).AreNone);
+            Assert.IsTrue(friend.Guest.BootsOf(9, 1.2).AreNone, "and that is told");
+            Kicks(wick);
+            TickAt(1.85 + 0.7);
+            BootShadow falls = host.BootsOf(9).Falling.Value;
+            Assert.AreEqual(1.85 + 0.6, falls.Leaves, 1e-9);
+            Assert.AreEqual(Ground + 2, falls.HeightAt(now), 1e-3);
+            // Also where nothing more is heard.
+            Boots seen = friend.Guest.BootsOf(9, now);
+            Assert.AreEqual(falls, seen.Falling);
+            Assert.IsTrue(friend.Guest.BootsOf(9, 1.85 + 0.8).AreNone);
+        }
+
+        [Test]
+        public void AKickWithoutRoomForTheBootIsGoneAndANewerOneStays()
+        {
+            Pc reed = Kicker(false), friend = Joined(2, 158.5f);
+            Fight(0.5);
+            // Only the Host knows of it yet.
+            truth[new Spot(160, Ground)] = new Block(BlockKind.Stone);
+            Blow first = Kicks(reed);
+            Fight(0.04);
+            MoveKicker(reed, 163.5f);
+            Blow second = Kicks(reed);
+            var seen = new List<(int, int)> { (reed.Guest.BootsOf(1, now).Waiting.Value.Use, reed.Guest.BootsOf(1, now).Waiting.Value.Count) };
+            Fight(0.4, () => seen.Add((reed.Guest.BootsOf(1, now).Waiting.Value.Use, reed.Guest.BootsOf(1, now).Waiting.Value.Count)));
+            CollectionAssert.AreEqual(new[] { (second.Use, 2), (second.Use, 1) }, seen.Distinct());
+            // The empty one names the kick that it is about.
+            byte[] empty = friend.ToGuest.Sent.First(message => message[0] == AboutBoots);
+            Assert.AreEqual((10, 1, first.Use, 0), (empty.Length, BitConverter.ToInt32(empty, 1), BitConverter.ToInt32(empty, 5), empty[9]));
+            Fight(1);
+
+            MoveKicker(reed, 160.5f);
+            Kicks(reed);
+            Assert.IsNotNull(reed.Guest.BootsOf(1, now).Waiting);
+            Fight(0.3);
+            Assert.IsNull(reed.Guest.BootsOf(1, now).Waiting, "long before its time");
+        }
+
+        [Test]
+        public void WhoComesInSeesTheBootThatFallsAndTheShadowOfTheNext()
+        {
+            Pc wick = Kicker(true);
+            TickAt(1);
+            Kicks(wick);
+            TickAt(1.6);
+            Kicks(wick);
+            Boots all = host.BootsOf(9);
+            Assert.IsTrue(all.Waiting != null && all.Falling != null);
+            Assert.AreEqual(all, JoinedHere(2, 158.5f, Armed()).Guest.BootsOf(9, now));
+            Pc late = Connect(3, 158.5f);
+            late.Guest.Join();
+            late.ToHost.Deliver(now + 1);
+            Assert.AreEqual(1 + 9 + 2 * 29, late.ToGuest.Sent.Single(message => message[0] == AboutBoots).Length);
+            late.ToGuest.Deliver(now + 1);
+            Assert.AreEqual(all, late.Guest.BootsOf(9, now));
+            CollectionAssert.Contains(late.Guest.Kickers, 9);
+        }
+
+        [TestCase("falls", true)]
+        [TestCase("leaves", true)]
+        [TestCase("the friend leaves", false)]
+        [TestCase("walks away", false)]
+        [TestCase("takes another weapon", false)]
+        [TestCase("has it no more", false)]
+        public void WhatEndsABootAndWhatDoesNot(string how, bool ends)
+        {
+            Pc reed = Kicker(false), friend = Joined(2, 158.5f), wick = JoinedHere(3, 157.5f, Armed());
+            Fight(0.5);
+            Kicks(reed);
+            Fight(0.1);
+            Assert.IsTrue(pcs.All(pc => pc.Guest.BootsOf(1, now).Waiting != null && host.BootsOf(1).Waiting != null));
+            switch (how)
+            {
+                case "falls":
+                    host.Hurt(1, 200, HurtFrom.Boss);
+                    break;
+                case "leaves":
+                    Leave(reed);
+                    break;
+                case "the friend leaves":
+                    Leave(friend);
+                    break;
+                case "walks away":
+                    MoveKicker(reed, 175);
+                    break;
+                case "takes another weapon":
+                    Swing(reed);
+                    break;
+                case "has it no more":
+                    Bag bag = HostsBag(reed);
+                    int place = Enumerable.Range(0, Bag.Places).First(one => bag[one].Kind == Boot);
+                    Assert.IsTrue(bag.Use(place, bag[place].Thing));
+                    break;
+            }
+            Fight(0.3);
+            Assert.AreEqual(ends, host.BootsOf(1).AreNone);
+            foreach (Pc pc in pcs)
+                Assert.AreEqual(ends, pc.Guest.BootsOf(1, now - 0.1).AreNone, $"player {pc.Player}");
+            bool fell = false;
+            Fight(0.5, () => fell |= host.BootsOf(1).Falling != null && wick.Guest.BootsOf(1, now).Falling != null);
+            Assert.AreEqual(!ends, fell);
+            if (how != "leaves")
+                return;
+            Pc next = Joined(1, 160.5f, Armed(Boot));
+            Assert.IsTrue(pcs.All(pc => pc.Guest.BootsOf(1, now).AreNone));
+            Kicks(next);
+            Fight(0.3);
+            Assert.AreEqual(1, friend.Guest.BootsOf(1, now).Waiting.Value.Count);
+        }
+
+        [Test]
+        public void TheBootsShadowGoesByTheBlocksUntilItFalls()
+        {
+            Pc wick = Kicker(true), friend = JoinedHere(2, 158.5f, Armed());
+            TickAt(1);
+            // From 160.9 to 162.9.
+            Kicks(wick);
+            truth[new Spot(162, Ground)] = new Block(BlockKind.Stone);
+            TickAt(1.1);
+            Assert.AreEqual(162, host.BootsOf(9).Waiting.Value.Right, 0.003);
+            Assert.AreEqual(host.BootsOf(9), friend.Guest.BootsOf(9, now));
+            truth[new Spot(162, Ground)] = default;
+            objects.Put(new WorldObject(ObjectKind.Door, new Spot(162, Ground)));
+            truth[new Spot(161, Ground + 2)] = new Block(BlockKind.Stone);
+            // As it leaves, too.
+            TickAt(1.6);
+            BootShadow falls = host.BootsOf(9).Falling.Value;
+            Assert.AreEqual(162, falls.Right, 0.003);
+            Assert.AreEqual(Ground + 2, falls.Top, 0.003);
+            truth[new Spot(161, Ground + 2)] = default;
+            truth[new Spot(161, Ground - 1)] = default;
+            TickAt(1.7);
+            Assert.AreEqual(falls, host.BootsOf(9).Falling, "it gets no longer on its way");
+
+            truth[new Spot(161, Ground - 1)] = new Block(BlockKind.Stone);
+            TickAt(2);
+            Blow kick = Kicks(wick);
+            TickAt(2.1);
+            Assert.IsNotNull(friend.Guest.BootsOf(9, now).Waiting);
+            // Over its toe.
+            truth[new Spot(161, Ground)] = new Block(BlockKind.Stone);
+            TickAt(2.2);
+            Assert.AreEqual((true, kick.Use), (host.BootsOf(9).AreNone, kick.Use));
+            Assert.AreEqual((true, true), (friend.Guest.BootsOf(9, now).AreNone, wick.Guest.BootsOf(9, now).AreNone));
+            truth[new Spot(161, Ground)] = default;
+            TickAt(2.3);
+            Assert.IsTrue(host.BootsOf(9).AreNone, "it does not come back");
+        }
+
+        [Test]
+        public void NobodyBelievesABootThatCannotBe()
+        {
+            Pc wick = Kicker(true), friend = Joined(2, 158.5f);
+            Fight(0.1);
+            Kicks(wick);
+            Fight(0.2);
+            byte[] good = friend.ToGuest.Sent.Last(message => message[0] == AboutBoots);
+            Assert.AreEqual(1 + 9 + 29, good.Length);
+            Boots seen = friend.Guest.BootsOf(9, now);
+            void Says(int at, byte[] what, bool isGood = false)
+            {
+                byte[] message = (byte[])good.Clone();
+                // Of somebody else, so that the one that is there would change.
+                BitConverter.GetBytes(77).CopyTo(message, 5);
+                what.CopyTo(message, at);
+                friend.Guest.Hear(message);
+                Assert.AreEqual(isGood ? 77 : seen.LastUse, friend.Guest.BootsOf(9, now).LastUse, $"{at}");
+            }
+            byte[] Number(float number) => BitConverter.GetBytes(number);
+            // Behind whose, the last kick and which: the use, how many, left, right, top, landing, when.
+            Says(9, new byte[] { 4 });
+            Says(9, new byte[] { 3 });
+            Says(9, new byte[] { 0 });
+            Says(14, new byte[] { 0 });
+            Says(14, new byte[] { 9 });
+            foreach (int edge in new[] { 15, 19, 23, 27 })
+                Says(edge, Number(float.NaN));
+            Says(15, Number(163));
+            Says(19, Number(160));
+            Says(19, Number(163.2f));
+            Says(23, Number(Ground - 1));
+            Says(23, Number(Ground + 4.2f));
+            Says(31, BitConverter.GetBytes(double.PositiveInfinity));
+            Says(14, new byte[] { 8 }, isGood: true);
         }
     }
 }

@@ -92,6 +92,7 @@ namespace Lantern.Rules
 
         private void Use(Asked asked, Blow said, bool cast)
         {
+            StepBoots();
             Blow accepted = said;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : said.IsBig && IsHeldFast(asked.Player) ? HitRefusal.HeldFast
@@ -113,6 +114,7 @@ namespace Lantern.Rules
                 RemoveConker(asked.Player);
             if (accepted.Weapon == ItemKind.SnowRoller)
                 SendsRoller(accepted);
+            CastsShadow(accepted);
             // A hook is kept with the use from now on.
             Weapons.EndOf(asked.Player, accepted.Use, WhereIs);
         }
@@ -558,6 +560,7 @@ namespace Lantern.Rules
             guest.Send(AboutBossFires());
             guest.Send(AboutJars());
             TellAllBones(guest);
+            TellAllBoots(guest);
             TellAllMarks(guest);
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)

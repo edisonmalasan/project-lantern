@@ -83,6 +83,7 @@ namespace Lantern.Rules
             // First, for the Host's own player has the answer before Ask is over.
             if (blow.IsBig)
                 casts.Add((blow.Use, BigSpark.Price()));
+            GuessBoot(blow);
             Ask(MessageKind.Use, player, writer => Messages.Write(writer, blow));
         }
 
@@ -259,7 +260,10 @@ namespace Lantern.Rules
                     if (what == WeaponAsk.Tune && Ground != null)
                         Objects.Boxes.Of(number)?.Silence();
                     if (what == WeaponAsk.Use)
+                    {
                         casts.RemoveAll(one => one.Use == number);
+                        bootGuesses.RemoveAll(kick => kick.Use == number);
+                    }
                     WeaponRefused?.Invoke(what, number, why);
                     return true;
                 }
