@@ -678,6 +678,20 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void CrumbReceiptsCannotBeRedeemedAtAnotherCounter()
+        {
+            Pc reed = AtCrumb(Customer(0, new Stack(ItemKind.Button, 12)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 12));
+            SoldRow row = reed.Guest.Counter.Rows.Single();
+            host.Counters = _ => new Body(CrumbAt, Ground + 0.4f, 1, 2);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Peg, reed.Body)));
+            Assert.AreEqual(Refusal.Changed, TakesBack(reed, row));
+            Assert.AreEqual((36, 0), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Button)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body)));
+            Assert.AreEqual(Refusal.None, TakesBack(reed, row));
+        }
+
+        [Test]
         public void CrumbLooksUpTheSameNumberInEachPlayersOwnList()
         {
             Pc reed = AtCrumb(Customer(0, new Stack(ItemKind.Button, 12)));
@@ -896,6 +910,21 @@ namespace Lantern.Tests.Rules
             wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
             Assert.IsTrue(wick.Guest.Counter.IsOpen);
             Assert.IsEmpty(wick.Guest.Counter.Rows);
+        }
+
+        [Test]
+        public void CrumbExpiresSilentlyAndTheNextRefusalShowsNoRows()
+        {
+            Pc wick = SoldHere();
+            wick.Guest.CloseShop(wick.Body);
+            ShopNow shut = wick.Guest.Counter;
+            host.Tick(161);
+            Assert.AreSame(shut, wick.Guest.Counter);
+            var refused = new List<Refusal>();
+            wick.Guest.HostRefused += refused.Add;
+            wick.Guest.Buy(ItemKind.LampOil, wick.Body);
+            CollectionAssert.AreEqual(new[] { Refusal.ShopShut }, refused);
+            Assert.AreEqual((0, 0f, 36), (wick.Guest.Counter.Rows.Count, wick.Guest.Counter.SecondsLeft, Coins(wick)));
         }
 
         [Test]
