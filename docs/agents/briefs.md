@@ -26,7 +26,7 @@ Every paused role is listed below with its exact branch, head commit, and unfini
 - **Branch & head:** `origin/feat/camel-spit` at `751ee148` (`#91` Camel Spit, `Messages 65`; `rules` `52240458417` red). *(Earlier branch `origin/feat/thigh-bone` `d2af2ea0` is already finished, Producer PASS, and queued in count `52244521437`.)*
 - **Left unfinished:** 4 code commits + 1 test commit (`a2aa6ba3`..`751ee148`) are pushed, but `rules` `52240458417` failed; fix the failure, merge `origin/next-playtest` (`9103a643`), finish remaining Camel Spit slices/planted mistakes per `ticket-land-weapons.md`, pass Linux & Windows `rules`, and hand off. See [Brief P1](#p1-next-free-programmer-finish-camel-spit-91-featcamel-spit). **Report to the Producer only.**
 
-### Next free place: Level Designer, three mends of the finds' tests (#91, slice B)
+### In work: Level Designer, three mends of the finds' tests (#91, slice B)
 
 Branch `feat/land-finds` from `923e5f24`. The Lead Programmer found nothing wrong in the game itself, but three checks that cannot do their work:
 
