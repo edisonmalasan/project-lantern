@@ -4,8 +4,6 @@ Only what is still open. Checked against the code on **2026-12-29**. Settled not
 
 ## Notes for later code slices
 
-- **Worn finds, two small things with their join:** *Round Eyes* stay as they are: nothing under the open sky, also in the Dim (Producer); add a test for the open sky. `StillToMeet` gives the same empty list for "no list here", "not known yet" and "met everybody"; let the rules say which one it is, so no screen has to work it out.
-- **Digging two Spots (`feat/worn-finds`, small):** in `WorldHand.CheckDiggingRate` leave a `Second` out when its Block is already gone; a friend who digs it just before a bag packet costs one swing. Test: two Silt high, dig 0.18 s, `Set` the upper one empty, send a bag change, dig 0.12 s: the lower one is gone. Do it with the join of the worn finds.
 - **Traps (`3C.2b`):** disarming with the hammer, thrown things or thread ends that set off an untied organ, damage to Mobs that grows with the World, and quarter damage against bosses.
 - **A beaten Gulp, for its picture ([gulp-crumb-moves.md](../design-system/gulp-crumb-moves.md)):** its garden lies for 6 s and then sinks for 2 s. All that the page asked of the rules is merged.
 - **Little Uncle as a ball (`#74`):** a hole for a ball gives a little hill until [the other three shapes have been played](../sandbox/uncle-weapons.md).
