@@ -354,5 +354,199 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 1) }, LooseAt(new Spot(166, Ground)));
             CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 1) }, LooseAt(new Spot(168, Ground + 2)));
         }
+
+        // Slice 5: One More Coat (#3H.2).
+
+        [TestCase(false, false, 11)]
+        [TestCase(false, true, 6)]
+        [TestCase(true, false, 11)]
+        [TestCase(true, true, 6)]
+        public void OneMoreCoatHalvesAtTwentyHostSecondsAndIgnoresSenderClock(bool local, bool twenty, int expected)
+        {
+            Pc reed = local ? JoinedHere(1, 160.5f, With(new Stack(ItemKind.OneMoreCoat, 1)))
+                : Joined(1, 160.5f, With(new Stack(ItemKind.OneMoreCoat, 1)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
+            double equippedAt = now;
+            if (!local)
+            {
+                // Make sure Wear has already arrived on Host; measure exact Host time.
+                Assert.IsTrue(HostsBag(reed).IsWearing(ItemKind.OneMoreCoat));
+            }
+            HushFights();
+            host.BossHurts = _ => 11;
+            BossAttack slam = Slam(160.5f);
+
+            // Step to 19.99 s, or 20.00 s, by Host clock; send struck at +20.05 (within HurtsAhead) to catch sender-time cheats.
+            Play(19.96);
+            double remaining = (twenty ? 20.0 : 19.99) - (now - equippedAt);
+            if (remaining > 0)
+            {
+                now += remaining;
+                host.Tick(now);
+            }
+            var hurts = HurtsOf(reed);
+            reed.Guest.BeHit(HurtBy.Boss(Hush.Number, slam.Number), equippedAt + 20.05, reed.Body);
+            Play(0.3);
+
+            Assert.AreEqual(100 - expected, Life(1).Health);
+            CollectionAssert.AreEqual(new[] { (HurtOf.Boss, expected) }, hurts);
+
+            // Second hit inside protection takes 0 and does not alter state.
+            reed.Guest.BeHit(HurtBy.Boss(Hush.Number, Slam(160.5f).Number), now, reed.Body);
+            Play(0.3);
+            CollectionAssert.AreEqual(new[] { (HurtOf.Boss, expected), (HurtOf.Boss, 0) }, hurts);
+        }
+
+        [Test]
+        public void OneMoreCoatKeepsClockOnRefusedHitsAndCactusZeroAndHalvesAfterArmourAndNoArmourHelps()
+        {
+            // Full stage-8 Lamplighter set gives 30 + 40 + 30 = 100 Armour; Mob floor on 100 health is 5, so Coat leaves 3.
+            SavedCharacter armoured = With(
+                new Stack(new Thing(ItemKind.LamplighterCage, 8), 1),
+                new Stack(new Thing(ItemKind.LamplighterCoat, 8), 1),
+                new Stack(new Thing(ItemKind.LamplighterBoots, 8), 1),
+                new Stack(ItemKind.OneMoreCoat, 1));
+            Pc reed = Joined(1, 160.5f, armoured);
+            for (int place = 10; place <= 13; place++)
+                Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(place, reed.Body)));
+            Assert.AreEqual(100, HostsBag(reed).ArmourPoints);
+
+            // Friend with 0 Armour also wears One More Coat.
+            Pc friend = Joined(2, 163.5f, With(new Stack(ItemKind.OneMoreCoat, 1)));
+            Assert.AreEqual(Refusal.None, Asked(friend, friend.Guest.Wear(10, friend.Body)));
+
+            Play(20.1);
+            // 10 raw at 100 Armour -> 5 (floor), halved by Coat -> 3. (Halving before Armour would stay 5.)
+            Assert.IsTrue(host.Hurt(1, 10, HurtFrom.Mob));
+            Assert.AreEqual(97, Life(1).Health);
+
+            // Refused hit (forged attack) on friend at 20 s leaves friend's Coat ready for the next real hit.
+            friend.Guest.BeHit(HurtBy.Host, now, friend.Body);
+            Play(0.3);
+            Assert.AreEqual(100, Life(2).Health);
+            Assert.IsTrue(host.Hurt(2, 11, HurtFrom.NoArmourHelps));
+            Assert.AreEqual(94, Life(2).Health, "6 taken after NoArmourHelps");
+
+            // Accepted hurt restarted friend's clock: immediate next hit after protection takes full 11.
+            Play(1.1);
+            Assert.IsTrue(host.Hurt(2, 11, HurtFrom.NoArmourHelps));
+            Assert.AreEqual(83, Life(2).Health);
+
+            // At 1 health Cactus takes 0 and does not restart Coat's 20 s clock.
+            objects.Put(new WorldObject(ObjectKind.Cactus, new Spot(165, Ground), 3));
+            host.ObjectsChanged(Chunk.Of(new Spot(165, Ground)));
+            Play(0.3);
+            Assert.IsTrue(host.Hurt(2, Life(2).Health - 1, HurtFrom.NoArmourHelps));
+            Assert.AreEqual(1, Life(2).Health);
+            Play(20.1);
+            var cactusBody = new Body(165.5f, Ground + 0.4f, 0.8f, 0.8f);
+            host.See(2, cactusBody);
+            friend.Guest.BeHit(HurtBy.Cactus(new Spot(165, Ground)), now, cactusBody);
+            Play(0.3);
+            Assert.AreEqual(1, Life(2).Health);
+            host.GiveHealth(2, 100);
+            Assert.IsTrue(host.Hurt(2, 11, HurtFrom.NoArmourHelps));
+            Assert.AreEqual(94, Life(2).Health, "still ready after 0 cactus hurt");
+        }
+
+        [Test]
+        public void OneMoreCoatHalvesPinsAndFallingLooseGround()
+        {
+            (_, int organ) = TrapCellar();
+            Pc reed = Joined(1, 160.5f, With(new Stack(ItemKind.OneMoreCoat, 1)));
+            List<(HurtOf, int)> hurts = TrapHurts(reed);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
+
+            // Prepare falling natural sand above 175, Ground for friend (clear of the trap cellar).
+            truth[new Spot(175, Ground + 3)] = new Block(BlockKind.Stone);
+            truth[new Spot(175, Ground + 4)] = new Block(BlockKind.Sand);
+            Pc friend = Joined(2, 175.5f, With(new Stack(ItemKind.OneMoreCoat, 1)));
+            Assert.AreEqual(Refusal.None, Asked(friend, friend.Guest.Wear(10, friend.Body)));
+
+            Play(20.1);
+            TrapWalk(reed, 156.5f);
+            Play(1.0);
+            double began = reed.Guest.Traps[organ].Began;
+            TrapClaim(reed, organ, began, 2, 0.93);
+            Undercut(175, Ground + 3);
+            Play(2.0);
+
+            int pinDamage = (PinOrgan.ToPlayers + 1) / 2;
+            Assert.AreEqual(100 - pinDamage, Life(1).Health);
+            CollectionAssert.AreEqual(new[] { (HurtOf.Trap, pinDamage) }, hurts);
+
+            int fallDamage = (WorldHost.LooseGroundHurts + 1) / 2;
+            Assert.AreEqual(100 - fallDamage, Life(2).Health);
+        }
+
+        [Test]
+        public void OneMoreCoatKeepsClockThroughHideSwapAndHomeAndResetsOnRemovalFallAndRejoin()
+        {
+            LampAt(185);
+            SavedCharacter who = With(new Stack(ItemKind.OneMoreCoat, 1), new Stack(ItemKind.OneMoreCoat, 1),
+                new Stack(ItemKind.OneMoreCoat, 1));
+            Pc reed = Joined(1, 160.5f, who);
+            Pc watcher = Joined(2, 163.5f);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(11, reed.Body)));
+
+            // Fill remaining slots so TakeOff(Accessory(0)) is refused (clock must stay running).
+            for (int place = 1; place < Bag.Places; place++)
+                if (HostsBag(reed)[place].IsNothing)
+                    HostsBag(reed).Put(place, new Stack(ItemKind.Brick, 1));
+            Play(0.5);
+
+            // Hide, refused TakeOff, swap Coat for Coat in Accessory(0), remove 1 of 2 -> clock stays running.
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.HideWear(Accessory(0), true, reed.Body)));
+            Assert.AreEqual(Refusal.NoRoom, Asked(reed, reed.Guest.TakeOff(Accessory(0), reed.Body)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(12, reed.Body, Accessory(0))));
+            Assert.AreEqual(Refusal.None, reed.Guest.Throw(2, 1, 160.5f, Ground + 0.5f, reed.Body));
+            Play(0.5);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.TakeOff(Accessory(1), reed.Body)));
+
+            // At 16 s worn, start Home: arrives at ~19.2 s; wait 1 s -> Coat finishes at ~20.2 s (6 instead of 11).
+            Play(15.0);
+            Assert.AreEqual(HealUse.Begin, HomeKey(reed));
+            Play(0.5);
+            SendHeld(reed);
+            Play(3.2);
+            AssertAt(186.5f, reed.Body);
+            Play(1.5);
+            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
+            Assert.AreEqual(94, Life(1).Health, "home kept Coat's original clock");
+
+            // Taking off last Coat resets clock; re-wearing starts 20 s fresh.
+            Play(20.1);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.TakeOff(Accessory(0), reed.Body)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
+            Play(1.0);
+            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
+            Assert.AreEqual(83, Life(1).Health);
+
+            // Falling to Ghost and getting up resets Coat's clock.
+            Play(19.0);
+            Assert.IsTrue(host.Hurt(1, 200, HurtFrom.NoArmourHelps));
+            Play(0.3);
+            Assert.AreEqual(LifeState.Ghost, Life(1).State);
+            host.See(2, reed.Body);
+            Play(4.0);
+            Assert.AreEqual(LifeState.Stands, Life(1).State);
+            Play(1.5);
+            int healthAfterGetUp = Life(1).Health;
+            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
+            Assert.AreEqual(healthAfterGetUp - 11, Life(1).Health, "getting up restarts Coat");
+
+            // Leaving after 19 s and rejoining costs all 20 s.
+            Play(19.0);
+            SavedCharacter saved = AsTheyWere(reed);
+            Leave(reed);
+            Play(0.5);
+            reed = Joined(1, 160.5f, saved);
+            Play(1.5);
+            int healthAfterRejoin = Life(1).Health;
+            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
+            Assert.AreEqual(healthAfterRejoin - 11, Life(1).Health, "rejoining restarts Coat");
+            Assert.NotNull(watcher);
+        }
     }
 }
