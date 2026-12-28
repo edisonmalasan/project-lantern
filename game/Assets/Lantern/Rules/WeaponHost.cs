@@ -350,7 +350,7 @@ namespace Lantern.Rules
         internal int Pays(int player, int use, int damage)
         {
             Made made = Find(player, use);
-            if (made.Paid)
+            if (damage <= 0 || made.Paid)
                 return 0;
             made.Paid = true;
             return 1;
@@ -450,7 +450,7 @@ namespace Lantern.Rules
                 strength = Possible(attacker, said.Player, weapon, strength, time);
             // Nothing makes a blow larger than it is yet.
             float size = said.Size >= 0f && said.Size <= 1f ? said.Size : 1f;
-            (float wayX, float wayY) = ShotPath.Way(said.DirX, said.DirY);
+            (float wayX, float wayY) = weapon.Kind == ItemKind.OtherBoot ? OtherBoot.Way(said.DirX, said.DirY) : ShotPath.Way(said.DirX, said.DirY);
             var blow = new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size,
                 said.FacesLeft, said.IsBig, weapon.Style == HandStyle.Scatter ? said.Aims : null, said.Thread, said.MovesX, said.MovesY);
             return ThreadMoves.Allowed(blow, weapon.Class, thread.IsLive(said.Thread, time), thread.IsLately(said.Thread, time));
