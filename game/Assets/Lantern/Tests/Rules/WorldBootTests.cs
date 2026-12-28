@@ -418,6 +418,40 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, host.Rollers.Single().Run);
         }
 
+        [Test]
+        public void TwoBootsCannotRestartABlockedBallTwiceAtTheSameInstant()
+        {
+            Pc wick = Kicker(true, 160.5f, ItemKind.SnowRoller), reed = JoinedHere(2, 175.5f, Armed(Boot));
+            Fight(0.1);
+            Swing(wick, ItemKind.SnowRoller);
+            Fight(2.1);
+            Wall(178);
+            MoveKicker(wick, 175.4f);
+            HitTarget ball = HitTarget.Roller(host.Rollers.Single().Number);
+            Kicks(wick, 1, 0, false, ball);
+            Fight(0.5);
+            RollerBall resting = host.Rollers.Single();
+            Assert.AreEqual(1, resting.Run);
+            Assert.AreEqual(177.25, resting.PlaceAt(now).X, 0.001);
+
+            var first = AnswersOf(wick);
+            var second = AnswersOf(reed);
+            Kicks(wick, 1, 0, false, ball);
+            Assert.AreEqual(HitRefusal.None, first.Single().Answer.Refusal);
+            RollerBall stopped = host.Rollers.Single();
+            Assert.AreEqual(2, stopped.Run);
+            Assert.AreEqual(now, stopped.Lies);
+            Blow later = Kicks(reed, 1, 0, false, ball);
+            Assert.AreEqual(HitRefusal.NothingThere, second.Single().Answer.Refusal);
+            Assert.AreSame(stopped, host.Rollers.Single());
+
+            // A moment later the same kick can still send it on.
+            TickAt(now + Tick);
+            Hit(reed, later, ball);
+            Assert.AreEqual(HitRefusal.None, second.Last().Answer.Refusal);
+            Assert.AreEqual(3, host.Rollers.Single().Run);
+        }
+
         // ---- The shadow and the boot that falls
 
         private const byte AboutBoots = 145;
@@ -463,12 +497,23 @@ namespace Lantern.Tests.Rules
                     Assert.AreEqual(host.BootsOf(me), pc.Guest.BootsOf(me, now), $"player {pc.Player}");
             }
             var fell = new HashSet<(int, int, double)>();
+            var seenBy = new HashSet<Pc>();
+            void Saw(Pc pc, BootShadow? falls)
+            {
+                if (falls is BootShadow boot)
+                {
+                    Assert.AreEqual(166.9f, MiddleOfBoot(boot), 0.001, pc == null ? "Host" : $"player {pc.Player}");
+                    seenBy.Add(pc);
+                    fell.Add((boot.Use, boot.Count, Math.Round(boot.Leaves, 6)));
+                }
+            }
             Fight(0.8, () =>
             {
-                foreach (BootShadow? falls in pcs.Select(pc => pc.Guest.BootsOf(me, now).Falling).Append(host.BootsOf(me).Falling))
-                    if (falls is BootShadow boot)
-                        fell.Add((boot.Use, boot.Count, Math.Round(boot.Leaves, 6)));
+                Saw(null, host.BootsOf(me).Falling);
+                foreach (Pc pc in pcs)
+                    Saw(pc, pc.Guest.BootsOf(me, now).Falling);
             });
+            CollectionAssert.AreEquivalent(pcs.Append((Pc)null), seenBy);
             Assert.AreEqual((last.Use, 8), (fell.Single().Item1, fell.Single().Item2));
             Assert.IsTrue(host.BootsOf(me).AreNone);
             Assert.IsTrue(pcs.All(pc => pc.Guest.BootsOf(me, now - 0.7).AreNone), "and all have heard so");

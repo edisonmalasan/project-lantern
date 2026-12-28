@@ -113,5 +113,91 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(open ? LetterAction.Turned : LetterAction.Refused, answers.Last().Action);
             });
         }
+
+        [TestCase("wall")]
+        [TestCase("door")]
+        [TestCase("clear")]
+        public void AStoneBattedByTheBootCannotJumpAcrossCover(string between)
+        {
+            Pc wick = Kicker(true), reed = JoinedHere(2, 160.5f, Armed(ItemKind.NineSkips));
+            Fight(0.1);
+            var spot = new Spot(161, Ground);
+            if (between == "wall")
+                truth[spot] = new Block(BlockKind.Stone);
+            if (between == "door")
+                objects.Put(new WorldObject(ObjectKind.Door, spot));
+            Blow thrown = Swing(reed, ItemKind.NineSkips);
+            Blow kick = Kicks(wick, -1f, 0, true);
+            var told = new List<StoneBat>();
+            reed.Guest.Turned += (_, _, bat) => told.Add(bat);
+            double leaves = now + SkipStone.Held;
+            var said = new StoneBat(wick.Player, 162.5f, thrown.Y + 0.2f, -1, 0, true, leaves, 0);
+            wick.Guest.Bat(kick.Use, reed.Player, thrown.Use, 0, said, wick.Body);
+
+            float x = between == "clear" ? said.X : thrown.X;
+            float y = between == "clear" ? said.Y : thrown.Y;
+            SkipStone stone = host.Weapons.StoneOf(reed.Player, thrown.Use);
+            StoneState held = stone.At(truth, leaves - 0.05);
+            Assert.AreEqual((x, y), (held.X, held.Y));
+            StoneState flying = stone.At(truth, leaves + 0.01);
+            Assert.AreEqual(x - stone.Speed * 0.01, flying.X, 0.001);
+            Assert.AreEqual(y, flying.Y, 0.01);
+            Assert.AreEqual((x, y), (told.Single().X, told.Single().Y));
+        }
+
+        [TestCase(false, false)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        public void TheBootMustSeeARealPlaceOfTheMob(bool firstVisible, bool lastVisible)
+        {
+            Pc wick = Kicker(true);
+            truth[new Spot(161, Ground)] = new Block(BlockKind.Stone);
+            int mob = Dummy(162.9f, up: firstVisible ? 1.9f : 1.4f);
+            Fight(0.1);
+            // The old left edge and the new top make a visible corner even when both bodies are hidden.
+            Mobs.Set(mob, Mobs[mob].At(lastVisible ? 162.9f : 163.4f, Ground + 1.9f, true));
+            var answers = AnswersOf(wick);
+            Kicks(wick, mob);
+            bool seen = firstVisible || lastVisible;
+            Assert.AreEqual(seen ? HitRefusal.None : HitRefusal.NothingThere, answers.Single().Answer.Refusal);
+            Assert.AreEqual(seen ? 59_990 : 60_000, Mobs[mob].Health);
+        }
+
+        [Test]
+        public void TheBootCannotKickTheEmptyCornerOfAJumpingKettlesTrail()
+        {
+            Pc reed = Owner(), wick = Kicker(true);
+            Helper kettle = Boil(reed);
+            kettle.Order(new Spot(162, Ground), now);
+            Fight(1.1);
+            Assert.AreEqual(162.5f, kettle.X, 0.06);
+            truth[new Spot(161, Ground)] = new Block(BlockKind.Stone);
+            truth[new Spot(163, Ground)] = new Block(BlockKind.Stone);
+            kettle.Order(new Spot(165, Ground), now);
+            TickAt(now + 0.11);
+            Assert.Greater(kettle.X, 162.8f);
+            Assert.Greater(kettle.Y, Ground + 2);
+            Blow kick = Kicks(wick);
+            wick.Guest.Kick(kick.Use, reed.Player, wick.Body);
+            Assert.AreEqual(HelperMood.Whistles, kettle.Mood);
+            truth[new Spot(161, Ground)] = default;
+            wick.Guest.Kick(kick.Use, reed.Player, wick.Body);
+            Assert.AreEqual(HelperMood.Flies, kettle.Mood);
+        }
+
+        [Test]
+        public void TheBootCanKickWhereTheKettleWasVisible()
+        {
+            Pc reed = Owner(), wick = Kicker(true);
+            Helper kettle = Boil(reed);
+            kettle.Order(new Spot(160, Ground), now);
+            Fight(1);
+            kettle.Order(new Spot(163, Ground), now);
+            Fight(0.32);
+            Assert.Greater(kettle.X, 163);
+            objects.Put(new WorldObject(ObjectKind.Door, new Spot(161, Ground)));
+            wick.Guest.Kick(Kicks(wick).Use, reed.Player, wick.Body);
+            Assert.AreEqual(HelperMood.Flies, kettle.Mood);
+        }
     }
 }
