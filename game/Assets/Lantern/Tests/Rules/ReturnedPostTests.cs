@@ -108,7 +108,8 @@ namespace Lantern.Tests.Rules
 
         // ---- Whom it follows
 
-        private HitTarget[] Aims(Blow blow, params (HitTarget, Body)[] seen) => ways.Aim(world, marks, blow, seen).Aims.ToArray();
+        // Each time as if it had not searched for a while.
+        private HitTarget[] Aims(Blow blow, params (HitTarget, Body)[] seen) => new ShotWays().Aim(world, marks, blow, seen).Aims.ToArray();
 
         [TestCase(23.9f, true)]
         [TestCase(24f, true)]
@@ -286,13 +287,13 @@ namespace Lantern.Tests.Rules
         {
             var random = new Random(seed);
             int thrown = 0;
-            for (int round = 0; round < 60; round++)
+            for (int round = 0; round < 500; round++)
             {
                 AnEmptyWorld();
                 marks.Write(It, 1, 105);
                 for (int x = 10; x < 45; x++)
                     for (int y = 8; y < 35; y++)
-                        if (random.Next(4) == 0)
+                        if (random.Next(6) == 0)
                             world[new Spot(x, y)] = new Block(BlockKind.Stone);
                 float X() => 14 + 26 * (float)random.NextDouble();
                 float Y() => 12 + 18 * (float)random.NextDouble();
@@ -316,7 +317,7 @@ namespace Lantern.Tests.Rules
                 Assert.IsNull(shot.Stuck, $"round {round}: from ({fromX}, {fromY}) to ({toX}, {toY}), at ({shot.X}, {shot.Y}) after {shot.Flown}");
                 Assert.IsTrue(shot.Struck != null || shot.Flown > 23.99, $"round {round}: it stopped after {shot.Flown}");
             }
-            Assert.Greater(thrown, 5);
+            Assert.Greater(thrown, 50);
 
             bool IsIn(float x, float y) => CellCast.First(world, x, y, x, y, 0.45f, false) != null;
         }
