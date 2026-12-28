@@ -65,7 +65,7 @@ namespace Lantern.Tests.Rules
 
         private static readonly (int, Thing, int)[] AllOfIt = { (0, Glass, 2), (1, Lampcap, 2), (2, Glowbud, 1) };
 
-        private static string Said(IEnumerable<Stack> stacks) => string.Join(", ", stacks.Select(stack => stack.ToString()));
+        private static string Said(IEnumerable<Stack> stacks) => string.Join(", ", stacks.Select(stack => $"{stack.Count} x {stack.Kind}"));
 
         private static Stack[] In(Chest chest) => Enumerable.Range(0, Chest.Places).Select(place => chest[place]).Where(stack => !stack.IsNothing).ToArray();
 
