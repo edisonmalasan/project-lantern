@@ -535,3 +535,27 @@ name = "a mark that ran out still leads a walking Helper"
 file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
 old = "helper.Unmark();"
 new = "helper.ToString();"
+
+[[break]]
+name = "who leaves keeps the mark"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "Stings.Forget(player);"
+new = ""
+
+[[break]]
+name = "the sweep of a fallen player still marks"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "RemoveLinesOf(player);"
+new = ""
+
+[[break]]
+name = "a sweep that was broken off still marks"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "RemoveLine((asked.Player, use));"
+new = ""
+
+[[break]]
+name = "the nearest of two parts on one ray"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "|| distance > before.Distance"
+new = ""

@@ -235,6 +235,30 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void LongStingTakesTheFarthestOfTwoPartsOnOneRay()
+        {
+            var line = new LongSting(Sting());
+            Body Dot(float distance) => new Body(160 + distance, Ground + 10, 0.02f, 0.01f);
+            line.Step(truth, objects, new[] { (HitTarget.Boss(1), -2, Dot(5.2f)), (HitTarget.BossPart(1), -2, Dot(5.9f)),
+                (HitTarget.Mob(2), 2, Dot(5.5f)) }, 11);
+            CollectionAssert.AreEqual(new[] { -2, 2 }, line.Tips);
+        }
+
+        [Test]
+        public void LongStingThatJumpedStaysThereWhenAnEarlierHitIsConfirmedLate()
+        {
+            Pc pc = JoinedHere(9, 160.5f, Armed(StingKey));
+            int high = Dummy(165.5f, up: 2.4f), low = Dummy(166), next = Dummy(166.5f);
+            Blow use = StingAt(pc, low);
+            host.MobBeaten(low, Array.Empty<int>(), host.Rolls, host.Luck);
+            LineMark jumped = pc.Guest.LineMarks.Single();
+            Assert.AreEqual((HitTarget.Mob(next), true), (jumped.Target, jumped.Passed));
+            Hit(pc, use, HitTarget.Mob(high));
+            Assert.Less(Mobs[high].Health, 60000);
+            Assert.AreEqual(jumped, pc.Guest.LineMarks.Single());
+        }
+
+        [Test]
         public void LongStingCannotReplaceAPlayersNewerInstructionWhenTheOtherTargetFalls()
         {
             var marks = new LineMarks();
