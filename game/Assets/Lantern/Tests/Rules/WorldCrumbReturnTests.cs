@@ -263,6 +263,31 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void CrumbReturnSentHomeIsNoArrivalAndAFallIsNoRescue()
+        {
+            AtTheLamp(LampX, new ResidentState(BakerKind, ResidentAct.ToLamp, OnGround(165)));
+            host.ResidentBusy = _ => true;
+            Pc reed = Joined(1);
+            int sent = 0, falls = 0, greetings = 0;
+            reed.Guest.BakerSentHome += () => sent++;
+            reed.Guest.BakerFell += () => falls++;
+            reed.Guest.BakerWaits += () => greetings++;
+            reed.Guest.BakerWoke += _ => greetings++;
+            BossState fight = NearBaker(165);
+            host.SetBoss(fight);
+            Play(0.5);
+            Assert.AreEqual((Baker, 1, 0, 0), (reed.Guest.Residents[BakerKind].Feet, sent, falls, greetings));
+            host.SetBoss(fight.In(BossPhase.Lost, now));
+            host.ResidentFalls(BakerKind);
+            host.SetBoss(NearBaker(LampX));
+            Play(0.5);
+            Assert.AreEqual((ResidentAct.Fallen, 1, 1, 0), (reed.Guest.Residents[BakerKind].Act, sent, falls, greetings));
+            harbour.Clock.Passes(WorldClock.DayLasts);
+            Play(0.5);
+            Assert.AreEqual((ResidentAct.Waiting, 1, 1, 0), (reed.Guest.Residents[BakerKind].Act, sent, falls, greetings));
+        }
+
+        [Test]
         public void CrumbReturnSentHomeCanBeTheSameHomeAgain()
         {
             House(170);

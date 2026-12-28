@@ -230,6 +230,10 @@ Draw the walking baker at `ResidentState.FeetAt(now)`, the middle of the feet in
 
 At the lamp the Host chooses a free room, nobody need have read its card. The card of that room says `WaitingResident`. On `WorldGuest.BakerMovedIn`, show `resident.moved_in`; a late join gets no line. The home and its day are in `SavedWorld.Rooms` alone.
 
+On `WorldGuest.BakerFell`, show `resident.fell`. On `BakerSentHome`, show the trip home even if the feet stayed put. Both are events for those present. After a fall the Host uses the World day to return the baker at the next Bright. A boss sends them home at once and keeps them there through the fight. The room and move-in date stay theirs even if only the lamp is safe.
+
+Use `WorldHost.ResidentBusy` to say whether any customer still has the shop open. On `ResidentUnavailable`, end conversations and shopping with that Resident. `WorldSession` already asks the Saver on `ResidentChanged`.
+
 ### Light in the World
 
 `Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.
