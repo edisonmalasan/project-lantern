@@ -275,6 +275,8 @@ Cross ones (slice 4): a Boot or Umbrella whose time is up is a Mob. `NightTwin.M
 
 The stall (slice 5): show its page while `Night.Phase` is `Open`, from `Stall.IsNear` until `Stall.HasLeft` or dawn; the Host has no open page. `Stall.Stock` has its three places; one that is not `IsOnSale` is "soon". Buy with `WorldGuest.BuyStall(kind, body)`. Claim tickets are counted in the bag alone, favourites too. The line with the stall's side shows while `Night.ShowsStart(now)` (Host time), also for whoever joins; not in a World that was opened again.
 
+For what comes with it (slice 6), on the Host: `WorldHost.IsNightRunning`, `StallPlot`, `PairScored` and `CrossBootCalmed`; `Night.WillRunTonight(clock)` in the Bright, from its first `Tick` on; `Night.FirstNightDone`; `Night.OpenedAt` by the Host's clock, null in a World that was opened since. The numbers in `PairScored` can be those of somebody who has just left.
+
 ### Light in the World
 
 `Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.
