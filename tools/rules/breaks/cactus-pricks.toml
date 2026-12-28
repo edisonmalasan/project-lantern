@@ -28,7 +28,25 @@ new = "it.Kind != ObjectKind.None"
 name = "cactus: takes the last of your health too"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
 old = "damage = life.Health > 1 ? Math.Min(damage, life.Health - 1) : 0;"
-new = ""
+new = "{ }"
+
+[[break]]
+name = "cactus: player inside Great-Uncle Gulp is pricked"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "if (IsInside(asked.Player, struck))"
+new = "if (false)"
+
+[[break]]
+name = "cactus: claim older than HurtsBehind is accepted"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "clock - struck <= HurtsBehind"
+new = "true"
+
+[[break]]
+name = "cactus: claim further ahead than HurtsAhead is accepted"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "struck <= clock + HurtsAhead"
+new = "true"
 
 [[break]]
 name = "cactus: Ghost is pricked too"

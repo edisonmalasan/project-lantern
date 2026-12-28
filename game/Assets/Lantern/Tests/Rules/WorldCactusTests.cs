@@ -182,5 +182,70 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { (HurtOf.Cactus, Cactus.Damage) }, hurts);
             Assert.AreEqual(95, Life(1).Health);
         }
+
+        [Test]
+        public void ACactusRefusesClaimsTooOldOrTooFarAhead([Values] bool isTheHosts)
+        {
+            Spot cactus = Stands(ObjectKind.Cactus, 162, 3);
+            Pc reed = isTheHosts ? JoinedHere(1, 162.5f, With()) : Joined(1, 162.5f);
+            List<(HurtOf, int)> hurts = HurtsOf(reed);
+            Play(4.0);
+
+            // Older than HurtsBehind (3 s) or further ahead than HurtsAhead (0.1 s): no damage.
+            reed.Guest.BeHit(HurtBy.Cactus(cactus), now - 3.5, reed.Body);
+            reed.Guest.BeHit(HurtBy.Cactus(cactus), now + 1.5, reed.Body);
+            Play(0.5);
+
+            Assert.AreEqual(100, Life(1).Health);
+            CollectionAssert.AreEqual(new[] { (HurtOf.Cactus, 0), (HurtOf.Cactus, 0) }, hurts);
+
+            reed.Guest.BeHit(HurtBy.Cactus(cactus), now, reed.Body);
+            Play(0.5);
+            Assert.AreEqual(100 - Cactus.Damage, Life(1).Health);
+        }
+
+        [Test]
+        public void APlayerInsideGreatUncleGulpIsNotPricked([Values] bool isTheHosts)
+        {
+            Spot cactus = Stands(ObjectKind.Cactus, 162, 3);
+            Pc reed = isTheHosts ? JoinedHere(1, 162.5f, With()) : Joined(1, 162.5f);
+            List<(HurtOf, int)> hurts = HurtsOf(reed);
+            HeFights();
+            Play(0.5);
+
+            Assert.IsTrue(host.Snare(Uncle.Number, 1));
+            double since = now;
+            Play(0.3);
+            reed.Guest.BeHit(HurtBy.Cactus(cactus), since, reed.Body);
+            reed.Guest.BeHit(HurtBy.Cactus(cactus), now, reed.Body);
+            Play(0.3);
+
+            Assert.AreEqual(100, Life(1).Health);
+            CollectionAssert.AreEqual(new[] { (HurtOf.Cactus, 0), (HurtOf.Cactus, 0) }, hurts);
+
+            host.EndSnare(Uncle.Number, SnareEnd.TimeUp);
+            Play(0.1);
+            reed.Guest.BeHit(HurtBy.Cactus(cactus), now, reed.Body);
+            Play(0.5);
+            Assert.AreEqual(100 - Cactus.Damage, Life(1).Health);
+        }
+
+        [Test]
+        public void OnePrickWithArmourOnTakesWhatArmourLeaves([Values] bool isTheHosts)
+        {
+            Spot cactus = Stands(ObjectKind.Cactus, 162, 3);
+            SavedCharacter who = Dressed(8);
+            Assert.AreEqual(100, who.Bag.ArmourPoints);
+            Pc reed = isTheHosts ? JoinedHere(1, 162.5f, who) : Joined(1, 162.5f, who);
+            List<(HurtOf, int)> hurts = HurtsOf(reed);
+            Play(1);
+
+            reed.Guest.BeHit(HurtBy.Cactus(cactus), now, reed.Body);
+            Play(0.5);
+
+            int expected = Armour.Leaves(Cactus.Damage, who.Bag.ArmourPoints, who.Finds.Health, isBoss: false);
+            CollectionAssert.AreEqual(new[] { (HurtOf.Cactus, expected) }, hurts);
+            Assert.AreEqual(who.Finds.Health - expected, Life(1).Health);
+        }
     }
 }
