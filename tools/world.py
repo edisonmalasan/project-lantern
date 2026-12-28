@@ -51,6 +51,9 @@ def small(first, last, env):
             text = subprocess.check_output([dotnet, assembly, "small", str(seed), str(mirrored)], env=env, text=True)
             row = json.loads(text)
             print(text.strip(), flush=True)
+            for field in ("walk_trap", "dig_trap"):
+                if row.get(field) is not None:
+                    raise ValueError(f"seed {seed}, mirrored {mirrored}: {field} at {row[field]}")
             return row
 
         def over(row):

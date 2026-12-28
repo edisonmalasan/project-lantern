@@ -1,6 +1,7 @@
 """Checks what world.py says to what is typed, without making a World: python tools/world_test.py  (no .NET)"""
 import contextlib
 import io
+import json
 import pathlib
 import subprocess
 import sys
@@ -34,6 +35,38 @@ class Worlds(unittest.TestCase):
             end, asked = self.say("--" + mode, "1", "100")
             self.assertEqual(0, end)
             self.assertEqual((mode, "1", "100"), asked.args)
+
+    def test_a_walker_who_cannot_return_fails_the_measurement(self):
+        for which in ("walk_trap", "dig_trap"):
+            answer = json.dumps({"seed": 1, "mirrored": False, which: "(20, 34)", "attempts": 1,
+                                 "baseline": 1, "peak": 2, "extra": 1, "bytes": 1,
+                                 "build_ms": 1, "walk_ms": 1, "dig_ms": 1, "total_ms": 3})
+            with mock.patch.object(world.rules, "dotnet", return_value="fake"), mock.patch.object(subprocess, "run"), \
+                    mock.patch.object(subprocess, "check_output", return_value=answer), contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(ValueError, which):
+                    world.small(1, 1, {})
+
+    def test_both_sides_and_only_over_budget_worlds_again_alone(self):
+        for field, limit in (("total_ms", 5000), ("extra", 300_000_000)):
+            for still_over in (False, True):
+                calls = []
+
+                def answer(command, **settings):
+                    seed, mirrored = int(command[-2]), command[-1] == "True"
+                    pair = seed, mirrored
+                    first = pair not in calls
+                    calls.append(pair)
+                    row = dict(seed=seed, mirrored=mirrored, attempts=1, baseline=1, peak=2, extra=1, bytes=1,
+                               build_ms=1, walk_ms=1, dig_ms=1, total_ms=3)
+                    row[field] = limit + int(pair == (2, True) and (first or still_over))
+                    return json.dumps(row)
+
+                with mock.patch.object(world.rules, "dotnet", return_value="fake"), mock.patch.object(subprocess, "run"), \
+                        mock.patch.object(subprocess, "check_output", side_effect=answer), contextlib.redirect_stdout(io.StringIO()):
+                    result = world.small(1, 2, {})
+                self.assertCountEqual([(1, False), (1, True), (2, False), (2, True)], calls[:4])
+                self.assertEqual([(2, True)], calls[4:])
+                self.assertEqual(int(still_over), result.returncode)
 
     def test_any_other_text_is_a_seed(self):
         for seed in ("7", " 7", "two words"):

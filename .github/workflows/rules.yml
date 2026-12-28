@@ -18,6 +18,10 @@ on:
       only:
         description: "Only the tests whose name contains this. Two names: A|FullyQualifiedName~B"
         default: ""
+      remaining_small:
+        description: "Before merging, check Small seeds 51 to 100 on both sides"
+        type: boolean
+        default: false
       compare_larger:
         description: "Compare 100 Larger Worlds with the maker before Small ground"
         type: boolean
@@ -28,7 +32,7 @@ permissions:
 
 # A newer push to the same branch stops the older run. A few tests started by hand stop nothing and are not stopped.
 concurrency:
-  group: rules-${{ github.ref }}${{ inputs.only && github.run_id }}
+  group: rules-${{ github.ref }}${{ (inputs.only || inputs.remaining_small) && github.run_id }}
   cancel-in-progress: true
 
 jobs:
@@ -46,8 +50,9 @@ jobs:
           ONLY: ${{ inputs.only }}
         run: python3 tools/rules.py "$ONLY"
 
+  # 100 seeds took over five minutes (52400179350). Run the second half by hand before merge.
   small:
-    if: ${{ !inputs.only }}
+    if: ${{ !inputs.only || inputs.remaining_small }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -56,7 +61,7 @@ jobs:
         with:
           dotnet-version: "10.0.x"
       - name: Plain Small Worlds on both sides
-        run: python3 tools/world.py --small 1 100
+        run: python3 tools/world.py --small ${{ inputs.remaining_small && '51 100' || '1 50' }}
 
   # One-off check for 3a.2 slices 1 and 2. Both revisions use the very same measuring code.
   compare-larger:
@@ -83,7 +88,7 @@ jobs:
           test -n "$before" && test "$before" = "$after"
 
   rules:
-    if: ${{ !inputs.only }}
+    if: ${{ !inputs.only && !inputs.remaining_small }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -120,7 +125,7 @@ jobs:
 
   # Players have Windows, and some tests of real files run only there.
   windows:
-    if: ${{ !inputs.only }}
+    if: ${{ !inputs.only && !inputs.remaining_small }}
     runs-on: windows-latest
     timeout-minutes: 10
     steps:

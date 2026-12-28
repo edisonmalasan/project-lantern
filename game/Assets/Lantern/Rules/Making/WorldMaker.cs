@@ -128,9 +128,16 @@ namespace Lantern.Rules
                     reserved[y * world.Width + x] = true;
         }
 
-        private bool IsReserved(Spot spot) => world.Contains(spot)
-            ? reserved[spot.Y * world.Width + spot.X]
-            : plan.Reserved.Exists(area => area.Contains(spot));
+        private bool IsReserved(Spot spot)
+        {
+            if (world.Contains(spot))
+                return reserved[spot.Y * world.Width + spot.X];
+
+            foreach (Area area in plan.Reserved)
+                if (area.Contains(spot))
+                    return true;
+            return false;
+        }
     }
 
     /// <summary>What came out. World and Plan are null if no attempt passed; then the player tries another seed.</summary>

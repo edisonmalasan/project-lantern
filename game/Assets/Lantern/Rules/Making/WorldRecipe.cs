@@ -77,8 +77,8 @@ namespace Lantern.Rules
             recipe.Areas = SmallPlaces.Bands.Where(band => band.Name != "Edge")
                 .Select(band => SmallArea(band, plan.Mirrored)).OrderBy(area => area.Columns.Least).ToArray();
             // In Small the drawings end at the Meadow. There are no eight level columns after them.
+            recipe.SideNearer -= recipe.SideGrows.Least;
             recipe.SideGrows = new Amount(0, 185);
-            recipe.SideNearer = 91;
             return recipe;
         }
 

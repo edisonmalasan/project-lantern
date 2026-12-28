@@ -36,8 +36,8 @@ namespace Lantern.Tests.Rules
             foreach (Area area in areas)
             {
                 Ask("Reserve", area, false);
-                for (int y = 0; y < world.Height; y++)
-                    for (int x = 0; x < world.Width; x++)
+                for (int y = -2; y <= world.Height + 3; y++)
+                    for (int x = -2; x <= world.Width + 3; x++)
                     {
                         var spot = new Spot(x, y);
                         Assert.AreEqual(plan.Reserved.Any(place => place.Contains(spot)), Ask("IsReserved", spot), $"{spot} after {area}");
