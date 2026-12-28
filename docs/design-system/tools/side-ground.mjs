@@ -14,7 +14,7 @@ const lands = {
     tiles: [
       ['snow', '#cad9e4'],
       ['frozen-soil', '#556573'],
-      ['ice', '#578cad']
+      ['ice', '#578cad', '-2']
     ]
   },
   dunes: {
@@ -48,8 +48,8 @@ function joinEnds(q, stride, step) {
   }
 }
 
-function close(name, swatch) {
-  const raw = Picture.open(path(land + '-' + name + '.png')), q = new Picture(N, N);
+function close(name, swatch, suffix = '') {
+  const raw = Picture.open(path(land + '-' + name + suffix + '.png')), q = new Picture(N, N);
   assert(raw.w === 1254 && raw.h === 1254);
   lay(q, raw, sized(N / raw.w));
   // The resampler counts samples beyond the canvas as clear. Divide that coverage
@@ -119,6 +119,7 @@ function check(name, q) {
   console.log('  full, third, lamp, 66, 132:', results.map(r => r.best.toFixed(2) + ' ' + r.of).join(', '));
   for (const r of results) assert(r.best >= 8, name + ' too near ' + r.of);
   if (name === 'snow') assert(brightest <= 88);
+  if (name === 'ice') assert(brightest < 80, 'The surface gleam must lead');
   if (land === 'dunes') assert(chroma <= 8);
   for (const [axis,step,stride] of [['x',1,N],['y',N,1]]) {
     let wrap = 0, inside = 0, rim = 0;
@@ -139,8 +140,8 @@ function check(name, q) {
 
 if (action === 'make') mkdirSync(path(dir), { recursive: true });
 const tiles = {};
-for (const [name, swatch] of spec.tiles) {
-  if (action === 'make') close(name, swatch);
+for (const [name, swatch, suffix] of spec.tiles) {
+  if (action === 'make') close(name, swatch, suffix);
   const q = Picture.open(path(dir + name + '-cuts.png'));
   tiles[name] = { q, L: action === 'view' ? null : check(name, q) };
 }

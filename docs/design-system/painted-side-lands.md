@@ -45,7 +45,7 @@ All swatches below were measured against `tokens.json` dangers both unlit (`raw`
 |---|---|---|---:|---|
 | W1 | `Snow` (`n`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` (`16 × 16` Blocks) | 72.5 | Seamless 4-way wrap; code draws rounded snow edge, broken pale top and hanging icicles (≤ 0.3 Block) |
 | W2 | `FrozenSoil` (`z`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; darker cool pass also serves `WallKind.FrozenSoil` |
-| W3 | `Ice` (`I`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap with clean diagonal facets and sparse sleepers frozen deep; code draws hard straight top + `#d4ebf4` gleam so slippery edges read immediately |
+| W3 | `Ice` (`I`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Small, irregular planes below L 80. Code draws the hard straight top and `#d4ebf4` gleam to mark the slippery edge. |
 | W4 | `Fir` (`ObjectKind.Fir`) | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 1024` | 160 | Separate trunk segments, stump, and 5 stacked pointed snow-laden bough tiers so code builds 6–12 Block firs and drops 1–2 cones when felled at the foot |
 | W5 | `FrostMint` (`ObjectKind.FrostMint`) & surface props | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 160 | 3 serrated frost-mint clumps (1 × 1), small snow boulders, buried pebbles/roots and 3 bare background birch silhouettes (plane 3 art only, no collision/chopping) |
 | W6 | Far frozen waterfall & winter ridges | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 80 | Plane 1 mountains, plane 2 cliff-framed frozen waterfall curtain, plane 3 far fir band |
@@ -121,7 +121,7 @@ All prompts below follow [style.md](style.md#what-stays-our-own): **no outside g
   > Hand-drawn 2D side-view tileable frozen earth texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Hard frost-bound winter soil seen straight from the side in cool dark slate-grey `#556573` with broad flat clods, subtle dark blue-grey `#374450` frost crevices and sparse hairline pale rime seams `#7d909e`. Even overall brightness across the whole square (no gradient, no dark corners, no conspicuous pebbles or landmarks). Soft neutral light from above-left. Broad quiet planes, minimal interior noise, no gloss, no red, pink, violet or orange.
 
 - **W3 · `Ice` (`I`):**
-  > Hand-drawn 2D side-view tileable glacial ice texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Solid translucent winter ice seen straight from the side in cool mid-cerulean `#578cad` with broad flat angular fracture planes, deep slate-navy `#2b5575` internal depth shadows, and a few crisp diagonal pale-ice reflection lines `#a9d1e4` (leave most of each facet calm and unmarked). Even overall brightness across the whole square (no gradient, no border, no repeating grid). Soft neutral light from above-left. Clean hand-inked facets, no busy sparkle noise, no red, pink, violet or orange.
+  > Paint a seamless square 1254 x 1254 texture for the inside of solid blue glacial ice, straight side view for a hand-drawn 2D game. Fill the whole square edge to edge with the same cool matte mid blue #578cad. Within this ice show many small, quiet, overlapping angular planes like shallow transparent brush strokes under the surface. Roughly ten to fourteen small planes across the width, irregular lengths, varied angles and spacing, losing their edges into uninterrupted areas of blue. A restrained range from soft shadow blue #497e9f to muted pale blue #78a5bd, with short soft hints of internal reflection, all below OKLab lightness 80. Tapered flat brushwork, soft neutral light from above left. Keep the average value absolutely even across the field, including all four corners. Exact left-right and top-bottom wrap, with no centre or landmarks. Avoid dark edges or corners, radial shapes, stars, diamonds, outlines around cells, repeating grids, long cuts, high contrast, bright lines or slashes, white, sparkle, snow, silhouettes, objects, orange, pink, red, violet or magenta. No frame, border, text, chart or scene. A single repeating material sample.
 
 ### D1–D4. Singing Dunes ground fillings (`1254 × 1254` seamless squares, no magenta)
 
@@ -177,13 +177,13 @@ The pictures compare the fillings with the finished Meadow earth and turf, all f
 
 [![Each Whitewood cut repeated three times across and down](pictures/whitewood-repeat.png)](pictures/whitewood-repeat.png)
 
-All three used the [first painting](whitewood-words.txt). Snow tops out at L 87.61. Its hollows stay pale above the branching frost in the soil. Two tiny sleepers lie deep in the ice. The straight bare lip and diagonal gleam still read beside snow in grey.
+Snow and frozen soil keep their first paintings. Snow tops out at L 87.61. Its hollows stay pale above the branching frost in the soil. The [second ice painting](whitewood-words.txt) breaks up the large facets of the [first](whitewood-ice.png). The smaller planes stop at L 68.51 and the corners stay blue. Only the walking edge carries the long bright gleam. The repeat picture shows the ice without it.
 
 | Painting | Cut | Mean L | Full | ⅓ | Lamp | 66 | 132 | Wrap x / y |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | [W1 Snow](whitewood-snow.png) | [Snow](art/whitewood-cuts/snow-cuts.png) | 86.59 | 15.98 | 20.87 | 18.19 | 14.76 | 14.34 | 0.031 / 0.047 |
 | [W2 Frozen soil](whitewood-frozen-soil.png) | [Frozen soil](art/whitewood-cuts/frozen-soil-cuts.png) | 49.86 | 18.21 | 30.56 | 20.02 | 16.09 | 17.10 | 0.108 / 0.154 |
-| [W3 Ice](whitewood-ice.png) | [Ice](art/whitewood-cuts/ice-cuts.png) | 61.62 | 15.19 | 19.23 | 17.34 | 14.97 | 14.01 | 0.131 / 0.237 |
+| [W3 Ice](whitewood-ice-2.png) | [Ice](art/whitewood-cuts/ice-cuts.png) | 61.61 | 16.28 | 30.23 | 18.33 | 15.06 | 15.37 | 0.106 / 0.112 |
 
 ### Singing Dunes
 
