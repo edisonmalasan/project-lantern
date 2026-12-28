@@ -131,16 +131,17 @@ namespace Lantern.Rules
 
         /// <summary>
         /// What the fist does, as the tune ends. players and mobs: all near by, where the Host sees them. A mob's number
-        /// is of the caller's choice, the same for a boss and its Boss Part.
+        /// is of the caller's choice, the same for a boss and its Boss Part. marked: the one its owner marked with a Line. If
+        /// the fist reaches it, that is the side it strikes.
         /// </summary>
-        public Punch Strikes(World world, IEnumerable<Body> players, IReadOnlyList<(int Mob, Body Body)> mobs)
+        public Punch Strikes(World world, IEnumerable<Body> players, IReadOnlyList<(int Mob, Body Body)> mobs, int? marked = null)
         {
             int[] onIt = mobs.Where(one => IsOnLid(one.Body, 0f)).Select(one => one.Mob).Distinct().ToArray();
             if (onIt.Length > 0 || players.Any(player => IsOnLid(player, 0f)))
                 return new Punch(true, 0, onIt);
 
             var reached = mobs.Select(one => (one.Mob, Far: Aside(world, one.Body, FistFar), Side: SideOf(one.Body)))
-                .Where(one => one.Far != null).OrderBy(one => one.Far).ToArray();
+                .Where(one => one.Far != null).OrderByDescending(one => one.Mob == marked).ThenBy(one => one.Far).ToArray();
             if (reached.Length == 0)
                 return new Punch(false, 0, Array.Empty<int>());
             int side = reached[0].Side;

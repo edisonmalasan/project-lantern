@@ -251,6 +251,7 @@ namespace Lantern.Rules
             MobsThere = new MobsThere(MobActs);
             Weapons = new WeaponHost(objects.Lamps, objects.Boxes, weapons);
             Weapons.Helpers.NoseRemoved += DropNose;
+            Weapons.Stings.Changed += TellLineMarks;
             // The last game may have ended in the middle of a boss fight, by a crash. Before anybody is here, and before the
             // first save.
             GroundGoesBackNow();
@@ -412,6 +413,7 @@ namespace Lantern.Rules
             ForgetLoads(player);
             LetGoOfTakenBy(player);
             RemoveBonesOf(player);
+            RemoveLinesOf(player);
             RemoveRollersOf(player);
             RemoveConker(player);
             if (guest.Who == null)
@@ -500,6 +502,7 @@ namespace Lantern.Rules
             TendTaken();
             StepBones();
             StepSpits();
+            StepLines();
             TendJars(passed);
             StepHelpers(passed);
             StepQuests();

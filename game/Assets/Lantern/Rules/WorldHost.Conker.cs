@@ -32,6 +32,9 @@ namespace Lantern.Rules
         {
             accepted = said;
             var history = new ThreadHistory(asked.Guest.Thread, asked.Guest.ThreadBefore, asked.Guest.ThreadEnded);
+            if (said.Weapon == ItemKind.LongSting && (said.DirX, said.DirY) == (0f, 0f)
+                && said.Thread.To == ThreadTo.Mob && history.IsLive(said.Thread, said.Time) && WhereIs(said.Thread) is Body aim)
+                said = said.Towards(aim.X - said.X, aim.Y - said.Y);
             bool nut = said.Weapon == ItemKind.Conker;
             if (cast && !nut || nut && !(said.Time <= clock + WeaponHost.Ahead && said.Time >= clock - WeaponHost.Late))
                 return HitRefusal.UnknownUse;

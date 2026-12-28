@@ -169,6 +169,8 @@ namespace Lantern.Rules
         Conker = 153,
         ThighBone = 154,
         HomeAnswer = 155,
+        Line = 156,
+        LineMarks = 157,
         LooseFall = 158
     }
 
@@ -201,7 +203,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 75;
+        public const ushort Version = 76;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -773,7 +775,7 @@ namespace Lantern.Rules
             // Throws for what this game does not know.
             ItemKind held = Item.Of((ItemKind)reader.ReadUInt16()).Kind, weapon = Item.Of((ItemKind)reader.ReadUInt16()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
-            (float dirX, float dirY) = ReadWay(reader);
+            (float dirX, float dirY) = weapon == ItemKind.LongSting ? (ReadNumber(reader), ReadNumber(reader)) : ReadWay(reader);
             double time = ReadTime(reader);
             int strength = reader.ReadByte();
             float size = ReadNumber(reader);

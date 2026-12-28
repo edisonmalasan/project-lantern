@@ -102,6 +102,8 @@ namespace Lantern.Rules
                 : TryWeapon(asked, said.On(AsItIsNamed(said.Thread), said.MovesX, said.MovesY), cast, discount, out accepted);
             if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
                 return;
+            if (accepted.Weapon == ItemKind.LongSting)
+                StartLine(accepted);
             TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>
             {
                 writer.Write(asked.Player);
@@ -149,6 +151,7 @@ namespace Lantern.Rules
                     return;
                 RemoveConker(asked.Player);
             }
+            RemoveLine((asked.Player, use));
             if (!Weapons.Stopped(asked.Player, use))
                 return;
             TellOthers(asked.Guest, Messages.Write(MessageKind.BrokenOff, writer =>
@@ -333,7 +336,8 @@ namespace Lantern.Rules
             bool bone = own?.Weapon == ItemKind.ThighBone;
             bool small = bone && target.On == HitOn.Mob && target.Part == 0 && MobsThere[target.Number].Line.IsSmall;
             bool conker = own?.Weapon == ItemKind.Conker;
-            HitAnswer answer = bone ? BoneHit(asked, hit, room, EnemyOf(target))
+            HitAnswer answer = own?.Weapon == ItemKind.LongSting ? LineHit(asked, hit, EnemyOf(target))
+                : bone ? BoneHit(asked, hit, room, EnemyOf(target))
                 : conker ? ConkerHit(asked, hit, room, EnemyOf(target))
                 : Weapons.Hit(asked.Player, hit, room, world, clock, EnemyOf(target), objects, end);
             if (answer.Refusal != HitRefusal.None)
@@ -381,6 +385,18 @@ namespace Lantern.Rules
             {
                 nut.Paid = true;
                 answer = new HitAnswer(HitRefusal.None, damage, 1);
+            }
+            if (lines.TryGetValue((asked.Player, hit.Use), out Sweep line))
+            {
+                if (damage > 0 && !line.Paid)
+                {
+                    line.Paid = true;
+                    answer = new HitAnswer(HitRefusal.None, damage, 1);
+                }
+                // Asked before the blow, as above: a bulge that burst was on a body that is still there.
+                if (!newBody && CanBeMarked(body))
+                    line.Bodies[body.Enemy] = body;
+                MarkTip(line);
             }
             if (answer.Light > 0)
             {
@@ -622,6 +638,9 @@ namespace Lantern.Rules
             guest.Send(AboutBossFires());
             guest.Send(AboutJars());
             TellAllBones(guest);
+            TellAllLines(guest);
+            if (Weapons.Stings.All.Count > 0)
+                guest.Send(AboutLineMarks());
             TellAllMarks(guest);
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
@@ -659,7 +678,7 @@ namespace Lantern.Rules
                 if (!box.FiresBy(clock))
                     continue;
                 Punch punch = box.Strikes(world, Everybody().Where(guest => guest.Stands && guest.Seen.HasValue).Select(guest => guest.Seen.Value),
-                    near.Select(one => (one.Enemy, one.Body)).ToList());
+                    near.Select(one => (one.Enemy, one.Body)).ToList(), Weapons.Stings.Enemy(box.Owner));
                 TellEverybody(Messages.Write(MessageKind.Punch, writer =>
                 {
                     writer.Write(box.Owner);
@@ -672,7 +691,7 @@ namespace Lantern.Rules
                     HitTarget target = near.Find(one => one.Enemy == enemy).Target;
                     // An earlier fist may have beaten it.
                     if (BodyOf(target, box.Owner) != null && !Stopped(target, from))
-                        Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage, from.X, byHelper: true, origin: from);
+                        Hurt(target, box.Owner, Weapons.BoxHit(box.Owner, enemy, clock).Damage, from.X, byHelper: true, origin: from);
                 }
             }
         }

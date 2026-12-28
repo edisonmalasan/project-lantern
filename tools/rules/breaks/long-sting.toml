@@ -1,0 +1,561 @@
+# Long Sting, ticket 2j (#91).
+
+[[break]]
+name = "move the saved number"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = "LongSting = 152"
+new = "LongSting = 153"
+
+[[break]]
+name = "spend one fewer bone"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = "(ItemKind.Bone, 8)"
+new = "(ItemKind.Bone, 7)"
+
+[[break]]
+name = "spend one fewer skin"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = "(ItemKind.StripedSkin, 4)"
+new = "(ItemKind.StripedSkin, 3)"
+
+[[break]]
+name = "start at the wrong time"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "HandStyle.Line, 0.12"
+new = "HandStyle.Line, 0.11"
+
+[[break]]
+name = "put the Line outside Flock"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "HandStyle.Baton or HandStyle.Line =>"
+new = "HandStyle.Baton =>"
+
+[[break]]
+name = "lose the last ray"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "next <= Last"
+new = "next < Last"
+
+[[break]]
+name = "skip the opening ray"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "private int next;"
+new = "private int next = 1;"
+
+[[break]]
+name = "turn left swings the wrong way"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "Blow.DirX < 0 ? -1 : 1"
+new = "Blow.DirX < 0 ? 1 : 1"
+
+[[break]]
+name = "mirror vertical aim"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "Blow.DirX < 0"
+new = "Blow.DirX <= 0"
+
+[[break]]
+name = "delay the middle ray"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "Duration * next / Last"
+new = "Duration * next / 119"
+
+[[break]]
+name = "let doors through"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "objects: objects"
+new = "objects: null"
+
+[[break]]
+name = "count contacts through cover"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "if (entry < stop)"
+new = "if (entry < float.PositiveInfinity)"
+
+[[break]]
+name = "prefer distant entries"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "OrderBy(t => t.Entry)"
+new = "OrderByDescending(t => t.Entry)"
+
+[[break]]
+name = "prefer higher numbers on a tie"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "ThenBy(t => t.Enemy)"
+new = "ThenByDescending(t => t.Enemy)"
+
+[[break]]
+name = "round the second down"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "1 => 11"
+new = "1 => 10"
+
+[[break]]
+name = "round the third down"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "2 => 8"
+new = "2 => 7"
+
+[[break]]
+name = "lose the last point"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "_ => 5"
+new = "_ => 4"
+
+[[break]]
+name = "do damage twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "if (sweep.Struck.Contains(enemy))"
+new = "if (sweep.Struck.Count > 100)"
+
+[[break]]
+name = "permit a late stamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "hit.Time <= line.Until + 1e-6"
+new = "hit.Time <= line.Until + 0.2"
+
+[[break]]
+name = "take over an explicit aim"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "&& (said.DirX, said.DirY) == (0f, 0f)"
+new = ""
+
+[[break]]
+name = "aim at an unheld Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "&& history.IsLive(said.Thread, said.Time)"
+new = ""
+
+[[break]]
+name = "pay on each Line hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "damage > 0 && !line.Paid"
+new = "damage > 0"
+
+[[break]]
+name = "move the Line message"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "Line = 156"
+new = "Line = 158"
+
+[[break]]
+name = "count a friends bonus"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "mark.Owner == player && mark.Target.Enemy == enemy"
+new = "mark.Target.Enemy == enemy"
+
+[[break]]
+name = "boost an unrelated target"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "mark.Owner == player && mark.Target.Enemy == enemy"
+new = "mark.Owner == player"
+
+[[break]]
+name = "allow more than a quarter bonus"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "Math.Min(25, percent)"
+new = "percent"
+
+[[break]]
+name = "round halves down"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "percent)) + 50"
+new = "percent)) + 49"
+
+[[break]]
+name = "allow three different Lines"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "here.Length > 2"
+new = "here.Length > 3"
+
+[[break]]
+name = "evict the newest"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "all.Remove(here[0]);"
+new = "all.Remove(here[2]);"
+
+[[break]]
+name = "keep the old target as well"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "all.RemoveAt(previous);"
+new = "all.Remove(default);"
+
+[[break]]
+name = "keep the bonus at expiry"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "now < mark.Until"
+new = "now <= mark.Until"
+
+[[break]]
+name = "expire the mark too early"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "Since + 4"
+new = "Since + 3"
+
+[[break]]
+name = "allow a second transfer"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "mark.Passed || now >= mark.Until"
+new = "now >= mark.Until"
+
+[[break]]
+name = "restart the four seconds on transfer"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "target, mark.Percent, mark.Since, true"
+new = "target, mark.Percent, now, true"
+
+[[break]]
+name = "jump beyond four"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "float best = 4 * 4;"
+new = "float best = 5 * 5;"
+
+[[break]]
+name = "exclude four exactly"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "if (square > best"
+new = "if (square >= best"
+
+[[break]]
+name = "jump through cover"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "|| CellCast.First(world, from.X, from.Y, body.X, body.Y, 0, false, objects: objects) != null"
+new = ""
+
+[[break]]
+name = "mark the first tip ray"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "OrderByDescending(t => t.Value.Ray)"
+new = "OrderBy(t => t.Value.Ray)"
+
+[[break]]
+name = "mark the nearest tip on a tie"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "ThenByDescending(t => t.Value.Distance)"
+new = "ThenBy(t => t.Value.Distance)"
+
+[[break]]
+name = "shorten the marking part"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "const float tip = 5f;"
+new = "const float tip = 5.1f;"
+
+[[break]]
+name = "let a clipped tip mark"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "distance < stop * Reach"
+new = "distance < float.PositiveInfinity"
+
+[[break]]
+name = "give the mark to an unconfirmed target"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = """
+if (!sweep.Bodies.TryGetValue(enemy, out HitTarget body))
+                    continue;"""
+new = """
+if (!sweep.Bodies.TryGetValue(enemy, out HitTarget body))
+                    body = HitTarget.Mob(enemy);"""
+
+[[break]]
+name = "keep the mark on a dead enemy"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "body.On == HitOn.Mob ? MobsThere.Has(body.Number)"
+new = "body.On == HitOn.Mob ? true"
+
+[[break]]
+name = "give only ten percent"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "body, LongSting.Percent, sweep.Line.Until"
+new = "body, 10, sweep.Line.Until"
+
+[[break]]
+name = "keep following a mark after an order"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = "Stings.Order(player, now);"
+new = ""
+
+[[break]]
+name = "punch the unmarked side first"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = "OrderByDescending(one => one.Mob == marked)"
+new = "OrderBy(one => one.Mob == marked)"
+
+[[break]]
+name = "give a walking Helper its ordinary damage"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "Weapons.HelperHit(owner, enemy, damage, clock)"
+new = "Weapons.HelperHit(enemy, damage, clock)"
+
+[[break]]
+name = "a fallen player keeps the mark"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "Weapons.Stings.Forget(player);"
+new = ""
+
+[[break]]
+name = "the flop misses its bonus"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = "Weapons.HelperHit(uncle.Owner, enemy, LittleUncle.Damage, clock)"
+new = "Weapons.HelperHit(enemy, LittleUncle.Damage, clock)"
+
+[[break]]
+name = "the fist misses its bonus"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "Weapons.BoxHit(box.Owner, enemy, clock)"
+new = "Weapons.BoxHit(enemy, clock)"
+
+[[break]]
+name = "a bell misses its bonus"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "Weapons.HelperHit(owner, enemy, damage, clock)"
+new = "Weapons.HelperHit(fromAbove ? -1 : owner, enemy, damage, clock)"
+
+[[break]]
+name = "accept a non Line mark"
+file = "game/Assets/Lantern/Rules/WorldGuest.Lines.cs"
+old = "lineKey != ItemKind.LongSting || "
+new = ""
+
+[[break]]
+name = "leave marks out of a late join"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "guest.Send(AboutLineMarks());"
+new = ";"
+
+[[break]]
+name = "mark before the sweep ends"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = """
+if (!sweep.Over)
+                return;"""
+new = """
+if (sweep.Line == null)
+                return;"""
+
+[[break]]
+name = "a late hit takes back a mark that jumped"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = """
+if (sweep.Marked == enemy)
+                    return;"""
+new = """
+if (sweep.Marked == enemy)
+                    continue;"""
+
+[[break]]
+name = "mark a part that the blow took away"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "(body.Part == 0 || PartsOf(body.Number).Any(part => part.Number == body.Part))"
+new = "body.Part >= 0"
+
+[[break]]
+name = "the replacement of a body can be marked"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (!newBody && CanBeMarked(body))"
+new = "if (CanBeMarked(body))"
+
+[[break]]
+name = "the end of a sweep marks a Mob that went during it"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "sweep.Bodies.Remove(enemy);"
+new = "sweep.Bodies.Remove(0);"
+
+[[break]]
+name = "a bulge that goes takes the mark of its body"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "int enemy = old.Enemy;"
+new = "int enemy = EnemyOf(old);"
+
+[[break]]
+name = "a part that goes keeps its mark"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "EndLineMarks(HitTarget.BossPart(there.Now.Boss, part), null);"
+new = ""
+
+[[break]]
+name = "a sting jumps from a boss who won"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "now.Phase == BossPhase.Beaten && bossBodies.TryGetValue(now.Boss, out var lastBody)"
+new = "bossBodies.TryGetValue(now.Boss, out var lastBody)"
+
+[[break]]
+name = "a sting stays in a beaten boss"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "now.Phase == BossPhase.Beaten && bossBodies"
+new = "now.Phase == BossPhase.Lost && bossBodies"
+
+[[break]]
+name = "the wound pot keeps the mark"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "EndLineMarks(HitTarget.Mob(mob), null);"
+new = ""
+
+[[break]]
+name = "a sting jumps from a Mob that was taken away"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "how == MobEnd.Beaten ? MobsThere[mob].Room : (Body?)null"
+new = "MobsThere[mob].Room"
+
+[[break]]
+name = "a sting jumps to a part of the land"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "mob.Line.IsLeftAlone || "
+new = ""
+
+[[break]]
+name = "a sting jumps to a hidden Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "!(BodyOf(mob) is Body body)"
+new = "!(mob.Room is Body body)"
+
+[[break]]
+name = "of two as near the higher number"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "id > next.Value.Number"
+new = "id < next.Value.Number"
+
+[[break]]
+name = "an older sting replaces a newer one"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "if (previous >= 0 && all[previous].Since > now)"
+new = "if (previous >= 0 && all[previous].Since > now + 9)"
+
+[[break]]
+name = "late news of a sting undoes an order"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "|| order <= now)"
+new = "|| order <= now + 9)"
+
+[[break]]
+name = "the Helpers do not follow the jump"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = """
+if (directing)
+                    Direct(moved);"""
+new = ""
+
+[[break]]
+name = "the Helpers follow a mark that ended without a jump"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = """
+if (directing)
+                        Stop(mark.Owner);"""
+new = ""
+
+[[break]]
+name = "the Helpers follow a mark that ran out"
+file = "game/Assets/Lantern/Rules/LineMarks.cs"
+old = "Where(m => now >= m.Until).ToArray())"
+new = "Where(m => now >= m.Until + 9).ToArray())"
+
+[[break]]
+name = "a mark sends no Helper"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = "Helpers.Mark(player, mob);"
+new = ""
+
+[[break]]
+name = "a mark that ran out still leads the bells"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = "Helpers.Bells.Of(player)?.Unmark();"
+new = ""
+
+[[break]]
+name = "a mark that ran out still leads the uncle"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = "Uncles.Of(player)?.Unmark();"
+new = ""
+
+[[break]]
+name = "a Helper called later ignores the mark"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = "if (Stings.Enemy(blow.Player) is int enemy)"
+new = "if (Stings.Enemy(-1) is int enemy)"
+
+[[break]]
+name = "an uncle poured later ignores the mark"
+file = "game/Assets/Lantern/Rules/WeaponHost.Uncles.cs"
+old = "if (Stings.Enemy(player) is int enemy)"
+new = "if (Stings.Enemy(-1) is int enemy)"
+
+[[break]]
+name = "the box that stands ignores the mark"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "Weapons.Stings.Enemy(box.Owner));"
+new = "null);"
+
+[[break]]
+name = "nobody hears of a change of the marks"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "Weapons.Stings.Changed += TellLineMarks;"
+new = ""
+
+[[break]]
+name = "accept another percentage"
+file = "game/Assets/Lantern/Rules/WorldGuest.Lines.cs"
+old = " || percent != LongSting.Percent"
+new = ""
+
+[[break]]
+name = "accept a mark on a Snare or a ball"
+file = "game/Assets/Lantern/Rules/WorldGuest.Lines.cs"
+old = "target.On is HitOn.Snare or HitOn.Roller || "
+new = ""
+
+[[break]]
+name = "accept a mark on a part of a Mob"
+file = "game/Assets/Lantern/Rules/WorldGuest.Lines.cs"
+old = """
+target.On == HitOn.Mob && target.Part != 0
+                            || """
+new = ""
+
+[[break]]
+name = "accept a jump to a boss"
+file = "game/Assets/Lantern/Rules/WorldGuest.Lines.cs"
+old = """
+
+                            || passed && target.On != HitOn.Mob"""
+new = ""
+
+[[break]]
+name = "accept a Line in two places"
+file = "game/Assets/Lantern/Rules/WorldGuest.Lines.cs"
+old = "marks[before].Owner == owner && marks[before].Line == lineKey"
+new = "before > i"
+
+[[break]]
+name = "move the message of the marks"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "LineMarks = 157"
+new = "LineMarks = 158"
+
+[[break]]
+name = "a mark that ran out still leads a walking Helper"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = "helper.Unmark();"
+new = "helper.ToString();"
+
+[[break]]
+name = "who leaves keeps the mark"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "Stings.Forget(player);"
+new = ""
+
+[[break]]
+name = "the sweep of a fallen player still marks"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "RemoveLinesOf(player);"
+new = ""
+
+[[break]]
+name = "a sweep that was broken off still marks"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "RemoveLine((asked.Player, use));"
+new = ""
+
+[[break]]
+name = "the nearest of two parts on one ray"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "|| distance > before.Distance"
+new = ""

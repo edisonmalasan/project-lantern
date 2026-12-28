@@ -237,7 +237,7 @@ namespace Lantern.Rules
             // The moths of a Big Spark hit by the Host's word alone.
             bool big = made.Blow.IsBig;
             if (piece < 0 || piece >= (big ? 1 : weapon.Pieces) || big && weapon.Style == HandStyle.Hang
-                || piece == 0 && (weapon.Style is HandStyle.Throw or HandStyle.Once or HandStyle.Pull or HandStyle.Roll or HandStyle.Orbit))
+                || piece == 0 && (weapon.Style is HandStyle.Throw or HandStyle.Once or HandStyle.Pull or HandStyle.Roll or HandStyle.Orbit or HandStyle.Line))
                 return new HitAnswer(HitRefusal.UnknownUse);
             // What flies or follows has one target. A swing, a light or a heavy one, hits everything it touches, and so does a big flame.
             AttackPiece attack = weapon.Piece(piece, made.Blow.Strength);
@@ -264,6 +264,7 @@ namespace Lantern.Rules
             // The baton of any Flock weapon points all your Helpers at a Mob.
             if (weapon.Style == HandStyle.Baton)
             {
+                Stings.Order(player, now);
                 Helpers.Mark(player, enemy);
                 Uncles.Mark(player, enemy);
             }
@@ -321,6 +322,7 @@ namespace Lantern.Rules
             ForgetPorchLight(player);
             ForgetPulls(player);
             Marks.Forget(player);
+            Stings.Forget(player);
         }
 
         /// <summary>After a lost fight: what stands of this player's is back in their hands, and nothing of theirs sulks.</summary>

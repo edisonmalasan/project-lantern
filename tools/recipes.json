@@ -64,6 +64,8 @@
   {"what": "Snowed Under", "stage": 6, "first": "comes by itself in the season of Warm Windows", "again": {"Ice Block": 10, "Felt": 2}}
  ],
  "materials": {
+  "Bone": {"stage": 2, "step": 2, "from": "mob", "where": "Nobody's Tracks", "pick": 0},
+  "Striped skin": {"stage": 2, "step": 2, "from": "mob", "where": "Kind Shade", "pick": 0},
   "White hide": {"stage": 2, "step": 2, "from": "mob", "where": "Nine Breaths", "pick": 0},
   "Claw": {"stage": 2, "step": 2, "from": "mob", "where": "Nine Breaths", "pick": 0},
   "Chestnut": {"stage": 1, "step": 2, "from": "ground", "where": "Long Meadow round trees", "pick": 0},
@@ -198,6 +200,7 @@
   {"make": "Brick back wall", "count": 4, "at": "By hand", "stage": 1, "needs": {"Brick": 1}},
   {"make": "Glass back wall", "count": 4, "at": "By hand", "stage": 1, "needs": {"Glass": 1}},
   {"make": "Stray Hand", "count": 1, "at": "Workbench", "stage": 1, "needs": {"Scrap": 8}, "first_world": true},
+  {"make": "Long Sting", "count": 1, "at": "Workbench", "stage": 2, "needs": {"Bone": 8, "Striped skin": 4}},
   {"make": "Cold Nose", "count": 1, "at": "Workbench", "stage": 2, "needs": {"White hide": 10, "Claw": 2}},
   {"make": "Conker", "count": 1, "at": "Workbench", "stage": 2, "needs": {"Chestnut": 1, "Brass bar": 6, "Thread wax": 1}},
   {"make": "Springbow", "count": 1, "at": "Workbench", "stage": 1, "needs": {"Scrap": 10, "Bed spring": 2, "Timber": 4}, "first_world": true},

@@ -83,7 +83,7 @@ namespace Lantern.Rules
                 unscrewed = UnscrewedBy(guests[owner], target.Number);
                 under = FeetOf(MobsThere[target.Number]);
             }
-            var hit = Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null,
+            var hit = Hurt(target, owner, Weapons.HelperHit(owner, enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null,
                 origin: fromAbove ? (Body?)null : from);
             if (nose != null && hit.Damage > 0 && !hit.NewBody && target.On == HitOn.Mob && target.Part == 0)
                 Haul(nose, target.Number);
