@@ -12,7 +12,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Writer Designer, Level Designer and three helpers of the Producer (going home; Long Sting; Wick's tones). The others are paused.
+Working now: Producer, Writer Designer, Level Designer and one helper of the Producer (going home). The others are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
@@ -24,8 +24,8 @@ Working now: Producer, Writer Designer, Level Designer and three helpers of the 
 | **Art Director** | Paused | Next: a second look at the House furniture; weakest are the lamp when it is out and the door icon at 32 px | Resume |
 | **Writer Designer** | Working | `#96` slice 3, carrying a letter to its door (`feat/postman-carry`). The Other Boot is complete (`feat/boot-stall` `e740d00f`) | Producer review & count |
 | **Lead Programmer** | Paused | `feat/unity-world` is up to date with `45eccc78`, rules green; [what to check at the first compile](waiting-for-unity.md) is written on that branch. Next: reviews | Resume |
-| **Item Programmer** | Paused | Helpers go on with its work: Cold Nose is mended and passed (`feat/cold-nose-mend` `8f70d7eb`, waits for its counts); Long Sting's mark is in hand (`feat/long-sting-2`) | Resume |
-| **Artist and Animator** | Paused | A helper brings Wick's new tones to the 21 pictures in `game/Assets` (`art/wick-tones-unity`) | Resume |
+| **Item Programmer** | Paused | Helpers finished its work: Cold Nose (`feat/cold-nose-mend` `8f70d7eb`) and Long Sting (`feat/long-sting-2` `388d8e86`) passed their reviews and wait for their counts | Resume |
+| **Artist and Animator** | Paused | A helper brought Wick's new tones to the 21 pictures in `game/Assets` (merged). Next: pictures in the docs that may still show the old tones, such as `masks-parts.png` | Resume |
 | **UI/UX Designer** | Paused | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | Resume |
 | **Game Director** | Paused | Review of going home is written: mend, then build (`docs/review-going-home`) | Resume |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
