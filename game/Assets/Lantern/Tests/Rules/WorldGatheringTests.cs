@@ -66,6 +66,26 @@ namespace Lantern.Tests.Rules
             AssertTheSame(friend);
         }
 
+        [TestCase(0, 99, 0, 1)]
+        [TestCase(0, 100, 0, 0)]
+        [TestCase(0, 100, 1, 1)]
+        [TestCase(1, 0, 0, 0)]
+        public void AChestnutForTheConkerRollsOnlyOnceAtTheFoot(int cut, int draw, int luck, int expected)
+        {
+            Spot foot = Stands(ObjectKind.Tree, 162, 5);
+            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            int draws = 0;
+            host.Rolls = new Rolls(n => { Assert.AreEqual(500, n); draws++; return draw; });
+            host.Luck = player => player == 1 ? luck : 0;
+            Assert.AreEqual(Refusal.None, reed.Guest.Gather(Above(foot, cut), reed.Body));
+            Play(0.5);
+            Assert.AreEqual(cut == 0 ? 1 : 0, draws);
+            Assert.AreEqual(expected, InAll((ItemKind)149));
+            Assert.AreEqual(5 - cut, InAll(ItemKind.Timber));
+            AssertTheSame(reed);
+            AssertTheSame(wick);
+        }
+
         // The sheet's own example: a fir of 8, at its foot and at its fourth Spot.
         [TestCase(0, 8, true)]
         [TestCase(3, 5, false)]
