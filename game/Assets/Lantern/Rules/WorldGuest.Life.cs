@@ -79,7 +79,11 @@ namespace Lantern.Rules
                     (int player, LifeNow life) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadLife(r)));
                     lives[player] = life;
                     if (life.State != LifeState.Stands)
+                    {
                         hands.Remove(player);
+                        if (player == Player)
+                            ResetWornMoves();
+                    }
                     if (player == Player)
                         casts.RemoveAll(one => one.Use <= life.LastCast);
                     return true;
@@ -88,13 +92,19 @@ namespace Lantern.Rules
                     int gone = Messages.ReadAll(reader, r => r.ReadInt32());
                     lives.Remove(gone);
                     hands.Remove(gone);
+                    threads.Remove(gone);
+                    confirmedHolds.Remove(gone);
                     homeSigns.Remove(gone);
                     worn.Remove(gone);
+                    feet.Remove(gone);
                     faces.Remove(gone);
                     boots.Remove(gone);
                     return true;
                 case MessageKind.Face:
                     HearOfFace(reader);
+                    return true;
+                case MessageKind.FeetAndLight:
+                    HearFeet(reader);
                     return true;
                 case MessageKind.Worn:
                     HearOfWorn(reader);

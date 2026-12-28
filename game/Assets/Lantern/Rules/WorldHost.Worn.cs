@@ -44,16 +44,21 @@ namespace Lantern.Rules
                     guest.Send(AboutWorn(one.Key, piece.Key, piece.Value));
         }
 
-        // Of whom anything has changed.
+        // Called after each request as well as on entry and each tick. Taking off the last Coat
+        // and wearing it again between ticks must count as two separate exchanges.
         private void TellWorn()
         {
             foreach (KeyValuePair<int, Guest> one in guests.ToList())
             {
                 Guest guest = one.Value;
-                if (guest.Life == null || guest.WornVersion == guest.Who.Bag.Version)
+                if (guest.Life == null || guest.WornVersion == guest.Who.Bag.Version
+                    && !(guest.FuseUntil > 0 && clock >= guest.FuseUntil))
                     continue;
                 Bag bag = guest.Who.Bag;
                 guest.WornVersion = bag.Version;
+                KeepCoat(guest);
+                ObserveBreath(one.Key, guest);
+                TellFeet(one.Key, guest);
                 foreach (WearPlace where in guest.WornTold.Keys.Union(bag.Gear.Select(piece => piece.Key)).ToList())
                 {
                     Thing now = Visible(bag, where);

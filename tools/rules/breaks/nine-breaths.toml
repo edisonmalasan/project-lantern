@@ -51,8 +51,8 @@ new = 'if (felt > best)'
 [[break]]
 name = "the fallen are cold"
 file = "game/Assets/Lantern/Rules/NineBreaths.cs"
-old = 'if (!player.HasFallen)'
-new = 'if (true)'
+old = 'if (!player.HasFallen && !player.HoldingBreath)'
+new = 'if (!player.HoldingBreath)'
 
 [[break]]
 name = "it leaves a lamp alone"

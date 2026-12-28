@@ -18,10 +18,10 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `ThreadTo` | `ThreadEnd.cs` | **10** (`LostThing`) | 11 (Long Sting, if needed) | **12** |
 | `HitOn` | `WeaponHit.cs` | **6** (`LostThing`) | 7 (Long Sting, if needed) | **8** |
 | `HelperMood` | `Helper.cs` | 5 | 6 (`Hides`), 7–9 (`Hauls`, `Holds`, `Climbs`), all Cold Nose | **10** |
-| `MovedWhy` | `Life.cs` | 2 (`GotUp`) | 3 (`Home`, going home) | **4** |
+| `MovedWhy` | `Life.cs` | 2 (`GotUp`) | 3 (`Home`, going home), 4 (`Pushed`, falling sand) | **5** |
 | `HurtOf` | `Life.cs` | **7** (`Cactus`, #81) | — | **8** |
-| `Messages.Version` | `Messages.cs` | **68** (pairs, cross twins, stall, #98) | none is given out in advance: each merge that changes the wire takes the next one | **69** |
-| `SaveFile.Version` | `SaveFile.cs` | **19** (the Night 2R-1, `#98`) | 20 3H.1, 21 the map letter (`2T-4`), 22 the own bed (going home, slice 7a). **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used | **23** |
+| `Messages.Version` | `Messages.cs` | **71** (Peg's paint) | on trial: 72 falling sand, 73 going home, 74–76 Camel Spit, Cold Nose, Long Sting, 77 The Other Boot (`merge/boot-2`) | **78** |
+| `SaveFile.Version` | `SaveFile.cs` | **20** (accessory places, 3H.1) | 21 the map letter (`2T-4`), 22 the own bed (going home, slice 7a). **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used | **23** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
 
@@ -35,6 +35,8 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `SaveFile.Version` (World & character) | **15** (`TrapVersion`) | 9 face, 10 rooms, 11 Crumb (`ResidentVersion`), 12 personal chests (`PersonalVersion`), 13 paint (`PaintVersion`), 14 shop (`ShopVersion`), 15 traps (`TrapVersion`); reserved: 16 (`2R-1`), 17 (Peg), 18 (Ask Crumb s2). Next free **19** |
 | `PackedChunk.Version` | **2** | 1 base 6-row Chunk, 2 adds Block & wall paint, **3** reserved for liquids |
 | `Saves.KnownKinds` | **5** | Shared across all new kinds since the last game with players (`WithHammers = 5` in `SaveFile.cs`) |
+
+**Recipes are numbered too**, by their place in `Recipe.All`, and that number is sent. New ones go at the very end, never in between, and the "never change" test in `RecipeTests` only ever grows. 0–38 up to the Conker, 39–44 the House pieces, 45 Cold Nose, 46 Long Sting. Whoever joins next starts at 47: that will be the finds of the lands, whose own branch says 45.
 
 ## `ItemKind` (`game/Assets/Lantern/Rules/Item.cs`)
 

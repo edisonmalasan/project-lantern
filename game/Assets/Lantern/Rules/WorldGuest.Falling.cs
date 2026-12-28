@@ -15,6 +15,9 @@ namespace Lantern.Rules
         /// </summary>
         public event Action<int, Body, MovedWhy> Moved;
 
+        // The hand may not have stepped between leaving a Spot and coming back within reach.
+        internal int LastMove { get; private set; }
+
         /// <summary>This Ghost shoved. This player's own is shown at once, and not said here.</summary>
         public event Action<int> Shoved;
 
@@ -67,7 +70,11 @@ namespace Lantern.Rules
                     if (why == 0)
                         throw new InvalidDataException("Nobody is moved for nothing.");
                     if (player == Player)
+                    {
+                        LastMove = number;
+                        ResetWornMoves();
                         homeArrival = why == (byte)MovedWhy.Home ? place : (Body?)null;
+                    }
                     Moved?.Invoke(player, place, (MovedWhy)why);
                     if (player == Player)
                         Ask(MessageKind.Here, place, writer => writer.Write(number));

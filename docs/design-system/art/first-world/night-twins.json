@@ -1,0 +1,336 @@
+{
+  "name": "night-twins",
+  "pixelsPerUnit": 160,
+  "width": 1024,
+  "height": 512,
+  "parts": [
+    {
+      "name": "glove-walk-1",
+      "x": 8,
+      "y": 8,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        71,
+        36
+      ]
+    },
+    {
+      "name": "glove-walk-2",
+      "x": 176,
+      "y": 8,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        71,
+        36
+      ]
+    },
+    {
+      "name": "glove-wait",
+      "x": 344,
+      "y": 8,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        71,
+        128
+      ]
+    },
+    {
+      "name": "hat-walk",
+      "x": 512,
+      "y": 8,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        81,
+        92
+      ]
+    },
+    {
+      "name": "hat-hop",
+      "x": 680,
+      "y": 8,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        82,
+        103
+      ]
+    },
+    {
+      "name": "odd-key",
+      "x": 848,
+      "y": 8,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "bow": [
+        57,
+        65
+      ],
+      "roll": [
+        80,
+        80
+      ],
+      "glint": [
+        25,
+        35
+      ]
+    },
+    {
+      "name": "boot-calm",
+      "x": 8,
+      "y": 176,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        46,
+        32
+      ]
+    },
+    {
+      "name": "umbrella-open",
+      "x": 176,
+      "y": 176,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 57,
+      "stitch": [
+        80,
+        57
+      ]
+    },
+    {
+      "name": "odd-key-tag",
+      "x": 848,
+      "y": 344,
+      "width": 64,
+      "height": 64,
+      "hingeX": 54,
+      "hingeY": 10,
+      "stitch": [
+        29,
+        34
+      ]
+    },
+    {
+      "name": "odd-key-glint",
+      "x": 920,
+      "y": 344,
+      "width": 32,
+      "height": 32,
+      "hingeX": 16,
+      "hingeY": 16,
+      "ownLight": true
+    },
+    {
+      "name": "stitch-0",
+      "x": 848,
+      "y": 424,
+      "width": 24,
+      "height": 24,
+      "hingeX": 12,
+      "hingeY": 12
+    },
+    {
+      "name": "stitch-1",
+      "x": 880,
+      "y": 424,
+      "width": 24,
+      "height": 24,
+      "hingeX": 12,
+      "hingeY": 12
+    },
+    {
+      "name": "stitch-2",
+      "x": 912,
+      "y": 424,
+      "width": 24,
+      "height": 24,
+      "hingeX": 12,
+      "hingeY": 12
+    },
+    {
+      "name": "stitch-3",
+      "x": 944,
+      "y": 424,
+      "width": 24,
+      "height": 24,
+      "hingeX": 12,
+      "hingeY": 12
+    },
+    {
+      "name": "stitch-4",
+      "x": 976,
+      "y": 424,
+      "width": 24,
+      "height": 24,
+      "hingeX": 12,
+      "hingeY": 12
+    },
+    {
+      "name": "boot-cross",
+      "x": 344,
+      "y": 176,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        41,
+        56
+      ],
+      "lace": [
+        71,
+        48
+      ]
+    },
+    {
+      "name": "boot-sole-warn",
+      "x": 512,
+      "y": 176,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "signal": "slam"
+    },
+    {
+      "name": "boot-calmed",
+      "x": 680,
+      "y": 176,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        39,
+        99
+      ]
+    },
+    {
+      "name": "umbrella-cross-cone",
+      "x": 848,
+      "y": 176,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 74,
+      "stitch": [
+        80,
+        75
+      ]
+    },
+    {
+      "name": "umbrella-shut-dart",
+      "x": 8,
+      "y": 344,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 80,
+      "stitch": [
+        80,
+        82
+      ],
+      "nose": [
+        80,
+        31
+      ]
+    },
+    {
+      "name": "umbrella-stuck",
+      "x": 176,
+      "y": 344,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 87,
+      "stitch": [
+        79,
+        88
+      ]
+    },
+    {
+      "name": "boot-lace-taut",
+      "x": 344,
+      "y": 344,
+      "width": 92,
+      "height": 56,
+      "hingeX": 9,
+      "hingeY": 42,
+      "glint": [
+        79,
+        36
+      ]
+    },
+    {
+      "name": "umbrella-nose-warn",
+      "x": 956,
+      "y": 344,
+      "width": 48,
+      "height": 52,
+      "hingeX": 23,
+      "hingeY": 31,
+      "signal": "slam"
+    },
+    {
+      "name": "boot-lace-glint",
+      "x": 448,
+      "y": 344,
+      "width": 48,
+      "height": 48,
+      "hingeX": 24,
+      "hingeY": 24,
+      "ownLight": true
+    },
+    {
+      "name": "boot-kick",
+      "x": 512,
+      "y": 340,
+      "width": 328,
+      "height": 168,
+      "hingeX": 4,
+      "hingeY": 164,
+      "ownLight": true,
+      "signal": "slam"
+    },
+    {
+      "name": "umbrella-dive",
+      "x": 344,
+      "y": 416,
+      "width": 160,
+      "height": 40,
+      "hingeX": 80,
+      "hingeY": 20,
+      "ownLight": true,
+      "signal": "slam"
+    },
+    {
+      "name": "wait-glow",
+      "x": 848,
+      "y": 460,
+      "width": 160,
+      "height": 48,
+      "hingeX": 80,
+      "hingeY": 24,
+      "ownLight": true
+    }
+  ]
+}

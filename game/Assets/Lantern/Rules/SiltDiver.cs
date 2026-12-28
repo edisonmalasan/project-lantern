@@ -165,7 +165,8 @@ namespace Lantern.Rules
                 while (DigsIn(digger, world[eye]))
                     eye = new Spot(eye.X, eye.Y + 1);
                 // From inside something firm no line is free.
-                if (MobSight.Sees(world, eye.X + 0.5f, eye.Y + 0.5f, player.Body, digger.SightIn(inTheDark)))
+                if (player.VisibleFrom(eye.X + 0.5f, eye.Y + 0.5f)
+                    && MobSight.Sees(world, eye.X + 0.5f, eye.Y + 0.5f, player.Body, digger.SightIn(inTheDark)))
                     return true;
             }
             return false;

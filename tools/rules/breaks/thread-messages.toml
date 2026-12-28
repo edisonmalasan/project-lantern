@@ -365,7 +365,7 @@ new = 'clock + FreeSeconds'
 name = "nobody hears of an ending"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
 old = '''
-            TellThread(player, guest, isCut);
+            TellThread(player, guest, isCut, oldTop);
 '''
 new = ''
 
@@ -663,7 +663,7 @@ name = "a thread stays on a Mob that hides"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
 old = '''
             if (!CanBeHeld(mob) || !MobsThere[mob].HoldsThread)
-                EndThreadsOn(ThreadEnd.OnMob(mob));
+                EndThreadsOn(ThreadEnd.OnMob(mob), oldTop);
 '''
 new = ''
 

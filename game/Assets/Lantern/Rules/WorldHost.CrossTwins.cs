@@ -264,7 +264,7 @@ namespace Lantern.Rules
             (int, Body)? nearest = null;
             float best = it.Line.Sight * it.Line.Sight;
             foreach (int player in guests.Keys.OrderBy(player => player))
-                if (InPlot(player) is Body body)
+                if (InPlot(player) is Body body && VisibleFrom(guests[player], body, it.X, it.Y))
                 {
                     float across = body.X - it.X, up = body.Y - it.Y, away = across * across + up * up;
                     if (away > best || nearest != null && away == best)

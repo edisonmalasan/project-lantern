@@ -20,8 +20,8 @@ namespace Lantern.Rules
         private const int MostInASwing = 3;
 
         /// <summary>
-        /// The most that anything ever makes digging faster, in percent (gear-and-growing.md, section 2). The Host does
-        /// not look at what they wear and drank: whoever cheats gains no more than an honest player can have.
+        /// Allow the best ordinary gear and potions, in percent. Dirty Fingernails adds its own allowance
+        /// only on eligible ground while worn. A successful Spot costs a third of a swing.
         /// </summary>
         private const int MostFaster = 75;
 
@@ -94,9 +94,14 @@ namespace Lantern.Rules
             // Null until they were let in. How everybody was told of it last, and which attacks hit them a moment ago.
             public Vitals Life;
             public LifeNow LifeTold;
+            public double? CoatSince;
             // What everybody was told that they wear, and the Version of their bag at that time.
             public readonly SortedDictionary<WearPlace, Thing> WornTold = new SortedDictionary<WearPlace, Thing>();
             public int? WornVersion;
+            // A new listener already has ordinary footsteps and an unlit Fuse.
+            public (bool Silent, double Until) FeetTold;
+            public double FuseUntil;
+            public (Body At, double Since)? Breath;
             /// <summary>What they look like during this visit. Null until they were let in.</summary>
             public Face? Face;
             public readonly HashSet<HurtBy> HurtBefore = new HashSet<HurtBy>();
@@ -153,9 +158,11 @@ namespace Lantern.Rules
             /// <summary>They are somewhere else at once, and were nowhere before: nobody asks from the old place.</summary>
             public void Put(Body body, double now, int number)
             {
+                Breath = null;
                 seen.Clear();
                 See(body, now);
                 SafeGround = body;
+                Swing = null;
                 SentTo = number;
                 // They crossed nothing and came into nothing on the way.
                 TrapFrom = null;
@@ -456,6 +463,7 @@ namespace Lantern.Rules
             if (!guests.TryGetValue(player, out Guest guest) || guest.SentTo != 0)
                 return;
             guest.See(body, clock);
+            ObserveBreath(player, guest, jumped);
             if (guest.Trip != null && !HomeHold.Still(guest.Trip.Start, body))
                 StopHome(guest, HomeResult.Cancelled);
             Weapons.Helpers.Of(player)?.Nose?.Observe(body, clock, jumped);
@@ -504,6 +512,8 @@ namespace Lantern.Rules
             WalkHome();
             TakeOldCoins();
             FollowTargets();
+            foreach (var pair in guests)
+                ObserveBreath(pair.Key, pair.Value);
             StepGates(passed);
             TendWhatStands();
             TendJelly();
@@ -1179,13 +1189,14 @@ namespace Lantern.Rules
             // The message does not say which pick: the Host knows which one they wear.
             int pick = asked.Bag.PowerOf(Tool.Pick);
             // Null if it cannot be dug at all: then the rules say why.
-            double takes = (Digging.SecondsFor(world[spot], pick, MostFaster) ?? 0) / MostInASwing;
+            double takes = (Digging.SecondsFor(world[spot], pick, Digging.Faster(asked.Bag, world[spot].Kind, MostFaster)) ?? 0)
+                / MostInASwing;
             BlockAnswer answer = asked.IsTooFast || takes > asked.Guest.Digging
                 ? new BlockAnswer(asked.Number, spot, Refusal.TooFast, world[spot])
                 : IsStallProtected(spot) ? new BlockAnswer(asked.Number, spot, Refusal.StallProtected, world[spot])
                 : IsKept(spot) ? new BlockAnswer(asked.Number, spot, Refusal.Protected, world[spot])
                 : blocks.Decide(asked.Player, BlockRequest.Dig(asked.Number, spot, asked.There.X, asked.There.Y, pick, saw),
-                    asked.Seen, OthersThan(asked.Guest));
+                    asked.Seen, OthersThan(asked.Guest), asked.Bag.IsWearing(ItemKind.BucketAndSpade));
             if (answer.Refusal == Refusal.None)
                 asked.Guest.Digging -= takes;
             Tell(asked.Guest, answer);

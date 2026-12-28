@@ -16,6 +16,18 @@ namespace Lantern.Rules
         /// </summary>
         public IReadOnlyDictionary<WearPlace, Thing> WornBy(int player) => worn.TryGetValue(player, out SortedDictionary<WearPlace, Thing> theirs) ? theirs : Nothing;
 
+        /// <summary>Draw one mask on the face and one hat above it, even with spare copies.</summary>
+        public (bool Grin, bool Hat) CostumesOf(int player)
+        {
+            var shown = WornBy(player).Values;
+            return (shown.Any(piece => piece.Kind == ItemKind.TurnipGrin), shown.Any(piece => piece.Kind == ItemKind.WoodenHead));
+        }
+
+        /// <summary>The owner's Gear card. Refresh the same LandShown as the picture every LandShown.Every.</summary>
+        public IReadOnlyList<MobKind> StillToMeet(LandShown shown) =>
+            lives.TryGetValue(Player, out LifeNow life) && life.State == LifeState.Stands && character.Bag.IsWearing(ItemKind.ShoppingList)
+                ? ShoppingList.Of(shown.Now, character.Met) : System.Array.Empty<MobKind>();
+
         /// <summary>
         /// Puts on what lies in this place of the bag, as Bag.Wear. With no choice, an Accessory needs a free place.
         /// </summary>

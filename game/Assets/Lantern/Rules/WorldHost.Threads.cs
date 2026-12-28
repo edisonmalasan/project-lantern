@@ -341,18 +341,19 @@ namespace Lantern.Rules
         }
 
         // Whether there was one.
-        private bool EndThreadsOn(ThreadEnd end)
+        private bool EndThreadsOn(ThreadEnd end, (float X, float Y)? oldTop = null)
         {
             IReadOnlyList<int> holders = HoldersOf(end);
             foreach (int holder in holders)
                 // Somebody may be lost while the others hear of it.
                 if (guests.TryGetValue(holder, out Guest guest))
-                    EndThread(holder, guest);
+                    EndThread(holder, guest, oldTop: oldTop.HasValue && guest.Stands
+                        && guest.Who.Bag.IsWearing(ItemKind.SecondKnot) ? oldTop : null);
             return holders.Count > 0;
         }
 
         // Nothing if they hold none.
-        private void EndThread(int player, Guest guest, bool isCut = false)
+        private void EndThread(int player, Guest guest, bool isCut = false, (float X, float Y)? oldTop = null)
         {
             ThreadEnd was = guest.Thread;
             if (was.IsNothing)
@@ -369,7 +370,7 @@ namespace Lantern.Rules
             guest.PassesAt = null;
             if (was.To == ThreadTo.Player && guests.TryGetValue(was.Id, out Guest friend))
                 friend.HeldAgainFrom = Math.Max(friend.HeldAgainFrom, clock + FreeSeconds);
-            TellThread(player, guest, isCut);
+            TellThread(player, guest, isCut, oldTop);
         }
 
         // A thread is only as good as what it is tied to. Those on players, Mobs, lamps and bosses end at once:
@@ -390,11 +391,12 @@ namespace Lantern.Rules
             }
         }
 
-        private void TellThread(int player, Guest whose, bool isCut = false)
+        private void TellThread(int player, Guest whose, bool isCut = false, (float X, float Y)? oldTop = null)
         {
             byte[] message = AboutThread(player, whose, isCut);
+            byte[] owner = oldTop.HasValue ? AboutThread(player, whose, isCut, oldTop) : message;
             foreach (Guest guest in Everybody())
-                guest.Send(message);
+                guest.Send(guest == whose ? owner : message);
         }
 
         // For whoever comes in while others swing.
@@ -408,12 +410,22 @@ namespace Lantern.Rules
         }
 
         // The number tells its owner which of their threads this is about.
-        private static byte[] AboutThread(int player, Guest whose, bool isCut) => Messages.Write(MessageKind.Thread, writer =>
+        private static byte[] AboutThread(int player, Guest whose, bool isCut, (float X, float Y)? oldTop = null) => Messages.Write(MessageKind.Thread, writer =>
         {
             writer.Write(player);
             writer.Write(whose.ThreadNumber);
             Messages.Write(writer, whose.Thread);
             writer.Write(isCut);
+            if (whose.Thread.IsNothing)
+            {
+                writer.Write(oldTop.HasValue);
+                if (oldTop is { } point)
+                {
+                    writer.Write(point.X);
+                    writer.Write(point.Y);
+                    writer.Write(whose.ThreadEnded + WorldGuest.KnotSeconds);
+                }
+            }
         });
     }
 }
