@@ -24,20 +24,20 @@ Checked on `origin/next-playtest` (`b378e887`):
 | Shop counter checks | `WorldHost.Shop.cs` (`CounterReach = 3`, `LeaveCounter = 5`) | Stall uses Claim tickets (Item in bag), not coins, and has no Resident; keep its purchase path separate from Crumb's coin shop |
 | World & character saves | `SaveFile.cs` (Version 15), `SavedWorld` in `Saved.cs`, `PackedBag` | Append a World night section at the next `SaveFile.Version`; Claim tickets save inside ordinary `Bag` / `Owed` stacks |
 
-## Numbers needed (proposed — Producer assigns before coding)
+## Numbers (given out by the Producer, 2026-12-28)
 
-Read against [numbers.md](../agents/numbers.md) (checked `2026-12-28`, `b378e887`). **Do not claim these in code until the Producer confirms them:**
+Reserved in [numbers.md](../agents/numbers.md). Each slice that changes a message or a file takes the **next free version when it merges**; ask the Producer then.
 
-| Kind | File | Needed | Suggested next free | Purpose |
+| Kind | File | Needed | Number | Purpose |
 |---|---|---|---|---|
 | `ItemKind` | `Item.cs` | 1 | `149` (`ClaimTicket`) | Stackable event currency (max stack 999, stage 3, `ItemGroup.Material`, `Rarity.Ticking`). *(`OtherBoot` is already reserved at `146` for `2S`.)* |
 | `MobKind` | `Mob.cs` | 2 | `45` (`CrossBoot`), `46` (`CrossUmbrella`) | The two cross-twin Mob kinds |
 | `ThreadTo` | `ThreadEnd.cs` | 1 | `10` (`LostThing`) | Holding (carry) or tapping (pull) a calm twin by its twin id |
-| `Refusal` | `Refusal.cs` | 1 | `27` (`StallProtected`) | Refusal for digging/building inside the plot while the Night runs (`refuse.protected.stall`) |
+| `Refusal` | `Refusal.cs` | 2 | `27` (`StallProtected`), `28` (`TooFewTickets`) | Digging or building inside the plot while the Night runs (`refuse.protected.stall`); too few Claim tickets at the stall |
 | Request (`MessageKind`) | `Messages.cs` | 1 | `202` (`BuyStall`) | Buy one stocked item at the stall counter with Claim tickets |
 | Host message (`MessageKind`) | `Messages.cs` | 2 | `151` (`NightState`), `152` (`NightNotice`) | `NightState`: full/delta Night & calm-twin state (plus cross-twin pair/stitch map). `NightNotice`: warning, blocked reason, first cross, dawn end |
-| `Messages.Version` | `Messages.cs` | +1 at merge | `59` (after `#81` 57, `#93` 58) | Wire format bump |
-| `SaveFile.Version` | `SaveFile.cs` | +1 at merge | `16` (`NightVersion`) | Appends World Night schedule & mid-Night snapshot to `SavedWorld` |
+| `Messages.Version` | `Messages.cs` | +1 at each merge that changes a message | next free then (`57` and `58` are taken) | Wire format bump |
+| `SaveFile.Version` | `SaveFile.cs` | +1 at each merge that changes the file | `16` (`NightVersion`) for 2R-1 | Appends World Night schedule & mid-Night snapshot to `SavedWorld` |
 | `Saves.KnownKinds` | `Saves.cs` | 0 | Stays `5` | Shared across active branches until next game with players |
 | `ObjectKind` / `MobAct` / `MobEnd` / `HurtOf` | — | 0 | — | Stall is not a `WorldObject` ([night-stall.md](night-stall.md)); cross twins reuse existing Mob acts and `HurtOf.Mob` |
 
@@ -211,7 +211,7 @@ Follow [night-stall.md](night-stall.md#one-plot-five-pairs), [mob-numbers.md](mo
 
 - **Purchase rule (atomic on copies, matching `ticket-boot.md` §6):**
   1. Verify `Phase == Open`, standing player, within `CounterReach` (`+ BlockHost.Behind` slack for Host-seen lag), not healing, not `TooFast`, not duplicate `requestNumber`, and item is currently on sale in the stall stock (else `Refusal.ShopShut`, `TooFar`, `NotYet`, `NotForSale`).
-  2. Count `ItemKind.ClaimTicket` across the buyer's `Bag`. If `< price`, refuse (`Refusal.TooFewCoins` or a ticket refusal — **decided here**: reuse `Refusal.TooFewCoins` with client line `shop.tickets`, or confirm with Producer if a dedicated refusal is wanted; bag unchanged).
+  2. Count `ItemKind.ClaimTicket` across the buyer's `Bag`. If `< price`, refuse (`Refusal.TooFewTickets`; bag unchanged).
   3. On a **copy** of the buyer's `Bag`, deduct `price` Claim tickets first (allowing a cleared stack to free a slot!), then add `1` of the bought item. If adding fails, refuse with `Refusal.BagFull` and change nothing.
   4. Commit the copy, clear `BadLuck.Forget(Counter.Mob(boughtItem))` for that buyer alone if the item uses a Mob bad-luck counter (e.g., `OtherBoot`), and send updated character state + `Answer(Refusal.None)` in the same step.
   5. Two players may buy in the same Host step; each pays from their own bag. A repeated request spends nothing twice.
@@ -241,7 +241,7 @@ Follow [night-stall.md](night-stall.md#one-plot-five-pairs), [mob-numbers.md](mo
    - A Guest joining mid-Night receives `NightState` (seeing exact stall plot, pair count, goal, all calm twins, and stitching on cross twins), updates `PeakPlayers` upward if the party grew, and never receives stale `Warning`/`Opened`/`FirstCross` notices.
    - If a player holding a twin disconnects or falls, the Host ends their thread and starts the twin's `8 s` wait cleanly.
 
-### Save file (`SaveFile.Version` next free — proposed `16`)
+### Save file (`SaveFile.Version` 16 and on)
 
 Appended at the end of `SaveFile.RestOf(SavedWorld)` (older files `< 16` open cleanly with `FirstNightDone = false`, no scheduled/active Night):
 
@@ -261,6 +261,8 @@ Appended at the end of `SaveFile.RestOf(SavedWorld)` (older files `< 16` open cl
 
 **No open ticket blocks `2R` from starting.** Every slice is designed for **under an hour** by one programmer, tests first, Host + Guest at 150 ms round trip and 2% loss.
 
+**Online and saved from the first slice (Producer):** each slice sends and saves its own part, with a late joiner and a reopened World in its tests. 2R-1 brings `NightNotice`, the phase, plot and goal of `NightState`, and the schedule in the file; 2R-2 and 2R-3 the twins, who holds them and the pair count; 2R-4 mood, `MobId` and `ChanceSpent`; 2R-5 `BuyStall`. 2R-6 adds no message of its own: it proves the whole Night together and gives the other tickets their seams.
+
 | Slice | Needs | Scope (under 1 hr) | What must pass |
 |---|---|---|---|
 | **2R-1 · Schedule, plot & dawn** | `WorldClock`, `WorldBosses`, `BlockHost` (all merged) | Guaranteed 2nd Dim after Old Hush (both Bright & Dim wins), 1-in-6 Bright roll, 3-day cooldown, boss-fight hold, beds `1×`, two plot checks (`WaitFloor`/`WaitAir`/`WaitBuilt` at 10 vs 11, Base at 21 OK), `StallProtected` reservation during Night, dawn cleanup & `FirstNightDone` | Break 1 floor cell before warning → warning says `WaitFloor`; mend before Dim → opens. Break between warning and Dim → holds `NightPending`. Dig/place/wall inside plot during Night → `StallProtected`, bag untouched; 1 col outside succeeds; after dawn inside succeeds. Old World without plot never starts. |
@@ -268,7 +270,7 @@ Appended at the end of `SaveFile.RestOf(SavedWorld)` (older files `< 16` open cl
 | **2R-3 · Moving, pairing & tickets** | `2R-2` | Blow shove 3 Blocks (0 damage, 0 Light, 3 s window), `ThreadTo.LostThing` carry & pull + 8 s wait (no +3 s after 8 s), instant overlap + 0.5 s within 1 Block (with finish-in-progress grace), `ItemKind.ClaimTicket`, 1 ticket each / 2 tickets for two-player pair, bag full → `Owed`, `PairScored` event | Untouched pair `A` meets at 2 s and walks past (0 tickets). Shove 1 → scores up to 3.0 s, not at 3.1 s. Carry & drop → waits 8 s; mate wanders in at 7 s (scores), at 9 s (walks past); carry mate in at 9 s (scores). Within 1 Block at 7.8 s → finishes 0.5 s at 8.3 s and scores. Carry across mate at counter → scores once. Two different movers → 2 tickets to every connected player. |
 | **2R-4 · Cross twins & calming** | `2R-3` | 30 s cross timer (Boots & Umbrellas only), `CrossBoot` (35 HP, 34 hit, 0.6 s warn, 2-Block kick + 4-Block push, lace-pull trip) & `CrossUmbrella` (35 HP, 34 hit, 0.7 s warn, 12-speed 9-Block dive, 1.2 s stuck), calming to 2 s rest + fresh 30 s, `ChanceSpent` once per twin per Night, `Odds.OfSpecial(..., rareNight: true)` hook for `2S`, `FirstCross` notice | Glove/Hat/Key never turn cross after 60 s. Boot/Umbrella turn cross at 30 s keeping `Stitch`. Pull Boot during 0.6 s warn → tripped to rest, 0 damage. Calming blow does not shove calm twin 3 Blocks. Defeat same Boot twice → `CrossBootCalmed` fires only on first defeat; mate still has its own chance. Dawn removes cross twins without drops. |
 | **2R-5 · Stall counter & ticket shop** | `2R-1`, `2R-3` | Counter reach 3, `BuyStall`, atomic copy-bag deduction (freed ticket stack makes room), `shop.soon` slots (`NotForSale`), `BadLuck.Forget` hook on purchase, `ClaimTicket` unsellable at Crumb's shop | Buy at 9 tickets → refused, bag unchanged. Buy at 10 with 1 full bag where the 10-ticket stack frees the slot → succeeds. Duplicate request → charged once. Buy at dawn → `ShopShut`. Two buyers in one step → both succeed, 20 tickets deducted. Attempt to sell `ClaimTicket` to Crumb → refused. |
-| **2R-6 · Wire, late join, saves & seams** | `2R-1`..`2R-5` | `NightState` & `NightNotice` messages (bounded reader), late join & reconnect mid-Night, `SaveFile` Version 16 (schedule + mid-Night snapshot preserving `ChanceSpent` & `PairsScored`), Host seams (`IsNightRunning`, `StallPlot`, `FirstNightDone`, `WillRunTonight`) for `2S`, `2T`, `3T`, `3M`, `3E` | 1–4 players at 150 ms / 2% loss: late joiner sees exact plot, pairs, stitching on cross twins and goal, no stale `Opened`/`FirstCross` notice. Close & reopen mid-Night with a spent Boot and 7 pairs → resumes at 7 pairs with Boot still spent (`ChanceSpent = true`), no duplicate roll. Older Version 15 World opens cleanly. |
+| **2R-6 · The whole Night together & seams** | `2R-1`..`2R-5` | A whole Night with 1–4 players, late join & reconnect in the middle, close & reopen in the middle (`ChanceSpent` & `PairsScored` kept), a forged `NightState` refused, Host seams (`IsNightRunning`, `StallPlot`, `FirstNightDone`, `WillRunTonight`) for `2S`, `2T`, `3T`, `3M`, `3E` | 1–4 players at 150 ms / 2% loss: late joiner sees exact plot, pairs, stitching on cross twins and goal, no stale `Opened`/`FirstCross` notice. Close & reopen mid-Night with a spent Boot and 7 pairs → resumes at 7 pairs with Boot still spent (`ChanceSpent = true`), no duplicate roll. Older Version 15 World opens cleanly. |
 
 ### Mistakes to plant (verify each is caught by a test)
 
@@ -289,11 +291,11 @@ Appended at the end of `SaveFile.RestOf(SavedWorld)` (older files `< 16` open cl
 - *The Other Boot* weapon itself (`2S`, Item `146`) and *The Lost Postman* (`2T` slice 6) — `2R` provides their hooks.
 - *Lost Property* boss fight and *Odd Glove* pet (step `4a`/`4b`), Hem and Outfit pieces (step 3 `3T`), Dot's *Lost and found* quest (`3M`), full Event bar and *Returned Post* at the stall (`3E`), and leaving an odd glove on a lit lamp to summon a Night manually (`events-and-places.md` — waits for step 3/4 once `Odd glove` exists from `Lost Property`).
 
-## Open questions (for the Producer)
+## Settled by the Producer, 2026-12-28
 
-| # | Question | Recommendation |
+| # | Question | Decision |
 |---|---|---|
-| 1 | **Confirm proposed numbers** in the table above (`ItemKind` 149 `ClaimTicket`, `MobKind` 45–46, `ThreadTo` 10 `LostThing`, `Refusal` 27 `StallProtected`, Request 202 `BuyStall`, Host messages 151–152 `NightState`/`NightNotice`, `SaveFile.Version` 16, `Messages.Version` 59). | Assign those next-free numbers from `numbers.md`, or confirm if `BuyStall` should reuse `Shop` (57) instead. |
-| 2 | **Claim tickets at Crumb's shop:** `ticket-boot.md` says Crumb never pays in tickets; should `ClaimTicket` be unsellable at Crumb's shop (`Refusal.NotForSale`), or sellable for ordinary coins? | **Unsellable (`NotForSale`)** so players cannot accidentally sell hard-won tickets for a few coins. |
-| 3 | **Ticket award reach:** should every connected player in the World receive the 1 (or 2) Claim tickets on a pair score (matching `night-stall.md` *"Everyone gets one ticket"* and Quest rewards), or only players within 100 Blocks of the stall? | **Every connected player in the World** (matches `night-stall.md` literally and keeps co-op generous; only players who moved both mates trigger the 2-ticket bonus). |
-| 4 | **Short of tickets at the stall:** reuse `Refusal.TooFewCoins` (with the stall UI wording `shop.tickets`) or add a second new `Refusal.TooFewTickets`? | **Reuse `Refusal.TooFewCoins`** — keeps the enum smaller, and the stall screen already knows its currency is tickets. |
+| 1 | The numbers | As in the table above. `BuyStall` is a request of its own (202): the coin shop keeps `Shop` (57) |
+| 2 | Claim tickets at Crumb's shop | Cannot be sold (`NotForSale`) |
+| 3 | Who gets the tickets of a pair | Every connected player in the World |
+| 4 | Too few tickets | A refusal of its own, `TooFewTickets`: the general line for refusals would otherwise speak of coins. The Writer gives it its words |
