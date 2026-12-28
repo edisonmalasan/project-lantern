@@ -100,7 +100,7 @@ new = ""
 name = "refused: any other no is not said"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = "Said((Refusal)refusal);"
-new = ""
+new = "{ }"
 
 [[break]]
 name = "refused: a yes is said too"
