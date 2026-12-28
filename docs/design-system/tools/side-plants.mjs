@@ -14,7 +14,7 @@ const PER = 160, GAP = 8, lamp = [1.21, .97, .73], none = [.096, .102, .102];
 const path = file => fileURLToPath(new URL('../' + file, import.meta.url));
 
 // Each part: its box on the painting, how much smaller, and where it goes on the sheet. foot: the row it stands on.
-// from, to: a slice of a longer part. Slices of a cactus or a palm meet on a flat line and lie 4 px over each other.
+// from, to: a slice of a longer part. A lower slice of a cactus reaches a little under the one above, which fades out over it.
 const lands = {
   whitewood: {
     file: 'whitewood-fir', day: [.80, .86, .92], dim: [.27, .37, .54], ground: 'snow', sky: [['#94b7d4', '#e5e2d5'], ['#122042', '#3a5e82']],
@@ -31,18 +31,20 @@ const lands = {
   },
   dunes: {
     file: 'dunes-plants', day: [.92, .86, .74], dim: [.32, .37, .52], ground: 'sand', sky: [['#67adc0', '#ede4c8'], ['#1b2350', '#57648c']],
-    size: [1024, 916], k: .8,
+    size: [1024, 928], k: .8,
     parts: {
       crown: { box: [18, 20, 1024, 688], at: [8, 8], foot: 424 },
       // The palm's trunk in three, each cut along the ragged lip of a ring. For a tall palm the middle comes twice.
       'palm-foot': { box: [1025, 16, 1185, 1005], at: [828, 8], from: 676, foot: 996 },
       'palm-middle': { box: [1025, 16, 1185, 1005], at: [828, 300], from: 350, to: 676 },
       'palm-top': { box: [1025, 16, 1185, 1005], at: [828, 616], to: 350 },
-      'palm-stump': { box: [1198, 937, 1278, 1001], at: [640, 830], foot: 994 },
+      'palm-stump': { box: [1198, 937, 1278, 1001], at: [700, 830], k: 1.2, foot: 994 },
       // Painted six Blocks high and too thin for its prick box. So three pieces of one Block each, 1.2 times the painting.
       'cactus-top': { box: [1352, 125, 1471, 983], at: [8, 560], k: 1.2, to: 258, foot: 258, rim: [0, 1] },
       'cactus-middle': { box: [1352, 125, 1471, 983], at: [196, 560], k: 1.2, from: 540, to: 673, foot: 673, rim: [1, 1] },
-      'cactus-foot': { box: [1352, 125, 1471, 983], at: [384, 560], k: 1.2, from: 849, foot: 982, rim: [1, 0] },
+      'cactus-foot': { box: [1352, 125, 1471, 983], at: [384, 560], k: 1.2, from: 835, to: 968, foot: 968, rim: [1, 0] },
+      // One Block alone: the head and the foot of the painting, faded into each other.
+      'cactus-one': { box: [1352, 125, 1471, 983], at: [8, 756], k: 1.2, to: 258, foot: 258, rim: [0, 0], foot2: 968 },
       saltwort: { box: [42, 732, 439, 983], at: [572, 560], k: .42, foot: 976 },
       thornbush: { box: [503, 727, 975, 977], at: [572, 680], k: .52, foot: 970 }
     }
@@ -104,6 +106,8 @@ function usual(q, from) {
 }
 
 const LAP = 14; // Pixels of the sheet.
+const FADE = 22;
+const mid = ([a, b]) => (a + b) / 2;
 const RIB = 98; // How wide the cactus is where two pieces meet, in pixels of the painting.
 function part(sheet, name, p) {
   const [l, t, r, b] = p.box, k = p.k ?? spec.k, whole = alone(sheet, p.box);
@@ -117,20 +121,28 @@ function part(sheet, name, p) {
   const over = p.rim?.[0] ? 4 / k : 0, top = from - over, high = Math.round((to - top) * k), wide = Math.ceil(whole.w * k);
   if (!p.rim) return { q: whole.smaller(0, top, wide, high, k), x: 0, y: (stands - top) * k };
 
-  const q = new Picture(wide + 20, high), c = [0, 0, 0, 0], N = 4;
+  // The upper piece goes on for some rows and fades out, so that the ribs run into each other.
+  const fade = p.rim[1] ? FADE : 0, q = new Picture(wide + 20, high + fade), c = [0, 0, 0, 0], N = 4;
   const ends = [];
   if (p.rim[0]) ends[0] = usual(whole, Math.round(from + 5));
   if (p.rim[1]) ends[1] = usual(whole, Math.round(to - 29));
+  const headMiddle = p.foot2 && mid(usual(whole, Math.round(to - 60))), footShift = p.foot2 && mid(usual(whole, Math.round(p.foot2 - t + 6 - 85))) - headMiddle;
   const middles = ends.map(([a, b]) => (a + b) / 2), wides = ends.map(([a, b]) => RIB / (b - a));
-  for (let y = 0; y < high; y++) {
-    const Y = top + (y + .5) / k, f = clamp((Y - from) / (to - from));
+  for (let y = 0; y < q.h; y++) {
+    const Y = top + (y + .5) / k, f = clamp((Y - from) / (to - from)), left = clamp(1 - (y + .5 - high) / FADE);
     // It has the common width where it meets another piece, and the painted one at a free end.
-    const between = (list, free) => (list[0] ?? free ?? list[1]) * (1 - f) + (list[1] ?? free ?? list[0]) * f;
-    const middle = between(middles), width = between(wides, 1);
+    const between = (list, free) => (list[0] ?? free ?? list[1] ?? 1) * (1 - f) + (list[1] ?? free ?? list[0] ?? 1) * f;
+    const middle = p.foot2 ? headMiddle : between(middles), width = between(wides, 1);
     for (let x = 0; x < q.w; x++) for (let v = 0; v < N; v++) for (let u = 0; u < N; u++) {
       // Rows outside the slice are clamped, or the flat end would be half clear.
-      whole.at(middle + (x + (u + .5) / N - q.w / 2) / k / width, clamp(top + (y + (v + .5) / N) / k, .5, whole.h - .5), c);
-      for (let z = 0; z < 4; z++) q.p[at(q, x, y) + z] += c[z] / N / N;
+      const X = middle + (x + (u + .5) / N - q.w / 2) / k / width, row = top + (y + (v + .5) / N) / k;
+      whole.at(X, clamp(row, .5, whole.h - .5), c);
+      // The lower half of the small cactus comes from the foot of the painting.
+      const low = p.foot2 ? smooth(-FADE / 2 / k, FADE / 2 / k, row - (top + to) / 2) : 0;
+      for (let z = 0; z < 4; z++) q.p[at(q, x, y) + z] += c[z] * (1 - low) * left / N / N;
+      if (!low) continue;
+      whole.at(X + footShift, row + p.foot2 - p.foot, c);
+      for (let z = 0; z < 4; z++) q.p[at(q, x, y) + z] += c[z] * low / N / N;
     }
   }
   return { q, x: q.w / 2, y: (stands - top) * k };
@@ -231,7 +243,9 @@ function trees(parts) {
       const top = list => { const [, , y, k] = list.at(-1); return y + k * (parts.crown.pivot[1] - parts.crown.box[1]) / PER; };
       all['palm-' + tall] = build(tall / top(build(1))).map(p => p.map((v, i) => i ? round(v) : v));
     }
-    all.cactus = [['cactus-foot', 0, 0, 1, 0], ['cactus-middle', 0, 1, 1, 0], ['cactus-top', 0, 2, 1, 0]];
+    all['cactus-1'] = [['cactus-one', 0, 0, 1, 0]];
+    all['cactus-2'] = [['cactus-foot', 0, 0, 1, 0], ['cactus-top', 0, 1, 1, 0]];
+    all['cactus-3'] = [['cactus-foot', 0, 0, 1, 0], ['cactus-middle', 0, 1, 1, 0], ['cactus-top', 0, 2, 1, 0]];
   }
   return all;
 }
@@ -288,7 +302,7 @@ function view() {
   const tile = Picture.open(path(dir + spec.ground + '-cuts.png')), W = 25 * S, H = 13 * S, foot = 12.35 * S, page = new Picture(W, 2 * H);
   const row = land === 'whitewood'
     ? [['fir-6', 2], ['fir-8', 6], ['fir-12', 11.2], ['fir-10', 16.6], ['fir-7', 21], ['stump', 23.8]]
-    : [['palm-6', 3], ['saltwort', 6.2], ['palm-9', 9.6], ['cactus', 13], ['thornbush', 14.8], ['palm-7', 18.2], ['cactus', 21], ['saltwort', 22], ['palm-stump', 23.8]];
+    : [['palm-6', 3], ['saltwort', 6.2], ['palm-9', 9.6], ['cactus-3', 13], ['cactus-1', 14.2], ['thornbush', 15.6], ['palm-7', 18.4], ['cactus-2', 21.2], ['saltwort', 22.3], ['palm-stump', 23.9]];
   const cache = {};
   const stamp = (name, x, y, k, mirrored, dim) => {
     const { box: [l, t, r, b], pivot } = parts[name];
