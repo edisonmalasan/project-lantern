@@ -258,6 +258,8 @@ namespace Lantern.Rules
             // Before anybody comes in and hears of them.
             if (this.stallPlot != null)
                 TendCross();
+            else
+                night.HasNoStall();
         }
 
         /// <summary>

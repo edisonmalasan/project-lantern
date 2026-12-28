@@ -481,7 +481,7 @@ namespace Lantern.Rules
         private double? openedAt;
 
         /// <summary>When it opened, by the Host's clock. Null while none is open, and in a World that was opened since.</summary>
-        public double? OpenedAt => null;
+        public double? OpenedAt => openedAt;
 
         internal NightState Snapshot(Area? stallPlot) =>
             new NightState(Phase, stallPlot ?? default, Goal, twinViews.ToArray(), slowedPlayers.ToArray(), PairsScored, CrossSeen,
@@ -577,10 +577,7 @@ namespace Lantern.Rules
             if (!clock.IsDim)
             {
                 ushort scored = PairsScored;
-                ClearOpenState();
-                Phase = NightPhase.None;
-                FirstNightDone = true;
-                PeakPlayers = 0;
+                IsOver();
                 return (true, false, new NightNotice(NightNoticeKind.Dawn, pairsScored: scored));
             }
 
@@ -645,6 +642,22 @@ namespace Lantern.Rules
                 NextPairIn = 0;
             }
             RefreshTwinViews();
+        }
+
+        private void IsOver()
+        {
+            ClearOpenState();
+            Phase = NightPhase.None;
+            FirstNightDone = true;
+            PeakPlayers = 0;
+        }
+
+        /// <summary>A World that was closed at the warning or in the Night, and this game finds no place for the stall.</summary>
+        internal void HasNoStall()
+        {
+            if (Phase == NightPhase.Open)
+                IsOver();
+            Phase = NightPhase.None;
         }
 
         private void ClearOpenState()
