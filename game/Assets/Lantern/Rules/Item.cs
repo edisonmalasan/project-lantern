@@ -157,7 +157,15 @@ namespace Lantern.Rules
         Chestnut = 149,
         Conker = 150,
         // 151 and 152 are given out as well.
-        ClaimTicket = 153
+        ClaimTicket = 153,
+        HouseNail = 154,
+        Latchkey = 155,
+        HouseDoor = 156,
+        HouseTable = 157,
+        HouseChair = 158,
+        HouseBed = 159,
+        HouseChest = 160,
+        HouseLamp = 161
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -340,7 +348,15 @@ namespace Lantern.Rules
             new Item(ItemKind.Conker, "Conker", ItemGroup.Weapon, 2, Some),
             // Not here yet: 151 and 152.
             null, null,
-            new Item(ItemKind.ClaimTicket, "Claim ticket", ItemGroup.Material, 3, Many)
+            new Item(ItemKind.ClaimTicket, "Claim ticket", ItemGroup.Material, 3, Many),
+            new Item(ItemKind.HouseNail, "House nail", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.Latchkey, "Latchkey", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.HouseDoor, "House door", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.HouseTable, "House table", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.HouseChair, "House chair", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.HouseBed, "House bed", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.HouseChest, "House chest", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.HouseLamp, "House lamp", ItemGroup.Block, 2, Some, placesObject: true)
         };
 
         public readonly ItemKind Kind;

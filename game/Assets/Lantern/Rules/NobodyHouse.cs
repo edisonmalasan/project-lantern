@@ -9,6 +9,9 @@ namespace Lantern.Rules
     {
         public const int Number = 3;
 
+        public static readonly BossPrize Prize = new BossPrize(Number, new Stack(ItemKind.HouseNail, 12),
+            Array.Empty<ItemKind>(), ItemKind.Latchkey);
+
         /// <summary>So long it waits with nobody inside until it is whole again.</summary>
         public const float HealsAfter = 3;
 
@@ -56,6 +59,25 @@ namespace Lantern.Rules
 
         /// <summary>The whole house as the World maker reserved it, frame and all.</summary>
         public Area Whole { get; }
+
+        /// <summary>The outline while the won house waits to settle, including on a first snapshot.</summary>
+        public static Area? Outline(BossState state) => state.Boss == NobodyHome.Number && state.Phase == BossPhase.Beaten
+            && state.PartHealth == 1 ? state.Place : (Area?)null;
+
+        /// <summary>Only someone in the way of a new door or lintel sees home.wait.</summary>
+        public bool ShowsWait(BossState state, Body own) => Outline(state).HasValue && WouldCatch(own);
+
+        internal bool WouldCatch(Body body)
+        {
+            foreach (Area gap in Gaps)
+            {
+                int door = gap.X == Whole.X ? gap.Right : gap.X;
+                if (IsInTheWayOf(body, new Area(door, gap.Y, 1, 2))
+                    || IsInTheWayOf(body, new Area(gap.X, gap.Top, 2, 1)))
+                    return true;
+            }
+            return false;
+        }
 
         /// <summary>Columns 2 to 17, rows 0 to 7.</summary>
         public Area Inside { get; }

@@ -32,7 +32,7 @@ new = 'GivesOnce(ItemKind special) => given.Add(special) || true;'
 name = "the first win gives nothing more"
 file = "game/Assets/Lantern/Rules/BossPrize.cs"
 old = '''            if (First != ItemKind.None && who.Gifts.GivesOnce(First))
-                who.Receives(new Stack(First, 1));
+                owed |= who.Receives(new Stack(First, 1));
 '''
 new = ''
 
@@ -40,7 +40,7 @@ new = ''
 name = "whoever did not choose loses the weapon"
 file = "game/Assets/Lantern/Rules/BossPrize.cs"
 old = '''            if (gift.Settled != ItemKind.None)
-                who.Receives(new Stack(gift.Settled, 1));
+                owed |= who.Receives(new Stack(gift.Settled, 1));
 '''
 new = ''
 
@@ -65,7 +65,8 @@ new = 'in players)'
 [[break]]
 name = "their PC hears nothing of it"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = '''                    prize.GiveTo(guest.Who, rolls);
+old = '''                    if (prize.GiveTo(guest.Who, rolls))
+                        newlyOwed?.Add(player);
                     TellCharacter(guest);'''
 new = '                    prize.GiveTo(guest.Who, rolls);'
 

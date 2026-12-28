@@ -218,6 +218,41 @@ namespace Lantern.Tests.Rules
 
         private SavedWorld WorldOnDisk() => new Saves(new PretendDisk(host.Disk.Files)).OpenWorld(world).It;
 
+        [Test]
+        public void NobodyWonTheSessionSavesTheConversionWithoutWaitingFiveMinutes()
+        {
+            var saves = new Saves(host.Disk);
+            SavedWorld saved = saves.OpenWorld(world).It;
+            var plan = new WorldPlan
+            {
+                Start = new Spot(FirstLampAt + 4, Ground), Surface = new int[160], LayerBorder = new int[160],
+                Belfry = new Area(1, 1, 3, 3)
+            };
+            var whole = new Area(96, Ground - 2, 20, 12);
+            plan.Reserved.Add(whole);
+            plan.Finds.Add(new Find(FindKind.Lamp, new Spot(FirstLampAt, Ground)));
+            foreach (int column in new[] { 6, 13 })
+                plan.Finds.Add(new Find(FindKind.Hook, new Spot(whole.X + column, Ground + 5)));
+            var room = new NobodyHouse(whole);
+            for (int x = whole.X; x <= whole.Right; x++)
+                for (int y = whole.Y; y <= whole.Top; y++)
+                {
+                    var at = new Spot(x, y);
+                    if (!room.Inside.Contains(at) && !room.Gaps.Any(gap => gap.Contains(at)))
+                        saved.World[at] = new Block(BlockKind.Frame);
+                }
+            typeof(SavedWorld).GetProperty(nameof(SavedWorld.Plan)).SetValue(saved, plan);
+            saved.Bosses.IsBeaten(NobodyHome.Number);
+            saves.Save(saved, Utc);
+            saves.Close(saved);
+            OpensTheWorld();
+            Play(1);
+            PlayUntil(() => !host.Session.IsSaving, 5, "the finished house is saved");
+            SavedWorld disk = WorldOnDisk();
+            Assert.IsFalse(disk.Bosses.IsStillToLeave(NobodyHome.Number));
+            Assert.AreEqual(ObjectKind.Door, disk.Objects[new Spot(97, Ground)].Kind);
+        }
+
         private void OpensWithCrumb()
         {
             var saves = new Saves(host.Disk);

@@ -49,7 +49,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void BossPrizeAllListsEveryBossWithItsOwnNumber()
         {
-            CollectionAssert.AreEqual(new[] { Hush.Prize, Uncle.Prize }, BossPrize.All);
+            CollectionAssert.AreEqual(new[] { Hush.Prize, Uncle.Prize, NobodyHome.Prize }, BossPrize.All);
             Assert.AreEqual(Hush.Number, Hush.Prize.Boss);
             Assert.AreEqual(Uncle.Number, Uncle.Prize.Boss);
             CollectionAssert.AllItemsAreUnique(BossPrize.All.Select(prize => prize.Boss));
