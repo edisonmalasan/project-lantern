@@ -1,27 +1,21 @@
-# Step 3 traps · Art Director review of df53f028
+# Step 3 traps · Art Director review of 935729d8
 
-Keep the designs. The heavy ink, two planes of iron, worn brass and wax belong beside the [Pin organ and Trip thread](pictures/traps.png). All four read by shape beside Wick and Reed at 77 px per Block in Bright, Dim and one-third grey. Two colour calls in [my earlier brief](painted-bosses-and-traps.md) need correcting to reserve danger colours for places that hurt.
+All four pass after the changes requested at `4be3ef93`. I checked the [assembly](traps.md#step-3) against the [rules](../sandbox/step-3-numbers.md) and read the revised pictures beside Wick and Reed at 77 px per Block in Bright, Dim and one-third grey.
 
-## [Spring plate](pictures/spring-plate.png) · MEND
+| Trap | Verdict | What changed |
+|---|---|---|
+| [Spring plate](pictures/spring-plate.png) | **PASS** | Both pale steel chevrons show the launch direction on floor and wall, even in grey. They vanish at 0.50 s as the coil opens. No Snare orange remains. |
+| [Hour weight](pictures/hour-weight.png) | **PASS** | The iron fills all 231 × 154 px, including the corners. The bevel stays inside the teeth. Slack ends at 0.88 s. The centre is on its mark at release and two Blocks down at 1.00 s. The rolling rim goes dark on stopping. |
+| [Steam valve](pictures/steam-valve.png) | **PASS** | All three pink lights sit beyond the safe nozzle, inside the first cell. The hollow warning lane and solid 77 × 462 px jet still start at the mouth. |
+| [Popper mine](pictures/popper-mine.png) | **PASS** | The full 192.5 px radius stays centred on the fuse cell through tick 54. Tick 55 drops the circle and leaves a pale steel flash. The smaller dig is distinct. |
 
-The raised tread sinks, then the coil opens clearly on floor and wall. Only bodies still touching at 0.50 s launch. The [rules](../sandbox/step-3-numbers.md) give no hit. Replace Snare orange in `spring-plate-warn-1-light` and `spring-plate-warn-2-light` with pale steel `#94abb3`. Keep the ink, direction and own light. Remove their exemption in [warning()](tools/traps-step3.mjs).
+`node docs/design-system/tools/traps.mjs check` passed. All 45 [cuts and hinges](art/first-world/traps-step3.json) match the [sheet](art/first-world/traps-step3.png). The saved proofs put Wick 12.37–12.48 from Snare. Only the proofs have been cooled.
 
-## [Hour weight](pictures/hour-weight.png) · MEND
+## Shared Wick art
 
-The hanging dial, open drop lane and teeth on all four rolling edges read well. I tested the [assembly’s](traps.md#step-3) 3 × 2 moving casting. The 3 × 3 room mark includes its suspension. At half opacity or above, the top and bottom rows cover only 181 of 231 px, leaving 25 px clear at each corner. Fill the `hour-weight-body` quarter out to 240 × 160 source px. Keep the bevel inside and meet `hour-weight-warn-rim` and `hour-weight-side` at the corners.
+Keep [Wick’s minimum of 12](style.md#what-stays-legible) for both. The original 9.54 was the cape trim. I misidentified it as the hand in the first review.
 
-In [weight()](tools/trap-moves.mjs), finish taking up slack before 0.90 s. At release it puts the drum 12 screen pixels below the supplied centre. Document `x,y` as Block offsets from the hanging centre, right and down, and `gap` from lower face to floor in Blocks. Add release and 1.00 s fall to the proof.
+- **Cape trim** — In [lantern-art.js](art/lantern-art.js) set `WHO.wick.cloak[2]` to `#957a49` and `WHO.wick.line` to `#e1c786`. Keep the dark folds.
+- **Hand** — In [mask-art.js](art/mask-art.js) set `TONE.wick.shade` to `#8c805a` and the adjoining blade guard highlight to `#b7a777` (was `#c0a468`). Keep the palm, mask and flame.
 
-## [Steam valve](pictures/steam-valve.png) · MEND
-
-Wisp, hollow arrows and solid jet are distinct. All three jet frames fill exactly 77 × 462 px from the mouth for the live 0.70–2.20 s interval. Sweep pink sits 7–18 source px inside the safe nozzle. Move just the three `steam-valve-warn-1-light` through `-3-light` overlays from local y = −160 to −186 before rotation. Keep the metal and twelve jet pieces fixed.
-
-## [Popper mine](pictures/popper-mine.png) · MEND
-
-The tall fuse shortens inside a steady circle. At 0.90 s [mine()](tools/trap-moves.mjs) drops the circle and `popper-mine-burst-1` reaches only 47 px. Keep the 400-source-pixel circle centred on the fuse cell through that single hit frame (192.5 px inclusive). Clear it on the next tick. Replace Slam red in `popper-mine-burst-2` with pale steel and remove its colour exemption. Show 0.90 s in the proof. The 3 × 3 dig stays separate.
-
-## Shared checks
-
-`node docs/design-system/tools/traps.mjs check` passed. All 45 [cuts and hinges](art/first-world/traps-step3.json) match the [sheet](art/first-world/traps-step3.png). Ordinary cuts cleared 11.17 across all light tests. The assembly order is clear. These checks use the saved art and scripted poses. The old hook and thread clear 8 in the comparison picture. Neither appears on this sheet.
-
-Both players clear 8. Wick’s gold hand reaches 9.54 from Snare in the Bright weight proof, below [Wick’s 12](style.md#what-stays-legible). Cool the shared figure’s gold midtones and recheck all four proofs after scaling. Keep the flame.
+The guard alone still reached 11.95 after changing the cloth and hand. With all four tones substituted in memory and the proof filter off, the lowest reading across the four Bright and Dim placements was 12.22. Recheck after export.
