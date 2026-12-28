@@ -84,8 +84,6 @@ namespace Lantern.Rules
         /// <summary>The ground right under this point, where he himself could stand; null if there is none.</summary>
         public static Spot? GroundUnder(World world, float x, float y)
         {
-            if (world != null)
-                return null;
             var at = new Spot((int)Math.Floor(x), (int)Math.Floor(y));
             if (!world.Contains(at) || world[at].IsSolid)
                 return null;
@@ -100,8 +98,6 @@ namespace Lantern.Rules
         /// </summary>
         public static Spot? PlaceDoor(World world, WorldObjects objects, Area? keptFree, Spot letter, Rolls rolls)
         {
-            if (world != null)
-                return null;
             HashSet<Spot> walks = MobWalking.PlacesFrom(world, Rules.Mob.Of(MobKind.LostPostman), letter);
             var doors = new List<Spot>();
             foreach (Spot at in walks)
