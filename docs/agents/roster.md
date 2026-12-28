@@ -12,20 +12,20 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Game Designer, Gameplay Programmer, Writer Designer, Lead Programmer and Artist. That is six, the most at one time.
+Working now: Producer, Item Programmer, Level Designer, Writer Designer and two helpers of the Producer (review of #74; Peg's drawing). That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | Counts (`going-home`, `paint-tools`, `camel-spit`, `cold-nose`; next `falling-news`, `cold-nose-fetch`, `long-sting`), merges (`merge/paint`, `merge/sand`, `merge/home`), reviews | Counts finishing |
-| **Gameplay Programmer** | Working | Icicle and Camel Spit no longer hit round a corner (`fix/cover-by-real-bodies`) | Mends for The Boot, if its last look finds any |
-| **Level Designer** | Free | The ticket for the Small World's planning pass, `3a.1` (`docs/ticket-small-world` `114ac196`) | Builds its first slice once the Lead Programmer has read it |
-| **Game Designer** | Working | The Boot's last gap and its join (`merge/boot-2` `4f511503`) | What the review of `3H.2` asks |
+| **Gameplay Programmer** | Paused | The Boot is whole and joined (`merge/boot-2` `4f511503`) | — |
+| **Level Designer** | Working | Reads the ticket for the worn finds (`docs/ticket-worn-finds`) | Builds the Small World's plan, once `docs/ticket-small-world` is read |
+| **Game Designer** | Paused | The ticket `3H.2` is written | What its review asks |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Free | The Lost Postman PASS, merged | Peg, once drawn |
-| **Writer Designer** | Working | Which things the rules can say have no line yet, and the cards of the worn finds (`docs/words-gaps`) | Joins the letters onto The Boot |
-| **Lead Programmer** | Working | Reads the ticket for the worn finds (`docs/ticket-worn-finds`, `3H.2`) before it is built, then the one for the Small World's plan | Ten Drops and the pond heads; `feat/unity-world` up to date after the merges |
-| **Item Programmer** | Free | `#74`: Ten Drops on a thread, its Big Spark, the Springy and Round heads: done, rules green (`feat/uncle-weapons-2` `9dc28a74`) | Builds the first worn finds (`3H.2`) once its ticket is READY |
-| **Artist and Animator** | Working | Peg the carpenter (`art/peg`, #99) | Boat, apple tree and the other things without a picture ([brief](briefs.md)) |
+| **Art Director** | Paused | The Lost Postman PASS, merged | Peg, once drawn |
+| **Writer Designer** | Working | Joins the letters onto The Boot (`merge/letters`, Messages 78, Save 21) | Review |
+| **Lead Programmer** | Paused | Three reviews waiting were given to others | `feat/unity-world` up to date after the merges |
+| **Item Programmer** | Working | Last look at The Boot (`merge/boot-2`), then `fix/cover-by-real-bodies` | Builds the worn finds (`3H.2`) |
+| **Artist and Animator** | Paused | A helper draws Peg (`art/peg`, #99) | The things without a picture ([brief](briefs.md)) |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
