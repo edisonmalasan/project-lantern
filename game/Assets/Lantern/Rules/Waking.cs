@@ -27,6 +27,10 @@ namespace Lantern.Rules
             return footing.At(footing.Nearest(from) ?? from);
         }
 
+        public static (WorldObject Lamp, Body Body)? Home(World world, WorldObjects objects,
+            IReadOnlyList<Spot> lamps, Body start, Func<Body, bool> occupied) =>
+            (FirstLamp(objects), Place(world, objects, lamps, start.Width, start.Height));
+
         /// <summary>The lamp of the World maker's that stands nearest to where everybody starts.</summary>
         private static WorldObject FirstLamp(WorldObjects objects)
         {
