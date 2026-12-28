@@ -39,7 +39,7 @@ namespace Lantern.Rules
         /// </summary>
         public Blow Aim(World world, HitMarks marks, Blow blow, IEnumerable<(HitTarget Target, Body Body)> seen)
         {
-            if (blow.IsBig || Weapon.Find(blow.Weapon)?.Turns != true)
+            if (Weapon.Find(blow.Weapon)?.Turns != true)
                 return blow;
             var named = seen.GroupBy(one => TenDrops.CountAs(one.Target)).Select(one => (Target: one.Key, one.First().Body))
                 .Where(one => marks.IsAddressed(one.Target, blow.Time)).ToList();

@@ -314,6 +314,30 @@ namespace Lantern.Tests.Rules
             AssertTheSameAddresses(mob);
         }
 
+        [Test]
+        public void WhatFollowsSomebodySendsNoBallOn()
+        {
+            Pc wick = Poster(true, 160.5f, ItemKind.SnowRoller);
+            Sky sky = SkyOf(wick);
+            var answers = AnswersOf(wick);
+            Fight(0.1);
+            Swing(wick, ItemKind.SnowRoller);
+            Fight(2.1);
+            HitTarget ball = HitTarget.Roller(host.Rollers.Single().Number);
+            wick.Body = new Body(175.4f, Ground + 0.4f, 0.8f, 0.8f);
+            host.See(wick.Player, wick.Body);
+            HitTarget mob = HitTarget.Mob(Dummy(179));
+            Stabs(wick, mob, ItemKind.ReturnedPost);
+            Fight(0.4);
+            Blow follows = Shoots(sky, 1);
+            CollectionAssert.AreEqual(new[] { mob }, follows.Aims);
+            Hit(wick, follows, ball);
+            Fight(0.4);
+            Hit(wick, Shoots(sky, 1, forged: HitTarget.Mob(99)), ball);
+            Fight(0.1);
+            CollectionAssert.AreEqual(new[] { HitRefusal.None, HitRefusal.UnknownUse, HitRefusal.None }, Whys(answers));
+        }
+
         // An ordinary shot takes it down: OnlyASwingSendsAPostmanLetterBack.
         [Test]
         public void APostmansLetterIsPassedByWhatFollowsSomebody()

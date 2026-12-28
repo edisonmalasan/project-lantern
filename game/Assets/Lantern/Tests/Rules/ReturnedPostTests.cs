@@ -159,6 +159,16 @@ namespace Lantern.Tests.Rules
             CollectionAssert.IsEmpty(Aims(Throw(1, weapon: ItemKind.PocketCandle), seen));
         }
 
+        [Test]
+        public void OfTheFriendsItIsTheWayThatCountsAndNotHowNearItIs()
+        {
+            Wall(22, 0, 24);
+            var seen = new[] { (It, new Body(23.5f, 20.5f, 0.8f, 0.8f)), (Other, new Body(10.5f, 20.5f, 0.8f, 0.8f)) };
+            marks.Write(It, 2, 105);
+            marks.Write(Other, 3, 105);
+            CollectionAssert.AreEqual(new[] { Other }, Aims(Throw(1), seen), "10 are fewer than 13 round the wall");
+        }
+
         // ---- How it flies
 
         [Test]
@@ -266,6 +276,7 @@ namespace Lantern.Tests.Rules
             });
             Assert.IsTrue(isShut);
             Assert.AreEqual(new Spot(22, 22), shot.Stuck?.Spot);
+            Assert.Less(shot.Age, 0.2, "it did not turn back first");
             Assert.IsNull(shot.Struck);
         }
 
@@ -276,7 +287,8 @@ namespace Lantern.Tests.Rules
             Shot shot = Fly(Throw(-1, aims: It), at => Seen(27.5f), one =>
             {
                 if (one.Age > 0.2)
-                    world[new Spot(24, 20)] = default;
+                    // Not in the line to it: only a new search finds this.
+                    world[new Spot(24, 23)] = default;
             });
             Assert.AreEqual(It, shot.Struck);
         }

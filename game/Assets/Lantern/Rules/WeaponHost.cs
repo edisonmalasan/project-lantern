@@ -261,7 +261,7 @@ namespace Lantern.Rules
                 // By the speed it left with, whatever the thread gave.
                 var start = new ShotPath(made.Blow, power);
                 double speed = Math.Sqrt((double)start.SpeedX * start.SpeedX + (double)start.SpeedY * start.SpeedY);
-                most = (float)Math.Min(ShotWays.Farthest, speed * (Math.Max(0, now - made.Blow.Time) + Ahead)) + 2 * Beyond;
+                most = 2 * Beyond + (float)Math.Min(ShotWays.Farthest, speed * (Math.Max(0, now - made.Blow.Time) + Ahead));
             }
             if (!(distance <= most))
                 return new HitAnswer(HitRefusal.TooFar);
@@ -378,7 +378,7 @@ namespace Lantern.Rules
         internal LetterAction MeetsLetter(int player, int use, Body letter, double touched, double now)
         {
             Made made = Find(player, use);
-            if (made == null || made.Refusal != HitRefusal.None || made.Stopped || made.Follows || made.Arrived <= now - Keep)
+            if (made == null || made.Refusal != HitRefusal.None || made.Stopped || made.Arrived <= now - Keep || made.Follows)
                 return LetterAction.Refused;
             Blow blow = made.Blow;
             double age = touched - blow.Time;
@@ -467,13 +467,13 @@ namespace Lantern.Rules
             float size = said.Size >= 0f && said.Size <= 1f ? said.Size : 1f;
             (float wayX, float wayY) = weapon.Kind == ItemKind.OtherBoot ? OtherBoot.Way(said.DirX, said.DirY) : ShotPath.Way(said.DirX, said.DirY);
             var blow = new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size,
-                said.FacesLeft, said.IsBig, weapon.Style == HandStyle.Scatter ? said.Aims : AddressOf(said, weapon, time), said.Thread, said.MovesX, said.MovesY);
+                said.FacesLeft, said.IsBig, weapon.Turns ? AddressOf(said, time) : weapon.Style == HandStyle.Scatter ? said.Aims : null, said.Thread, said.MovesX, said.MovesY);
             return ThreadMoves.Allowed(blow, weapon.Class, thread.IsLive(said.Thread, time), thread.IsLately(said.Thread, time));
         }
 
         // Whom its shot follows, if that one had an address then, anybody's. Null: it flies straight.
-        private IReadOnlyList<HitTarget> AddressOf(Blow said, Weapon weapon, double time) =>
-            weapon.Turns && !said.IsBig && said.Aims.Count == 1 && Marks.IsAddressed(said.Aims[0], time) ? said.Aims : null;
+        private IReadOnlyList<HitTarget> AddressOf(Blow said, double time) =>
+            said.Aims.Count == 1 && Marks.IsAddressed(said.Aims[0], time) ? said.Aims : null;
 
         private int Possible(Attacker attacker, int player, Weapon weapon, int strength, double time)
         {

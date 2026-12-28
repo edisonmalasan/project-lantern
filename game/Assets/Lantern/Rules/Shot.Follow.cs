@@ -31,7 +31,7 @@ namespace Lantern.Rules
 
         private void StartFollowing()
         {
-            if (Blow.IsBig || Blow.Aims.Count == 0 || Weapon.Find(Blow.Weapon)?.Turns != true)
+            if (Blow.Aims.Count == 0 || Weapon.Find(Blow.Weapon)?.Turns != true)
                 return;
             Follows = Blow.Aims[0];
             speed = Math.Sqrt((double)Path.SpeedX * Path.SpeedX + (double)Path.SpeedY * Path.SpeedY);

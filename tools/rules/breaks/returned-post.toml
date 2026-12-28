@@ -1,0 +1,349 @@
+# Returned Post, 2T-5 (#96): the address, whom a shot follows, how it flies, and what the Host asks.
+
+[[break]]
+name = "it does less damage"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "new Power(14, 18f, 20f, 18f / 20f)"
+new = "new Power(13, 18f, 20f, 18f / 20f)"
+
+[[break]]
+name = "it rests less"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "ItemKind.ReturnedPost, HandStyle.Shoot, 0.06, 0, 0.34"
+new = "ItemKind.ReturnedPost, HandStyle.Shoot, 0.06, 0, 0.24"
+
+[[break]]
+name = "the bow does not turn"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "ItemKind.ReturnedPost or ItemKind.Springbow or"
+new = "ItemKind.ReturnedPost or"
+
+[[break]]
+name = "a flame turns"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "ItemKind.Springbow or ItemKind.StayThere;"
+new = "ItemKind.Springbow or ItemKind.StayThere or ItemKind.PocketCandle;"
+
+[[break]]
+name = "an address stays six seconds"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "public const double Stays = 5;"
+new = "public const double Stays = 6;"
+
+[[break]]
+name = "an address counts at its last moment"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "AddressesOn(body).Any(one => at < one.Until);"
+new = "AddressesOn(body).Any(one => at <= one.Until);"
+
+[[break]]
+name = "a friend's address passes for the own"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "one.Player == player && at < one.Until);\n\n        /// <summary>Whether this weapon"
+new = "at < one.Until);\n\n        /// <summary>Whether this weapon"
+
+[[break]]
+name = "a player has many addresses"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "            Remove(marks => marks.Addresses.RemoveAll(one => one.Player == player));\n"
+new = ""
+
+[[break]]
+name = "a new address takes a friend's away"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "marks => marks.Addresses.RemoveAll(one => one.Player == player));\n            Change"
+new = "marks => marks.Addresses.RemoveAll(one => true));\n            Change"
+
+[[break]]
+name = "whoever leaves leaves the address"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "\n            + marks.Addresses.RemoveAll(one => one.Player == player));"
+new = ");"
+
+[[break]]
+name = "the Host forgets an address at its end"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "now >= one.Until + WeaponHost.Late"
+new = "now >= one.Until"
+
+[[break]]
+name = "an address is never tidied away"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = " + marks.Addresses.RemoveAll(one => now >= one.Until + WeaponHost.Late)"
+new = ""
+
+[[break]]
+name = "a body with only an address counts as empty"
+file = "game/Assets/Lantern/Rules/HitMarks.cs"
+old = "Growing.Count + Addresses.Count == 0"
+new = "Growing.Count == 0"
+
+[[break]]
+name = "an address of no time is heard"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "new Address(reader.ReadInt32(), ReadTime(reader))"
+new = "new Address(reader.ReadInt32(), reader.ReadDouble())"
+
+[[break]]
+name = "any hit writes an address"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "own?.Weapon == ItemKind.ReturnedPost && !newBody"
+new = "own != null && !newBody"
+
+[[break]]
+name = "what is beaten gets one"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "!newBody && CanBurn(body) && (!target.IsBoss"
+new = "!newBody && (!target.IsBoss"
+
+[[break]]
+name = "the part that was just broken gets one"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = " && (!target.IsBoss || BodyOf(target, asked.Player) != null)"
+new = ""
+
+[[break]]
+name = "a boss and his part share one"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "Marks.Write(TenDrops.CountAs(target),"
+new = "Marks.Write(body,"
+
+[[break]]
+name = "the address stays on the number of a Mob that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "            Weapons.Marks.Gone(HitTarget.Mob(mob));\n"
+new = ""
+
+[[break]]
+name = "the thrower does not hear that the aim is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "                asked.Guest.Send(used);\n"
+new = "                { }\n"
+
+[[break]]
+name = "the thrower hears of every use"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "accepted.Aims.Count < said.Aims.Count"
+new = "accepted.Aims.Count <= said.Aims.Count"
+
+[[break]]
+name = "a broken part keeps its address"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = " || now.PartHealth == 0)\n                Weapons"
+new = ")\n                Weapons"
+
+[[break]]
+name = "the part of a beaten boss keeps its address"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "now.Phase != BossPhase.Fighting || now.PartHealth == 0"
+new = "now.PartHealth == 0"
+
+[[break]]
+name = "the aim is kept without an address"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = " && Marks.IsAddressed(said.Aims[0], time)"
+new = ""
+
+[[break]]
+name = "the aim of a flame is kept"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "weapon.Turns ? AddressOf(said, time)"
+new = "weapon.Turns || weapon.Style == HandStyle.Candle ? AddressOf(said, time)"
+
+[[break]]
+name = "one shot has two aims"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "said.Aims.Count == 1 && Marks"
+new = "said.Aims.Count > 0 && Marks"
+
+[[break]]
+name = "a hit on somebody not named counts"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = " && !allowance.Equals(made.Blow.Aims[0])"
+new = " && false"
+
+[[break]]
+name = "only the first part of the named one can be hit"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "!allowance.Equals(made.Blow.Aims[0])"
+new = "!hit.Target.Equals(made.Blow.Aims[0])"
+
+[[break]]
+name = "what follows is judged as a straight one"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "bool turns = made.Follows && piece == 0;"
+new = "bool turns = false;"
+
+[[break]]
+name = "it hits however far it is"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "most = 2 * Beyond + (float)Math.Min("
+new = "most = 50 + (float)Math.Min("
+
+[[break]]
+name = "it hits further than it can fly"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "Math.Min(ShotWays.Farthest, speed *"
+new = "Math.Min(2 * ShotWays.Farthest, speed *"
+
+[[break]]
+name = "the Host does not count what the thread gave"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "var start = new ShotPath(made.Blow, power);"
+new = "var start = new ShotPath(0, 0, 1, 0, power.Speed, 0);"
+
+[[break]]
+name = "it takes down a letter that it passes"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "now - Keep || made.Follows)"
+new = "now - Keep)"
+
+[[break]]
+name = "it hits a flame that it passes"
+file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
+old = "if (made.Follows)"
+new = "if (false)"
+
+[[break]]
+name = "it sends on a ball that it passes"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
+old = "if (made.Follows)"
+new = "if (false)"
+
+[[break]]
+name = "a way of 25 is not too long"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = "way > Farthest + 1e-4"
+new = "way > Farthest + 1.1"
+
+[[break]]
+name = "a friend's nearer target comes before the own"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = "own.Count > 0 ? own : named"
+new = "named"
+
+[[break]]
+name = "of the friends' the farthest is chosen"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = "way >= shortest)"
+new = "shortest < 99 && way <= shortest)"
+
+[[break]]
+name = "a slanting way is counted in steps"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = "return Math.Sqrt(x * x + y * y);"
+new = "return Math.Abs(x) + Math.Abs(y);"
+
+[[break]]
+name = "a wall between does not make the way longer"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = "return steps < 0 ? double.PositiveInfinity : steps;"
+new = "return steps < 0 ? double.PositiveInfinity : 1;"
+
+[[break]]
+name = "a shut-in target is near"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = "steps < 0 ? double.PositiveInfinity : steps"
+new = "steps < 0 ? 1 : steps"
+
+[[break]]
+name = "it searches again at every change"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = "now < field.At + Every || "
+new = ""
+
+[[break]]
+name = "it searches again though nothing changed"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = "now < field.At + Every || field.Goal == goal && field.Ground == GroundRound(world, goal)"
+new = "now < field.At + Every"
+
+[[break]]
+name = "a Block that is gone makes no new search"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = "field.Goal == goal && field.Ground == GroundRound(world, goal)"
+new = "field.Goal == goal"
+
+[[break]]
+name = "the way goes through Blocks"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = " || world[beside].IsSolid"
+new = ""
+
+[[break]]
+name = "the first moment is not counted in the 24"
+file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
+old = "Flown += far * (Stuck?.Along ?? 1);"
+new = "Flown += Age <= Straight ? 0 : far * (Stuck?.Along ?? 1);"
+
+[[break]]
+name = "it turns at once"
+file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
+old = "public const double Straight = 0.1;"
+new = "public const double Straight = 0.02;"
+
+[[break]]
+name = "it does not keep the speed that the thread gave"
+file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
+old = "speed = Math.Sqrt((double)Path.SpeedX * Path.SpeedX + (double)Path.SpeedY * Path.SpeedY);"
+new = "speed = Power.Speed;"
+
+[[break]]
+name = "it goes through a Block that came after the search"
+file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
+old = "Stuck = CellCast.First(world, X, Y, endX, endY, Radius, false);"
+new = "Stuck = null;"
+
+[[break]]
+name = "it turns back from a Block that came after the search"
+file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
+old = "            if (next is Spot shut && world[shut].IsSolid)\n                next = null;\n"
+new = ""
+
+[[break]]
+name = "it cuts the corner"
+file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
+old = "CellCast.First(world, X, Y, x, y, radius, false) == null;"
+new = "CellCast.First(world, X, Y, x, y, 0, false) == null;"
+
+[[break]]
+name = "without its target it flies on"
+file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
+old = "                isLost = true;\n"
+new = "                Age = age;\n"
+
+[[break]]
+name = "it hits whomever it meets"
+file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
+old = "Struck == null && IsWhole(target) &&"
+new = "Struck == null &&"
+
+[[break]]
+name = "it says only whom, not which part"
+file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
+old = "Struck = target;"
+new = "Struck = Follows;"
+
+[[break]]
+name = "it ends where an ordinary one ends"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = "Follows.IsNobody ? Age >= Power.Life : HasFollowed"
+new = "Age >= Power.Life || !Follows.IsNobody && HasFollowed"
+
+[[break]]
+name = "anybody can be hit by what follows another"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = "!Follows.IsNobody ? false : "
+new = ""
+
+[[break]]
+name = "the straight shot flies beside the first"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = "            Remove(shot.Blow.Player, shot.Blow.Use);\n"
+new = ""
+
+[[break]]
+name = "their own use looks like a friend's"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = "(blow.Player == Player ? ShotFliesStraight : WeaponUsed)"
+new = "WeaponUsed"

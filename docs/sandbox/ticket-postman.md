@@ -197,6 +197,16 @@ An ordinary shot, `HandStyle.Shoot`. New is only the address.
 
 **So search once from the target outwards,** 24 steps in four directions: at most about 1,200 Spots, each with its number of steps. Every shot at that target reads its next Spot there. Search again when the target is in another Spot or a Block in the area changed, at most 10 times a second. One class of its own, for this and for whatever turns later. A solid Block of any shape is closed; a Platform is open.
 
+**As built (slice 5):** `ShotWays` is the search and picks the aim, `Shot.Follow.cs` flies, `HitMarks.Write` keeps the address. Not in the text above, settled here:
+
+- The Host keeps an address 1 s longer than it counts, for a use that is still on its way. Every question looks at `Until`.
+- Whoever has an own address on a body that their PC sees follows that one or nobody: a friend's does not step in when the way is too long.
+- The Boss Part that belongs to a boss loses its address when it breaks.
+- If the next Spot has been closed since the search, the shot flies into that Block.
+- It is over after 4 s at the latest: a thread can take almost all of its speed.
+- It passes a letter, a stuck flame and a ball of the Snow Roller too: the Host refuses such a hit.
+- A Gulp's gate, a weak back and the push of *Stay There* still go by where and which way the shot was thrown, also when it came from behind.
+
 ### What the Host asks
 
 - **At the use:** the aim stays only if the weapon's shot can turn and that body has an address at that time, anybody's. Otherwise the aim goes, and it is an ordinary shot. Never refuse the use for it. **Then the thrower hears it too:** today `Used` goes only to the others. When the Host took the aim away, it sends `Used` to the thrower as well, and their PC flies that shot from the throw on as an ordinary one. Or theirs would follow, and the Host judge a straight one.

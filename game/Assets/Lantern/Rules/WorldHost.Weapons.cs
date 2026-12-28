@@ -99,18 +99,15 @@ namespace Lantern.Rules
                 : TryWeapon(asked, said.On(AsItIsNamed(said.Thread), said.MovesX, said.MovesY), cast, out accepted);
             if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
                 return;
-            TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>
+            byte[] used = Messages.Write(MessageKind.Used, writer =>
             {
                 writer.Write(asked.Player);
                 Messages.Write(writer, accepted);
-            }));
+            });
+            TellOthers(asked.Guest, used);
             // Theirs would go on following, and be judged as a straight one.
             if (accepted.Aims.Count < said.Aims.Count)
-                asked.Guest.Send(Messages.Write(MessageKind.Used, writer =>
-                {
-                    writer.Write(asked.Player);
-                    Messages.Write(writer, accepted);
-                }));
+                asked.Guest.Send(used);
             if (accepted.IsBig)
                 ThrowLight(asked, accepted);
             if (accepted.Weapon == ItemKind.ThighBone)
