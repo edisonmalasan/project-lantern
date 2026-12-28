@@ -212,12 +212,238 @@ namespace Lantern.Tests.Rules
                     if (CarriesFeet(x, y - 1) && !IsSolid(x, y) && !IsSolid(x, y + 1))
                         Assert.Greater(ledgeTop - y, 3.5f, $"reachable by jump from ({x}, {y})");
 
-            // A friend standing on (46, 54) is within Tether reach (6) from the ledge edge (42, 58), while (48, 59)'s
-            // top platform (feet 60 >= 58) lets the first player drop across onto (42, 58).
-            Assert.AreEqual(BlockShape.Platform, world[new Spot(46, 53)].Shape);
+            // A friend standing on (44, 54) is within Tether reach (6) from the ledge (40..42, 58), while (48, 59)'s
+            // top platform (feet 60 >= 58) lets the first player drop across onto the ledge.
+            Assert.AreEqual(BlockShape.Platform, world[new Spot(44, 53)].Shape);
             Assert.AreEqual(BlockShape.Platform, world[new Spot(48, 59)].Shape);
-            double dx = 46.5 - 42.5, dy = 58.4 - 54.4;
+            double dx = 44.5 - 40.5, dy = 58.4 - 54.4;
             Assert.LessOrEqual(dx * dx + dy * dy, 6.0 * 6.0);
+        }
+
+        [Test]
+        public void WalkingUpTheGrassStepsClimbsWithoutJumping()
+        {
+            var mover = new GridMover(world, objects);
+            var runner = new GridMoverTests.Runner(mover, new Body(25.5f, 51.4f, 0.8f, 0.8f));
+            for (int step = 0; step < 60 && runner.Body.X < 31.4f; step++)
+            {
+                runner.Step(move: 1f);
+                Assert.IsTrue(runner.Grounded, $"step {step} at ({runner.Body.X:0.00}, {runner.Body.Y:0.00})");
+                Assert.IsTrue(mover.IsFree(runner.Body), $"step {step}");
+            }
+
+            Assert.GreaterOrEqual(runner.Body.X, 31.4f, "walked onto the top of the grass steps");
+            Assert.AreEqual(54.4f, runner.Body.Y, 0.02f, "climbed three rows without jumping");
+
+            for (int x = 0; x < 200; x++)
+                for (int y = 0; y < 100; y++)
+                    if (world[new Spot(x, y)].Kind == BlockKind.HouseTimber)
+                        Assert.AreEqual(BlockShape.Full, world[new Spot(x, y)].Shape, $"built timber at ({x}, {y})");
+        }
+
+        [Test]
+        public void PullingAFriendUpAtStationTwoLandsOnTheLedge()
+        {
+            var mover = new GridMover(world, objects);
+            var tuning = new ThreadTuning();
+            var swing = new ThreadSwingTests.Swinging(
+                new GridMoverTests.Runner(mover, new Body(11.5f, 51.4f, 0.8f, 0.8f)),
+                mover,
+                new ThreadHand(new WorldHost(feel).JoinHere(9, new SavedCharacter(Guid.NewGuid(), "N", Bag.ToStartWith()),
+                    new Body(11.5f, 51.4f, 0.8f, 0.8f)), tuning));
+
+            foreach ((float hx, float fx) in new[] { (40.5f, 44.5f), (41.5f, 44.5f), (41.5f, 45.5f), (42.0f, 45.0f) })
+            {
+                var holder = new Body(hx, 58.4f, 0.8f, 0.8f);
+                var friendStart = new Body(fx, 54.4f, 0.8f, 0.8f);
+                Assert.IsTrue(mover.StandsOn(holder, 0.05f, false), $"holder stands at {hx}");
+                Assert.IsTrue(mover.StandsOn(friendStart, 0.05f, false), $"friend stands at {fx}");
+
+                var host = new WorldHost(feel);
+                WorldGuest holderGuest = host.JoinHere(1, new SavedCharacter(Guid.NewGuid(), "A", Bag.ToStartWith()), holder);
+                host.JoinHere(2, new SavedCharacter(Guid.NewGuid(), "B", Bag.ToStartWith()), friendStart);
+                var tether = new ThreadHand(holderGuest, tuning);
+                var friends = new[] { new ThreadFriend(2, friendStart, isGhost: false) };
+
+                ThreadStep took = tether.Step(new ThreadInput
+                {
+                    Pointed = true, AimX = friendStart.X - holder.X, AimY = friendStart.Y - holder.Y,
+                    Held = true, Pressed = true, Facing = 1
+                }, holder, friends);
+                Assert.AreEqual(ThreadEvent.TookHold, took.Event, $"({hx} <- {fx})");
+                Assert.AreEqual(ThreadEnd.OnPlayer(2), tether.End, $"({hx} <- {fx})");
+
+                ThreadStep tapped = tether.Step(new ThreadInput
+                {
+                    Pointed = true, AimX = friendStart.X - holder.X, AimY = friendStart.Y - holder.Y,
+                    Held = false, Facing = 1
+                }, holder, friends);
+                Assert.AreEqual(ThreadEvent.Tapped, tapped.Event, $"({hx} <- {fx})");
+
+                // Mirror FriendPull + LanternTether.EndPull with Tether.asset numbers.
+                float pullSpeed = swing.N("pullSpeed"), pullStop = swing.N("pullStop");
+                float aimY = holder.Y + swing.N("pullAimHeight");
+                int stepsLeft = (int)Math.Round(swing.N("pullTime") / 0.02f);
+                var friend = new GridMoverTests.Runner(mover, friendStart);
+                bool finished = false;
+                friend.TakeControl(() =>
+                {
+                    float px = friend.Body.X, py = friend.Body.Y;
+                    bool level = py >= aimY - 0.02f;
+                    float dx = holder.X - px, dy = holder.Y - py;
+                    if (stepsLeft <= 0 || level && dx * dx + dy * dy <= pullStop * pullStop)
+                    {
+                        finished = true;
+                        friend.ReleaseControl();
+                        if (!friend.Grounded)
+                            friend.KeepMomentum(swing.N("releaseAirDrag"), swing.N("pullEndSpeed"));
+                        return;
+                    }
+                    stepsLeft--;
+                    if (level)
+                    {
+                        float tx = (holder.X - px) / 0.02f, ty = (aimY - py) / 0.02f;
+                        float len = (float)Math.Sqrt(tx * tx + ty * ty);
+                        (friend.Vx, friend.Vy) = len > pullSpeed ? (tx * pullSpeed / len, ty * pullSpeed / len) : (tx, ty);
+                    }
+                    else
+                    {
+                        friend.Vx = 0f;
+                        friend.Vy = Math.Min(pullSpeed, (aimY - py) / 0.02f);
+                    }
+                });
+
+                for (int s = 0; s < 60 && !(finished && friend.Grounded); s++)
+                {
+                    friend.Step();
+                    Assert.IsTrue(mover.IsFree(friend.Body), $"({hx} <- {fx}) step {s}");
+                }
+
+                Assert.IsTrue(finished, $"pull finished ({hx} <- {fx})");
+                Assert.IsTrue(friend.Grounded, $"landed ({hx} <- {fx})");
+                Assert.AreEqual(58.4f, friend.Body.Y, 0.05f, $"landed on ledge y ({hx} <- {fx})");
+                Assert.That(friend.Body.X, Is.InRange(37.4f, 42.6f), $"landed on ledge x ({hx} <- {fx})");
+            }
+        }
+
+        [Test]
+        public void SkyHooksChainAcrossRoofsAndHillBothWaysWithoutTouchingGround()
+        {
+            var chain = new[]
+            {
+                new Spot(59, 56), new Spot(67, 56), new Spot(75, 56), new Spot(81, 55), new Spot(88, 55),
+                new Spot(95, 56), new Spot(102, 56), new Spot(110, 56), new Spot(119, 62), new Spot(128, 56),
+                new Spot(136, 56), new Spot(144, 56), new Spot(152, 62), new Spot(160, 62), new Spot(167, 62),
+                new Spot(175, 62), new Spot(183, 56)
+            };
+
+            Assert.IsTrue(CanChainSkyHooks(chain), "west to east");
+            Array.Reverse(chain);
+            Assert.IsTrue(CanChainSkyHooks(chain), "east to west");
+        }
+
+        private bool CanChainSkyHooks(Spot[] chain)
+        {
+            var mover = new GridMover(world, objects);
+            var tuning = new ThreadTuning();
+            var nobody = new ThreadFriend[0];
+            int steer0 = chain[1].X > chain[0].X ? 1 : -1;
+
+            // Launch from ground under the first hook with one normal jump.
+            var startRunner = new GridMoverTests.Runner(mover, new Body(chain[0].X + 0.5f - steer0, 51.4f, 0.8f, 0.8f));
+            var launchStates = new List<(Body body, float vx, float vy)>();
+            for (int i = 0; i < 18; i++)
+            {
+                startRunner.Step(move: steer0, jumpPressed: i == 0, jumpHeld: i < 14);
+                if (!startRunner.Grounded && i >= 6)
+                {
+                    float dx = chain[0].X + 0.5f - startRunner.Body.X, dy = chain[0].Y + 0.5f - startRunner.Body.Y;
+                    if (dx * dx + dy * dy <= 5.5f * 5.5f && i % 3 == 0)
+                        launchStates.Add((startRunner.Body, startRunner.Vx, startRunner.Vy));
+                }
+            }
+
+            var frontier = launchStates;
+            var host = new WorldHost(feel);
+            WorldGuest guest = host.JoinHere(1, new SavedCharacter(Guid.NewGuid(), "Swing", Bag.ToStartWith()),
+                new Body(11.5f, 51.4f, 0.8f, 0.8f));
+            WorldGuest probeGuest = host.JoinHere(2, new SavedCharacter(Guid.NewGuid(), "Probe", Bag.ToStartWith()),
+                new Body(11.5f, 51.4f, 0.8f, 0.8f));
+            var tether = new ThreadHand(guest, tuning);
+            var probeTether = new ThreadHand(probeGuest, tuning);
+
+            for (int idx = 0; idx < chain.Length - 1; idx++)
+            {
+                Spot from = chain[idx], to = chain[idx + 1];
+                int steer = to.X > from.X ? 1 : -1;
+                var nextBucket = new Dictionary<int, (Body body, float vx, float vy, float distScore)>();
+
+                foreach ((Body body0, float vx0, float vy0) in frontier)
+                {
+                    host.See(1, body0);
+                    var runner = new GridMoverTests.Runner(mover, body0) { Vx = vx0, Vy = vy0 };
+                    var swing = new ThreadSwingTests.Swinging(runner, mover, tether) { Move = steer };
+
+                    ThreadStep grab = tether.Step(new ThreadInput
+                    {
+                        Pointed = true, AimX = from.X + 0.5f - body0.X, AimY = from.Y + 0.5f - body0.Y,
+                        Held = true, Pressed = true, Facing = steer
+                    }, runner.Body, nobody);
+                    if (grab.Event != ThreadEvent.TookHold || !tether.End.Equals(ThreadEnd.OnObject(from)))
+                    {
+                        tether.Drop(runner.Body);
+                        continue;
+                    }
+                    swing.TakeHold();
+
+                    for (int s = 0; s < 95; s++)
+                    {
+                        if (s >= 2 && runner.Vx * steer > 2f)
+                        {
+                            var fly = new GridMoverTests.Runner(mover, runner.Body) { Vx = runner.Vx, Vy = runner.Vy };
+                            fly.KeepMomentum(swing.N("releaseAirDrag"), swing.N("maxSpeed"), swing.N("releaseJumpSpeed"));
+                            for (int f = 0; f < 45; f++)
+                            {
+                                fly.Step(move: steer);
+                                if (fly.Grounded)
+                                    break;
+                                float ddx = to.X + 0.5f - fly.Body.X, ddy = to.Y + 0.5f - fly.Body.Y;
+                                float dist = (float)Math.Sqrt(ddx * ddx + ddy * ddy);
+                                if (dist <= 5.6f)
+                                {
+                                    host.See(2, fly.Body);
+                                    ThreadStep testGrab = probeTether.Step(new ThreadInput
+                                    {
+                                        Pointed = true, AimX = ddx, AimY = ddy, Held = true, Pressed = true, Facing = steer
+                                    }, fly.Body, nobody);
+                                    bool caught = testGrab.Event == ThreadEvent.TookHold && probeTether.End.Equals(ThreadEnd.OnObject(to));
+                                    probeTether.Drop(fly.Body);
+                                    if (caught)
+                                    {
+                                        int bucket = (int)Math.Round(dist * 2f);
+                                        if (!nextBucket.TryGetValue(bucket, out var prev) || fly.Body.X * steer > prev.body.X * steer)
+                                            nextBucket[bucket] = (fly.Body, fly.Vx, fly.Vy, Math.Abs(dist - 3.8f));
+                                    }
+                                }
+                            }
+                        }
+
+                        tether.Step(new ThreadInput { Held = true, Facing = steer, MoveX = steer }, runner.Body, nobody);
+                        runner.Step(move: steer);
+                        host.See(1, runner.Body);
+                        if (runner.Grounded || !mover.IsFree(runner.Body))
+                            break;
+                    }
+                    tether.Drop(runner.Body);
+                }
+
+                if (nextBucket.Count == 0)
+                    return false;
+                frontier = nextBucket.Values.OrderBy(item => item.distScore).Take(8)
+                    .Select(item => (item.body, item.vx, item.vy)).ToList();
+            }
+
+            return true;
         }
 
         [Test]
@@ -341,7 +567,8 @@ namespace Lantern.Tests.Rules
             Block block = world[spot];
             if (block.Shape == BlockShape.Platform)
                 return block.Kind == BlockKind.Timber ? '-' : '?';
-            if (block.Shape != BlockShape.Full)
+            BlockShape expectedShape = Slopes.IsNatural(block.Kind) ? Slopes.ShapeAt(world, spot, cutFloors: true) : BlockShape.Full;
+            if (block.Shape != expectedShape)
                 return '?';
             switch (block.Kind)
             {
