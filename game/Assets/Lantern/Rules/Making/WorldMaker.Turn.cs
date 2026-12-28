@@ -30,6 +30,7 @@ namespace Lantern.Rules
             Array.Reverse(plan.Surface);
             Array.Reverse(plan.LayerBorder);
             plan.Start = Foot(plan.Start);
+            Area belfry = plan.Belfry;
             if (plan.Belfry.Width > 0)
             {
                 plan.Belfry = Across(plan.Belfry);
@@ -62,7 +63,10 @@ namespace Lantern.Rules
             {
                 Find find = plan.Finds[i];
                 int width = find.Kind == FindKind.EmptyPlot ? ObjectType.Of(ObjectKind.EmptyPlot).Width : 1;
-                plan.Finds[i] = new Find(find.Kind, Foot(find.Spot, width), find.Size);
+                // The Belfry stands the same way in every World, and its middle hook is not in the middle.
+                bool isInTheBelfry = belfry.Contains(find.Spot);
+                plan.Finds[i] = new Find(find.Kind, isInTheBelfry ? new Spot(find.Spot.X - belfry.X + plan.Belfry.X, find.Spot.Y)
+                    : Foot(find.Spot, width), find.Size);
             }
         }
 

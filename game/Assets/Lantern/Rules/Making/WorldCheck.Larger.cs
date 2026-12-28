@@ -13,12 +13,16 @@ namespace Lantern.Rules
 
         private bool IsLarger => recipe.Areas.Length > 0;
 
-        private MeadowPart PartOf(MeadowKind kind)
+        private MeadowPart PartOf(MeadowKind kind) => MeadowThere().Parts.Single(part => part.Kind == kind);
+
+        private MeadowLayout MeadowThere()
         {
+            if (recipe.IsSmall)
+                return SmallLayouts.Of(plan.Seed, plan.Attempt, plan.Small).Meadow;
             MeadowLayout layout = MeadowLayout.Draw(plan.Seed, plan.Attempt);
             if (plan.Belfry.X < plan.Start.X)
                 layout = layout.Mirrored();
-            return layout.Parts.Single(part => part.Kind == kind);
+            return layout;
         }
 
         private void AskOfALargerWorld()

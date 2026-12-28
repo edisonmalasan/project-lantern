@@ -24,6 +24,8 @@ namespace Lantern.Rules
             SmallPlan small = plan.Small;
             if (small == null)
                 return new[] { "S1 missing Small Plan" };
+            WorldRecipe recipe = WorldRecipe.SmallFor(small);
+            LandArea meadow = Array.Find(recipe.Areas, land => land.Ground == BlockKind.MeadowSoil);
             var errors = new List<string>();
             var opened = new BitArray(world.Width * world.Height);
             var platforms = new BitArray(opened.Length);
@@ -42,22 +44,27 @@ namespace Lantern.Rules
 
             // S1. Walk each piece with only that piece available. Start above a shaft so a missing
             // Platform still lets us get there but prevents our return.
+            // Whoever has just begun goes down by the near shaft of the Meadow. Nothing lies over it.
             int startX = plan.Start.X;
-            var mouth = new Spot(green.Bounds.X + 1, green.Bounds.Top + 1);
-            var surface = new Area(Math.Min(startX, mouth.X), green.Bounds.Top, Math.Abs(startX - mouth.X) + 1, 7);
+            SmallPlace near = small.Places.Where(place => SmallPlan.IsShaftOfTheSeed(place) && place.Bounds.Top == SmallPlaces.FlatRow)
+                .OrderBy(place => Math.Abs(place.Bounds.X - startX)).First();
+            var mouth = new Spot(near.Bounds.X > startX ? near.Bounds.X - 1 : near.Bounds.Right + 1, near.Bounds.Top + 1);
+            var surface = new Area(Math.Min(startX, mouth.X), near.Bounds.Top, Math.Abs(startX - mouth.X) + 1, 7);
             if (!OnFoot(world, surface, plan.Start, mouth))
-                Report("S1", green.Name, mouth);
+                Report("S1", near.Name, mouth);
 
             foreach (SmallPlace shaft in small.Places)
             {
-                if (shaft != green && !shaft.Name.StartsWith("shaft_", StringComparison.Ordinal)
+                bool isOfTheSeed = SmallPlan.IsShaftOfTheSeed(shaft);
+                if (SmallPlan.IsDrift(shaft) || !isOfTheSeed && shaft != green && !shaft.Name.StartsWith("shaft_", StringComparison.Ordinal)
                     && !shaft.Name.StartsWith("library_drop_shaft_", StringComparison.Ordinal))
                     continue;
                 Area a = shaft.Bounds;
-                int top = shaft == green ? a.Top : a.Top - 6;
-                var segment = new Area(a.X, a.Y, a.Width, top - a.Y + 3);
+                int top = shaft == green || isOfTheSeed ? a.Top : a.Top - 6;
+                // From the grass beside the open one.
+                var segment = new Area(shaft == near ? Math.Min(a.X, mouth.X) : a.X, a.Y, shaft == near ? a.Width + 1 : a.Width, top - a.Y + 3);
                 Open(new Area(a.X, a.Y, a.Width, top - a.Y + 1));
-                var high = new Spot(a.X + 1, top + 1);
+                var high = shaft == near ? mouth : new Spot(a.X + 1, top + 1);
                 var low = new Spot(a.X + 1, a.Y + 1);
                 if (!OnFoot(world, segment, high, low))
                     Report("S1", shaft.Name, low);
@@ -74,13 +81,19 @@ namespace Lantern.Rules
                 {
                     bool crossing = y == top || shaft == green && y == landing.Bounds.Y
                         || roads.Any(road => road.Bounds.Y == y && road.Bounds.HasColumn(a.X));
-                    bool platform = crossing || (y - previous) % 3 == 0;
+                    bool platform = !(shaft == near && y == top) && (crossing || (y - previous) % 3 == 0);
                     if (crossing)
                         previous = y;
                     for (int x = a.X; x <= a.Right; x++)
                     {
                         platforms[At(x, y)] = platform;
                         Block block = world[new Spot(x, y)];
+                        // Where a burrow comes by one walks on over the way down.
+                        if (isOfTheSeed && meadow.Columns.Contains(x) && recipe.BurrowRows.Contains(y + 1) && block.Shape == BlockShape.Platform && block.CarriesFeet)
+                        {
+                            platforms[At(x, y)] = true;
+                            continue;
+                        }
                         if (broken || (platform ? block.Shape == BlockShape.Platform && block.CarriesFeet : block.Kind == BlockKind.None))
                             continue;
                         broken = true;
@@ -89,7 +102,7 @@ namespace Lantern.Rules
                 }
             }
 
-            foreach (SmallPlace road in roads.Append(landing))
+            foreach (SmallPlace road in roads.Append(landing).Concat(small.Places.Where(SmallPlan.IsDrift)))
             {
                 Area a = road.Bounds;
                 Open(a);
@@ -125,7 +138,7 @@ namespace Lantern.Rules
             }
 
             // S3. Only the intended road and shaft interiors can cross an unbuilt reservation.
-            var (_, hardBand) = WorldMaker.GroundLines(new Chance(plan.Seed, plan.Attempt, 2), WorldRecipe.SmallFor(small));
+            var (_, hardBand) = WorldMaker.GroundLines(new Chance(plan.Seed, plan.Attempt, 2), recipe);
             if (small.Mirrored)
                 Array.Reverse(hardBand);
             foreach (SmallPlace place in small.Places)
@@ -139,8 +152,11 @@ namespace Lantern.Rules
                             continue;
                         var spot = new Spot(x, y);
                         Block block = world[spot];
-                        Block natural = y > SmallPlaces.FlatRow ? default
-                            : new Block(y <= hardBand[x] ? BlockKind.HardStone : BlockKind.Stone, wall: WallKind.Stone);
+                        // Only the Meadow has hills so far.
+                        bool isMeadow = meadow.Columns.Contains(x);
+                        Block natural = y > (isMeadow ? plan.Surface[x] : SmallPlaces.FlatRow) ? default
+                            : new Block(y <= hardBand[x] ? BlockKind.HardStone : isMeadow && y >= meadow.Down ? meadow.Ground : BlockKind.Stone,
+                                wall: WallKind.Stone);
                         if (block != natural)
                         {
                             Report("S3", place.Name, spot);
@@ -152,22 +168,67 @@ namespace Lantern.Rules
             if (errors.Count != 0)
                 return errors;
 
-            var check = new WorldCheck(world, plan, WorldRecipe.SmallFor(small));
+            var check = new WorldCheck(world, plan, recipe);
             check.AskSmall(small);
             return check.failures;
         }
 
-        // Only the checks whose subjects already exist on the level stone surface.
+        // Only the checks whose subjects already exist.
         private void AskSmall(SmallPlan small)
         {
             Ask("C01", Edge());
-            Ask("C02", Walker.IsStanding(world, plan.Start) && plan.Start == small.Start
-                && FindsOf(FindKind.Start).Select(find => find.Spot).SequenceEqual(new[] { plan.Start }) ? null : "nobody can stand at the start");
+            Ask("C02", StartAndLamp() ?? (plan.Start == small.Start && FindsOf(FindKind.Start).Single().Spot == small.Start
+                ? null : "the start is not where the Plan says"));
+            Ask("C04", WayToTheBelfry());
+            Ask("C05", WaysToFinds());
             Ask("C08", RubbleOnGround());
             Ask("C09", (walking.Trap ?? digging.Trap) is Spot trap ? $"no way back from {trap}" : null);
             Ask("C10", SurfaceLine());
             Ask("C11", FlatStart());
+            Ask("C12", BelfryAsDrawn());
             Ask("C13", HardGroundOnlyBelow());
+            Ask("C25", StallPlot());
+            Ask("C62", CrookedHouse());
+            Ask("C63", WayToCrumb());
+            Ask("S5", RoofsOfBurrows());
+        }
+
+        // S5. In each column of the Meadow a burrow is one hole, as high as a tunnel or a den, and two whole Blocks lie over it
+        // up to the ground there, in a ditch too. The ways in are open: the shafts, the stairs from the banks and Crumb's pocket.
+        private string RoofsOfBurrows()
+        {
+            const int Roof = 2;
+            MeadowLayout layout = MeadowThere();
+            var ways = new HashSet<int> { recipe.Crumb.X };
+            foreach (MeadowPart part in layout.Parts)
+            {
+                for (int i = 0; part.ShaftX is int shaft && i < recipe.ShaftWidth; i++)
+                    ways.Add(shaft + i);
+                int face = part.Width - 1 - WorldMaker.BankFace;
+                if (part.Form == MeadowForm.Burrow && At(WorldMaker.ColumnOf(part, face), recipe.FlatRow) == BlockKind.None)
+                    for (int down = 0; down <= recipe.FlatRow - recipe.BurrowRows.Least; down++)
+                        ways.Add(WorldMaker.ColumnOf(part, face - down));
+            }
+            int lowest = Array.Find(recipe.Areas, land => land.Ground == BlockKind.MeadowSoil).Down;
+            for (int x = layout.Parts[0].X; x <= layout.Parts[layout.Parts.Count - 1].Right; x++)
+            {
+                if (ways.Contains(x))
+                    continue;
+                int feet = lowest;
+                while (feet <= plan.Surface[x] && world[new Spot(x, feet)].IsSolid)
+                    feet++;
+                if (feet > plan.Surface[x])
+                    continue;
+                int over = feet;
+                while (over <= plan.Surface[x] && !world[new Spot(x, over)].IsSolid)
+                    over++;
+                bool isWhole = plan.Surface[x] - over + 1 >= Roof;
+                for (int y = over; y <= plan.Surface[x]; y++)
+                    isWhole &= world[new Spot(x, y)].IsSolid;
+                if (!recipe.BurrowRows.Contains(feet) || over - feet != recipe.TunnelHeight && over - feet != recipe.DenHeight || !isWhole)
+                    return $"the burrow at column {x} is open or too near to the grass, in rows {feet} to {over - 1}";
+            }
+            return null;
         }
     }
 }

@@ -41,10 +41,13 @@ namespace Lantern.Rules
             var walker = new Walker(world, plan.Finds);
             walking = walker.From(plan.Start, digs: false);
             digging = walker.From(plan.Start, digs: true);
-            if (IsLarger && !recipe.IsSmall)
+            if (IsLarger)
             {
                 stallPlot = WorldMaker.StallPlotIn(PartOf(MeadowKind.StallPlot), recipe.FlatRow);
                 crookedHouse = WorldMaker.CrookedHouseIn(PartOf(MeadowKind.CrookedHouse), recipe.FlatRow);
+            }
+            if (IsLarger && !recipe.IsSmall)
+            {
                 foreach ((_, SidePart part, SideDrawing drawing, int x, int i) in WorldMaker.DrawnColumns(SideLayout.Draw(plan.Seed, plan.Attempt)))
                 {
                     drawnSurface.Add(x, recipe.FlatRow + drawing.SurfaceAt(i));
@@ -272,7 +275,7 @@ namespace Lantern.Rules
             }
             int wall = belfry.X > plan.Start.X ? belfry.X - plan.Start.X : plan.Start.X - belfry.Right;
             // Mirrored in an even width it stands one further from the start.
-            if (IsLarger && belfry.X < plan.Start.X)
+            if (IsLarger && !recipe.IsSmall && belfry.X < plan.Start.X)
                 wall--;
             return belfry.Y == recipe.FlatRow - 1 && recipe.BelfryFromStart.Contains(wall) ? null : $"the Belfry stands {wall} from the start";
         }

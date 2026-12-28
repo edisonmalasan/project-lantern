@@ -9,18 +9,22 @@ namespace Lantern.Rules
     public sealed partial class WorldMaker
     {
         // Of a fallen trunk, a bank and a stream. A bank's face is so many columns before the end of its stretch.
-        private const int DitchWide = 8, DitchDeep = 4, BankHigh = 3, BankFace = 4, HollowDeep = 3;
+        private const int DitchWide = 8, DitchDeep = 4, BankHigh = 3, HollowDeep = 3;
+        internal const int BankFace = 4;
 
         private MeadowLayout meadow;
+
+        // Where its parts lie. The Meadow of a Small World reaches eleven columns further to each side, for the House Oaks.
+        private Amount MeadowColumns => new Amount(meadow.Parts[0].X, meadow.Parts[meadow.Parts.Count - 1].Right);
 
         private LandArea Meadow => Array.Find(recipe.Areas, land => land.Ground == BlockKind.MeadowSoil);
 
         // A part's own column i, counted as it is drawn before it is mirrored.
-        private static int ColumnOf(MeadowPart part, int i) => part.Flipped ? part.Right - i : part.X + i;
+        internal static int ColumnOf(MeadowPart part, int i) => part.Flipped ? part.Right - i : part.X + i;
 
         private void LayMeadowSurface(Chance chance)
         {
-            meadow = MeadowLayout.Draw(seed, attempt);
+            meadow = recipe.IsSmall ? SmallLayouts.Draw(seed, attempt).Meadow : MeadowLayout.Draw(seed, attempt);
             if (belfryIsLeft)
                 meadow = meadow.Mirrored();
             foreach (MeadowPart part in meadow.Parts)
@@ -86,7 +90,7 @@ namespace Lantern.Rules
             for (int left = Pick(chance, recipe.StonePatches); left > 0; left--)
             {
                 int width = Pick(chance, recipe.StonePatchWidth), height = Pick(chance, recipe.StonePatchHeight);
-                int x = chance.Range(land.Columns.Least, land.Columns.Most - width + 1);
+                int x = chance.Range(MeadowColumns.Least, MeadowColumns.Most - width + 1);
                 int y = chance.Range(land.Down, recipe.FlatRow - 1);
                 foreach (Spot spot in SpotsOf(new Area(x, y, width, height)))
                     // Never the top Block, where the grass is.
@@ -99,7 +103,7 @@ namespace Lantern.Rules
         // sky: room for Mobs. A boss's ground is one like any other until the boss comes.
         private void FindMobStretches()
         {
-            FindMobStretches(Meadow.Columns, x => Math.Abs(x - recipe.StartColumn) >= recipe.MobStretchFromStart
+            FindMobStretches(MeadowColumns, x => Math.Abs(x - recipe.StartColumn) >= recipe.MobStretchFromStart
                 && !built.Exists(area => area.HasColumn(x)));
             foreach (SideLayout side in sides)
                 FindMobStretches(new Amount(side.Parts[0].X, side.Parts[side.Parts.Count - 1].Right), x => !isCovered[x]

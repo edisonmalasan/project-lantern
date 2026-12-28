@@ -45,7 +45,7 @@ namespace Lantern.Rules
                 else if (part.Kind == MeadowKind.DarkWood)
                     PlantDarkWood(chance, part);
             // The outermost column of the Meadow is always level and empty.
-            foreach (int border in new[] { Meadow.Columns.Least, Meadow.Columns.Most })
+            foreach (int border in new[] { MeadowColumns.Least, MeadowColumns.Most })
                 Add(FindKind.Signpost, OnTheGround(border));
         }
 

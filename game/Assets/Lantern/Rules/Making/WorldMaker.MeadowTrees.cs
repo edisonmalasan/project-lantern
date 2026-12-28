@@ -14,7 +14,7 @@ namespace Lantern.Rules
                     PlantOaks(chance, part);
 
             // Timber, from one end to the other.
-            Amount columns = Meadow.Columns;
+            Amount columns = MeadowColumns;
             for (int x = columns.Least; x <= columns.Most; x++)
             {
                 if (!MayHaveATree(x))

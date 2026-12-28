@@ -110,6 +110,14 @@ namespace Lantern.Rules
             // Last, so that both ways round have the same places.
             Draw(seed, attempt, ShouldMirror(seed, attempt), out why);
 
+        // What the seed's shafts are called, by land.
+        private const string InTheWhitewood = "whitewood", InTheMeadow = "meadow", InTheDunes = "dunes", ShaftName = "_shaft_", DriftName = "_drift";
+
+        /// <summary>One of the seed's seven shafts, or a part of one that turns aside.</summary>
+        internal static bool IsShaftOfTheSeed(SmallPlace place) =>
+            new[] { InTheWhitewood, InTheMeadow, InTheDunes }.Any(land => place.Name.StartsWith(land + ShaftName, StringComparison.Ordinal));
+        internal static bool IsDrift(SmallPlace place) => IsShaftOfTheSeed(place) && place.Name.EndsWith(DriftName, StringComparison.Ordinal);
+
         internal static bool ShouldMirror(ulong seed, int attempt) => new Chance(seed, attempt, Step).Range(0, 1) == 0;
 
         /// <summary>The same with the side as asked for, for tests.</summary>
@@ -150,10 +158,10 @@ namespace Lantern.Rules
         private static IEnumerable<(string, int)> ShaftsOf(SmallLayouts layouts)
         {
             IEnumerable<(string, int)> Named(string land, IEnumerable<int> columns) =>
-                columns.Select((x, i) => ($"{land}_shaft_{i + 1}", x));
+                columns.Select((x, i) => ($"{land}{ShaftName}{i + 1}", x));
 
             var meadow = layouts.Meadow.Parts.Where(part => part.ShaftX.HasValue).Select(part => part.ShaftX.Value);
-            return Named("whitewood", layouts.Sides[0].Shafts).Concat(Named("meadow", meadow)).Concat(Named("dunes", layouts.Sides[1].Shafts));
+            return Named(InTheWhitewood, layouts.Sides[0].Shafts).Concat(Named(InTheMeadow, meadow)).Concat(Named(InTheDunes, layouts.Sides[1].Shafts));
         }
 
         internal void TurnRound()

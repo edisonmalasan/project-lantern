@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using Lantern.Rules;
 
-/// <summary>Makes Worlds for tools/world.py: "draw TEXT" writes one as letters, "check FROM TO" tries many seeds.</summary>
+/// <summary>Makes Worlds for tools/world.py: "draw TEXT" writes one as letters, "draw TEXT east" and "draw TEXT west" a Small one by the side of its Belfry, "check FROM TO" tries many seeds.</summary>
 internal static class Program
 {
     private static int Main(string[] args)
@@ -14,7 +14,13 @@ internal static class Program
         if (args[0] == "draw")
         {
             ulong seed = Seed.FromText(args[1]).Value;
-            MadeWorld made = WorldMaker.Make(seed, WorldRecipe.First);
+            WorldRecipe recipe = WorldRecipe.First;
+            if (args.Length > 2)
+            {
+                recipe = WorldRecipe.Small;
+                recipe.MirrorSmall = args[2] == "west";
+            }
+            MadeWorld made = WorldMaker.Make(seed, recipe);
             foreach (string failure in made.Failures)
                 Console.Error.WriteLine(failure);
             if (made.World == null)

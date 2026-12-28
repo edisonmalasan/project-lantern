@@ -42,6 +42,8 @@ namespace Lantern.Tests.Rules
             return wood.X < small.Start.X != small.Mirrored;
         }
 
+        private static bool IsWhole(World world, Spot spot) => MeadowBurrowsTests.IsWhole(world, spot);
+
         private MadeWorld[] worlds;
 
         [OneTimeSetUp]
@@ -198,13 +200,13 @@ namespace Lantern.Tests.Rules
                     int west = Math.Min(from, down), east = Math.Max(from, down) + 3;
                     for (int x = west; x <= east; x++)
                     {
-                        Assert.IsTrue(world[new Spot(x, 402)].CarriesFeet, $"{which}: the landing at {x}");
+                        Assert.AreNotEqual(BlockKind.None, world[new Spot(x, 402)].Kind, $"{which}: the landing at {x}");
                         for (int y = 403; y <= 405; y++)
-                            Assert.IsFalse(world[new Spot(x, y)].IsSolid, $"{which}: {x}, {y}");
+                            Assert.IsFalse(IsWhole(world, new Spot(x, y)), $"{which}: {x}, {y}");
                     }
                     // Below the drift only its foot goes on.
                     for (int x = west; x <= east; x++)
-                        Assert.AreEqual(x < down || x > down + 3, world[new Spot(x, 401)].IsSolid, $"{which}: under the drift at {x}");
+                        Assert.AreEqual(x < down || x > down + 3, IsWhole(world, new Spot(x, 401)), $"{which}: under the drift at {x}");
                 }
                 // The near one, as in every World.
                 Assert.AreEqual(1, open, of);
@@ -278,7 +280,7 @@ namespace Lantern.Tests.Rules
                     if (ways.Contains(x))
                         continue;
                     string of = $"{Name(made)}: column {x}, ground at {made.Plan.Surface[x]}";
-                    int[] air = Enumerable.Range(407, made.Plan.Surface[x] - 406).Where(y => !made.World[new Spot(x, y)].IsSolid).ToArray();
+                    int[] air = Enumerable.Range(407, made.Plan.Surface[x] - 406).Where(y => !IsWhole(made.World, new Spot(x, y))).ToArray();
                     if (air.Length == 0)
                         continue;
                     cut++;
@@ -327,7 +329,7 @@ namespace Lantern.Tests.Rules
             HashSet<int> ways = WaysIn(made);
             // The Block right over a burrow. Its other neighbours stay, so that nothing but the roof is wrong there.
             int roofless = Enumerable.Range(700, 380).First(x => !ways.Contains(x) && plan.Surface[x] == Flat
-                && !made.World[new Spot(x, 413)].IsSolid && !plan.Finds.Any(find => find.Spot.X == x));
+                && !IsWhole(made.World, new Spot(x, 413)) && !plan.Finds.Any(find => find.Spot.X == x));
             MeadowPart house = PartOf(plan, MeadowKind.CrookedHouse), stall = PartOf(plan, MeadowKind.StallPlot);
             int lamp = plan.Finds.FindIndex(find => find.Kind == FindKind.Lamp);
             Find lit = plan.Finds[lamp];

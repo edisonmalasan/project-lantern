@@ -2,6 +2,7 @@
 
   python tools/world.py SEED                one World as a picture, in world-SEED.png in the folder you are in
   python tools/world.py SEED --text         the same as letters, on the screen
+  python tools/world.py SEED --east         a Small World with its Belfry in the east, in world-SEED-east.png. Or --west
   python tools/world.py --check 1 100       makes the World of each of these seeds, and says how many failed a check
 
   python tools/world.py --small 1 100       measure walking and digging in Small Worlds on both sides
@@ -34,6 +35,8 @@ COLOURS = {
     "d": (120, 84, 56), "C": (255, 170, 190),
     "n": (240, 246, 252), "z": (120, 140, 170), "I": (150, 200, 240), "a": (236, 204, 130), "u": (200, 140, 84),
     "A": (216, 180, 110), "U": (178, 116, 66), "j": (200, 236, 250),
+    "_": (190, 120, 90), "l": (150, 150, 130), "Y": (220, 190, 150), "Q": (170, 230, 255), "X": (40, 100, 80),
+    "V": (90, 160, 60), "K": (70, 150, 90), "e": (170, 240, 220), "y": (200, 220, 170),
 }
 
 
@@ -94,22 +97,22 @@ def with_sky(text):
     rows = [list(line) for line in text.split()]
     for x in range(len(rows[0])):
         for row in rows:
-            if row[x] not in ".TSLHgo":
+            if row[x] not in ".TSLHgolY_XVKey":
                 break
             if row[x] == ".":
                 row[x] = " "
     return rows
 
 
-def write_png(path, rows):
-    lines = b"".join((b"\0" + b"".join(bytes(COLOURS[letter]) * SCALE for letter in row)) * SCALE for row in rows)
+def write_png(path, rows, scale=SCALE):
+    lines = b"".join((b"\0" + b"".join(bytes(COLOURS[letter]) * scale for letter in row)) * scale for row in rows)
 
     def part(name, data):
         return struct.pack(">I", len(data)) + name + data + struct.pack(">I", zlib.crc32(name + data))
 
     with open(path, "wb") as file:
         file.write(b"\x89PNG\r\n\x1a\n"
-                   + part(b"IHDR", struct.pack(">IIBBBBB", len(rows[0]) * SCALE, len(rows) * SCALE, 8, 2, 0, 0, 0))
+                   + part(b"IHDR", struct.pack(">IIBBBBB", len(rows[0]) * scale, len(rows) * scale, 8, 2, 0, 0, 0))
                    + part(b"IDAT", zlib.compress(lines, 9)) + part(b"IEND", b""))
 
 
@@ -118,19 +121,21 @@ def main():
         made = make(sys.argv[1][2:], *sys.argv[2:])
         print(made.stdout + made.stderr, end="")
         sys.exit(made.returncode)
-    if len(sys.argv) not in (2, 3) or sys.argv[1].startswith("-") or sys.argv[2:] not in ([], ["--text"]):
+    if len(sys.argv) not in (2, 3) or sys.argv[1].startswith("-") or sys.argv[2:] not in ([], ["--text"], ["--east"], ["--west"]):
         sys.exit(__doc__)
     if not sys.argv[1].strip(" "):
         sys.exit("That is no seed: type a number or any text.")
-    made = make("draw", sys.argv[1])
+    side = [argument[2:] for argument in sys.argv[2:] if argument != "--text"]
+    made = make("draw", sys.argv[1], *side)
     print(made.stderr, end="", file=sys.stderr)
     if made.returncode:
         sys.exit(made.stdout + "No World.")
-    if sys.argv[2:]:
+    if sys.argv[2:] == ["--text"]:
         print(made.stdout, end="")
         return
-    path = os.path.abspath(f"world-{re.sub('[^A-Za-z0-9]+', '-', sys.argv[1])}.png")
-    write_png(path, with_sky(made.stdout))
+    path = os.path.abspath(f"world-{re.sub('[^A-Za-z0-9]+', '-', sys.argv[1])}{''.join('-' + one for one in side)}.png")
+    # A Small World is six times as large as the first one.
+    write_png(path, with_sky(made.stdout), SCALE // 2 if side else SCALE)
     print(path)
 
 

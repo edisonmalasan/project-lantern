@@ -65,11 +65,17 @@ namespace Lantern.Rules
         private List<Area> BurrowRuns()
         {
             int down = recipe.BurrowRows.Least - 1, top = recipe.BurrowRows.Most + recipe.DenHeight;
-            bool IsFree(int x) => !plan.Reserved.Exists(area => area.HasColumn(x) && area.Y <= top && area.Top >= down);
+            var kept = new List<Area>(plan.Reserved);
+            // A nook in a cellar and the way to it keep one column to themselves. A burrow may cross a way down.
+            if (plan.Small != null)
+                foreach (SmallPlace place in plan.Small.Places)
+                    if (place.Kind != SmallKind.Road)
+                        kept.Add(place.Bounds.Around(1, 0));
+            bool IsFree(int x) => !kept.Exists(area => area.HasColumn(x) && area.Y <= top && area.Top >= down);
             var runs = new List<Area>();
             // Not in the outermost columns.
-            int last = Meadow.Columns.Most - 1;
-            for (int x = Meadow.Columns.Least + 1; x <= last; x++)
+            int last = MeadowColumns.Most - 1;
+            for (int x = MeadowColumns.Least + 1; x <= last; x++)
             {
                 if (!IsFree(x))
                     continue;
@@ -109,8 +115,8 @@ namespace Lantern.Rules
             var dens = new List<Area>();
             for (int left = Pick(chance, recipe.Dens); left > 0; left--)
             {
-                int from = dens.Count < runs.Count ? runs[dens.Count].X : Meadow.Columns.Least;
-                int to = dens.Count < runs.Count ? runs[dens.Count].Right : Meadow.Columns.Most;
+                int from = dens.Count < runs.Count ? runs[dens.Count].X : MeadowColumns.Least;
+                int to = dens.Count < runs.Count ? runs[dens.Count].Right : MeadowColumns.Most;
                 int x = PickColumn(chance, from, to, column => MayHaveADen(column, runs, dens)) ?? throw new NoRoom("a den");
                 dens.Add(new Area(x, recipe.BurrowRows.Least, recipe.DenWidth, recipe.DenHeight));
             }
