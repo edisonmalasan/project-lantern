@@ -12,7 +12,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Writer Designer and Artist. That is six, the most at one time.
+Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Writer Designer and Art Director. That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
@@ -21,11 +21,11 @@ Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Wri
 | **Level Designer** | Working | `#91`, the finds of the lands: lamps, Hard Head, recipes (`feat/land-finds`). The painter's tools (`feat/paint-tools` `f872cb6b`) and the door in Peg's room (`feat/peg-door` `6e1b3dac`) passed their reviews and wait for their counts | Producer review & count |
 | **Game Designer** | Free | Second look at The Boot's mend: four things still to mend | A third look, at those four |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Free | All seven mends PASS, merged | The lost things, once drawn |
+| **Art Director** | Working | Looks at the lost things of the Night (`art/lost-things` `22205359`, #98) | The Lost Postman, once drawn |
 | **Writer Designer** | Working | Two mends and a missing test for the Lost Postman's Night (`feat/postman-night`, [brief](briefs.md)) | Lead Programmer |
 | **Lead Programmer** | Free | The joined weapons (`11d5bed5`) PASS | A second look at the Lost Postman's mends; `feat/unity-world` up to date after the merges |
 | **Item Programmer** | Working | `#74`: Ten Drops on a thread and its Big Spark, the Springy and Round heads (`feat/uncle-weapons-2`). Both mends on `merge/weapons` (`11d5bed5`) are done | Mends from the second look |
-| **Artist and Animator** | Working | The creatures of the Night of Lost Things (`art/lost-things`, #98) | The Lost Postman, then Peg, from [the same plan](../design-system/painted-step-2-npcs.md) |
+| **Artist and Animator** | Free | The five lost things, their stitch marks and the two cross twins are drawn | What that look asks, then the Lost Postman and Peg |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
