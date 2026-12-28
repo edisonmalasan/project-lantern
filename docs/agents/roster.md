@@ -5,6 +5,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 ## Standing rules
 
 1. **At most six roles active at once** (Producer and GitHub waits counted); nobody new starts below **1 GB free memory** (`head -2 /proc/meminfo`). Memory is tight today (~1.1 GB free): avoid roles that spawn a second helper unless slots and memory allow.
+   **Finished work is reported to the Producer only.** The Producer starts the reviewers and tells the Assistant Producer. A message to a resting role starts it, so three requests at once broke the limit on 2026-12-28 (8 roles, 0.74 GB free). Answering a role that is already at work is fine.
 2. **Unity half assembled (decision 77):** `feat/unity-world` (`1127a53a`) joins U1–U10, U4b, U2 fix `e0354af0`, S1–S5, `feat/shell-fixes` (`a80b831a`), `feat/world-cues` (`55fa9a94`) and `next-playtest` through `19b8a2c1`. Keep the shell off `next-playtest` until Unity compiles it.
 3. **No Unity, no `dotnet` on this PC** (tests on GitHub with `-f only`); **never `git fetch --depth`**; **no subagents**; docs/pictures carry `[skip ci]`.
 4. **Accounts (2026-12-28, 09:02, read from `t3_thread_list`):** Producer & Writer share `claudeAgent_2`; `claudeAgent` (Sound Composer) out until `2026-12-30, 03:00`; `antigravity_4` (QA Tester, Marketing) switched off for this project (user decides, `goal.md` rule 7); `codex`, `codex_2`, `codex_3` all answer; `antigravity` until `2027-01-02`; `antigravity_2` until `2026-12-31, 03:00`.
