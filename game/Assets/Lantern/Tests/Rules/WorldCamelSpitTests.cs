@@ -78,5 +78,104 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(60000, Mobs[first].Health);
             Assert.IsFalse(Mobs[first].Lasting.IsSlowed(now));
         }
+
+        [Test]
+        public void CamelSpitIsASparkAndTheIdlePictureChoosesOncePerUse()
+        {
+            Weapon spit = Weapon.Find(ItemKind.CamelSpit);
+            Assert.AreEqual(WeaponClass.Spark, spit.Class);
+            Assert.AreEqual((0.04, 0.36), (spit.Start, spit.Rest));
+            Pc reed = Spitter(9);
+            var shot = new Shot(Swing(reed, ItemKind.CamelSpit));
+            Assert.AreEqual((15f, 0f, 10f), (shot.Path.SpeedX, shot.Path.SpeedY, shot.Path.Falls));
+            Assert.AreEqual(0.2f, shot.Power.Round);
+            Assert.AreEqual(0.6, shot.Power.Life, 0.00001);
+            var idle = new CamelSpit(0);
+            SeenPlayer Friend(int id, float x, bool fallen = false) =>
+                new SeenPlayer(id, new Body(x, reed.Body.Y, 1, 1), 1, 9, false, true, fallen);
+            var all = new[] { Friend(9, 160), Friend(3, 160.1f, true), Friend(2, 165), Friend(4, 159) };
+            Assert.IsNull(idle.IdleAt(19.99, 9, reed.Body, all));
+            Assert.AreEqual(4, idle.IdleAt(20, 9, reed.Body, all).Value.Id);
+            Assert.IsNull(idle.IdleAt(42, 9, reed.Body, all));
+            idle.Used(43);
+            Assert.IsNull(idle.IdleAt(62.99, 9, reed.Body, all));
+            Assert.IsNotNull(idle.IdleAt(63, 9, reed.Body, all));
+        }
+
+        [Test]
+        public void CamelSpitSlowsTravelWithoutRetimingHopsOrPushes([Values] bool held)
+        {
+            int id = Mobs.Add(new MobState(MobKind.FrostGulp, 164.5f, Ground + 0.5f, true));
+            host.Slow(id, 2);
+            MobState it = Mobs[id];
+            var hops = new Hopping(it.Line, new Spot(164, Ground));
+            var to = new Spot(166, Ground);
+            double seconds = new Hop(truth, it.Line, hops.At, to).Seconds;
+            Assert.IsTrue(hops.Start(truth, to, it, now, held));
+            Assert.AreEqual(seconds, hops.Now.Seconds, 0.00001);
+            Body landing = hops.Now.At(seconds);
+            Assert.AreEqual(164.5 + (held ? 2.0 : 4.0) / 3, landing.X, 0.001);
+            MobState shown = it.Doing(MobAct.Hops, now, landing.X, landing.Y);
+            Assert.AreEqual(landing.X, Hop.Of(truth, shown).At(seconds).X, 0.001);
+            Assert.AreEqual(HopStep.Landed, hops.Passes(truth, seconds, held));
+            Assert.AreEqual(landing.X, hops.Body.X);
+            int start = hops.At.X;
+            hops.Push(truth, true, 3);
+            Assert.AreEqual(start + 3, hops.At.X);
+            var attack = MobAttack.Of(it.Line);
+            Assert.IsTrue(attack.Start());
+            Assert.IsTrue(attack.Passes(Mob.Of(it.Kind).Warning));
+        }
+
+        [Test]
+        public void CamelSpitHurtsABossButLeavesNoEffects()
+        {
+            Pc reed = Spitter(9);
+            HushFights();
+            host.SeeBoss(Hush.Number, new Body(164, Ground + 1.6f, 2.4f, 3.2f), null);
+            int hurt = 0;
+            host.BossStruck = (target, player, damage) => { hurt += damage; return damage; };
+            HitTarget boss = HitTarget.Boss(Hush.Number);
+            for (int i = 0; i < 3; i++)
+            {
+                SpitAt(reed, boss);
+                Fight(0.21);
+            }
+            Assert.AreEqual(33, hurt);
+            Assert.AreEqual(0, host.Weapons.Marks.CountOf(boss, 9, ItemKind.CamelSpit));
+        }
+
+        [TestCase(MobKind.Trundler)]
+        [TestCase(MobKind.MothLamp)]
+        [TestCase(MobKind.SummerBeetle)]
+        public void CamelSpitScalesOnlyVoluntarySpeedForEachWayOfMoving(MobKind kind)
+        {
+            int mob = Mobs.Add(new MobState(kind, 164, Ground + 1, true));
+            float speed = Mob.Of(kind).Speed;
+            host.Slow(mob, 2);
+            host.Slow(mob, 1);
+            MobState it = Mobs[mob];
+            Assert.AreEqual(speed * 2 / 3, it.TravelSpeed(1.99), 0.00001);
+            Assert.AreEqual(speed / 3, it.TravelSpeed(1.99, true), 0.00001);
+            Assert.AreEqual(speed / 2, it.TravelSpeed(2, true));
+            Assert.AreEqual(speed, it.TravelSpeed(2));
+        }
+
+        [Test]
+        public void CamelSpitStopsAtCoverAndSweepsTheArcBetweenPictures()
+        {
+            Pc reed = Spitter(9);
+            Blow blow = Swing(reed, ItemKind.CamelSpit);
+            var tiny = new Body(161.35f, Ground + 1.16f, 0.01f, 0.01f);
+            var contacts = new[] { (HitTarget.Mob(4), tiny), (HitTarget.Mob(2), tiny) };
+            WeaponHit hit = CamelSpit.First(truth, objects, blow, contacts, now + 0.6).Value;
+            Assert.AreEqual(2, hit.Target.Number);
+            Assert.AreEqual(1.145 / 15, hit.Time - now, 0.0001);
+            Wall(161);
+            Assert.IsNull(CamelSpit.First(truth, objects, blow, contacts, now + 0.6));
+            var shot = new Shot(blow);
+            shot.FlyTo(truth, 0.6);
+            Assert.AreEqual(160.8f, shot.X, 0.001);
+        }
     }
 }

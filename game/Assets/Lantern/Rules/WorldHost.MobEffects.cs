@@ -15,7 +15,7 @@ namespace Lantern.Rules
         }
 
         private bool HeldOnThread(int mob) =>
-            guests.Values.Any(guest => guest.Thread.To == ThreadTo.Mob && guest.Thread.Id == mob);
+            guests.Values.Any(guest => guest.Thread.Id == mob && guest.Thread.To is ThreadTo.Mob or ThreadTo.CamelHead);
 
         /// <summary>Voluntary walk, climb or flight. The mover still chooses the route.</summary>
         public float TravelSpeed(int mob) => MobsThere[mob].TravelSpeed(clock, HeldOnThread(mob));
