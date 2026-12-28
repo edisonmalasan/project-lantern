@@ -15,7 +15,7 @@ namespace Lantern.Tests.Rules
             House(220);
             House(190, toTheRight: false);
             host.Tick(now + 20);
-            Assert.AreEqual(ResidentAct.Housed, Crumb.Value.Act);
+            Assert.AreEqual(ResidentAct.Housed, host.Crumb.Value.Act);
             Assert.AreEqual(ResidentAct.Housed, Peg.Act);
             Assert.AreEqual(OnGround(190), harbour.Quests.Mark);
         }
@@ -204,16 +204,13 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(ResidentAct.Housed, Peg.Act);
             Assert.AreEqual(OnGround(190), harbour.Quests.Mark);
             Assert.AreEqual(OnGround(190), mover.Guest.Quests.Mark);
-            PutPlayerAt(mover, 218.5f);
-            HostsBag(mover).Put(10, new Stack(ItemKind.Door, 1));
-            HostsBag(mover).Put(11, new Stack(ItemKind.Door, 1));
-            TellBag(mover);
-            Assert.AreEqual(Refusal.None, Asked(mover, mover.Guest.TakeObject(OnGround(220), mover.Body)));
-            Assert.AreEqual(Refusal.None, Asked(mover, mover.Guest.PutObject(12, OnGround(220), mover.Body, Nobody)));
+            Pc a3 = Joined(2, 218.5f, Customer(0, new Stack(ItemKind.Door, 1), new Stack(ItemKind.Door, 1)));
+            Assert.AreEqual(Refusal.None, Asked(a3, a3.Guest.TakeObject(OnGround(220), a3.Body)));
+            Assert.AreEqual(Refusal.None, Asked(a3, a3.Guest.PutObject(10, OnGround(220), a3.Body, Nobody)));
             Assert.IsFalse(harbour.Quests.DoorDone);
-            PutPlayerAt(mover, 188.5f);
-            Assert.AreEqual(Refusal.None, Asked(mover, mover.Guest.TakeObject(OnGround(190), mover.Body)));
-            Assert.AreEqual(Refusal.None, Asked(mover, mover.Guest.PutObject(10, OnGround(190), mover.Body, Nobody)));
+            PutPlayerAt(a3, 188.5f);
+            Assert.AreEqual(Refusal.None, Asked(a3, a3.Guest.TakeObject(OnGround(190), a3.Body)));
+            Assert.AreEqual(Refusal.None, Asked(a3, a3.Guest.PutObject(11, OnGround(190), a3.Body, Nobody)));
             Assert.IsTrue(harbour.Quests.DoorDone);
             Assert.IsNull(harbour.Quests.Mark);
         }
@@ -521,7 +518,7 @@ namespace Lantern.Tests.Rules
                     }
                     else if (roll < 6)
                     {
-                        PutPlayerAt(pc, Crumb.Value.Feet.X + 0.5f);
+                        PutPlayerAt(pc, host.Crumb.Value.Feet.X + 0.5f);
                         pc.Guest.OpenShop(BakerKind, pc.Body);
                     }
                     else if (roll == 6)
@@ -551,7 +548,7 @@ namespace Lantern.Tests.Rules
                     }
                     else if (roll < 14)
                     {
-                        PutPlayerAt(pc, Crumb.Value.Feet.X + 0.5f);
+                        PutPlayerAt(pc, host.Crumb.Value.Feet.X + 0.5f);
                         pc.Guest.AskQuest(QuestWish.TakeBun, pc.Body);
                     }
                     else if (roll < 16)
