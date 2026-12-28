@@ -10,7 +10,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 3. **No Unity, no `dotnet` on this PC** (tests on GitHub with `-f only`); **never `git fetch --depth`**; **no subagents**; docs/pictures carry `[skip ci]`.
 4. **Merged since 14:18 (`9103a643`):** `#94` Crumb's live stall (`5adb0730`, closed), `#81` cactus pricks (`42ccffca`, `HurtOf 7`, closed), `#91` Conker (`9103a643`, `Messages 59`), `3H.1` accessory-places spec (`546f9c0f`), `2I` review (`e0d9c812`, `#100` opened), `screens-two-night` (`6ba2daea`), `art-bag2-and-npcs` (`2516d6b5`), Night pacing & five cures (`ec3ac943`, `fb427527`), Hammer shape words (`6161da50`) & Peg words (`22977346`).
 
-## All roles — one line each (2026-12-28, 22:15, Asia/Manila)
+## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
 Working now: Producer, Writer Designer, Level Designer and three helpers of the Producer (going home; Long Sting; Wick's tones). The others are paused.
 
