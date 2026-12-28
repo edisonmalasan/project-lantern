@@ -165,7 +165,8 @@ namespace Lantern.Rules
         NightState = 151,
         NightNotice = 152,
         Conker = 153,
-        ThighBone = 154
+        ThighBone = 154,
+        LooseFall = 158
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -197,7 +198,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 68;
+        public const ushort Version = 69;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -506,6 +507,33 @@ namespace Lantern.Rules
             if (!(right > left && right - left <= Slide.Far + CellCast.Hair))
                 throw new InvalidDataException("No strip of ice is so long.");
             return new IceStrip(row, left, right, ReadTime(reader), reader.ReadByte());
+        }
+
+        public static void Write(BinaryWriter writer, LooseFall fall)
+        {
+            Write(writer, fall.From);
+            writer.Write((ushort)fall.Landing);
+            writer.Write(fall.Since);
+            writer.Write((byte)fall.Blocks.Count);
+            foreach (Block block in fall.Blocks)
+                Write(writer, block);
+        }
+
+        public static LooseFall ReadLooseFall(BinaryReader reader)
+        {
+            Spot from = ReadSpot(reader);
+            int landing = reader.ReadUInt16();
+            double since = ReadTime(reader);
+            var blocks = new Block[ReadUpTo(reader, LooseGround.Largest)];
+            for (int i = 0; i < blocks.Length; i++)
+            {
+                Block block = blocks[i] = ReadBlock(reader);
+                if (!BlockType.Of(block.Kind).Falls || block.IsOff || block.Wall != WallKind.None)
+                    throw new InvalidDataException("That does not fall.");
+            }
+            if (blocks.Length == 0 || landing > from.Y)
+                throw new InvalidDataException("Nothing falls like that.");
+            return new LooseFall(from, landing, blocks, since);
         }
 
         public static void Write(BinaryWriter writer, MobState mob)
