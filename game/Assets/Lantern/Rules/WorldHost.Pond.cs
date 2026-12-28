@@ -49,7 +49,7 @@ namespace Lantern.Rules
             jump.Height = height;
             MobState it = MobsThere[mob];
             MobsThere.Set(mob, it.At(jump.Body.X, jump.Body.Y, it.FacesRight));
-            if (down && stopped)
+            if (down && (stopped || mover.StandsOn(jump.Body, Body.Touch, false)))
             {
                 sprung.Remove(mob);
                 MobLetGo?.Invoke(mob);
@@ -131,7 +131,7 @@ namespace Lantern.Rules
                         && MobsThere.Has(target.Number) && !Stopped(target, next))
                         HeadHits(head, target, enemy);
             } while (Math.Abs(to - head.Body.X) > 0.0001f);
-            return far < HeadFar;
+            return clock < head.Begins + HeadFar / HeadSpeed;
         }
 
         private void HeadHits(RollingHead head, HitTarget target, int enemy)

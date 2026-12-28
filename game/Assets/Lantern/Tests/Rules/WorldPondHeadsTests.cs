@@ -26,9 +26,11 @@ namespace Lantern.Tests.Rules
             double start = now;
             Assert.AreEqual(59964, Mobs[mob].Health);
             host.Tick(now = start + Helper.TimeToApex);
+            Assert.IsTrue(host.IsSprung(mob));
             Assert.AreEqual(162f, Mobs[mob].X);
             Assert.AreEqual(Ground + 5.6f, Mobs[mob].Y, 0.002f);
-            host.Tick(now = start + 1);
+            host.Tick(now = start + 2 * Helper.TimeToApex);
+            Assert.IsFalse(host.IsSprung(mob));
             Assert.AreEqual(Ground + 0.6f, Mobs[mob].Y, 0.002f);
             Assert.AreEqual(59964, Mobs[mob].Health);
             host.Tick(now = start + 2.99);
@@ -54,7 +56,7 @@ namespace Lantern.Tests.Rules
             host.Tick(now += Helper.TimeToApex);
             Assert.AreEqual(Ground + 2.4f, Mobs[small].Y, 0.002f);
             Assert.AreEqual(Ground + 1, Mobs[ram].Y);
-            Assert.AreEqual(59964, Mobs[ram].Health);
+            Assert.AreEqual(60000 - 54, Mobs[ram].Health, "36 to its weak back");
             Fight(1);
             Assert.AreEqual(Ground + 0.6f, Mobs[small].Y, 0.002f);
         }
@@ -86,6 +88,30 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void PondHeadsRoundCrossesASlowLineAndTheSwingCannotHitTwice()
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.PondOnAStick));
+            var spot = OnGround(159);
+            objects.Put(new WorldObject(ObjectKind.Tree, spot));
+            Takes(reed, SwingPond(reed, 1, -1), spot);
+            Fight(1.1);
+            int near = Dummy(162), far = Dummy(166);
+            Blow swing = SwingPond(reed, RoundHead);
+            Fight(0.24);
+            Pc wick = Connect(2);
+            wick.Guest.Join();
+            reed.ToHost.StandStillUntil(now + 0.32);
+            Hit(reed, swing, HitTarget.Mob(near));
+            Fight(0.35);
+            Assert.AreEqual(swing.Use, wick.Guest.PondHeads[1].Use);
+            Assert.IsTrue(wick.Guest.PondHeads[1].Right);
+            Fight(1);
+            Assert.IsEmpty(wick.Guest.PondHeads);
+            Assert.AreEqual(59964, Mobs[near].Health);
+            Assert.AreEqual(59964, Mobs[far].Health);
+        }
+
+        [Test]
         public void PondHeadsRoundHasOneClockAndAJoiningGuestSeesWhereItIs()
         {
             Pc reed = WithHead(PondHead.Round);
@@ -112,6 +138,7 @@ namespace Lantern.Tests.Rules
         [TestCase("down")]
         [TestCase("air")]
         [TestCase("wall")]
+        [TestCase("pit")]
         [TestCase("rubble")]
         [TestCase("stop")]
         public void PondHeadsRoundCannotGetThrough(string why)
@@ -119,6 +146,9 @@ namespace Lantern.Tests.Rules
             Pc reed = WithHead(PondHead.Round);
             if (why == "air")
                 Move(reed, 160.5f, Ground + 2);
+            if (why == "pit")
+                for (int x = 162; x <= 164; x++)
+                    Hole(2, x);
             if (why == "wall")
                 Set(163, Ground, BlockKind.Stone);
             int mob = Dummy(165);
@@ -135,7 +165,7 @@ namespace Lantern.Tests.Rules
                 Drops(column, Ground + 4, 2);
                 host.LooseGroundLandsNow();
             }
-            else if (why != "wall")
+            else if (why != "wall" && why != "pit")
                 Assert.IsEmpty(reed.Guest.PondHeads);
             Fight(1);
             Assert.AreEqual(60000, Mobs[mob].Health);

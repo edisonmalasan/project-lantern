@@ -149,3 +149,11 @@ For the merge, Messages stays at 76 here. DropHand (206) says whether Ten Drops 
 ### The Big Spark of Ten Drops
 
 Use the same press, Heal and Light rules as the other Big Sparks. The extra lights go with the cast when it leaves the hand. A dry puff keeps them. Each drop follows its own aim as in the plain throw, including the six-hit limit per target. The cast gives no Light.
+
+### Pond on a Stick
+
+Springy sends a small, movable Mob straight up. The top is five Blocks above its start after the same rise time as a Helper jump. A roof limits the rise. The ground catches it on its way down without damage. It shares the push clock of Stay There and the stop clock of all players, with the three seconds counted from the impulse. A warning or attack already under way keeps its place. The Host moves the Mob while IsSprung is true. Landing rubble that lifts it takes over.
+
+Round rolls from the player's feet at the end of the swing's 0.16 s hit. Its middle travels six Blocks horizontally in 0.75 s. It follows steps down by one Block and comes back at a wall, a rise or a deeper drop. Each step checks the current floor. The roll hits Mobs only and shares the swing's hit list and one Light, whichever report comes first. Only the swing decides whether the next head may take a shape.
+
+PondRoll (160) tells the owner and friends the player, whether the head is out and, when it is, the use, body, direction and Host time. A player joining mid-roll gets the current position. No save change.

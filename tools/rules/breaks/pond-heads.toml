@@ -1,0 +1,97 @@
+# Great-Uncle Gulp (#74).
+
+[[break]]
+name = "the spring lifts only four"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "SpringHeight = 5"
+new = "SpringHeight = 4"
+
+[[break]]
+name = "a spring ignores the stop clock"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "!MobStops.MayStop(mob, clock) || "
+new = ""
+
+[[break]]
+name = "a spring leaves the next stop free"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "MobStops.Stops(mob, clock);"
+new = ""
+
+[[break]]
+name = "the jelly may push right after a spring"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = "jelly.PushedAt = now;\n            return true;"
+new = "return true;"
+
+[[break]]
+name = "a spring ignores a recent jelly push"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = "if (now < jelly.PushedAt + PushEvery)"
+new = "if (now < jelly.PushedAt)"
+
+[[break]]
+name = "the spring throws the ram too"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = "!CanBeMoved(world, it) || it.Act is MobAct.Warns"
+new = "it.Act is MobAct.Warns"
+
+[[break]]
+name = "the head rolls seven blocks"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "HeadFar = 6"
+new = "HeadFar = 7"
+
+[[break]]
+name = "the head travels too slowly"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "HeadSpeed = 8"
+new = "HeadSpeed = 7"
+
+[[break]]
+name = "the head rolls down a vertical swing"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = " || blow.DirY != 0 || blow.DirX == 0"
+new = ""
+
+[[break]]
+name = "the roll ignores the downward step"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "mover.UpOrDown(next, -1, false, out _)"
+new = "mover.UpOrDown(next, 0, false, out _)"
+
+[[break]]
+name = "the roll hits what the swing has hit"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = " || made.Struck.Contains((0, enemy))"
+new = ""
+
+[[break]]
+name = "the swing hits after the roll"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "if (made.Rolled?.Contains(enemy) == true)"
+new = "if (made.Rolled?.Count < 0)"
+
+[[break]]
+name = "the roll hits again on every step"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "if (!made.Rolled.Add(enemy))"
+new = "if (!made.Rolled.Add(enemy) && enemy < 0)"
+
+[[break]]
+name = "a roll misses its Light"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "Doors.Raised(enemy, damage, now), first ? 1 : 0"
+new = "Doors.Raised(enemy, damage, now), first ? 0 : 0"
+
+[[break]]
+name = "the joining player sees no roll"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "            TellAllHeads(guest);"
+new = ""
+
+[[break]]
+name = "a break leaves the head rolling"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (heads.TryGetValue(asked.Player, out RollingHead head) && head.Blow.Use == use)"
+new = "if (heads.TryGetValue(asked.Player, out RollingHead head) && head.Blow.Use != use)"
