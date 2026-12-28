@@ -457,6 +457,7 @@ namespace Lantern.Rules
             TendTaken();
             TendJars(passed);
             StepHelpers(passed);
+            StepQuests();
             StepUncles();
             StepBells(passed);
             StepMoths();
