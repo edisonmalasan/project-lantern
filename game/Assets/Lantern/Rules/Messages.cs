@@ -78,6 +78,7 @@ namespace Lantern.Rules
         SwingHand = 201,
         BuyStall = 202,
         CastConker = 203,
+        HideWear = 204,
 
         // From the Host.
         Welcome = 64,
@@ -197,7 +198,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 69;
+        public const ushort Version = 70;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {

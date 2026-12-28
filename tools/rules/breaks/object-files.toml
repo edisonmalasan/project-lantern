@@ -258,7 +258,7 @@ new = 'saved -= waiting.Length;'
 [[break]]
 name = "files say version 3"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = NightVersion;'
+old = 'Version = 20;'
 new = 'Version = 3;'
 
 [[break]]
@@ -465,8 +465,8 @@ new = ''
 [[break]]
 name = "one that is not there is put on"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = '=> Holds(place, seen) && where.Fits'
-new = '=> where.Fits'
+old = 'Holds(place, seen) && IsOpen(where)'
+new = 'IsOpen(where)'
 
 [[break]]
 name = "they change into the same"

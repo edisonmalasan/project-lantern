@@ -146,7 +146,7 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(world.Residents.All.ContainsKey(ResidentKind.Peg));
             Assert.IsNull(world.Quests.Mark);
             saves.Save(world, Evening);
-            Assert.AreEqual(19, disk.Files[name][5]);
+            Assert.AreEqual(20, disk.Files[name][5]);
             Assert.AreEqual(1, saves.OpenWorld(id).It.Residents.All.Count);
         }
 
@@ -158,7 +158,7 @@ namespace Lantern.Tests.Rules
             int organ = before.Traps.AddOrgan(new Spot(2, 1), true, thread);
             var disk = new PretendDisk();
             new Saves(disk).Save(before, Evening);
-            Assert.AreEqual(19, disk.Files[Id.ToString("N") + ".world"][5]);
+            Assert.AreEqual(20, disk.Files[Id.ToString("N") + ".world"][5]);
             SavedWorld after = new Saves(disk).OpenWorld(before.Id).It;
             CollectionAssert.AreEqual(new[] { thread, organ }, after.Traps.All.Select(one => one.Number));
             Assert.AreEqual(thread, after.Traps.Find(organ).TiedTo);
@@ -926,7 +926,7 @@ namespace Lantern.Tests.Rules
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb"
                 + " EmptyPlot UnlitLamp Signpost Peg Fir Palm Cactus FrostMint Saltwort; "
                 + "LandKind None Caverns LongMeadow SunkCity OpenSky Whitewood SingingDunes; "
-                + "WearKind None Cage Coat Boots Pick Axe Hammer; "
+                + "WearKind None Cage Coat Boots Pick Axe Hammer Accessory; "
                 + "MaskShape Wick Reed Tallow Glim; "
                 + "FlameShape Wick Reed Tallow Glim; "
                 + "FlameColour Gold Green CandleWhite Blue; "
@@ -1210,7 +1210,7 @@ namespace Lantern.Tests.Rules
             }
             saves.Save(character, Evening);
             byte[] file = disk.Files[Main];
-            Assert.AreEqual(19, file[5]);
+            Assert.AreEqual(20, file[5]);
             int first = file.Length - 4 - Part(character.Met.Pack()).Count() - Part(character.PackKnown()).Count() - 3 - 27;
             Assert.AreEqual(57, BitConverter.ToInt32(file, first - 4));
             CollectionAssert.AreEqual(Enumerable.Range(3, 27).Select(i => (byte)i), file.Skip(first).Take(27));
@@ -1245,7 +1245,7 @@ namespace Lantern.Tests.Rules
                 CollectionAssert.IsSubsetOf(new[] { ItemKind.Felt, ItemKind.BedSpring }, it.Known);
                 Assert.IsFalse(it.Known.Contains(ItemKind.Button));
                 saves.Save(it, Evening);
-                Assert.AreEqual(19, disk.Files[Main][5]);
+                Assert.AreEqual(20, disk.Files[Main][5]);
             }
         }
 
@@ -1399,7 +1399,7 @@ namespace Lantern.Tests.Rules
             else
                 saves.Save(world, Evening);
             byte[] file = disk.Files[name];
-            Assert.AreEqual(19, file[5]);
+            Assert.AreEqual(20, file[5]);
             int offset = NameAt + 1 + "Old Harbour".Length + 8 + 4;
             foreach (Chunk chunk in world.World.Chunks)
             {
@@ -1601,6 +1601,30 @@ namespace Lantern.Tests.Rules
             // Their own PC writes them, whichever World they are in.
             new Saves(guests).Save(own, Evening);
             Assert.AreEqual(5, new Saves(guests).OpenCharacter(Id).It.Bag[1].Count);
+        }
+
+        [Test]
+        public void AccessoryPlacesOpenACharacterFromVersion17AndMigrateOnlyOnce()
+        {
+            // Version 17 fixture with a v3 bag. Soles, Soft Landing, Parasol Hat and Second Knot.
+            const string old = "TE5UTgIRBQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCARXcmVuOwAAAAAAAAAwAAAAQgMECgABADcAAQAAABQAAQBNAAIAAAAZAAEAgwACAAAAHgABADgAAgAAAAB7ZcyTAAAAAAAAAAAAAAAAAAAAABMAAABIAQgAAABNAQAAU6HxbwBACHMWCAAAAEcBAADtJuiODgAAAFMBAAAAAAAAAAA5aqggOQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIAAABLAQQAAAA3ADgATQCDAFxZbfwzYFU4";
+            var disk = new PretendDisk(new Dictionary<string, byte[]> { [Main] = Convert.FromBase64String(old) });
+            var saves = new Saves(disk);
+            var who = saves.OpenCharacter(Id).It;
+            var bag = who.Bag;
+            CollectionAssert.AreEqual(new[] { ItemKind.SoftLanding, ItemKind.ParasolHat, ItemKind.FeltSoles },
+                bag.Gear.Select(p => p.Value.Kind));
+            Assert.AreEqual(ItemKind.SecondKnot, bag[30].Kind);
+            Assert.IsTrue(bag.IsWearing(ItemKind.SoftLanding));
+            Assert.AreEqual(10, ParasolHat.FallLimit(bag, 20, true, false, false));
+            var first = new WearPlace(WearKind.Accessory);
+            Assert.IsTrue(bag.TakeOff(first, ItemKind.SoftLanding));
+            bag.SetHidden(first, true);
+            saves.Save(who, Evening);
+            Bag again = new Saves(disk).OpenCharacter(Id).It.Bag;
+            Assert.IsNull(again.Worn(first));
+            Assert.IsTrue(again.IsHidden(first));
+            Assert.AreEqual(1, again.CountOf(ItemKind.SoftLanding));
         }
     }
 }

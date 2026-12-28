@@ -126,7 +126,7 @@ namespace Lantern.Rules
         {
             FindPlace place = Finds.PlaceAt(world, objects, chest);
             bool isFirstWorld = world.Width == WorldRecipe.First.Width && world.Height == WorldRecipe.First.Height;
-            bool Owns(ItemKind kind) => who.Has(kind) || who.Bag.Gear.Any(piece => piece.Value.Kind == kind) || finds.Holds(who.Id, kind)
+            bool Owns(ItemKind kind) => who.Has(kind) || finds.Holds(who.Id, kind)
                 || objects.All.Any(it => it.PlacedBy == who.Id && it.Chest.CountOf(kind) > 0);
             ItemKind holds = ordinary || plan == null ? ItemKind.None
                 : chest == plan.GrumpyBoxChest ? ItemKind.GrumpyBox
