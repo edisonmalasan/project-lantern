@@ -1011,9 +1011,10 @@ namespace Lantern.Tests.Rules
             AssertTheSameRollers(wick);
         }
 
-        [TestCase(2)]
-        [TestCase(3)]
-        public void TheBootBatsAFriendsStoneWithoutPayingOrMarkingForLongSting(int throwUse)
+        [TestCase(2, -1)]
+        [TestCase(2, 1)]
+        [TestCase(3, 1)]
+        public void TheBootBatsAFriendsStoneWithoutPayingOrMarkingForLongSting(int throwUse, int aim)
         {
             Pc wick = Kicker(true, 160.5f, ItemKind.LongSting);
             Pc reed = JoinedHere(2, 160.5f, Armed(ItemKind.NineSkips));
@@ -1033,7 +1034,7 @@ namespace Lantern.Tests.Rules
             StoneHits(first);
             Assert.AreEqual(1, answers.Single().Answer.Light);
             TickAt(1.26);
-            Blow sweep = Swing(wick, ItemKind.LongSting);
+            Blow sweep = Swing(wick, ItemKind.LongSting, dirX: aim);
             Assert.AreEqual(2, sweep.Use);
             TickAt(1.30);
             StoneHits(tip);
@@ -1042,6 +1043,67 @@ namespace Lantern.Tests.Rules
             Assert.Less(Mobs[tip].Health, 60000);
             Assert.IsEmpty(wick.Guest.LineMarks);
             Assert.AreEqual(0, answers.Last().Answer.Light);
+        }
+
+        [TestCase(7.99, false)]
+        [TestCase(8, true)]
+        public void TheBootLeavesTheThirdSpitsAimAndWaitAlone(double gap, bool again)
+        {
+            Pc reed = Spitter(1), wick = Kicker(true, 162.6f);
+            int mob = Dummy(164);
+            SpitOnTheClock(reed, mob, 1);
+            SpitOnTheClock(reed, mob, 2);
+            SpitOnTheClock(reed, mob, 3);
+            int health = Mobs[mob].Health;
+            Kicks(wick, mob);
+            Assert.AreEqual(health - 10, Mobs[mob].Health);
+            MobState hit = Mobs[mob];
+            Assert.AreEqual(5, hit.Lasting.MisledUntil);
+            Assert.IsTrue(hit.Lasting.IsMisled(4.99));
+            Assert.IsFalse(hit.Lasting.IsMisled(5));
+            MobState warning = hit.Doing(MobAct.Warns, now, 168, Ground);
+            Assert.AreEqual((reed.Body.X, reed.Body.Y), (warning.AimX, warning.AimY));
+            SpitOnTheClock(reed, mob, 9);
+            SpitOnTheClock(reed, mob, 10);
+            SpitOnTheClock(reed, mob, 3 + gap);
+            Assert.AreEqual(again, Mobs[mob].Lasting.IsMisled(now));
+        }
+
+        [Test]
+        public void TheBootPassesARealLongStingTipMarkOnDefeat()
+        {
+            Pc reed = JoinedHere(1, 160.5f, Armed(StingKey)), wick = Kicker(true, 164.6f);
+            int marked = Dummy(166, 20), next = Dummy(168);
+            StingAt(reed, marked);
+            LineMark mark = reed.Guest.LineMarks.Single();
+            Assert.AreEqual(HitTarget.Mob(marked), mark.Target);
+            Kicks(wick, marked);
+            Assert.IsFalse(Mobs.Has(marked));
+            LineMark passed = wick.Guest.LineMarks.Single();
+            Assert.AreEqual((mark.Owner, HitTarget.Mob(next), true, mark.Until),
+                (passed.Owner, passed.Target, passed.Passed, passed.Until));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void PegTakesTheDoorDownBeforeOrAfterTheBootLeaves(bool waiting)
+        {
+            MoveResidentsIntoTwoRooms();
+            Spot door = OnGround(190);
+            Pc wick = Kicker(true, 192.5f), friend = JoinedHere(8, 186.5f, With());
+            var (x, y) = Peg.FeetAt(now);
+            PutPlayerAt(friend, x, y + 1);
+            Assert.IsTrue(objects.IsShutDoor(door));
+            Kicks(wick, -1f, 0, true);
+            BootShadow before = host.BootsOf(wick.Player).Waiting.Value;
+            Assert.AreEqual(191, before.Left, 0.003);
+            TickAt(before.Leaves + (waiting ? -0.2 : 0.02));
+            Assert.AreEqual(Refusal.None, AskQuestSync(friend, QuestWish.Door));
+            Assert.IsNull(objects[door]);
+            TickAt(before.Leaves + 0.04);
+            BootShadow falling = host.BootsOf(wick.Player).Falling.Value;
+            Assert.AreEqual(waiting ? 190.1f : 191, falling.Left, 0.003);
+            Assert.AreEqual(falling, friend.Guest.BootsOf(wick.Player, now).Falling);
         }
     }
 }
