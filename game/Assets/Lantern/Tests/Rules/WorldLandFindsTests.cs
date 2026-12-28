@@ -65,8 +65,8 @@ namespace Lantern.Tests.Rules
 
             // 1. One ingredient short (and favourite-only) changes nothing.
             Stands(ItemKind.Workbench, 158);
-            SavedCharacter favOnly = With(needs);
-            favOnly.Bag.SetFavourite(10, true);
+            SavedCharacter favOnly = With(needs.Skip(1).ToArray());
+            favOnly.Bag.Put(20, needs[0], favourite: true);
             Pc reed = Joined(1, 160.5f, favOnly);
             Assert.AreEqual(Refusal.None, reed.Guest.Make(recipe, reed.Body));
             Play(0.5);
@@ -101,7 +101,7 @@ namespace Lantern.Tests.Rules
             Play(0.5);
             Assert.AreEqual((Refusal.None, Refusal.Changed), (AnswerTo(a), AnswerTo(b)));
             Assert.AreEqual((1, 0), (HostsBag(a).CountOf(made), HostsBag(b).CountOf(made)));
-            Assert.AreEqual(0, chest.CountOf(needs[0].Kind));
+            Assert.AreEqual(0, chest[0].Count);
             foreach (Stack need in needs.Skip(1))
                 Assert.AreEqual((0, need.Count), (HostsBag(a).CountOf(need.Kind), HostsBag(b).CountOf(need.Kind)));
         }
@@ -126,7 +126,7 @@ namespace Lantern.Tests.Rules
 
             // BellPull strikes from its light just like Lamp.
             var pull = new BellPull(truth, objects, new Blow(1, 1, ItemKind.BellPull, ItemKind.BellPull, 160.5f, Ground + 0.5f, 1, 0, now, isBig: true),
-                new Body(165.5f, Ground + 0.5f, 0.8f, 0.8f));
+                new[] { new Body(165.5f, Ground + 0.5f, 0.8f, 0.8f) });
             CollectionAssert.AreEqual(new[] { spot }, pull.Lamps.Select(lamp => lamp.Spot));
 
             // Room light check beside a Door (and no solid block overhead).
@@ -141,7 +141,7 @@ namespace Lantern.Tests.Rules
             truth[new Spot(158, Ground + 1)] = new Block(BlockKind.None, wall: WallKind.Stone);
             objects.Put(new WorldObject(ItemKind.Door, door));
             FoundRoom room = RoomCheck.FromDoor(truth, objects, door, 160.5f);
-            Assert.IsTrue(room.IsClosed && room.HasLight, "Turnip lamp counts as room light");
+            Assert.IsTrue(room.Report.WallsClosed && room.Report.HasLight, "Turnip lamp counts as room light");
 
             // Touched lamp wakes after falling.
             harbour.Lamps.Touch(reed.Character.Id, truth, objects[spot]);
@@ -151,9 +151,10 @@ namespace Lantern.Tests.Rules
             AssertAt(spot.X + 0.5f, reed.Body);
 
             // Save & reopen preserves TurnipLamp and late joiner sees it.
-            var reopened = new WorldHost(SavedAndOpened());
-            WorldGuest late = reopened.Join(2, NewCharacter("Wick"), new Body(160.5f, Ground + 0.4f, 0.8f, 0.8f));
-            Assert.AreEqual(ObjectKind.TurnipLamp, reopened.Objects[spot]?.Kind);
+            SavedWorld saved = SavedAndOpened();
+            var reopened = new WorldHost(saved);
+            WorldGuest late = reopened.JoinHere(2, NewCharacter("Wick"), new Body(160.5f, Ground + 0.4f, 0.8f, 0.8f));
+            Assert.AreEqual(ObjectKind.TurnipLamp, saved.Objects[spot]?.Kind);
             Assert.AreEqual(ObjectKind.TurnipLamp, late.Objects[spot]?.Kind);
 
             // Break for its own ItemKind.TurnipLamp and replace.
@@ -176,9 +177,9 @@ namespace Lantern.Tests.Rules
         public void HardHeadDashRequiresWornStandingFreshNumberPlaceAndUseTimeChecks([Values] bool isTheHosts, [Values] bool hidden)
         {
             // 1. Only in bag / favourite / Owed (not worn) -> NotInTheBag, pushes nothing.
-            SavedCharacter inBagOnly = With(new Stack(ItemKind.HardHead, 1));
-            inBagOnly.Bag.SetFavourite(10, true);
-            inBagOnly.Owed.Things.Add(new Stack(ItemKind.HardHead, 1));
+            SavedCharacter inBagOnly = With();
+            inBagOnly.Bag.Put(10, new Stack(ItemKind.HardHead, 1), favourite: true);
+            inBagOnly.Owed.Add(new Stack(ItemKind.HardHead, 1));
             pushes.Clear();
             nextDash = 0;
             host.MobPushed += (mob, push) => pushes.Add((mob, push));
