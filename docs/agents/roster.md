@@ -21,7 +21,7 @@ Working now: Producer, Writer Designer and three helpers of the Producer (the gr
 | **Game Designer** | Paused | *The first two hours* against what has been built (`docs/first-two-hours-2`); a helper does it | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Paused | A first try of the field stone in moss (`art/field-stone-in-moss`): the stones are still too evenly spread. Then the sheet of the two worn finds (`docs/screens-worn-finds`) | The Artist's mends, then *Parasol Hat* and *Bucket and Spade* |
-| **Writer Designer** | Free | Joined the finds (`merge/finds`), reviewed the ground of the Small World | What its reader asks |
+| **Writer Designer** | Working | Drew the Sunk City of the Small World (`docs/small-city`, accepted); writes the ticket for its ore, `3b` (`docs/ticket-small-ore`) | What its reader asks |
 | **Lead Programmer** | Paused | Everything is pushed: the reviews of `merge/beds` and `feat/worn-finds`, the Brewing Shelf's ticket | `feat/unity-world` up to date with `next-playtest` |
 | **Item Programmer** | Paused | `3a.2` slices 1 and 2 done, slice 3 begun (`feat/small-ground`); the Gameplay Programmer goes on | Its time and memory, then a review |
 | **Artist and Animator** | Paused | Three mends, *Parasol Hat* and *Bucket and Spade* are drawn and passed | Art Director |
@@ -35,6 +35,5 @@ Working now: Producer, Writer Designer and three helpers of the Producer (the gr
 
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
-| **Level Designer** (from 2027-01-03) | Look at the Sunk City's third row of chambers at 386, and where Peg's cellar fits under it: only slots 14 and 15 do. Best before `3a.2` slice 7 is built | [Ticket 3a.2](https://github.com/edisonmalasan/project-lantern/blob/docs/ticket-small-ground/docs/sandbox/ticket-small-ground.md), sections 8 and 9 |
 
 *Next code pickup for a free programmer:* `3a.1` slice 3, the plan of the Small World is saved, once slices 1 and 2 are merged.
