@@ -184,7 +184,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 56;
+        public const ushort Version = 57;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -939,7 +939,7 @@ namespace Lantern.Rules
 
         public static HurtBy ReadHurtBy(BinaryReader reader)
         {
-            byte of = ReadUpTo(reader, (int)HurtOf.Trap);
+            byte of = ReadUpTo(reader, (int)HurtOf.Cactus);
             return of > 0 ? new HurtBy((HurtOf)of, reader.ReadInt32(), ReadTime(reader), reader.ReadByte())
                 : throw new InvalidDataException("Something hurts.");
         }
