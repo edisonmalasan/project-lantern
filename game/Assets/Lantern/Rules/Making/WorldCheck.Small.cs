@@ -33,6 +33,18 @@ namespace Lantern.Rules
             SmallPlace landing = small.Places.Single(p => p.Name == "big_green_rare_2_landing");
 
             void Report(string check, string name, Spot spot) => errors.Add($"{check} {name} at {spot}");
+            // Loose ground falls through air and Platforms, however far, onto whoever walks below.
+            void AskLoose(string name, Area area, int above)
+            {
+                for (int x = area.X; x <= area.Right; x++)
+                {
+                    int y = above;
+                    while (y < world.Height && !world[new Spot(x, y)].IsSolid)
+                        y++;
+                    if (y < world.Height && Digging.GroundOf(world[new Spot(x, y)].Kind) == Ground.Loose)
+                        Report("S4", name, new Spot(x, y));
+                }
+            }
             void Open(Area area)
             {
                 for (int y = area.Y + 1; y <= area.Top; y++)
@@ -62,12 +74,7 @@ namespace Lantern.Rules
                 if (!OnFoot(world, segment, high, low))
                     Report("S1", shaft.Name, low);
 
-                for (int x = a.X; x <= a.Right; x++)
-                {
-                    var above = new Spot(x, top + 1);
-                    if (Digging.GroundOf(world[above].Kind) == Ground.Loose)
-                        Report("S4", shaft.Name, above);
-                }
+                AskLoose(shaft.Name, a, top + 1);
                 int previous = a.Y;
                 bool broken = false;
                 for (int y = a.Y + 1; y <= top; y++)
@@ -118,10 +125,8 @@ namespace Lantern.Rules
                             wrong = true;
                         }
                     }
-                    var above = new Spot(x, a.Top + 1);
-                    if (Digging.GroundOf(world[above].Kind) == Ground.Loose)
-                        Report("S4", road.Name, above);
                 }
+                AskLoose(road.Name, a, a.Top + 1);
             }
 
             // S3. Only the intended road and shaft interiors can cross an unbuilt reservation.

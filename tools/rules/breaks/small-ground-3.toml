@@ -76,3 +76,87 @@ name = "leave the named places behind when the ground turns"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Turn.cs"
 old = "plan.Small?.TurnRound();"
 new = ""
+
+[[break]]
+name = "look for loose ground in one row only"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'while (y < world.Height && !world[new Spot(x, y)].IsSolid)'
+new = 'while (false)'
+
+[[break]]
+name = "let loose ground lie over a road"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'AskLoose(road.Name, a, a.Top + 1);'
+new = ''
+
+[[break]]
+name = "let loose ground lie over a shaft"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'AskLoose(shaft.Name, a, top + 1);'
+new = ''
+
+[[break]]
+name = "do not miss a Platform of a shaft"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'platform ? block.Shape == BlockShape.Platform && block.CarriesFeet :'
+new = 'platform ? true :'
+
+[[break]]
+name = "forget that there is hard stone below"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'y <= hardBand[x] ? BlockKind.HardStone : BlockKind.Stone'
+new = 'BlockKind.Stone'
+
+[[break]]
+name = "leave the border of the hard stone behind when it turns"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Array.Reverse(hardBand);'
+new = ''
+
+[[break]]
+name = "ask only the digger for a trap"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '(walking.Trap ?? digging.Trap) is Spot trap'
+new = 'digging.Trap is Spot trap'
+
+[[break]]
+name = "ask only the walker for a trap"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '(walking.Trap ?? digging.Trap) is Spot trap'
+new = 'walking.Trap is Spot trap'
+
+[[break]]
+name = "do not ask for the start"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'SequenceEqual(new[] { plan.Start })'
+new = 'All(spot => spot == plan.Start)'
+
+[[break]]
+name = "do not ask for the edge"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C01", Edge());'
+new = ''
+
+[[break]]
+name = "do not ask what the rubble lies on"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C08", RubbleOnGround());'
+new = ''
+
+[[break]]
+name = "do not ask for the line of the surface"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C10", SurfaceLine());'
+new = ''
+
+[[break]]
+name = "do not ask for a flat start"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C11", FlatStart());'
+new = ''
+
+[[break]]
+name = "do not ask where the hard ground is"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C13", HardGroundOnlyBelow());'
+new = ''

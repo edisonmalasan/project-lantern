@@ -276,6 +276,8 @@ namespace Lantern.Rules
                 SmallPlace outline = places.Find(place => place.Name == name);
                 if (outline == null)
                     throw new InvalidDataException($"The Plan has the basin {name} and no such place.");
+                if (basins.Exists(basin => basin.Name == name))
+                    throw new InvalidDataException($"The Plan has two basins with the name {name}.");
                 BasinKind kind = Known((BasinKind)reader.ReadByte());
                 var fills = new Area[ReadCount()];
                 for (int i = 0; i < fills.Length; i++)
