@@ -1,27 +1,36 @@
 # Ticket 2I: "What is this for?" and "What now?"
 
-Written 2026-12-25 by the Writer (AI), for the Producer. **Not reviewed yet, and nothing of it was played.** Part of [step 2](step-2.md). Rules only: engine-free, tests first, nothing runs in Unity yet.
+Written 2026-12-25 by the Writer (AI), for the Producer. **Reviewed and settled 2026-12-28 by the Game Designer (AI) against `origin/next-playtest` (`d773efba`); nothing of it has been compiled or played in Unity yet.** Part of [step 2](step-2.md). Rules only: engine-free, tests first.
 
-**It begins where Crumb is awake and somebody walks up to them.** Finding and waking Crumb are ticket 2G, the shop is [2H](ticket-shop.md).
+**It begins where Crumb is awake and somebody walks up to them.** Finding and waking Crumb are ticket 2G (`#92`, closed), the shop is [2H](ticket-shop.md) (`#94`).
 
-**Added on 2026-12-25 by the UI/UX Designer (AI), decided by the Producer and not reviewed yet:** the words at Crumb, how many answers there are (section 7), when the talk may begin and what ends it (section 9), and that Crumb waits for whoever reads (section 10).
+**Reviewed UI/UX additions (2026-12-25, settled 2026-12-28):** the words at Crumb, how many answers there are ([section 7](#7-in-which-order-crumb-speaks)), when the talk may begin and what ends it ([section 9](#9-opening-and-closing)), and that Crumb waits for whoever reads ([section 10](#10-crumb-waits-for-whoever-reads)) are all **kept**.
 
-**Sources:** [how it looks](screens-two.md#ask-crumb-step-2-ticket-2i); [the card](screens-two.md#what-is-this-for-step-2-with-crumb-full-in-5a), with the additions on `docs/screens-step-2` (dd7f4f98); [Crumb's tips](people-and-firsts.md#6-what-to-do-next-crumbs-tips); [the words](words-step-2.md#what-is-this-for). The code was read on `next-playtest`, 51a58613.
+**Sources:** [how it looks](screens-two.md#ask-crumb-step-2-ticket-2i); [the card](screens-two.md#what-is-this-for-step-2-with-crumb-full-in-5a); [Crumb's tips](people-and-firsts.md#6-what-to-do-next-crumbs-tips); [the words](words-step-2.md#what-is-this-for); [numbers](../agents/numbers.md) (`Advice = 137` confirmed free of conflicts).
 
-**Read against the code on 2026-12-25 by the Game Director (AI):** `next-playtest` at 64c9dac0, `merge/rooms` at d4035976, `feat/crumb` at 3701db6a. What was wrong is mended in place; the examples are those of `merge/rooms` now.
+**Read against the code:** on 2026-12-25 by the Game Director (AI) (`64c9dac0`), and re-checked on 2026-12-28 by the Game Designer (AI) on `origin/next-playtest` (`d773efba`). **All 13 body `(W)` Writer choices (14 `(W)` lines including the old legend) were reviewed and kept** — none contradict [design.md](../design.md) or [decisions.md](../decisions.md).
 
-**(W)** marks what I decided because the sheets say nothing or disagree. The Game Designer may change each.
-
-**Needs:**
+**Needs (updated 2026-12-28 against `origin/next-playtest` `d773efba`):**
 
 | For | What | How it stands |
 |---|---|---|
-| Slice 1 | `Prices` (what Crumb sells is the first source, and the only one of a Rest potion): slice 1 of 2H | after it |
-| Slice 2 | Nothing but `next-playtest` | can begin now |
-| Slice 3 | `Prices`, `Known` and the rule of the swap: slices 1 to 3 of 2H | after them |
-| Slice 4 | Who lives in which room: `SavedWorld.Rooms`, slice 2 of 2F | after it |
-| Slice 5 | Slice 4 | |
-| Slice 6 | Crumb at the lamp and on the way to a room: slice 4 of [2G](ticket-crumb.md) | after it; the rule itself can begin now |
+| Slice 1 | `Prices` (2H slice 1), `Recipe`, `Gather`, `BlockType`, `MobDrops`, `Finds`, `Bag.ToStartWith`; add `BossPrize.All` | **Merged** (`2H` s1–4 merged; `BossPrize.All` added by Slice 1 or 2) |
+| Slice 2 | `SavedCharacter`, `MobBeaten`, `GivePrize`, `BossPrize` | **Merged** |
+| Slice 3 | `Prices`, `SavedCharacter.Known`, swap rule (`2H` s1–3), `WorldObjects.ChestsNear` | **Merged** (waits only on Slices 1–2) |
+| Slice 4 | `SavedWorld.Rooms` (`2F` `#90`), `WorldBosses`, `WorldHost` | **Merged** (waits only on Slice 2 for `SavedWorld.Been`) |
+| Slice 5 | Slice 4, `sentHome` mark in `Resident 136` (`2G` `#92`, `Messages 56`) | **Merged** (`#92` closed; waits only on Slice 4) |
+| Slice 6 | Crumb waiting & setting out (`2G` `#92`), open-shop flag (`WorldHost.Shop.cs` `guest.ShopIsOpen`) | **Merged** (can check `ShopIsOpen && ShopWith == who` directly without waiting for `#94` s5) |
+
+**Which slices can start today without waiting for `#98` (2R) or `#99` (2J):**
+
+| Slice | Can start today? | Internal prereq | Needs `#98` (2R) or `#99` (2J)? | Notes for `origin/next-playtest` (`d773efba`) |
+|---|---|---|---|---|
+| **Slice 1** (`Sources.Of`) | **Yes, right away** | None | **No** | Keep a temporary test allowlist for already-merged `ItemKind` `139–145` (`PaintPot`, `Brush`, `PaintRoller`, `Scraper`, `Stamp`, `MapLetter`, `ReturnedPost`) whose source tickets (`#95` s4, `#96` s3+, `#99`) are still in work; remove each entry as those tickets land. Birch is cut (`#81`, [lands-table.md](lands-table.md#what-grows-in-the-whitewood-and-the-singing-dunes-exactly)) |
+| **Slice 2** (`SavedCharacter.Met` + save) | **Yes, right away** | None | **No** | Coordinate `SaveFile.Version` with Producer at merge (next free **`18`** after `#98` 16 and `#99` 17; `Saves.KnownKinds` stays 5) |
+| **Slice 3** (`WhatFor.Of` card) | **Yes, after Slices 1–2** | Slices 1, 2 | **No** | Pure rules, no Host or wire changes |
+| **Slice 4** (`Advice = 137` + `Been`) | **Yes, after Slice 2** | Slice 2 | **No** | `Advice = 137` is reserved for `2I`; `ResidentKind.Peg = 2` is already in `ResidentState.cs` for the Peg-in-room test. Coordinate `Messages.Version` with Producer at merge (next free **`66`**) |
+| **Slice 5** (`CrumbTalk`) | **Yes, after Slice 4** | Slice 4 | **No** | `sentHome` (`2G-5`) is already merged in `WorldHost.Residents.cs` |
+| **Slice 6** (`Crumb waits` 10 s) | **Yes, right away** | None | **No** | Works on merged `#92` + `WorldHost.Shop.cs` (`guest.ShopIsOpen`); `#99` Peg reuses this exact rule once merged |
 
 ## What you can do afterwards
 
@@ -38,7 +47,7 @@ Choose a thing from your bag, and Crumb tells you what you can make from it, wha
 | What | Where | Known when |
 |---|---|---|
 | An Item | `SavedCharacter.Known`, from 2H | It was in their bag once |
-| A Mob | **New: `SavedCharacter.Met`** | They took part in beating one (W). Seeing it is not enough: the Host would have to say what is on whose screen |
+| A Mob | **New: `SavedCharacter.Met`** | They took part in beating one (kept). Seeing it is not enough: the Host would have to say what is on whose screen |
 | A boss | **New: `SavedCharacter.Met`** | They got a prize for beating him |
 
 - **Only the Host adds to `Met`:** in `MobBeaten` for everybody in `takingPart`, and in `GivePrize`. Before the character is sent, not after. Both already end with `TellCharacter`, and `Met` goes along in the character. So there is **no new message.**
@@ -56,16 +65,16 @@ Choose a thing from your bag, and Crumb tells you what you can make from it, wha
 | Named, always | Named only if you know it, else counted |
 |---|---|
 | What you can make **from a thing you have held.** The crafting page shows these recipes already | A Mob, a boss |
-| Trees, plants, heaps, pots, chests, the ground (W): they are no secret, and you walk past them | What a recipe makes, or that a thing can be made, if you have held none of its materials |
+| Trees, plants, heaps, pots, chests, the ground (kept): they are no secret, and you walk past them | What a recipe makes, or that a thing can be made, if you have held none of its materials |
 
-**What Crumb would swap for it is neither (W):** what you do not know there is left out and not counted. Otherwise a card would say "And 31 things", and the swap page counts them itself.
+**What Crumb would swap for it is neither (kept):** what you do not know there is left out and not counted. Otherwise a card would say "And 31 things", and the swap page counts them itself.
 
 ### 4. The card
 
 **At the top** its name and how many you have:
 
 - `for.bag`: in the bag, all places together.
-- `for.chest`: in all chests within 16 Blocks of you, together (W). Those are the chests you may craft from (`WorldObjects.ChestsNear`). Chests have no names yet, so a line for each would say nothing. **Not on the card:** found chests, and chests "not for crafting". `ChestsNear` gives both, so they are left out here: the marked ones as `Crafting` does it, the found ones by `IsOfTheWorld`.
+- `for.chest`: in all chests within 16 Blocks of you, together (kept). Those are the chests you may craft from (`WorldObjects.ChestsNear`). Chests have no names yet, so a line for each would say nothing. **Not on the card:** found chests, and chests "not for crafting". `ChestsNear` gives both, so they are left out here: the marked ones as `Crafting` does it, the found ones by `IsOfTheWorld`.
 - `for.have`: the sum of both. Without a chest only this line stands there.
 - What is worn is not counted.
 
@@ -80,10 +89,10 @@ Choose a thing from your bag, and Crumb tells you what you can make from it, wha
 
 - **"It wakes" is left out in step 2.** Only Great-Uncle Gulp is woken by things, and he takes nearly every material and Block: the line would stand on about 80 cards and give his secret away. The row comes with the first thing that wakes one certain boss.
 - **The price** is that of the very thing you chose: a Stray Hand of stage 2 brings 16. For a card you reached by a name it is the price of a new one. A favourite mark changes nothing here.
-- **The rules give every name.** The screen shows as many as fit, then *and 4 more*; choosing that shows all (W).
-- **Choose the name of a thing, and its card opens,** also if you have never held it. The same rules hold for it. The name of a Mob opens nothing: the notebook comes later (W).
+- **The rules give every name.** The screen shows as many as fit, then *and 4 more*; choosing that shows all (kept).
+- **Choose the name of a thing, and its card opens,** also if you have never held it. The same rules hold for it. The name of a Mob opens nothing: the notebook comes later (kept).
 - **If no row names anything,** Crumb says `crumb.for_nothing` over the card. What is only counted is not named.
-- Crumb does not read the card aloud in step 2 (W): the drawing has it as an extra, and there are no lines for it.
+- Crumb does not read the card aloud in step 2 (kept): the drawing has it as an extra, and there are no lines for it.
 
 ### 5. Where a thing comes from
 
@@ -107,10 +116,11 @@ In this order, the surest first:
 
 - **A Mob stands there once for each thing,** with its best chance. Within a row: by the Mob's number.
 - **Own line:** the acorns of the Hill Ram (`OwnOak`), often. And the Thigh Bone of Nobody's Tracks, with luck: `LinesOf` leaves it out, because only the third of a pack rolls it (`AddPackReward`). It lies in chests too, so no test for "at least one source" would miss it.
-- **Later tickets add their lines:** [2J](ticket-peg.md#11-new-items) what Peg sells and the bun, [2K](ticket-paint.md#5-the-pot-and-the-tools) brush, roller and scraper.
-- **Left out on purpose (W):** what falls out of a lost pot in a Gulp or a Loose End, the glass of a Summer Beetle's case, what you take back after building it, and that Crumb swaps for it.
-- **Chests and pots name no land (W).** The Mob beside it says more, and a land you have not seen would be a secret again.
-- **A test holds that every Item has at least one source.** Whoever adds an Item and forgets where it comes from hears it there.
+- **Later tickets add their lines:** [2J (`#99`)](ticket-peg.md#11-new-items) what Peg sells and the bun, [2K (`#95`)](ticket-paint.md#5-the-pot-and-the-tools) brush, roller and scraper, [2R (`#98`)](ticket-night-of-lost-things.md) Claim ticket and stall stock, [2T (`#96`)](ticket-postman.md) Lost Postman drops.
+- **No birch:** birch is cut from `#81` ([lands-table.md](lands-table.md#what-grows-in-the-whitewood-and-the-singing-dunes-exactly)), so Timber lists only Meadow tree, fir and palm.
+- **Left out on purpose (kept):** what falls out of a lost pot in a Gulp or a Loose End, the glass of a Summer Beetle's case, what you take back after building it, and that Crumb swaps for it.
+- **Chests and pots name no land (kept).** The Mob beside it says more, and a land you have not seen would be a secret again.
+- **A test holds that every Item has at least one source.** Whoever adds an Item and forgets where it comes from hears it there. *(Temporary allowlist until their source slices merge: `PaintPot` 139 waits for `#99`, `Brush`/`PaintRoller`/`Scraper` 140–142 wait for `#95` s4, and `Stamp`/`MapLetter`/`ReturnedPost` 143–145 wait for `#96` s3+; remove each entry as those land.)*
 
 ## Exact rules: "What now?"
 
@@ -128,7 +138,7 @@ In this order, the surest first:
 | – | `AllTold` | Never. It comes when all others are done | |
 
 - **It looks at what is so now.** If somebody takes the only Forge 2 away, Crumb speaks of brass again. Nothing has to be remembered for lines 1 to 3.
-- **"Somebody has been there" (W):** a player who stands, not a Ghost, was inside the place's area once, also long before Crumb spoke of it. These two have no fight before step 3, so finding them is all there is to do. It is saved with the World: `SavedWorld.Been`.
+- **"Somebody has been there" (kept):** a player who stands, not a Ghost, was inside the place's area once, also long before Crumb spoke of it. These two have no fight before step 3, so finding them is all there is to do. It is saved with the World: `SavedWorld.Been`.
 - **Never send anybody after what is not there.** A line or a rumour whose place this World lacks is passed over. All four places (Belfry, green, wood, hill) are given from outside, and may be missing. An older World has no Uncle.
 - The two areas to be found: the Ringing Wood's ground beside the frozen fall, 40 × 16, and Old Sandglass's ground in the Dunes, 50 × 20 ([where they lie](ticket-lands-places.md)).
 - **The later lines of the sheet are not in the table.** Each comes with its boss. When step 3 is built, lines 4 and 5 go.
@@ -162,17 +172,17 @@ One conversation is from opening Crumb's list to closing it. The player's own PC
 - **`Number` is the place in the order of that moment,** without those that are not there: without the help the first rumour is number 3.
 - Both are worked out when you ask, and stay as they are until you ask again, also if a rumour ends meanwhile.
 - Before the first question `Number` is 0, and `Count` says what there is now.
-- **"The clock is stopped. We are starting it."** The tips say that Crumb tells this to somebody new. It is `place.first`, and everybody reads it already when they first stand in a World. So Crumb does not repeat it (W).
-- **The switch that turns signposts and tips off** does not touch this (W): whoever asks wants an answer. It is for the letters, which come with the letter box.
+- **"The clock is stopped. We are starting it."** The tips say that Crumb tells this to somebody new. It is `place.first`, and everybody reads it already when they first stand in a World. So Crumb does not repeat it (kept).
+- **The switch that turns signposts and tips off** does not touch this (kept): whoever asks wants an answer. It is for the letters, which come with the letter box.
 
 ### 8. Who decides, and the one message
 
 The Guests do not know enough: a Forge 2 may stand in a Chunk they never got. So the Host works out the line and the rumours and says them.
 
-- **`Advice` = 137, a message from the Host to everybody:** one byte for the line, one byte for how many rumours, and one for each. To whoever comes in, and to all when something of it changes. The Host looks once a second (W); that is soon enough, and cheap.
+- **`Advice` = 137, a message from the Host to everybody** (confirmed free of conflicts in [numbers.md](../agents/numbers.md)): one byte for the line, one byte for how many rumours, and one for each. To whoever comes in, and to all when something of it changes. The Host looks once a second (kept); that is soon enough, and cheap.
 - **No request.** Asking changes nothing.
 - The numbers of `AdviceLine` and `Rumour` are sent and `AdviceLine` is saved too: never change one, add new ones at the end. **The order in which Crumb tells them is the table's, not the numbers'.**
-- `Messages.Version` goes up once: the Producer gives the number at the merge.
+- `Messages.Version` goes up once: the Producer gives the number at the merge (next free `66` in [numbers.md](../agents/numbers.md)).
 
 ### 9. Opening and closing
 
@@ -343,9 +353,7 @@ Each can be tested, reviewed and merged alone. **The examples are those of `merg
 
 ### Slice 5: the conversation
 
-Until 2G-5 is merged, the tests give the sent-home mark by hand.
-
-On the player's own PC: `CrumbTalk`, which gives the next answer with its number and their count, and says when a talk may begin and when it ends.
+On the player's own PC: `CrumbTalk`, which gives the next answer with its number and their count, and says when a talk may begin and when it ends. (`sentHome` from `2G-5` `#92` is merged in `WorldHost.Residents.cs`.)
 
 | Line, rumours, lost fights | Asked five times in one conversation |
 |---|---|
@@ -454,4 +462,5 @@ The letter box and Dot's notice board · the notebook · asking about any thing 
 
 ## For the Producer
 
-**2H and 2I both add to the character's file.** If 2H is not merged when slice 2 is ready, one `SaveFile` version could serve both, but only if they are merged together.
+- **2H (`ShopVersion` 14) and 3C.2 (`TrapVersion` 15) are already merged.** Slice 2 appends `Met` (character) and `Been` (World) under the next free `SaveFile.Version` assigned at merge (next free **`18`** in [numbers.md](../agents/numbers.md), after `16` `#98` `2R` and `17` `#99` `2J`; `Saves.KnownKinds` stays `5`).
+- **`Advice = 137`** fits cleanly in [numbers.md](../agents/numbers.md); `Messages.Version` bumps by 1 at merge (next free **`66`**).
