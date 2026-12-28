@@ -154,6 +154,7 @@ namespace Lantern.Rules
         public void Write(HitTarget body, int player, double until)
         {
             Remove(marks => marks.Addresses.RemoveAll(one => one.Player == player));
+            Change(body).Addresses.Add(new Address(player, until));
         }
 
         /// <summary>It broke off now. If it was short already, it was short all the time.</summary>
