@@ -101,3 +101,9 @@ name = "the shots in the air pass no doors on"
 file = "game/Assets/Lantern/Rules/Shot.cs"
 old = "seen, Ways, objects)"
 new = "seen, Ways)"
+
+[[break]]
+name = "the Night is named before the letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesLetter(player))"
+new = "if (!IsNightRunning && CarriesLetter(player))"

@@ -384,6 +384,43 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void LettersMeetGoingHomeInTheNightAndAreNamedBeforeIt()
+        {
+            Opens(114, 116);
+            host.Rolls = Highest;
+            UntilLeft(12);
+            int id = There.Single();
+            host.MobsThere.Set(id, Him.At(150.5f, Ground + 1.9f, true).Doing(MobAct.Strikes, now, 160.5f, Ground + 1.9f));
+            Play(0.2);
+            host.MobsThere.Set(id, Him.Doing(MobAct.Goes, now));
+            Play(2);
+            Pc friend = pcs[0], reed = pcs[1];
+            Move(reed, host.LostLetters.Single().At.X + 0.5f);
+            Play(0.3);
+            Assert.AreEqual(HomeResult.Night, AsksToGoHome(reed), "it is not theirs yet");
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeLetter(id, reed.Body));
+            Play(0.3);
+            Assert.AreEqual(HomeResult.Letter, AsksToGoHome(reed));
+            Assert.AreEqual(HomeResult.Night, AsksToGoHome(friend));
+
+            UntilLeft(-0.3);
+            Assert.IsFalse(host.IsNightRunning);
+            Assert.IsTrue(host.CarriesLetter(reed.Player));
+            saved.Objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(130, Ground + 1)));
+            Assert.AreEqual(HomeResult.Letter, AsksToGoHome(reed), "by day too");
+            Assert.AreEqual(HomeResult.Lamp, AsksToGoHome(friend));
+        }
+
+        // Lets go, presses anew and hears the answer.
+        private HomeResult AsksToGoHome(Pc pc)
+        {
+            pc.Guest.ReadHeal(false, now, pc.Body, stop: HomeStop.None);
+            Assert.AreEqual(HealUse.Begin, pc.Guest.ReadHeal(true, now, pc.Body, stop: HomeStop.None));
+            Play(0.4);
+            return pc.Guest.HomeAnswer;
+        }
+
+        [Test]
         public void ADimWithoutTheNightBringsNoPostman()
         {
             Evenings(114);
