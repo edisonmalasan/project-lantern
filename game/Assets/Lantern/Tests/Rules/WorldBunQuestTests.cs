@@ -283,20 +283,23 @@ namespace Lantern.Tests.Rules
             // 3. Carried by a Button Mouse -> mouse and loose both turn ColdBun, then replacing removes it from mouse!
             SetupPegAndCrumb(1, wakePeg: true);
             crumbX = host.Counters(BakerKind).Value.X;
-            Pc thrower = Joined(2, crumbX);
-            Pc keeper = MouseKeeper(x: crumbX + 12f);
+            Pc thrower = JoinedHere(2, crumbX, With());
+            Pc keeper = MouseKeeper(x: crumbX + 7f);
             IReadOnlyList<Helper> mice = CallMice(keeper);
             double taken3 = now;
             Assert.AreEqual(Refusal.None, AskQuestSync(thrower, QuestWish.TakeBun));
             int tSlot = FindPlace(thrower, ItemKind.Bun);
+            now = taken3 + 297.5;
+            host.Tick(now);
             thrower.Guest.Throw(tSlot, 1, crumbX + 2f, Ground + 0.4f, thrower.Body);
-            Play(0.3);
+            Play(0.2);
             int mLooseId = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
             loose.MoveTo(mLooseId, OnGround((int)crumbX + 2));
-            PlayUntil(() => mice.Any(m => m.Carries == ItemKind.Bun), 5);
+            PlayUntil(() => mice.Any(m => m.Carries == ItemKind.Bun), 2.5);
             Helper carrierMouse = mice.Single(m => m.Carries == ItemKind.Bun);
-            now = taken3 + 300.1;
-            host.Tick(now);
+            PutPlayerAt(keeper, crumbX + 18f);
+            while (now < taken3 + 300.1)
+                PlayATick();
             Assert.AreEqual(ItemKind.ColdBun, carrierMouse.Carries);
             Assert.AreEqual(ItemKind.ColdBun, loose[mLooseId].Kind);
 
@@ -367,10 +370,10 @@ namespace Lantern.Tests.Rules
             SetupPegAndCrumb(1, wakePeg: true);
             float crumbX = host.Counters(BakerKind).Value.X;
 
-            Pc c = MouseKeeper(x: crumbX + 12f);
+            Pc c = MouseKeeper(x: crumbX + 7f);
             IReadOnlyList<Helper> mice = CallMice(c);
             Pc a = Joined(2, crumbX, With());
-            SavedCharacter bChar = With();
+            SavedCharacter bChar = new SavedCharacter(Guid.NewGuid(), "B", new Bag());
             bChar.Bag.Put(1, new Stack(ItemKind.Brick, 1));
             Pc b = Joined(3, crumbX + 1f, bChar);
 
@@ -419,7 +422,7 @@ namespace Lantern.Tests.Rules
 
             // C throws directly to friend A via mouse -> Carrier = C while mouse flies, then A once delivered!
             int cSlot = FindPlace(c, ItemKind.Bun);
-            PutPlayerAt(a, crumbX + 12f + 8f);
+            PutPlayerAt(a, crumbX + 7f + 8f);
             c.Guest.Throw(cSlot, 1, a.Body.X, a.Body.Y, c.Body, a.Player);
             Play(0.2);
             Assert.AreEqual((BunStage.Warm, (int?)c.Player), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
@@ -554,14 +557,14 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, AskQuestSync(p2, QuestWish.GiveBun));
             Assert.AreEqual(BunStage.Done, p1.Guest.Quests.Bun);
 
-            // Separate run for 300.1 -> Changed & ColdBun; Peg falls while carrying -> time runs on, TooFar while fallen.
+            // Separate run: Peg falls while carrying -> time runs on, TooFar while fallen; awake at 300.1 -> Changed & ColdBun.
             SetupPegAndCrumb(1, wakePeg: true);
             crumbX = host.Counters(BakerKind).Value.X;
             Pc holder = JoinedHere(1, crumbX, With());
             double t0 = now;
             Assert.AreEqual(Refusal.None, AskQuestSync(holder, QuestWish.TakeBun));
             Assert.IsTrue(host.ResidentFalls(Carpenter));
-            PutPlayerAt(holder, Peg.Feet.X + 0.5f);
+            PutPlayerAt(holder, Peg.Feet.X + 0.5f, Peg.Feet.Y + 1f);
             Assert.AreEqual(Refusal.TooFar, AskQuestSync(holder, QuestWish.GiveBun));
             now = t0 + 250;
             host.Tick(now);
@@ -569,7 +572,17 @@ namespace Lantern.Tests.Rules
             now = t0 + 300.1;
             host.Tick(now);
             Assert.AreEqual(ItemKind.ColdBun, HostsBag(holder)[FindPlace(holder, ItemKind.ColdBun)].Kind);
-            Assert.AreEqual(Refusal.Changed, AskQuestSync(holder, QuestWish.GiveBun));
+
+            SetupPegAndCrumb(1, wakePeg: true);
+            crumbX = host.Counters(BakerKind).Value.X;
+            Pc coldHolder = JoinedHere(1, crumbX, With());
+            double t1 = now;
+            Assert.AreEqual(Refusal.None, AskQuestSync(coldHolder, QuestWish.TakeBun));
+            now = t1 + 300.1;
+            host.Tick(now);
+            (float coldPegX, float coldPegY) = Peg.FeetAt(now);
+            PutPlayerAt(coldHolder, coldPegX, coldPegY + 1f);
+            Assert.AreEqual(Refusal.Changed, AskQuestSync(coldHolder, QuestWish.GiveBun));
         }
 
         [Test]
@@ -633,6 +646,7 @@ namespace Lantern.Tests.Rules
             // 2. Peg waits at lamp with room ready and A standing within 3 -> sets out 14 s later (or 4 s if A leaves!).
             FreshBothByTheLamp();
             House(220);
+            House(190, toTheRight: false);
             Pc giver = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
             Assert.AreEqual(Refusal.None, AskQuestSync(giver, QuestWish.TakeBun));
             PutPlayerAt(giver, Peg.Feet.X + 0.5f);
