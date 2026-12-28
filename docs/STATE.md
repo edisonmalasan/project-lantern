@@ -48,21 +48,22 @@ As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the ru
 
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` (`c5c6dfbc`) | Merged since: Thigh Bone, whom you have met (`Save 18`), the ask card, Peg's bun to carry, "What now?" and its places (`#100` slices 4 and 4b) | **66**, World **17**, `Save 18` | `rules` `52281828155` green | The merges below |
-| `feat/ask-talk` (`039cdb53`) | `#100` slice 5 | — | Green, PASS | In count (`52278815618`) |
-| `feat/peg-bun-quest` (`9fb988d9`) | `#99` slice 4, second half, by the Level Designer: asking Crumb, the 300 seconds, handing over, the reward | — | Green (`52280939661`), Producer PASS | Its count (26 mistakes) |
-| `feat/night-schedule` (`598bc152`) → `feat/night-twins` (`369ae704`) → `feat/night-pairs` (`78e243d9`) → `feat/night-cross` (`040f4bb8`) → `feat/night-stall` (`d09c5c24`) → `feat/night-whole` (`c7a4fc4c`) | `#98` `2R-1` the schedule, `2R-2` the twins, `2R-3` pairs and tickets, `2R-4` cross twins, `2R-5` the ticket shop, `2R-6` the whole Night together | **61**, `Save 19` | All green; `2R-1`, `2R-3`, `2R-4`, `2R-5` and `2R-6` PASS; `2R-2` PASS, with a test by the Producer that the Writer Designer read | Counts; merges after Peg and `feat/ask-met` |
+| `next-playtest` | Merged since: the ask card, Peg's bun to carry, "What now?" and its places, the conversation with Crumb (`#100` is all in), the Night's schedule and twins (`#98` `2R-1`, `2R-2`), four painted step-3 traps | **67**, World **17**, `Save 19` | `rules` `52288549818` for the conversation; then for the Night | The merges below |
+| `feat/peg-bun-quest` (`9fb988d9`) | `#99` slice 4, second half, by the Level Designer: asking Crumb, the 300 seconds, handing over, the reward | — | Green (`52280939661`), Producer PASS | Its count (26 mistakes, `52288423325` running) |
+| `feat/night-pairs` (`78e243d9`) → `feat/night-cross` (`040f4bb8`) → `feat/night-stall` (`d09c5c24`) → `feat/night-whole` (`c7a4fc4c`) | `#98` `2R-3` pairs and tickets, `2R-4` cross twins, `2R-5` the ticket shop, `2R-6` the whole Night together | **61**, `Save 19` | All green; `2R-1`, `2R-3`, `2R-4`, `2R-5` and `2R-6` PASS; `2R-2` PASS, with a test by the Producer that the Writer Designer read | Counts; merges after Peg and `feat/ask-met` |
 | `feat/nobody-house-won` (`a4c304b5`) → `feat/nobody-gifts` (`81b3bbe1`) | `#93` `2L-7` the won house; `2L-8` the gifts, by the Lead Programmer. They land together | —, then **66** or later | Both green (`52276195692`, `52280335804`), Producer PASS | Their counts (39 and 34 mistakes) |
 | `feat/camel-spit` (`e2356d0d`) | `#91` Camel Spit, by the Item Programmer | **66** or later | Green (`52278352150`), Producer PASS | Its count (47 mistakes) |
-| `feat/accessory-places` | `3H.1` the Accessory places, by the Gameplay Programmer | next number, `Save 20` | In work | Rules, review, count |
+| `feat/accessory-places` (`18fa1801`) | `3H.1` the Accessory places, by the Gameplay Programmer | next number, `Save 20` | Green (`52282383473`), Producer PASS | Its count (51 mistakes) |
+| `feat/peg-door` | `#99` slice 5, the door in Peg's room, by the Level Designer | — | In work | Rules, review, count |
+| `docs/ticket-going-home` (`9c5c10ed`) | The ticket for going home and the Latchkey, by the Game Designer. Numbers: request 205, answer 155, `MovedWhy` 3, `Save 21` | — | The Game Director reads it | Their word, then the Producer's |
 | `feat/unity-world` (`3aed95f6`) | Full evening-1 shell (wall/Block help, device checks, 36 mistakes) | **55** | `rules` `52224604763` green | Merge `9103a643` in, then real Unity compile (never merge uncompiled) |
 
 ## 4. Working now, and next when a place is free
 
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
-- **Working now (6 of 6):** Producer; Lead Programmer (brings `feat/unity-world` up to date); Gameplay Programmer (`3H.1`); Item Programmer (`#91` Cold Nose, first slice); Game Designer (the going-home ticket); Artist and Animator (Wick's tones, then the House furniture and its icons).
-- **Waiting for a free place:** Level Designer, Writer Designer, Art Director, UI/UX Designer, Game Director.
+- **Working now (6 of 6):** Producer; Lead Programmer (brings `feat/unity-world` up to date); Item Programmer (`#91` Cold Nose, first slice); Level Designer (`#99` slice 5); Game Director (reads the going-home ticket); Artist and Animator (Wick's tones, then the House furniture and its icons).
+- **Waiting for a free place:** Gameplay Programmer, Writer Designer, Game Designer, Art Director, UI/UX Designer.
 - **Paused until 2026-12-31, 19:00:** Assistant Producer.
 - **Paused:** QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 

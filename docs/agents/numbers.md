@@ -9,16 +9,17 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `ItemKind` | `Item.cs` | **150** (`Conker`) | 137–138 (2J res.), 146 (`The Other Boot`, 2S res.), 151 (Cold Nose), 152 (Long Sting), 153 (`ClaimTicket`, 2R), 154–161 (`HouseNail`, `Latchkey`, `HouseDoor`, `HouseTable`, `HouseChair`, `HouseBed`, `HouseChest`, `HouseLamp`, #93 slice 8) | **162** |
 | `MobKind` | `Mob.cs` | 44 (`FourHump`) | 45–46 (Cross Boot, Cross Umbrella, 2R) | **47** |
 | `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | — | **41** |
-| Request (`MessageKind`) | `Messages.cs` | **203** (`CastConker`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 202 (`BuyStall`, 2R), 204 (`HideWear`, 3H.1) | **205** |
-| Host message (`MessageKind`) | `Messages.cs` | **154** (`ThighBone`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S); 151–152 (`NightState`, `NightNotice`, 2R) | **155** |
-| `Refusal` | `Refusal.cs` | 26 (`NotForSale`) | 27–28 (`StallProtected`, `TooFewTickets`, 2R) | **29** |
+| Request (`MessageKind`) | `Messages.cs` | **203** (`CastConker`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 202 (`BuyStall`, 2R), 204 (`HideWear`, 3H.1), 205 (going home) | **206** |
+| Host message (`MessageKind`) | `Messages.cs` | **154** (`ThighBone`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S); 155 (`HomeAnswer`, going home) | **156** |
+| `Refusal` | `Refusal.cs` | 27 (`StallProtected`) | 28 (`TooFewTickets`, 2R) | **29** |
 | `MobAct` | `MobsThere.cs` | 25 (`Along`) | 26–27 (reserved for Postman 2T) | **28** |
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | 10 (`LostThing`, 2R) | **11** |
 | `HitOn` | `WeaponHit.cs` | 5 (`Roller`) | 6 (`LostThing`, 2R-3) | **7** |
+| `MovedWhy` | `Life.cs` | 2 (`GotUp`) | 3 (`Home`, going home) | **4** |
 | `HurtOf` | `Life.cs` | **7** (`Cactus`, #81) | — | **8** |
-| `Messages.Version` | `Messages.cs` | **66** (`Advice`, #100 slice 4) | none is given out in advance: each merge that changes the wire takes the next one | **67** |
-| `SaveFile.Version` | `SaveFile.cs` | **18** (Ask Crumb slice 2, `#100`) | 19 the Night 2R-1 (`#98`), 20 3H.1. **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used | **21** |
+| `Messages.Version` | `Messages.cs` | **67** (the Night, #98) | none is given out in advance: each merge that changes the wire takes the next one | **68** |
+| `SaveFile.Version` | `SaveFile.cs` | **19** (the Night 2R-1, `#98`) | 20 3H.1, 21 the own bed (going home, slice 7a). **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used | **22** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
 
@@ -113,7 +114,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | 142 | Merged | `LetterTurned` (142, 2T slice 2) |
 | 143–145 | Reserved (not in code) | 143–144 Postman (2T slice 3+), 145 `Boot` (2S) |
 | 146–150 | Merged | `Trap` (146, 3C.2), `Left` (147, 3S.2 s1), `MobHit` (148, `#69`), `FriendHand` (149, U10), `WorldCue` (150, S5 `#41`) |
-| 151–152 | Reserved (not in code) | `NightState` (151), `NightNotice` (152) (2R) |
+| 151–152 | Merged | `NightState` (151), `NightNotice` (152) (2R) |
 | 153 | Merged | `Conker` (153, #91 `9103a643`) |
 | 154 | Reserved (not in code) | Thigh Bone (#91) |
 
