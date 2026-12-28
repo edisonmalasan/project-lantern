@@ -23,7 +23,7 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer and
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | — | Judges the two costumes, once drawn |
 | **Writer Designer** | Free | The ticket for the ground of the Small World is written (`docs/ticket-small-ground`) | What its reader asks |
-| **Lead Programmer** | Working | Reviews `feat/small-plan`, then the ticket `3a.2`, then `feat/worn-finds-b` | `feat/unity-world` up to date with `next-playtest` |
+| **Lead Programmer** | Working | Reads the ticket `3a.2`, then reviews `feat/worn-finds-b` | `feat/unity-world` up to date with `next-playtest` |
 | **Item Programmer** | Working | Two faults: Long Sting's double Light (`merge/boot-2`), the rolling head on a slope (`feat/uncle-weapons-2`) | A look by the Producer |
 | **Artist and Animator** | Free | Checked Peg; a helper draws the two costumes (`art/worn-costumes`) | The painter's queue ([later-slices.md](later-slices.md)) |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |

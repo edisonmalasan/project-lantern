@@ -59,7 +59,7 @@ As of **2026-12-29, 06:25** on `next-playtest` (`Messages 76`, `Save 20`; the ru
 | `feat/own-bed` (`9e929be0`) | `#101` slice 7, a bed of one's own; on top of `feat/going-home-2` | next (Save 22) | Green (`52315192734`), PASS | Going home and the map letter first, then its count (24 mistakes) |
 | `feat/latchkey` (`a912954e`) | `#101` slice 8, the *Latchkey* takes you to your own bed. `merge/peg-door-own-bed` (`3167bc59`) is the same without it, joined with all up to The Other Boot | next | Green (`52345982713`), PASS | Your own bed first, then its count (27 mistakes) |
 | `feat/unity-world` (`d1bc101b`) | Full evening-1 shell, up to date with `45eccc78` | 66 | `rules` `52282850977` green | A real Unity compile (never merge uncompiled) |
-| `feat/small-plan` (`a3929b46`) | `3a.1` slices 1 and 2: the plan of the Small World, on paper only; no game calls it yet. By a helper | none; `Save 23` with slice 3 | Green (`52366181655`); the Lead Programmer reviews next | That review, then the count `small-plan` (74) |
+| `feat/small-plan` (`a3929b46`) | `3a.1` slices 1 and 2: the plan of the Small World, on paper only; no game calls it yet. By a helper | none; `Save 23` with slice 3 | Green (`52366181655`); PASS (Lead Programmer) | Its count (`small-plan`, `52398412633`) |
 
 ## 4. Working now, and next when a place is free
 
