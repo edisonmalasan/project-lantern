@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Lantern.Rules;
 using NUnit.Framework;
 using UnityEngine;
@@ -40,6 +41,63 @@ namespace Lantern.Tests
             Assert.AreEqual((0.25f, 0.5f), effects.Mix("jump", true, 14.25f, 0));
             Assert.AreEqual(0, effects.Mix("jump", true, 0, -9).volume);
             Assert.AreEqual(0, effects.Mix("pickup", true, 0, 0).volume);
+        }
+
+        [Test]
+        public void OnlyThePlayerAtTheNewLampHearsItAndLooseGroundSoundsAtBothEnds()
+        {
+            var world = new World(40, 40);
+            for (int x = 0; x < world.Width; x++)
+                world[new Spot(x, 9)] = new Block(BlockKind.Stone);
+            var saved = new SavedWorld(System.Guid.NewGuid(), "Room", world);
+            saved.Objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(12, 10)));
+            var host = new WorldHost(saved);
+            Body At(float x) => new Body(x, 10.4f, 0.8f, 0.8f);
+            WorldGuest Join(int player, string name, float x) => host.JoinHere(player,
+                new SavedCharacter(System.Guid.NewGuid(), name, Bag.ToStartWith()), At(x));
+            WorldGuest wick = Join(1, "Wick", 10.5f), reed = Join(2, "Reed", 14.5f);
+            var here = new List<(string, Spot?)>();
+            var there = new List<(string, Spot?)>();
+            using var listener = new WorldCueSounds(wick, (name, spot) => here.Add((name, spot)));
+            using (new WorldCueSounds(reed, (name, spot) => there.Add((name, spot))))
+            {
+                host.See(1, At(12.5f));
+                host.Tick(0.1);
+                host.Tick(0.2);
+                CollectionAssert.AreEqual(new (string, Spot?)[] { ("lamp-touched", null) }, here);
+                Assert.IsEmpty(there);
+
+                var from = new Spot(16, 15);
+                world[from] = new Block(BlockKind.Rubble);
+                host.Changed(from);
+                host.LooseGroundLandsNow();
+                host.LooseGroundLandsNow();
+                var expected = new (string, Spot?)[] { ("loose-trickle", from), ("loose-lands", new Spot(16, 10)) };
+                CollectionAssert.AreEqual(expected, there);
+                CollectionAssert.AreEqual(expected, here.GetRange(1, here.Count - 1));
+            }
+            var next = new Spot(17, 15);
+            world[next] = new Block(BlockKind.Rubble);
+            host.Changed(next);
+            host.LooseGroundLandsNow();
+            Assert.AreEqual(5, here.Count);
+            Assert.AreEqual(2, there.Count, "The previous session no longer hears the ground.");
+        }
+
+        [Test]
+        public void LooseGroundFadesFromTheCentreOfTheSpotAndTheLampIsPrivate()
+        {
+            var effects = WorldEffects.Load();
+            Assert.AreEqual((1f, 0f), effects.Mix("lamp-touched", false, 0, 0));
+            Assert.AreEqual(0f, effects.Mix("lamp-touched", true, 0, 0).volume);
+            var listener = new Body(16.25f, 10.5f, 0.8f, 0.8f);
+            foreach (string name in new[] { "loose-trickle", "loose-lands" })
+            {
+                Assert.AreEqual((0.25f, 0.5f), effects.MixAt(name, new Spot(30, 10), listener));
+                Assert.Less(effects.MixAt(name, new Spot(10, 10), listener).pan, 0f);
+                Assert.AreEqual(0.5f, effects.MixAt(name, new Spot(16, 3), listener).volume);
+                Assert.AreEqual(0f, effects.MixAt(name, new Spot(16, 19), listener).volume);
+            }
         }
 
         [Test]
