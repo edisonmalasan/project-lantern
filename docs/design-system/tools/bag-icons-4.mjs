@@ -43,6 +43,8 @@ const spiral = Array.from({ length: 61 }, (_, i) => {
   return [23.8 + r * Math.cos(a), 21.2 + r * Math.sin(a), 5.2 * (1 - t) ** .75 + .7];
 });
 const beads = (c, more) => spiral.map(([x, y, w]) => E(x, y, w + more, w + more, c)).join('');
+/** Where the curls of the moss wool lie: middle, size, turn. */
+const fleece = [[15, 14.6, 7], [25.6, 10.6, 6.6, 40], [33, 18.6, 6.4, 100], [22.6, 20.6, 6.6, 20], [9.6, 24.6, 6.6, -40], [18, 31.6, 7.4, 10], [29.6, 29, 7, 60]].map(([x, y, r, t = 0]) => [x, y, r, t]);
 /** A small bell that is asleep, hanging on its cord from the top. */
 const sleeper = (x, y, turn, c, dark) => L(`M${x} 2.6V${y - 7}`, ink, 4) + L(`M${x} 3V${y - 7}`, paperSh, 1.4) + G([
   E(0, 8, 2.6, 2.6, dark, out(1.7)), E(0, -7.4, 2, 2, c, out(1.7)),
@@ -156,11 +158,13 @@ const art = {
     P('M25 20.6L26 17.4H29L31 19.6L29 22.4H26Z', brassLt), P('M31 25.4H28.4Q27.6 29.6 28.2 33Q29.2 39.8 26.6 39.8Q28.4 32 26 26.4L35.6 25.4Z', '#8d6f36'),
   ].join(''),
 
-  // Grown, not shorn: a tuft of the hill in locks, with what else grows there.
+  // Grown, not shorn: a tuft of the hill, all curls, with what else grows there.
   'moss-wool': [
-    shape('M6.4 19.4Q1.6 16.6 4.6 12.4Q4 6.6 10 7Q12.6 2 18 4.4Q23.6 2 26.4 7Q32.6 6.6 33 12.6Q38.4 14.6 36.4 20Q39.6 25 41.4 33Q37 32 34.4 29.6Q35 36 32.6 41.4Q29 38 27.6 33Q26 37.6 21.6 40Q21 35 21.6 30.6Q18 33.6 13.6 33.4Q15.6 29.6 15.4 25.6Q11 27.6 6 26Q8.4 23 6.4 19.4Z', '#7b9357'),
-    P('M35.4 21Q38 25.4 39.4 31Q36 29.6 32.8 26Q33.4 33.6 31.8 38.6Q29 35 28 29Q26 34.6 22.8 37.4Q22.2 32.6 23.6 26.4Q20 31 15.8 32Q17.8 27.4 17 22Q13.4 25.4 9 25Q12.6 21.6 12 18.4Q17.6 21 21.4 18Q28 23 35.4 21Z', '#4f6640'),
-    L('M9 11Q14 10 14.4 15.4M18 7.4Q22.6 9.4 21 15M27 10.4Q29.6 11 29.6 13.4', '#4f6640', 1.8), daisy(28.6, 18, 3.3),
+    rim('M34 31Q41 29.6 40.4 34.4Q39 38 36 36', '#7b9357', 2), rim('M8 15Q3.6 12.6 6 8.4Q9 6.6 10 9.4', '#7b9357', 2),
+    fleece.map(([x, y, r]) => E(x, y, r, r, '#7b9357', out(2.4))).join(''), fleece.map(([x, y, r]) => E(x, y, r - .4, r - .4, '#7b9357')).join(''),
+    fleece.slice(4).map(([x, y, r]) => E(x + .6, y + 1.4, r - 1.8, r - 1.8, '#5f7a48')).join(''),
+    fleece.map(([x, y, r, t]) => G(L('M-5.6 1.6Q-5.4 -5 .6 -5Q5 -4.4 4.4 .2Q3.4 4 -.4 3Q-2.6 1.4 -.6 -.6', '#36492f', 1.7), `translate(${x} ${y}) rotate(${t}) scale(${r / 7.4})`)).join(''),
+    daisy(30.6, 14, 3.2),
   ].join(''),
 
   // The Hill Ram's: roots twisted into a spiral.

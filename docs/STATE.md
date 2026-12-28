@@ -50,7 +50,8 @@ As of **2026-12-28, 22:08** on `next-playtest` (`Messages 68`, `Save 19`; the ru
 |---|---|---|---|---|
 | `next-playtest` | Merged last: Wick's tones in the Unity pictures; before that the Night's pairs, cross twins and stall, and Peg's bun Quest | **68**, `Save 19` | `rules` `52307353804` green | The merges below |
 | `merge/night-whole` | Nobody Home's won house and gifts (`#93` `2L-7`, `2L-8`) and the whole Night (`#98` `2R-6`), already joined with `next-playtest` | **69** | `rules` `52310410427` green; `nobody-house-won` 39 of 39 noticed; `night-whole` 12 of 12 | The count `nobody-gifts` (`52309675359` running) |
-| `merge/accessory` | The same with the Accessory places (`3H.1`) joined | **70**, `Save 20` | `rules` `52313792950` running | The count `accessory-places` (`52304657903` running) |
+| `merge/accessory` | The same with the Accessory places (`3H.1`) joined | **70**, `Save 20` | `rules` `52313792950` green | The count `accessory-places` (`52304657903` running) |
+| `merge/boot` | The same with The Other Boot joined | **71** | `rules` `52315666501` running | The Boot's four counts |
 | `feat/boot-stall` (`e740d00f`) | The Other Boot, `2S-1` to `2S-5` in one branch | next | Green (`52306172853`), PASS | Its four counts (`boot-shadow` `52307381462` running, then `boot-fall`, `boot-twin`, `boot-stall`) |
 | `feat/cold-nose-mend` (`8f70d7eb`) → `feat/long-sting-2` (`388d8e86`) | `#91` Cold Nose, both halves; Long Sting, the first Line. By the Item Programmer and helpers. The second was made from the first before its mend | next numbers | Green (`52309002539`, `52310020615`), PASS | The counts `cold-nose`, `cold-nose-fetch`, `long-sting` |
 | `feat/camel-spit` (`e2356d0d`) | `#91` Camel Spit, by the Item Programmer | **66** or later | Green (`52278352150`), Producer PASS | Its count (47 mistakes) |
