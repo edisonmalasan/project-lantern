@@ -167,7 +167,7 @@ Measure in an isolated Release process on GitHub, one World at a time per worker
 
 #### First measurement, slice 1, plain walks without the surface
 
-[GitHub run 52400179350](https://github.com/edisonmalasan/project-lantern/actions/runs/52400179350), commit `9c54d4b0`, Release, 2000 ? 600. The tool cut the four roads, the Library dip and the eight shafts in stone. The walker started on the street. Seeds 1?100 both ways gave 200 checked Worlds from 200 Plans in 264 attempts. Both walks returned from every road end and the bottom. Neither found a trap.
+[GitHub run 52400179350](https://github.com/edisonmalasan/project-lantern/actions/runs/52400179350), commit `9c54d4b0`, Release, 2000 × 600. The tool cut the four roads, the Library dip and the eight shafts in stone. The walker started on the street. Seeds 1 to 100 both ways gave 200 checked Worlds from 200 Plans in 264 attempts. Both walks returned from every road end and the bottom. Neither found a trap.
 
 | What was measured | Largest result | Seed and side |
 |---|---:|---|
@@ -177,10 +177,10 @@ Measure in an isolated Release process on GitHub, one World at a time per worker
 | Total including checks and retries | 730.13 ms | 32, turned |
 | Warmed resident bytes | 142,245,888 | 86, unturned |
 | Peak resident bytes | 294,957,056 | 18, turned |
-| Increase over the same worker?s baseline | 154,456,064 bytes | 55, unturned |
+| Increase over the same worker's baseline | 154,456,064 bytes | 55, unturned |
 | Packed ground Chunks | 123,373 bytes | 1, unturned |
 
-Each row has its own maximum. The ground bytes exclude the Plan, objects and file overhead. The job took 6 min 42 s, so section 6.2 now applies. Seeds 1?50 run on a push. Before merging, run `gh workflow run rules.yml --ref feat/small-ground -F remaining_small=true` for seeds 51?100.
+Each row has its own maximum. The ground bytes exclude the Plan, objects and file overhead. The job took 6 min 42 s, so section 6.2 now applies. Seeds 1 to 50 run on a push. Before merging, run `gh workflow run rules.yml --ref feat/small-ground -F remaining_small=true` for seeds 51 to 100.
 
 ## 6. The checks
 

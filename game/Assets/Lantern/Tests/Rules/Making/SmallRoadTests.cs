@@ -97,6 +97,30 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheFrameAndTheSurfaceStillHaveTheirUsualChecks()
+        {
+            var spots = new[] { new Spot(0, 77), new Spot(75, 419), new Spot(60, 426), new Spot(made.Plan.Start.X - 10, 432) };
+            var old = spots.Select(spot => made.World[spot]).ToArray();
+            try
+            {
+                made.World[spots[0]] = default;
+                made.World[spots[1]] = new Block(BlockKind.HardStone);
+                made.World[spots[2]] = new Block(BlockKind.Rubble);
+                made.World[spots[3]] = new Block(BlockKind.Stone);
+                made.Plan.Surface[35] = 400;
+                var errors = WorldCheck.SmallFailures(made.World, made.Plan, east);
+                foreach (string check in new[] { "C01", "C08", "C10", "C11", "C13" })
+                    Assert.IsTrue(errors.Any(error => error.StartsWith(check)), check + " missing " + string.Join("\n", errors));
+            }
+            finally
+            {
+                made.Plan.Surface[35] = 420;
+                for (int i = 0; i < spots.Length; i++)
+                    made.World[spots[i]] = old[i];
+            }
+        }
+
+        [Test]
         public void AReservationKeepsItsOriginalStoneAtTheWavyBorder()
         {
             var spot = new Spot(186, 33);
