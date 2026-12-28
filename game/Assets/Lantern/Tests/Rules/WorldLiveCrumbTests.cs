@@ -141,7 +141,10 @@ namespace Lantern.Tests.Rules
         {
             House(170);
             AtTheLamp();
-            Pc reed = Joined(1, 171.5f, Customer(90, new Stack(ItemKind.Button, 6), new Stack(ItemKind.Felt, 1)));
+            SavedCharacter customer = Customer(90, new Stack(ItemKind.Button, 6), new Stack(ItemKind.Felt, 1));
+            var disk = new PretendDisk();
+            new Saves(disk).Save(customer, ThatEvening);
+            Pc reed = Joined(1, 171.5f, customer);
             Assert.AreEqual(ResidentAct.Housed, Walker.Act);
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(BakerKind, reed.Body)));
             Becomes(OnGround(174, 1), default);
@@ -152,7 +155,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, reed.Guest.Counter.Rows.Count);
             Leave(reed);
             Reopen();
-            reed = Joined(1, 171.5f, reed.Character);
+            // A lost line left the old character file. The reopened World kept the trades.
+            reed = Joined(1, 171.5f, new Saves(disk).OpenCharacter(customer.Id).It);
+            Assert.AreEqual((69, 0, 2), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Button), HostsBag(reed).CountOf(ItemKind.Felt)));
             Assert.AreEqual(Refusal.ShopShut, Buys(reed));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(BakerKind, reed.Body)));
             Assert.IsEmpty(reed.Guest.Counter.Rows);
@@ -295,6 +300,61 @@ namespace Lantern.Tests.Rules
             wick.Guest.CloseShop(wick.Body);
             PlayATick();
             Assert.AreEqual(OnGround(164), Walker.Next);
+        }
+
+        [Test]
+        public void LiveCrumbAnOpenSentAtTheLampCannotCatchUpAfterTheMove()
+        {
+            AtTheLamp();
+            Pc reed = Joined(1, CrumbAt, Customer(30));
+            byte[] open = Held(reed, reed.Guest.OpenShop(BakerKind, reed.Body));
+            House(170);
+            Play(3);
+            Assert.AreEqual(OnGround(171), Walker.Feet);
+            host.Hear(reed.Player, open);
+            Play(0.5);
+            Assert.AreEqual(Refusal.TooFar, (Refusal)reed.ToGuest.Sent.Last(bytes => bytes[0] == TellsAnswer)[5]);
+            Assert.IsFalse(reed.Guest.Counter.IsOpen);
+            reed.Body = new Body(171.5f, Ground + 0.4f, 0.8f, 0.8f);
+            host.See(reed.Player, reed.Body);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(BakerKind, reed.Body)));
+            Assert.AreEqual(Refusal.None, Buys(reed));
+        }
+
+        [TestCase(60, 1)]
+        [TestCase(60.1, 0)]
+        public void LiveCrumbASecondHitDoesNotExtendTheMinute(double elapsed, int rows)
+        {
+            AtTheLamp();
+            Pc wick = JoinedHere(1, CrumbAt, Customer(0, new Stack(ItemKind.Button, 12)));
+            host.Tick(100);
+            wick.Guest.OpenShop(BakerKind, wick.Body);
+            wick.Guest.Sell(10, 12, wick.Body);
+            Assert.IsTrue(host.ResidentHurt(BakerKind, 1));
+            Assert.AreEqual(1, wick.Guest.Counter.Rows.Count);
+            host.Tick(130);
+            Assert.IsTrue(host.ResidentHurt(BakerKind, 1));
+            host.Tick(100 + elapsed);
+            wick.Guest.OpenShop(BakerKind, wick.Body);
+            Assert.IsTrue(wick.Guest.Counter.IsOpen);
+            Assert.AreEqual(rows, wick.Guest.Counter.Rows.Count);
+        }
+
+        [Test]
+        public void LiveCrumbBeingSentHomeClosesBeforeAnyoneHearsTheNews()
+        {
+            House(170);
+            AtTheLamp();
+            Pc reed = Joined(1, 171.5f);
+            Assert.AreEqual(ResidentAct.Housed, Walker.Act);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(BakerKind, reed.Body)));
+            int before = reed.ToGuest.Sent.Count;
+            host.ResidentUnavailable += who => Assert.AreEqual(1, Told(reed, TellsCounter, before));
+            host.SetBoss(NearBaker(171));
+            Assert.AreEqual(1, Told(reed, TellsCounter, before));
+            Play(0.5);
+            Assert.AreEqual(ShopClosed.SentHome, reed.Guest.Counter.Why);
+            Assert.AreEqual(Refusal.TooFar, Asked(reed, reed.Guest.OpenShop(BakerKind, reed.Body)));
         }
     }
 }
