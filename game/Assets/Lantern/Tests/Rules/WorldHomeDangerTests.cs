@@ -132,12 +132,12 @@ namespace Lantern.Tests.Rules
         [TestCase(MobKind.LostPostman, 11f, MobAct.Strikes, true)]
         [TestCase(MobKind.LostPostman, 12f, MobAct.Strikes, true)]
         [TestCase(MobKind.LostPostman, 12.01f, MobAct.Strikes, false)]
-        [TestCase(MobKind.Gulp, 3f, MobAct.Hops, true)]
-        [TestCase(MobKind.Gulp, 3f, MobAct.Slides, true)]
+        [TestCase(MobKind.Trundler, 3f, MobAct.Hops, true)]
+        [TestCase(MobKind.Trundler, 3f, MobAct.Slides, true)]
         [TestCase(MobKind.PantomimeCamel, 3f, MobAct.Noose, true)]
         [TestCase(MobKind.WickSnipper, 3f, MobAct.Goes, false)]
         [TestCase(MobKind.WickSnipper, 3f, MobAct.Rests, false)]
-        [TestCase(MobKind.LuckyGulp, 3f, MobAct.Hops, false)]
+        [TestCase(MobKind.SummerBeetle, 3f, MobAct.Hops, false)]
         public void GoingHomeStopsAtTheLastMomentUnderAThreat(MobKind kind, float away, MobAct act, bool stops)
         {
             LampAt(140);

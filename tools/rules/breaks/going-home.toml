@@ -261,3 +261,135 @@ name = "A client spends the whole quoted Light instead of what remains"
 file = "game/Assets/Lantern/Rules/WorldGuest.Home.cs"
 old = "life, LightLeft, HealCosts(player)"
 new = "life, life.Light, HealCosts(player)"
+
+[[break]]
+name = "Somebody still on their way sets out again"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "guest.SentTo != 0 || "
+new = ""
+
+[[break]]
+name = "Home leads out of a boss fight"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (IsAnyFight)"
+new = "if (false)"
+
+[[break]]
+name = "Home leads out of the open Night"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (IsNightRunning)"
+new = "if (false)"
+
+[[break]]
+name = "The warning of the Night already keeps them here"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (IsNightRunning)"
+new = "if (night.Phase != NightPhase.None)"
+
+[[break]]
+name = "A fresh hit keeps nobody here"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "HomeHold.HitWait(guest.Life.HurtAt, clock) > 0"
+new = "false"
+
+[[break]]
+name = "The answer does not say how long to wait"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "result, HomeHold.HitWait(guest.Life.HurtAt, clock)"
+new = "result, 0"
+
+[[break]]
+name = "The Host forgets when they were hurt"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = "            HurtAt = now;\n"
+new = ""
+
+[[break]]
+name = "A hit that does nothing starts the wait anew"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = "if (Health == 0 || damage"
+new = "HurtAt = now;\n            if (Health == 0 || damage"
+
+[[break]]
+name = "Exactly five seconds after a hit is too soon"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "now < hurtAt + WaitsAfterHit"
+new = "now <= hurtAt + WaitsAfterHit"
+
+[[break]]
+name = "The seconds left are rounded down"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "Math.Ceiling("
+new = "Math.Floor("
+
+[[break]]
+name = "They vanish while a Mob attacks"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "MobsThere.Ids.Any(id => HomeHold.Threatens(world, MobsThere[id], here))"
+new = "false"
+
+[[break]]
+name = "A Postman eleven Blocks away does not count"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "Math.Max(ThreatWithin, mob.Line.AttackFar)"
+new = "ThreatWithin"
+
+[[break]]
+name = "A short attack counts only within its reach"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "Math.Max(ThreatWithin, mob.Line.AttackFar)"
+new = "mob.Line.AttackFar"
+
+[[break]]
+name = "A Mob threatens through stone"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "MobSight.Sees(world, mob.X, mob.Y, player, Math.Max(ThreatWithin, mob.Line.AttackFar))"
+new = "player.IsWithin(Math.Max(ThreatWithin, mob.Line.AttackFar), mob.X, mob.Y)"
+
+[[break]]
+name = "A Mob that only follows them counts"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "MobAct.Warns or"
+new = "MobAct.Goes or MobAct.Warns or"
+
+[[break]]
+name = "A warning does not count"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "MobAct.Warns or "
+new = ""
+
+[[break]]
+name = "A thrown attack under way does not count"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "MobAct.Strikes or "
+new = ""
+
+[[break]]
+name = "A slide does not count"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "MobAct.Slides or "
+new = ""
+
+[[break]]
+name = "A hop does not count"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = " or MobAct.Hops"
+new = ""
+
+[[break]]
+name = "A Mob that hurts nobody counts"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "mob.Line.Hit > 0 && "
+new = ""
+
+[[break]]
+name = "A camel's noose does not count"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "Camel.IsAttack(mob.Act)"
+new = "false"
+
+[[break]]
+name = "A beaten Mob still threatens"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "mob.Health > 0\n            && "
+new = ""

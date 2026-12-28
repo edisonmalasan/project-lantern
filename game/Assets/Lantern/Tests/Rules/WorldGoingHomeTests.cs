@@ -397,6 +397,33 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void GoingHomeSoonUsesUpTheirPressesEvenIfEachIsCancelled()
+        {
+            LampAt(170);
+            Pc a = Joined(1);
+            HomeKey(a);
+            byte[] begin = a.ToHost.Sent.Last();
+            a.ToHost.Cut();
+            HomeResult Begins(out int hold)
+            {
+                int number = 0;
+                Arrives(a, begin, message => number = BitConverter.ToInt32(message, 3));
+                hold = number;
+                return (HomeResult)a.ToGuest.Sent.Last(message => message[0] == 155)[8];
+            }
+
+            Assert.AreEqual(HomeResult.Lamp, Begins(out int trip));
+            for (int i = 0; i < 30; i++)
+            {
+                Arrives(a, begin.Take(15).Append((byte)2).Concat(BitConverter.GetBytes(trip)).ToArray());
+                Begins(out trip);
+            }
+            Assert.AreEqual(HomeResult.Retry, Begins(out trip));
+            Play(1);
+            Assert.AreEqual(HomeResult.Lamp, Begins(out trip));
+        }
+
+        [Test]
         public void GoingHomeSkipsALiveMobAndNeverWritesALampTouch()
         {
             LampAt(170);
