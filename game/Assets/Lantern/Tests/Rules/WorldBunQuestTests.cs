@@ -473,5 +473,303 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(BunStage.Ready, rejoined.Guest.Quests.Bun);
             Assert.AreEqual(Refusal.None, AskQuestSync(rejoined, QuestWish.TakeBun));
         }
+
+        // ---- Step 3: Handing over, Peg's 4 s pause, rewards and Owed
+
+        [Test]
+        public void HandingOverChecksReachBoundariesWakesAndFallsTime()
+        {
+            // 1. Taken 200 s ago while Peg sleeps -> A wakes Peg (1 Light less) and hands over; done & Peg walks after 4 s.
+            PegWorld(1, crumb: true);
+            WakeResident(BakerKind, Cellar(1, 105));
+            Play(4);
+            float crumbX = host.Counters(BakerKind).Value.X;
+            Pc a = JoinedHere(1, crumbX, With());
+            Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.TakeBun));
+            now += 200;
+            host.Tick(now);
+
+            Spot pegSpot = Cellar(1);
+            PutPlayerAt(a, pegSpot.X + 0.5f);
+            Assert.AreEqual(Refusal.TooFar, AskQuestSync(a, QuestWish.GiveBun), "sleeping Peg refuses GiveBun");
+            Assert.AreEqual(Refusal.None, a.Guest.Hold(ThreadEnd.OnObject(pegSpot), a.Body));
+            now += 0.5;
+            host.Tick(now);
+            Assert.AreEqual(2, Life(1).Light);
+            Assert.AreEqual(ResidentAct.ToLamp, Peg.Act);
+            Assert.IsNull(a.Guest.Quests.PegRight);
+
+            // Reach check: 3.1 Blocks away -> TooFar; 3.0 Blocks away -> done!
+            PutPlayerAt(a, Peg.Feet.X + 0.5f + 3.1f);
+            Assert.AreEqual(Refusal.TooFar, AskQuestSync(a, QuestWish.GiveBun));
+            PutPlayerAt(a, Peg.Feet.X + 0.5f + 3.0f);
+            Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.GiveBun));
+            Assert.AreEqual(BunStage.Done, a.Guest.Quests.Bun);
+            Assert.AreEqual(0, HostsBag(a).CountOf(ItemKind.Bun));
+            Assert.AreEqual(Refusal.Changed, AskQuestSync(a, QuestWish.GiveBun));
+            Assert.AreEqual(Refusal.Changed, AskQuestSync(a, QuestWish.TakeBun));
+
+            // 2. Boundary 300.0 warm vs 300.1 cold on GiveBun; healing NotYet, fallen TooFast, friend throws at 200 & hands over at 390.
+            PegWorld(1, crumb: true);
+            WakeResident(BakerKind, Cellar(1, 105));
+            FreePeg(1);
+            Play(4);
+            crumbX = host.Counters(BakerKind).Value.X;
+            double pegX = Peg.Feet.X + 0.5f;
+            Pc p1 = JoinedHere(1, crumbX, With());
+            Pc p2 = JoinedHere(2, (float)pegX, With());
+
+            double taken = now;
+            Assert.AreEqual(Refusal.None, AskQuestSync(p1, QuestWish.TakeBun));
+            now = taken + 200;
+            host.Tick(now);
+            int p1Slot = FindPlace(p1, ItemKind.Bun);
+            p1.Guest.Throw(p1Slot, 1, (float)pegX, Ground + 0.4f, p1.Body);
+            int id = loose.Ids.Single(x => loose[x].Kind == ItemKind.Bun);
+            loose.MoveTo(id, OnGround(Peg.Feet.X));
+            Assert.AreEqual(Refusal.None, p2.Guest.PickUp(id, p2.Body));
+            now = taken + 300.0;
+            host.Tick(now);
+            // At exact 300.0 still warm! First check healing/fallen refusal before handing over.
+            p2.Guest.Heal(p2.Body);
+            Assert.AreEqual(Refusal.NotYet, AskQuestSync(p2, QuestWish.GiveBun));
+            p2.Guest.StopHeal(p2.Body);
+            Assert.AreEqual(Refusal.None, AskQuestSync(p2, QuestWish.GiveBun));
+            Assert.AreEqual(BunStage.Done, p1.Guest.Quests.Bun);
+
+            // Separate run for 300.1 -> Changed & ColdBun; Peg falls while carrying -> time runs on, TooFar while fallen.
+            PegWorld(1, crumb: true);
+            WakeResident(BakerKind, Cellar(1, 105));
+            FreePeg(1);
+            Play(4);
+            crumbX = host.Counters(BakerKind).Value.X;
+            Pc holder = JoinedHere(1, crumbX, With());
+            double t0 = now;
+            Assert.AreEqual(Refusal.None, AskQuestSync(holder, QuestWish.TakeBun));
+            Assert.IsTrue(host.ResidentFalls(Carpenter));
+            PutPlayerAt(holder, Peg.Feet.X + 0.5f);
+            Assert.AreEqual(Refusal.TooFar, AskQuestSync(holder, QuestWish.GiveBun));
+            now = t0 + 250;
+            host.Tick(now);
+            Assert.That(JoinedHere(2, crumbX, With()).Guest.Quests.Seconds, Is.InRange(49f, 51f));
+            now = t0 + 300.1;
+            host.Tick(now);
+            Assert.AreEqual(ItemKind.ColdBun, HostsBag(holder)[FindPlace(holder, ItemKind.ColdBun)].Kind);
+            Assert.AreEqual(Refusal.Changed, AskQuestSync(holder, QuestWish.GiveBun));
+        }
+
+        [Test]
+        public void PegStopsFourSecondsAfterStepBreaksGroundBossWakeAndLampWait([Values] bool readerLeaves)
+        {
+            // 1. Mid-step GiveBun -> finishes that step, stands still 4.0 s, B joins at +2 s, then walks on together!
+            PegWorld(1, crumb: true);
+            WakeResident(BakerKind, Cellar(1, 105));
+            FreePeg(1);
+            Play(4);
+            float crumbX = host.Counters(BakerKind).Value.X;
+            Pc a = JoinedHere(1, crumbX, With());
+            Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.TakeBun));
+
+            // Advance until Peg is mid-step toward lamp.
+            PlayUntil(() => Peg.Next.HasValue, 5);
+            Spot finishSpot = Peg.Next.Value;
+            double stepEnd = Peg.Since + ResidentState.StepSeconds;
+            PutPlayerAt(a, finishSpot.X + 0.5f);
+            Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.GiveBun));
+
+            now = stepEnd;
+            host.Tick(now);
+            Assert.AreEqual((finishSpot, (Spot?)null), (Peg.Feet, Peg.Next));
+
+            // Save & open within the 4 s -> 4 s not saved, Peg walks immediately on reopen!
+            Reopen();
+            Pc afterSave = JoinedHere(1, finishSpot.X + 0.5f, With());
+            host.Tick(now + 0.3);
+            Assert.IsNotNull(Peg.Next, "4 s pause is not saved");
+
+            // Fresh run for full 4.0 s pause + B joining 2 s later.
+            PegWorld(1, crumb: true);
+            WakeResident(BakerKind, Cellar(1, 105));
+            FreePeg(1);
+            Play(4);
+            a = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
+            Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.TakeBun));
+            PlayUntil(() => Peg.Next.HasValue, 5);
+            finishSpot = Peg.Next.Value;
+            stepEnd = Peg.Since + ResidentState.StepSeconds;
+            PutPlayerAt(a, finishSpot.X + 0.5f);
+            Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.GiveBun));
+            now = stepEnd;
+            host.Tick(now);
+
+            now = stepEnd + 2.0;
+            host.Tick(now);
+            Pc b = Joined(2, finishSpot.X + 0.5f);
+            Assert.IsNull(b.Guest.Residents[Carpenter].Next);
+            Assert.AreEqual(finishSpot, b.Guest.Residents[Carpenter].Feet);
+
+            now = stepEnd + 3.9;
+            host.Tick(now);
+            Assert.IsNull(Peg.Next);
+
+            now = stepEnd + 4.0;
+            host.Tick(now);
+            Assert.IsNotNull(Peg.Next);
+            Play(0.2);
+            Assert.AreEqual(Peg.Feet, b.Guest.Residents[Carpenter].Feet);
+
+            // 2. Peg waits at lamp with room ready and A standing within 3 -> sets out 14 s later (or 4 s if A leaves!).
+            BothByTheLamp();
+            House(220);
+            Pc giver = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
+            Assert.AreEqual(Refusal.None, AskQuestSync(giver, QuestWish.TakeBun));
+            PutPlayerAt(giver, Peg.Feet.X + 0.5f);
+            double handAt = now;
+            Assert.AreEqual(Refusal.None, AskQuestSync(giver, QuestWish.GiveBun));
+            if (readerLeaves)
+                PutPlayerAt(giver, 150f);
+            host.Tick(handAt + 3.9);
+            Assert.AreEqual(ResidentAct.Waiting, Peg.Act);
+            host.Tick(handAt + 4.0);
+            if (readerLeaves)
+                Assert.AreEqual(ResidentAct.ToRoom, Peg.Act);
+            else
+            {
+                Assert.AreEqual(ResidentAct.Waiting, Peg.Act);
+                host.Tick(handAt + 13.9);
+                Assert.AreEqual(ResidentAct.Waiting, Peg.Act);
+                host.Tick(handAt + 14.0);
+                Assert.AreEqual(ResidentAct.ToRoom, Peg.Act);
+            }
+
+            // 3. Digging ground under Peg while thanking drops immediately; fall / boss wake do not wait.
+            BothByTheLamp();
+            Pc digger = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
+            Assert.AreEqual(Refusal.None, AskQuestSync(digger, QuestWish.TakeBun));
+            PutPlayerAt(digger, Peg.Feet.X + 0.5f);
+            Assert.AreEqual(Refusal.None, AskQuestSync(digger, QuestWish.GiveBun));
+            Spot underPeg = new Spot(Peg.Feet.X, Peg.Feet.Y - 1);
+            truth[underPeg] = default;
+            host.Changed(underPeg);
+            host.Tick(now + 0.3);
+            Assert.Less(Peg.Feet.Y, Ground, "drops immediately during 4 s thank pause");
+
+            // Fall and boss-wake do not wait for the 4 s pause.
+            PegWorld(1, crumb: true);
+            WakeResident(BakerKind, Cellar(1, 105));
+            FreePeg(1);
+            Play(4);
+            Pc g2 = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
+            Assert.AreEqual(Refusal.None, AskQuestSync(g2, QuestWish.TakeBun));
+            PutPlayerAt(g2, Peg.Feet.X + 0.5f);
+            Assert.AreEqual(Refusal.None, AskQuestSync(g2, QuestWish.GiveBun));
+            host.SetBoss(NearBaker(Peg.Feet.X));
+            Assert.AreEqual(ResidentAct.Waiting, Peg.Act, "boss wake puts walking Peg at lamp at once without waiting 4 s");
+
+            BothByTheLamp();
+            Pc g3 = JoinedHere(1, host.Counters(BakerKind).Value.X, With());
+            Assert.AreEqual(Refusal.None, AskQuestSync(g3, QuestWish.TakeBun));
+            PutPlayerAt(g3, Peg.Feet.X + 0.5f);
+            Assert.AreEqual(Refusal.None, AskQuestSync(g3, QuestWish.GiveBun));
+            Assert.IsTrue(host.ResidentFalls(Carpenter));
+            Assert.AreEqual(ResidentAct.Fallen, Peg.Act, "fall happens at once without waiting 4 s");
+        }
+
+        [Test]
+        public void RewardPaysAllPresentIncludingFallenWithOwedAndLimitsAndSlowLine()
+        {
+            // 1. Three players (one Ghost), one full bag, one with 98 potions & rest full; D joins later -> nothing.
+            TwoCounters();
+            float crumbX = host.Counters(BakerKind).Value.X;
+            float pegX = host.Counters(Carpenter).Value.X;
+
+            Pc a = Joined(1, crumbX, Customer(0));
+            SavedCharacter bChar = Customer(0);
+            for (int p = 1; p < Bag.Places; p++)
+                bChar.Bag.Put(p, new Stack(ItemKind.Brick, 1));
+            Pc b = Joined(2, pegX, bChar); // 100% full
+
+            SavedCharacter cChar = Customer(0);
+            for (int p = 1; p < Bag.Places; p++)
+                cChar.Bag.Put(p, p == 10 ? new Stack(ItemKind.RestPotion, 98) : new Stack(ItemKind.Brick, 1));
+            Pc c = Joined(3, pegX, cChar); // 98 potions in slot 10, all else full!
+            host.Hurt(3, 100, HurtFrom.Boss); // c is a Ghost!
+
+            var rewards = new Dictionary<int, QuestReward>();
+            foreach (Pc pc in new[] { a, b, c })
+                pc.Guest.QuestDone += r => rewards[pc.Player] = r;
+
+            Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.TakeBun));
+            PutPlayerAt(a, pegX);
+            Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.GiveBun));
+            Play(0.5);
+
+            // All 3 receive 60 coins; A gets 2 Rest potions (not owed); B gets 0 in bag + 2 owed; C gets 99 + 1 owed!
+            Assert.AreEqual((60, 2, false), (Coins(a), HostsBag(a).CountOf(ItemKind.RestPotion), rewards[a.Player].Owed));
+            Assert.AreEqual((60, 0, true), (Coins(b), HostsBag(b).CountOf(ItemKind.RestPotion), rewards[b.Player].Owed));
+            Assert.AreEqual((60, 99, true), (Coins(c), HostsBag(c).CountOf(ItemKind.RestPotion), rewards[c.Player].Owed));
+            Assert.AreEqual((60, 60, 60), (a.Character.Coins, b.Character.Coins, c.Character.Coins));
+            Assert.AreEqual(2, b.Character.Owed.Things.Single().Count);
+            Assert.AreEqual(1, c.Character.Owed.Things.Single().Count);
+            Assert.AreEqual((a.Player, false), (rewards[b.Player].By, rewards[b.Player].Door));
+
+            // Freeing one slot on B triggers TakeOwed -> 2 Rest potions move from Owed to bag!
+            Assert.AreEqual(Refusal.None, Asked(b, b.Guest.Throw(1, 1, pegX, Ground + 0.4f, b.Body)));
+            Play(0.5);
+            Assert.AreEqual(2, b.Character.Bag.CountOf(ItemKind.RestPotion));
+            Assert.IsTrue(b.Character.Owed.IsNothing);
+
+            // Potions do NOT count toward Crumb's 5-a-day Rest potion limit!
+            Assert.AreEqual(Refusal.None, Asked(a, a.Guest.OpenShop(BakerKind, a.Body)));
+            Play(0.3);
+            for (int buy = 0; buy < 5; buy++)
+            {
+                a.Character.Coins = 100; // Wait: must set Host coins!
+                host.WhoIs(a.Player).Coins = 100;
+                Assert.AreEqual(Refusal.None, Buys(a, ItemKind.RestPotion));
+            }
+            Assert.AreEqual(7, HostsBag(a).CountOf(ItemKind.RestPotion));
+
+            // Late joiner D gets nothing and Quest stays Done across save/reopen!
+            Pc d = Joined(4, crumbX, Customer(0));
+            bool dGotReward = false;
+            d.Guest.QuestDone += _ => dGotReward = true;
+            Play(0.5);
+            Assert.IsFalse(dGotReward);
+            Assert.AreEqual((0, 0), (Coins(d), HostsBag(d).CountOf(ItemKind.RestPotion)));
+            Reopen();
+            Pc afterReopen = JoinedHere(1, crumbX, Customer(0));
+            Assert.AreEqual(BunStage.Done, afterReopen.Guest.Quests.Bun);
+            Assert.AreEqual(Refusal.Changed, AskQuestSync(afterReopen, QuestWish.TakeBun));
+
+            // 2. Slow/lossy line at 299.9 s: reaches Host in time -> Done, or past 300.0 -> Changed/Cold; never paid twice!
+            foreach (double sendAtOffset in new[] { 299.85, 299.95 })
+            {
+                TwoCounters();
+                float cx = host.Counters(BakerKind).Value.X;
+                float px = host.Counters(Carpenter).Value.X;
+                Pc slow = Joined(1, cx, Customer(0));
+                int doneCount = 0;
+                slow.Guest.QuestDone += _ => doneCount++;
+                double start = now;
+                Assert.AreEqual(Refusal.None, AskQuestSync(slow, QuestWish.TakeBun));
+                PutPlayerAt(slow, px);
+                now = start + sendAtOffset;
+                host.Tick(now);
+                slow.Guest.AskQuest(QuestWish.GiveBun, slow.Body);
+                Play(1.0);
+                if (slow.Guest.Quests.Bun == BunStage.Done)
+                {
+                    Assert.AreEqual((1, 60, 2), (doneCount, Coins(slow), HostsBag(slow).CountOf(ItemKind.RestPotion)));
+                    Assert.AreEqual(Refusal.Changed, AskQuestSync(slow, QuestWish.GiveBun));
+                    Assert.AreEqual((1, 60, 2), (doneCount, Coins(slow), HostsBag(slow).CountOf(ItemKind.RestPotion)));
+                }
+                else
+                {
+                    Assert.AreEqual((0, 0, 0), (doneCount, Coins(slow), HostsBag(slow).CountOf(ItemKind.RestPotion)));
+                    Assert.AreEqual(ItemKind.ColdBun, HostsBag(slow)[FindPlace(slow, ItemKind.ColdBun)].Kind);
+                }
+            }
+        }
     }
 }
