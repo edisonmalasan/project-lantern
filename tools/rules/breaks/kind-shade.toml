@@ -21,14 +21,14 @@ new = "!dashing"
 [[break]]
 name = "everyone has the hat"
 file = "game/Assets/Lantern/Rules/ParasolHat.cs"
-old = "bag.CountOf(ItemKind.ParasolHat) > 0"
-new = "bag.CountOf(ItemKind.ParasolHat) >= 0"
+old = "bag.IsWearing(ItemKind.ParasolHat)"
+new = "true"
 
 [[break]]
 name = "a second copy stops the first"
 file = "game/Assets/Lantern/Rules/ParasolHat.cs"
-old = "bag.CountOf(ItemKind.ParasolHat) > 0"
-new = "bag.CountOf(ItemKind.ParasolHat) == 1"
+old = "bag.IsWearing(ItemKind.ParasolHat)"
+new = "System.Linq.Enumerable.Count(bag.Gear, piece => piece.Value.Kind == ItemKind.ParasolHat) == 1"
 
 [[break]]
 name = "the hat always caps at ten"

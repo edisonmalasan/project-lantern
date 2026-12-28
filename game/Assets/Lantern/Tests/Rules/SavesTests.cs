@@ -1473,7 +1473,7 @@ namespace Lantern.Tests.Rules
         public void AccessoryPlacesOpenACharacterFromVersion17AndMigrateOnlyOnce()
         {
             // Version 17 fixture with a v3 bag. Soles, Soft Landing, Parasol Hat and Second Knot.
-            const string old = "TE5UTgIRBQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCARXcmVuOwAAAAAAAAAwAAAAQgMECgABADcAAQAAABQAAQBNAAIAAAAZAAEAgwACAAAAHgABADgAAQAAAAA+rXPaAAAAAAAAAAAAAAAAAAAAABMAAABIAQgAAABNAQAAU6HxbwBACHMWCAAAAEcBAADtJuiODgAAAFMBAAAAAAAAAAA5aqggOQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIAAABLAQQAAAA3ADgATQCDAFxZbfz/kscO";
+            const string old = "TE5UTgIRBQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCARXcmVuOwAAAAAAAAAwAAAAQgMECgABADcAAQAAABQAAQBNAAIAAAAZAAEAgwACAAAAHgABADgAAgAAAAB7ZcyTAAAAAAAAAAAAAAAAAAAAABMAAABIAQgAAABNAQAAU6HxbwBACHMWCAAAAEcBAADtJuiODgAAAFMBAAAAAAAAAAA5aqggOQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIAAABLAQQAAAA3ADgATQCDAFxZbfwzYFU4";
             var disk = new PretendDisk(new Dictionary<string, byte[]> { [Main] = Convert.FromBase64String(old) });
             var saves = new Saves(disk);
             var who = saves.OpenCharacter(Id).It;
@@ -1481,6 +1481,8 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { ItemKind.SoftLanding, ItemKind.ParasolHat, ItemKind.FeltSoles },
                 bag.Gear.Select(p => p.Value.Kind));
             Assert.AreEqual(ItemKind.SecondKnot, bag[30].Kind);
+            Assert.IsTrue(bag.IsWearing(ItemKind.SoftLanding));
+            Assert.AreEqual(10, ParasolHat.FallLimit(bag, 20, true, false, false));
             var first = new WearPlace(WearKind.Accessory);
             Assert.IsTrue(bag.TakeOff(first, ItemKind.SoftLanding));
             bag.SetHidden(first, true);
