@@ -1,4 +1,4 @@
-# Crumb's shop on the Host (#94, slice 2): open, buy, sell, close, and what is known and saved.
+# Crumb's shop on the Host (#94, slices 2 and 3): open, buy, sell, swap, close, and what is known and saved.
 
 [[break]]
 name = "the reach is longer"
@@ -85,17 +85,13 @@ if (false)
                 return Refusal.ShopShut;"""
 
 [[break]]
-name = "a shut shop buys"
+name = "a shut shop takes what the player offers"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
-old = """
-if (!asked.Guest.ShopIsOpen)
-                return Refusal.ShopShut;"""
-new = """
-if (false)
-                return Refusal.ShopShut;"""
+old = 'Refusal why = CanTrade(asked.Guest);'
+new = 'Refusal why = Refusal.None;'
 
 [[break]]
-name = "swapping says nothing of a shut shop"
+name = "taking back says nothing of a shut shop"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
 old = '=> asked.Guest.ShopIsOpen ? Refusal.NotForSale : Refusal.ShopShut;'
 new = '=> Refusal.NotForSale;'
@@ -139,8 +135,8 @@ new = ''
 [[break]]
 name = "another thing is sold"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
-old = '|| asked.Bag[place].Thing != seen)'
-new = ')'
+old = 'if (!asked.Bag.Holds(place, seen))'
+new = 'if (!Bag.CanHold(place))'
 
 [[break]]
 name = "any number is sold"
