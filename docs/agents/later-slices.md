@@ -27,14 +27,10 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** so `STATE.md` stays sho
 
 ## Painter's queue & Artist follow-ups
 
-- **Raster painting is paused** while all three `codex` accounts are empty (since 2026-12-26 09:28; only `codex` can paint).
-- **Next for the painter, in order** (prompts ready in [painted-meadow.md](../design-system/painted-meadow.md)):
-  1. Crumb's stall
-  2. Hill Ram's body and head
-  3. Crowcoat
-  4. Dandelion Owlet
-  5. Standing Forge 3 (`2 × 2` Blocks), its bag icon, and cold iron bar icon
-  6. Field stone again (polish only)
-  7. Later: Lucky Gulp and the three bees
-- **Workshop audition (`art/audition-inventory` `ab0d492b`, [audition-verdict.md](../design-system/audition-verdict.md)):** of 64 trial icons, 14 can be bag icons after one colour step, 25 are models only, 25 are left.
-- **Artist follow-ups:** in `SwingOwn` the friend's thread runs back across the mask ([Brief j](briefs.md#j-artist-and-animator-bc7-ready-first-evening-sheets-and-swingown-fix)); badges for freely mixed mask/flame looks; `docs/design-system/pictures/game-*` still show lamp heads until Unity runs.
+- **Raster painting is active again** (`codex`, `codex_2`, `codex_3` answering since 2026-12-26 15:00). Done and merged since then: Crumb's bakery stall (`art/crumbs-stall`), Hill Ram body/head & 24-cut motion (`art/hill-ram-repaint`, `art/hill-ram-parts`), Crowcoat (`art/crowcoat`), Dandelion Owlet (`art/dandelion-owlet`).
+- **Next for the painter, in order** (prompts in [painted-meadow.md](../design-system/painted-meadow.md#paintings-to-order-next-in-order-of-use-once-image-generation-resumes)):
+  1. Field stone in moss (Meadow sheet 3 repaint — seen under every foot from minute 0; [Brief 2](briefs.md#2-art-director-review-audition-icons-and-paint-field-stone-in-moss))
+  2. Standing Forge 3 (`2 × 2` Blocks), its bag icon, and cold iron bar icon
+  3. Later: Lucky Gulp and the three bees
+- **Workshop audition (`art/audition-inventory` `ab0d492b`, [audition-verdict.md](../design-system/audition-verdict.md)):** 14 usable bag icons merged (`3b711ef4`, waiting on Art Director & Lead check); 25 are models only, 25 are left.
+- **Artist follow-ups:** Crowcoat & Dandelion Owlet motion/pass-2 packing; badges for freely mixed mask/flame looks; `docs/design-system/pictures/game-*` still show lamp heads until Unity runs. (`SwingOwn` was fixed and merged in `art/first-world-sheets`.)

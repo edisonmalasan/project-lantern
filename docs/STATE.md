@@ -30,14 +30,14 @@ What it means day to day:
 
 ## Where we are
 
-As of **2026-12-26, 15:55** on `next-playtest` (`71c58a3e`; last full `rules` run `51915750818` was at `1c2921e4`, before `gulp-gate`). **The Unity half is underway** ([unity-side.md](sandbox/unity-side.md), [decision 77](decisions.md)): U1, plain colours, 49 BC7 sheets + `unity-pictures.md`, dig/place art + `mask-motion-next.json`, Hill Ram, Crumb's stall, pacing & sound clips merged.
+As of **2026-12-28, 08:30** on `next-playtest` (`a82f3b4f`; full `rules` run `52194102365` at `69366227`, plus `ChunkPainterTests` fix `3ed0898e`). Team resumed at 08:17. **Merged today:** U3, U4, Hill Ram parts, Crowcoat, Owlet, 14 audition bag icons (`3b711ef4`, 52 sheets), `first-world-shell-ui.md` (`a82f3b4f`), `state-1555`, `map-redesign-review`, `words-step-2-3`.
 
-**U2–U10 & U4b are built as rules; `feat/unity-world` (`1eaa4b5b`) joins U1–U8 with U9 & S2 (uncompiled), and S1/S3/S4/S5 are in work.** Settled: lit pictures read light in their shader (no dark overlay, `#43`); players/Mobs pass in front of Crumb's stall. See [coverage-user-list.md](sandbox/coverage-user-list.md) & [tickets.md](agents/tickets.md).
+**`feat/unity-world` (`1907edf7`) joins U1, U3–U4, U5–U8, U9, U10 & S1–S5** (not U4b `78067842` or U2 fix `e0354af0`; `rules` `51920414273` green at `0b6f375e`, QA passed source, **nothing compiled in Unity**). See [unity-side.md](sandbox/unity-side.md), [coverage-user-list.md](sandbox/coverage-user-list.md) & [tickets.md](agents/tickets.md).
 
 - **Step 0 (The fight):** built (`StartScreen`, `Playable`, Old Hush); last Unity run cut off by crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)); 48 mask sheets + C# merged, never compiled.
-- **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** rules, U1 fixed World, 49 BC7 cut sheets, plain colours, dig/place art and single sound clips merged; **U2–U10 & Unity shell S1–S5 in flight, nothing compiled in Unity yet**.
-- **Step 2 (First lands & home):** nearly all rules merged (`Messages.Version` 53 with Gulp gate `#69` closed, World file 15), plus painted Meadow, Crumb's stall, Hill Ram body/head, Gulp/Crumb motion, flattened three, wireframes with masks and sounds 1–6.
-- **Step 3 (Small World, 2000 × 600):** spec, places, numbers, screens (incl. redrawn map/delivery), trap sounds, `3C.1–2` (`#97` closed), `3F.1`/`3F.3` and `3S.1`+`3S.2` slice 1 merged ([decision 75](decisions.md)).
+- **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** rules, U1, U3, U4, 52 BC7 cut sheets, plain colours, dig/place art, shell UI review & sound clips merged; **U2 fix, U4b, U5–U8, U10 & shell S1–S5 uncompiled**.
+- **Step 2 (First lands & home):** rules (`Messages` 53, World file 15), step-2 missing words, painted Meadow, Crumb's stall, Hill Ram, Crowcoat, Dandelion Owlet, Gulp/Crumb motion, flattened three & sounds 1–6 merged.
+- **Step 3 (Small World, 2000 × 600):** spec, places, numbers, screens (2 map mends in work), `words-step-3.md`, trap sounds, `3C.1–2`, `3F.1`/`3F.3` & `3S.1`+`3S.2` slice 1 merged ([decision 75](decisions.md)).
 - **Step 4 (4a Water, 4b Other evil):** 15 open questions settled ([decision 76](decisions.md)); **no tickets before step 3 is played in Unity**.
 - **Step 5 (5a Our city, 5b Wild nights):** designed on paper ([roadmap.md](sandbox/roadmap.md)); not built.
 - **Step 6 (The Turning Point):** designed on paper; World-changing boss question open for the user.
@@ -48,21 +48,22 @@ As of **2026-12-26, 15:55** on `next-playtest` (`71c58a3e`; last full `rules` ru
 
 | Branch | What | Versions | Tests and QA | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` (`71c58a3e`) | Merged since 15:35: `gulp-gate` (`#69` closed), Crumb's stall, Hill Ram, `first-world-sheets-3` (49 sheets, `unity-pictures.md`), `map-and-delivery-redesign` | **53**, World **15** | `gulp-gate` green & counted (`51915817141`) | Full `rules` run after `f309c523`; design/art review of `map-and-delivery-redesign` |
-| `feat/grid-mover` (`a439a5c1`), `feat/world-session` (`dc58ab7d`), `feat/chunk-looks` (`bea418c5`) | U2 grid mover, U3 session & saver, U4 Chunk views/looks | no change | Green, QA PASS | Running/queued `breaks`: `51915750791`, `51912714523`, `51915754501` |
-| `feat/world-hand` (`fd272f49`), `feat/thread-on-blocks` (`900cd8ab`), `feat/light-picture` (`0d381061`), `feat/world-bar` (`fdb5878a`) | U5 hand (41), U6 thread (30), U7 light (50), U8 quick bar & pickup (22) | no change | All green (`U6` `51915694739`, `U8` `51915981913`), QA PASS | Counts in order: `world-hand`, `thread-hand`, `light-picture`, `world-bar` |
-| `feat/friend-digs` (`73a009e5`) | U10 friend sees dig & place + `SwingHand`/`FriendHand` (`#41`) | **54**, World **15** | Full run `51916888679` green, QA PASS | Count `friend-digs` (25) after U8 |
-| `feat/plain-looks` (`78067842`) | U4b open doors, slopes, half Blocks, bare soil (with `art/plain-blocks-2`) | no change | Full run `51917220896` green | QA verdict, then count (31 new mistakes) after U10 |
-| `feat/unity-world` (`1eaa4b5b`) & `feat/world-controls` (`acf0ebfe`) | Join of U1–U8 + U9 & S2 (`unity-world`, `51917258198` green at `9e8756e3`, QA PASS); S4 in work (`world-controls`) | **53** / **54** | `9e8756e3` green, QA PASS; S1/S3/S4/S5 in work | S1, S3, S4, S5, U4b/U10 join, real Unity compile (never merge uncompiled) |
+| `next-playtest` (`a82f3b4f`) | Merged today: U3, U4, Hill Ram, Crowcoat, Owlet, 14 bag icons (`3b711ef4`), `first-world-shell-ui` (`a82f3b4f`), `state-1555`, `map-redesign-review`, `words-step-2-3` | **53**, World **15** | U3 & U4 clean; `ChunkPainterTests` updated (`3ed0898e`) | Full `rules` run after `3ed0898e`; reviews of words & icons |
+| `feat/world-hand` (`fd272f49`), `feat/light-picture` (`0d381061`), `feat/thread-on-blocks` (`900cd8ab`) | U5 hand (41), U7 light (50), U6 thread (30) | no change | Green, QA PASS | Counts queued: `52193958388`, `52193962551`, `52194009354` |
+| `feat/grid-mover` (`e0354af0`) | U2 grid mover + missed-mistake test fix (`e0354af0`) | no change | Fix pushed by Gameplay | Lead review of `e0354af0`, then recount (next in queue) |
+| `feat/world-bar` (`fdb5878a`), `feat/friend-digs` (`73a009e5`) | U8 quick bar (22), U10 friend dig/place (`SwingHand`/`FriendHand`, 25) | **54** (U10) | Both green, QA PASS | Counts after `grid-mover`: `world-bar`, then `friend-digs` |
+| `feat/plain-looks` (`78067842`) | U4b open doors, slopes, half Blocks, bare soil (with `art/plain-blocks-2`) | no change | Full run `51917220896` green | Independent review (Item Programmer), then count (31) after `friend-digs` |
+| `feat/unity-world` (`1907edf7`) | Join of U1, U3–U8 (pre-fix U2), U9, U10 & S1–S5 | **54** | `51920414273` green (`0b6f375e`), QA passed source | Join U4b & U2 fix `e0354af0`, then real Unity compile (never merge uncompiled) |
+| `feat/world-cues` (in work) & `art/warning-tint-rule` (`8a1edfd7`) | S5 `#41` Guest sound cues (res. `Messages 55`, Host `150 WorldCue`); warning-tint note in `style.md` | **55** (res.) | In work (Gameplay) / unmerged | Build, green run, review & count; Producer/Artist check on `8a1edfd7` |
 
 ## 4. Working now, and next when a place is free
 
-Accounts, idle timestamps and ranked next jobs live in [roster.md](agents/roster.md); ready briefs in [briefs.md](agents/briefs.md).
+Accounts, idle times, independent reviewers and ranked next jobs live in [roster.md](agents/roster.md); ready briefs in [briefs.md](agents/briefs.md).
 
-- **Working now (6 of 6; 5 once Assistant Producer ends):** Producer; Gameplay Programmer (S1, then S3); Item Programmer (S4 `feat/world-controls`, then S5); Art Director (Crowcoat, then Ram's red horn, then Dandelion Owlet); Artist and Animator (`running` per `t3_thread_list`); Assistant Producer (`docs/state-1555`).
-- **Free now (code/QA):** Lead Programmer (finished `1eaa4b5b`; ready to join S1/S3/S4/S5), QA Tester (finished `15:54`; ready for S4/S1/S3).
-- **Top 3 free-role briefs:** UI/UX ([Brief 1](agents/briefs.md#1-uiux-designer-evening-1-shell-ui-contract-for-s1-and-s4)), Game Designer ([Brief 2](agents/briefs.md#2-game-designer-rule-review-of-merged-docsmap-and-delivery-redesign)), Artist next ([Brief 3](agents/briefs.md#3-artist-and-animator-14-approved-audition-bag-and-quick-bar-icons)).
-- **Waiting / later:** Extra-worker briefs `b`–`e` wait after the Unity shell unless a slot stays empty. Writer returns **2026-12-27, 13:00** ([Brief h](agents/briefs.md#h-writer-designer-remaining-words-113-step-3-lines-and-four-traps)).
+- **Working now (5 of 6; 4 once Assistant Producer ends):** Producer (`claudeAgent_2`); Lead Programmer (review `e0354af0`, join U4b into `feat/unity-world`); Gameplay Programmer (`feat/world-cues` S5 `#41`, `Messages 55` res.); UI/UX (finished `docs/first-world-shell-ui` `a640d432`, 2 map mends next); Assistant Producer (`docs/state-1228`). Artist finished `art/audition-bag-icons` (`3a130850`).
+- **Top idle-role briefs (1–2):** Item Programmer ([Brief 1](agents/briefs.md#1-item-programmer-independent-review-of-u4b-featplain-looks-78067842)), Art Director ([Brief 2](agents/briefs.md#2-art-director-review-audition-icons-and-paint-field-stone-in-moss)).
+- **Top idle-role briefs (3–4):** Game Designer ([Brief 3](agents/briefs.md#3-game-designer-rule-review-of-merged-docswords-step-2-3)), Marketing ([Brief 4](agents/briefs.md#4-marketing-search-three-new-step-3-trap-names), blocked by account).
+- **Blocked / paused:** QA Tester & Marketing (account switched off — user decision, §5 #6); Sound Composer (`claudeAgent` out until `2026-12-30, 03:00`). Extra-worker briefs `b`, `e`, `d`, `c` wait unless a slot stays empty.
 
 ## 5. What only the user can do
 
@@ -72,6 +73,7 @@ Accounts, idle timestamps and ranked next jobs live in [roster.md](agents/roster
 3. **Painting credits:** nothing to do. The `codex` accounts answer again since 2026-12-26, about 15:00, and the painter works through [the queue](agents/later-slices.md#painters-queue--artist-follow-ups).
 4. **Approve deleting ~310 old branches:** merged and finished `count/*`/`check/*` branches on GitHub await your yes; nothing is deleted before then.
 5. **Story answers before step 5:** which boss changes the World (*Long Patience* in `design.md` vs recommended *Long Herd* in newer sheets), and great wave only far out at the Shores ([story-lands.md](sandbox/story-lands.md)).
+6. **QA Tester and Marketing account:** `antigravity_4` is switched off for this project, so neither role can start; turn it back on or choose another account for both ([goal.md](goal.md), rule 7).
 
 ## 6. Rules for working and merging
 
