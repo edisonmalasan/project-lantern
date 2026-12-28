@@ -71,8 +71,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.TooFar, AskQuestSync(a, QuestWish.Door));
             PutPlayerAt(a, px, py + 1f);
             host.Hurt(a.Player, 1, HurtFrom.Boss);
-            a.Guest.Heal(a.Body);
             Play(0.3);
+            a.Guest.Heal(a.Body);
+            Play(0.15);
             Assert.AreEqual(Refusal.NotYet, AskQuestSync(a, QuestWish.Door));
             a.Guest.StopHeal(a.Body);
             Play(0.3);
@@ -128,6 +129,7 @@ namespace Lantern.Tests.Rules
             Spot mark = OnGround(220), otherDoor = OnGround(231);
             Assert.AreEqual(mark, harbour.Quests.Mark);
 
+            truth[new Spot(215, Ground + 2)] = new Block(BlockKind.Stone);
             Pc a = Joined(1, 218.5f, Customer(0, new Stack(ItemKind.Door, 2), new Stack(ItemKind.Stone, 2)));
             Pc b = Joined(2, 224.5f, Customer(0, new Stack(ItemKind.Door, 1)));
             // Open and shut marked door -> nothing.
@@ -140,9 +142,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, Asked(a, a.Guest.TakeObject(otherDoor, a.Body)));
             Assert.AreEqual(Refusal.None, Asked(a, a.Guest.PutObject(10, otherDoor, a.Body, Nobody)));
             Assert.IsFalse(harbour.Quests.DoorDone);
-            // Hang a door at an unrelated spot (150) -> nothing!
-            PutPlayerAt(a, 148.5f);
-            Assert.AreEqual(Refusal.None, Asked(a, a.Guest.PutObject(10, OnGround(150), a.Body, Nobody)));
+            // Hang a door at an unrelated spot (215, inside loaded chunk with stone overhead) -> nothing!
+            PutPlayerAt(a, 213.5f);
+            Assert.AreEqual(Refusal.None, Asked(a, a.Guest.PutObject(10, OnGround(215), a.Body, Nobody)));
             Assert.IsFalse(harbour.Quests.DoorDone);
 
             // Nobody asked Peg: A takes marked door 220 down; save & reopen -> mark stays, otherDoor still does nothing.
@@ -480,6 +482,12 @@ namespace Lantern.Tests.Rules
                     housesBuilt = true;
                     House(220);
                     House(190, toTheRight: false);
+                    for (int hx = 179; hx <= 231; hx++)
+                        for (int hy = Ground; hy <= Ground + 3; hy++)
+                            host.Changed(new Spot(hx, hy));
+                    host.ObjectsChanged(Chunk.Of(OnGround(190)));
+                    host.ObjectsChanged(Chunk.Of(OnGround(220)));
+                    prevV += 2L * SellPrice(ItemKind.Door);
                 }
                 if (req == 500)
                     harbour.Clock.Passes(WorldClock.DayLasts);
