@@ -12,18 +12,19 @@ const strip = box(108,188,298,36,ink,5)
   +group(126,206,icon(pick,64))+label(157,216,'3:12',81,27)
   +group(277,206,icon(glow,94))+label(308,216,'4:41',81,27);
 const bar = quick(2,23);
+const miner = "Miner's potion";
 const effects = (replacing) => top('Gear') + tabs(2,!replacing)
   +label(1014,278,'Armour 10: a hit of 34 costs you 31',848)
   +label(1014,336,'Lamplighter 3 of 3',848,30,dim)
   +label(1014,385,'All three: near a lamp you placed, a heal costs 2 Light.',860,27,dim)
   +rule(1000,423,880)
   +label(1014,489,'Potions',720,36)
-  +row(1010,527,840,'Miner’s potion',!replacing)+group(1643,559,icon(pick,64))+label(1808,570,'3:12',124,30,paper,'end')
+  +row(1010,527,840,miner,!replacing)+group(1643,559,icon(pick,64))+label(1808,570,'3:12',124,30,paper,'end')
   +row(1010,603,840,'Glow potion')+group(1643,635,icon(glow,94))+label(1808,646,'4:41',124,30,paper,'end')
   +rule(1000,701,880);
 const inspect = play(3)+strip+bar+effects(false)
-  +label(1014,785,'Dig a quarter faster.',850,34)
-  +label(1014,861,'Healing potion in 23 s.',845,30,dim)
+  +label(1014,785,'You dig a quarter faster.',850,34)
+  +label(1014,861,'The next healing potion works in 23 s.',845,30,dim)
   +footer(true,'End effect','Close');
 
 function bagThird() {
@@ -46,21 +47,20 @@ function bagThird() {
     + (marked ? line('M12 20L17 26L28 13',gold,3) : ''))).join('');
   const list = label(1014,504,'Steady potion',370,34,paper,'start',true)
     + row(1010,532,370,'Drink',true)
-    + row(1010,606,370,'Mark (2 of 2)')
+    + row(1010,606,370,'Mark for drinking')
     + row(1010,680,370,'What is this for?')
     + row(1010,754,370,'Favourite')
     + row(1010,828,370,'Throw away');
   const card = box(1410,478,462,424,'#132430',6)
-    + label(1436,528,'Preview before Drink',410,27,dim)
-    + label(1436,580,'Half pushback · 5:00',410,30,paper)
+    + label(1436,528,'Blows push you',410,30)
+    + label(1436,580,'only half as far.',320,30)
+    + label(1846,580,'5:00',80,30,paper,'end')
     + rule(1436,612,410)
-    + label(1436,664,'This ends Miner’s potion,',410,27,gold,'start',true)
-    + label(1436,704,'3:12 left. Glow stays.',410,27,gold,'start',true)
-    + label(1436,770,'Hold DP down keeps both',410,27,dim)
-    + label(1436,808,'and sends you here.',410,27,dim)
-    + label(1436,872,'A drinks now. B backs out.',410,27,paper);
+    + label(1436,664,`This ends ${miner},`,410,27,gold,'start',true)
+    + label(1436,704,'3:12 left.',410,27,gold,'start',true)
+    + label(1436,770,'Glow potion · 4:41',410,27,dim);
   return play(4)+strip+bar+top('Bag')+bagTabs+grid
-    + label(1012,386,'Marked for hold: Miner’s, Glow (2 of 2)',840,27,dim)
+    + label(1012,386,`${miner} · Glow potion (2 of 2)`,840,27,dim)
     + rule(1000,430,880)+list+card+footer(true,'Drink');
 }
 
@@ -72,32 +72,31 @@ const shelfObj = (finished) => group(830,773,
 
 function shelfScreen(finished) {
   const headerBox = box(1006,154,868,266,'#132430',6);
+  const action = finished ? 'Take' : 'Finish now (1 Light)';
   const state = finished
-    ? label(1032,204,'Miner’s potion',480,34,paper,'start',true)
+    ? label(1032,204,miner,480,34,paper,'start',true)
       + label(1848,204,'1 of 2 waiting',320,30,gold,'end',true)
       + label(1032,254,'Anyone in reach can take what fits in their bag.',816,27,dim)
-      + row(1026,326,828,'Take',true)
-    : label(1032,204,'Miner’s potion × 2',480,34,paper,'start',true)
+    : label(1032,204,`${miner} × 2`,480,34,paper,'start',true)
       + label(1848,204,'40 s left',320,30,gold,'end',true)
       + label(1032,250,'2 glass · 2 siltweed · 1 snipper iron',816,27,dim)
-      + line('M1032 280H1848',dim,3) + line('M1032 280H1304',thread,4)
-      + row(1026,326,828,'Finish now (1 Light)',true);
+      + line('M1032 280H1848',dim,3) + line('M1032 280H1304',thread,4);
   const ruleNote = label(1014,466,finished
-    ? 'Occupied until empty. Break drops 1 potion.'
-    : 'Saved with the World. Break drops ingredients.',850,27,dim);
+    ? 'If you break it now, 1 potion drops.'
+    : 'If you break it now, the ingredients drop.',850,27,dim);
   const recipes = [
     ['Rest potion','2 glass · 2 lampcaps · 1 glowbud'],
     ['Glow potion','2 glass · 3 glowbuds · 1 lamp oil'],
     ['Steady potion','2 glass · 2 saltwort · 1 magnet iron'],
-    ['Wrong mixture','2 glass · any unmatched pair']
+    ['Wrong potion','2 glass · any other pair']
   ].map(([name,cost],i)=>group(1014,616+i*70,
     label(0,0,name,300,27,dim)+label(854,0,cost,530,27,'#6e8c92','end'))).join('');
   return play(4)+shelfObj(finished)+bar
-    + top('Brewing Shelf')+headerBox+state+ruleNote+rule(1000,502,880)
+    + top('Brewing Shelf')+headerBox+state+row(1026,326,828,action,true)+ruleNote+rule(1000,502,880)
     + label(1014,554,'Recipes',300,30,dim)
-    + label(1868,554,finished?'Take the last potion first.':'Shelf busy until done.',520,27,gold,'end')
+    + label(1868,554,finished?'Take what is finished first.':'Busy. Wait, or finish it now.',520,27,gold,'end')
     + recipes
-    + footer(!finished,finished?'Take':'Finish', 'Close');
+    + footer(!finished,action,'Close');
 }
 
 draw([
