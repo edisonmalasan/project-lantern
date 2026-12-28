@@ -18,6 +18,7 @@ namespace Lantern.Tests
             settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             var keyboard = InputSystem.AddDevice<Keyboard>();
             var pad = InputSystem.AddDevice<Gamepad>();
+            var mouse = InputSystem.AddDevice<Mouse>();
             try
             {
                 using var room = new DeviceInput(InputSystem.actions);
@@ -83,6 +84,23 @@ namespace Lantern.Tests
                 Send(pad, new GamepadState());
                 Send(pad, new GamepadState { rightTrigger = 1 });
                 Assert.IsTrue(buttons.Read().Use, "a fresh press after a one-frame pause");
+                Send(pad, new GamepadState());
+                player.Disable();
+                try { Send(keyboard, new KeyboardState(Key.H)); }
+                finally { player.Enable(); }
+                Assert.IsFalse(buttons.Read().Use, "H held across Resume");
+                Send(keyboard, new KeyboardState());
+                Send(keyboard, new KeyboardState(Key.H));
+                Assert.IsTrue(buttons.Read().Use);
+                Send(keyboard, new KeyboardState());
+                player.Disable();
+                try { Send(mouse, new MouseState().WithButton(MouseButton.Left)); }
+                finally { player.Enable(); }
+                Assert.IsFalse(buttons.Read().Use, "left click on Resume");
+                Send(mouse, new MouseState());
+                Send(mouse, new MouseState().WithButton(MouseButton.Left));
+                Assert.IsTrue(buttons.Read().Use);
+                Send(mouse, new MouseState());
                 Assert.IsFalse(thread.Read(Vector2.zero).Pressed);
                 Assert.IsFalse(walk.Read().DashPressed);
             }
@@ -90,6 +108,7 @@ namespace Lantern.Tests
             {
                 InputSystem.RemoveDevice(keyboard);
                 InputSystem.RemoveDevice(pad);
+                InputSystem.RemoveDevice(mouse);
                 settings.backgroundBehavior = focus;
                 settings.editorInputBehaviorInPlayMode = editor;
             }

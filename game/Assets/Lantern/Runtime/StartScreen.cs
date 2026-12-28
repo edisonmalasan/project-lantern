@@ -117,7 +117,8 @@ namespace Lantern
         private readonly GameSession session;
         private readonly GameObject menu;
         private readonly InputField address;
-        private readonly Button cancel;
+        private readonly Button cancel, retry, leaveAnyway;
+        private readonly VerticalLayoutGroup layout;
         private readonly Text status;
         private readonly InputAction back;
 
@@ -134,6 +135,10 @@ namespace Lantern
             MenuUi.Button(column, UiText.Join, () => session.Join(address.text)).interactable = false;
             cancel = MenuUi.Button(column, UiText.Cancel, session.Leave);
             MenuUi.Chain(cancel);
+            retry = MenuUi.Button(column, UiText.SaveAndLeave, session.Leave);
+            leaveAnyway = MenuUi.Button(column, UiText.LeaveAnyway, () => session.Leave(true));
+            MenuUi.Chain(retry, leaveAnyway);
+            layout = column.GetComponent<VerticalLayoutGroup>();
             status = MenuUi.Message(column);
             back = new InputAction("Cancel", InputActionType.Button, "<Keyboard>/escape");
             back.AddBinding("<Gamepad>/buttonEast");
@@ -143,24 +148,36 @@ namespace Lantern
         internal void Show()
         {
             address.text = session.Address;
+            bool failed = session.RetrySave;
+            cancel.gameObject.SetActive(!failed);
+            retry.gameObject.SetActive(failed);
+            leaveAnyway.gameObject.SetActive(failed);
+            // Balance the extra row below with space above so retry stays exactly where Cancel was.
+            int row = Mathf.RoundToInt(((RectTransform)leaveAnyway.transform).sizeDelta.y + layout.spacing);
+            layout.padding = new RectOffset(0, 0, failed ? row : 0, 0);
             menu.SetActive(true);
             back.Enable();
-            Refresh();
+            Refresh(refocus: true);
         }
 
-        internal void Refresh()
+        internal void Refresh(bool refocus = false)
         {
             // Each scene has its own EventSystem.
             MenuUi.EnsureEventSystem();
-            status.text = session.EntryStatus;
-            if (EventSystem.current.currentSelectedGameObject != cancel.gameObject)
-                MenuUi.Focus(cancel);
+            status.text = session.RetrySave ? UiText.RetrySave : session.EntryStatus;
+            GameObject selected = EventSystem.current.currentSelectedGameObject;
+            if (!refocus && session.RetrySave && selected == leaveAnyway.gameObject)
+                return;
+            Button first = session.RetrySave ? retry : cancel;
+            if (selected != first.gameObject)
+                MenuUi.Focus(first);
         }
 
         internal void Hide()
         {
             back.Disable();
-            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == cancel.gameObject)
+            GameObject selected = EventSystem.current?.currentSelectedGameObject;
+            if (selected != null && selected.transform.IsChildOf(menu.transform))
                 EventSystem.current.SetSelectedGameObject(null);
             menu.SetActive(false);
         }

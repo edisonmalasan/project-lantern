@@ -144,6 +144,60 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator CancellingBeforeTheOwnerBindsCannotTimeOutPastAFailedSave()
+        {
+            var host = NewSession(changesScenes: true);
+            host.WorldFolder = worldFolder = System.IO.Path.Combine(Application.temporaryCachePath,
+                "LanternTests", System.Guid.NewGuid().ToString("N"));
+            yield return OpenStartScreen();
+            host.PlayWorld();
+            // FishNet and the startup deadline keep running. Hold the Update that binds the owner.
+            host.enabled = false;
+            string obstacle = null;
+            try
+            {
+                yield return Until(() => host.World?.Session?.Host != null, "the Host to open the files");
+                // Finish the initial background write before blocking its temporary path.
+                yield return Until(() =>
+                {
+                    var time = host.Network.TimeManager;
+                    host.World.Session.Step(time.TicksToTime(time.Tick), System.DateTime.UtcNow);
+                    return !host.World.Session.IsSaving;
+                }, "the first World save");
+                Assert.AreEqual(SessionState.Starting, host.State);
+                yield return Focused(UiText.Cancel);
+                var cancel = EventSystem.current.currentSelectedGameObject.GetComponent<RectTransform>();
+                Vector3 position = cancel.position;
+                obstacle = System.IO.Path.Combine(worldFolder, host.World.Session.Saved.Id.ToString("N") + ".world.new");
+                System.IO.Directory.CreateDirectory(obstacle);
+                yield return Press(Key.Enter);
+                yield return Focused(UiText.SaveAndLeave);
+                Assert.IsTrue(OnScreen(UiText.RetrySave));
+                Assert.Less(Vector3.Distance(position, EventSystem.current.currentSelectedGameObject.transform.position), 0.1f);
+                yield return new WaitForSecondsRealtime(GameSession.GiveUpSeconds + 0.1f);
+                Assert.AreEqual(SessionState.Starting, host.State);
+                Assert.IsTrue(host.RetrySave);
+                Assert.IsTrue(OnScreen(UiText.RetrySave));
+                yield return Press(Key.DownArrow);
+                yield return Focused(UiText.LeaveAnyway);
+                var discard = EventSystem.current.currentSelectedGameObject.GetComponent<RectTransform>();
+                Assert.IsFalse(RectTransformUtility.RectangleContainsScreenPoint(discard, position));
+                Assert.IsFalse(host.OnWantsToQuit());
+                yield return Focused(UiText.SaveAndLeave);
+                System.IO.Directory.Delete(obstacle);
+                yield return Press(Key.Enter);
+            }
+            finally
+            {
+                if (obstacle != null && System.IO.Directory.Exists(obstacle))
+                    System.IO.Directory.Delete(obstacle);
+                host.enabled = true;
+            }
+            yield return OnTheStartScreen(host);
+            Assert.AreEqual(SessionEnd.Left, host.LastEnd);
+        }
+
+        [UnityTest]
         public IEnumerator FailedSavesKeepRetryUnderThePointerEvenWhenClosingFromSettings()
         {
             var host = NewSession(changesScenes: true);

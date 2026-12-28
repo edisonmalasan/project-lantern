@@ -55,7 +55,7 @@ namespace Lantern
         public const string GameScene = "Playable";
         public const string WorldScene = "World";
 
-        private const float GiveUpSeconds = 8f;
+        internal const float GiveUpSeconds = 8f;
         // A first connection through Steam's relay takes longer than one over the local network.
         private const float SteamGiveUpSeconds = 20f;
         private const float SteamRetrySeconds = 3f;
@@ -242,6 +242,8 @@ namespace Lantern
                 RetrySave = true;
                 Notice = UiText.RetrySave;
                 Changed?.Invoke(); // Even the same error must bring retry back from a subpage.
+                if (Busy)
+                    entry?.Show();
                 return;
             }
             RetrySave = false;
@@ -268,6 +270,8 @@ namespace Lantern
                 {
                     RetrySave = false;
                     Tell("");
+                    if (Busy)
+                        entry?.Show();
                 }
             }
             if (Busy)
@@ -400,6 +404,8 @@ namespace Lantern
             SessionEnd why = World.Open(IsHost, WorldFolder);
             if (why != SessionEnd.None)
                 End(why);
+            else
+                entry?.Refresh();
         }
 
         private void OnTurnedAway(SessionEnd why)
@@ -412,7 +418,8 @@ namespace Lantern
         private IEnumerator GiveUpAfter(float seconds, SessionEnd why)
         {
             yield return new WaitForSecondsRealtime(seconds);
-            if (State == SessionState.Starting || State == SessionState.Joining)
+            // The Host can already have unsaved changes before its own player appears.
+            if (Busy && !RetrySave)
                 End(why);
         }
 
