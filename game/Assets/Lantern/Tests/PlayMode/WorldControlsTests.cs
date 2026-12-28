@@ -75,6 +75,14 @@ namespace Lantern.Tests
                 Assert.IsFalse(buttons.Read().Use);
                 Send(pad, new GamepadState { rightTrigger = 1 });
                 Assert.IsTrue(buttons.Read().Use, "a fresh press");
+                Send(pad, new GamepadState());
+                player.Disable();
+                try { Send(pad, new GamepadState { rightTrigger = 1 }); }
+                finally { player.Enable(); }
+                Assert.IsFalse(buttons.Read().Use, "Resume before the first paused read");
+                Send(pad, new GamepadState());
+                Send(pad, new GamepadState { rightTrigger = 1 });
+                Assert.IsTrue(buttons.Read().Use, "a fresh press after a one-frame pause");
                 Assert.IsFalse(thread.Read(Vector2.zero).Pressed);
                 Assert.IsFalse(walk.Read().DashPressed);
             }
@@ -117,6 +125,22 @@ namespace Lantern.Tests
             Assert.IsNull(lines.Show(18.1f, true));
             Assert.AreEqual("Your bag is full.", lines.Show(30, false));
             Assert.IsNull(lines.Show(32, false));
+        }
+
+        [Test]
+        public void AnInterruptedFullBagLineFinishesItsRemainingTimeAfterTheNewReason()
+        {
+            var lines = new WorldFeedback();
+            lines.Say("refuse.bag_full");
+            Assert.AreEqual("Your bag is full.", lines.Show(0, false));
+            Assert.IsNull(lines.Show(0.01f, true));
+            lines.Say("refuse.too_far");
+            Assert.AreEqual("Too far away.", lines.Show(10, false));
+            Assert.AreEqual("Your bag is full.", lines.Show(12, false));
+            Assert.AreEqual("Your bag is full.", lines.Show(13.98f, false));
+            Assert.IsNull(lines.Show(13.995f, false));
+            lines.Say("refuse.bag_full");
+            Assert.AreEqual("Your bag is full.", lines.Show(14, false), "resuming does not restart the gate");
         }
 
         [Test]

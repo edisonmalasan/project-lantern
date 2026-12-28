@@ -218,11 +218,16 @@ namespace Lantern
             use.AddBinding("<Keyboard>/h");
             use.AddBinding("<Gamepad>/rightTrigger");
             use.canceled += _ => waitForRelease = false;
-            Listen(use, context =>
+            use.performed += context =>
             {
-                pending.Use = true;
-                mouseAim = !(context.control.device is Gamepad);
-            });
+                // Pause can end between this event and Read, even in the same frame.
+                waitForRelease = !aim.enabled || PauseMenu.IsCovering;
+                pending.Use = !waitForRelease;
+                if (!waitForRelease)
+                    mouseAim = !(context.control.device is Gamepad);
+            };
+            owned.Add(use);
+            use.Enable();
             Listen(new InputAction("Swap", InputActionType.Button, "<Keyboard>/q"), _ => pending.Swap = true);
             Listen(new InputAction("Swap on tap", InputActionType.Button, "<Gamepad>/leftShoulder", "tap"), _ => pending.Swap = true);
             Listen(new InputAction("Previous place", InputActionType.Button, "<Gamepad>/dpad/left"), _ => pending.Turn--);

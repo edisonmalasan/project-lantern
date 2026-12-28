@@ -142,6 +142,7 @@ namespace Lantern
         private float until;
         private bool fullWaiting;
         private float? hiddenAt;
+        private float remainingFull;
 
         internal void Say(string key, int? power = null)
         {
@@ -169,6 +170,13 @@ namespace Lantern
                 Display(pending, now);
                 pending = null;
             }
+            if (now >= until && remainingFull > 0)
+            {
+                // Continue the same one-shot notice without recording a second display.
+                line = UiText.Words(Full);
+                until = now + remainingFull;
+                remainingFull = 0;
+            }
             if (now >= until && fullWaiting)
             {
                 Display(UiText.Words(Full), now);
@@ -181,6 +189,8 @@ namespace Lantern
         {
             if (shown.TryGetValue(text, out float before) && now - before < 5)
                 return;
+            if (line == UiText.Words(Full) && now < until)
+                remainingFull = until - now;
             shown[text] = now;
             line = text;
             until = now + 2;
