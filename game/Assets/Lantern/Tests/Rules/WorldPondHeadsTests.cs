@@ -394,11 +394,12 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(0, Lost(mob));
         }
 
-        [TestCase("rise")]
-        [TestCase("wall")]
-        [TestCase("pit")]
-        [TestCase("rubble")]
-        public void PondHeadsRoundIsBackAtOnceWhereItsWayEnds(string why)
+        [TestCase("rise", 0.3)]
+        [TestCase("rise", 0.002)]
+        [TestCase("wall", 0.3)]
+        [TestCase("pit", 0.3)]
+        [TestCase("rubble", 0.05)]
+        public void PondHeadsRoundIsBackAtOnceWhereItsWayEnds(string why, double tick)
         {
             Pc reed = WithHead(PondHead.Round);
             if (why == "rise")
@@ -418,7 +419,10 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(161.3f, reed.Guest.PondHeads[1].Body.X, 0.01f);
             if (why == "rubble")
                 Set(160, Ground, BlockKind.Rubble); // Into its back: the way on is free.
-            host.Tick(now = start + (why == "rubble" ? 0.15 : 0.4));
+            // The same interval in one step or many. At 2 ms each rise is only 0.016 of a Block.
+            double end = start + (why == "rubble" ? 0.15 : 0.4);
+            while (now < end)
+                host.Tick(now = Math.Min(now + tick, end));
             Assert.IsEmpty(reed.Guest.PondHeads);
         }
     }
