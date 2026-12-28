@@ -61,6 +61,8 @@ namespace Lantern.Rules
             Door door = Of(target);
             if (!(now >= door.Opened + Again - Same))
                 return false;
+            if (IsOpen(target, now))
+                return false;
             door.Opened = now;
             door.Shuts = now + duration;
             return true;

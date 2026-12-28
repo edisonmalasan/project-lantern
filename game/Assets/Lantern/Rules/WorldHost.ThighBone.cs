@@ -33,10 +33,17 @@ namespace Lantern.Rules
                 .Where(one => one.hit.Player == asked.Player && bones.ContainsKey((asked.Player, one.hit.Use)))
                 .GroupBy(one => one.hit.Use))
             {
+                Blow blow = bones[(asked.Player, group.Key)].Bone.Blow;
+                float DistanceSquared(WeaponHit hit)
+                {
+                    if (!(BodyOf(hit.Target, asked.Player) is Body body))
+                        return float.PositiveInfinity;
+                    float x = body.X - (hit.Time == blow.Time ? blow.X : asked.Seen.X);
+                    float y = body.Y - (hit.Time == blow.Time ? blow.Y : asked.Seen.Y);
+                    return x * x + y * y;
+                }
                 WeaponHit[] ordered = group.Select(one => one.hit).OrderBy(hit => hit.Time)
-                    .ThenBy(hit => BodyOf(hit.Target, asked.Player) is Body body
-                        ? WeaponHost.Gap(body, asked.Seen.X, asked.Seen.Y) : float.PositiveInfinity)
-                    .ThenBy(hit => hit.Target.Number).ToArray();
+                    .ThenBy(DistanceSquared).ThenBy(hit => hit.Target.Number).ToArray();
                 int next = 0;
                 foreach (var one in group)
                     hits[one.index] = ordered[next++];

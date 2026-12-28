@@ -117,8 +117,8 @@ new = "Opens = 3"
 [[break]]
 name = "the farthest hit takes the bone"
 file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
-old = "ThenBy(hit => BodyOf"
-new = "ThenByDescending(hit => BodyOf"
+old = "ThenBy(DistanceSquared)"
+new = "ThenByDescending(DistanceSquared)"
 
 [[break]]
 name = "the flight goes on after a catch"

@@ -385,5 +385,37 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(host.Weapons.Doors.IsOpen(mob, now));
             Assert.IsFalse(host.MobStops.MayStop(mob, start + 4.9));
         }
+
+        [Test]
+        public void ReopeningKeepsTheThighBoneButNeitherFlightRunnerNorCounts()
+        {
+            Pc reed = Thrower(9), wick = Thrower(2);
+            int mob = Dummy(163);
+            TwoSmallHits(9);
+            TwoSmallHits(2);
+            BoneHits(reed, mob);
+            Swing(wick, ItemKind.ThighBone);
+            Assert.IsNotNull(host.TakerOf(mob));
+            Assert.AreEqual(2, reed.Guest.Bones.Count);
+
+            var reopened = new WorldHost(SavedAndOpened());
+            WorldGuest again = reopened.JoinHere(9, AsTheyWere(reed), reed.Body);
+            WorldGuest other = reopened.JoinHere(2, AsTheyWere(wick), wick.Body);
+            Assert.IsEmpty(again.Bones);
+            Assert.IsEmpty(other.Bones);
+            Assert.IsNull(reopened.TakerOf(mob));
+            Assert.AreEqual(0, reopened.Weapons.Marks.CountOf(default, 2, ItemKind.ThighBone));
+            Assert.AreEqual(1, reopened.WhoIs(9).Bag.CountOf(ItemKind.ThighBone));
+            Assert.AreEqual(1, reopened.WhoIs(2).Bag.CountOf(ItemKind.ThighBone));
+        }
+
+        [Test]
+        public void DeliveryCannotExtendAnOpeningThatOutlastsTheFiveSeconds()
+        {
+            var doors = new OpenDoors();
+            Assert.IsTrue(doors.TryOpen(1, 6.0, 0));
+            Assert.IsFalse(doors.TryOpen(1, ThighBone.Opens, 5));
+            Assert.IsFalse(doors.IsOpen(1, 6));
+        }
     }
 }
