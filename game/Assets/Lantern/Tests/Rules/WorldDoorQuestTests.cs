@@ -96,6 +96,14 @@ namespace Lantern.Tests.Rules
             // 6. Asking again while door is already off -> None (only line), still one loose door.
             Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.Door));
             Assert.AreEqual(1, loose.Ids.Count(id => loose[id].Kind == ItemKind.Door));
+
+            // 7. Boss sends housed Peg to the lamp while Mark stays -> asking Door at lamp returns Changed, door stays.
+            MoveResidentsIntoTwoRooms();
+            host.SetBoss(NearBaker(185));
+            Assert.AreEqual(ResidentAct.Waiting, Peg.Act);
+            Pc atLamp = JoinedHere(1, Peg.Feet.X + 0.5f, Customer(0));
+            Assert.AreEqual(Refusal.Changed, AskQuestSync(atLamp, QuestWish.Door));
+            Assert.AreEqual(ObjectKind.Door, objects[OnGround(190)]?.Kind);
         }
 
         [Test]
@@ -158,8 +166,11 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(mark, harbour.Quests.Mark);
             Assert.AreEqual(Refusal.None, Asked(a2, a2.Guest.Place(11, overFrame, BlockShape.Full, a2.Body, Nobody)));
             int dSlot = FindPlace(a2, ItemKind.Door);
+            int saves = 0;
+            host.ResidentChanged += () => saves++;
             Assert.AreEqual(Refusal.None, Asked(a2, a2.Guest.PutObject(dSlot, mark, a2.Body, Nobody)));
             Play(0.3);
+            Assert.AreEqual(1, saves, "completion asks for save");
             Assert.IsTrue(harbour.Quests.DoorDone);
             Assert.IsNull(harbour.Quests.Mark);
             Assert.IsNull(a2.Guest.Quests.Mark);
