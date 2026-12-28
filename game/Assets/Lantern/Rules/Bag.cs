@@ -323,7 +323,7 @@ namespace Lantern.Rules
             foreach (int place in Enumerable.Range(0, Places).Where(place => stacks[place].Kind == kind)
                 .OrderBy(place => stacks[place].Count).ToArray())
             {
-                int paid = Math.Min(count, stacks[place].Count);
+                int paid = Math.Min(stacks[place].Count, count);
                 Set(place, stacks[place].With(stacks[place].Count - paid), favourites[place]);
                 count -= paid;
             }

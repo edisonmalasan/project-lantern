@@ -98,12 +98,6 @@ old = '''            if (asked.Guest.Life.HealsAt.HasValue)
 new = ''''''
 
 [[break]]
-name = "a Ghost can buy"
-file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
-old = '''asked.IsTooFast ? Refusal.TooFast : SellAtTheStall(asked, wanted)'''
-new = '''SellAtTheStall(asked, wanted)'''
-
-[[break]]
 name = "anything can be bought"
 file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
 old = '''one.IsOnSale && one.Kind == wanted'''

@@ -288,7 +288,8 @@ namespace Lantern.Tests.Rules
             Pc reed = AtTheStall(With(10));
             Body said = reed.Body;
             Goes(reed, -30);
-            Play(1);
+            // The Host remembers for a moment where they were.
+            Play(3);
             Assert.AreEqual(Refusal.None, reed.Guest.BuyStall(Sold, said));
             Play(0.6);
             Assert.AreEqual(new[] { Refusal.TooFar }, reed.Refused.ToArray());
@@ -304,11 +305,12 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(2, With(20));
             Assert.AreEqual(Refusal.ShopShut, reed.Guest.BuyStall(Sold, reed.Body));
             Opens();
-            Step(2 * WorldClock.DayLasts - 0.1 - saved.Clock.Time);
+            Step(2 * WorldClock.DayLasts - 0.04 - saved.Clock.Time);
             // They ask in the Night, and it is morning when the Host hears it.
             Assert.AreEqual(Refusal.None, reed.Guest.BuyStall(Sold, reed.Body));
-            Step(0.12);
+            Step(0.05);
             Assert.AreEqual(NightPhase.None, host.Night.Phase);
+            Assert.IsEmpty(reed.Refused);
             Play(0.6);
             Assert.AreEqual(new[] { Refusal.ShopShut }, reed.Refused.ToArray());
             Has(reed, 0, 20);

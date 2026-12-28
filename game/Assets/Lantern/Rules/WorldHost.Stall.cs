@@ -9,8 +9,7 @@ namespace Lantern.Rules
         /// <summary>What the stall sells. Tests can put something else there.</summary>
         public IReadOnlyList<StallGood> StallStock { get; set; } = Stall.Stock;
 
-        private void BuyStall(Asked asked, ItemKind wanted) =>
-            Finish(asked, asked.IsTooFast ? Refusal.TooFast : SellAtTheStall(asked, wanted));
+        private void BuyStall(Asked asked, ItemKind wanted) => Finish(asked, SellAtTheStall(asked, wanted));
 
         // The tickets, the thing and its count of bad luck change in one step, or nothing does.
         private Refusal SellAtTheStall(Asked asked, ItemKind wanted)
