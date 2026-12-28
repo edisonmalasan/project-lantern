@@ -53,7 +53,7 @@ namespace Lantern.Rules
         /// on; skips: how many their PC counted.
         /// </summary>
         public HitRefusal Bat(int player, int use, int thrower, int throwUse, int flight, float x, float y, float dirX,
-            float dirY, bool facesLeft, double leaves, int skips, World world, double now, out StoneBat accepted)
+            float dirY, bool facesLeft, double leaves, int skips, World world, double now, out StoneBat accepted, WorldObjects objects = null)
         {
             accepted = default;
             if (!stones.TryGetValue((thrower, throwUse), out InAir one))
@@ -99,6 +99,9 @@ namespace Lantern.Rules
             float most = (shot ? power.Round : reach) + Beyond;
             float across = x - state.X, upwards = y - state.Y;
             if (!(distance <= most && across * across + upwards * upwards <= BatSlack * BatSlack))
+                return HitRefusal.TooFar;
+
+            if (made.Blow.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, made.Blow, there))
                 return HitRefusal.TooFar;
 
             // A count of skips that is nearly the Host's own stands.

@@ -82,11 +82,11 @@ if (false)'''
 
 [[break]]
 name = "a ball rolls on from a kick through a wall"
-file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
 old = '''
-kick.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, kick, room)'''
+!CanReach(player, made, room, world, now, objects)'''
 new = '''
-false'''
+made.Blow.Weapon != ItemKind.OtherBoot && !CanReach(player, made, room, world, now, objects)'''
 
 [[break]]
 name = "a thread gives its bonus after release"

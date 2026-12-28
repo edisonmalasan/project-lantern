@@ -363,7 +363,7 @@ namespace Lantern.Rules
         internal Blow? BlowOf(int player, int use) => Find(player, use)?.Blow;
 
         // A letter has no health, hit allowance or Light. Check the accepted blow without spending a hit on it.
-        internal LetterAction MeetsLetter(int player, int use, Body letter, double touched, double now)
+        internal LetterAction MeetsLetter(int player, int use, Body letter, double touched, double now, World world, WorldObjects objects)
         {
             Made made = Find(player, use);
             if (made == null || made.Refusal != HitRefusal.None || made.Stopped || made.Arrived <= now - Keep)
@@ -388,6 +388,8 @@ namespace Lantern.Rules
                 return LetterAction.Refused;
             double hits = blow.IsBig ? weapon.Big.Hit : weapon.Hit;
             if (age > hits || !(Gap(letter, blow.X, blow.Y) <= power.Reach * blow.Size + Beyond))
+                return LetterAction.Refused;
+            if (blow.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, blow, letter))
                 return LetterAction.Refused;
             return bats ? LetterAction.Turned : LetterAction.Down;
         }

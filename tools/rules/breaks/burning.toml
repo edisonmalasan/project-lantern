@@ -246,7 +246,7 @@ new = 'bool shot = Weapon.Find(made.Blow.Weapon).Shoots;'
 [[break]]
 name = 'too far'
 file = "game/Assets/Lantern/Rules/WeaponHost.Burning.cs"
-old = 'if (!CanReach(player, made, new Body(x, y, 2 * Shot.Radius, 2 * Shot.Radius), world, now))'
+old = 'if (!CanReach(player, made, new Body(x, y, 2 * Shot.Radius, 2 * Shot.Radius), world, now, objects))'
 new = 'if (false)'
 
 [[break]]

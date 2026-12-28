@@ -482,7 +482,7 @@ new = ''
 [[break]]
 name = "a kick must reach it"
 file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
-old = 'if (!CanReach(player, made, room ?? helper.Body, world, now))'
+old = 'if (!CanReach(player, made, room ?? helper.Body, world, now, objects))'
 new = 'if (made == null)'
 
 [[break]]

@@ -173,7 +173,7 @@ namespace Lantern.Rules
         {
             StoneBat accepted = said;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.Bat(asked.Player, use, thrower, throwUse, flight,
-                said.X, said.Y, said.DirX, said.DirY, said.FacesLeft, said.Leaves, said.Skips, world, clock, out accepted);
+                said.X, said.Y, said.DirX, said.DirY, said.FacesLeft, said.Leaves, said.Skips, world, clock, out accepted, objects);
             if (IsRefused(asked, WeaponAsk.Turn, use, refusal))
                 return;
             TellOthers(asked.Guest, Messages.Write(MessageKind.Turned, writer =>

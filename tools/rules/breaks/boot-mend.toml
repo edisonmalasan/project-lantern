@@ -15,3 +15,39 @@ name = "a short push leaves the clock free"
 file = "game/Assets/Lantern/Rules/WallJelly.cs"
 old = "Right ? ToX > FromX : ToX < FromX"
 new = "(Right ? ToX - FromX : FromX - ToX) > Body.Touch"
+
+[[break]]
+name = "the Boot cuts a hidden knot"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "kick.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, kick, knot)"
+new = "false"
+
+[[break]]
+name = "one hidden knot hides the whole rope"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "kick, knot))\n                    continue;"
+new = "kick, knot))\n                    return new HitAnswer(HitRefusal.TooFar);"
+
+[[break]]
+name = "a kick reaches the Kettle through a door"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "RoomOf(helper) : (Body?)null, objects"
+new = "RoomOf(helper) : (Body?)null, null"
+
+[[break]]
+name = "a kick reaches the flame through a door"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = "spot, side, clock, objects"
+new = "spot, side, clock, null"
+
+[[break]]
+name = "a kick bats a hidden stone"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "made.Blow.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, made.Blow, there)"
+new = "false"
+
+[[break]]
+name = "a kick turns a hidden letter"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = "blow.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, blow, letter)"
+new = "false"

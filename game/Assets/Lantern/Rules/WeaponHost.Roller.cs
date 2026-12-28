@@ -66,7 +66,7 @@ namespace Lantern.Rules
         /// A player's PC says that a use hit a ball that lies there, anybody's. If the answer is None the use has done it: each use
         /// does it once to one ball, and an ordinary shot ends there.
         /// </summary>
-        internal HitRefusal SendsOn(int player, int use, int ball, Body room, World world, double now)
+        internal HitRefusal SendsOn(int player, int use, int ball, Body room, World world, double now, WorldObjects objects = null)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -76,8 +76,8 @@ namespace Lantern.Rules
             bool shot = Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;
             if (made.SentOn.Contains(ball) || shot && (made.Struck.Count > 0 || made.Stuck))
                 return HitRefusal.AlreadyHit;
-            if (!CanReach(player, made, room, world, now))
-                return HitRefusal.TooFar;
+            if (!CanReach(player, made, room, world, now, objects))
+                return made.Blow.Weapon == ItemKind.OtherBoot ? HitRefusal.NothingThere : HitRefusal.TooFar;
             // A hit of a pull-out is its blow.
             if (made.Blow.Weapon == ItemKind.StreetLamp && made.Blow.Strength >= 2 && !TakeUp(made))
                 return HitRefusal.NothingThere;

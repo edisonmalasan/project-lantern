@@ -211,7 +211,7 @@ new = ''
 [[break]]
 name = "a ball is sent on from anywhere"
 file = "game/Assets/Lantern/Rules/WeaponHost.Roller.cs"
-old = 'if (!CanReach(player, made, room, world, now))'
+old = 'if (!CanReach(player, made, room, world, now, objects))'
 new = 'if (false)'
 
 [[break]]
