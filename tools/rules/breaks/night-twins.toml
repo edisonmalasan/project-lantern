@@ -89,3 +89,15 @@ name = "night twins: hears of a Glove that turns cross"
 file = "game/Assets/Lantern/Rules/WorldNight.cs"
 old = "if (crossAt < 0 || (!canCross && crossAt != 0))"
 new = "if (crossAt < 0)"
+
+[[break]]
+name = "night twins: hears of a twin of no kind"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "                var kind = (LostThingKind)Messages.ReadUpTo(reader, (int)LostThingKind.Umbrella);\n                if (kind < LostThingKind.Glove)\n                    throw new InvalidDataException(\"A Night twin has an unknown kind.\");\n"
+new = "                var kind = (LostThingKind)Messages.ReadUpTo(reader, (int)LostThingKind.Umbrella);\n"
+
+[[break]]
+name = "night twins: hears of a twin of a sixth kind"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "                var kind = (LostThingKind)Messages.ReadUpTo(reader, (int)LostThingKind.Umbrella);\n                if (kind < LostThingKind.Glove)\n                    throw new InvalidDataException(\"A Night twin has an unknown kind.\");\n"
+new = "                var kind = (LostThingKind)Messages.ReadUpTo(reader, (int)LostThingKind.Umbrella + 1);\n                if (kind < LostThingKind.Glove)\n                    throw new InvalidDataException(\"A Night twin has an unknown kind.\");\n"
