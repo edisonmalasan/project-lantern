@@ -32,9 +32,15 @@ old = "private bool IsShut(Spot spot) => objects.IsShutDoor(spot);"
 new = "private bool IsShut(Spot spot) => objects[spot]?.Kind == ObjectKind.Door;"
 
 [[break]]
-name = "a bed hangs in the air when its sand is gone"
-file = "game/Assets/Lantern/Rules/LooseFalls.cs"
-old = "                letGo.UnionWith(objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)));\n"
+name = "sand runs out from under a bed"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = "objects != null && objects.Keeps(spot)"
+new = "false"
+
+[[break]]
+name = "a bed hangs in the air when its sand is dug"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = "            drops.AddRange(objects.LetGo(spot, loose));\n"
 new = ""
 
 [[break]]

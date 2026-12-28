@@ -154,27 +154,31 @@ namespace Lantern.Tests.Rules
 
         // ---- Loose ground
 
+        // A Block that something stands on stays, so a bed keeps its sand until somebody digs that very Block.
         [Test]
-        public void BedsMeetSandThatGivesWayUnderThemAndTheHoldEnds()
+        public void BedsMeetSandWhichStaysUnderThemUntilItIsDug()
         {
-            Spot bed = HouseBedAt(165);
+            Spot bed = HouseBedAt(165), under = new Spot(bed.X, Ground - 1);
             LampAt(175);
-            foreach (int x in new[] { bed.X, bed.X + 1 })
-                truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Sand);
+            truth[under] = new Block(BlockKind.Sand);
             Pc reed = JoinedHere(1, 160.5f, WithKey());
             SleepsIn(reed, bed);
-            var moves = MovesOn(reed);
             Assert.AreEqual(HomeResult.Bed, HomeAnswers(reed));
             SendHeld(reed);
             Undercut(bed.X, Ground - 2);
-            Play(0.3);
-            Assert.AreEqual((HomeResult.Bed, true), (reed.Guest.HomeAnswer, reed.Guest.HomeRing), "first there is only dust");
-            Play(0.7);
-            Assert.AreEqual(BlockKind.None, truth[new Spot(bed.X, Ground - 1)].Kind);
-            Assert.AreEqual((ObjectKind.Bed, HomeResult.Bed, true), (objects[bed]?.Kind, reed.Guest.HomeAnswer, reed.Guest.HomeRing), "its other half holds it");
-            Undercut(bed.X + 1, Ground - 2);
-            Play(0.9);
-            Assert.IsNull(objects[bed]);
+            Play(3.5);
+            Assert.AreEqual((BlockKind.Sand, ObjectKind.Bed), (truth[under].Kind, objects[bed]?.Kind));
+            AssertAt(167.5f, reed.Body);
+
+            WalkTo(reed, 160.5f);
+            Pc friend = JoinedHere(2, 163.5f, With());
+            var moves = MovesOn(reed);
+            Assert.AreEqual(HomeResult.Bed, HomeAnswers(reed));
+            SendHeld(reed);
+            Play(1);
+            Assert.AreEqual(Refusal.None, friend.Guest.Dig(under, friend.Body));
+            Play(0.1);
+            Assert.IsNull(objects[bed], "its other half does not hold it");
             Assert.AreEqual((HomeResult.Changed, false), (reed.Guest.HomeAnswer, reed.Guest.HomeRing));
             Play(2.5);
             Assert.IsEmpty(moves);
@@ -182,11 +186,8 @@ namespace Lantern.Tests.Rules
 
             HomeKey(reed, false);
             Assert.AreEqual(HomeResult.MissedBed, Preview(reed));
-            foreach (int x in new[] { bed.X, bed.X + 1 })
-            {
-                truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Stone);
-                host.Changed(new Spot(x, Ground - 1));
-            }
+            truth[under] = new Block(BlockKind.Stone);
+            host.Changed(under);
             HouseBedAt(bed.X);
             Assert.AreEqual(HomeResult.Bed, Preview(reed));
         }
