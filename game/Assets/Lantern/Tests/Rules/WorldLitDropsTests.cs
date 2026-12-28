@@ -102,6 +102,36 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void BigDropsSpendLightOnlyOnceAndAllFifteenCanHit()
+        {
+            (Pc reed, _) = HangsWithDrops();
+            Pc wick = Joined(2);
+            int[] mobs = { Dummy(162), Dummy(163), Dummy(164) };
+            var seen = BigOnesSeenBy(wick);
+            host.LightWon += (_, _) => Assert.Fail("a Big Spark gave Light");
+            Assert.AreEqual(3, reed.Guest.LightLeft);
+            Assert.AreEqual(5, reed.Guest.LitDrops);
+            Blow thrown = Toss(reed, 15, big: true);
+            Assert.AreEqual(0, reed.Guest.LightLeft);
+            Fight(0.45);
+            Assert.AreEqual(1, seen.Count);
+            Assert.AreEqual(15, new DropThrow(seen[0]).Drops.Count);
+            Assert.IsFalse(ThreadSpark.Runs(seen[0]));
+            for (int piece = 0; piece < 15; piece++)
+                Hit(reed, thrown, HitTarget.Mob(mobs[piece % 3]), piece);
+            Hit(reed, thrown, HitTarget.Mob(mobs[0]), 15);
+            Fight(0.5);
+            foreach (int mob in mobs)
+                Assert.AreEqual(60000 - 5 * 11, Mobs[mob].Health);
+            Assert.AreEqual(0, Life(1).Light);
+            Fight(1);
+            Toss(reed, 15, big: true);
+            Fight(0.5);
+            Assert.AreEqual(1, seen.Count);
+            Assert.AreEqual(5, reed.Guest.LitDrops, "an unpaid throw spends none");
+        }
+
+        [Test]
         public void LitDropsStayAfterReleaseAndGoOnceWithTheThrowOnASlowLine()
         {
             (Pc reed, _) = HangsWithDrops();

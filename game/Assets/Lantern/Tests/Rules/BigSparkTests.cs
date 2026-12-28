@@ -74,7 +74,7 @@ namespace Lantern.Tests.Rules
 
         [Test]
         public void OnlyTheSparkWeaponsHaveOne() => CollectionAssert.AreEquivalent(
-            new[] { ItemKind.PocketCandle, ItemKind.LowNote, ItemKind.PorchLight, ItemKind.BellPull, ItemKind.CamelSpit },
+            new[] { ItemKind.PocketCandle, ItemKind.LowNote, ItemKind.PorchLight, ItemKind.BellPull, ItemKind.CamelSpit, ItemKind.TenDrops },
             Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Where(kind => Weapon.Find(kind)?.Big != null));
 
         [TestCase(0, 3)]
@@ -83,6 +83,33 @@ namespace Lantern.Tests.Rules
         public void ItNeverCostsLessThanTwo(int less, int costs) => Assert.AreEqual(costs, BigSpark.Price(less));
 
         // ---- In the hand
+
+        [Test]
+        public void BigDropsRememberHealOnlyAtThePressAndNeverRepeat()
+        {
+            Take(Weapon.TenDrops);
+            Press(0, false);
+            Release(0.1);
+            Press(1.52);
+            Advance(5);
+            Assert.AreEqual("Started 1 0.00, Blow 1 0.20, Over 1 0.20, EndsHeal! 0 1.52, Ready 1 1.66, "
+                + "Started! 2 1.66, Blow! 2 1.96, Over! 2 1.96, Ready! 2 3.42", Said());
+        }
+
+        [Test]
+        public void BigDropsCanPuffOrBreakBeforeRelease()
+        {
+            Take(Weapon.TenDrops);
+            light = 2;
+            Press(0);
+            Assert.AreEqual("Puff! 0 0.00", Said());
+            light = 3;
+            Press(0.1);
+            heard.AddRange(hand.Knockback(Began + 0.39));
+            Advance(1);
+            Assert.IsFalse(heard.Any(one => one.Kind == HandEventKind.Blow));
+            Assert.IsTrue(heard.Any(one => one.Kind == HandEventKind.BrokenOff));
+        }
 
         [Test]
         public void ItLeavesAfterItsStartAndHoldingOnDoesNothing()
