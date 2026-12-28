@@ -316,7 +316,7 @@ namespace Lantern.Rules
 
         internal static bool CanHold(int place) => place > ToolPlace && place < Places;
 
-        private bool Holds(int place, Thing seen) => CanHold(place) && !stacks[place].IsNothing && stacks[place].Thing == seen;
+        internal bool Holds(int place, Thing seen) => CanHold(place) && !stacks[place].IsNothing && stacks[place].Thing == seen;
 
         private int FreePlace(int first, int end)
         {

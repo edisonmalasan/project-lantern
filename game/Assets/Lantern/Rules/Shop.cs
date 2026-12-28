@@ -45,6 +45,36 @@ namespace Lantern.Rules
         }
     }
 
+    // Private to one visit. Even after a row is taken back or expires, its number stays spent.
+    internal sealed class JustSold
+    {
+        internal readonly List<SoldRow> Rows = new List<SoldRow>();
+        private int lastNumber;
+
+        internal void Add(Stack sold, int each, int received)
+        {
+            int largest = Item.Of(sold.Kind).Largest;
+            int count = sold.Count;
+            int index = Rows.FindIndex(row => row.Things.Thing == sold.Thing && row.Things.Count < largest);
+            if (index >= 0)
+            {
+                SoldRow row = Rows[index];
+                int added = Math.Min(largest - row.Things.Count, count);
+                // When only some coins fit, credit the first things sold first.
+                int paid = Math.Min(received, added * each);
+                Rows.RemoveAt(index);
+                Rows.Insert(0, new SoldRow(row.Number, row.Things.With(row.Things.Count + added), row.Coins + paid));
+                count -= added;
+                received -= paid;
+            }
+            if (count == 0)
+                return;
+            Rows.Insert(0, new SoldRow(++lastNumber, sold.With(count), received));
+            if (Rows.Count > ShopNow.MostRows)
+                Rows.RemoveAt(ShopNow.MostRows);
+        }
+    }
+
     /// <summary>What the Host last told a player about their shop. It is theirs alone.</summary>
     public sealed class ShopNow
     {
