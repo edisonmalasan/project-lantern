@@ -80,7 +80,7 @@ namespace Lantern.Tests.Rules
             ObjectKind[] count = Enum.GetValues(typeof(ObjectKind)).Cast<ObjectKind>().Skip(1)
                 .Where(kind => new LastLamps().Touch(Wren, world, new WorldObject(kind, new Spot(5, 1)))).ToArray();
 
-            Assert.AreEqual(new[] { ObjectKind.StreetLamp, ObjectKind.Lamp, ObjectKind.Bed, ObjectKind.LampPost, ObjectKind.PaperLantern, ObjectKind.PearlLamp, ObjectKind.TurnipLamp }, count);
+            Assert.AreEqual(new[] { ObjectKind.StreetLamp, ObjectKind.Lamp, ObjectKind.Bed, ObjectKind.LampPost, ObjectKind.PaperLantern, ObjectKind.PearlLamp, ObjectKind.TurnipLamp, ObjectKind.ConeLamp, ObjectKind.ShadeLamp }, count);
         }
 
         [Test]

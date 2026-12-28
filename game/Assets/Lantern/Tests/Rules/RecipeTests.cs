@@ -18,7 +18,7 @@ namespace Lantern.Tests.Rules
         // What the game has already of step 2.
         private static readonly string[] StepTwo = { "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots",
             "Stone back wall", "Timber back wall", "Brick back wall", "Glass back wall", "Conker",
-            "Turnip lamp", "Hard Head" };
+            "Turnip lamp", "Hard Head", "Cone lamp", "Shade lamp", "Thumb Skates", "Parasol Hat" };
 
         // The sheet gives one recipe for every piece of House furniture.
         private static readonly string[] House = { "House door", "House table", "House chair", "House bed", "House chest", "House lamp" };
@@ -106,7 +106,7 @@ namespace Lantern.Tests.Rules
                 + "Chair Bed PracticeDummy Forge2 BrassBar Glass Brick Hook LampPost PaperLantern PearlLamp SnipperAxe "
                 + "RopeShot Upgrade2 BellPick Popper DinnerBell LamplighterCage LamplighterCoat LamplighterBoots "
                 + "StoneWall TimberWall BrickWall GlassWall Forge3 ColdIronBar Conker HouseDoor HouseTable HouseChair HouseBed HouseChest HouseLamp "
-                + "TurnipLamp HardHead",
+                + "TurnipLamp HardHead ConeLamp ShadeLamp ThumbSkates ParasolHat",
                 string.Join(" ", Recipe.All.Select(recipe => recipe.UpgradesTo > 0 ? $"Upgrade{recipe.UpgradesTo}" : recipe.Makes[0].Kind.ToString())));
             for (int number = 0; number < Recipe.All.Count; number++)
                 Assert.AreEqual(number, Recipe.All[number].Number);
@@ -124,7 +124,7 @@ namespace Lantern.Tests.Rules
         {
             CollectionAssert.AreEquivalent(
                 new[] { "Lamp", "Workbench", "Chest", "Door", "Table", "Chair", "Bed", "Practice dummy", "Forge 2", "Hook",
-                    "Lamp post", "Paper lantern", "Pearl lamp", "Popper", "Dinner bell", "Boat", "Apple tree", "Forge 3", "Turnip lamp" }.Concat(House),
+                    "Lamp post", "Paper lantern", "Pearl lamp", "Popper", "Dinner bell", "Boat", "Apple tree", "Forge 3", "Turnip lamp", "Cone lamp", "Shade lamp" }.Concat(House),
                 Items().Where(item => item.PlacesObject).Select(item => item.Name));
             foreach (Item item in Items())
             {
@@ -155,7 +155,7 @@ namespace Lantern.Tests.Rules
         {
             // Platform, brick and glass are Blocks without a BlockKind yet. A lamp has always lain with the Blocks.
             // A special shot is used up by the hundred.
-            var alsoMany = new[] { "Platform", "Brick", "Glass", "Lamp", "Turnip lamp", "Rope shot" };
+            var alsoMany = new[] { "Platform", "Brick", "Glass", "Lamp", "Turnip lamp", "Cone lamp", "Shade lamp", "Rope shot" };
             foreach (Item item in Items())
             {
                 bool many = item.Group == ItemGroup.Material || item.Block != BlockKind.None || item.Wall != WallKind.None || alsoMany.Contains(item.Name);

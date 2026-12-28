@@ -25,7 +25,7 @@ namespace Lantern.Tests.Rules
                     "Stamp=143", "MapLetter=144", "ReturnedPost=145", "OtherBoot=146",
                     "Forge3=147", "ColdIronBar=148", "Chestnut=149", "Conker=150", "ClaimTicket=153",
                     "HouseNail=154", "Latchkey=155", "HouseDoor=156", "HouseTable=157", "HouseChair=158",
-                    "HouseBed=159", "HouseChest=160", "HouseLamp=161", "TurnipLamp=162" },
+                    "HouseBed=159", "HouseChest=160", "HouseLamp=161", "TurnipLamp=162", "ConeLamp=163", "ShadeLamp=164" },
                 Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Select(kind => $"{kind}={(int)kind}").ToArray());
         }
 

@@ -251,6 +251,50 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhitewoodAndDunesMaterialsAndFindsSayWhatTheyAreFor()
+        {
+            WhatFor cone = Card(ItemKind.FirCone, Who(Kinds(ItemKind.FirCone)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ConeLamp), cone.Makes);
+
+            WhatFor gem = Card(ItemKind.SummerGem, Who(Kinds(ItemKind.SummerGem)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ThumbSkates), gem.Makes);
+
+            WhatFor longBone = Card(ItemKind.LongBone, Who(Kinds(ItemKind.LongBone)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ShadeLamp), longBone.Makes);
+
+            WhatFor skin = Card(ItemKind.StripedSkin, Who(Kinds(ItemKind.StripedSkin)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ParasolHat), skin.Makes);
+
+            WhatFor sacking = Card(ItemKind.Sacking, Who(Kinds(ItemKind.Sacking)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ShadeLamp, ItemKind.ParasolHat), sacking.Makes);
+
+            WhatFor coneLamp = Card(ItemKind.ConeLamp, Who(Kinds()));
+            Assert.AreEqual(3, coneLamp.CrumbPays);
+            CollectionAssert.IsEmpty(coneLamp.From);
+            Assert.AreEqual(3, coneLamp.Unknown);
+
+            WhatFor knownConeLamp = Card(ItemKind.ConeLamp, Who(Kinds(ItemKind.FirCone, ItemKind.Ice, ItemKind.LampOil)));
+            CollectionAssert.AreEqual(new[] { Source.Made(ItemKind.Workbench) }, knownConeLamp.From);
+            Assert.AreEqual(0, knownConeLamp.Unknown);
+
+            WhatFor shadeLamp = Card(ItemKind.ShadeLamp, Who(Kinds()));
+            Assert.AreEqual(8, shadeLamp.CrumbPays);
+            CollectionAssert.IsEmpty(shadeLamp.From);
+            Assert.AreEqual(4, shadeLamp.Unknown);
+
+            WhatFor knownShadeLamp = Card(ItemKind.ShadeLamp,
+                Who(Kinds(ItemKind.LongBone, ItemKind.Sacking, ItemKind.Bandage, ItemKind.LampOil)));
+            CollectionAssert.AreEqual(new[] { Source.Made(ItemKind.Workbench) }, knownShadeLamp.From);
+            Assert.AreEqual(0, knownShadeLamp.Unknown);
+
+            WhatFor knownSkates = Card(ItemKind.ThumbSkates, Who(Kinds(ItemKind.Ice, ItemKind.Fur, ItemKind.SummerGem)));
+            CollectionAssert.Contains(knownSkates.From, Source.Made(ItemKind.Workbench));
+
+            WhatFor knownHat = Card(ItemKind.ParasolHat, Who(Kinds(ItemKind.StripedSkin, ItemKind.Sacking, ItemKind.Bandage)));
+            CollectionAssert.Contains(knownHat.From, Source.Made(ItemKind.Workbench));
+        }
+
+        [Test]
         public void ItIsMadeAnewWhenTheyKnowMore()
         {
             SavedCharacter who = new SavedCharacter(Id, "Wren", new Bag());
