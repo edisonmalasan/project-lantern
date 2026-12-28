@@ -130,6 +130,8 @@ namespace Lantern.Tests.Rules
             PutPlayerAt(a, crumbX + 3.1f);
             Assert.AreEqual(Refusal.TooFar, AskQuestSync(a, QuestWish.TakeBun));
             PutPlayerAt(a, crumbX);
+            host.Hurt(a.Player, 1, HurtFrom.Boss);
+            Play(0.2);
             a.Guest.Heal(a.Body);
             Play(0.2);
             Assert.AreEqual(Refusal.NotYet, AskQuestSync(a, QuestWish.TakeBun));
@@ -282,15 +284,15 @@ namespace Lantern.Tests.Rules
             SetupPegAndCrumb(1, wakePeg: true);
             crumbX = host.Counters(BakerKind).Value.X;
             Pc thrower = Joined(2, crumbX);
-            Pc keeper = MouseKeeper(x: crumbX + 2f);
+            Pc keeper = MouseKeeper(x: crumbX + 12f);
             IReadOnlyList<Helper> mice = CallMice(keeper);
             double taken3 = now;
             Assert.AreEqual(Refusal.None, AskQuestSync(thrower, QuestWish.TakeBun));
             int tSlot = FindPlace(thrower, ItemKind.Bun);
-            thrower.Guest.Throw(tSlot, 1, crumbX + 10f, Ground + 0.4f, thrower.Body);
-            Play(0.5);
+            thrower.Guest.Throw(tSlot, 1, crumbX + 2f, Ground + 0.4f, thrower.Body);
+            Play(0.3);
             int mLooseId = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
-            loose.MoveTo(mLooseId, OnGround((int)crumbX + 10));
+            loose.MoveTo(mLooseId, OnGround((int)crumbX + 2));
             PlayUntil(() => mice.Any(m => m.Carries == ItemKind.Bun), 5);
             Helper carrierMouse = mice.Single(m => m.Carries == ItemKind.Bun);
             now = taken3 + 300.1;
@@ -365,16 +367,16 @@ namespace Lantern.Tests.Rules
             SetupPegAndCrumb(1, wakePeg: true);
             float crumbX = host.Counters(BakerKind).Value.X;
 
-            Pc a = Joined(1, crumbX, With());
+            Pc c = MouseKeeper(x: crumbX + 12f);
+            IReadOnlyList<Helper> mice = CallMice(c);
+            Pc a = Joined(2, crumbX, With());
             SavedCharacter bChar = With();
             bChar.Bag.Put(1, new Stack(ItemKind.Brick, 1));
-            Pc b = Joined(2, crumbX + 1f, bChar);
-            Pc c = MouseKeeper(x: crumbX + 2f);
-            IReadOnlyList<Helper> mice = CallMice(c);
+            Pc b = Joined(3, crumbX + 1f, bChar);
 
             Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.TakeBun));
             int aSlot = FindPlace(a, ItemKind.Bun);
-            Assert.AreEqual((BunStage.Warm, (int?)1), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
+            Assert.AreEqual((BunStage.Warm, (int?)2), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
 
             // Walking for a minute sends ZERO 139 messages!
             int bQuests = b.ToGuest.Sent.Count(bytes => bytes[0] == 139);
@@ -385,7 +387,7 @@ namespace Lantern.Tests.Rules
             }
             Assert.AreEqual(bQuests, b.ToGuest.Sent.Count(bytes => bytes[0] == 139));
 
-            // A throws it -> all PCs see Carrier = null; B picks up -> B's place 2 & Carrier = 2!
+            // A throws it -> all PCs see Carrier = null; B picks up -> B's place 2 & Carrier = 3!
             a.Guest.Throw(aSlot, 1, crumbX + 1f, Ground + 0.4f, a.Body);
             Play(0.5);
             Assert.AreEqual((BunStage.Warm, (int?)null), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
@@ -394,19 +396,19 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, Asked(b, b.Guest.PickUp(groundBun, b.Body)));
             Play(0.3);
             Assert.AreEqual(ItemKind.Bun, HostsBag(b)[2].Kind);
-            Assert.AreEqual((BunStage.Warm, (int?)2), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
-            Assert.AreEqual((BunStage.Warm, (int?)2), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
+            Assert.AreEqual((BunStage.Warm, (int?)3), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
+            Assert.AreEqual((BunStage.Warm, (int?)3), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
 
-            // Late joiner D sees Carrier = 2 and accurate remaining seconds!
+            // Late joiner D sees Carrier = 3 and accurate remaining seconds!
             Pc d = Joined(4, crumbX);
-            Assert.AreEqual((BunStage.Warm, (int?)2), (d.Guest.Quests.Bun, d.Guest.Quests.Carrier));
+            Assert.AreEqual((BunStage.Warm, (int?)3), (d.Guest.Quests.Bun, d.Guest.Quests.Carrier));
             Assert.That(d.Guest.Quests.Seconds, Is.InRange(230f, 240f));
 
-            // Throw onto ground, C's mouse fetches it -> all PCs see C (player 3) carries it; A asking gets Changed!
-            b.Guest.Throw(2, 1, crumbX + 10f, Ground + 0.4f, b.Body);
-            Play(0.5);
+            // Throw onto ground, C's mouse fetches it -> all PCs see C (player 1) carries it; A asking gets Changed!
+            b.Guest.Throw(2, 1, crumbX + 2f, Ground + 0.4f, b.Body);
+            Play(0.3);
             int thrownId = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
-            loose.MoveTo(thrownId, OnGround((int)crumbX + 10));
+            loose.MoveTo(thrownId, OnGround((int)crumbX + 2));
             PlayUntil(() => mice.Any(m => m.Carries == ItemKind.Bun), 5);
             Assert.AreEqual((BunStage.Warm, (int?)c.Player), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
             Assert.AreEqual(Refusal.Changed, AskQuestSync(a, QuestWish.TakeBun));
@@ -417,12 +419,12 @@ namespace Lantern.Tests.Rules
 
             // C throws directly to friend A via mouse -> Carrier = C while mouse flies, then A once delivered!
             int cSlot = FindPlace(c, ItemKind.Bun);
-            PutPlayerAt(a, crumbX + 8f);
+            PutPlayerAt(a, crumbX + 12f + 8f);
             c.Guest.Throw(cSlot, 1, a.Body.X, a.Body.Y, c.Body, a.Player);
             Play(0.2);
             Assert.AreEqual((BunStage.Warm, (int?)c.Player), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
             PlayUntil(() => HostsBag(a).CountOf(ItemKind.Bun) == 1, 10);
-            Assert.AreEqual((BunStage.Warm, (int?)1), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
+            Assert.AreEqual((BunStage.Warm, (int?)2), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
         }
 
         [Test]
@@ -517,7 +519,10 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.GiveBun));
             Assert.AreEqual(BunStage.Done, a.Guest.Quests.Bun);
             Assert.AreEqual(0, HostsBag(a).CountOf(ItemKind.Bun));
+            (pegPx, pegPy) = Peg.FeetAt(now);
+            PutPlayerAt(a, pegPx, pegPy + 1f);
             Assert.AreEqual(Refusal.Changed, AskQuestSync(a, QuestWish.GiveBun));
+            PutPlayerAt(a, crumbX);
             Assert.AreEqual(Refusal.Changed, AskQuestSync(a, QuestWish.TakeBun));
 
             // 2. Boundary 300.0 warm vs 300.1 cold on GiveBun; healing NotYet, fallen TooFast, friend throws at 200 & hands over at 390.
@@ -542,6 +547,7 @@ namespace Lantern.Tests.Rules
             (pegPx, pegPy) = Peg.FeetAt(now);
             PutPlayerAt(p2, pegPx, pegPy + 1f);
             // At exact 300.0 still warm! First check healing/fallen refusal before handing over.
+            host.Hurt(p2.Player, 1, HurtFrom.Boss);
             p2.Guest.Heal(p2.Body);
             Assert.AreEqual(Refusal.NotYet, AskQuestSync(p2, QuestWish.GiveBun));
             p2.Guest.StopHeal(p2.Body);
@@ -607,7 +613,10 @@ namespace Lantern.Tests.Rules
 
             now = stepEnd + 2.0;
             host.Tick(now);
-            Pc b = Joined(2, finishSpot.X + 0.5f);
+            Pc b = Connect(2, finishSpot.X + 0.5f);
+            b.Guest.Join();
+            Play(0.5);
+            Assert.IsTrue(b.Guest.IsIn);
             Assert.IsNull(b.Guest.Residents[Carpenter].Next);
             Assert.AreEqual(finishSpot, b.Guest.Residents[Carpenter].Feet);
 
