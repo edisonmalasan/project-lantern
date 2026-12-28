@@ -586,6 +586,37 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void BeatenByAHelperWhileAllStandStillItGivesNoChanceAndHasNoneLeft()
+        {
+            Opens(LostThingKind.Boot);
+            int calmed = 0;
+            host.CrossBootCalmed += _ => calmed++;
+            Play(StillWatch.StillAfter + 1, Apart, 0.1);
+            if (Now(a).Mood != TwinMood.Cross)
+                Turns(a);
+            host.MobBeaten(MobOf(a), new[] { 1 }, new Rolls(new Random(1).Next), _ => 0, byHelper: true);
+            Assert.AreEqual((TwinMood.Calmed, 0), (Now(a).Mood, calmed));
+            Play(2.2, () => Put(b, 27, false));
+            Turns(a);
+            Beats(pcs[0], a);
+            Assert.AreEqual(0, calmed);
+        }
+
+        [Test]
+        public void WithAThreadOnItItHopsHalfAsFast()
+        {
+            Opens(LostThingKind.Boot);
+            Pc wick = pcs[0];
+            Goes(wick, 4);
+            int mob = Turns(a);
+            PutMob(a, 12.5f);
+            Assert.AreEqual(Refusal.None, wick.Guest.Hold(ThreadEnd.OnMob(mob), wick.Body));
+            Play(1.6);
+            Assert.AreEqual(ThreadEnd.OnMob(mob), host.ThreadOf(1));
+            Assert.AreEqual(8.5f, Its(a).X - Plot.X, 0.6f, "two hops, and not four");
+        }
+
+        [Test]
         public void AnUmbrellaHasNoSuchChance()
         {
             Opens(LostThingKind.Umbrella);

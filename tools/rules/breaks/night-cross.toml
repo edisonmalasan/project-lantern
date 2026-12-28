@@ -181,3 +181,15 @@ name = "a rare night has the odds of any other"
 file = "game/Assets/Lantern/Rules/Odds.cs"
 old = 'return rareNight ? new Odds(2, b, b) : new Odds(1, b, 2 * b);'
 new = 'return new Odds(1, b, 2 * b);'
+
+[[break]]
+name = "a Helper wins the boot for whoever left the game on"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = 'bool gives = !LeavesCoinsOnly(it, byHelper);'
+new = 'bool gives = true;'
+
+[[break]]
+name = "a thread does not slow the boot"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = 'elapsed, HoldersOf(ThreadEnd.OnMob(mob)).Count > 0);'
+new = 'elapsed);'
