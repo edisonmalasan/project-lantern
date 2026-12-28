@@ -102,6 +102,25 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WeaponsTogetherRubbleOnTheCarrierAloneEndsTheCarry()
+        {
+            KeeperOfNose();
+            int mob = SnipperForNose();
+            PlayUntil(() => host.TakerOf(mob).HasValue, 2);
+            var was = WhereIs(Mobs[mob]);
+            int column = (int)Nose.X;
+            Assert.LessOrEqual(column + 1, Mobs[mob].X - Mobs[mob].Room.Width / 2);
+            Drops(column, Ground + 4, 2);
+            host.LooseGroundLandsNow();
+            Assert.IsNull(host.TakerOf(mob));
+            Assert.AreEqual(was, WhereIs(Mobs[mob]));
+            Assert.AreEqual(0, HelperState.Of(Nose).TakenMob);
+            byte before = Nose.Steams;
+            Fight(Tick);
+            Assert.AreEqual(before + 1, Nose.Steams);
+        }
+
+        [Test]
         public void WeaponsTogetherRubbleOnTheClimbLeavesTheStackAboveTheNewFloor()
         {
             KeeperOfNose();
@@ -111,7 +130,10 @@ namespace Lantern.Tests.Rules
             host.LooseGroundLandsNow();
             var above = new Spot(166, Ground - 7);
             Assert.AreEqual(above, loose.At(id));
+            Assert.IsFalse(loose.IsCarried(id), "even before the next step, for a save");
+            byte before = Nose.Steams;
             Fight(Tick);
+            Assert.AreEqual(before + 1, Nose.Steams);
             Assert.AreEqual(above, loose.At(id), "letting go must not put it back under the rubble");
             Assert.IsFalse(loose.IsCarried(id));
             Assert.IsTrue(loose.IsThereFor(id, 9));

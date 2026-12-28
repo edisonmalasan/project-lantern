@@ -1,0 +1,13 @@
+# The weapons of the lands meet loose ground (#91).
+
+[[break]]
+name = "a climbing Cold Nose drops its stack too late"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "HelperMood.Climbs or HelperMood.Hauls or HelperMood.Holds"
+new = "HelperMood.Hauls or HelperMood.Holds"
+
+[[break]]
+name = "the carrier alone is buried with a Mob still in its mouth"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "HelperMood.Climbs or HelperMood.Hauls or HelperMood.Holds"
+new = "HelperMood.Climbs or HelperMood.Holds"

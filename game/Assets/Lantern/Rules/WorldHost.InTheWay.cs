@@ -65,6 +65,11 @@ namespace Lantern.Rules
                 // Whoever heard of another may have taken it away.
                 if (MobsThere.Has(mob) && CanBeInTheWay(MobsThere[mob]) && FirstIn(MobsThere[mob].Room) < many)
                     Lift(mob, RoomOver(MobsThere[mob], column).Value);
+            // Release before the ground moves loose stacks to the new surface. Otherwise a blocked
+            // climb puts the stack back under the rubble when the Helper next steps.
+            foreach (Helper helper in Weapons.Helpers.All)
+                if (helper.Mood is HelperMood.Climbs or HelperMood.Hauls or HelperMood.Holds && FirstIn(helper.Body) < many)
+                    DropNose(helper);
             return many;
 
             // The lowest of them that would be in it.
