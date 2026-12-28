@@ -7,9 +7,10 @@ namespace Lantern.Tests.Rules
 {
     public sealed partial class WorldMessagesTests
     {
-        private Pc Spitter(int player, float x = 160)
+        private Pc Spitter(int player, float x = 160, bool guest = false)
         {
-            Pc pc = JoinedHere(player, x, Armed(ItemKind.CamelSpit));
+            SavedCharacter armed = Armed(ItemKind.CamelSpit);
+            Pc pc = guest ? Joined(player, x, armed) : JoinedHere(player, x, armed);
             pc.Body = new Body(x, Ground + 1.2f, 0.8f, 0.8f);
             host.See(player, pc.Body);
             return pc;
