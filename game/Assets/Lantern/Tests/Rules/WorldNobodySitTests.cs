@@ -101,6 +101,63 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(reed.Guest.CanSit(At(10, 0), 0, reed.Body));
         }
 
+        [Test]
+        public void NobodySitCannotTurnTheGhostsChairIntoADoorRequest()
+        {
+            OpenTheCrookedHouse(false);
+            Furniture(ItemKind.Door, 9);
+            Furniture(ItemKind.Chair, 11);
+            Pc reed = Comes(1, 10);
+            Comes(2, 13);
+            TheDimBegins();
+            Fight(0.5);
+            host.Hurt(1, 500, HurtFrom.NoArmourHelps);
+            Fight(0.3);
+            Assert.AreEqual(LifeState.Ghost, Life(1).State);
+            Assert.AreEqual(Refusal.TooFast, Asked(reed, reed.Guest.UseDoor(At(9, 0), true, reed.Body)));
+            Assert.IsTrue(objects.IsShutDoor(At(9, 0)));
+            Assert.AreEqual(Refusal.Changed, Asked(reed, reed.Guest.Sit(At(9, 0), 0, reed.Body)));
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Sit(At(11, 0), 0, reed.Body)));
+        }
+
+        [Test]
+        public void NobodySitCannotSpendATippedSeat()
+        {
+            Pc reed = Furnish(all: false);
+            Furniture(ItemKind.Chair, 8);
+            Stand(reed, 12);
+            BossAttack gust = NextGust(reed);
+            WaitFor(() => now - gust.Begins > 1.3);
+            Sign(NobodyPart.TippedTurnChair);
+            Assert.AreEqual(Refusal.NotYet, Asked(reed, reed.Guest.Sit(At(8, 0), 0, reed.Body)));
+            WaitForTheOpenStove();
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Sit(At(8, 0), 0, reed.Body)));
+            Assert.IsFalse(IsStoveOpen());
+        }
+
+        [Test]
+        public void NobodySitAllFourUseTheirOwnChairOnceAndOnlyOnce()
+        {
+            OpenTheCrookedHouse(false);
+            for (int i = 0; i < 4; i++)
+                Furniture(ItemKind.Chair, 8 + i);
+            Pc[] all = Enumerable.Range(1, 4).Select(i => Comes(i, 7.5f + i)).ToArray();
+            TheDimBegins();
+            Fight(0.5);
+            for (int i = 0; i < 4; i++)
+            {
+                Pc pc = all[i];
+                Assert.AreEqual(Refusal.None, Asked(pc, pc.Guest.Sit(At(8 + i, 0), 0, pc.Body)));
+                Assert.IsTrue(pc.Guest.IsSitting);
+                pc.Guest.StepHouse(pc.Body, now, now + Tick, false, true, moves: true);
+                Assert.IsFalse(pc.Guest.IsSitting);
+                Fight(1.9);
+                Assert.AreEqual(i + 1, Parts.Count(p => p.Kind == (byte)NobodyPart.Spent));
+            }
+            foreach (Pc pc in all)
+                CollectionAssert.AreEqual(Parts, pc.Guest.PartsOf(NobodyHome.Number));
+        }
+
         private Pc Chairs()
         {
             OpenTheCrookedHouse(false);
