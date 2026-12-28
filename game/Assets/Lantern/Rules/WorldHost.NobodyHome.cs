@@ -18,6 +18,9 @@ namespace Lantern.Rules
         /// </summary>
         public bool KeepsMobsOut(Body mob) => IsHomeFighting && home.Holds(mob);
 
+        /// <summary>Those of these Spots where such a Mob may appear as far as KeepsMobsOut goes.</summary>
+        public IReadOnlyList<Spot> LeftByTheHouse(Mob mob, IEnumerable<Spot> places) => places.ToList();
+
         private bool IsHomeFighting => home != null && homeFight.Phase == BossPhase.Fighting;
 
         private void FindHome()

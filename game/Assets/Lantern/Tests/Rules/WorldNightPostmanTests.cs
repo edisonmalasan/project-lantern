@@ -81,7 +81,7 @@ namespace Lantern.Tests.Rules
             var pc = new Pc
             {
                 Player = player, Body = At(x),
-                Character = new SavedCharacter(new Guid(player, 1, 0, new byte[8]), $"Player{player}", Bag.ToStartWith())
+                Character = new SavedCharacter(new Guid(player, 1, 0, new byte[8]), $"Player{player}", WithACandle())
             };
             if (player == 1)
             {
@@ -99,6 +99,13 @@ namespace Lantern.Tests.Rules
             Play(2);
             Assert.IsTrue(pc.Guest.IsIn);
             return pc;
+        }
+
+        private static Bag WithACandle()
+        {
+            Bag bag = Bag.ToStartWith();
+            bag.Add(new Stack(ItemKind.PocketCandle, 1));
+            return bag;
         }
 
         private void Move(Pc pc, float x, float feet = Ground + 1)
@@ -268,6 +275,54 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ThePostmanGoesBeforeTheFireOfTheMorningCanBeatHim()
+        {
+            Opens(114, 116);
+            host.Rolls = Highest;
+            UntilLeft(12);
+            int id = There.Single();
+            host.MobsThere.Set(id, Him.At(150.5f, Ground + 1.9f, true).Doing(MobAct.Strikes, now, 160.5f, Ground + 1.9f));
+            Play(0.2);
+            host.MobsThere.Set(id, Him.Doing(MobAct.Goes, now));
+            Play(2);
+            LostLetter letter = host.LostLetters.Single();
+
+            // The first lights him, and the second takes the letter.
+            UntilLeft(3);
+            Pc reed = pcs[0], friend = pcs[1];
+            Move(reed, 148);
+            Play(0.1);
+            host.GiveLight(1, 3);
+            var blow = new Blow(1, 1, ItemKind.PocketCandle, ItemKind.PocketCandle, reed.Body.X, reed.Body.Y, 1, 0, now, isBig: true);
+            reed.Guest.Use(blow, reed.Body);
+            reed.Guest.Hit(new WeaponHit(1, 1, HitTarget.Mob(id), now, 0), now, reed.Body);
+            for (int i = 0; i < 6; i++)
+            {
+                Step(Tick);
+                reed.Guest.SendHits(now, reed.Body);
+            }
+            Move(friend, letter.At.X + 0.5f);
+            Play(0.3);
+            Assert.AreEqual(Refusal.None, friend.Guest.TakeLetter(id, friend.Body));
+            UntilLeft(0.3);
+            Assert.AreEqual(LetterPlace.Carried, host.LostLetters.Single().Is);
+            for (int i = 0; i < 24; i++)
+                host.WhoIs(1).Finds.BadLuck.Happens(Odds.OfSpecial(Rarity.PastMidnight), Counter.Mob(ItemKind.ReturnedPost), Highest, 0);
+            Assert.IsTrue(Him.Lasting.Burns(now + 0.6), "a part of it is due in the next step");
+            host.MobsThere.Set(id, Him.With(1));
+            var gone = new List<MobEnd>();
+            reed.Guest.MobGone += (mob, last, how) => { if (mob == id) gone.Add(how); };
+            int got = 0;
+            reed.Guest.Got += (mob, coins, things) => got++;
+
+            Step(0.6);
+            Assert.IsFalse(host.IsNightRunning);
+            CollectionAssert.AreEqual(new[] { MobEnd.TakenAway }, gone);
+            Assert.AreEqual((0, 0), (got, reed.Character.Bag.CountOf(ItemKind.ReturnedPost)));
+            Assert.AreEqual(LetterPlace.Carried, host.LostLetters.Single().Is);
+        }
+
+        [Test]
         public void ADimWithoutTheNightBringsNoPostman()
         {
             Evenings(114);
@@ -374,6 +429,40 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(There);
         }
 
+        // The second is 87 Blocks from the stall, and he could appear between them.
+        [Test]
+        public void ThePostmanComesToNobodyThroughAFriendWhoIsTooFarFromTheStall([Values] bool isIdle)
+        {
+            Evenings(165, 205);
+            if (isIdle)
+            {
+                isWaiting = true;
+                Play(125);
+            }
+            Step(WorldClock.DayLasts + WorldClock.BrightLasts - saved.Clock.Time);
+            opened = now;
+            Until(59.5);
+            if (isIdle)
+                Hops(pcs[1]);
+            else
+                host.Hurt(1, 1000, HurtFrom.NoArmourHelps);
+            Until(60.8);
+            Assert.AreEqual(isIdle, host.LifeOf(1).Value.State == LifeState.Stands);
+            Assert.IsEmpty(There);
+
+            Move(pcs[1], 160);
+            Play(1.1);
+            Assert.That(Him.X, Is.InRange(136, 185), "the second has a turn of their own");
+        }
+
+        private void Hops(Pc pc)
+        {
+            float x = pc.Body.X;
+            Move(pc, x + 3);
+            Step(Tick);
+            Move(pc, x);
+        }
+
         [TestCase(165.9f, 0f, true)]
         [TestCase(166.1f, 0f, false)]
         [TestCase(64.1f, 0f, true)]
@@ -390,10 +479,12 @@ namespace Lantern.Tests.Rules
 
         // ---- Where
 
+        private static PlayerThere Player(Body body, bool isIdle = false) => new PlayerThere(body, MobPlace.DimOrUnderground, isIdle);
+
         private static int[] Columns(World world, float x, params Spot[] lamps)
         {
             Body body = At(x);
-            IReadOnlyList<Spot> places = NightPostman.Places(world, Plot, body, new[] { new PlayerThere(body, MobPlace.DimOrUnderground) }, lamps);
+            IReadOnlyList<Spot> places = NightPostman.Places(world, Plot, Player(body), new[] { Player(body) }, lamps);
             foreach (Spot place in places)
                 Assert.AreNotEqual(BlockKind.None, world[new Spot(place.X, place.Y - 1)].Kind);
             return places.Select(place => place.X).ToArray();
@@ -432,9 +523,25 @@ namespace Lantern.Tests.Rules
                     if (y == Ground + 1 || y == Ground + 5)
                         hills[new Spot(x, y)] = new Block(BlockKind.Stone);
             Body body = At(150);
-            IReadOnlyList<Spot> places = NightPostman.Places(hills, Plot, body, new[] { new PlayerThere(body, MobPlace.DimOrUnderground) }, new Spot[0]);
+            IReadOnlyList<Spot> places = NightPostman.Places(hills, Plot, Player(body), new[] { Player(body) }, new Spot[0]);
             Assert.IsNotEmpty(places.Where(place => place.X >= 166));
             Assert.IsTrue(places.Where(place => place.X >= 166).All(place => place.Y == Ground + 6));
+        }
+
+        [Test]
+        public void ThePlaceOfThePostmanIsNearThePlayerWhoseTurnItIs()
+        {
+            // The hill is 16 high: too high for whoever is below, and not for the friend in the air.
+            World hill = Flat();
+            for (int x = 166; x <= 175; x++)
+                for (int y = Ground + 1; y <= Ground + 16; y++)
+                    hill[new Spot(x, y)] = new Block(BlockKind.Stone);
+            PlayerThere below = Player(At(150)), above = Player(At(150, Ground + 11));
+            int[] Of(PlayerThere player) => NightPostman.Places(hill, Plot, player, new[] { below, above }, new Spot[0]).Select(at => at.X).ToArray();
+            Assert.IsTrue(Of(above).Any(x => x >= 166));
+            Assert.IsNotEmpty(Of(below));
+            Assert.IsFalse(Of(below).Any(x => x >= 166));
+            Assert.IsEmpty(NightPostman.Places(hill, Plot, Player(At(150), isIdle: true), new[] { Player(At(150), isIdle: true), above }, new Spot[0]));
         }
 
         [Test]
@@ -475,7 +582,7 @@ namespace Lantern.Tests.Rules
             Area stall = WorldNight.StallOf(plot);
             Body body = At(stall.X + 1, stall.Y);
             Assert.IsTrue(NightPostman.MayMeet(made.World, plot, body));
-            Assert.IsNotEmpty(NightPostman.Places(made.World, plot, body, new[] { new PlayerThere(body, MobPlace.DimOrUnderground) },
+            Assert.IsNotEmpty(NightPostman.Places(made.World, plot, Player(body), new[] { Player(body) },
                 real.WarmLamps.Select(lamp => new Spot((int)lamp.X, (int)lamp.Y)).ToList()));
         }
 

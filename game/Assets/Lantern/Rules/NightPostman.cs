@@ -33,12 +33,12 @@ namespace Lantern.Rules
         /// All Spots on the surface where he may appear to this player now. lamps are those that are lit. The Mobs that are
         /// about do not matter: he takes nobody's place.
         /// </summary>
-        public static IReadOnlyList<Spot> Places(World world, Area plot, Body player, IReadOnlyList<PlayerThere> players,
+        public static IReadOnlyList<Spot> Places(World world, Area plot, PlayerThere player, IReadOnlyList<PlayerThere> players,
             IReadOnlyCollection<Spot> lamps)
         {
             Mob him = Mob.Of(MobKind.LostPostman);
             var places = new List<Spot>();
-            int middle = (int)Math.Floor(player.X), far = (int)MobSpawning.AppearAcross;
+            int middle = (int)Math.Floor(player.Body.X), far = (int)MobSpawning.AppearAcross;
             for (int x = Math.Max(0, middle - far); x <= Math.Min(world.Width - 1, middle + far); x++)
             {
                 var at = new Spot(x, FourHump.Surface(world, x));

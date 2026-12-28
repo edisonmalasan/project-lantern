@@ -32,21 +32,23 @@ namespace Lantern.Rules
         private bool PostmanComes()
         {
             WorldClock time = lasting.Clock;
-            List<PlayerThere> players = Everybody().Where(guest => guest.Seen.HasValue).Select(guest => new PlayerThere(guest.Seen.Value,
-                time.SurfacePlace, !guest.Stands || guest.Still.HasStoodStill, time.Dimness)).ToList();
+            // Whoever has waited longest for him comes first.
+            var turns = Players().Where(one => one.Guest.Seen.HasValue).OrderBy(one => one.Guest.MetPostman).ThenBy(one => one.Player)
+                .Select(one => (one.Guest, There: new PlayerThere(one.Guest.Seen.Value,
+                    time.SurfacePlace, !one.Guest.Stands || one.Guest.Still.HasStoodStill, time.Dimness))).ToList();
+            List<PlayerThere> players = turns.Select(one => one.There).ToList();
             List<Spot> lamps = WarmLamps.Select(lamp => new Spot((int)lamp.X, (int)lamp.Y)).ToList();
             Mob him = Mob.Of(MobKind.LostPostman);
-            // Whoever has waited longest for him comes first.
-            foreach ((int _, Guest guest) in Players().OrderBy(one => one.Guest.MetPostman).ThenBy(one => one.Player).ToList())
+            foreach ((Guest guest, PlayerThere there) in turns)
             {
-                if (!(guest.Seen is Body seen) || !NightPostman.MayMeet(world, stallPlot.Value, seen))
+                if (!NightPostman.MayMeet(world, stallPlot.Value, there.Body))
                     continue;
-                List<Spot> places = NightPostman.Places(world, stallPlot.Value, seen, players, lamps).Where(at => !KeepsMobsOut(him.BodyAt(at))).ToList();
+                IReadOnlyList<Spot> places = LeftByTheHouse(him, NightPostman.Places(world, stallPlot.Value, there, players, lamps));
                 if (places.Count == 0)
                     continue;
                 Body body = him.BodyAt(places[Rolls.Pick(places.Count)]);
                 guest.MetPostman = clock;
-                nightPostman = MobsThere.Add(new MobState(him.Kind, body.X, body.Y, seen.X > body.X).Doing(MobAct.Goes, clock));
+                nightPostman = MobsThere.Add(new MobState(him.Kind, body.X, body.Y, there.Body.X > body.X).Doing(MobAct.Goes, clock));
                 return true;
             }
             return false;
