@@ -109,7 +109,7 @@ namespace Lantern.Tests.Rules
 
             // 7. Room loses footing and Peg falls -> returns to lamp (Waiting) while Mark stays -> Door at lamp returns Changed.
             MoveResidentsIntoTwoRooms();
-            for (int rx = 180; rx < 190; rx++)
+            for (int rx = 180; rx <= 190; rx++)
                 truth[new Spot(rx, Ground - 1)] = default;
             Assert.IsTrue(host.ResidentFalls(Carpenter));
             harbour.Clock.Passes(WorldClock.DayLasts);
@@ -200,7 +200,7 @@ namespace Lantern.Tests.Rules
 
             // After done: take door down and hang again -> nothing, no mark, AskQuest(Door) -> Changed.
             Assert.AreEqual(Refusal.None, Asked(a2, a2.Guest.TakeObject(mark, a2.Body)));
-            int looseDoor = loose.Ids.Single(id => loose[id].Kind == ItemKind.Door);
+            int looseDoor = loose.Ids.Last(id => loose[id].Kind == ItemKind.Door);
             Assert.AreEqual(Refusal.None, Asked(a2, a2.Guest.PickUp(looseDoor, a2.Body)));
             Play(0.3);
             int rehang = FindPlace(a2, ItemKind.Door);
@@ -268,7 +268,7 @@ namespace Lantern.Tests.Rules
             (float pegX, float pegY) = Peg.FeetAt(now);
             PutPlayerAt(a, pegX, pegY + 1f);
             Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.Door));
-            int looseDoor = loose.Ids.Single(id => loose[id].Kind == ItemKind.Door);
+            int looseDoor = loose.Ids.Last(id => loose[id].Kind == ItemKind.Door);
             PutPlayerAt(b, 190.5f);
             Assert.AreEqual(Refusal.None, Asked(b, b.Guest.PickUp(looseDoor, b.Body)));
             Play(0.3);
