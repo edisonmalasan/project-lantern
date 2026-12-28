@@ -62,6 +62,9 @@ namespace Lantern.Rules
             public bool ToStop;
             public Spot? Arrival;
             public double? AloneSince;
+            // This choice is visible on the door card. The Resident is still Waiting until the first step.
+            public (Spot Door, bool Right)? Promised;
+            public double? ReadingSince;
 
             public void StopWaiting()
             {
@@ -85,9 +88,14 @@ namespace Lantern.Rules
         private static float Toward(Spot door, bool right) => door.X + (right ? 1.5f : -0.5f);
 
         // Nothing is promised in what is no room, or by a door that is gone, also while they are still in the air.
-        private bool IsComing(ResidentState it, FoundRoom found) =>
-            it.Act == ResidentAct.ToRoom && found.Report.IsRoom && objects[it.Door.Value]?.Kind == ObjectKind.Door
-            && found.Has(JustInside(it.Door.Value, it.Right));
+        private bool IsComing(ResidentState it, FoundRoom found)
+        {
+            if (it.Act == ResidentAct.Waiting && walks.TryGetValue(it.Kind, out Walk walk)
+                && walk.Promised is (Spot door, bool right))
+                it = new ResidentState(it.Kind, ResidentAct.ToRoom, it.Feet, door, right);
+            return it.Act == ResidentAct.ToRoom && found.Report.IsRoom && objects[it.Door.Value]?.Kind == ObjectKind.Door
+                && found.Has(JustInside(it.Door.Value, it.Right));
+        }
 
         private ResidentKind WhoIsComing(FoundRoom found) =>
             residents.All.Values.FirstOrDefault(it => IsComing(it, found)).Kind;
@@ -196,8 +204,30 @@ namespace Lantern.Rules
             TellBaker(new ResidentState(it.Kind, ResidentAct.Waiting, at), unseen: true);
         }
 
+        private bool HasReader(Spot at) => guests.Values.Any(guest => guest.Stands && guest.Seen is Body body
+            && body.IsWithin(CounterReach, at.X + 0.5f, at.Y + 1));
+
+        private void ForgetPromise(Walk walk)
+        {
+            if (walk.Promised == null)
+                return;
+            walk.Promised = null;
+            walk.ReadingSince = null;
+            rooms.OutdateWatches();
+            checkWay = true;
+        }
+
         private void Go(ResidentState it, Walk walk)
         {
+            // Waiting never needs a search per tick. A departure, even without a reported
+            // ground change, gets one fresh look at the promised side and the way to it.
+            if (walk.Promised is (Spot promised, bool side))
+            {
+                if (!walk.Check && clock < walk.ReadingSince + 10 && HasReader(it.Feet))
+                    return;
+                rooms.LookAgain(promised, side);
+                walk.Check = true;
+            }
             if (!walk.Check && !it.Next.HasValue)
                 return;
 
@@ -207,17 +237,33 @@ namespace Lantern.Rules
                 // A lamp fallback keeps its old room. Never bid for a second one.
                 if (it.Act == ResidentAct.Housed || it.Act == ResidentAct.Waiting && rooms.HomeOf(it.Kind).HasValue)
                 {
+                    ForgetPromise(walk);
                     walk.Check = false;
                     return;
                 }
                 if (IsBusy(it.Kind) || ResidentBusy?.Invoke(it.Kind) == true)
                 {
+                    walk.ReadingSince = null;
                     walk.Check = true;
                     if (it.Next.HasValue)
                         TellBaker(new ResidentState(it.Kind, it.Act, at, it.Door, it.Right));
                     return;
                 }
             }
+            var previous = walk.Promised;
+            walk.Promised = null;
+            FollowWay(it, walk, previous);
+            if (previous != walk.Promised)
+            {
+                rooms.OutdateWatches();
+                if (previous.HasValue && residents.All[it.Kind].Act != ResidentAct.ToRoom)
+                    checkWay = true;
+            }
+        }
+
+        private void FollowWay(ResidentState it, Walk walk, (Spot Door, bool Right)? previous)
+        {
+            Spot at = it.Feet;
             bool dropping = it.Dropping;
             ResidentAct act = it.Act;
             Spot? door = it.Door;
@@ -349,6 +395,20 @@ namespace Lantern.Rules
                     // At the lamp: the doors are looked at, whether or not anybody has read their cards.
                     if (SetsOut(Ways()))
                     {
+                        // No delay for a zero-step move-in, a new route midway or the walk to the lamp.
+                        if (walk.Way.Count > 0 && HasReader(at))
+                        {
+                            var choice = (door.Value, right);
+                            if (previous != choice || !walk.ReadingSince.HasValue)
+                                walk.ReadingSince = clock;
+                            if (clock < walk.ReadingSince + 10)
+                            {
+                                walk.Promised = choice;
+                                if (it.Act != ResidentAct.Waiting || at != it.Feet)
+                                    TellBaker(new ResidentState(it.Kind, ResidentAct.Waiting, at));
+                                return;
+                            }
+                        }
                         saveOwed |= it.Act != ResidentAct.Waiting;
                         continue;
                     }

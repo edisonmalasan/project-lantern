@@ -45,6 +45,7 @@ namespace Lantern.Tests.Rules
             ReaderAt(a, CrumbAt + (vertical ? 0 : distance), Ground + 1 + (vertical ? distance : 0));
             if (ghost)
             {
+                Reader(2, 125); // A friend remains standing, so the first player becomes a Ghost.
                 host.Hurt(1, 100, HurtFrom.NoArmourHelps);
                 Assert.AreEqual(LifeState.Ghost, Life(1).State);
             }
