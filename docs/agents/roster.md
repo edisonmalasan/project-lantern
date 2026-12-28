@@ -18,7 +18,7 @@ Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Lea
 |---|---|---|---|
 | **Producer** | Working | Counts (`going-home`, `paint-tools`, `camel-spit`, `cold-nose`; next `falling-news`, `cold-nose-fetch`, `long-sting`), merges (`merge/paint`, `merge/sand`, `merge/home`), reviews | Counts finishing |
 | **Gameplay Programmer** | Working | That gap (`feat/boot-mend`), then joins The Boot onto the weapons (`merge/boot-2`, Messages 77) | Review, then its counts |
-| **Level Designer** | Working | Three tests of the finds to mend (`feat/land-finds`, [brief](briefs.md), #91) | Lead Programmer |
+| **Level Designer** | Working | The ticket for the Small World's planning pass, `3a.1` (`docs/ticket-small-world`). The finds of the lands (`e27693f9`) passed | Lead Programmer reads it; then build it |
 | **Game Designer** | Free | The ticket `3H.2`, what twelve worn finds do, in eleven slices | What that review asks; the next review in line |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | The Lost Postman PASS, merged | Peg, once drawn |

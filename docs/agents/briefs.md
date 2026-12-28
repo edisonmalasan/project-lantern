@@ -26,16 +26,6 @@ Every paused role is listed below with its exact branch, head commit, and unfini
 - **Branch & head:** `origin/feat/camel-spit` at `751ee148` (`#91` Camel Spit, `Messages 65`; `rules` `52240458417` red). *(Earlier branch `origin/feat/thigh-bone` `d2af2ea0` is already finished, Producer PASS, and queued in count `52244521437`.)*
 - **Left unfinished:** 4 code commits + 1 test commit (`a2aa6ba3`..`751ee148`) are pushed, but `rules` `52240458417` failed; fix the failure, merge `origin/next-playtest` (`9103a643`), finish remaining Camel Spit slices/planted mistakes per `ticket-land-weapons.md`, pass Linux & Windows `rules`, and hand off. See [Brief P1](#p1-next-free-programmer-finish-camel-spit-91-featcamel-spit). **Report to the Producer only.**
 
-### In work: Level Designer, three mends of the finds' tests (#91, slice B)
-
-Branch `feat/land-finds` from `923e5f24`. The Lead Programmer found nothing wrong in the game itself, but three checks that cannot do their work:
-
-1. **`tools/rules/breaks/land-finds.toml:214-219`, "Crumb pays 1 for a Shade lamp":** the mistake takes `ShadeLamp` out of the line of 8 and puts it nowhere, so the game stops with a `KeyNotFoundException` (`Prices.cs:154`) instead of paying 1. Move it to the line of 1, as the Cone case does.
-2. **`WorldLandFindsWhitewoodDunesTests.cs:176-194`:** `reopened.JoinHere` hands that PC the Host's own objects (`WorldHost.cs:319-321`), so a friend far away could see an empty Spot and the test would still pass. Tie the fixture to the reopened World, let a friend join by `Joined` over `PretendLine`, check the lamp and its light there **before** anything is changed, then break it and put it down again in that same World.
-3. **`WorldLandFindsWhitewoodDunesTests.cs:211-214,249-253`:** the owed thing goes to a character with room, so it is handed over on entering (`Visits.cs:71`, `Saved.cs:346-353`, `Owed.cs:65-79`). Keep the favourite cases, and add `FullBag(0)` with only the owed thing: after joining it is still owed, in neither gear nor bag, and gives no grip and no slow fall.
-
-Also: trailing spaces in the new test `.meta`, lines 9 to 11. At the join the recipes of slice A become 47-48 and those of slice B 49-52, after the weapons.
-
 ### Artist and Animator
 
 - **In work:** `art/lost-things`: the five lost things, their stitch marks, the cross boot and umbrella ([plan](../design-system/painted-step-2-npcs.md), #98). Then the Lost Postman (#96) and Peg (#99) from the same plan.
