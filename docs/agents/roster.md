@@ -18,14 +18,14 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 | **Producer** | Working | The counts of The Boot, then its merge | Counts finishing |
 | **Gameplay Programmer** | Free | The worn finds are built and joined (`feat/worn-finds`) | Review |
 | **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
-| **Game Designer** | Working | The build ticket for the Brewing Shelf, `3I.1` (`docs/ticket-brewing-shelf`) | Review of `feat/worn-finds` |
+| **Game Designer** | Free | The Brewing Shelf's ticket is written (`docs/ticket-brewing-shelf`), the Lead Programmer reads it | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | Judged Peg (passed), the things in the World, the weapons in use and the two costumes | The Artist's mends, then *Parasol Hat* and *Bucket and Spade* |
 | **Writer Designer** | Free | Brought the pages of tickets and briefs up to date | What its reader asks |
 | **Lead Programmer** | Working | Reviews `feat/worn-finds` | `feat/unity-world` up to date with `next-playtest` |
 | **Item Programmer** | Working | The ground of the Small World, `3a.2` slices 1 and 2 (`feat/small-ground`) | Its time and memory, then a review |
 | **Artist and Animator** | Working | Three mends for the Art Director, then *Parasol Hat* and *Bucket and Spade* on the body (`art/night-mends`) | Art Director |
-| **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
+| **UI/UX Designer** | Working | *Shopping List* and *Round Eyes* on the screen (`docs/screens-worn-finds`) | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
 | **QA Tester** | Paused | [No unfinished branch](briefs.md#paused--qa-tester) (independent code reviews & Unity `D1–D2` playtests) | Resume |
@@ -36,7 +36,6 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
 | **Art Director** | Second look at the three mends the Artist has pushed: one continuous grin, the apple tree's shadows and light, and what the weapons in use hid of the masks and the fist | `art/night-mends` (`a6c5b3c9`), against the verdicts at the end of [worn-costumes.md](../design-system/worn-costumes.md), [world-things.md](../design-system/world-things.md) and [weapons-in-use.md](../design-system/weapons-in-use.md) |
-| **UI/UX Designer** | Draw on paper the two worn finds that only their wearer sees, and that no screen sheet has: the names on the card of the *Shopping List*, and the outline that *Round Eyes* gives to Mobs in the dark | [Ticket 3H.2](https://github.com/edisonmalasan/project-lantern/blob/docs/ticket-worn-finds/docs/sandbox/ticket-worn-finds.md), its rulings; [the words](../sandbox/words-step-2.md#things-to-wear-and-to-use); outline not in a danger's, a player's or a thread's colour |
 | **Game Director** | Read *The first two hours* against what has been built since: it says nothing of the Lost Postman, going home, the bed of one's own or the worn finds. Our first playtest is measured against that page. A review with cures; the Game Designer mends | [first-two-hours.md](../sandbox/first-two-hours.md) (of 2026-12-25), [ticket-postman.md](../sandbox/ticket-postman.md), [ticket-going-home.md](../sandbox/ticket-going-home.md) |
 | **Level Designer** (from 2027-01-03) | Look at the Sunk City's third row of chambers at 386, and where Peg's cellar fits under it: only slots 14 and 15 do. Best before `3a.2` slice 7 is built | [Ticket 3a.2](https://github.com/edisonmalasan/project-lantern/blob/docs/ticket-small-ground/docs/sandbox/ticket-small-ground.md), sections 8 and 9 |
 
