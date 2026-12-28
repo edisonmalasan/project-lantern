@@ -48,13 +48,14 @@ As of **2026-12-28, 22:08** on `next-playtest` (`Messages 68`, `Save 19`; the ru
 
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` | Merged last: Nobody Home's won house and gifts, the whole Night of Lost Things, the accessory places | **70**, `Save 20` | `rules` `52344920882` running; all planted mistakes noticed | The merges below, in this order |
+| `next-playtest` | Merged last: Nobody Home's won house and gifts, the whole Night of Lost Things, the accessory places | **70**, `Save 20` | `rules` `52344920882` green; all planted mistakes noticed | The merges below, in this order |
 | `merge/paint` | The door in Peg's room (`#99` slice 5), the painter's tools and Peg's pots (`#95` slice 4, `#99` slice 6) | **71** | `rules` `52345334733` running; `peg-door` all noticed | The count `paint-tools` (`52345017744` running) |
-| `merge/sand` | The same with the falling sand that everybody sees (`#75` slice 3); `MovedWhy.Pushed` is 4 | **72** | `rules` `52345289511` running; PASS | Its count (`falling-news`) |
-| `merge/home` | The same with going home, slices 1 to 5 (`#101`) | **73** | `rules` `52345383407` running; PASS | Its count (`going-home`, `52345011382` running) |
+| `merge/sand` | The same with the falling sand that everybody sees (`#75` slice 3); `MovedWhy.Pushed` is 4 | **72** | `rules` `52345289511` green; PASS | Its count (`falling-news`) |
+| `merge/home` | The same with going home, slices 1 to 5 (`#101`) | **73** | `rules` `52345383407` green; PASS | Its count (`going-home`, `52345011382` running) |
 | `merge/weapons` | The same with Camel Spit, Cold Nose and Long Sting (`#91`). The Item Programmer joins them | 74, 75, 76 | in work | The counts `camel-spit` (`52345023757`) and `cold-nose` (`52345029963`) running, then `cold-nose-fetch`, `long-sting` |
 | `merge/boot` (`d17fa6b0`) → `feat/boot-mend` | The Other Boot, `2S-1` to `2S-5`. The Game Designer found places where a kick goes through a wall; the Gameplay Programmer mends them | next | `rules` `52315666501` green; `boot-shadow` all noticed | The mend, its review, then the counts `boot-fall`, `boot-twin`, `boot-stall` |
 | `feat/postman-carry` (`e8e559e0`) | `#96` slice 3, a letter is carried to its door, and slice 4, the letter that is a map. By the Writer Designer, on top of `feat/boot-stall`. Request 62, messages 143 and 144 | next number, `Save 21` (after the Accessory places' 20) | Green (`52313001801`), Producer PASS for both | The counts `postman-carry` (72) and `postman-map` (32) |
+| `feat/land-finds` (`aa4c22b1`) | `#91` the finds of the lands, slice A: the Turnip lamp, and Hard Head's recipe and push. By the Level Designer, on top of The Other Boot | next | Green (`52345188480`), PASS | Slice B, The Other Boot, then its count (`land-finds`) |
 | `feat/own-bed` (`9e929be0`) | `#101` slice 7, a bed of one's own; on top of `feat/going-home-2` | next (Save 22) | Green (`52315192734`), PASS | Going home and the map letter first, then its count (24 mistakes) |
 | `feat/unity-world` (`d1bc101b`) | Full evening-1 shell, up to date with `45eccc78` | 66 | `rules` `52282850977` green | A real Unity compile (never merge uncompiled) |
 
