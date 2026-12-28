@@ -687,7 +687,7 @@ namespace Lantern.Tests.Rules
             SoldRow row = reed.Guest.Counter.Rows.Single();
             host.Counters = _ => new Body(CrumbAt, Ground + 0.4f, 1, 2);
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Peg, reed.Body)));
-            Assert.AreEqual(Refusal.Changed, TakesBack(reed, row));
+            Assert.AreEqual(Refusal.NotForSale, TakesBack(reed, row));
             Assert.AreEqual((36, 0), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Button)));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body)));
             Assert.AreEqual(Refusal.None, TakesBack(reed, row));
@@ -1312,7 +1312,10 @@ namespace Lantern.Tests.Rules
                 .Concat(oil).Concat(BitConverter.GetBytes(seconds)).ToArray();
 
             byte[] good = Counter(42);
-            foreach (byte[] wrong in new[] { Counter(61), Counter(-1), Counter(float.NaN), good.Append((byte)0).ToArray(), good.Take(good.Length - 1).ToArray() })
+            byte[] pegsWithARow = Counter(42);
+            pegsWithARow[2] = (byte)ResidentKind.Peg;
+            foreach (byte[] wrong in new[] { pegsWithARow, Counter(61), Counter(-1), Counter(float.NaN),
+                good.Append((byte)0).ToArray(), good.Take(good.Length - 1).ToArray() })
             {
                 reed.Guest.Hear(wrong);
                 Assert.AreEqual(ResidentKind.None, reed.Guest.Counter.With);

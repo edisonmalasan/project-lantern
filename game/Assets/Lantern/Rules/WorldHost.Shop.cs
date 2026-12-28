@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
-    // Crumb's shop (#94): the Host decides everything, for its own player too.
+    // Crumb and Peg (#94, #99). The Host decides everything, for its own player too.
     public sealed partial class WorldHost
     {
         // From the middle of the player to the middle of the Resident.
@@ -14,14 +14,14 @@ namespace Lantern.Rules
         private readonly WorldShop shop;
 
         /// <summary>
-        /// Where a Resident can trade now. Defaults to the live baker. Tests can supply other shopkeepers.
+        /// Where a Resident can trade now. Tests can stand a shopkeeper at a chosen place.
         /// </summary>
         public Func<ResidentKind, Body?> Counters { get; set; }
 
         private Body? ResidentCounter(ResidentKind with)
         {
             // The last completed step is where a walk interrupted by a customer stops.
-            if (with != ResidentKind.Crumb || Crumb is not ResidentState it || !IsAwake(it)
+            if (!residents.All.TryGetValue(with, out ResidentState it) || !IsAwake(it)
                 || walks.TryGetValue(with, out Walk walk) && walk.HeldBy.HasValue
                 || !ResidentWays.Stands(world, it.Feet))
                 return null;
@@ -103,12 +103,18 @@ namespace Lantern.Rules
                 return Refusal.TooFar;
             if (asked.Guest.Life.HealsAt.HasValue)
                 return Refusal.NotYet;
+            // Only a successful switch closes the old shop and starts its return time.
+            if (asked.Guest.ShopWith != with)
+                CloseShop(asked);
             asked.Guest.ShopIsOpen = true;
             asked.Guest.ShopWith = with;
             if (walks.TryGetValue(with, out Walk walk))
                 walk.ReadingSince = null;
             asked.Guest.ShopWhy = ShopClosed.None;
-            asked.Guest.KeepSalesUntil = null;
+            if (with == ResidentKind.Crumb)
+            {
+                asked.Guest.KeepSalesUntil = null;
+            }
             return Refusal.None;
         }
 
@@ -118,14 +124,15 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
-        // Only a transition from open to shut starts the minute. Later hits do not buy more time.
+        // Only closing Crumb's shop starts the minute. Visits to Peg leave it running.
         private bool Shut(Guest guest, ShopClosed why)
         {
             if (!guest.ShopIsOpen)
                 return false;
             guest.ShopIsOpen = false;
             guest.ShopWhy = why;
-            guest.KeepSalesUntil = clock + ShopNow.KeptSeconds;
+            if (guest.ShopWith == ResidentKind.Crumb)
+                guest.KeepSalesUntil = clock + ShopNow.KeptSeconds;
             return true;
         }
 
@@ -199,9 +206,11 @@ namespace Lantern.Rules
             Refusal why = CanTrade(asked.Guest);
             if (why != Refusal.None)
                 return why;
+            if (asked.Guest.ShopWith != ResidentKind.Crumb)
+                return Refusal.NotForSale;
             if (!asked.Bag.Holds(place, seen))
                 return Refusal.Changed;
-            return asked.Guest.ShopWith == ResidentKind.Crumb ? Refusal.None : Refusal.NotForSale;
+            return Refusal.None;
         }
 
         private Refusal Swap(Asked asked, int place, Thing seen, ItemKind wanted)
@@ -250,8 +259,10 @@ namespace Lantern.Rules
             if (why != Refusal.None)
                 return why;
             var rows = guest.Sold.Rows;
+            if (guest.ShopWith != ResidentKind.Crumb)
+                return Refusal.NotForSale;
             int index = rows.FindIndex(row => row.Number == number);
-            if (guest.ShopWith != ResidentKind.Crumb || index < 0 || rows[index].Things.Count != count)
+            if (index < 0 || rows[index].Things.Count != count)
                 return Refusal.Changed;
             SoldRow row = rows[index];
             SavedCharacter who = guest.Who;
@@ -277,9 +288,10 @@ namespace Lantern.Rules
         private void TellCounter(Guest guest)
         {
             guest.CounterDay = rooms.Day;
-            float left = guest.KeepSalesUntil is double until ? (float)(until - clock) : 0;
+            float left = guest.KeepSalesUntil is double until ? Math.Max(0, (float)(until - clock)) : 0;
             var now = new ShopNow(guest.ShopIsOpen, guest.ShopWith, guest.ShopWhy,
-                shop.Bought(guest.Who.Id, ItemKind.RestPotion, rooms.Day), guest.Sold.Rows, left);
+                shop.Bought(guest.Who.Id, ItemKind.RestPotion, rooms.Day),
+                guest.ShopWith == ResidentKind.Peg ? Array.Empty<SoldRow>() : guest.Sold.Rows, left);
             guest.Send(Messages.Write(MessageKind.Counter, now.Write));
         }
 

@@ -123,8 +123,8 @@ new = "var rows = guest.Sold.Rows;"
 [[break]]
 name = "another counter honours Crumb's receipts"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
-old = "guest.ShopWith != ResidentKind.Crumb || index < 0"
-new = "index < 0"
+old = "if (guest.ShopWith != ResidentKind.Crumb)\n                return Refusal.NotForSale;"
+new = ""
 
 [[break]]
 name = "the Host tells the Guest when time alone emptied the list"

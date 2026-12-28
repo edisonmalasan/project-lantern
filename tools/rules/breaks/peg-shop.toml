@@ -1,0 +1,145 @@
+# Peg's shop (#99, slice 3).
+
+[[break]]
+name = "Peg checks a stale sale against the bag before refusing it"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (asked.Guest.ShopWith != ResidentKind.Crumb)"
+new = "if (asked.Guest.ShopWith != ResidentKind.Crumb && asked.Bag.Holds(place, seen))"
+
+[[break]]
+name = "Peg charges the wrong price for the Door"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = "ResidentKind.Peg, ItemKind.Door, 12"
+new = "ResidentKind.Peg, ItemKind.Door, 11"
+
+[[break]]
+name = "Peg charges the wrong price for the Table"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = "ResidentKind.Peg, ItemKind.Table, 40"
+new = "ResidentKind.Peg, ItemKind.Table, 11"
+
+[[break]]
+name = "Peg charges the wrong price for the Chair"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = "ResidentKind.Peg, ItemKind.Chair, 40"
+new = "ResidentKind.Peg, ItemKind.Chair, 11"
+
+[[break]]
+name = "Peg charges the wrong price for the Chest"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = "ResidentKind.Peg, ItemKind.Chest, 40"
+new = "ResidentKind.Peg, ItemKind.Chest, 11"
+
+[[break]]
+name = "Peg charges the wrong price for the Bed"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = "ResidentKind.Peg, ItemKind.Bed, 60"
+new = "ResidentKind.Peg, ItemKind.Bed, 11"
+
+[[break]]
+name = "only five doors a day"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = "ItemKind.Door, 12)"
+new = "ItemKind.Door, 12, perDay: 5)"
+
+[[break]]
+name = "Crumb sells the bed instead"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = "ResidentKind.Peg, ItemKind.Bed"
+new = "ResidentKind.Crumb, ItemKind.Bed"
+
+[[break]]
+name = "only the baker can open"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "!residents.All.TryGetValue(with, out ResidentState it)"
+new = "with != ResidentKind.Crumb || !residents.All.TryGetValue(with, out ResidentState it)"
+
+[[break]]
+name = "switching shops leaves the minute unstarted"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (asked.Guest.ShopWith != with)\n                CloseShop(asked);"
+new = ""
+
+[[break]]
+name = "a failed switch also closes the old shop"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (!(Counters(with) is Body there)"
+new = "if (asked.Guest.ShopWith != with) CloseShop(asked);\n            if (!(Counters(with) is Body there)"
+
+[[break]]
+name = "opening Peg stops the minute"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (with == ResidentKind.Crumb)"
+new = "if (with != ResidentKind.None)"
+
+[[break]]
+name = "closing Peg starts a fresh minute"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (guest.ShopWith == ResidentKind.Crumb)\n                guest.KeepSalesUntil"
+new = "guest.KeepSalesUntil"
+
+[[break]]
+name = "Peg hides the time along with the rows"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest.KeepSalesUntil is double until ?"
+new = "guest.ShopWith != ResidentKind.Peg && guest.KeepSalesUntil is double until ?"
+
+[[break]]
+name = "the Host sends the baker's rows to Peg"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest.ShopWith == ResidentKind.Peg ? Array.Empty<SoldRow>() : "
+new = ""
+
+[[break]]
+name = "a closed Peg counter shows the baker's rows"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "guest.ShopWith == ResidentKind.Peg ? Array"
+new = "guest.ShopIsOpen && guest.ShopWith == ResidentKind.Peg ? Array"
+
+[[break]]
+name = "the minute never ends at Peg"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "&& clock > until"
+new = "&& guest.ShopWith != ResidentKind.Peg && clock > until"
+
+[[break]]
+name = "Peg says the receipt changed"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = "if (guest.ShopWith != ResidentKind.Crumb)\n                return Refusal.NotForSale;"
+new = "if (guest.ShopWith != ResidentKind.Crumb)\n                return Refusal.Changed;"
+
+[[break]]
+name = "the closed shop still shows Buy"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "IsOpen && With == ResidentKind.Peg"
+new = "With == ResidentKind.Peg"
+
+[[break]]
+name = "Crumb also has only Buy"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "IsOpen && With == ResidentKind.Peg"
+new = "IsOpen"
+
+[[break]]
+name = "the line at the foot is missing"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "BuyOnly ? \"shop.peg_only_sells\" : null"
+new = "null"
+
+[[break]]
+name = "the page offers both price lists"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "if (offer.Seller == With)"
+new = "if (offer.Seller != ResidentKind.None)"
+
+[[break]]
+name = "the price list stays up after closing"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "if (IsOpen)\n                    foreach"
+new = "foreach"
+
+[[break]]
+name = "the Guest accepts a receipt at Peg"
+file = "game/Assets/Lantern/Rules/Shop.cs"
+old = "if (with == ResidentKind.Peg && rows.Length != 0)\n                throw new InvalidDataException(\"Peg has no sales to take back.\");"
+new = ""

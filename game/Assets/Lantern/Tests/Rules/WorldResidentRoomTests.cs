@@ -116,9 +116,6 @@ namespace Lantern.Tests.Rules
         {
             BothByTheLamp();
             Pc byPeg = Reader(2, 213);
-            // The shop itself is slice 3. Open it through the same counter hook as the shop tests.
-            var live = host.Counters;
-            host.Counters = kind => kind == Carpenter ? new Body(Peg.Feet.X + 0.5f, Ground + 1, 1, 2) : live(kind);
             byPeg.Guest.OpenShop(Carpenter, byPeg.Body);
             Assert.IsTrue(byPeg.Guest.Counter.IsOpen);
             House(220);

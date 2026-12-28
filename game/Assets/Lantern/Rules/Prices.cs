@@ -57,7 +57,12 @@ namespace Lantern.Rules
         public static readonly IReadOnlyList<Offer> Sold = Array.AsReadOnly(new[]
         {
             new Offer(ResidentKind.Crumb, ItemKind.LampOil, 4),
-            new Offer(ResidentKind.Crumb, ItemKind.RestPotion, 30, perDay: 5)
+            new Offer(ResidentKind.Crumb, ItemKind.RestPotion, 30, perDay: 5),
+            new Offer(ResidentKind.Peg, ItemKind.Door, 12),
+            new Offer(ResidentKind.Peg, ItemKind.Table, 40),
+            new Offer(ResidentKind.Peg, ItemKind.Chair, 40),
+            new Offer(ResidentKind.Peg, ItemKind.Chest, 40),
+            new Offer(ResidentKind.Peg, ItemKind.Bed, 60)
         });
 
         // Half of what the one step that makes a weapon stronger takes: 8 brass bars.

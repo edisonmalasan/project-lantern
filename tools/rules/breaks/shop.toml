@@ -308,8 +308,8 @@ new = ''
 [[break]]
 name = "Peg takes things too"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
-old = 'asked.Guest.ShopWith == ResidentKind.Crumb ?'
-new = 'asked.Guest.ShopWith != ResidentKind.None ?'
+old = 'asked.Guest.ShopWith != ResidentKind.Crumb'
+new = 'asked.Guest.ShopWith == ResidentKind.None'
 
 [[break]]
 name = "a swap ignores the place that was chosen"

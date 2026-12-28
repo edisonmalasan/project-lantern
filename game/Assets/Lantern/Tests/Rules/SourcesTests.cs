@@ -83,7 +83,7 @@ namespace Lantern.Tests.Rules
 
         [Test]
         public void Door() => CollectionAssert.AreEqual(
-            new[] { Source.Made(ItemKind.Workbench), Source.MobOften(MobKind.StillComing) },
+            new[] { Source.Sold(ResidentKind.Peg, 12), Source.Made(ItemKind.Workbench), Source.MobOften(MobKind.StillComing) },
             Sources.Of(ItemKind.Door));
 
         [Test]
