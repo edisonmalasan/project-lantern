@@ -59,8 +59,8 @@ As of **2026-12-28, 15:08** on `next-playtest` (`9103a643`, `rules` `52244739557
 
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
-- **Working now (5 of 6; 4 once Assistant Producer ends):** Producer (counts, merges, reviews); Gameplay Programmer (`#99` `feat/peg-knocks`); Level Designer (`#98` `feat/night-schedule`); Game Designer (`#100` `feat/ask-met`); Assistant Producer (`docs/state-1228-7`).
-- **Free now (2 roles):** Art Director ([Brief A2: review Meadow Mob motion sheets](agents/briefs.md#a2-art-director-review-hill-ram-crowcoat-and-dandelion-owlet-motion-sheets)); Writer Designer (none for Steps 1–3).
+- **Working now (4 of 6):** Producer (counts, merges, reviews); Gameplay Programmer (`#99` `feat/peg-shop`); Level Designer (`#98` `feat/night-schedule`); Writer Designer (`#100` `feat/ask-met`).
+- **Paused until 2026-12-31, 19:00:** Game Designer, Art Director, Assistant Producer. Nobody is free.
 - **Paused (8 roles):** Lead Programmer, Item Programmer, Artist and Animator, UI/UX Designer, Game Director, QA Tester & Marketing paused; Sound Composer paused until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
 ## 5. What only the user can do

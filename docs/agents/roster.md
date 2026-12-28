@@ -12,16 +12,16 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 15:08, Asia/Manila)
 
-Five slots active right now (4 once the Assistant Producer ends this turn). Two roles are free; eight roles are paused.
+Four roles work right now: Producer, Gameplay Programmer, Level Designer and Writer Designer. The others are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | Counts (`nobody-fetch-sit` `52241335532`, `paint-strokes` `52243190553`, `thigh-bone` `52244521437`; next `ask-sources`), `next-playtest` `52244739557`, merges, reviews | Counts finishing |
 | **Gameplay Programmer** | Working | `#99` Peg `2J-1` (`feat/peg-knocks` `2b26ec2c`, merged `next-playtest`, `rules` `52244981168` running) | Producer review & count |
 | **Level Designer** | Working | `#98` `2R-1` (`feat/night-schedule` `7fd135e9`, `Save 16`, `rules` `52244817192` running) | Producer review & count |
-| **Game Designer** | Working | `#100` Ask Crumb slice 2 (`feat/ask-met` `b1c4dc24`, `Save 18`, `rules` `52245081694` running) | Producer review & count |
-| **Assistant Producer** | Ending now (`15:08`) | `docs/state-1228-7` (status pages, cold-pickup briefs for paused roles, idle-role check) | Producer |
-| **Art Director** | Free (`14:30`) | **[Brief A2: review Hill Ram, Crowcoat & Dandelion Owlet motion sheets](briefs.md#a2-art-director-review-hill-ram-crowcoat-and-dandelion-owlet-motion-sheets)** | Producer |
+| **Game Designer** | Paused until 2026-12-31, 19:00 | `#100` slice 2 (`feat/ask-met` `14e2f5e5`), carried on by the Writer Designer | Producer review & count |
+| **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
+| **Art Director** | Paused until 2026-12-31, 19:00 | Cutting the painted fir and Dunes plants: `art/side-lands-plants`, both sheets saved, nothing cut yet | Producer |
 | **Writer Designer** | Free (`14:54`) | **None** for Steps 1–3 (`words-step-2.md` §7 has Step-4 rows only; `words-step-3.md` & `3H.1` complete) | Next Step-3 spec or Unity |
 | **Lead Programmer** | Paused | Cold pickup: [`feat/nobody-house-won` (`534f62a7`, `#93` `2L-7`/`2L-8`) & `feat/unity-world` sync](briefs.md#paused--lead-programmer) | Resume or cold pickup |
 | **Item Programmer** | Paused | Cold pickup: [`feat/camel-spit` (`751ee148`, `#91`, red `52240458417`)](briefs.md#paused--item-programmer) | Resume or cold pickup |
@@ -36,7 +36,6 @@ Five slots active right now (4 once the Assistant Producer ends this turn). Two 
 
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
-| **Art Director** *(free `14:30`)* | Visual review & verdict on the three merged Pass-2 Meadow Mob motion sheets (**Hill Ram**, **Crowcoat**, **Dandelion Owlet** — the only merged Pass-2 motion sheets still without an Art Director verdict) — [Brief A2](briefs.md#a2-art-director-review-hill-ram-crowcoat-and-dandelion-owlet-motion-sheets) | `docs/design-system/hill-ram-parts.md` (`pictures/hill-ram-parts.png`, `hill-ram-charge.png`); `docs/design-system/meadow-mob-moves.md` (`pictures/crowcoat-parts.png`, `dandelion-owlet-parts.png`) |
 | **Writer Designer** *(free `14:54`)* | **None.** Every Step-2 & Step-3 wording row is merged (`words-step-2.md` §7 now holds only Step-4 items; `ticket-accessory-places.md:131` confirms `3H.1` needs no new keys; decision 76 holds Step 4) | `docs/sandbox/words-step-2.md:849–855`; `docs/sandbox/ticket-accessory-places.md:129–131` |
 
 *Next code pickups when an active programmer finishes (ready in [briefs.md](briefs.md)):* (1) finish paused `feat/camel-spit` (`751ee148`, `#91` — [Brief P1](briefs.md#p1-next-free-programmer-finish-camel-spit-91-featcamel-spit)); (2) finish paused `feat/nobody-house-won` (`534f62a7`, `#93` `2L-7` + `2L-8` — [Brief P2](briefs.md#p2-next-free-programmer-finish-nobody-home-2l-7-and-2l-8-93-featnobody-house-won)); (3) standalone Step-3 `3H.1` accessory places (`HideWear = 204` — [Brief P3](briefs.md#p3-next-free-programmer-accessory-places-3h1-hidewear-204)).
