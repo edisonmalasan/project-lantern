@@ -52,7 +52,7 @@ namespace Lantern.Rules
                 throw new InvalidDataException("Unknown home message.");
             ushort stay = reader.ReadUInt16();
             int number = reader.ReadInt32();
-            var result = (HomeResult)Messages.ReadUpTo(reader, (int)HomeResult.Bun);
+            var result = (HomeResult)Messages.ReadUpTo(reader, (int)HomeResult.Letter);
             int seconds = result == HomeResult.Hit ? reader.ReadByte() : 0;
             if (result == HomeResult.None || number <= 0 || result == HomeResult.Hit && (seconds < 1 || seconds > 5))
                 throw new InvalidDataException("Invalid answer to a home request.");

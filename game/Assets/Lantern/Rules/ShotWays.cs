@@ -15,6 +15,7 @@ namespace Lantern.Rules
         /// <summary>No target is searched for more often, in seconds.</summary>
         public const double Every = 0.1;
 
+        private static readonly int DoorsHigh = ObjectType.Of(ObjectKind.Door).Height;
         private const int Side = 2 * Farthest + 1;
         private static readonly (int X, int Y)[] Beside = { (1, 0), (-1, 0), (0, 1), (0, -1) };
 
@@ -50,7 +51,7 @@ namespace Lantern.Rules
             double shortest = double.PositiveInfinity;
             foreach ((HitTarget target, Body body) in own.Count > 0 ? own : named)
             {
-                double way = Way(world, target, body, blow);
+                double way = Way(world, target, body, blow, objects);
                 if (way > Farthest + 1e-4 || way >= shortest)
                     continue;
                 best = target;
@@ -60,21 +61,21 @@ namespace Lantern.Rules
         }
 
         // From the hand to the middle of the target, in Blocks.
-        private double Way(World world, HitTarget target, Body body, Blow blow)
+        private double Way(World world, HitTarget target, Body body, Blow blow, WorldObjects objects)
         {
-            if (CellCast.First(world, blow.X, blow.Y, body.X, body.Y, Shot.Radius, false) == null)
+            if (CellCast.First(world, blow.X, blow.Y, body.X, body.Y, Shot.Radius, false, objects: objects) == null)
             {
                 double x = (double)body.X - blow.X, y = (double)body.Y - blow.Y;
                 return Math.Sqrt(x * x + y * y);
             }
-            int steps = StepsFrom(Look(world, target, body, blow.Time), At(blow.X, blow.Y));
+            int steps = StepsFrom(Look(world, target, body, blow.Time, objects), At(blow.X, blow.Y));
             return steps < 0 ? double.PositiveInfinity : steps;
         }
 
         /// <summary>The next Spot on the way from this one to that target. Null if there is none, or it is this one.</summary>
-        internal Spot? Next(World world, HitTarget target, Body body, Spot from, double now)
+        internal Spot? Next(World world, HitTarget target, Body body, Spot from, double now, WorldObjects objects)
         {
-            Field field = Look(world, target, body, now);
+            Field field = Look(world, target, body, now, objects);
             int steps = StepsFrom(field, from);
             if (steps > 0)
                 foreach ((int x, int y) in Beside)
@@ -82,6 +83,8 @@ namespace Lantern.Rules
                         return new Spot(from.X + x, from.Y + y);
             return null;
         }
+
+        internal static bool IsClosed(World world, Spot spot, WorldObjects objects) => world[spot].IsSolid || objects?.IsShutDoor(spot) == true;
 
         internal static Spot At(float x, float y) => new Spot((int)Math.Floor(x), (int)Math.Floor(y));
 
@@ -91,11 +94,11 @@ namespace Lantern.Rules
             return x < 0 || y < 0 || x >= Side || y >= Side ? -1 : field.Steps[y * Side + x];
         }
 
-        private Field Look(World world, HitTarget target, Body body, double now)
+        private Field Look(World world, HitTarget target, Body body, double now, WorldObjects objects)
         {
             Spot goal = At(body.X, body.Y);
             bool known = fields.TryGetValue(target, out Field field);
-            if (known && (now < field.At + Every || field.Goal == goal && field.Ground == GroundRound(world, goal)))
+            if (known && (now < field.At + Every || field.Goal == goal && field.Ground == GroundRound(world, goal, objects)))
                 return field;
             if (!known)
             {
@@ -105,25 +108,28 @@ namespace Lantern.Rules
                 fields.Add(target, field = new Field());
             }
             field.Goal = goal;
-            field.Ground = GroundRound(world, goal);
+            field.Ground = GroundRound(world, goal, objects);
             field.At = now;
-            Search(world, field);
+            Search(world, field, objects);
             return field;
         }
 
-        // Another number whenever a Block in reach of it has changed.
-        private static long GroundRound(World world, Spot goal)
+        // Another number whenever a Block or a door in reach of it has changed. A door may stand a little under it.
+        private static long GroundRound(World world, Spot goal, WorldObjects objects)
         {
             long sum = 0;
-            Chunk low = Chunk.Of(new Spot(Math.Max(0, goal.X - Farthest), Math.Max(0, goal.Y - Farthest)));
+            Chunk low = Chunk.Of(new Spot(Math.Max(0, goal.X - Farthest), Math.Max(0, goal.Y - Farthest - DoorsHigh + 1)));
             Chunk high = Chunk.Of(new Spot(Math.Min(world.Width - 1, goal.X + Farthest), Math.Min(world.Height - 1, goal.Y + Farthest)));
             for (int x = low.X; x <= high.X; x++)
                 for (int y = low.Y; y <= high.Y; y++)
-                    sum += world.VersionOf(new Chunk(x, y));
+                {
+                    var chunk = new Chunk(x, y);
+                    sum += world.VersionOf(chunk) + (objects?.VersionOf(chunk) ?? 0);
+                }
             return sum;
         }
 
-        private void Search(World world, Field field)
+        private void Search(World world, Field field, WorldObjects objects)
         {
             Searches++;
             Array.Fill(field.Steps, -1);
@@ -139,7 +145,7 @@ namespace Lantern.Rules
                 foreach ((int x, int y) in Beside)
                 {
                     var beside = new Spot(spot.X + x, spot.Y + y);
-                    if (StepsFrom(field, beside) >= 0 || world[beside].IsSolid)
+                    if (StepsFrom(field, beside) >= 0 || IsClosed(world, beside, objects))
                         continue;
                     field.Steps[(beside.Y - field.Goal.Y + Farthest) * Side + beside.X - field.Goal.X + Farthest] = steps;
                     next.Enqueue(beside);

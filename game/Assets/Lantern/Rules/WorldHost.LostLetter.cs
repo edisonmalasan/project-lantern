@@ -109,6 +109,21 @@ namespace Lantern.Rules
                 lost.Letter = new LostLetter(it.Mob, it.Is, at.Value, 0, it.Door, it.Until);
         }
 
+        // Loose ground has landed from this Spot upwards. What lay there lies on top, as every loose thing.
+        private void LiftsLetters(Spot foot)
+        {
+            foreach (Lost lost in lostLetters.Values)
+            {
+                LostLetter it = lost.Letter;
+                Spot at = it.At;
+                if (it.Is != LetterPlace.Lies || at.X != foot.X || at.Y < foot.Y)
+                    continue;
+                while (world.Contains(at) && world[at].IsSolid)
+                    at = new Spot(at.X, at.Y + 1);
+                lost.Letter = new LostLetter(it.Mob, it.Is, at, 0, it.Door, it.Until);
+            }
+        }
+
         private void IsCarried(Lost lost, double passed)
         {
             LostLetter it = lost.Letter;
@@ -179,6 +194,13 @@ namespace Lantern.Rules
             {
                 // Else what burns on him could still beat him.
                 PutOut(HitTarget.Mob(it.Mob));
+                // Else whatever holds him would drag him along.
+                LetGoOfWall(it.Mob);
+                LetGoOfTaken(it.Mob);
+            }
+            // Whoever heard of that may have taken him away.
+            if (MobsThere.Has(it.Mob))
+            {
                 bows[it.Mob] = clock + BowsFor;
                 Bows(it.Mob);
             }

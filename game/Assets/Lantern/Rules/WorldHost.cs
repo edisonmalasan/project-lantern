@@ -246,6 +246,7 @@ namespace Lantern.Rules
             falls = new LooseFalls(world, objects, loose, IsKept, IsLent);
             falls.Trickle += at => TellCue(WorldCue.Trickle, at);
             falls.Lands += at => TellCue(WorldCue.Lands, at);
+            falls.Lands += LiftsLetters;
             falls.ComesThrough += ComesDownOn;
             falls.MakesRoom = MakeRoom;
             threadTuning = threads ?? new ThreadTuning();

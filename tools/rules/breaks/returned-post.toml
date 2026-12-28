@@ -255,20 +255,20 @@ new = ""
 [[break]]
 name = "it searches again though nothing changed"
 file = "game/Assets/Lantern/Rules/ShotWays.cs"
-old = "now < field.At + Every || field.Goal == goal && field.Ground == GroundRound(world, goal)"
+old = "now < field.At + Every || field.Goal == goal && field.Ground == GroundRound(world, goal, objects)"
 new = "now < field.At + Every"
 
 [[break]]
 name = "a Block that is gone makes no new search"
 file = "game/Assets/Lantern/Rules/ShotWays.cs"
-old = "field.Goal == goal && field.Ground == GroundRound(world, goal)"
+old = "field.Goal == goal && field.Ground == GroundRound(world, goal, objects)"
 new = "field.Goal == goal"
 
 [[break]]
 name = "the way goes through Blocks"
 file = "game/Assets/Lantern/Rules/ShotWays.cs"
-old = " || world[beside].IsSolid"
-new = ""
+old = "=> world[spot].IsSolid || objects"
+new = "=> objects"
 
 [[break]]
 name = "the first moment is not counted in the 24"
@@ -291,20 +291,20 @@ new = "speed = Power.Speed;"
 [[break]]
 name = "it goes through a Block that came after the search"
 file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
-old = "Stuck = CellCast.First(world, X, Y, endX, endY, Radius, false);"
+old = "Stuck = CellCast.First(world, X, Y, endX, endY, Radius, false, objects: objects);"
 new = "Stuck = null;"
 
 [[break]]
 name = "it turns back from a Block that came after the search"
 file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
-old = "            if (next is Spot shut && world[shut].IsSolid)\n                next = null;\n"
+old = "            if (next is Spot shut && ShotWays.IsClosed(world, shut, objects))\n                next = null;\n"
 new = ""
 
 [[break]]
 name = "it cuts the corner"
 file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
-old = "CellCast.First(world, X, Y, x, y, radius, false) == null;"
-new = "CellCast.First(world, X, Y, x, y, 0, false) == null;"
+old = "CellCast.First(world, X, Y, x, y, radius, false, objects: objects) == null;"
+new = "CellCast.First(world, X, Y, x, y, 0, false, objects: objects) == null;"
 
 [[break]]
 name = "without its target it flies on"

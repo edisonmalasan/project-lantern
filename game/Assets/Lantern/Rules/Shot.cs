@@ -58,7 +58,7 @@ namespace Lantern.Rules
             if (!Follows.IsNobody)
             {
                 if (!Gone)
-                    Follow(world, age, seen, ways ?? new ShotWays());
+                    Follow(world, age, seen, ways ?? new ShotWays(), objects);
                 return;
             }
             double end = Math.Min(age, Power.Life);

@@ -124,11 +124,12 @@ namespace Lantern.Tests.Rules
         [Test]
         public void LettersMeetAColdNoseThatFetchesOnlyWhatGoesIntoABag()
         {
-            Pc wick = KeeperOfNose(), reed = Joined(1);
+            Pc wick = Attacker(true, 160.5f, ItemKind.ColdNose), reed = Joined(1);
             int id = LosesALetter();
             LostLetter letter = LetterOf(id).Value;
             Mobs.Set(id, Mobs[id].At(230.5f, Ground + 0.9f, false));
             int map = loose.Add(new Stack(ItemKind.MapLetter, 1), letter.At);
+            Swing(wick, ItemKind.ColdNose);
             PlayUntil(() => loose.IsCarried(map), 5);
             Fight(4);
             Assert.AreEqual(1, HostsBag(wick).CountOf(ItemKind.MapLetter));
@@ -140,9 +141,10 @@ namespace Lantern.Tests.Rules
         [Test]
         public void LettersMeetAColdNoseWhoseOwnerCarriesOneAndItLeavesHimAlone()
         {
-            Pc wick = KeeperOfNose();
+            Pc wick = Attacker(true, 160.5f, ItemKind.ColdNose);
             int id = Carried(wick);
             Mobs.Set(id, Mobs[id].With(22));
+            Swing(wick, ItemKind.ColdNose);
             Fight(4);
             Assert.AreEqual((22, MobAct.Follows), (Mobs[id].Health, Mobs[id].Act));
             Assert.That(Nose.Mood, Is.Not.EqualTo(HelperMood.Hauls).And.Not.EqualTo(HelperMood.Holds));
@@ -152,11 +154,12 @@ namespace Lantern.Tests.Rules
         [Test]
         public void LettersMeetAColdNoseThatHoldsHimAndHisThanksEndTheHold()
         {
-            Pc wick = KeeperOfNose(), reed = Joined(1);
+            Pc wick = Attacker(true, 160.5f, ItemKind.ColdNose), reed = Joined(1);
             int id = LosesALetter();
             LostLetter letter = LetterOf(id).Value;
             Move(reed, letter.At.X + 0.5f);
             Mobs.Set(id, Mobs[id].At(166.5f, Ground + 0.9f, false).With(22));
+            Swing(wick, ItemKind.ColdNose);
             PlayUntil(() => host.TakerOf(id).HasValue, 5);
             Assert.AreEqual(Refusal.None, reed.Guest.TakeLetter(id, reed.Body));
             Play(0.3);
@@ -181,18 +184,43 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { id }, let);
         }
 
+        [Test]
+        public void LettersMeetAPostmanOnAWallAndHisThanksTakeHimDown()
+        {
+            Pc wick = Shooter(197.5f), reed = JoinedHere(2, 160.5f, With());
+            int id = LosesALetter();
+            LostLetter letter = LetterOf(id).Value;
+            Wall(200);
+            Move(reed, letter.At.X + 0.5f);
+            Mobs.Set(id, Mobs[id].At(199.4f, Ground + 0.9f, false));
+            Fight(0.2);
+            Shoot(wick, id);
+            Assert.AreEqual((1, MobAct.OnWall), (hung.Count, Mobs[id].Act));
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeLetter(id, reed.Body));
+            Ticks(2);
+            Assert.AreEqual((MobAct.OnWall, 0), (Mobs[id].Act, fell.Count));
+            Move(reed, letter.Door.X + 1);
+            Ticks(2);
+            Assert.IsFalse(host.CarriesLetter(2));
+            Assert.AreEqual((MobAct.Bows, 1), (Mobs[id].Act, fell.Count));
+            Play(3);
+            Assert.IsFalse(Mobs.Has(id));
+            Assert.AreEqual(1, fell.Count);
+        }
+
         // ---- Returned Post
 
         [Test]
         public void LettersMeetALongStingAndTheirMarksStayApart()
         {
-            Pc wick = Poster(true, 160.5f, ItemKind.LongSting), reed = Joined(1, 158.5f, Armed());
-            Sky his = SkyOf(wick), theirs = SkyOf(reed);
-            HitTarget mob = HitTarget.Mob(Dummy(163)), next = HitTarget.Mob(Dummy(166.5f));
+            Pc wick = Poster(true, 160.5f, ItemKind.LongSting);
+            Joined(1, 158.5f, Armed());
+            Sky his = SkyOf(wick);
+            HitTarget mob = HitTarget.Mob(Dummy(166)), next = HitTarget.Mob(Dummy(169));
             Fight(0.1);
-            Stabs(wick, mob, ItemKind.ReturnedPost);
-            Fight(0.6);
-            Stabs(wick, mob, ItemKind.LongSting);
+            Shoots(his, 1);
+            FlyAll(1, his);
+            StingAt(wick, mob.Number);
             Fight(0.3);
             Assert.AreEqual(mob, host.Weapons.Stings.All.Single().Target);
             Assert.AreEqual(1, AddressesOn(mob).Length, "the sting neither writes nor takes one");
@@ -201,13 +229,13 @@ namespace Lantern.Tests.Rules
             // The sting adds to the hits of Helpers alone.
             int health = Mobs[mob.Number].Health;
             CollectionAssert.AreEqual(new[] { mob }, Shoots(his, -1).Aims);
-            FlyAll(1.5, his, theirs);
+            FlyAll(1.2, his);
             Assert.AreEqual(health - 14, Mobs[mob.Number].Health);
 
             // It passes on what a letter beat, and the address goes with him.
             Mobs.Set(mob.Number, Mobs[mob.Number].With(1));
             CollectionAssert.AreEqual(new[] { mob }, Shoots(his, -1).Aims);
-            FlyAll(1, his, theirs);
+            FlyAll(1.2, his);
             Assert.IsFalse(Mobs.Has(mob.Number));
             Assert.AreEqual((next, true), (host.Weapons.Stings.All.Single().Target, host.Weapons.Stings.All.Single().Passed));
             Assert.IsEmpty(AddressesOn(next));
@@ -223,15 +251,11 @@ namespace Lantern.Tests.Rules
             Play(1);
             float at = Mobs[id].X;
             int first = Dummy(at - 1, 30), other = Dummy(at - 4);
-            Move(wick, at - 3);
+            Move(wick, at - 6.5f);
             Fight(0.1);
-            Stabs(wick, HitTarget.Mob(first), ItemKind.LongSting);
-            Fight(0.3);
+            StingAt(wick, first);
             Assert.AreEqual(HitTarget.Mob(first), host.Weapons.Stings.All.Single().Target);
-            Fight(0.3);
-            Stabs(wick, HitTarget.Mob(first), ItemKind.LongSting);
-            Fight(0.1);
-            Assert.IsFalse(Mobs.Has(first));
+            host.MobBeaten(first, new int[0], host.Rolls, host.Luck);
             Assert.AreEqual(HitTarget.Mob(other), host.Weapons.Stings.All.Single().Target);
             Assert.AreEqual(MobAct.Follows, Mobs[id].Act);
         }
