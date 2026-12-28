@@ -658,5 +658,31 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(host.Hurt(1, 200, HurtFrom.Boss));
             Assert.AreEqual(0, pc.Guest.LandingJump(pc.Body, 5.1, true, true));
         }
+
+        [Test]
+        public void SpareFuseKeepsItsDeadlineAtHomeAndBreathStartsAgain()
+        {
+            LampAt(170);
+            Pc pc = WearingFinds(true, ItemKind.SpareFuse, ItemKind.HoldYourBreath);
+            Assert.IsTrue(host.Hurt(1, 10, HurtFrom.Boss));
+            host.GiveLight(1, 9);
+            TickAt(6); // The five seconds after taking damage have passed.
+            pc.Guest.Heal(pc.Body);
+            double paid = Life(1).HealsAt.Value;
+            TickAt(paid);
+            Assert.AreEqual(13.2f, ReachOf(pc, pc, now));
+            Assert.AreEqual(HealUse.Begin, HomeKey(pc));
+            SendHeld(pc);
+            Play(2.9);
+            Assert.IsTrue(host.PlayersForMobs().Single().HoldingBreath);
+            Play(0.2);
+            Assert.AreEqual(HomeResult.Arrived, pc.Guest.HomeAnswer);
+            Assert.IsFalse(host.PlayersForMobs().Single().HoldingBreath);
+            Assert.AreEqual(13.2f, ReachOf(pc, pc, now));
+            Play(0.6);
+            Assert.IsTrue(host.PlayersForMobs().Single().HoldingBreath);
+            TickAt(paid + 5);
+            Assert.AreEqual(6.6f, ReachOf(pc, pc, now));
+        }
     }
 }
