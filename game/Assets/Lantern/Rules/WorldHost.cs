@@ -168,6 +168,15 @@ namespace Lantern.Rules
                     .DefaultIfEmpty(new Body(float.NaN, float.NaN, 0, 0)).First();
             }
 
+            // A delayed hit can arrive after the striker has moved again.
+            public Body SeenAt(double at)
+            {
+                for (int i = seen.Count - 1; i > 0; i--)
+                    if (seen[i].From <= at)
+                        return seen[i].Body;
+                return seen[0].Body;
+            }
+
             // They were at each place until they were at the next.
             private void ForgetWhereTheyWere(double now)
             {
@@ -388,6 +397,8 @@ namespace Lantern.Rules
             blocks.Forget(player);
             things.Forget(player);
             threadsOnBlocks.Forget(player);
+            runningSpits.RemoveAll(one => one.Player == player);
+            ForgetFrost(player);
             Weapons.Forget(player);
             TakingPart.Forget(player);
             foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Player == player).ToList())
@@ -486,6 +497,7 @@ namespace Lantern.Rules
             TendSpins();
             TendTaken();
             StepBones();
+            StepSpits();
             TendJars(passed);
             StepHelpers(passed);
             StepQuests();

@@ -352,6 +352,7 @@ namespace Lantern.Rules
             if (was.IsNothing)
                 return;
             guest.Thread = default;
+            StepSpits();
             if (was.IsWake)
                 waking.RemoveAll(hold => hold.Player == player);
             if (was.To == ThreadTo.LostThing && night.LetGo(was.Id, player, clock))

@@ -72,16 +72,20 @@ namespace Lantern.Rules
         /// <summary>How high its feet come over where they were.</summary>
         public readonly double High;
 
-        public Hop(World world, Mob mob, Spot from, Spot to)
+        public Hop(World world, Mob mob, Spot from, Spot to, float? startX = null, float? landX = null)
         {
             From = from;
             To = to;
             starts = mob.BodyAt(from);
             lands = mob.BodyAt(to);
+            if (startX.HasValue)
+                starts = new Body(startX.Value, starts.Y, starts.Width, starts.Height);
+            if (landX.HasValue)
+                lands = new Body(landX.Value, lands.Y, lands.Width, lands.Height);
             HopShape shape = mob.Hop;
             int over = 0;
             // Straight down it just falls.
-            if (from.X != to.X || to.Y > from.Y)
+            if (starts.X != lands.X || to.Y > from.Y)
             {
                 over = Math.Max(0, to.Y - from.Y);
                 while (over < MobWalking.JumpUp && !IsFree(world, mob, from, to, over))
@@ -106,7 +110,7 @@ namespace Lantern.Rules
         {
             Mob its = mob.Line;
             Spot PlaceOf(float x, float y) => MobWalking.PlaceOf(its, new Body(x, y, its.Width, its.Height));
-            return new Hop(world, its, PlaceOf(mob.FromX, mob.FromY), PlaceOf(mob.AimX, mob.AimY));
+            return new Hop(world, its, PlaceOf(mob.FromX, mob.FromY), PlaceOf(mob.AimX, mob.AimY), mob.FromX, mob.AimX);
         }
 
         // Walker needs at least two rows. HasRoom already checks both for a body like the wound pot.
@@ -156,7 +160,9 @@ namespace Lantern.Rules
 
         public bool IsReady => Now == null && rests <= 0;
 
-        public Body Body => Now?.At(since) ?? mob.BodyAt(At);
+        private Body? landed;
+        private bool heldAtStart;
+        public Body Body => Now?.At(since) ?? landed ?? mob.BodyAt(At);
 
         public Hopping(Mob mob, Spot at)
         {
@@ -167,11 +173,22 @@ namespace Lantern.Rules
         }
 
         /// <summary>False if it is not ready, or is there already.</summary>
-        public bool Start(World world, Spot to)
+        public bool Start(World world, Spot to) => Begin(world, to, 1);
+
+        /// <summary>Sample the travel factor at takeoff. Keep the arc and rest clock at normal speed.</summary>
+        public bool Start(World world, Spot to, MobState it, double now, bool held = false) =>
+            !it.IsStuck(now) && (it.Lasting.IsSlowed(now)
+                ? Begin(world, to, it.Lasting.TravelFactor(now, held), held)
+                : Start(world, to));
+
+        private bool Begin(World world, Spot to, float factor, bool held = false)
         {
             if (!IsReady || to == At)
                 return false;
-            Now = new Hop(world, mob, At, to);
+            heldAtStart = held;
+            float x = Body.X + (to.X - At.X) * factor;
+            Now = new Hop(world, mob, At, to, Body.X, x);
+            landed = null;
             since = 0;
             return true;
         }
@@ -196,7 +213,10 @@ namespace Lantern.Rules
                 }
                 if (since < Now.Seconds)
                     continue;
-                Stand(Now.To, RestAt(world, Now.To, mob.Hop.Ground + (isHeld ? mob.Hop.Every : 0) - (until - Now.Seconds)));
+                Body end = Body;
+                Spot at = MobWalking.PlaceOf(mob, end);
+                Stand(at, RestAt(world, at, mob.Hop.Ground + (isHeld && !heldAtStart ? mob.Hop.Every : 0) - (until - Now.Seconds)));
+                landed = end;
                 return HopStep.Landed;
             }
             return HopStep.Nothing;
@@ -225,6 +245,7 @@ namespace Lantern.Rules
         private void Stand(Spot at, double rest)
         {
             At = at;
+            landed = null;
             Now = null;
             rests = rest;
         }

@@ -157,6 +157,7 @@ namespace Lantern.Rules
 
         public WeaponClass Class => Style switch
         {
+            HandStyle.Shoot when Kind == ItemKind.CamelSpit => WeaponClass.Spark,
             HandStyle.Throw when Kind == ItemKind.ThighBone => WeaponClass.Steel,
             HandStyle.Wound or HandStyle.Throw or HandStyle.Shoot or HandStyle.Roll => WeaponClass.Shot,
             HandStyle.Candle or HandStyle.Once or HandStyle.Hang or HandStyle.Scatter or HandStyle.Pull => WeaponClass.Spark,
@@ -296,6 +297,9 @@ namespace Lantern.Rules
         public static readonly Weapon SnowRoller = new Weapon(ItemKind.SnowRoller, HandStyle.Roll, 0.12, 0, 0.88,
             new Power(14, 16f, 8f, 2f, 0f, fastest: 30f));
 
+        public static readonly Weapon CamelSpit = new Weapon(ItemKind.CamelSpit, HandStyle.Shoot, 0.04, 0, 0.36,
+            new Power(11, 9f, 15f, 0.6f, 10f, round: 0.2f))
+            .With(new BigSpark(0.30, 0.10, 0.60, new Power(55, 5f)));
         public static readonly Weapon ThighBone = new Weapon(ItemKind.ThighBone, HandStyle.Throw, 0.1, 0, 0.56,
             new Power(23, 9f, 16f, 2f));
         public static readonly Weapon Conker = new Weapon(ItemKind.Conker, HandStyle.Orbit, 0.1, 0.1, 0.3,
@@ -327,6 +331,7 @@ namespace Lantern.Rules
             ItemKind.Icicle => Icicle,
             ItemKind.Conker => Conker,
             ItemKind.SnowRoller => SnowRoller,
+            ItemKind.CamelSpit => CamelSpit,
             ItemKind.ThighBone => ThighBone,
             _ => null
         };

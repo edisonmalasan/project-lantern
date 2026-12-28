@@ -45,7 +45,13 @@ namespace Lantern.Rules
             List<int> its = balls.Where(one => one.Value.Mob == mob).Select(one => one.Key).ToList();
             if (its.Count >= MostBalls)
                 RemoveBall(its[0]);
-            (float x, float y) = RollingBalls.Front(it.Room, it.FacesRight);
+            bool right = it.FacesRight;
+            if (it.AttackAim(clock) is (float tx, float ty))
+            {
+                (aimX, aimY) = (tx, ty);
+                right = tx >= it.X;
+            }
+            (float x, float y) = RollingBalls.Front(it.Room, right);
             (float farX, float farY) = SnowBall.Furthest(x, y, aimX, aimY);
             SnowBall ball = SnowBall.Thrown(world, size, x, y, farX, farY, clock);
             balls.Add(++lastBall, (mob, farX, farY, ball));

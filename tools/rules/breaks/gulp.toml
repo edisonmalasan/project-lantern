@@ -21,7 +21,7 @@ new = 'High = Math.Max(shape.High, over + OverAStep);'
 [[break]]
 name = "straight down it does not rise first"
 file = "game/Assets/Lantern/Rules/Hop.cs"
-old = 'if (from.X != to.X || to.Y > from.Y)'
+old = 'if (starts.X != lands.X || to.Y > from.Y)'
 new = 'if (true)'
 
 [[break]]
@@ -57,7 +57,7 @@ new = 'if (!IsReady)'
 [[break]]
 name = "a thread holds it back"
 file = "game/Assets/Lantern/Rules/Hop.cs"
-old = '(isHeld ? mob.Hop.Every : 0)'
+old = '(isHeld && !heldAtStart ? mob.Hop.Every : 0)'
 new = '0'
 
 [[break]]
@@ -95,8 +95,8 @@ new = 'rest;'
 [[break]]
 name = "also where the ground is gone when it lands"
 file = "game/Assets/Lantern/Rules/Hop.cs"
-old = 'RestAt(world, Now.To, mob.Hop.Ground + (isHeld ? mob.Hop.Every : 0) - (until - Now.Seconds))'
-new = 'mob.Hop.Ground + (isHeld ? mob.Hop.Every : 0) - (until - Now.Seconds)'
+old = 'RestAt(world, at, mob.Hop.Ground + (isHeld && !heldAtStart ? mob.Hop.Every : 0) - (until - Now.Seconds))'
+new = 'mob.Hop.Ground + (isHeld && !heldAtStart ? mob.Hop.Every : 0) - (until - Now.Seconds)'
 
 [[break]]
 name = "hops go over no wider gap"

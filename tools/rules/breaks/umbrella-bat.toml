@@ -213,8 +213,8 @@ new = ""
 [[break]]
 name = "it flies faster"
 file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
-old = "Open.Speed * (float)seconds"
-new = "1.2f * Open.Speed * (float)seconds"
+old = "Open.Speed * travelFactor * (float)seconds"
+new = "1.2f * Open.Speed * travelFactor * (float)seconds"
 
 [[break]]
 name = "others hear only where it falls from now"

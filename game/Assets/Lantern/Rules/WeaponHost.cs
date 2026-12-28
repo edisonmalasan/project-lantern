@@ -79,6 +79,7 @@ namespace Lantern.Rules
             // Where the thread ends that it runs along, once that is settled, and whether they let go of it meanwhile.
             public Body? End;
             public bool HasLetGo;
+            public ThreadEnd SpitOn;
             // Which piece of it has hit whom.
             public readonly HashSet<(int Piece, int Enemy)> Struck = new HashSet<(int, int)>();
             // The stuck flames it has asked to leap.
@@ -107,7 +108,7 @@ namespace Lantern.Rules
         /// that player has. If a Big Spark is accepted, the caller takes BigSpark.Price of it. thread: what they hang and hung from.
         /// </summary>
         public HitRefusal Use(Blow said, Bag bag, Body seen, double now, out Blow accepted, int light = 0,
-            ThreadHistory thread = default)
+            ThreadHistory thread = default, int discount = 0)
         {
             if (bag == null)
                 throw new ArgumentNullException(nameof(bag));
@@ -123,7 +124,7 @@ namespace Lantern.Rules
                 return HitRefusal.UnknownUse;
             attacker.LastUse = said.Use;
 
-            HitRefusal refusal = Judge(attacker, said, bag, seen, now, light);
+            HitRefusal refusal = Judge(attacker, said, bag, seen, now, light, discount: discount);
             if (refusal == HitRefusal.None && said.Weapon == ItemKind.StreetLamp)
                 refusal = JudgeLamp(said);
             if (refusal == HitRefusal.None)
@@ -240,7 +241,8 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.UnknownUse);
             // What flies or follows has one target. A swing, a light or a heavy one, hits everything it touches, and so does a big flame.
             AttackPiece attack = weapon.Piece(piece, made.Blow.Strength);
-            bool shot = attack.Kind == AttackKind.Flies, follows = attack.Kind == AttackKind.Follows;
+            bool shot = attack.Kind == AttackKind.Flies && !(big && made.Blow.Weapon == ItemKind.CamelSpit);
+            bool follows = attack.Kind == AttackKind.Follows;
             if (made.Struck.Contains((piece, enemy)) || follows && made.Struck.Any(one => one.Piece == piece)
                 || shot && !big && (made.Struck.Any(one => one.Piece == piece) || made.Stuck))
                 return new HitAnswer(HitRefusal.AlreadyHit);
@@ -385,7 +387,7 @@ namespace Lantern.Rules
         private Made Find(int player, int use) =>
             attackers.TryGetValue(player, out Attacker attacker) ? attacker.Uses.Find(one => one.Blow.Use == use) : null;
 
-        private HitRefusal Judge(Attacker attacker, Blow said, Bag bag, Body seen, double now, int light, bool continuing = false)
+        private HitRefusal Judge(Attacker attacker, Blow said, Bag bag, Body seen, double now, int light, bool continuing = false, int discount = 0)
         {
             Weapon held = find(said.Held);
             if (held == null || find(said.Weapon) == null || ShotPath.Way(said.DirX, said.DirY) == (0f, 0f))
@@ -403,7 +405,7 @@ namespace Lantern.Rules
                 return HitRefusal.TooOften;
             if (!seen.IsWithin(PlaceSlack, said.X, said.Y))
                 return HitRefusal.TooFar;
-            return said.IsBig && light < BigSpark.Price() ? HitRefusal.NoLight : HitRefusal.None;
+            return said.IsBig && light < BigSpark.Price(discount) ? HitRefusal.NoLight : HitRefusal.None;
         }
 
         // Same numbered use, but a fresh position and thread sample. Recheck the bag even on release.

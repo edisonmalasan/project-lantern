@@ -201,7 +201,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 73;
+        public const ushort Version = 74;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -501,6 +501,8 @@ namespace Lantern.Rules
             writer.Write(strip.Right);
             writer.Write(strip.At);
             writer.Write(strip.Lost);
+            writer.Write(strip.Maker);
+            writer.Write(strip.Duration);
         }
 
         public static IceStrip ReadIce(BinaryReader reader)
@@ -509,7 +511,13 @@ namespace Lantern.Rules
             float left = ReadNumber(reader), right = ReadNumber(reader);
             if (!(right > left && right - left <= Slide.Far + CellCast.Hair))
                 throw new InvalidDataException("No strip of ice is so long.");
-            return new IceStrip(row, left, right, ReadTime(reader), reader.ReadByte());
+            double at = ReadTime(reader);
+            byte lost = reader.ReadByte();
+            int maker = reader.ReadInt32();
+            double duration = ReadTime(reader);
+            if (duration <= 0)
+                throw new InvalidDataException("Ice must last for a positive time.");
+            return new IceStrip(row, left, right, at, lost, maker, duration);
         }
 
         public static void Write(BinaryWriter writer, LooseFall fall)
@@ -591,9 +599,25 @@ namespace Lantern.Rules
             writer.Write(lasting.BurnsUntil);
             writer.Write(lasting.BurnsBy);
             writer.Write(lasting.StuckUntil);
+            writer.Write(lasting.SlowedUntil);
+            writer.Write(lasting.MisledUntil);
+            if (lasting.MisledUntil > 0)
+            {
+                writer.Write(lasting.Decoy.From);
+                writer.Write(lasting.Decoy.Again);
+                writer.Write(lasting.Decoy.X);
+                writer.Write(lasting.Decoy.Y);
+            }
         }
 
-        public static Lasting ReadLasting(BinaryReader reader) => new Lasting(ReadTime(reader), reader.ReadInt32(), ReadTime(reader));
+        public static Lasting ReadLasting(BinaryReader reader)
+        {
+            double fire = ReadTime(reader);
+            int by = reader.ReadInt32();
+            double stuck = ReadTime(reader), slow = ReadTime(reader), until = ReadTime(reader);
+            return new Lasting(fire, by, stuck, slow, until > 0
+                ? (ReadTime(reader), until, ReadTime(reader), ReadNumber(reader), ReadNumber(reader)) : default);
+        }
 
         public static void Write(BinaryWriter writer, BossFire fire)
         {
