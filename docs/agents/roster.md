@@ -12,14 +12,14 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Gameplay Programmer, Item Programmer, Writer Designer, Lead Programmer and Artist. That is six, the most at one time.
+Working now: Producer, Game Designer, Item Programmer, Writer Designer, Lead Programmer and Artist. That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | Counts (`going-home`, `paint-tools`, `camel-spit`, `cold-nose`; next `falling-news`, `cold-nose-fetch`, `long-sting`), merges (`merge/paint`, `merge/sand`, `merge/home`), reviews | Counts finishing |
-| **Gameplay Programmer** | Working | That gap (`feat/boot-mend`), then joins The Boot onto the weapons (`merge/boot-2`, Messages 77) | Review, then its counts |
+| **Gameplay Programmer** | Free | The Boot is whole and joined onto the weapons, rules green (`merge/boot-2`) | Mends from that review; then the cover of Icicle and Camel Spit ([later](later-slices.md)) |
 | **Level Designer** | Free | The ticket for the Small World's planning pass, `3a.1` (`docs/ticket-small-world` `114ac196`) | Builds its first slice once the Lead Programmer has read it |
-| **Game Designer** | Free | The ticket `3H.2`, what twelve worn finds do, in eleven slices | What that review asks; the next review in line |
+| **Game Designer** | Working | The Boot's last gap and its join (`merge/boot-2` `4f511503`) | What the review of `3H.2` asks |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | The Lost Postman PASS, merged | Peg, once drawn |
 | **Writer Designer** | Working | Which things the rules can say have no line yet, and the cards of the worn finds (`docs/words-gaps`) | Joins the letters onto The Boot |

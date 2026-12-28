@@ -19,7 +19,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `HelperMood` | `Helper.cs` | 5 | 6 (`Hides`), 7–9 (`Hauls`, `Holds`, `Climbs`), all Cold Nose | **10** |
 | `MovedWhy` | `Life.cs` | 2 (`GotUp`) | 3 (`Home`, going home), 4 (`Pushed`, falling sand) | **5** |
 | `HurtOf` | `Life.cs` | **7** (`Cactus`, #81) | — | **8** |
-| `Messages.Version` | `Messages.cs` | **71** (Peg's paint) | on trial: 72 falling sand, 73 going home, 74–76 Camel Spit, Cold Nose, Long Sting, 77 The Other Boot (`merge/boot-2`) | **78** |
+| `Messages.Version` | `Messages.cs` | **71** (Peg's paint) | on trial: 72 falling sand, 73 going home, 74–76 Camel Spit, Cold Nose, Long Sting, 77 The Other Boot (`merge/boot-2`), 78 the letters (`merge/letters`) | **79** |
 | `SaveFile.Version` | `SaveFile.cs` | **20** (accessory places, 3H.1) | 21 the map letter (`2T-4`), 22 the own bed (going home, slice 7a). **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used. 23 asked for by the Small World's Plan (`3a.1`), given when it is built | **23** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
