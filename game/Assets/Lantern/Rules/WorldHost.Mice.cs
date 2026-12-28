@@ -154,7 +154,7 @@ namespace Lantern.Rules
                 loads.Remove(mouse);
                 mouse.Carries = ItemKind.None;
                 if (wasBun)
-                    SetBunCarrier(load.To ?? owner.Player);
+                    SetBunCarrier(load.To ?? mouse.Owner);
             }
             // A friend's bag is full: back with it. Their own is full too: it lies at their feet.
             else if (load.To != null)

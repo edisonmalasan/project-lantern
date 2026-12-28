@@ -87,7 +87,7 @@ new = ""
 [[break]]
 name = "a mouse delivering the bun to a friend keeps the sender as carrier"
 file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
-old = "if (wasBun)\n                    SetBunCarrier(load.To ?? owner.Player);"
+old = "if (wasBun)\n                    SetBunCarrier(load.To ?? mouse.Owner);"
 new = ""
 
 [[break]]
