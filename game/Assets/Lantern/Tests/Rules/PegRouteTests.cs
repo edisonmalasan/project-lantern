@@ -99,8 +99,10 @@ namespace Lantern.Tests.Rules
                 for (int x = top.X - 20; x <= top.X + 20; x++)
                 {
                     var at = new Spot(x, y);
-                    bool platform = world[at].Shape == BlockShape.Platform;
-                    map += reached.Contains(at) ? platform ? '+' : 'o' : world[at].IsSolid ? '#' : platform ? '-' : '.';
+                    Block block = world[at];
+                    bool platform = block.Shape == BlockShape.Platform && !block.IsOff;
+                    map += reached.Contains(at) ? platform ? '+' : 'o'
+                        : platform ? '-' : block.Kind == BlockKind.None || block.IsOff ? '.' : '#';
                 }
                 map += "\n";
             }
