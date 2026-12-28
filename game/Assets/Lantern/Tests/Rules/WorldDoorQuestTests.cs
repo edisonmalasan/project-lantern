@@ -224,9 +224,12 @@ namespace Lantern.Tests.Rules
             truth[new Spot(225, Ground + 1)] = default;
             host.Changed(new Spot(225, Ground + 1));
             Assert.IsTrue(harbour.Rooms.Vacate(Carpenter));
+            Assert.IsTrue(host.ResidentFalls(Carpenter));
+            harbour.Clock.Passes(WorldClock.DayLasts);
             host.Tick(36);
-            host.Tick(50);
-            now = 50;
+            host.Tick(37);
+            host.Tick(55);
+            now = 55;
             Assert.AreEqual(ResidentAct.Housed, Peg.Act);
             Assert.AreEqual(OnGround(190), harbour.Quests.Mark);
             Assert.AreEqual(OnGround(190), mover.Guest.Quests.Mark);
