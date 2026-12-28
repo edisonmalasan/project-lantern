@@ -272,7 +272,7 @@ namespace Lantern.Rules
     /// Schedule, plot checks, plot protection and dawn cleanup for the Night of Lost Things (#98, slice 2R-1;
     /// docs/sandbox/ticket-night-of-lost-things.md).
     /// </summary>
-    public sealed class WorldNight
+    public sealed partial class WorldNight
     {
         public const int PlotWidth = 30, PlotHeight = 15, StallWidth = 6, StallHeight = 6, StallOffsetX = 12, StallOffsetY = 1;
         public const double WarningSeconds = 60, BossWaitSeconds = 3 * 60, BuiltKeepClear = 10;
@@ -283,7 +283,7 @@ namespace Lantern.Rules
         private const int CooldownDays = 3, BrightOdds = 6, ChanceStep = 70, TwinsChanceStep = 71;
         private const char Mark = 'N';
 
-        private sealed class TwinState
+        private sealed partial class TwinState
         {
             public readonly int Id, PairId;
             public readonly LostThingKind Kind;
@@ -306,7 +306,7 @@ namespace Lantern.Rules
                 TimerLeft = timerLeft;
             }
 
-            public NightTwin Snapshot() => new NightTwin(Id, PairId, Kind, Stitch, X, Y, FacesRight, CrossAt);
+            public NightTwin Snapshot() => new NightTwin(Id, PairId, Kind, Stitch, X, Y, FacesRight, CrossAt, HeldBy, WaitingUntil);
         }
 
         public bool FirstNightDone { get; private set; }
@@ -521,15 +521,22 @@ namespace Lantern.Rules
         {
             if (!clock.IsDim)
             {
+                ushort scored = PairsScored;
                 ClearOpenState();
                 Phase = NightPhase.None;
                 FirstNightDone = true;
                 PeakPlayers = 0;
-                return (true, false, new NightNotice(NightNoticeKind.Dawn));
+                return (true, false, new NightNotice(NightNoticeKind.Dawn, pairsScored: scored));
             }
 
             bool discreteChanged = GrowPeakPlayers(standingPlayers);
-            bool moved = passed > 0 && StepWandering(plot, standing, passed);
+            if (EndWaits(hostClock))
+                discreteChanged = true;
+            for (int i = 0; i < twins.Count; i++)
+                twins[i].XBefore = twins[i].X;
+            bool moved = passed > 0 && StepWandering(plot, standing, hostClock, passed);
+            if (StepPairs(hostClock))
+                discreteChanged = true;
             if (StepGloveSlow(standing, hostClock))
                 discreteChanged = true;
             bool anyNear = IsAnyStandingNear(plot, standing);
@@ -590,6 +597,8 @@ namespace Lantern.Rules
             slowedUntil.Clear();
             slowedPlayers.Clear();
             PairsSpawned = 0;
+            PairsScored = 0;
+            found.Clear();
             NextPairIn = 0;
             heldArrivals = 0;
             NextSlotLetter = 0;
@@ -722,7 +731,7 @@ namespace Lantern.Rules
             return false;
         }
 
-        private bool StepWandering(Area plot, IReadOnlyList<(int Player, Body Body)> standing, double passed)
+        private bool StepWandering(Area plot, IReadOnlyList<(int Player, Body Body)> standing, double hostClock, double passed)
         {
             if (twins.Count == 0)
                 return false;
@@ -732,6 +741,8 @@ namespace Lantern.Rules
             for (int i = 0; i < twins.Count; i++)
             {
                 TwinState twin = twins[i];
+                if (IsMoved(twin, plot, standing, hostClock, passed, ref anyMoved))
+                    continue;
                 bool facesRight = twin.FacesRight;
                 float speed = twin.Kind switch
                 {
@@ -793,7 +804,7 @@ namespace Lantern.Rules
                 for (int i = 0; i < twins.Count; i++)
                 {
                     TwinState twin = twins[i];
-                    if (twin.Kind != LostThingKind.Glove)
+                    if (twin.Kind != LostThingKind.Glove || twin.HeldBy == player)
                         continue;
                     var twinBody = new Body(twin.X, twin.Y, TwinSize, TwinSize);
                     if (twinBody.Overlaps(body.X - body.Width / 2f, body.Y - body.Height / 2f,
@@ -853,7 +864,7 @@ namespace Lantern.Rules
                 TwinState twin = twins[i];
                 if (twin.Kind != LostThingKind.Boot && twin.Kind != LostThingKind.Umbrella)
                     continue;
-                if (!anyNear)
+                if (!anyNear || twin.StandsStill)
                 {
                     if (twin.CrossAt != 0)
                     {
@@ -1013,12 +1024,13 @@ namespace Lantern.Rules
                 writer.Write(t.FacesRight);
                 writer.Write(t.TimerLeft);
             }
+            writer.Write(PairsScored);
         });
 
         public void Unpack(byte[] packed)
         {
             var loadedTwins = new List<TwinState>();
-            ushort spawned = 0;
+            ushort spawned = 0, scored = 0;
             double pairIn = 0;
             int slotLetter = 0, held = 0, nPairId = 1, nTwinId = 1, sameRun = 0;
             bool hadCross = false;
@@ -1077,7 +1089,12 @@ namespace Lantern.Rules
                     loadedTwins.Add(new TwinState(id, pairId, kind, stitch, x, y, facesRight, 0, timerLeft));
                 }
 
+                ushort sc = reader.ReadUInt16();
+                if (sc > sp)
+                    throw new InvalidDataException("More pairs are found than ever came.");
+
                 spawned = sp;
+                scored = sc;
                 pairIn = nIn;
                 slotLetter = sl;
                 held = h;
@@ -1099,6 +1116,7 @@ namespace Lantern.Rules
             warningLookedDay = warnDay;
             dimLookedDay = dimDay;
             PairsSpawned = spawned;
+            PairsScored = scored;
             NextPairIn = pairIn;
             NextSlotLetter = slotLetter;
             heldArrivals = held;

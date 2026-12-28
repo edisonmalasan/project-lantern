@@ -73,6 +73,11 @@ namespace Lantern.Rules
             {
                 asked.Guest.Thread = AsItIsNamed(end);
                 asked.Guest.ThreadNumber = asked.Number;
+                if (end.To == ThreadTo.LostThing)
+                {
+                    night.Hold(end.Id, asked.Player);
+                    isNightTouched = true;
+                }
                 if (end.To == ThreadTo.Object && objects[end.Spot].Kind == ObjectKind.Crumb)
                 {
                     asked.Guest.Thread = ThreadEnd.Waking(objects[end.Spot].Spot);
@@ -122,6 +127,8 @@ namespace Lantern.Rules
                     return MayReachPart(asked, end);
                 case ThreadTo.Helper:
                     return Refusal.HoldsNoThread;
+                case ThreadTo.LostThing:
+                    return MayReachLost(asked, end.Id);
                 default:
                     Refusal friend = MayReachFriend(asked, end.Id);
                     return friend == Refusal.None && WouldCloseARing(asked.Player, end.Id) ? Refusal.HoldsNoThread : friend;
@@ -217,6 +224,11 @@ namespace Lantern.Rules
                     LetGoOfTaken(end.Id);
                     ComeLoose(end.Id);
                 }
+                else if (end.To == ThreadTo.LostThing)
+                {
+                    night.Pull(end.Id, asked.Player, clock);
+                    isNightTouched = true;
+                }
                 // First, so that nothing holds them fast any longer when the pull begins.
                 if (friend != null)
                     EndSnaresOn(end.Id, SnareEnd.Freed, asked.Player);
@@ -248,6 +260,8 @@ namespace Lantern.Rules
                     return MobsThere.Has(end.Id) ? BodyOf(MobsThere[end.Id]) : null;
                 case ThreadTo.BossPart:
                     return PartAt(end.Id, end.Part)?.Body;
+                case ThreadTo.LostThing:
+                    return night.BodyOf(end.Id);
                 case ThreadTo.Player:
                     return guests.TryGetValue(end.Id, out Guest friend) && friend.Who != null ? friend.Seen : null;
                 default:
@@ -275,6 +289,8 @@ namespace Lantern.Rules
             }
             if (end.To == ThreadTo.LooseEnd)
                 return MaySpin(asked, end.Id);
+            if (end.To == ThreadTo.LostThing)
+                return MayReachLost(asked, end.Id);
             if (end.To == ThreadTo.Helper)
                 return end.Id != asked.Player || HelperAt(end)?.IsOut != true ? Refusal.NothingThere
                     : asked.There.IsWithin(ThreadMoves.CallsFrom + MobBehind + Hair, HelperAt(end).X, HelperAt(end).Y) ? Refusal.None
@@ -332,6 +348,8 @@ namespace Lantern.Rules
             guest.Thread = default;
             if (was.IsWake)
                 waking.RemoveAll(hold => hold.Player == player);
+            if (was.To == ThreadTo.LostThing && night.LetGo(was.Id, player, clock))
+                isNightTouched = true;
             guest.ThreadBefore = was;
             guest.ThreadEnded = clock;
             Weapons.ThreadEnded(player, was, WhereIs(was));

@@ -185,7 +185,7 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.AlreadyHit);
             HitAnswer answer = style == HandStyle.Once && (hit.Piece == 0 || made.Blow.IsBig)
                 ? HitNote(player, hit.Use, enemy, target, hit.Target.IsBoss, world, now, hit.Piece)
-                : Hit(player, hit.Use, enemy, target, now, hit.Target.IsBoss, hit.Piece, hit.Target.On != HitOn.Snare);
+                : Hit(player, hit.Use, enemy, target, now, hit.Target.IsBoss, hit.Piece, hit.Target.On != HitOn.Snare && hit.Target.On != HitOn.LostThing);
             if (style == HandStyle.Scatter && answer.Refusal == HitRefusal.None)
                 made.Landed[allowance] = landed + 1;
             return answer;

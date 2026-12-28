@@ -22,7 +22,12 @@ namespace Lantern.Rules
         {
             if (kind == MessageKind.NightState)
             {
+                NightState before = Night;
                 Night = Messages.ReadAll(reader, NightState.Read);
+                // The moment itself: whoever comes in later hears of the count, and no bell.
+                if (before.Phase == NightPhase.Open && before.PairsScored < Night.Goal && Night.PairsScored >= Night.Goal
+                    && Night.PairsScored > before.PairsScored)
+                    NightGoalReached?.Invoke();
                 return true;
             }
             if (kind == MessageKind.NightNotice)

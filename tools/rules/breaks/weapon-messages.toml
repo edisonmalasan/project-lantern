@@ -793,8 +793,8 @@ new = '                stones'
 [[break]]
 name = "a Doorknocker opens a snare"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = ', hit.Target.On != HitOn.Snare)'
-new = ')'
+old = 'hit.Target.On != HitOn.Snare && '
+new = ''
 
 [[break]]
 name = "late news plays a tune that is over"
