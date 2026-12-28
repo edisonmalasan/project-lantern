@@ -69,7 +69,7 @@ new = ""
 [[break]]
 name = "he appears in the plot"
 file = "game/Assets/Lantern/Rules/NightPostman.cs"
-old = "!body.Overlaps(plot.X, plot.Y, plot.Right + 1, plot.Top + 1)\n                    && "
+old = " && !body.Overlaps(plot.X, plot.Y, plot.Right + 1, plot.Top + 1)"
 new = ""
 
 [[break]]
@@ -103,6 +103,24 @@ old = "MobTakenAway(still);"
 new = "{ }"
 
 [[break]]
+name = "he comes through a friend who can meet him"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "MobSpawning.Meets(player, body) && "
+new = ""
+
+[[break]]
+name = "the fire of the morning can still beat him"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "!lasting.Clock.IsDim)\n                MobTakenAway"
+new = "!IsNightRunning)\n                MobTakenAway"
+
+[[break]]
+name = "a house that fights lets him in"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = "places.Where(at => !KeepsMobsOut(mob.BodyAt(at))).ToList()"
+new = "places.ToList()"
+
+[[break]]
 name = "he comes in every Dim"
 file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
 old = "if (!IsNightRunning)"
@@ -123,20 +141,20 @@ new = "night.OpenedAt ?? 0"
 [[break]]
 name = "he comes to a Ghost"
 file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
-old = "!guest.Stands || guest.Still.HasStoodStill"
-new = "guest.Still.HasStoodStill"
+old = "!one.Guest.Stands || one.Guest.Still.HasStoodStill"
+new = "one.Guest.Still.HasStoodStill"
 
 [[break]]
 name = "he comes to whoever stands still"
 file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
-old = "!guest.Stands || guest.Still.HasStoodStill"
-new = "!guest.Stands"
+old = "!one.Guest.Stands || one.Guest.Still.HasStoodStill"
+new = "!one.Guest.Stands"
 
 [[break]]
 name = "the Host does not tell him of the lamps"
 file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
-old = "seen, players, lamps)"
-new = "seen, players, new List<Spot>())"
+old = "there, players, lamps)"
+new = "there, players, new List<Spot>())"
 
 [[break]]
 name = "he comes to the first player every time"
@@ -159,8 +177,8 @@ new = "0"
 [[break]]
 name = "he looks away from the player"
 file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
-old = "seen.X > body.X"
-new = "seen.X < body.X"
+old = "there.Body.X > body.X"
+new = "there.Body.X < body.X"
 
 [[break]]
 name = "the next comes at once"

@@ -10,13 +10,18 @@ namespace Lantern.Rules
         private int? nightPostman;
         private double? postmanComes;
 
-        // After the Night's own step, so that at dawn he goes in the same one.
+        // At the start of the first step of the Bright, before anything can hurt him: else a fire could still beat him,
+        // at the odds of the Night, and what a friend carries would be lost.
+        private void NightPostmanLeaves()
+        {
+            if (nightPostman is int still && !lasting.Clock.IsDim)
+                MobTakenAway(still);
+        }
+
         private void StepNightPostman()
         {
             if (!IsNightRunning)
             {
-                if (nightPostman is int still)
-                    MobTakenAway(still);
                 postmanComes = null;
                 return;
             }

@@ -453,6 +453,7 @@ namespace Lantern.Rules
             if (now > clock)
                 clock = now;
             LetGoOfTheLost();
+            NightPostmanLeaves();
             StepBoots();
             foreach (Guest guest in Everybody())
                 if (guest.Seen is Body stands)

@@ -30,7 +30,8 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// All Spots on the surface where he may appear to this player now. lamps are those that are lit. The Mobs that are
+        /// All Spots on the surface where he may appear to this player now. They must be able to meet him themself: a friend
+        /// who can does not count for them, but he stays off every friend's screen. lamps are those that are lit. The Mobs that are
         /// about do not matter: he takes nobody's place.
         /// </summary>
         public static IReadOnlyList<Spot> Places(World world, Area plot, PlayerThere player, IReadOnlyList<PlayerThere> players,
@@ -45,7 +46,7 @@ namespace Lantern.Rules
                 if (at.Y < 0)
                     continue;
                 Body body = him.BodyAt(at);
-                if (!body.Overlaps(plot.X, plot.Y, plot.Right + 1, plot.Top + 1)
+                if (MobSpawning.Meets(player, body) && !body.Overlaps(plot.X, plot.Y, plot.Right + 1, plot.Top + 1)
                     && MobSpawning.MayAppear(world, him, at, players, Enumerable.Empty<Body>(), lamps))
                     places.Add(at);
             }

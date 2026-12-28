@@ -241,8 +241,8 @@ new = 'ScreenHeight / 2 + spare'
 [[break]]
 name = "one who stands still draws no Mob"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = 'isMet |= !player.HasStoodStill && '
-new = 'isMet |= '
+old = '!player.HasStoodStill && IsWithin('
+new = 'IsWithin('
 
 [[break]]
 name = "a new one comes near somebody"

@@ -239,9 +239,10 @@ Only in the Night of Lost Things, until step 3 gives him the Deep Halls. So he i
 
 - "He does not count" goes both ways: he takes no place among the Mobs near a player, and he comes however many are there.
 - He appears on the topmost ground of a column, as the player's lamps, screen and built walls allow, and any such Spot is as likely as another.
-- Nobody whose turn it is can meet him (no free Spot, too far, fallen, stood still for 2 minutes): the next one gets him. If nobody can, the Host looks again every second.
+- Nobody whose turn it is can meet him (no free Spot, too far, fallen, stood still for 2 minutes): the next one gets him. They must be able to meet him themself, at that very Spot: a friend who can does not count for them, but every friend's screen keeps him off. If nobody can, the Host looks again every second.
 - In the World that was opened again in the middle of the Night, he comes 60 s after it was opened, as nobody knows how long the stall has stood there.
-- At dawn he is gone at once (`MobEnd.TakenAway`). Walking off is the picture's.
+- At dawn he is gone at once (`MobEnd.TakenAway`), at the start of the first step of the Bright: no fire can still beat him, and a carried letter counts on. Walking off is the picture's.
+- A house that fights lets him in no more than any other Mob (`WorldHost.LeftByTheHouse`).
 - The doubled odds go by the Night at the moment he is beaten, and for a letter handed in by the Night at its throw. They are his alone: every other Mob keeps its odds in the Night.
 
 ## Host, Guests and saves
