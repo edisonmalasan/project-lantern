@@ -19,6 +19,84 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(reed.Guest.Attacks.ContainsKey(NobodyHome.Number));
         }
 
+        [TestCase(NobodyMove.Cough, 0.9)]
+        [TestCase(NobodyMove.Fetch, 0.9)]
+        [TestCase(NobodyMove.Slam, 0.4)]
+        public void NobodySitInterruptsTheOldOrderAndRefusesItsLateHit(NobodyMove move, double elapsed)
+        {
+            Pc reed = move == NobodyMove.Fetch ? BeforeFetch() : move == NobodyMove.Cough ? BeforeACough() : ByHisStove();
+            int column = move == NobodyMove.Fetch ? 9 : 7;
+            Furniture(ItemKind.Chair, column);
+            WaitFor(() => reed.Guest.Attacks.ContainsKey(NobodyHome.Number));
+            BossAttack first = AttackOn(reed);
+            Assert.AreEqual((int)move, first.Move);
+            WaitFor(() => now >= first.Begins + elapsed);
+            host.Hear(1, AsksToSit(reed, column));
+            Fight(0.3);
+            Assert.AreEqual((int)NobodyMove.Calm, AttackOn(reed).Move);
+            Assert.IsNull(reed.Guest.Soot);
+            reed.Guest.BeHit(HurtBy.Boss(NobodyHome.Number, first.Number), now, reed.Body);
+            reed.Guest.BeHit(HurtBy.Boss(NobodyHome.Number, AttackOn(reed).Number), now, reed.Body);
+            Fight(0.5);
+            Assert.AreEqual(100, Life(1).Health);
+            Assert.IsFalse(IsStoveOpen());
+            Assert.IsFalse(Parts.Any(p => p.Kind == (byte)NobodyPart.HenHouse));
+            reed.Guest.StepHouse(reed.Body, now, now + Tick, true, true);
+            Assert.IsFalse(reed.Guest.IsSitting);
+            Sign(NobodyPart.Calm);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void NobodySitStopsTheGustWhereItIsAndRestartsOnlyATippedTurn(bool guarded)
+        {
+            Pc reed = Furnish(all: false);
+            Furniture(ItemKind.Lamp, 8);
+            Furniture(ItemKind.Chair, 12);
+            BossPart first = Sign(NobodyPart.GlowLight);
+            Stand(reed, guarded ? 10 : 14);
+            BossAttack order = NextGust(reed);
+            WaitFor(() => now >= order.Begins + 1.35);
+            var gust = (NobodyGust)NobodyOrders.Strike(order, house);
+            float edge = gust.LeftAt((float)(now - order.Begins)) - house.Whole.X;
+            Sign(guarded ? NobodyPart.GlowLight : NobodyPart.TippedTurnLight);
+            host.Hear(1, AsksToSit(reed, 12));
+            Assert.AreEqual(edge, SetLeft(Parts), 0.01);
+            Assert.AreEqual(guarded, Sign(NobodyPart.GlowLight).Number == first.Number);
+            Fight(0.4);
+            Assert.AreEqual(edge, SetLeft(reed.Guest.PartsOf(NobodyHome.Number)), 0.01);
+            Body riding = InHouse(edge + 2, 2);
+            Assert.AreEqual(riding.X, reed.Guest.StepHouse(riding, now, now + 0.1, false, true).X);
+            Stand(reed, 10);
+            BossAttack next = NextGust(reed, order.Number);
+            Assert.AreEqual(edge, next.Details[0], 0.01);
+            Assert.AreEqual(1, next.Details[1]);
+            WaitForTheOpenStove();
+            Assert.AreEqual(16, SetLeft(Parts));
+        }
+
+        [Test]
+        public void NobodySitSpendsTheSpotThroughReplacementUntilTheFightEnds()
+        {
+            Pc reed = Chairs(), wick = pcs.Single(p => p.Player == 2);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Sit(At(10, 0), 0, reed.Body)));
+            objects.Remove(objects[At(10, 0)]);
+            Furniture(ItemKind.Chair, 10);
+            Fight(2);
+            Assert.AreEqual(Refusal.NotYet, Asked(wick, wick.Guest.Sit(At(10, 0), 0, wick.Body)));
+            Stand(reed, -6);
+            Stand(wick, -6);
+            Fight(4);
+            Assert.IsEmpty(Parts);
+            Stand(reed, 10);
+            Fight(0.5);
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Sit(At(10, 0), 0, reed.Body)));
+            Use(Reopened(harbour));
+            Assert.IsEmpty(Parts);
+            reed = Comes(1, 10);
+            Assert.IsTrue(reed.Guest.CanSit(At(10, 0), 0, reed.Body));
+        }
+
         private Pc Chairs()
         {
             OpenTheCrookedHouse(false);

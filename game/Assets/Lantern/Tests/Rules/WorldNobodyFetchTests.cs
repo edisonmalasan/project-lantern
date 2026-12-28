@@ -7,6 +7,57 @@ namespace Lantern.Tests.Rules
 {
     public sealed partial class WorldMessagesTests
     {
+        [Test]
+        public void NobodyFetchAThousandPairsAlwaysLeaveAWay()
+        {
+            var random = new Random(9306);
+            for (int i = 0; i < 1000; i++)
+            {
+                float aim = i % 20;
+                int[] columns = NobodyFetch.Columns(aim, random.Next(20), _ => true);
+                Assert.AreEqual(2, columns.Length);
+                Assert.AreEqual(aim == 11 ? 10 : Math.Clamp((int)aim, 8, 14), columns[0]);
+                Assert.That(columns[1], Is.InRange(8, 14));
+                Assert.GreaterOrEqual(Math.Abs(columns[0] - columns[1]), 4);
+            }
+            CollectionAssert.AreEqual(new[] { 12, 8 }, NobodyFetch.Columns(11.6f, 11, _ => true));
+            CollectionAssert.AreEqual(new[] { 11 }, NobodyFetch.Columns(11, null, _ => false));
+            CollectionAssert.AreEqual(new[] { 13 }, NobodyFetch.Columns(14, null, x => x != 14));
+        }
+
+        [Test]
+        public void NobodyFetchAvoidsBothColumnsOfATable()
+        {
+            Pc reed = BeforeFetch();
+            Furniture(ItemKind.Table, 10);
+            Assert.AreEqual(12, FetchOn(reed).Details[1]);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void NobodyFetchSitsOnTheExactGlowingBenchAtFive(bool own)
+        {
+            Pc reed = BeforeFetch(3);
+            FetchOn(reed);
+            WaitForTheOpenStove();
+            BossPart bench = Sign(NobodyPart.Bench);
+            Spot seat = At((int)bench.X - house.Whole.X, 0);
+            Pc sitter = own ? JoinedHere(4, bench.X, With()) : reed;
+            Stand(sitter, seat.X - house.Whole.X - 4.51f, 0.1f);
+            Fight(0.4);
+            Assert.IsFalse(sitter.Guest.CanSit(seat, bench.Number, sitter.Body));
+            sitter.Guest.Sit(seat, bench.Number, sitter.Body);
+            Fight(0.3);
+            Assert.IsFalse(Parts.Any(p => p.Sitter.HasValue));
+            Stand(sitter, seat.X - house.Whole.X - 4.5f, 0.1f);
+            Assert.IsTrue(sitter.Guest.CanSit(seat, bench.Number, sitter.Body));
+            Assert.IsFalse(sitter.Guest.CanSit(seat, 0, sitter.Body));
+            sitter.Guest.Sit(seat, bench.Number, sitter.Body);
+            Fight(0.4);
+            Assert.AreEqual(sitter.Player, Sign(NobodyPart.Calm).Sitter);
+            Assert.AreEqual(bench.Number, AttackOn(sitter).Details[2]);
+        }
+
         private Pc BeforeFetch(int players = 1)
         {
             OpenTheCrookedHouse(false);
@@ -138,6 +189,10 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(Parts.Any(part => part.Kind == hen.Kind));
             Assert.IsTrue(IsStoveOpen());
             Assert.AreEqual(349, Home.Health);
+            Body own = InHouse(9);
+            Assert.AreEqual(own.X + 3, reed.Guest.StepHouse(own, tilt.Begins, tilt.Begins + 1, false, true).X, 0.01);
+            Assert.AreEqual(own.X, reed.Guest.StepHouse(own, tilt.Begins, tilt.Begins + 1, false, false).X);
+            Assert.AreEqual(own.X, reed.Guest.StepHouse(own, tilt.Begins + 3, tilt.Begins + 4, false, true).X);
             Hit(reed, Swing(reed), target);
             reed.Guest.BeHit(HurtBy.Boss(NobodyHome.Number, tilt.Number), now, reed.Body);
             Fight(0.6);

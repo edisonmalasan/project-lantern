@@ -62,7 +62,7 @@ namespace Lantern.Rules
 
         /// <summary>Whether at most its health is another, which may wait a moment. Not if it broke.</summary>
         internal bool IsOnlyHurtSince(BossPart told) =>
-            (Kind, Number, X, Y, Sitter, Health == 0) == (told.Kind, told.Number, told.X, told.Y, told.Sitter, told.Health == 0);
+            Sitter == told.Sitter && (Kind, Number, X, Y, Health == 0) == (told.Kind, told.Number, told.X, told.Y, told.Health == 0);
 
         public bool Equals(BossPart other) => (Kind, Number, Health, X, Y, Sitter) == (other.Kind, other.Number, other.Health, other.X, other.Y, other.Sitter);
 
