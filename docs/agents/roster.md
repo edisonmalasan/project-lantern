@@ -24,7 +24,7 @@ Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Lea
 | **Art Director** | Free | All seven mends PASS, merged | The lost things, once drawn |
 | **Writer Designer** | Free | All six slices of the Lost Postman (`#96`) are written, rules green | Mends from that review |
 | **Lead Programmer** | Working | Review of `#96` slice 6, the Lost Postman in the Night (`feat/postman-night` `ba651cbe`) | A second look at the joined weapons; `feat/unity-world` up to date after the merges |
-| **Item Programmer** | Working | Mends on `merge/weapons`: a Cold Nose walking home under falling ground, and recipe numbers kept (#91) | Lead Programmer |
+| **Item Programmer** | Working | `#74`: Ten Drops on a thread and its Big Spark, the Springy and Round heads (`feat/uncle-weapons-2`). Both mends on `merge/weapons` (`11d5bed5`) are done | Mends from the second look |
 | **Artist and Animator** | Working | The creatures of the Night of Lost Things (`art/lost-things`, #98) | The Lost Postman, then Peg, from [the same plan](../design-system/painted-step-2-npcs.md) |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
