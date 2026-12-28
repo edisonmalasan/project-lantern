@@ -168,6 +168,9 @@ namespace Lantern.Rules
         /// <summary>Which of the places to be found somebody has stood in at least once (#100).</summary>
         public readonly WorldBeen Been = new WorldBeen();
 
+        /// <summary>Schedule, phase and progress of the Night of Lost Things.</summary>
+        public readonly WorldNight Night = new WorldNight();
+
         public WorldResidents Residents { get; internal set; } = new WorldResidents();
 
         /// <summary>A brand new World, with all that the World maker strewed.</summary>
