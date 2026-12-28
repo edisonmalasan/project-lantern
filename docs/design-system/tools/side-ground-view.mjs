@@ -74,7 +74,8 @@ function spirit(page, who, x, y, pose, glow, hook) {
 }
 
 const views = { whitewood: {
-  origin: [104,34],
+  // Show a forked stress crack between the two surface glints at game size.
+  origin: [867,290],
   sky: [['#94b7d4','#e5e2d5'],['#122042','#3a5e82']],
   // Left edge (Blocks), exposed material, lit lip, start and end height.
   ledges: [

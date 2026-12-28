@@ -14,7 +14,7 @@ const lands = {
     tiles: [
       ['snow', '#cad9e4'],
       ['frozen-soil', '#556573'],
-      ['ice', '#578cad', '-2']
+      ['ice', '#578cad', '-3']
     ]
   },
   dunes: {
@@ -93,6 +93,13 @@ function tint(q, name, swatch) {
     for (let k = 0; k < 3; k++) c[k] += bias[k];
     // Roll snow highlights off below L 88, keeping the separate walking edge brighter.
     if (name === 'snow') c[0] = .877 - .03 * Math.log1p(Math.exp((.849 - c[0]) / .03));
+    // Keep the flat faces distinct in grey. Ease the few darkest cracks and brightest
+    // glints towards the ends so the walking edge still carries the strongest light.
+    if (name === 'ice') {
+      const L = .616 + 1.27 * (c[0] - .616);
+      c[0] = L < .47 ? .47 + .06 * Math.tanh((L-.47)/.06)
+        : L > .76 ? .76 + .03 * Math.tanh((L-.76)/.03) : L;
+    }
     if (name === 'cut-sandstone' && c[0] > .69) c[0] = .69 + .085 * Math.tanh((c[0] - .69) / .085);
     if (land === 'dunes') {
       // The warm lamp adds red. Hold back orange in the shadows and keep C below 8.
@@ -169,7 +176,14 @@ function check(name, q) {
   console.log(name, 'L (mean, max), C max', ...[mean, brightest, chroma].map(v => v.toFixed(2)));
   checkLight(name, q);
   if (name === 'snow') assert(brightest <= 88);
-  if (name === 'ice') assert(brightest < 80, 'The surface gleam must lead');
+  if (name === 'ice') {
+    assert(brightest < 80, 'The surface gleam must lead');
+    // Exclude the rare cracks and glints. The broad planes must carry the contrast.
+    const sorted = lightness.slice().sort();
+    const low = sorted[Math.floor(sorted.length*.01)], high = sorted[Math.floor(sorted.length*.99)];
+    console.log('  planes L (1st, 99th percentiles)', low.toFixed(2), high.toFixed(2));
+    assert(low >= 46 && low <= 50 && high >= 74 && high <= 78, 'Check ice plane contrast');
+  }
   if (name === 'cut-sandstone') {
     assert(brightest <= 78);
     checkCourses(lightness, mean);
