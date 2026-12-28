@@ -104,6 +104,7 @@ namespace Lantern.Rules
             (NobodyMove.Slam, 1) => new NobodySlam(house, attack.Details[0]),
             (NobodyMove.Gust, 2) => new NobodyGust(house, attack.Details[0], attack.Details[1] != 0),
             (NobodyMove.Cough, 0) => new NobodyCough(house),
+            (NobodyMove.Fetch, 2 or 4) => new NobodyFetch(house, attack.Details),
             _ => null
         };
     }

@@ -13,10 +13,10 @@ namespace Lantern.Rules
         public const float HealsAfter = 3;
 
         /// <summary>His health for one player, and what a Slam, a Gust and a ball of a Cough take.</summary>
-        public const int Health = 700, SlamDamage = 40, GustDamage = 20, CoughDamage = 20;
+        public const int Health = 700, SlamDamage = 40, GustDamage = 20, CoughDamage = 20, FetchDamage = 20;
 
         /// <summary>So long his stove stands open after each attack, and so much longer for a thread, in seconds.</summary>
-        public const float OpenAfterSlam = 1.2f, OpenAfterGust = 0.8f, OpenAfterCough = 2.5f,
+        public const float OpenAfterSlam = 1.2f, OpenAfterGust = 0.8f, OpenAfterCough = 2.5f, OpenAfterFetch = 1,
             HeldOpen = 2;
 
         public const float CalmSeconds = 2, TiltSeconds = 3;

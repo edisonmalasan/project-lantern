@@ -400,6 +400,8 @@ namespace Lantern.Rules
                 default:
                     // Nobody Home is the Host's own: no code of the game has to hear it. What he loses with the last of it
                     // is gone, and nothing is left on it.
+                    if (IsHome(target) && HitFetched(target.Part, player))
+                        return (0, false, true);
                     if (IsHome(target))
                         return (HurtsHome(damage + drivenIn), false, !IsHomeFighting);
                     DrivenIn = drivenIn;

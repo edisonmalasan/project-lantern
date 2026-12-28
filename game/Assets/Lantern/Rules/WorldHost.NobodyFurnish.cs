@@ -12,8 +12,10 @@ namespace Lantern.Rules
             public WorldObject Thing;
             public int Slot;
             public bool Tipped;
-            public float Middle => Thing.Spot.X + Thing.Type.Width / 2f;
-            public float Floor => Thing.Spot.Y;
+            // A Fetch never creates a WorldObject. Its part gives the lower left corner.
+            public BossPart Prop;
+            public float Middle => Thing == null ? Prop.X + 1 : Thing.Spot.X + Thing.Type.Width / 2f;
+            public float Floor => Thing == null ? Prop.Y : Thing.Spot.Y;
         }
 
         private readonly List<HomePiece> furniture = new List<HomePiece>();
