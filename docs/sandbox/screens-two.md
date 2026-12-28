@@ -153,7 +153,7 @@ The open umbrella and `night.lost_things` sit in the boss bar's place. No clock,
 
 **A minute before the Dim**
 
-On `Warning` show just the umbrella. A glove walks past and a ticket drifts down. The plot stays open for repairs. On `BlockedAtWarning` use the bar and the line below for these three lines together for 10 seconds. At the Dim the Host checks again. Only this check decides. On `BlockedAtDim` show the current reason for 10 seconds, then clear it. The Night waits for a later Dim.
+On `Warning` show the umbrella and, for 10 seconds below it, `night.warn_left` or `night.warn_right` towards the counter, at any distance and also for whoever joins in that minute. Within 3 Blocks of the counter show just the umbrella. A glove walks past and a ticket drifts down. The plot stays open for repairs. On `BlockedAtWarning` use the bar and the line below for these three lines together for 10 seconds. At the Dim the Host checks again. Only this check decides. On `BlockedAtDim` show the current reason for 10 seconds, then clear it. The Night waits for a later Dim.
 
 ```
    The stall to the right cannot open like this.
