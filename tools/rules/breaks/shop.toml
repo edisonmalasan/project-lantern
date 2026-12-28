@@ -302,3 +302,127 @@ old = """
 new = """
             if (version >= PaintVersion)
                 saved.Shop"""
+
+[[break]]
+name = "a Resident gone since opening still trades"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = 'Counters(guest.ShopWith).HasValue ?'
+new = 'true ?'
+
+[[break]]
+name = "Peg takes things too"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = 'asked.Guest.ShopWith == ResidentKind.Crumb ?'
+new = 'asked.Guest.ShopWith != ResidentKind.None ?'
+
+[[break]]
+name = "a swap ignores the place that was chosen"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = 'Swap(asked, place, saw, wanted)'
+new = 'Swap(asked, 10, saw, wanted)'
+
+[[break]]
+name = "a swap only compares kinds"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = '!asked.Bag.Holds(place, seen)'
+new = '!Bag.CanHold(place) || asked.Bag[place].Kind != seen.Kind'
+
+[[break]]
+name = "a swap skips the offer check"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = """
+Refusal why = OfferToCrumb(asked, place, seen);
+            if (why != Refusal.None)
+                return why;
+
+            const int cost"""
+new = """
+Refusal why = CanTrade(asked.Guest);
+            if (why != Refusal.None)
+                return why;
+
+            const int cost"""
+
+[[break]]
+name = "a material that was never held is given"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = '!asked.Guest.Who.Known.Contains(wanted) || '
+new = ''
+
+[[break]]
+name = "a favourite can be swapped"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = 'one.Thing, bag.IsFavourite(place)'
+new = 'one.Thing, false'
+
+[[break]]
+name = "any pair of materials can be swapped"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = '!Prices.MaySwap(seen, one.Thing, bag.IsFavourite(place)) ||'
+new = 'bag.IsFavourite(place) ||'
+
+[[break]]
+name = "two from the pile are enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = 'const int cost = 3;'
+new = 'const int cost = 2;'
+
+[[break]]
+name = "three across several piles are enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = 'bag[place].Count < cost'
+new = 'bag.CountOf(seen.Kind) < cost'
+
+[[break]]
+name = "an empty place after the swap does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = 'bag[place].Count > cost && '
+new = ''
+
+[[break]]
+name = "a started pile in a full bag does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = '!bag.HasRoomFor(one)'
+new = '!bag.HasRoomFor(new Stack(ItemKind.Felt, 1))'
+
+[[break]]
+name = "the three are lost when the bag is full"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = 'bag[place].Count > cost && !bag.HasRoomFor(one)'
+new = 'bag[place].Count > cost + 1 && !bag.HasRoomFor(one)'
+
+[[break]]
+name = "the pile stays after a swap"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = 'bag.Take(place, seen, cost);'
+new = ''
+
+[[break]]
+name = "nothing comes back for the three"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = 'bag.Add(one);'
+new = ''
+
+[[break]]
+name = "a swap gives two"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = 'new Stack(wanted, 1)'
+new = 'new Stack(wanted, 2)'
+
+[[break]]
+name = "the result is added before the three leave"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = """
+bag.Take(place, seen, cost);
+            bag.Add(one);"""
+new = """
+bag.Add(one);
+            bag.Take(place, seen, cost);"""
+
+[[break]]
+name = "swapping pays a coin"
+file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
+old = 'bag.Add(one);'
+new = """
+bag.Add(one);
+            asked.Guest.Who.Coins++;"""

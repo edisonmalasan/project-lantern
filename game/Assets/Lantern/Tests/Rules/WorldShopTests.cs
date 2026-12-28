@@ -488,6 +488,25 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.CloseShop(reed.Body)));
         }
 
+        [Test]
+        public void CrumbSwapsOnceWhileTheAnswerIsOnItsWay()
+        {
+            Pc reed = AtCrumb(Customer(0, new Stack(ItemKind.Button, 6), new Stack(ItemKind.Felt, 1)));
+            int before = reed.ToGuest.Sent.Count;
+            reed.ToGuest.StandStillUntil(now + 1);
+            Assert.AreEqual(Refusal.None, reed.Guest.Swap(10, ItemKind.Felt, reed.Body));
+            byte[] request = reed.ToHost.Sent.Last();
+            Play(0.3);
+            Assert.AreEqual(3, HostsBag(reed)[10].Count);
+            Assert.AreEqual(6, reed.Character.Bag[10].Count);
+            host.Hear(reed.Player, request);
+            Play(1);
+            Assert.AreEqual((3, 2), (HostsBag(reed)[10].Count, HostsBag(reed)[11].Count));
+            Assert.AreEqual(1, Told(reed, TellsAnswer, before));
+            Assert.AreEqual(1, Told(reed, TellsCounter, before));
+            AssertAsTold(reed);
+        }
+
         // ---- Open and shut
 
         [Test]
