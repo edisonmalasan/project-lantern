@@ -12,19 +12,19 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 16:00, Asia/Manila)
 
-Six roles work right now, the most we allow: Producer, Lead Programmer, Item Programmer, Level Designer, Game Director and Artist. The others wait for a place or are paused.
+Six roles work right now, the most we allow: Producer, Lead Programmer, Writer Designer, Level Designer, Game Director and Artist. The others wait for a place or are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | Counts (`peg-bun-quest` `52288423325`, `night-pairs` `52288429014`, `night-cross` `52288434318`; next `night-stall`, `night-whole`, `nobody-house-won`, `nobody-gifts`, `accessory-places`, `camel-spit`), merges, reviews | Counts finishing |
+| **Producer** | Working | Counts (`peg-bun-quest` `52288423325`, `night-pairs` `52288429014`, `night-cross` `52288434318`; next `night-stall`, `night-whole`, `nobody-house-won`, `nobody-gifts`, `accessory-places`, `camel-spit`, `cold-nose`), merges, reviews | Counts finishing |
 | **Gameplay Programmer** | Waits for a free place | `3H.1` is done and passed review (`feat/accessory-places` `18fa1801`). Next: going home, once its ticket is read | Next free place |
 | **Level Designer** | Working | `#99` slice 5, the door in Peg's room (`feat/peg-door`) | Producer review & count |
 | **Game Designer** | Waits for a free place | The going-home ticket is written (`docs/ticket-going-home` `9c5c10ed`) | The Game Director |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Waits for a free place | All four step-3 traps PASS (merged `32455d30`) | Next: the House furniture |
-| **Writer Designer** | Waits for a free place | `#98` `2R-6` is done and passed review (`feat/night-whole` `c7a4fc4c`). Next: `2S` The Other Boot | Next free place |
+| **Writer Designer** | Working | `2S-1` and `2S-2`, The Other Boot (`feat/boot-shadow`) | Producer review & count |
 | **Lead Programmer** | Working | Brings `feat/unity-world` up to date with `next-playtest` | Producer review; then a real Unity compile |
-| **Item Programmer** | Working | `#91` Cold Nose, first slice (`feat/cold-nose`); then its second slice and Long Sting | Producer review & count |
+| **Item Programmer** | Waits for a free place | `#91` Cold Nose, first slice, is done and passed review (`feat/cold-nose` `1ba2b2bc`). Next: its second slice, then Long Sting | Next free place |
 | **Artist and Animator** | Working | Wick's four tones, then Nobody Home's furniture and eight icons (`art/house-furniture`) | Art Director |
 | **UI/UX Designer** | Back; waits for a free place | No unfinished branch; next UI waits on Unity | Next brief |
 | **Game Director** | Working | Reads the going-home ticket (`docs/review-going-home`) | Producer |
