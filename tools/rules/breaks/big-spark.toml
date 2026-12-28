@@ -251,7 +251,7 @@ new = 'before[0].Strength == 1 &&'
 name = 'one flame and no more'
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = 'big ? 1 : weapon.Pieces'
-new = 'weapon.Pieces'
+new = 'big ? 99 : weapon.Pieces'
 
 [[break]]
 name = '''

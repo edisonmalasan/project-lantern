@@ -95,3 +95,111 @@ name = "a break leaves the head rolling"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = "if (heads.TryGetValue(asked.Player, out RollingHead head) && head.Blow.Use == use)"
 new = "if (heads.TryGetValue(asked.Player, out RollingHead head) && head.Blow.Use != use)"
+
+[[break]]
+name = "the wound pot still springs"
+file = "game/Assets/Lantern/Rules/WorldHost.LooseEnd.cs"
+old = "            sprung.Remove(mob);\n"
+new = ""
+
+[[break]]
+name = "the gate is forgotten once the head is past"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "head.Blocked.Add(enemy);"
+new = "head.Blocked.Clear();"
+
+[[break]]
+name = "a pull leaves the spring going"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "                    LetGoOfSpring(end.Id);\n"
+new = ""
+
+[[break]]
+name = "nobody hears that the spring is over"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "            if (sprung.Remove(mob))\n                MobLetGo?.Invoke(mob);"
+new = "            sprung.Remove(mob);"
+
+[[break]]
+name = "a jar pushes who is in the air"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = " && !IsSprung(target.Number)"
+new = ""
+
+[[break]]
+name = "a cross one is pulled down in the air"
+file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
+old = "IsSprung(mob) || "
+new = ""
+
+[[break]]
+name = "the trail falls in the spring"
+file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
+old = " && !IsSprung(id)"
+new = ""
+
+[[break]]
+name = "what floats comes down to the ground"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "it.Line.Moves is MobMoves.Floats or MobMoves.Flies"
+new = "it.Line.Moves is MobMoves.Flies"
+
+[[break]]
+name = "a warning is thrown up"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = "it.Act is MobAct.Warns or MobAct.Strikes or MobAct.Slides ||"
+new = "it.Act is MobAct.Strikes or MobAct.Slides ||"
+
+[[break]]
+name = "a strike is thrown up"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = "it.Act is MobAct.Warns or MobAct.Strikes or MobAct.Slides ||"
+new = "it.Act is MobAct.Warns or MobAct.Slides ||"
+
+[[break]]
+name = "the head starts in the wall at the back"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "if (mover.Widened(under, 1) is Body body)"
+new = "if (new Body(under.X, under.Y, 1, 1) is Body body)"
+
+[[break]]
+name = "the head measures from the player"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "float to = head.From + "
+new = "float to = head.Blow.X + "
+
+[[break]]
+name = "a wider box goes only to the right"
+file = "game/Assets/Lantern/Rules/GridMover.cs"
+old = "new[] { aside, -aside }"
+new = "new[] { aside }"
+
+[[break]]
+name = "the head rolls off in the air"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "            if (!mover.StandsOn(player, Body.Touch, false))\n                return;\n"
+new = ""
+
+[[break]]
+name = "the head rolls through a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "if (wall || next.Y"
+new = "if (wall)\n                    next = new Body(head.Body.X + across, head.Body.Y, 1, 1);\n                if (next.Y"
+
+[[break]]
+name = "the head rolls up a slope"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = " || next.Y > head.Body.Y + Body.Touch"
+new = ""
+
+[[break]]
+name = "the head rolls down into a pit"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "                    if (!mover.StandsOn(next, Body.Touch, false))\n                        return false;\n"
+new = ""
+
+[[break]]
+name = "the head rolls out of landed rubble"
+file = "game/Assets/Lantern/Rules/WorldHost.Pond.cs"
+old = "            if (!mover.IsFree(head.Body))\n                return false;\n"
+new = ""
