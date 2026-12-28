@@ -18,15 +18,13 @@ namespace Lantern.Tests.Rules
         };
 
         private static Recipe BenchRecipe(ItemKind made) => Recipe.All.Single(recipe =>
-            recipe.At == ItemKind.Workbench && recipe.Makes.Count == 1 && recipe.Makes[0].Kind == made);
-
-        private static SavedCharacter WithExactStacks(params ItemCount[] needs) =>
-            With(needs.Select(need => new Stack(need.Kind, need.Count)).ToArray());
+            recipe.Station == ItemKind.Workbench && recipe.Makes.Count == 1 && recipe.Makes[0].Kind == made);
 
         private static SavedCharacter WearingAccessory(ItemKind kind, bool hidden = false)
         {
             SavedCharacter who = NewCharacter("Reed");
-            who.Bag.Wear(new WearPlace(WearKind.Accessory), new Thing(kind, 2));
+            who.Bag.Put(1, new Stack(kind, 1));
+            Assert.IsTrue(who.Bag.Wear(1, kind));
             if (hidden)
                 who.Bag.SetHidden(new WearPlace(WearKind.Accessory), true);
             return who;
@@ -39,8 +37,8 @@ namespace Lantern.Tests.Rules
             Item item = Item.Of(kind);
             ObjectType type = ObjectType.Of(LampObject(kind));
 
-            Assert.AreEqual((ItemGroup.Block, 2, Item.Many, true, Rarity.Quiet),
-                (item.Group, item.Stage, item.Most, item.PlacesObject, item.Rarity));
+            Assert.AreEqual((ItemGroup.Block, 2, 999, true, Rarity.Quiet),
+                (item.Group, item.Stage, item.Largest, item.PlacesObject, item.Rarity));
             Assert.AreEqual((1, 1, Hold.Ground, kind, 12, true, PondHead.Shining),
                 (type.Width, type.Height, type.Hold, type.Item, type.Shines, type.IsRoomLight, type.Head));
             Assert.AreEqual(kind == ItemKind.ConeLamp ? 3 : 8, Prices.Pays(new Thing(kind, 1)).Coins);
@@ -56,56 +54,59 @@ namespace Lantern.Tests.Rules
         public void CraftingWhitewoodAndDunesFindsCoversMissingExactFavouriteFullBagFreedAndTwoPlayers(ItemKind made)
         {
             Recipe recipe = BenchRecipe(made);
-            ItemCount[] needs = recipe.Needs.ToArray();
+            Stack[] needs = recipe.Needs.Select(need => new Stack(need.Kind, need.Count)).ToArray();
             Stands(ItemKind.Workbench, 158);
 
-            // 1. One ingredient short.
-            var shortStacks = needs.Select((need, index) => new Stack(need.Kind, index == 0 ? need.Count - 1 : need.Count))
-                .Where(stack => stack.Count > 0).ToArray();
-            Pc tooShort = Joined(1, 158.5f, With(shortStacks));
-            Assert.AreEqual(Refusal.NotEnough, tooShort.Guest.Make(recipe.Number, tooShort.Body));
-            Assert.AreEqual(0, HostsBag(tooShort).CountOf(made));
+            // 1. Favourite-only stack does not count and changes nothing.
+            SavedCharacter favOnly = With(needs.Skip(1).ToArray());
+            favOnly.Bag.Put(20, needs[0], favourite: true);
+            Pc fav = Joined(1, 159.5f, favOnly);
+            Assert.AreEqual(Refusal.None, fav.Guest.Make(recipe.Number, fav.Body));
+            Play(0.5);
+            Assert.AreEqual(Refusal.Changed, AnswerTo(fav));
+            Assert.AreEqual(0, HostsBag(fav).CountOf(made));
+            Assert.AreEqual(needs[0].Count, HostsBag(fav).CountOf(needs[0].Kind));
 
-            // 2. Exact ingredients succeed cleanly.
-            Pc reed = JoinedHere(2, 158.5f, WithExactStacks(needs));
-            Assert.AreEqual(Refusal.None, reed.Guest.Make(recipe.Number, reed.Body));
-            Play(0.1);
-            Assert.AreEqual(1, HostsBag(reed).CountOf(made));
-            foreach (ItemCount need in needs)
-                Assert.AreEqual(0, HostsBag(reed).CountOf(need.Kind));
-
-            // 3. Favourite-marked stacks still count for crafting.
-            SavedCharacter favWho = NewCharacter("Reed");
-            for (int i = 0; i < needs.Length; i++)
-                favWho.Bag.Put(i + 1, new Stack(needs[i].Kind, needs[i].Count), favourite: true);
-            Pc almost = Joined(3, 158.5f, favWho);
+            // 2. One ingredient short changes nothing.
+            SavedCharacter oneShort = With(needs.Skip(1).ToArray());
+            if (needs[0].Count > 1)
+                oneShort.Bag.Add(new Stack(needs[0].Kind, needs[0].Count - 1));
+            Pc almost = Joined(2, 160.5f, oneShort);
             Assert.AreEqual(Refusal.None, almost.Guest.Make(recipe.Number, almost.Body));
-            Play(0.3);
-            Assert.AreEqual(1, HostsBag(almost).CountOf(made));
-            foreach (ItemCount need in needs)
-                Assert.AreEqual(0, HostsBag(almost).CountOf(need.Kind));
+            Play(0.5);
+            Assert.AreEqual(Refusal.Changed, AnswerTo(almost));
+            Assert.AreEqual(0, HostsBag(almost).CountOf(made));
 
-            // 4. Full bag where spending exact ingredients frees room for the crafted item.
-            Stack[] exactBag = needs.Select(need => new Stack(need.Kind, need.Count)).ToArray();
-            Pc full = Joined(4, 158.5f, FullBag(0, exactBag));
+            // 3. Exact ingredients succeed cleanly.
+            Pc exact = JoinedHere(3, 158.5f, With(needs));
+            Assert.AreEqual(Refusal.None, exact.Guest.Make(recipe.Number, exact.Body));
+            Play(0.1);
+            Assert.AreEqual(1, HostsBag(exact).CountOf(made));
+            foreach (Stack need in needs)
+                Assert.AreEqual(0, HostsBag(exact).CountOf(need.Kind));
+
+            // 4. Full bag where spending all exact ingredients frees room for the crafted item.
+            Pc full = Joined(4, 161.5f, FullBag(0, needs));
             Assert.AreEqual(Refusal.None, full.Guest.Make(recipe.Number, full.Body));
-            Play(0.3);
+            Play(0.5);
+            Assert.AreEqual(Refusal.None, AnswerTo(full));
             Assert.AreEqual(1, HostsBag(full).CountOf(made));
-            Assert.IsEmpty(HostsBag(full).Owed);
+            Assert.IsTrue(host.WhoIs(full.Player).Owed.IsNothing);
+            foreach (Stack need in needs)
+                Assert.AreEqual(0, HostsBag(full).CountOf(need.Kind));
 
-            // 5. Two players taking the last shared ingredient from one chest: only one gets the craft.
-            var chestObj = new WorldObject(ItemKind.Chest, new Spot(160, Ground));
-            for (int i = 0; i < needs.Length; i++)
-                chestObj.Chest.Put(i, new Stack(needs[i].Kind, needs[i].Count));
-            objects.Put(chestObj);
-            Pc a = Joined(5, 158.5f, NewCharacter("A"));
-            Pc b = Joined(6, 159.5f, NewCharacter("B"));
+            // 5. Two players taking the last shared ingredient from one chest: first wins, second gets Changed.
+            Chest chest = ChestWith(needs[0]);
+            Pc a = Joined(5, 159.5f, With(needs.Skip(1).ToArray()));
+            Pc b = Joined(6, 160.5f, With(needs.Skip(1).ToArray()));
             Assert.AreEqual(Refusal.None, a.Guest.Make(recipe.Number, a.Body));
             Assert.AreEqual(Refusal.None, b.Guest.Make(recipe.Number, b.Body));
-            Play(0.3);
-            Assert.AreEqual(1, HostsBag(a).CountOf(made) + HostsBag(b).CountOf(made));
-            foreach (ItemCount need in needs)
-                Assert.AreEqual(0, chestObj.Chest.CountOf(need.Kind));
+            Play(0.5);
+            Assert.AreEqual((Refusal.None, Refusal.Changed), (AnswerTo(a), AnswerTo(b)));
+            Assert.AreEqual((1, 0), (HostsBag(a).CountOf(made), HostsBag(b).CountOf(made)));
+            Assert.AreEqual(0, chest[0].Count);
+            foreach (Stack need in needs.Skip(1))
+                Assert.AreEqual(need.Count, HostsBag(b).CountOf(need.Kind));
         }
 
         [Test]
@@ -136,6 +137,8 @@ namespace Lantern.Tests.Rules
 
             SavedCharacter who = With(new Stack(kind, 1), new Stack(ItemKind.BellPull, 1));
             Pc reed = isTheHosts ? JoinedHere(1, 160.5f, who) : Joined(1, 160.5f, who);
+            var moved = new List<(int Player, Body Place, MovedWhy Why)>();
+            reed.Guest.Moved += (p, place, why) => moved.Add((p, place, why));
             Assert.AreEqual(Refusal.None, reed.Guest.PutObject(FindPlace(reed, kind), spot, reed.Body, Nobody));
             Play(0.3);
 
@@ -170,13 +173,13 @@ namespace Lantern.Tests.Rules
             reed.Guest.ToLamp(reed.Body);
             Play(0.3);
             AssertStands(reed.Player, 100, 3);
-            Assert.AreEqual(162 + 1.5f, Current[reed.Player].Body.X, 0.01f);
+            Assert.AreEqual(162 + 1.5f, moved.Last().Place.X, 0.01f);
 
             // Save, reopen and let a late friend see the placed lamp.
             SavedWorld saved = SavedAndOpened();
             var reopened = new WorldHost(saved);
             WorldGuest late = reopened.JoinHere(2, NewCharacter("Wick"), new Body(160.5f, Ground + 0.4f, 0.8f, 0.8f));
-            Assert.AreEqual(objectKind, reopened.Objects[spot]?.Kind);
+            Assert.AreEqual(objectKind, saved.Objects[spot]?.Kind);
             Assert.AreEqual(objectKind, late.Objects[spot]?.Kind);
 
             // Breaking gives its own Item (not Lamp), removes room light, and replacing works.
@@ -196,7 +199,6 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ThumbSkatesKeepGripOnIceClearIceAndFrostGulpStripsOnOwnerPc([Values] bool isTheHosts)
         {
-            var stripGround = new Spot(161, Ground - 1);
             var iceSpot = new Spot(170, Ground - 1);
             var clearIceSpot = new Spot(174, Ground - 1);
             truth[iceSpot] = new Block(BlockKind.Ice);
@@ -225,7 +227,7 @@ namespace Lantern.Tests.Rules
             // 2. Unworn in bag (including favourite) and Owed: still slippery on all three.
             SavedCharacter unwornBag = NewCharacter("Unworn");
             unwornBag.Bag.Put(1, new Stack(ItemKind.ThumbSkates, 1), favourite: true);
-            unwornBag.Bag.Owe(new Thing(ItemKind.ThumbSkates, 2));
+            unwornBag.Owed.Add(new Stack(ItemKind.ThumbSkates, 1));
             Pc unworn = Joined(2, 161.5f, unwornBag);
             Assert.IsTrue(unworn.Guest.IsOnIce(onStrip));
             Assert.IsTrue(unworn.Guest.IsOnIce(onIce));
@@ -254,7 +256,7 @@ namespace Lantern.Tests.Rules
 
             SavedCharacter unwornBag = NewCharacter("Unworn");
             unwornBag.Bag.Put(1, new Stack(ItemKind.ParasolHat, 1), favourite: true);
-            unwornBag.Bag.Owe(new Thing(ItemKind.ParasolHat, 2));
+            unwornBag.Owed.Add(new Stack(ItemKind.ParasolHat, 1));
             Pc unworn = Joined(2, 160.5f, unwornBag);
             Assert.AreEqual(20f, unworn.Guest.FallLimit(20f, up: true, dashing: false, forced: false));
         }
