@@ -233,13 +233,15 @@ At the lamp the Host chooses a free room, nobody need have read its card. The ca
 
 On `WorldGuest.BakerFell`, show `resident.fell`. On `BakerSentHome`, show the trip home even if the feet stayed put. Both are events for those present. After a fall the Host uses the World day to return the baker at the next Bright. A boss sends them home at once and keeps them there through the fight. The room and move-in date stay theirs even if only the lamp is safe.
 
-`WorldHost.Counters` uses the live Crumb. The Host checks the baker's footing and position on each request and waits to walk until the last customer closes or disconnects. `ResidentBusy` can give other reasons to wait.
+`WorldHost.Counters` uses the live Crumb and Peg. The Host checks the shopkeeper's footing and position on each request. Each Resident waits to walk until their last customer closes or disconnects. `ResidentBusy` can give other reasons to wait.
 
 Before the first step from the lamp to a room, each Resident waits up to ten Host seconds for standing players within three Blocks, middle to middle (#100, slice 6 and #99, slice 2). The door card already says who is coming. The first tick without a reader ends the wait. A different room or the last shop closing starts a fresh wait. Reading needs no message. The wait stays out of the save.
 
 Report actual damage without a fall through `WorldHost.ResidentHurt`. No step 2 attack hurts Crumb. A fall or a boss sending Crumb home closes every customer's shop before `ResidentUnavailable` tells conversations to end. If the counter disappears, the next check closes all its shops.
 
 ### Peg the carpenter
+
+For the Buy tab use `WorldGuest.Counter.Offers` in order (#99, slice 3). While `BuyOnly` is true, show only that tab and always show `FooterKey` (`shop.peg_only_sells`). Peg has no daily limit. Opening Peg's shop hides Crumb's receipts and their minute runs on. Count down `SecondsLeft` locally from the last Counter. Only reopening Crumb's shop within that minute (including the last instant) keeps the rows.
 
 Rules only (#99, `docs/sandbox/ticket-peg.md`, slice 1). Use the same listener, aim, thread and `FeetAt(now)` for both Residents. Peg has separate `PegWoke` (`resident.awake` and `peg.wake`), `PegFollows`, `PegWaits`, `PegMovedIn`, `PegFell` and `PegSentHome` events. Draw one figure per kind. Only interpolate a step with a `Next`. On the first journey Peg can appear by the lamp after ten seconds out of sight. That arrival has no line.
 

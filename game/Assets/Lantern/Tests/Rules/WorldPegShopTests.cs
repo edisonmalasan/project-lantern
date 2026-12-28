@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Lantern.Rules;
@@ -23,6 +22,35 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, Asked(buyer, buyer.Guest.OpenShop(Carpenter, buyer.Body)));
             Assert.AreEqual(Carpenter, buyer.Guest.Counter.With);
             return buyer;
+        }
+
+        [TestCase(0)]
+        [TestCase(100)]
+        public void PegShopShowsBuyAndTheLineFromTheBeginning(int coins)
+        {
+            TwoCounters();
+            Pc pc = JoinedHere(2, 210.5f, Customer(coins));
+            var refusals = new List<Refusal>();
+            pc.Guest.HostRefused += refusals.Add;
+            pc.Guest.OpenShop(Carpenter, pc.Body);
+            ShopNow page = pc.Guest.Counter;
+            Assert.IsTrue(page.BuyOnly);
+            Assert.AreEqual("shop.peg_only_sells", page.FooterKey);
+            CollectionAssert.AreEqual(new[] { ItemKind.Door, ItemKind.Table, ItemKind.Chair, ItemKind.Chest, ItemKind.Bed },
+                page.Offers.Select(offer => offer.Thing.Kind));
+            Assert.IsEmpty(refusals);
+            pc.Guest.Buy(ItemKind.LampOil, pc.Body);
+            Assert.AreEqual(Refusal.NotForSale, refusals.Single());
+            Assert.AreEqual("shop.peg_only_sells", pc.Guest.Counter.FooterKey);
+            pc.Guest.CloseShop(pc.Body);
+            Assert.IsFalse(pc.Guest.Counter.BuyOnly);
+            Assert.IsNull(pc.Guest.Counter.FooterKey);
+            Assert.IsEmpty(pc.Guest.Counter.Offers);
+            pc.Guest.OpenShop(BakerKind, pc.Body);
+            Assert.IsFalse(pc.Guest.Counter.BuyOnly);
+            Assert.IsNull(pc.Guest.Counter.FooterKey);
+            CollectionAssert.AreEqual(new[] { ItemKind.LampOil, ItemKind.RestPotion },
+                pc.Guest.Counter.Offers.Select(offer => offer.Thing.Kind));
         }
 
         [TestCase(ItemKind.Door, 12, 3)]
@@ -96,6 +124,34 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(1, pc.Character.Bag.CountOf(ItemKind.Door));
                 AssertAsTold(pc);
             }
+        }
+
+        [Test]
+        public void PegShopSendsTheTimeButNoRowsAcrossTheLineEvenOnAHit()
+        {
+            TwoCounters();
+            Pc pc = Joined(2, 210.5f, Customer(0, new Stack(ItemKind.Button, 12)));
+            Assert.AreEqual(Refusal.None, Asked(pc, pc.Guest.OpenShop(BakerKind, pc.Body)));
+            Assert.AreEqual(Refusal.None, Sells(pc, 10, 12));
+            byte[] sale = pc.ToHost.Sent.Last(message => message[0] == AsksShop);
+            SoldRow row = pc.Guest.Counter.Rows.Single();
+            Assert.AreEqual(Refusal.None, Asked(pc, pc.Guest.OpenShop(Carpenter, pc.Body)));
+            Assert.AreEqual(60, pc.Guest.Counter.SecondsLeft);
+            Assert.AreEqual(0, pc.ToGuest.Sent.Last(message => message[0] == TellsCounter)[6]);
+            Assert.AreEqual(Refusal.None, Buys(pc, ItemKind.Door));
+            Assert.AreEqual(Refusal.NotForSale, TakesBack(pc, row));
+            float left = pc.Guest.Counter.SecondsLeft;
+            Assert.That(left, Is.InRange(58f, 59.9f));
+            Assert.IsTrue(host.ResidentHurt(Carpenter, 1));
+            Play(0.5);
+            Assert.AreEqual(ShopClosed.ResidentHit, pc.Guest.Counter.Why);
+            Assert.Less(pc.Guest.Counter.SecondsLeft, left);
+            Assert.IsEmpty(pc.Guest.Counter.Rows);
+            Assert.AreEqual(Refusal.None, Asked(pc, pc.Guest.OpenShop(BakerKind, pc.Body)));
+            Assert.AreEqual(row, pc.Guest.Counter.Rows.Single());
+            Assert.AreEqual(Refusal.TooFewCoins, TakesBack(pc, row));
+            Assert.AreEqual(Refusal.None, Asked(pc, pc.Guest.OpenShop(Carpenter, pc.Body)));
+            Assert.AreEqual(Refusal.NotForSale, Forged(pc, sale), "even when the pile is gone");
         }
 
         private (Pc Customer, SoldRow Receipt) SoldAtTheLamp()

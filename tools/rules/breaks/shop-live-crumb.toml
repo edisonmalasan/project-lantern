@@ -9,8 +9,8 @@ new = "Counters = _ => null;"
 [[break]]
 name = "Peg borrows the baker's counter"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
-old = "with != ResidentKind.Crumb || "
-new = ""
+old = "!residents.All.TryGetValue(with, out ResidentState it)"
+new = "Crumb is not ResidentState it"
 
 [[break]]
 name = "a fallen baker can still sell"

@@ -1312,7 +1312,10 @@ namespace Lantern.Tests.Rules
                 .Concat(oil).Concat(BitConverter.GetBytes(seconds)).ToArray();
 
             byte[] good = Counter(42);
-            foreach (byte[] wrong in new[] { Counter(61), Counter(-1), Counter(float.NaN), good.Append((byte)0).ToArray(), good.Take(good.Length - 1).ToArray() })
+            byte[] pegsWithARow = Counter(42);
+            pegsWithARow[2] = (byte)ResidentKind.Peg;
+            foreach (byte[] wrong in new[] { pegsWithARow, Counter(61), Counter(-1), Counter(float.NaN),
+                good.Append((byte)0).ToArray(), good.Take(good.Length - 1).ToArray() })
             {
                 reed.Guest.Hear(wrong);
                 Assert.AreEqual(ResidentKind.None, reed.Guest.Counter.With);
