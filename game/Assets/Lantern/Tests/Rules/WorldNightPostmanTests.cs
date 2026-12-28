@@ -218,6 +218,28 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void InTheNextNightTheFirstPostmanAgainTakesSixtySeconds()
+        {
+            Opens(114);
+            Until(70);
+            Beats(1);
+            for (int day = 0; day < 100 && (day == 0 || !host.IsNightRunning); day++)
+            {
+                UntilNoon();
+                Assert.IsFalse(host.IsNightRunning);
+                Step((saved.Clock.Day + 1) * WorldClock.DayLasts - WorldClock.DimLasts - saved.Clock.Time);
+                Step(Tick);
+            }
+            Assert.IsTrue(host.IsNightRunning);
+            Play(59.8);
+            Assert.IsEmpty(There);
+            Play(0.4);
+            Assert.AreEqual(1, There.Length);
+        }
+
+        private void UntilNoon() => Step((saved.Clock.Day + 1) * WorldClock.DayLasts + 100 - saved.Clock.Time);
+
+        [Test]
         public void ThePostmansLetterThatIsCarriedAtDawnCountsOnAndOneThatLiesThereIsLost()
         {
             foreach (bool isCarried in new[] { true, false })
@@ -268,6 +290,9 @@ namespace Lantern.Tests.Rules
             var disk = new PretendDisk();
             new Saves(disk).Save(saved, Evening);
             Hosts(new Saves(disk).OpenWorld(saved.Id).It);
+            // The Host's clock need not begin at 0.
+            now = 500;
+            host.Tick(now);
             Joined(1, 114);
             Step(Tick);
             Assert.IsTrue(host.IsNightRunning);

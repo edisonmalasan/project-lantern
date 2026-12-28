@@ -235,6 +235,15 @@ Only in the Night of Lost Things, until step 3 gives him the Deep Halls. So he i
 
 **Plant:** two are there at once · the odds stay doubled by day · he appears in the plot.
 
+**As built (slice 6):** `NightPostman` has the numbers and the places, `WorldHost.NightPostman.cs` brings him. Not in the text above, settled here:
+
+- "He does not count" goes both ways: he takes no place among the Mobs near a player, and he comes however many are there.
+- He appears on the topmost ground of a column, as the player's lamps, screen and built walls allow, and any such Spot is as likely as another.
+- Nobody whose turn it is can meet him (no free Spot, too far, fallen, stood still for 2 minutes): the next one gets him. If nobody can, the Host looks again every second.
+- In the World that was opened again in the middle of the Night, he comes 60 s after it was opened, as nobody knows how long the stall has stood there.
+- At dawn he is gone at once (`MobEnd.TakenAway`). Walking off is the picture's.
+- The doubled odds go by the Night at the moment he is beaten, and for a letter handed in by the Night at its throw. They are his alone: every other Mob keeps its odds in the Night.
+
 ## Host, Guests and saves
 
 | Question | Answer |

@@ -350,6 +350,7 @@ Rules only (#96, `docs/sandbox/ticket-postman.md`, slices 1 to 4). Whoever moves
 - **The Host moves him** while his act is `Follows` or `Bows`: whoever moves the Mobs ends his attack and leaves him alone. What fights by itself asks `WhatHelpersSee`, which leaves him out. A player's blow ends the peace. He goes with `MobEnd.Thanked`.
 - At dawn say `MobTakenAway`: a carried letter counts on, one that lies there is lost. The Host's game hears `LetterHandedIn` (his number, then the carrier). `CarriesLetter(player)` is for going home. Nothing of it is saved.
 - **The map letter** is read with `UseUp`. `WorldGuest.NamedChest` is the chest to mark, for this player alone, null for none; it is saved with the World. At `ChestNamed` show `letter.named`; whoever comes back gets no line. At `NotNeeded` show `refuse.letter_named` if one is named, else `refuse.letter_none`.
+- **He comes** only in the Night of Lost Things, and the Host adds him by itself (`WorldHost.NightPostman.cs`; when, to whom and where: `NightPostman`). Move him and time his throws like any Mob, and say `MobBeaten` or `MobTakenAway` when he is done: 45 seconds later the next may come. He is in no list of `MobLists`; when a land gets him, that needs no change here. At dawn the Host takes him away, so draw him walking off at `MobGone` with `MobEnd.TakenAway`. He takes nobody's place: count the others with `WorldHost.ForSpawn`.
 - His pictures are still to be written.
 
 ### Four-Hump

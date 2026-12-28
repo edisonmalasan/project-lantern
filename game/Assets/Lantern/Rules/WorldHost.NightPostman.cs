@@ -39,7 +39,7 @@ namespace Lantern.Rules
             // Whoever has waited longest for him comes first.
             foreach ((int _, Guest guest) in Players().OrderBy(one => one.Guest.MetPostman).ThenBy(one => one.Player).ToList())
             {
-                if (!guest.Stands || guest.Still.HasStoodStill || !(guest.Seen is Body seen) || !NightPostman.MayMeet(world, stallPlot.Value, seen))
+                if (!(guest.Seen is Body seen) || !NightPostman.MayMeet(world, stallPlot.Value, seen))
                     continue;
                 List<Spot> places = NightPostman.Places(world, stallPlot.Value, seen, players, lamps).Where(at => !KeepsMobsOut(him.BodyAt(at))).ToList();
                 if (places.Count == 0)
