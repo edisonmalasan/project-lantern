@@ -1,5 +1,7 @@
 # Where a bed of one's own, the Latchkey (#101) and the land finds (#91) meet the letters (#96), loose ground, shut doors
 # and The Other Boot. The tests are in WorldBedsMeetTests, and one is in SavesTests.
+# How a kick and a dash share the 2 seconds between pushes is counted in land-finds and boot-shadow, and the hat in a
+# forced move in kind-shade. That a thing falls when its ground is dug is in world-objects. The same changes, so not here.
 
 [[break]]
 name = "whoever has a key goes to their bed with a letter"
@@ -8,10 +10,10 @@ old = "if (CarriesLetter(player))"
 new = "if (!WearsHomeKey(guest) && CarriesLetter(player))"
 
 [[break]]
-name = "a letter on the way does not end a hold to one's bed"
+name = "taking a letter does not end a hold by itself"
 file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
-old = "if (CarriesLetter(player))"
-new = "if (guest.Trip?.Route != HomeResult.Bed && CarriesLetter(player))"
+old = "MessageKind.Home or MessageKind.Here\n"
+new = "MessageKind.Home or MessageKind.Here or MessageKind.TakeLetter\n"
 
 [[break]]
 name = "nobody rests with a letter"
@@ -22,8 +24,8 @@ new = "if (!asked.IsTooFast && !CarriesLetter(asked.Player) && guest.Seen is Bod
 [[break]]
 name = "a shut door at the end of a bed is no wall"
 file = "game/Assets/Lantern/Rules/Footing.cs"
-old = "if (IsUnknown(spot) || IsShut(spot)\n"
-new = "if (IsUnknown(spot)\n"
+old = "private bool IsShut(Spot spot) => objects.IsShutDoor(spot);"
+new = "private bool IsShut(Spot spot) => false;"
 
 [[break]]
 name = "an open door is a wall too"
@@ -36,12 +38,6 @@ name = "sand runs out from under a bed"
 file = "game/Assets/Lantern/Rules/LooseGround.cs"
 old = "objects != null && objects.Keeps(spot)"
 new = "false"
-
-[[break]]
-name = "a bed hangs in the air when its sand is dug"
-file = "game/Assets/Lantern/Rules/BlockHost.cs"
-old = "            drops.AddRange(objects.LetGo(spot, loose));\n"
-new = ""
 
 [[break]]
 name = "rubble falls through a bed"
@@ -74,34 +70,10 @@ old = "bows.ContainsKey(mob) || "
 new = ""
 
 [[break]]
-name = "a dash does not ask whether a kick has just pushed it"
-file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
-old = " || !jelly.MayPush(mob, clock)"
-new = ""
-
-[[break]]
-name = "a kick does not hear of the push of a dash"
-file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
-old = "                jelly.Pushed(mob, clock);\n"
-new = ""
-
-[[break]]
-name = "a dash does not hear of the push of a kick"
-file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
-old = "            jelly.Pushed(mob, clock);\n"
-new = ""
-
-[[break]]
 name = "Hard Head pushes no further than a kick"
-file = "game/Assets/Lantern/Rules/HardHead.cs"
-old = "PushFar = 3f"
-new = "PushFar = 0.25f"
-
-[[break]]
-name = "the hat holds in the bounce of a kick too"
-file = "game/Assets/Lantern/Rules/ParasolHat.cs"
-old = "!dashing && !forced && "
-new = "!dashing && "
+file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
+old = "!facesLeft, clock, HardHead.PushFar)"
+new = "!facesLeft, clock, OtherBoot.Pushes)"
 
 [[break]]
 name = "no Turnip lamp is a last lamp"

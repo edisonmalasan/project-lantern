@@ -61,6 +61,7 @@ namespace Lantern.Tests.Rules
             Play(2);
             var moves = MovesOn(reed);
             Assert.AreEqual(Refusal.None, reed.Guest.TakeLetter(id, reed.Body));
+            Assert.AreEqual((HomeResult.Cancelled, false), (reed.Guest.HomeAnswer, reed.Guest.HomeRing), "at once");
             Play(2);
             Assert.AreEqual((true, false), (host.CarriesLetter(1), reed.Guest.HomeRing));
             Assert.IsEmpty(moves);
@@ -296,7 +297,7 @@ namespace Lantern.Tests.Rules
             Fight(2.1);
             DashHead(wick);
             Assert.AreEqual(2, pushes.Count);
-            Assert.AreEqual(HardHead.PushFar, pushes[1].Push.ToX - pushes[1].Push.FromX, 1e-4f);
+            Assert.AreEqual(3f, pushes[1].Push.ToX - pushes[1].Push.FromX, 1e-4f);
             Fight(0.4);
             Kicks(wick, mob);
             Assert.AreEqual(2, pushes.Count, "and the dash counts for the kick");
