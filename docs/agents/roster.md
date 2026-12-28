@@ -18,7 +18,7 @@ Working now: Producer, Writer Designer, Level Designer and three helpers of the 
 |---|---|---|---|
 | **Producer** | Working | Counts (`accessory-places`, `boot-shadow`, `nobody-gifts`; next `peg-door`, the rest of the Boot, `camel-spit`, `cold-nose`, `cold-nose-fetch`), merges (`merge/night-whole`: Nobody Home and the whole Night), reviews | Counts finishing |
 | **Gameplay Programmer** | Paused | Going home: slices 1 to 5 passed (`feat/going-home-2` `ba33ae4a`), count to come; a helper builds slice 7, your own bed | Resume |
-| **Level Designer** | Working | `#95` slice 4 with `#99` slice 6: the painter's tools and Peg's pot in the shop (`feat/paint-tools`). The door in Peg's room (`feat/peg-door` `6e1b3dac`) passed its review and waits for its count | Producer review & count |
+| **Level Designer** | Working | `#91`, the finds of the lands: lamps, Hard Head, recipes (`feat/land-finds`). The painter's tools (`feat/paint-tools` `f872cb6b`) and the door in Peg's room (`feat/peg-door` `6e1b3dac`) passed their reviews and wait for their counts | Producer review & count |
 | **Game Designer** | Paused | Its review of The Other Boot was done by a helper: passed | Resume |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Paused | Next: a second look at the House furniture; weakest are the lamp when it is out and the door icon at 32 px | Resume |
