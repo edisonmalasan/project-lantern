@@ -69,6 +69,9 @@ namespace Lantern.Rules
 
         internal LookShape Brown() => new LookShape(Corners, Colour, Glows, x0, y0, x1, y1, x2, y2, x3, y3, true);
 
+        internal LookShape WithColour(uint colour) =>
+            new LookShape(Corners, colour, Glows, x0, y0, x1, y1, x2, y2, x3, y3, IsBrown);
+
         // Moved by so much, after its height is stretched from the ground line 0.
         internal LookShape Moved(float across, float up, float stretch = 1) => new LookShape(Corners, Colour, Glows,
             x0 + across, y0 * stretch + up, x1 + across, y1 * stretch + up, x2 + across, y2 * stretch + up,
