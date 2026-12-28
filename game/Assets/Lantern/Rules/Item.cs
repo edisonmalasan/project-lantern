@@ -166,7 +166,10 @@ namespace Lantern.Rules
         HouseChair = 158,
         HouseBed = 159,
         HouseChest = 160,
-        HouseLamp = 161
+        HouseLamp = 161,
+        TurnipLamp = 162,
+        ConeLamp = 163,
+        ShadeLamp = 164
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -356,7 +359,10 @@ namespace Lantern.Rules
             new Item(ItemKind.HouseChair, "House chair", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.HouseBed, "House bed", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.HouseChest, "House chest", ItemGroup.Block, 2, Some, placesObject: true),
-            new Item(ItemKind.HouseLamp, "House lamp", ItemGroup.Block, 2, Some, placesObject: true)
+            new Item(ItemKind.HouseLamp, "House lamp", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.TurnipLamp, "Turnip lamp", ItemGroup.Block, 1, Many, placesObject: true),
+            new Item(ItemKind.ConeLamp, "Cone lamp", ItemGroup.Block, 2, Many, placesObject: true),
+            new Item(ItemKind.ShadeLamp, "Shade lamp", ItemGroup.Block, 2, Many, placesObject: true)
         };
 
         public readonly ItemKind Kind;

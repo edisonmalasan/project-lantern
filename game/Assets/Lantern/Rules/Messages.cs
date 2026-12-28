@@ -176,7 +176,8 @@ namespace Lantern.Rules
         BuyStall = 202,
         CastConker = 203,
         HideWear = 204,
-        Home = 205
+        Home = 205,
+        DashHead = 207
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -208,7 +209,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 81;
+        public const ushort Version = 82;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
