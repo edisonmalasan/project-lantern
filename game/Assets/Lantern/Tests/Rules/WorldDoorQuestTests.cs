@@ -107,9 +107,14 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.Door));
             Assert.AreEqual(1, loose.Ids.Count(id => loose[id].Kind == ItemKind.Door));
 
-            // 7. Boss sends housed Peg to the lamp while Mark stays -> asking Door at lamp returns Changed, door stays.
+            // 7. Room loses footing and Peg falls -> returns to lamp (Waiting) while Mark stays -> Door at lamp returns Changed.
             MoveResidentsIntoTwoRooms();
-            host.SetBoss(NearBaker(Peg.Feet.X));
+            for (int rx = 180; rx < 190; rx++)
+                truth[new Spot(rx, Ground - 1)] = default;
+            Assert.IsTrue(host.ResidentFalls(Carpenter));
+            harbour.Clock.Passes(WorldClock.DayLasts);
+            now += 1;
+            host.Tick(now);
             Assert.AreEqual(ResidentAct.Waiting, Peg.Act);
             Pc atLamp = JoinedHere(1, Peg.Feet.X + 0.5f, Customer(0));
             Assert.AreEqual(Refusal.Changed, AskQuestSync(atLamp, QuestWish.Door));
@@ -155,7 +160,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((mark, false), (a.Guest.Quests.Mark, harbour.Quests.DoorDone));
             // Break block over marked frame, dig -> PutObject refused until mended!
             Spot overFrame = new Spot(mark.X, mark.Y + 2);
-            Assert.AreEqual(Refusal.None, Asked(a, a.Guest.Dig(overFrame, a.Body)));
+            Assert.AreEqual(Refusal.None, a.Guest.Dig(overFrame, a.Body));
+            Play(0.5);
             Assert.AreEqual(Refusal.NothingToHoldOn, a.Guest.PutObject(10, mark, a.Body, Nobody));
 
             // Save & reopen while door is off and frame broken.
@@ -176,7 +182,8 @@ namespace Lantern.Tests.Rules
             now += 1;
             host.Tick(now);
             Assert.AreEqual(mark, harbour.Quests.Mark);
-            Assert.AreEqual(Refusal.None, Asked(a2, a2.Guest.Place(11, overFrame, BlockShape.Full, a2.Body, Nobody)));
+            Assert.AreEqual(Refusal.None, a2.Guest.Place(11, overFrame, BlockShape.Full, a2.Body, Nobody));
+            Play(0.5);
             Assert.AreEqual(Refusal.None, Asked(a2, a2.Guest.PutObject(12, mark, a2.Body, Nobody)));
             Assert.IsFalse(harbour.Quests.DoorDone, "placing a Chair at mark does not finish");
             Assert.AreEqual(Refusal.None, Asked(a2, a2.Guest.TakeObject(mark, a2.Body)));
