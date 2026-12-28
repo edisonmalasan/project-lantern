@@ -290,15 +290,30 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, host.Night.LastNightDay);
             Assert.IsTrue(host.Night.FirstNightDone);
 
-            // Days 2 and 3 never roll or open (3-day cooldown after LastNightDay == 1).
-            for (long d = 2; d <= 3; d++)
+            // Days 2 and 3 never roll or open (3-day cooldown after LastNightDay == 1), even on seeds whose Day 3 draw hits 1-in-6.
+            foreach (Guid checkId in new[] { new Guid(12345, 0, 0, new byte[8]), new Guid(2, 0, 0, new byte[8]) })
             {
-                JumpTo(d, 100);
-                Assert.IsFalse(host.Night.WillRunTonight(saved.Clock));
-                JumpTo(d, WorldClock.BrightLasts - WorldNight.WarningSeconds);
-                JumpTo(d, WorldClock.BrightLasts);
-                Assert.AreEqual(NightPhase.None, host.Night.Phase);
+                SetupWorld(id: checkId);
+                JoinedHere(1);
+                saved.Bosses.IsBeaten(Hush.Number);
+                JumpTo(1, WorldClock.BrightLasts - WorldNight.WarningSeconds);
+                JumpTo(1, WorldClock.BrightLasts);
+                JumpTo(2, 0);
+                for (long d = 2; d <= 3; d++)
+                {
+                    JumpTo(d, 100);
+                    Assert.IsFalse(host.Night.WillRunTonight(saved.Clock));
+                    JumpTo(d, WorldClock.BrightLasts - WorldNight.WarningSeconds);
+                    JumpTo(d, WorldClock.BrightLasts);
+                    Assert.AreEqual(NightPhase.None, host.Night.Phase);
+                }
             }
+            SetupWorld(id: new Guid(12345, 0, 0, new byte[8]));
+            reed = JoinedHere(1);
+            saved.Bosses.IsBeaten(Hush.Number);
+            JumpTo(1, WorldClock.BrightLasts - WorldNight.WarningSeconds);
+            JumpTo(1, WorldClock.BrightLasts);
+            JumpTo(2, 0);
 
             // Over many eligible days (every 3 days from Day 4), 1 in 6 rolls true without opening/blocking forever.
             int nights = 0, eligible = 0;

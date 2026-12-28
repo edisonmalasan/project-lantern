@@ -42,8 +42,12 @@ namespace Lantern.Rules
                 bosses.Add(boss, it = new Lasting());
             bool isFirst = it.BeatenOn == null;
             it.BeatenOn = clock.Day;
+            if (isFirst && boss == Hush.Number && clock.IsDim)
+                it.Own = new byte[] { 0, 1 };
             return isFirst;
         }
+
+        internal bool FirstWonInDim(int boss) => bosses.TryGetValue(boss, out Lasting it) && it.Own.Length >= 2 && it.Own[1] != 0;
 
         /// <summary>Whether it was ever beaten in this World.</summary>
         public bool WasBeaten(int boss) => BeatenOn(boss) != null;
@@ -79,7 +83,7 @@ namespace Lantern.Rules
                 return;
             if (!bosses.TryGetValue(boss, out Lasting it))
                 bosses.Add(boss, it = new Lasting());
-            it.Own = new byte[] { 1 };
+            it.Own = it.Own.Length >= 2 ? new byte[] { 1, it.Own[1] } : new byte[] { 1 };
         }
 
         // ---- The ground of fights in open land

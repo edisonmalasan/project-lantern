@@ -440,8 +440,8 @@ new = '''
 [[break]]
 name = "a reason of no that nobody knows is an answer"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = 'refusal > Refusal.WallThere || '
-new = ''
+old = 'refusal > Refusal.WallThere && refusal != Refusal.StallProtected'
+new = 'false'
 
 [[break]]
 name = "one digs before one is in"
@@ -1141,6 +1141,7 @@ old = '''
             TellAllPersonal(guest);
             ComesToLife(guest);
             TellAllTraps(guest);
+            TellAllNight(guest);
             CameIn?.Invoke(player);
 '''
 new = '''

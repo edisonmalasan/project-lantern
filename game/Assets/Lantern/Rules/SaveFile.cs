@@ -35,6 +35,7 @@ namespace Lantern.Rules
     /// ShopVersion appends, in a World, what was bought in its shops, and in a character the kinds they have held. An
     /// older character knows what is in the bag, on them, owed to them and what bosses gave.
     /// TrapVersion appends, in a World, its traps. Older Worlds have none.
+    /// NightVersion appends, in a World, the Night of Lost Things schedule and phase. Older Worlds have none.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
@@ -45,7 +46,8 @@ namespace Lantern.Rules
         private const byte PaintVersion = 13;
         private const byte ShopVersion = 14;
         private const byte TrapVersion = 15;
-        private const byte Version = TrapVersion;
+        private const byte NightVersion = 16;
+        private const byte Version = NightVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -197,6 +199,7 @@ namespace Lantern.Rules
             world.Personal.Write(writer);
             WritePart(writer, world.Shop.Pack());
             WritePart(writer, world.Traps.Pack());
+            WritePart(writer, world.Night.Pack());
             return bytes.ToArray();
         }
 
@@ -380,6 +383,8 @@ namespace Lantern.Rules
                 saved.Shop.Unpack(ReadPart(reader));
             if (version >= TrapVersion)
                 saved.Traps.Unpack(ReadPart(reader));
+            if (version >= NightVersion)
+                saved.Night.Unpack(ReadPart(reader));
             return saved;
         }
 

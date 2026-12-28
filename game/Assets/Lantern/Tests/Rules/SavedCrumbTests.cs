@@ -22,14 +22,15 @@ namespace Lantern.Tests.Rules
         private static SavedWorld Open(byte[] bytes) =>
             new Saves(new PretendDisk(new Dictionary<string, byte[]> { [Name] = bytes })).OpenWorld(Id).It;
 
-        // How a World's file ends behind the Residents: no personal chests, nothing was bought, and there is no trap.
+        // How a World's file ends behind the Residents: no personal chests, nothing was bought, there is no trap and no Night.
         private static byte[] NothingBought
         {
             get
             {
-                byte[] shop = new WorldShop().Pack(), traps = new WorldTraps().Pack();
+                byte[] shop = new WorldShop().Pack(), traps = new WorldTraps().Pack(), night = new WorldNight().Pack();
                 return new byte[4].Concat(BitConverter.GetBytes(shop.Length)).Concat(shop)
-                    .Concat(BitConverter.GetBytes(traps.Length)).Concat(traps).ToArray();
+                    .Concat(BitConverter.GetBytes(traps.Length)).Concat(traps)
+                    .Concat(BitConverter.GetBytes(night.Length)).Concat(night).ToArray();
             }
         }
 
