@@ -159,6 +159,7 @@ namespace Lantern.Rules
         Painted = 141,
         LetterTurned = 142,
         LostLetter = 143,
+        ChestNamed = 144,
         Boot = 145,
         Trap = 146,
         Left = 147,

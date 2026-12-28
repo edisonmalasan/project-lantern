@@ -654,7 +654,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void SaveAndReopenInWarningAndInOpenAndOldVersion15File()
         {
-            // 1. Save in Warning -> Version 19 -> reopen in Warning -> Dim opens!
+            // 1. Save in Warning -> reopen in Warning -> Dim opens!
             SetupWorld();
             JoinedHere(1);
             saved.Bosses.IsBeaten(Hush.Number);
@@ -662,7 +662,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(NightPhase.Warning, host.Night.Phase);
 
             SavedWorld reopenedWarn = Reopen(saved, out byte[] warnFile);
-            Assert.AreEqual(19, warnFile[5]);
+            Assert.AreEqual(21, warnFile[5]);
             Assert.AreEqual(NightPhase.Warning, reopenedWarn.Night.Phase);
             AttachHostFrom(reopenedWarn);
             Pc p1 = JoinedHere(1);
@@ -695,10 +695,10 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(NightNoticeKind.Dawn, p1.Notices.Single().Kind);
 
             // 3. Version 15 to 18 files (before NightVersion 19) open cleanly with default empty Night.
-            SavedWorld fresh = Reopen(reopenedOpen, out byte[] v19File);
+            SavedWorld fresh = Reopen(reopenedOpen, out byte[] newFile);
             for (byte oldVersion = 15; oldVersion <= 18; oldVersion++)
             {
-                byte[] stripped = v19File.SkipLast(4 + 4 + fresh.Night.Pack().Length
+                byte[] stripped = newFile.SkipLast(4 + 4 + fresh.Named.Pack().Length + 4 + fresh.Night.Pack().Length
                     + (oldVersion < 18 ? 4 + fresh.Been.Pack().Length : 0) + (oldVersion < 17 ? 4 + fresh.Quests.Pack().Length : 0)).ToArray();
                 stripped[5] = oldVersion;
                 SavedWorld fromOld = new Saves(new PretendDisk(new Dictionary<string, byte[]>
@@ -808,7 +808,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(NightPhase.None, host.Night.Phase);
 
             SavedWorld midWait = Reopen(saved, out byte[] waitFile);
-            Assert.AreEqual(19, waitFile[5]);
+            Assert.AreEqual(21, waitFile[5]);
             AttachHostFrom(midWait);
             // Boss still fights after reopen -> keeps waiting; falls before 3:00 -> opens!
             host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));
@@ -848,8 +848,8 @@ namespace Lantern.Tests.Rules
                 saved.Bosses.IsBeaten(Hush.Number);
                 double intoDim = beforeThreeMinutes ? 179.9 : 180.1;
                 saved.Clock.Passes(3 * WorldClock.DayLasts + WorldClock.BrightLasts + intoDim - saved.Clock.Time);
-                byte[] v19 = SaveBytes(saved);
-                byte[] stripped = v19.SkipLast(4 + 4 + saved.Night.Pack().Length + 4 + saved.Been.Pack().Length + 4 + saved.Quests.Pack().Length).ToArray();
+                byte[] file = SaveBytes(saved);
+                byte[] stripped = file.SkipLast(4 + 4 + saved.Named.Pack().Length + 4 + saved.Night.Pack().Length + 4 + saved.Been.Pack().Length + 4 + saved.Quests.Pack().Length).ToArray();
                 stripped[5] = 15;
                 SavedWorld fromV15 = new Saves(new PretendDisk(new Dictionary<string, byte[]>
                 {
