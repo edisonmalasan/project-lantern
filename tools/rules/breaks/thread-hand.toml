@@ -56,8 +56,8 @@ new = 'false'
 [[break]]
 name = "a throw passes through a missing Chunk"
 file = "game/Assets/Lantern/Rules/CellCast.cs"
-old = 'ground != null && ground.IsUnknown(cell) ? new Block(BlockKind.Frame) : world[cell]'
-new = 'world[cell]'
+old = 'ground != null && ground.IsUnknown(cell) || '
+new = ''
 
 [[break]]
 name = "a thread breaks as soon as it stretches"
