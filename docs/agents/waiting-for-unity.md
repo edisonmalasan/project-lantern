@@ -16,9 +16,34 @@ Split out from [STATE.md](../STATE.md) and updated on **2026-12-28, 15:08**. Eve
 3. **Turf rebuild benchmark (`docs/design-system/unity.md`):** in a 1920 × 1080 development build (not the Editor), measure rebuilding painted-Meadow turf after 100 single digs and 20 nine-Block digs (**fail if worst > 2 ms for 1 Block or > 4 ms for 9**).
 4. **Real Steam 2-PC test ([steam-testing.md](../steam-testing.md)):** run `RealSteamTests` and one real two-PC Steam invitation (never run yet); fall back to home-network IP `Join` if Steam blocks the evening.
 
-## Assembled Unity shell (`feat/unity-world` at `3aed95f6`, `U1`–`U10`, `U4b`, `S1`–`S5`, `shell-fixes` & `world-cues`)
+## Assembled Unity shell (`feat/unity-world`, Messages 66, Save 18)
 
-`feat/unity-world` (`3aed95f6`, `Messages 55`) joins `U1`–`U10`, `U4b`, `S1`–`S5`, `feat/shell-fixes` (count `52215207064` clean), the 3 `WorldCue` sounds (`7b4b0e99`), the Give Light line (`18334aaf`), distinct wall/Block help, device-change checks, and 36 planted shell mistakes (`rules` `52224604763` green; needs merge-in of `9103a643`, `Messages 59`, including `feat/feel-world-3` & `feat/slope-grass`). **Keep the shell off `next-playtest` until Unity compiles it.** On Unity Day 1, run these steps from `feat/unity-world`:
+**Keep the shell off `next-playtest` until Unity compiles it.** Merge `df4d9a98` brings `next-playtest` through `45eccc78` into `3aed95f6`. [Rules passed on Linux and Windows](https://github.com/edisonmalasan/project-lantern/actions/runs/52282850977). All 9,432 planted changes still fit their source and the 1,193 asset GUIDs passed the metadata check.
+
+### What the first evening uses
+
+- **Start a fresh fixed World to see the revised route.** `WorldSessionView.Open` calls `FeelWorld.New` only when there is no World in the save folder. An existing save keeps its terrain. Check the grass slopes on the way up, the Lamp below the cellar and the high Hooks on the way home. Leave, reopen the same World and check that digging and building survived.
+- **Use the same build on both PCs.** `WorldPost` carries the session's messages. `WorldSession` gives the Host the whole `SavedWorld` and handles saving, including changes to Residents. Character records and visits go through the existing save and join paths. The shell has no separate bag format to update.
+- **Walk, swing, dig and place on both screens.** `GridMover` reads the new slopes. `WorldGuest` already applies `BlockGuess` when ground changes or a Chunk arrives. Try building while a friend's dig is on its way. Check that the ground, grass edge and light agree after both answers. `ChunkPainter` uses the merged plain colours and slope edges. `WorldLight` still uses Bright daylight.
+
+### What can wait
+
+The fixed World has no Plan or Resident finds. Leave Crumb's advice places empty. Save the cards, rumours, Crumb and Peg, shops, bun quest and Resident events for the town and Bag screens. Painting and scraping need their own controls later. The Thigh Bone, Conker, boss prizes and Nobody Home's doorway, moving furniture, Gust, Cough, Fetch, Sit and signs belong with combat. The [first evening](../sandbox/first-unity-playtest.md) ends after saving and reopening, before those activities.
+
+### What was checked by reading the code
+
+Compared the Runtime and PlayMode calls with the public declarations in `Lantern.Rules` at `df4d9a98`, including the calls through `host.World.Session` in `MenuTests`. No call needed a new argument or a different result. The changed boss, shop and packing signatures have no direct shell callers.
+
+| Shell code | Calls and callbacks checked |
+|---|---|
+| Session, post and menus | Folders, saves, character and World creation, Host and Guest entry, `IPost.Send`, connection changes, `Heard`, `Step`, `See`, `Moved`, saving and leaving |
+| Movement and Tether | Body size, ground arrival, grid travel and push-out, thread aim, hold, drop, friend pulls, healing and passing Light |
+| Controls, help, figure and sound | Hand input and pictures, gear, quick places, pickups, refusals, hints, faces, Lamp and loose-ground events |
+| View, meshes and light | Chunk arrival and removal, plain shapes and corners, player and Lamp sources, picture bounds, changed rectangle and colour cells |
+
+This was a source review. Unity still has to resolve overloads and assembly references, import assets and shaders, generate FishNet code and run the PlayMode tests. The scene, two-PC behaviour and frame and memory budgets remain unchecked.
+
+### First compile and play checks on `feat/unity-world`
 
 1. **Compile & check spawned Spirit:** open `./game` on `feat/unity-world`, compile Runtime and PlayMode tests (including FishNet codegen), fix import/reference errors. On owner and friend copies, confirm `BoxCollider2D.size * transform.lossyScale` equals **0.8 × 0.8 Blocks** (`WorldBody`/`WorldSession`); run all existing Step 0 movement, Tether, friend and figure tests unchanged.
 2. **Run new `TetherTests` in PlayMode:** `WorldGroundAndTheThreadUseBlocksUntilLeaving` (standing, swinging, digging anchor away, Down through Platform, returning to room) and `WorldFriendsSeeTheSameThreadAndCanShakeOffAPull` (both views, pulled jump).
