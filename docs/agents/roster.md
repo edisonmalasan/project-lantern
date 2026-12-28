@@ -16,11 +16,11 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | The counts of The Boot, then its merge | Counts finishing |
-| **Gameplay Programmer** | Working | Three small mends in the worn finds (`feat/worn-finds`) | Review |
+| **Gameplay Programmer** | Free | The worn finds are mended (`feat/worn-finds`), the Lead Programmer looks once more | Review |
 | **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
 | **Game Designer** | Free | The Brewing Shelf's ticket is written (`docs/ticket-brewing-shelf`), the Lead Programmer reads it | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Free | Judged Peg (passed), the things in the World, the weapons in use and the two costumes | The Artist's mends, then *Parasol Hat* and *Bucket and Spade* |
+| **Art Director** | Working | Judges the three mends, *Parasol Hat* and *Bucket and Spade* | The Artist's mends, then *Parasol Hat* and *Bucket and Spade* |
 | **Writer Designer** | Free | Brought the pages of tickets and briefs up to date | What its reader asks |
 | **Lead Programmer** | Working | Reads the Brewing Shelf's ticket | `feat/unity-world` up to date with `next-playtest` |
 | **Item Programmer** | Working | The ground of the Small World, `3a.2` slices 1 and 2 (`feat/small-ground`) | Its time and memory, then a review |
@@ -35,7 +35,6 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
-| **Art Director** | Second look at the three mends the Artist has pushed: one continuous grin, the apple tree's shadows and light, and what the weapons in use hid of the masks and the fist | `art/night-mends` (`a6c5b3c9`), against the verdicts at the end of [worn-costumes.md](../design-system/worn-costumes.md), [world-things.md](../design-system/world-things.md) and [weapons-in-use.md](../design-system/weapons-in-use.md) |
 | **Game Director** | Read *The first two hours* against what has been built since: it says nothing of the Lost Postman, going home, the bed of one's own or the worn finds. Our first playtest is measured against that page. A review with cures; the Game Designer mends | [first-two-hours.md](../sandbox/first-two-hours.md) (of 2026-12-25), [ticket-postman.md](../sandbox/ticket-postman.md), [ticket-going-home.md](../sandbox/ticket-going-home.md) |
 | **Level Designer** (from 2027-01-03) | Look at the Sunk City's third row of chambers at 386, and where Peg's cellar fits under it: only slots 14 and 15 do. Best before `3a.2` slice 7 is built | [Ticket 3a.2](https://github.com/edisonmalasan/project-lantern/blob/docs/ticket-small-ground/docs/sandbox/ticket-small-ground.md), sections 8 and 9 |
 
