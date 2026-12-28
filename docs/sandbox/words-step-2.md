@@ -580,6 +580,8 @@ For [ticket 2R](ticket-night-of-lost-things.md). Checked against it on 2026-12-2
 | Key | Text | When |
 |---|---|---|
 | `night.lost_things` | The Night of Lost Things | Its name |
+| `night.warn_left` | A stall wants to open to the left when the Dim begins. | With the warning, 60 seconds before the Dim, for 10 seconds. Within 3 Blocks of the counter no line |
+| `night.warn_right` | A stall wants to open to the right when the Dim begins. | |
 | `night.start_left` | Bring twins together. The stall stands to the left. | The first 10 seconds, also for whoever joins later: from then on |
 | `night.start_right` | Bring twins together. The stall stands to the right. | |
 | `night.start_here` | Bring twins together. The stall is right here. | You stand at the counter |
