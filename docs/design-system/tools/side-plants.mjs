@@ -1,4 +1,5 @@
-// node docs/design-system/tools/side-plants.mjs whitewood|dunes [make|view]
+// node docs/design-system/tools/side-plants.mjs whitewood|dunes|frost-mint [make|view]
+// node docs/design-system/tools/side-plants.mjs frost-mint compare
 // make cuts the painted sheet and draws the pictures. Without it, check the exported files in place.
 // 160 px are a Block. The list says where each part lies, where it stands, and how the trees of every height are put together.
 import assert from 'node:assert/strict';
@@ -7,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { Picture, alone, chain, clamp, cut, ink, lab, lay, move, sized, smooth, unlab } from './painted.mjs';
 import { minDanger66, nearestDanger } from './painted-light.mjs';
 import { mix, real } from './drawn.mjs';
-import { writePng } from './sheet.mjs';
+import { readPng, writePng } from './sheet.mjs';
 import { write } from '../../sandbox/look/words.mjs';
 
 const PER = 160, GAP = 8, lamp = [1.21, .97, .73], none = [.096, .102, .102];
@@ -52,8 +53,30 @@ const lands = {
 };
 
 const [land, action = 'check'] = process.argv.slice(2);
-assert(Object.hasOwn(lands, land) && ['make', 'check', 'view'].includes(action), 'Choose a land and make, check or view');
-const spec = lands[land], dir = 'art/' + land + '-cuts/', out = dir + 'plants-cuts';
+// W5 shares the Whitewood light. Pin the herb by its stem, a root by its cut
+// and a buried pebble by its centre. All pins here are in the original painting.
+const mint = land === 'frost-mint';
+assert((mint || Object.hasOwn(lands, land)) && (['make', 'check', 'view'].includes(action) || (mint && action === 'compare')), 'Choose a land and make, check or view');
+const spec = mint ? {
+  ...lands.whitewood, file: 'whitewood-frost-mint', size: [1016, 916], k: 1,
+  parts: {
+    'mint-1': { box: [44,96,265,416], at: [720,8], k: .46, pin: 155, foot: 416 },
+    'mint-2': { box: [289,145,607,416], at: [840,8], k: .47, pin: 449, foot: 416 },
+    'mint-3': { box: [635,138,869,416], at: [720,176], k: .48, pin: 713, foot: 416 },
+    'boulder-1': { box: [31,468,319,638], at: [720,332], k: .78, pin: 175, foot: 625 },
+    'boulder-2': { box: [354,491,546,631], at: [852,176], k: .74, pin: 450, foot: 624 },
+    'pebble-1': { box: [589,562,682,630], at: [720,492], k: .88, pin: 635, foot: 596 },
+    'pebble-2': { box: [716,586,773,630], at: [832,492], k: .88, pin: 745, foot: 608 },
+    'pebble-3': { box: [808,597,852,630], at: [916,492], k: .88, pin: 830, foot: 614 },
+    'root-1': { box: [88,727,212,944], at: [720,586], k: .59, pin: 174, foot: 737 },
+    'root-2': { box: [340,724,510,964], at: [810,586], k: .59, pin: 441, foot: 735 },
+    'root-3': { box: [612,727,767,945], at: [720,752], k: .59, pin: 715, foot: 736 },
+    'birch-1': { box: [888,140,1095,924], at: [8,8], pin: 953, foot: 922 },
+    'birch-2': { box: [1094,36,1337,924], at: [240,8], pin: 1178, foot: 922 },
+    'birch-3': { box: [1310,250,1505,924], at: [504,8], pin: 1406, foot: 922 }
+  }
+} : lands[land];
+const dir = 'art/' + (mint ? 'whitewood' : land) + '-cuts/', out = dir + (mint ? 'frost-mint-cuts' : 'plants-cuts');
 
 // ---- Cutting
 
@@ -112,6 +135,8 @@ const RIB = 98; // How wide the cactus is where two pieces meet, in pixels of th
 function part(sheet, name, p) {
   const [l, t, r, b] = p.box, k = p.k ?? spec.k, whole = alone(sheet, p.box);
   let from = (p.from ?? t - 6) - t + 6, to = (p.to ?? b + 6) - t + 6, stands = (p.foot ?? t) - t + 6;
+  // At native size keep one-pixel twigs and the marks at the edge of the bark sharp.
+  if (name.startsWith('birch-')) return { q: whole, x: 0, y: stands };
   if (name.startsWith('palm-')) {
     // A lower piece begins a little above the lip that will lie over it.
     if (p.from) from = lipNear(whole, from) - LAP / k;
@@ -148,16 +173,35 @@ function part(sheet, name, p) {
   return { q, x: q.w / 2, y: (stands - top) * k };
 }
 
+// The bare twigs are thinner than the ordinary cutter's search for solid ink.
+// In the three birch boxes green measures coverage against magenta. Beyond
+// solid bark, a higher green value picks out the pale horizontal marks.
+function birches(raw, file) {
+  const { data } = readPng(file), bark = real('#7a9ab3'), mark = real('#b7cbd9');
+  for (const [name, p] of Object.entries(spec.parts)) {
+    if (!name.startsWith('birch-')) continue;
+    const [l,t,r,b] = p.box;
+    for (let y=t; y<b; y++) for (let x=l; x<r; x++) {
+      const i = at(raw,x,y), green = data[i+1], a = clamp((green-12)/124);
+      const bright = smooth(160,202,green);
+      for (let k=0; k<3; k++) raw.p[i+k] = a * (bark[k] + bright*(mark[k]-bark[k]));
+      raw.p[i+3] = a;
+    }
+  }
+}
+
 function make() {
   mkdirSync(path(dir), { recursive: true });
   // The fir's outline has the ink of the players already, and its deep shadows must stay blue.
   const raw = cut(path(spec.file + '.png')), painting = land === 'dunes' ? ink(raw) : raw, [W, H] = spec.size, sheet = new Picture(W, H), parts = {};
+  if (mint) birches(raw, path(spec.file + '.png'));
   for (const [name, p] of Object.entries(spec.parts)) {
     const { q, x, y } = part(painting, name, p), [X, Y] = p.at;
-    calm(q);
+    calm(q, name.startsWith('mint-'));
     lay(sheet, q, move(X, Y));
     let pivot = x;
-    if (!p.rim) {
+    if (p.pin != null) pivot = (p.pin - p.box[0] + 6) * (p.k ?? spec.k);
+    else if (!p.rim) {
       // It stands on the middle of its trunk: a skirt under its peak, the others where they are held.
       const row = name.startsWith('skirt') ? null : Math.min(q.h - 6, Math.max(5, Math.round(y) - (name.startsWith('palm-') || name === 'crown' ? 14 : name === 'trunk' ? 90 : 30)));
       if (row === null) { let sum = 0, many = 0; for (let v = 0; v < 26; v++) for (let u = 0; u < q.w; u++) { const a = q.p[at(q, u, v) + 3]; sum += a * u; many += a; } pivot = sum / many; }
@@ -182,7 +226,7 @@ function make() {
 }
 
 // Warm wood and the tan of a fresh cut come near the orange of a Snare under a lamp.
-function calm(q) {
+function calm(q, leaf) {
   for (let i = 0; i < q.p.length; i += 4) {
     const a = q.p[i + 3];
     if (!a) continue;
@@ -191,6 +235,17 @@ function calm(q) {
     q.p[i] -= pink;
     q.p[i + 2] -= pink;
     const c = lab(q.p[i] / a, q.p[i + 1] / a, q.p[i + 2] / a);
+    if (leaf) {
+      // Move the main teal plane to #4c8882 and the frost to #b6d5d6.
+      // Leave the ink and the dark underside of each tooth alone.
+      const frost = smooth(.63,.83,c[0]), teal = smooth(.38,.54,c[0]) * (1-frost);
+      c[0] += .032*teal;
+      c[1] -= .014*teal + .006*frost;
+      c[2] += .002*teal + .029*frost;
+      const rgb = unlab(c);
+      for (let k = 0; k < 3; k++) q.p[i+k] = clamp(rgb[k])*a;
+      continue;
+    }
     if (c[1] <= 0 || c[2] <= 0) continue;
     const most = .062, chroma = Math.hypot(c[1], c[2]);
     c[1] = Math.min(c[1], .018);
@@ -202,11 +257,14 @@ function calm(q) {
 
 // ---- Trees
 
-const about = 'Pixels count from the upper left of the sheet, right and bottom edges excluded. pivot: where the part stands or hangs. neck: where the next piece stands. trees: from back to front, [part, right, up, scale, mirrored], places in Blocks from the middle of the foot of the tree.';
+const about = 'Pixels count from the upper left of the sheet, right and bottom edges excluded. pivot: where the part stands or hangs. ' +
+  (mint ? 'Only mint is gathered. Birches belong to plane 3. Boulders, buried roots and pebbles are scenery.'
+    : 'neck: where the next piece stands. trees: from back to front, [part, right, up, scale, mirrored], places in Blocks from the middle of the foot of the tree.');
 const round = v => +v.toFixed(3);
 
 function trees(parts) {
   const all = {};
+  if (mint) return all;
   if (land === 'whitewood') {
     const size = name => { const [l, t, r, b] = parts[name].box; return [(r - l) / PER, (b - t) / PER]; };
     const skirts = [1, 2, 3, 4].map(i => 'skirt-' + i), high = (parts.trunk.pivot[1] - parts.trunk.neck[1]) / PER;
@@ -252,15 +310,55 @@ function trees(parts) {
 
 // ---- Checking
 
-function light(sky, d, l) {
-  const day = mix(none, sky.map(v => 1.25 * v), d * d), bulb = mix(none, lamp.map(v => 1.25 * v), l * l);
+function light(sky, d, l, full = 1.25, base = none) {
+  const day = mix(base, sky.map(v => full * v), d * d), bulb = mix(base, lamp.map(v => full * v), l * l);
   return mix(day, bulb, bulb[1] ** 4 / (bulb[1] ** 4 + day[1] ** 4));
+}
+
+function checkMint(sheet, parts, pic) {
+  for (const [name, {box:[l,t,r,b], pivot:[x,y]}] of Object.entries(parts)) {
+    const p = spec.parts[name], k = p.k ?? spec.k;
+    assert.deepEqual([l,t], p.at);
+    assert.equal(r-l, Math.ceil((p.box[2]-p.box[0]+12)*k));
+    assert.equal(b-t, Math.round((p.box[3]-p.box[1]+12)*k));
+    assert(Math.abs(x-l-(p.pin-p.box[0]+6)*k) < .06 && Math.abs(y-t-(p.foot-p.box[1]+6)*k) < .06, name + ' pin');
+    const herb = name.startsWith('mint-');
+    let solid = 0, edge = 0, rim = 0, stem = 0;
+    for (let v = t; v < b; v++) for (let u = l; u < r; u++) {
+      const i = at(sheet,u,v), a = sheet.p[i+3];
+      if (!a) continue;
+      assert(u > l && v > t && u < r-1 && v < b-1, name + ' clipped');
+      if (!herb) { solid++; continue; }
+      if (a < .5) continue;
+      solid++;
+      assert(u >= x-PER/2 && u+1 <= x+PER/2 && v >= y-PER && v+1 <= y, name + ' outside its Spot');
+      if (v+.5 > y-3 && Math.abs(u+.5-x) < 2) stem++;
+      const L = dark(sheet,i);
+      if (L >= .75) rim++;
+      if (L <= .30) edge++;
+    }
+    assert(solid > 100, name + ' empty');
+    if (herb) {
+      assert(stem && edge > solid*.05 && rim > solid*.035, name + ' needs stem, ink and frost');
+      console.log('  ' + name, 'ink and frost (%)', (100*edge/solid).toFixed(1), (100*rim/solid).toFixed(1));
+    }
+  }
+  // Also test the buried pieces in the cool ground and birches on the distant plane.
+  for (const [label, full, base] of [['ground',1.25,[.066,.116,.143]], ['plane 3',1,none]]) {
+    const lights = [];
+    for (const sky of [spec.day,spec.dim]) for (let d=0; d<=10; d++) for (let l=0; l<=5; l++)
+      lights.push(light(sky, d/10, l/5, full, base));
+    const n = nearestDanger(pic, lights);
+    console.log('  ' + label, n.best.toFixed(2), n.of);
+    assert(n.best >= 8, label + ' too near ' + n.of);
+  }
 }
 
 function check() {
   const sheet = Picture.open(path(out + '.png')), list = JSON.parse(readFileSync(path(out + '.json')));
   assert.deepEqual([sheet.w, sheet.h], spec.size);
   assert(sheet.w % 4 === 0 && sheet.h % 4 === 0);
+  assert.equal(list.per, PER);
   assert.deepEqual(Object.keys(list.parts).filter(n => n !== 'shaft'), Object.keys(spec.parts));
   assert.deepEqual(list.trees, trees(list.parts), 'Append make');
   const boxes = Object.entries(list.parts).filter(([n]) => n !== 'shaft').map(([name, { box }]) => [name, box]), rest = sheet.p.slice();
@@ -281,6 +379,10 @@ function check() {
     if (a > .1 && Math.min(sheet.p[i], sheet.p[i + 2]) - sheet.p[i + 1] > .02 * a) pink++;
   }
   console.log('  pixels with pink left in them:', pink);
+  if (mint) {
+    assert.equal(near[0].brightEdge, 0, 'Pale fringe on the Whitewood cut');
+    checkMint(sheet, list.parts, pic);
+  }
   if (land === 'dunes') {
     // The prick box is 0.6 wide and 2.5 high: the drawing must be wider, or it pricks from outside.
     for (const name of ['cactus-foot', 'cactus-middle', 'cactus-top', 'cactus-one']) {
@@ -327,5 +429,13 @@ function view() {
 }
 
 if (action === 'make') make();
-if (action !== 'check') view();
 check();
+if (action === 'compare') {
+  const { compare } = await import('./side-plants-view.mjs');
+  compare(lands, light);
+} else if (action !== 'check') {
+  if (mint) {
+    const { viewMint } = await import('./frost-mint-view.mjs');
+    viewMint(spec, dir, out, light);
+  } else view();
+}

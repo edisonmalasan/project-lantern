@@ -47,7 +47,7 @@ All swatches below were measured against `tokens.json` dangers both unlit (`raw`
 | W2 | `FrozenSoil` (`z`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; darker cool pass also serves `WallKind.FrozenSoil` |
 | W3 | `Ice` (`I`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Angular planes around L 53–71, thin blue stress cracks and glints below L 72. Code draws the straight top and `#d4ebf4` gleam to mark the slippery edge. |
 | W4 | `Fir` (`ObjectKind.Fir`) | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 1024` | 160 | Separate trunk segments, stump, and 5 stacked pointed snow-laden bough tiers so code builds 6–12 Block firs and drops 1–2 cones when felled at the foot |
-| W5 | `FrostMint` (`ObjectKind.FrostMint`) & surface props | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 160 | 3 serrated frost-mint clumps (1 × 1), small snow boulders, buried pebbles/roots and 3 bare background birch silhouettes (plane 3 art only, no collision/chopping) |
+| W5 | [Frost mint](#frost-mint-and-the-whitewood-scenery) (`ObjectKind.FrostMint`) & surface props | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `1016 × 916` | 160 | 3 serrated frost-mint clumps (1 × 1), 2 snow boulders, 3 pebbles, 3 roots and 3 bare birches on plane 3 |
 | W6 | Far frozen waterfall & winter ridges | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 80 | Plane 1 mountains, plane 2 cliff-framed frozen waterfall curtain, plane 3 far fir band |
 | W7 | **`FrostGulp`** (Mob, day) | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 512` | 160 | Multi-part cut sheet using the `gulp-crumb` / `hill-ram` motion pipeline (parts listed with prompt below) |
 
@@ -123,6 +123,10 @@ All prompts below follow [style.md](style.md#what-stays-our-own): **no outside g
 
 - **W3 · `Ice` (`I`):**
   > Paint one seamless, tileable 1254 x 1254 square texture of the fractured interior of HARD SOLID BLUE GLACIER ICE, seen straight on in cross section for a side-view hand-painted 2D game. Fill the entire image with a single massive sheet of ice. Use crisp, graphic, straight-edged flat planes like fractured blue glass. Show irregular interlocking angular facets about 80 to 160 pixels across, some long and some squat, with abrupt steps in value along clean sharp edges. Give them varied orientations, including steep nearly vertical faces. Some internal planes overlap in translucent jagged slivers. Calm, flat, matte interiors, very little grain. Blue midtone #578cad, distinct shaded facets #356383, lighter facets #8ab9d0, OKLab L 48 to 76. Even the brightest glints are muted blue below L 80. Across these planes add a few thin, very distinct dull dark-blue #2c516b stress cracks, each a sharply kinked tapering hairline 2 to 4 pixels wide and 90 to 200 pixels long, a few with a tiny fork. Scatter them sparsely at different angles. Keep most facets unmarked. Keep the scale and average brightness even everywhere including the corners and centre. Match left and right edges and match top and bottom edges exactly for seamless tiling. No darkening at the edges, no focal point, no radial clusters, starbursts, diamonds, regular triangles, grid or outlines around every facet. No waves, ripples, water surface, mist, blur, soft streaks, bright slashes, white, sparkles, snow, scenery, figures, red, pink, orange, violet, border or text.
+
+### W5. Frost mint and surface props
+
+[The painting prompt](whitewood-words.txt#L36) puts three clumps at the top left, the rocks and roots below them and three bare birches on the right. [First painting](whitewood-frost-mint.png), 1536 × 1024, from text alone.
 
 ### D1–D4. Singing Dunes ground fillings (`1254 × 1254` seamless squares, no magenta)
 
@@ -238,7 +242,42 @@ W4 and D5 are cut from [the fir](whitewood-fir.png) and [the Dunes' plants](dune
 | Fir | 11.65 | 18.62 | 10.46 | 10.11 | 9.98 |
 | Dunes | 12.91 | 17.46 | 10.24 | 9.76 | 9.82 |
 
-Run `node docs/design-system/tools/side-plants.mjs whitewood` or `dunes` to check them, with `make` to cut them again, or `view` for the picture alone. Frost mint (W5) is not painted yet. Not yet compared: a Lantern Spirit beside them, and the Gulps, which are not painted.
+Run `node docs/design-system/tools/side-plants.mjs whitewood` or `dunes` to check them, with `make` to cut them again, or `view` for the picture alone. The Gulp comparisons wait for their paintings.
+
+#### Frost mint and the Whitewood scenery
+
+[![Three frost mint clumps beside Wick, Reed and Glim in the Bright, in the Dim by a lamp and in one-third greyscale. The cuts and bag icon are below.](pictures/whitewood-frost-mint.png)](pictures/whitewood-frost-mint.png)
+
+W5 uses [one transparent sheet](art/whitewood-cuts/frost-mint-cuts.png) and [14 boxes and pivots](art/whitewood-cuts/frost-mint-cuts.json), at 160 px per Block. The picture above shows each clump at 77 px per Block on snow or frozen soil. Look for three pointed leaves with a pale frost edge inside the ink, as on the bag icon.
+
+- **Only the mint can be picked.** Draw one of `mint-1`, `mint-2` and `mint-3` for a single `ObjectKind.FrostMint`. Put its stem pivot at the bottom centre of its Spot. The leaning clump has its pivot left of centre. All three fit inside that Spot. Choose by World position so both PCs show the same plant when it grows back.
+- **On a pick**, [Gather](../../game/Assets/Lantern/Rules/Gather.cs) gives one frost mint for one press. Hide the entire clump when the object goes. Show it again when [Regrowth](../../game/Assets/Lantern/Rules/Regrowth.cs) puts one there.
+- **Scenery only.** Set a boulder's foot just inside the snow. Pin roots by their upper ends and pebbles by their centres inside frozen soil. Clip them to the ground as it is dug. Put the three birches on plane 3 with the sky haze. They have no collision, chop or drop.
+
+| Sheet | Full | ⅓ | Lamp | 66 | 132 |
+|---|---:|---:|---:|---:|---:|
+| W5, all 14 cuts | 11.56 | 18.71 | 13.76 | 10.93 | 10.81 |
+
+The closest danger was Toll. Two extra 132-light sweeps over the whole sheet gave 10.81 with the cool ground light and 12.49 at plane 3 brightness. The cutter uses the green channel against magenta to keep the narrow birch twigs. No pink or pale fringe remained.
+
+Run `node docs/design-system/tools/side-plants.mjs frost-mint` to check the exported files. Append `make` to cut and draw again or `view` to rebuild [the picture](tools/frost-mint-view.mjs) alone.
+
+#### Art Director verdict on W4, W5 and D5, 28 December
+
+[![The same plants and players in Bright, Dim with a lamp and one-third grey, at 77 px per Block](pictures/side-plants.png)](pictures/side-plants.png)
+
+| Sheet | Verdict | At game size |
+|---|---|---|
+| W5 · Frost mint and scenery | **PASS** | I can find all three clumps at a glance. Even the leaning one below Reed's hook has three separate leaves on a stem. The frost follows the teeth inside the ink. Only the hook has a bright centre and a ring. The leaves stay distinct in grey, with no glow or warning shape. The boulders are blunt, the birches fade into the sky and the buried roots stay below the walking edge. |
+| W4 · Fir | **PASS** | The pointed crown and snow shelves identify the tree in grey. The shadow below each shelf keeps the snow separate from the ground. Wick's face and flame still lead. |
+| D5 · Palm, saltwort and dry bush | **PASS** | The warm brown trunk stands clear of the sand without pulling attention from Glim. The low fan of thick saltwort leaves reads apart from the bare twigs of the dry bush in all three rows. Keep the bush behind play. |
+| D5 · Cactus | **MEND the cuts** | The three-Block plant reads as prickly. Dark pairs of needles break the outline without a warning colour. On both shorter plants the flower narrows the outline well inside the area that hurts. |
+
+**Cactus fix.** [Cactus.Overlaps](../../game/Assets/Lantern/Rules/Cactus.cs) reaches 2.5 Blocks up a mature plant and the full height of either shorter plant. At 77 px per Block the central 0.6 Block covers 46 pixel centres. At 21 px below the top of the one- and two-Block plants, only 23 of those 46 are solid. A player coming down beside the flower can be hit in clear air. The middle of each plant covers all 46. The bottom row tapers to 39 on all three.
+
+Keep the mature top and blossom. For the two regrowth heights, cut a blunt ribbed end from the existing middle, with a pair of dark side needles near the top. Carry the full width down into the sand on all three. Leave the rules alone. Check every row of the prick box at the packed pivot, including the foot, before accepting the cuts.
+
+Run `node docs/design-system/tools/side-plants.mjs frost-mint compare` for [the comparison](tools/side-plants-view.mjs) and the coverage count at alpha ≥ 0.5. All three packed sheets reproduced the light checks above with zero pink pixels detected. The nearest danger in the finished comparison was Toll at 9.64. These are stills. Moving light, jumping past regrowth and the two Gulps remain untested.
 
 ### Reading the measurements
 
