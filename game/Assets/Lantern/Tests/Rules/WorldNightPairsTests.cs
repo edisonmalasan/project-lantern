@@ -773,6 +773,8 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(0, one.CrossAt);
             }
             Assert.AreEqual(17, At(held.Id), 0.01f, "it goes with the hand");
+            Play(0.3, Away);
+            Assert.AreEqual(stood[slides.Id], Now(slides.Id).X, "its whole second begins after the slide");
             Play(0.6, Away);
             Assert.IsTrue(host.Night.Twins.Where(one => stood.ContainsKey(one.Id)).All(one => one.X != stood[one.Id]), "they walk on");
 
