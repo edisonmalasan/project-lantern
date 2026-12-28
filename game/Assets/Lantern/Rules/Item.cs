@@ -388,7 +388,8 @@ namespace Lantern.Rules
             ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.BouncingBoots
                 or ItemKind.HardHead or ItemKind.TurnipGrin or ItemKind.DirtyFingernails or ItemKind.SoftLanding
                 or ItemKind.RoundEyes or ItemKind.OneMoreCoat or ItemKind.HoldYourBreath or ItemKind.ThumbSkates
-                or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.WoodenHead => WearKind.Accessory,
+                or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.WoodenHead
+                or ItemKind.Latchkey => WearKind.Accessory,
             _ => WearPlace.Of(Tool).Kind
         };
 

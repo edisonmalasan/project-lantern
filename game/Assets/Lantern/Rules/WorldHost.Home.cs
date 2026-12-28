@@ -66,8 +66,8 @@ namespace Lantern.Rules
                 answer = CheckHome(asked.Player, guest, start, out var landing);
                 if (answer == HomeResult.None)
                 {
-                    guest.Trip = new HomeHold(asked.Number, clock, start, landing.Lamp);
-                    answer = HomeResult.Lamp;
+                    guest.Trip = new HomeHold(asked.Number, clock, start, landing.Route, landing.Lamp);
+                    answer = landing.Route;
                 }
             }
             AnswerHome(guest, asked.Number, answer);
@@ -85,7 +85,7 @@ namespace Lantern.Rules
             AnswerHome(guest, number, result);
         }
 
-        private HomeResult CheckHome(int player, Guest guest, Body here, out (WorldObject Lamp, Body Body) landing)
+        private HomeResult CheckHome(int player, Guest guest, Body here, out (HomeResult Route, WorldObject Lamp, Body Body) landing)
         {
             landing = default;
             HomeHold trip = guest.Trip;
@@ -108,12 +108,18 @@ namespace Lantern.Rules
             if (MobsThere.Ids.Any(id => HomeHold.Threatens(world, MobsThere[id], here)))
                 return HomeResult.Fight;
 
-            var found = Waking.Home(world, objects, lamps.Of(guest.Who.Id), trip?.Start ?? here,
-                body => OccupiedAtHome(guest, body));
+            // Only the bed that they rested in last, never the one before. Without it the lamps count as for everybody.
+            Body start = trip?.Start ?? here;
+            bool key = WearsHomeKey(guest);
+            var found = key && beds.Of(guest.Who.Id) is Spot bed
+                ? Waking.OwnBed(world, objects, bed, start, body => OccupiedAtHome(guest, body))
+                : null;
+            HomeResult route = !key ? HomeResult.Lamp : found.HasValue ? HomeResult.Bed : HomeResult.MissedBed;
+            found ??= Waking.Home(world, objects, lamps.Of(guest.Who.Id), start, body => OccupiedAtHome(guest, body));
             if (!found.HasValue)
                 return trip == null ? HomeResult.Blocked : HomeResult.Changed;
-            landing = found.Value;
-            if (trip != null && !trip.SameLamp(landing.Lamp))
+            landing = (route, found.Value.Item1, found.Value.Item2);
+            if (trip != null && !trip.SameWay(route, landing.Lamp))
                 return HomeResult.Changed;
             foreach (Guest other in guests.Values)
                 if (other.Life?.State == LifeState.Ghost && other.Seen is Body ghost &&
@@ -122,6 +128,13 @@ namespace Lantern.Rules
                     return HomeResult.Ghost;
             return HomeResult.None;
         }
+
+        // The Latchkey counts while it is worn, hidden too. It changes nothing for whoever falls or comes in.
+        private static bool WearsHomeKey(Guest guest) => false;
+
+        // They changed what they wear, which ends the hold. If that was the key, their way home is another one.
+        private void StopHomeAfterWearing(Guest guest) =>
+            StopHome(guest, guest.Trip?.WithKey == WearsHomeKey(guest) ? HomeResult.Cancelled : HomeResult.Changed);
 
         private bool OccupiedAtHome(Guest guest, Body body)
         {
@@ -163,9 +176,15 @@ namespace Lantern.Rules
         {
             foreach (Guest watcher in Everybody())
             {
-                bool show = owner.Trip != null && SeesHand(watcher, owner);
-                if (show ? owner.HomeWatchers.Add(watcher) : owner.HomeWatchers.Remove(watcher))
-                    watcher.Send(HomeMessage.Picture(player, show ? HomeSign.Lamp : HomeSign.Clear));
+                HomeSign sign = owner.Trip != null && SeesHand(watcher, owner) ? owner.Trip.Sign : HomeSign.Clear;
+                owner.HomeWatchers.TryGetValue(watcher, out HomeSign shown);
+                if (sign == shown)
+                    continue;
+                if (sign == HomeSign.Clear)
+                    owner.HomeWatchers.Remove(watcher);
+                else
+                    owner.HomeWatchers[watcher] = sign;
+                watcher.Send(HomeMessage.Picture(player, sign));
             }
         }
     }

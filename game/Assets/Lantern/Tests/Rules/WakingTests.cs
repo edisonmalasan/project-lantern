@@ -92,6 +92,25 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(first, Waking.Home(world, objects, new[] { highBed }, away, _ => false).Value.Lamp.Spot);
         }
 
+        [Test]
+        public void GoingHomeToTheirOwnBedNeedsThatBedAndAFreeEndOfIt()
+        {
+            Spot bed = Put(ObjectKind.Bed, 20);
+            Body away = Places.Standing(30, 1);
+            Body? Home(Spot at, Body me, Func<Body, bool> occupied = null) =>
+                Waking.OwnBed(world, objects, at, me, occupied ?? (_ => false))?.Body;
+            Assert.AreEqual(Places.Standing(22, 1), Home(bed, away));
+            Assert.AreEqual(Places.Standing(19, 1), Home(bed, Places.Standing(22, 1)), "not where they are");
+            Assert.AreEqual(Places.Standing(19, 1), Home(bed, away, body => body.X == 22.5f));
+            Assert.IsNull(Home(bed, away, _ => true));
+            Assert.IsNull(Home(new Spot(21, 1), away), "it begins elsewhere");
+            Assert.IsNull(Home(Put(ObjectKind.Lamp, 10), away));
+            Assert.IsNull(Home(Put(ObjectKind.OldBed, 12), away), "for springs");
+            Assert.IsNull(Home(Put(ObjectKind.Bed, 25, 3), away), "nothing holds them at its ends");
+            Build((22, 1), (19, 1));
+            Assert.IsNull(Home(bed, away));
+        }
+
         private Body Wake(params Spot[] lamps) => Waking.Place(world, objects, lamps, Places.Wide, Places.High);
 
         private void WakesAt(int x, int y, params Spot[] lamps) => Assert.AreEqual(Places.Standing(x, y), Wake(lamps));

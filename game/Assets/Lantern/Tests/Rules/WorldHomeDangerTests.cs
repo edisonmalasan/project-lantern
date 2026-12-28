@@ -260,6 +260,7 @@ namespace Lantern.Tests.Rules
             yield return Asks("Sit", 63, 0d, Somewhere, No);
             yield return Asks("BuyStall", 202, (ushort)ItemKind.Brick);
             yield return Asks("CastConker", 203, ABlow);
+            yield return Asks("HideWear", 204, (byte)WearKind.Accessory, No, true);
         }
 
         private static IEnumerable<TestCaseData> WhatThePcSaysByItself()

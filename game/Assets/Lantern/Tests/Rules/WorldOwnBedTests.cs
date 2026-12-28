@@ -221,7 +221,7 @@ namespace Lantern.Tests.Rules
             otherNumber[4]++;
             a.Guest.Hear(otherStay);
             a.Guest.Hear(otherNumber);
-            a.Guest.Hear(Says(17));
+            a.Guest.Hear(Says(19));
             Assert.IsEmpty(heard);
             a.Guest.Hear(Says(16));
             a.Guest.Hear(Says(15));

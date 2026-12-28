@@ -76,7 +76,7 @@ namespace Lantern.Rules
             public int LastRequest;
             public double HandChanges = SavedUp * PressesASecond;
             public HomeHold Trip;
-            public readonly HashSet<Guest> HomeWatchers = new HashSet<Guest>();
+            public readonly Dictionary<Guest, HomeSign> HomeWatchers = new Dictionary<Guest, HomeSign>();
             public HandMotion Swing;
             public readonly Dictionary<Guest, HandMotion> WatchingHand = new Dictionary<Guest, HandMotion>();
             // The Version of their bag that they were told of.
@@ -714,13 +714,16 @@ namespace Lantern.Rules
             var asked = new Asked(player, guest, number, seen, x, y, isTooFast);
             // To a Block belongs what is truly there, a new thread ends the old one, and weapons have answers of their own:
             // those say no themselves.
-            if (guest.Trip != null && InterruptsHome(kind))
+            bool wears = kind is MessageKind.Wear or MessageKind.TakeOff;
+            if (guest.Trip != null && !wears && InterruptsHome(kind))
                 StopHome(guest, HomeResult.Cancelled);
             if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Home && kind != MessageKind.Paint
                 && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)
                 Finish(asked, Refusal.TooFast);
             else
                 does(asked);
+            if (wears)
+                StopHomeAfterWearing(guest);
             TellWorn();
             TellLoose();
         }
