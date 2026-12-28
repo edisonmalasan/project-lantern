@@ -6,9 +6,8 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 1. **At most six roles active at once** (Producer and GitHub waits counted); nobody new starts below **1 GB free memory** (`head -2 /proc/meminfo`).
    **Finished work is reported to the Producer only.** The Producer starts reviewers and tells the Assistant Producer. A message to a resting role starts it, so never message resting roles directly.
-2. **Unity half assembled (decision 77):** all rules-only Unity-half pieces (`U1`–`U8`, `U4b`, `U10`, `S5`), `feel-world-3` (`2170700c`), and `slope-grass` (`7d390a80`) are merged on `next-playtest` (`9103a643`). `feat/unity-world` (`3aed95f6`, `Messages 55`) holds the uncompiled shell + 36 shell mistakes; keep it off `next-playtest` until Unity compiles it.
+2. **The Unity half is assembled but uncompiled:** `feat/unity-world` (`d1bc101b`, `Messages 66`). Keep it off `next-playtest` until Unity compiles it ([decision 77](../decisions.md)).
 3. **No Unity, no `dotnet` on this PC** (tests on GitHub with `-f only`); **never `git fetch --depth`**; **no subagents**; docs/pictures carry `[skip ci]`.
-4. **Merged since 14:18 (`9103a643`):** `#94` Crumb's live stall (`5adb0730`, closed), `#81` cactus pricks (`42ccffca`, `HurtOf 7`, closed), `#91` Conker (`9103a643`, `Messages 59`), `3H.1` accessory-places spec (`546f9c0f`), `2I` review (`e0d9c812`, `#100` opened), `screens-two-night` (`6ba2daea`), `art-bag2-and-npcs` (`2516d6b5`), Night pacing & five cures (`ec3ac943`, `fb427527`), Hammer shape words (`6161da50`) & Peg words (`22977346`).
 
 ## All roles — one line each (2026-12-29, 06:15, Asia/Manila)
 
@@ -36,5 +35,10 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
+| **Art Director** | Second look at the three mends the Artist has pushed: one continuous grin, the apple tree's shadows and light, and what the weapons in use hid of the masks and the fist | `art/night-mends` (`a6c5b3c9`), against the verdicts at the end of [worn-costumes.md](../design-system/worn-costumes.md), [world-things.md](../design-system/world-things.md) and [weapons-in-use.md](../design-system/weapons-in-use.md) |
+| **UI/UX Designer** | Draw on paper the two worn finds that only their wearer sees, and that no screen sheet has: the names on the card of the *Shopping List*, and the outline that *Round Eyes* gives to Mobs in the dark | [Ticket 3H.2](https://github.com/edisonmalasan/project-lantern/blob/docs/ticket-worn-finds/docs/sandbox/ticket-worn-finds.md), its rulings; [the words](../sandbox/words-step-2.md#things-to-wear-and-to-use); outline not in a danger's, a player's or a thread's colour |
+| **Game Designer** | Write the build ticket for `3I.1`, the Brewing Shelf: one batch, saved with the World, finished for 1 Light. No code or ticket exists, and it needs no other step 3 slice | [Row 3I and section 4](../sandbox/step-3.md#4-the-order-for-two-to-four-programmers), [numbers](../sandbox/step-3-numbers.md#3i--shelf), [the Shelf on the screen](../sandbox/screens-three.md#brewing-on-the-shelf) |
+| **Game Director** | Read *The first two hours* against what has been built since: it says nothing of the Lost Postman, going home, the bed of one's own or the worn finds. Our first playtest is measured against that page. A review with cures; the Game Designer mends | [first-two-hours.md](../sandbox/first-two-hours.md) (of 2026-12-25), [ticket-postman.md](../sandbox/ticket-postman.md), [ticket-going-home.md](../sandbox/ticket-going-home.md) |
+| **Level Designer** (from 2027-01-03) | Look at the Sunk City's third row of chambers at 386, and where Peg's cellar fits under it: only slots 14 and 15 do. Best before `3a.2` slice 7 is built | [Ticket 3a.2](https://github.com/edisonmalasan/project-lantern/blob/docs/ticket-small-ground/docs/sandbox/ticket-small-ground.md), sections 8 and 9 |
 
-*Next code pickup for a free programmer:* `#96` slices 5 and 6.
+*Next code pickup for a free programmer:* `3a.1` slice 3, the plan of the Small World is saved, once slices 1 and 2 are merged.
