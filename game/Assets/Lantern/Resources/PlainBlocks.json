@@ -1,0 +1,467 @@
+{
+  "schema": "plain-blocks-v1",
+  "note": "Plain coloured Blocks, back walls and geometric object shapes for the first Unity World (docs/sandbox/unity-side.md, docs/sandbox/first-playtest-world.md). Names match BlockKind, BlockShape, WallKind and ObjectKind in game/Assets/Lantern/Rules/. Object coordinates are in Blocks from bottom-left (0, 0), y up. Primitives use rect, tri and line only.",
+  "ink": "#0b111b",
+  "lines": { "ink": 0.034, "top": 0.06, "bottom": 0.055, "crack": 0.025, "outline": 0.03, "outlineTriangle": 1.35 },
+  "crack": { "color": "#121820", "alpha": 0.55 },
+  "broken": [[0.06, 0.34], [0.44, 0.68], [0.78, 0.94]],
+  "standIn": { "block": "Stone", "wall": "Stone" },
+  "sky": {
+    "dayTop": "#5e9ec7",
+    "dayMid": "#8cb7c6",
+    "dayHorizon": "#c5c9b0",
+    "caveAir": "#0e141c"
+  },
+  "blocks": {
+    "None": {
+      "letter": ".",
+      "key": ".",
+      "ground": "Air",
+      "hardness": null,
+      "fill": null,
+      "top": null,
+      "topStyle": "none",
+      "bottom": null,
+      "edgeLine": false
+    },
+    "Frame": {
+      "letter": "E",
+      "key": "E",
+      "ground": "Shell",
+      "hardness": null,
+      "fill": "#151a22",
+      "top": "#262f3b",
+      "topStyle": "frame",
+      "bottom": "#0e1218",
+      "edgeLine": true
+    },
+    "Stone": {
+      "letter": "#",
+      "key": "#",
+      "ground": "Firm",
+      "hardness": 1,
+      "fill": "#3f515c",
+      "top": "#647b87",
+      "topStyle": "solid",
+      "bottom": "#2c3a44",
+      "edgeLine": true
+    },
+    "MeadowSoil": {
+      "letter": "d",
+      "key": "d",
+      "ground": "Firm",
+      "hardness": 1,
+      "fill": "#5c4635",
+      "top": "#8da852",
+      "topStyle": "grass",
+      "surfaceBand": { "color": "#5f823a", "height": 0.22 },
+      "bottom": "#3f2f23",
+      "edgeLine": true
+    },
+    "Rubble": {
+      "letter": "r",
+      "key": "r",
+      "ground": "Loose",
+      "hardness": 1,
+      "fill": "#7b7468",
+      "top": "#a49b8d",
+      "topStyle": "broken",
+      "bottom": "#5c564c",
+      "edgeLine": true,
+      "marks": [
+        { "kind": "rect", "x": 0.14, "y": 0.56, "w": 0.28, "h": 0.18, "color": "#645e53" },
+        { "kind": "rect", "x": 0.56, "y": 0.22, "w": 0.30, "h": 0.20, "color": "#91897b" },
+        { "kind": "rect", "x": 0.18, "y": 0.16, "w": 0.22, "h": 0.16, "color": "#8e8679" }
+      ]
+    },
+    "Silt": {
+      "letter": "s",
+      "key": "s",
+      "ground": "Loose",
+      "hardness": 1,
+      "fill": "#8e7a5b",
+      "top": "#b39e7c",
+      "topStyle": "broken",
+      "bottom": "#6e5d44",
+      "edgeLine": true,
+      "marks": [
+        { "kind": "line", "x1": 0.12, "y1": 0.62, "x2": 0.58, "y2": 0.62, "w": 0.06, "color": "#a89472" },
+        { "kind": "line", "x1": 0.38, "y1": 0.30, "x2": 0.86, "y2": 0.30, "w": 0.06, "color": "#756348" }
+      ]
+    },
+    "Timber": {
+      "letter": "t",
+      "ground": "Firm",
+      "hardness": 1,
+      "fill": "#76573e",
+      "top": "#9c7858",
+      "topStyle": "solid",
+      "bottom": "#563e2b",
+      "edgeLine": true,
+      "marks": [
+        { "kind": "line", "x1": 0.04, "y1": 0.50, "x2": 0.96, "y2": 0.50, "w": 0.04, "color": "#563e2b" }
+      ]
+    },
+    "HouseTimber": {
+      "letter": "w",
+      "key": "w",
+      "ground": "Firm",
+      "hardness": 1,
+      "fill": "#6b4d38",
+      "top": "#8f6b50",
+      "topStyle": "solid",
+      "bottom": "#4d3626",
+      "edgeLine": true,
+      "marks": [
+        { "kind": "line", "x1": 0.04, "y1": 0.50, "x2": 0.96, "y2": 0.50, "w": 0.04, "color": "#4d3626" },
+        { "kind": "line", "x1": 0.50, "y1": 0.04, "x2": 0.50, "y2": 0.50, "w": 0.04, "color": "#4d3626" }
+      ]
+    },
+    "Brick": {
+      "letter": "b",
+      "ground": "Firm",
+      "hardness": 1,
+      "fill": "#6b4540",
+      "top": "#8e625b",
+      "topStyle": "solid",
+      "bottom": "#4c2f2c",
+      "edgeLine": true,
+      "marks": [
+        { "kind": "line", "x1": 0.04, "y1": 0.50, "x2": 0.96, "y2": 0.50, "w": 0.04, "color": "#4c2f2c" },
+        { "kind": "line", "x1": 0.34, "y1": 0.50, "x2": 0.34, "y2": 0.96, "w": 0.04, "color": "#4c2f2c" },
+        { "kind": "line", "x1": 0.72, "y1": 0.04, "x2": 0.72, "y2": 0.50, "w": 0.04, "color": "#4c2f2c" }
+      ]
+    },
+    "Glass": {
+      "letter": "G",
+      "ground": "Firm",
+      "hardness": 1,
+      "fill": "#8eb2bc",
+      "top": "#c2dce2",
+      "topStyle": "solid",
+      "bottom": "#668994",
+      "edgeLine": true,
+      "marks": [
+        { "kind": "line", "x1": 0.22, "y1": 0.28, "x2": 0.50, "y2": 0.76, "w": 0.05, "color": "#c2dce2" }
+      ]
+    },
+    "HardStone": {
+      "letter": "h",
+      "key": "h",
+      "ground": "Firm",
+      "hardness": 3,
+      "fill": "#28313c",
+      "top": "#414f5e",
+      "topStyle": "solid",
+      "bottom": "#192028",
+      "edgeLine": true,
+      "marks": [
+        { "kind": "tri", "points": [[0.14, 0.24], [0.42, 0.24], [0.28, 0.50]], "color": "#1e262f" },
+        { "kind": "tri", "points": [[0.58, 0.56], [0.86, 0.56], [0.72, 0.80]], "color": "#34404e" }
+      ]
+    },
+    "BrassOre": {
+      "letter": "v",
+      "key": "v",
+      "ground": "Firm",
+      "hardness": 1,
+      "fill": "#46545d",
+      "top": "#647b87",
+      "topStyle": "solid",
+      "bottom": "#2c3a44",
+      "edgeLine": true,
+      "marks": [
+        { "kind": "rect", "x": 0.16, "y": 0.52, "w": 0.26, "h": 0.24, "color": "#b89448" },
+        { "kind": "tri", "points": [[0.52, 0.24], [0.84, 0.26], [0.68, 0.56]], "color": "#c2a35b" },
+        { "kind": "rect", "x": 0.26, "y": 0.16, "w": 0.18, "h": 0.16, "color": "#9c804a" }
+      ]
+    },
+    "ColdIronOre": {
+      "letter": "i",
+      "key": "i",
+      "ground": "Firm",
+      "hardness": 3,
+      "fill": "#28313c",
+      "top": "#414f5e",
+      "topStyle": "solid",
+      "bottom": "#192028",
+      "edgeLine": true,
+      "marks": [
+        { "kind": "tri", "points": [[0.16, 0.48], [0.44, 0.52], [0.30, 0.82]], "color": "#7aa3b8" },
+        { "kind": "rect", "x": 0.54, "y": 0.22, "w": 0.28, "h": 0.24, "color": "#9bb0b8" },
+        { "kind": "tri", "points": [[0.18, 0.14], [0.40, 0.16], [0.28, 0.34]], "color": "#647b87" }
+      ]
+    }
+  },
+  "shapes": {
+    "Platform": {
+      "key": "-",
+      "ground": "Platform",
+      "height": 0.28,
+      "fill": "#9b7b56",
+      "top": "#c7a97e",
+      "topStyle": "solid",
+      "bottom": "#5e4430",
+      "edgeLine": true,
+      "shapes": [
+        { "kind": "rect", "x": 0.0, "y": 0.72, "w": 1.0, "h": 0.28, "color": "#9b7b56" },
+        { "kind": "rect", "x": 0.0, "y": 0.90, "w": 1.0, "h": 0.10, "color": "#c7a97e" },
+        { "kind": "rect", "x": 0.0, "y": 0.72, "w": 1.0, "h": 0.06, "color": "#5e4430" }
+      ],
+      "leftBracket": { "kind": "tri", "points": [[0.04, 0.72], [0.24, 0.72], [0.04, 0.54]], "color": "#5e4430" },
+      "rightBracket": { "kind": "tri", "points": [[0.96, 0.72], [0.76, 0.72], [0.96, 0.54]], "color": "#5e4430" }
+    }
+  },
+  "walls": {
+    "None": {
+      "isBuilt": false,
+      "letsDaylightThrough": true,
+      "fill": null,
+      "top": null,
+      "bottom": null,
+      "edgeLine": false
+    },
+    "Stone": {
+      "isBuilt": false,
+      "letsDaylightThrough": false,
+      "fill": "#1d252c",
+      "top": null,
+      "bottom": "#151a22",
+      "edgeLine": false
+    },
+    "BuiltStone": {
+      "isBuilt": true,
+      "letsDaylightThrough": false,
+      "fill": "#253039",
+      "top": null,
+      "bottom": "#1d252c",
+      "edgeLine": false,
+      "seam": "#1a2229",
+      "seams": [[0, 0.975, 1, 0.025]]
+    },
+    "BuiltTimber": {
+      "isBuilt": true,
+      "letsDaylightThrough": false,
+      "fill": "#35271e",
+      "top": null,
+      "bottom": "#29201a",
+      "edgeLine": false,
+      "seam": "#261c16",
+      "seams": [[0, 0.4875, 1, 0.025], [0, 0, 0.025, 1]]
+    },
+    "BuiltBrick": {
+      "isBuilt": true,
+      "letsDaylightThrough": false,
+      "fill": "#352321",
+      "top": null,
+      "bottom": "#281a19",
+      "edgeLine": false,
+      "seam": "#261817",
+      "seams": [[0, 0.975, 1, 0.025]]
+    },
+    "BuiltGlass": {
+      "isBuilt": true,
+      "letsDaylightThrough": true,
+      "fill": "#425962",
+      "top": null,
+      "bottom": "#32454d",
+      "edgeLine": false,
+      "seam": "#2c3c44",
+      "seams": [[0, 0.975, 1, 0.025]]
+    }
+  },
+  "objects": {
+    "Start": {
+      "key": "S",
+      "width": 1,
+      "height": 2,
+      "visibleInPlay": false,
+      "edgeLine": false,
+      "selfLit": false,
+      "shapes": [
+        { "kind": "line", "x1": 0.50, "y1": 0.12, "x2": 0.50, "y2": 1.65, "w": 0.08, "color": "#8fa4ab" },
+        { "kind": "tri", "points": [[0.24, 1.35], [0.76, 1.35], [0.50, 1.85]], "color": "#8fa4ab" }
+      ]
+    },
+    "Lamp": {
+      "key": "L",
+      "width": 1,
+      "height": 1,
+      "visibleInPlay": true,
+      "edgeLine": true,
+      "selfLit": true,
+      "shapes": [
+        { "kind": "rect", "x": 0.14, "y": 0.00, "w": 0.72, "h": 0.12, "color": "#28313c" },
+        { "kind": "rect", "x": 0.22, "y": 0.12, "w": 0.56, "h": 0.22, "color": "#36555a" },
+        { "kind": "rect", "x": 0.28, "y": 0.34, "w": 0.44, "h": 0.40, "color": "#1d252c" },
+        { "kind": "tri", "points": [[0.36, 0.38], [0.64, 0.38], [0.50, 0.70]], "color": "#cfc47a", "selfLit": true },
+        { "kind": "line", "x1": 0.28, "y1": 0.34, "x2": 0.28, "y2": 0.74, "w": 0.07, "color": "#9c804a" },
+        { "kind": "line", "x1": 0.72, "y1": 0.34, "x2": 0.72, "y2": 0.74, "w": 0.07, "color": "#9c804a" },
+        { "kind": "tri", "points": [[0.14, 0.74], [0.86, 0.74], [0.50, 0.96]], "color": "#9c804a" },
+        { "kind": "rect", "x": 0.42, "y": 0.92, "w": 0.16, "h": 0.08, "color": "#28313c" }
+      ]
+    },
+    "Hook": {
+      "key": "o",
+      "width": 1,
+      "height": 1,
+      "visibleInPlay": true,
+      "edgeLine": true,
+      "selfLit": true,
+      "shapes": [
+        { "kind": "line", "x1": 0.50, "y1": 0.74, "x2": 0.50, "y2": 0.98, "w": 0.10, "color": "#414f5e" },
+        { "kind": "tri", "points": [[0.20, 0.50], [0.80, 0.50], [0.50, 0.80]], "color": "#63e2ff", "selfLit": true },
+        { "kind": "tri", "points": [[0.20, 0.50], [0.80, 0.50], [0.50, 0.20]], "color": "#63e2ff", "selfLit": true },
+        { "kind": "tri", "points": [[0.34, 0.50], [0.66, 0.50], [0.50, 0.66]], "color": "#b5efff", "selfLit": true },
+        { "kind": "tri", "points": [[0.34, 0.50], [0.66, 0.50], [0.50, 0.34]], "color": "#b5efff", "selfLit": true }
+      ]
+    },
+    "Tree": {
+      "key": "T",
+      "width": 1,
+      "height": 5,
+      "variableHeight": true,
+      "behind": true,
+      "visibleInPlay": true,
+      "edgeLine": true,
+      "selfLit": false,
+      "shapes": [
+        { "kind": "tri", "points": [[-0.24, 0.00], [0.34, 0.00], [0.34, 0.72]], "color": "#4b3b2d" },
+        { "kind": "tri", "points": [[0.66, 0.00], [1.26, 0.00], [0.66, 0.72]], "color": "#4b3b2d" },
+        { "kind": "rect", "x": 0.24, "y": 0.00, "w": 0.52, "h": 4.95, "color": "#4b3b2d" },
+        { "kind": "rect", "x": 0.26, "y": 0.12, "w": 0.14, "h": 4.50, "color": "#6b4d38" },
+        { "kind": "rect", "x": -0.85, "y": 3.88, "w": 1.15, "h": 0.22, "color": "#4b3b2d" },
+        { "kind": "tri", "points": [[-0.85, 3.88], [-0.45, 3.88], [-0.85, 3.74]], "color": "#4b3b2d" },
+        { "kind": "rect", "x": -1.85, "y": 4.65, "w": 4.55, "h": 0.95, "color": "#2f4b2f" },
+        { "kind": "tri", "points": [[-2.15, 4.95], [-1.25, 4.95], [-1.75, 5.75]], "color": "#2f4b2f" },
+        { "kind": "tri", "points": [[1.75, 4.88], [2.95, 4.88], [2.25, 5.72]], "color": "#2f4b2f" },
+        { "kind": "rect", "x": -1.45, "y": 5.35, "w": 3.65, "h": 0.82, "color": "#395b36" },
+        { "kind": "tri", "points": [[-1.65, 5.72], [0.45, 5.72], [-0.60, 6.45]], "color": "#5c8247" },
+        { "kind": "tri", "points": [[0.10, 5.78], [2.25, 5.78], [1.10, 6.52]], "color": "#5c8247" },
+        { "kind": "rect", "x": -0.95, "y": 5.95, "w": 2.40, "h": 0.42, "color": "#5c8247" }
+      ]
+    },
+    "Door": {
+      "key": "D",
+      "width": 1,
+      "height": 2,
+      "visibleInPlay": true,
+      "edgeLine": true,
+      "selfLit": false,
+      "shapes": [
+        { "kind": "rect", "x": 0.14, "y": 0.00, "w": 0.72, "h": 2.00, "color": "#856242" },
+        { "kind": "rect", "x": 0.24, "y": 1.10, "w": 0.52, "h": 0.74, "color": "#5c422c" },
+        { "kind": "rect", "x": 0.24, "y": 0.18, "w": 0.52, "h": 0.74, "color": "#5c422c" },
+        { "kind": "rect", "x": 0.66, "y": 0.94, "w": 0.14, "h": 0.12, "color": "#c2a35b" }
+      ]
+    },
+    "Table": {
+      "key": "A",
+      "width": 2,
+      "height": 1,
+      "visibleInPlay": true,
+      "edgeLine": true,
+      "selfLit": false,
+      "shapes": [
+        { "kind": "rect", "x": 0.14, "y": 0.00, "w": 0.16, "h": 0.68, "color": "#5e4430" },
+        { "kind": "rect", "x": 1.70, "y": 0.00, "w": 0.16, "h": 0.68, "color": "#5e4430" },
+        { "kind": "rect", "x": 0.04, "y": 0.68, "w": 1.92, "h": 0.14, "color": "#987552" },
+        { "kind": "line", "x1": 0.06, "y1": 0.80, "x2": 1.94, "y2": 0.80, "w": 0.05, "color": "#c7a97e" }
+      ]
+    },
+    "Chair": {
+      "key": "C",
+      "width": 1,
+      "height": 1,
+      "visibleInPlay": true,
+      "edgeLine": true,
+      "selfLit": false,
+      "shapes": [
+        { "kind": "rect", "x": 0.16, "y": 0.00, "w": 0.16, "h": 0.96, "color": "#5e4430" },
+        { "kind": "rect", "x": 0.68, "y": 0.00, "w": 0.16, "h": 0.44, "color": "#5e4430" },
+        { "kind": "rect", "x": 0.16, "y": 0.42, "w": 0.70, "h": 0.13, "color": "#806042" }
+      ]
+    },
+    "Chest": {
+      "key": "c",
+      "width": 1,
+      "height": 1,
+      "visibleInPlay": true,
+      "edgeLine": true,
+      "selfLit": false,
+      "shapes": [
+        { "kind": "rect", "x": 0.10, "y": 0.00, "w": 0.80, "h": 0.50, "color": "#3d6b66" },
+        { "kind": "rect", "x": 0.06, "y": 0.50, "w": 0.88, "h": 0.22, "color": "#4f827c" },
+        { "kind": "line", "x1": 0.08, "y1": 0.50, "x2": 0.92, "y2": 0.50, "w": 0.06, "color": "#0b111b" },
+        { "kind": "rect", "x": 0.41, "y": 0.38, "w": 0.18, "h": 0.22, "color": "#a68b52" }
+      ]
+    },
+    "Workbench": {
+      "key": "K",
+      "width": 2,
+      "height": 1,
+      "visibleInPlay": true,
+      "edgeLine": true,
+      "selfLit": false,
+      "shapes": [
+        { "kind": "rect", "x": 0.22, "y": 0.00, "w": 0.20, "h": 0.64, "color": "#5e4430" },
+        { "kind": "rect", "x": 1.58, "y": 0.00, "w": 0.20, "h": 0.64, "color": "#5e4430" },
+        { "kind": "rect", "x": 0.24, "y": 0.16, "w": 1.52, "h": 0.12, "color": "#4d3626" },
+        { "kind": "rect", "x": 0.08, "y": 0.64, "w": 1.84, "h": 0.18, "color": "#a48058" },
+        { "kind": "rect", "x": 0.00, "y": 0.58, "w": 0.18, "h": 0.26, "color": "#52626c" },
+        { "kind": "line", "x1": 0.04, "y1": 0.58, "x2": 0.04, "y2": 0.40, "w": 0.06, "color": "#a68b52" },
+        { "kind": "tri", "points": [[1.28, 0.64], [1.62, 0.64], [1.46, 0.26]], "color": "#9bb0b8" },
+        { "kind": "rect", "x": 1.38, "y": 0.64, "w": 0.20, "h": 0.12, "color": "#6b4d38" }
+      ]
+    },
+    "Bed": {
+      "key": "B",
+      "width": 2,
+      "height": 1,
+      "visibleInPlay": true,
+      "edgeLine": true,
+      "selfLit": false,
+      "shapes": [
+        { "kind": "rect", "x": 0.04, "y": 0.00, "w": 0.16, "h": 0.84, "color": "#6b4d38" },
+        { "kind": "rect", "x": 1.80, "y": 0.00, "w": 0.16, "h": 0.52, "color": "#6b4d38" },
+        { "kind": "rect", "x": 0.04, "y": 0.14, "w": 1.92, "h": 0.16, "color": "#5e4430" },
+        { "kind": "rect", "x": 0.20, "y": 0.30, "w": 1.60, "h": 0.22, "color": "#c4bca4" },
+        { "kind": "tri", "points": [[0.20, 0.52], [0.68, 0.52], [0.22, 0.72]], "color": "#d4cdb8" },
+        { "kind": "rect", "x": 0.66, "y": 0.28, "w": 1.14, "h": 0.28, "color": "#496b78" }
+      ]
+    },
+    "PinOrgan": {
+      "key": "P",
+      "source": "step-3-traps",
+      "width": 1,
+      "height": 1,
+      "visibleInPlay": true,
+      "edgeLine": true,
+      "selfLit": false,
+      "shapes": [
+        { "kind": "rect", "x": 0.10, "y": 0.00, "w": 0.74, "h": 0.62, "color": "#52494d" },
+        { "kind": "rect", "x": 0.16, "y": 0.62, "w": 0.14, "h": 0.22, "color": "#87787c" },
+        { "kind": "rect", "x": 0.36, "y": 0.62, "w": 0.14, "h": 0.32, "color": "#87787c" },
+        { "kind": "rect", "x": 0.56, "y": 0.62, "w": 0.14, "h": 0.18, "color": "#87787c" },
+        { "kind": "tri", "points": [[0.84, 0.18], [0.84, 0.48], [0.98, 0.33]], "color": "#9bb0b8" }
+      ]
+    },
+    "TripThread": {
+      "key": "t",
+      "wireKey": ":",
+      "source": "step-3-traps",
+      "width": 1,
+      "height": 1,
+      "visibleInPlay": true,
+      "edgeLine": true,
+      "selfLit": false,
+      "shapes": [
+        { "kind": "rect", "x": 0.34, "y": 0.34, "w": 0.32, "h": 0.32, "color": "#5a4e46" },
+        { "kind": "tri", "points": [[0.42, 0.34], [0.58, 0.34], [0.50, 0.66]], "color": "#b2bec2" }
+      ],
+      "wireShapes": [
+        { "kind": "line", "x1": 0.50, "y1": 0.00, "x2": 0.50, "y2": 1.00, "w": 0.06, "color": "#b2bec2" }
+      ]
+    }
+  }
+}

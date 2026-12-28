@@ -2,6 +2,10 @@
   "schema": "plain-blocks-v1",
   "note": "Plain coloured Blocks, back walls and geometric object shapes for the first Unity World (docs/sandbox/unity-side.md, docs/sandbox/first-playtest-world.md). Names match BlockKind, BlockShape, WallKind and ObjectKind in game/Assets/Lantern/Rules/. Object coordinates are in Blocks from bottom-left (0, 0), y up. Primitives use rect, tri and line only.",
   "ink": "#0b111b",
+  "lines": { "ink": 0.034, "top": 0.06, "bottom": 0.055, "crack": 0.025, "outline": 0.03, "outlineTriangle": 1.35 },
+  "crack": { "color": "#121820", "alpha": 0.55 },
+  "broken": [[0.06, 0.34], [0.44, 0.68], [0.78, 0.94]],
+  "standIn": { "block": "Stone", "wall": "Stone" },
   "sky": {
     "dayTop": "#5e9ec7",
     "dayMid": "#8cb7c6",
@@ -232,7 +236,8 @@
       "top": null,
       "bottom": "#1d252c",
       "edgeLine": false,
-      "seam": "#1a2229"
+      "seam": "#1a2229",
+      "seams": [[0, 0.975, 1, 0.025]]
     },
     "BuiltTimber": {
       "isBuilt": true,
@@ -241,7 +246,8 @@
       "top": null,
       "bottom": "#29201a",
       "edgeLine": false,
-      "seam": "#261c16"
+      "seam": "#261c16",
+      "seams": [[0, 0.4875, 1, 0.025], [0, 0, 0.025, 1]]
     },
     "BuiltBrick": {
       "isBuilt": true,
@@ -250,7 +256,8 @@
       "top": null,
       "bottom": "#281a19",
       "edgeLine": false,
-      "seam": "#261817"
+      "seam": "#261817",
+      "seams": [[0, 0.975, 1, 0.025]]
     },
     "BuiltGlass": {
       "isBuilt": true,
@@ -259,7 +266,8 @@
       "top": null,
       "bottom": "#32454d",
       "edgeLine": false,
-      "seam": "#2c3c44"
+      "seam": "#2c3c44",
+      "seams": [[0, 0.975, 1, 0.025]]
     }
   },
   "objects": {
@@ -313,6 +321,7 @@
       "width": 1,
       "height": 5,
       "variableHeight": true,
+      "behind": true,
       "visibleInPlay": true,
       "edgeLine": true,
       "selfLit": false,

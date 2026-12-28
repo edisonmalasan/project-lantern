@@ -91,6 +91,7 @@ namespace Lantern.Rules
             if (!open && it.IsOpen && others.Append(player).Any(body => WorldObjects.IsIn(body, it.Spots)))
                 return Refusal.SomebodyThere;
             it.IsOpen = open;
+            objects.Changed(it);
             return Refusal.None;
         }
 
