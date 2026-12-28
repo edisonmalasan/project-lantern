@@ -186,6 +186,9 @@ namespace Lantern.Rules
             writer.Write(Goal);
             writer.Write(PairsScored);
             writer.Write(CrossSeen);
+            writer.Write(OpenedAt.HasValue);
+            if (OpenedAt is double opened)
+                writer.Write(opened);
             IReadOnlyList<NightTwin> liveTwins = Twins ?? Array.Empty<NightTwin>();
             writer.Write((byte)liveTwins.Count);
             for (int i = 0; i < liveTwins.Count; i++)
@@ -231,6 +234,9 @@ namespace Lantern.Rules
             bool crossSeen = PackedRecord.ReadYesOrNo(reader);
             if (phase != NightPhase.Open && crossSeen)
                 throw new InvalidDataException("Nothing turns cross outside an open Night.");
+            double? openedAt = PackedRecord.ReadYesOrNo(reader) ? Messages.ReadTime(reader) : (double?)null;
+            if (openedAt.HasValue && (phase != NightPhase.Open || openedAt < 0))
+                throw new InvalidDataException("That Night opened at an impossible time.");
 
             byte twinCount = Messages.ReadUpTo(reader, WorldNight.MaxLivePairs * 2);
             if (phase != NightPhase.Open && twinCount > 0)
@@ -276,14 +282,14 @@ namespace Lantern.Rules
             for (int i = 0; i < slowedCount; i++)
                 slowed[i] = reader.ReadInt32();
 
-            return new NightState(phase, plot, goal, twins, slowed, pairsScored, crossSeen);
+            return new NightState(phase, plot, goal, twins, slowed, pairsScored, crossSeen, openedAt);
         }
 
         public bool Equals(NightState other)
         {
             if (Phase != other.Phase || Plot.X != other.Plot.X || Plot.Y != other.Plot.Y
                 || Plot.Width != other.Plot.Width || Plot.Height != other.Plot.Height || Goal != other.Goal
-                || PairsScored != other.PairsScored || CrossSeen != other.CrossSeen)
+                || PairsScored != other.PairsScored || CrossSeen != other.CrossSeen || OpenedAt != other.OpenedAt)
                 return false;
             IReadOnlyList<NightTwin> aTwins = Twins ?? Array.Empty<NightTwin>();
             IReadOnlyList<NightTwin> bTwins = other.Twins ?? Array.Empty<NightTwin>();
@@ -471,8 +477,12 @@ namespace Lantern.Rules
             hasPlot && (Phase != NightPhase.None
                 || (!clock.IsDim && clock.IntoDay >= WorldClock.BrightLasts - WarningSeconds && IsScheduledOn(clock.Day)));
 
+        // By the Host's clock, which begins anew in an opened World: so it is not saved.
+        private double? openedAt;
+
         internal NightState Snapshot(Area? stallPlot) =>
-            new NightState(Phase, stallPlot ?? default, Goal, twinViews.ToArray(), slowedPlayers.ToArray(), PairsScored, CrossSeen);
+            new NightState(Phase, stallPlot ?? default, Goal, twinViews.ToArray(), slowedPlayers.ToArray(), PairsScored, CrossSeen,
+                openedAt);
 
         private bool IsScheduledOn(long day) =>
             NightPending || (!FirstNightDone && FirstNightDay == day) || (TonightRolledDay == day && TonightHasNight);
@@ -619,6 +629,7 @@ namespace Lantern.Rules
         private void OnNightOpened(Area plot, ulong seed, IReadOnlyList<(int Player, Body Body)> standing, double hostClock)
         {
             ClearOpenState();
+            openedAt = hostClock;
             bool anyNear = IsAnyStandingNear(plot, standing);
             if (TrySpawnPair(plot, seed, standing, hostClock, anyNear))
             {
@@ -642,6 +653,7 @@ namespace Lantern.Rules
             PairsSpawned = 0;
             PairsScored = 0;
             CrossSeen = false;
+            openedAt = null;
             found.Clear();
             NextPairIn = 0;
             heldArrivals = 0;
@@ -1184,6 +1196,7 @@ namespace Lantern.Rules
             PairsSpawned = spawned;
             PairsScored = scored;
             CrossSeen = crossSeen;
+            openedAt = null;
             NextPairIn = pairIn;
             NextSlotLetter = slotLetter;
             heldArrivals = held;

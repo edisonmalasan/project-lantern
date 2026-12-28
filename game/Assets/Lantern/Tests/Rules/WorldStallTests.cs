@@ -186,6 +186,20 @@ namespace Lantern.Tests.Rules
             Has(reed, 1, 0);
         }
 
+        // 11 and 4 in a full bag: only if the 4 go first is there a place.
+        [TestCase(12)]
+        [TestCase(35)]
+        public void TheSmallestPileIsPaidFirstAlsoAFavourite(int small)
+        {
+            Bag bag = Full(11);
+            bag.Put(small, new Stack(ItemKind.ClaimTicket, 4), favourite: true);
+            Pc reed = AtTheStall(bag);
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            Has(reed, 1, 5);
+            Assert.AreEqual(Sold, host.WhoIs(2).Bag[small].Kind);
+            Assert.IsFalse(host.WhoIs(2).Bag.IsFavourite(small));
+        }
+
         [Test]
         public void WithoutRoomNothingIsPaid()
         {

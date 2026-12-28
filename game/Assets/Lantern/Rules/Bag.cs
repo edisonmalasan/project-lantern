@@ -314,6 +314,22 @@ namespace Lantern.Rules
             return taken;
         }
 
+        /// <summary>
+        /// Uses up so many of a kind that is money, favourites too, from the smallest piles first, which frees the most
+        /// places. The caller has counted them.
+        /// </summary>
+        internal void Pay(ItemKind kind, int count)
+        {
+            foreach (int place in Enumerable.Range(0, Places).Where(place => stacks[place].Kind == kind)
+                .OrderBy(place => stacks[place].Count).ToArray())
+            {
+                int paid = Math.Min(count, stacks[place].Count);
+                Set(place, stacks[place].With(stacks[place].Count - paid), favourites[place]);
+                count -= paid;
+            }
+            Version++;
+        }
+
         internal static bool CanHold(int place) => place > ToolPlace && place < Places;
 
         internal bool Holds(int place, Thing seen) => CanHold(place) && !stacks[place].IsNothing && stacks[place].Thing == seen;
