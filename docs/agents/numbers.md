@@ -10,7 +10,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `MobKind` | `Mob.cs` | **46** (`CrossUmbrella`) | — | **47** |
 | `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | — | **41** |
 | Request (`MessageKind`) | `Messages.cs` | **203** (`CastConker`) | 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 204 (`HideWear`, 3H.1), 205 (going home), 206 (Long Sting, if needed) | **207** |
-| Host message (`MessageKind`) | `Messages.cs` | **154** (`ThighBone`) | 143–144 (2T), 145 (2S); 155 (`HomeAnswer`, going home), 156–157 (Long Sting) | **158** |
+| Host message (`MessageKind`) | `Messages.cs` | **154** (`ThighBone`) | 143–144 (2T), 145 (2S); 155 (`HomeAnswer`, going home), 156–157 (Long Sting), 158 (falling ground, #75 slice 3) | **159** |
 | `Refusal` | `Refusal.cs` | **28** (`TooFewTickets`) | — | **29** |
 | `MobAct` | `MobsThere.cs` | 25 (`Along`) | 26–27 (reserved for Postman 2T) | **28** |
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
@@ -20,7 +20,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `MovedWhy` | `Life.cs` | 2 (`GotUp`) | 3 (`Home`, going home) | **4** |
 | `HurtOf` | `Life.cs` | **7** (`Cactus`, #81) | — | **8** |
 | `Messages.Version` | `Messages.cs` | **68** (pairs, cross twins, stall, #98) | none is given out in advance: each merge that changes the wire takes the next one | **69** |
-| `SaveFile.Version` | `SaveFile.cs` | **19** (the Night 2R-1, `#98`) | 20 3H.1, 21 the own bed (going home, slice 7a). **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used | **22** |
+| `SaveFile.Version` | `SaveFile.cs` | **19** (the Night 2R-1, `#98`) | 20 3H.1, 21 the map letter (`2T-4`), 22 the own bed (going home, slice 7a). **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used | **23** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
 
