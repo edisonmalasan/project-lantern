@@ -12,14 +12,14 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 20:45, Asia/Manila)
 
-Six roles work right now, the most we allow: Producer, Writer Designer, Level Designer, Item Programmer, Game Designer and UI/UX Designer. The others wait for a place or are paused.
+Six roles work right now, the most we allow: Producer, Writer Designer, Level Designer, Item Programmer, Gameplay Programmer and UI/UX Designer. The others wait for a place or are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | Counts (`peg-bun-two`, `night-pairs`, `night-cross`; next `night-stall`, `night-whole`, `nobody-house-won` with `nobody-gifts`, `accessory-places`, `camel-spit`, `cold-nose`), merges, reviews | Counts finishing |
-| **Gameplay Programmer** | Waits for a free place | `3H.1` is done and passed review (`feat/accessory-places` `18fa1801`). Next: going home, slice 1, once its ticket is mended | The mended ticket |
+| **Gameplay Programmer** | Working | Going home, slices 1, 2+3 and 5a+5b (`feat/going-home`). `3H.1` waits for its count | Producer review & count |
 | **Level Designer** | Working | `#99` slice 5, the door in Peg's room (`feat/peg-door`) | Producer review & count |
-| **Game Designer** | Working | Mends the going-home ticket after its review (`docs/ticket-going-home`; review `docs/review-going-home`) | Producer |
+| **Game Designer** | Waits for a free place | The [going-home ticket](../sandbox/ticket-going-home.md) is mended and merged | Next brief |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Waits for a free place | All four step-3 traps PASS (merged `32455d30`) | Next: the House furniture |
 | **Writer Designer** | Working | `2S-1` and `2S-2`, The Other Boot (`feat/boot-shadow`) | Producer review & count |
