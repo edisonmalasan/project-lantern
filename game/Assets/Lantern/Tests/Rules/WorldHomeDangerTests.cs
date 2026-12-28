@@ -199,7 +199,7 @@ namespace Lantern.Tests.Rules
             new TestCaseData(kind, Holding(parts)).SetArgDisplayNames(name);
 
         private const byte No = 0, One = 1;
-        private const int Nobody = 999;
+        private const int NoSuch = 999;
         private static readonly byte[] Somewhere = Holding((ushort)150, (ushort)120);
         private static readonly byte[] ABrick = Holding((ushort)ItemKind.Brick, One, No, No, No);
         private static readonly byte[] ABlow = Holding(1, (ushort)ItemKind.StrayHand, (ushort)ItemKind.StrayHand,
@@ -227,7 +227,7 @@ namespace Lantern.Tests.Rules
             yield return Asks("ChooseCard", 23, (ushort)ItemKind.StrayHand);
             yield return Asks("Use", 24, ABlow);
             yield return Asks("BreakOff", 25, 1);
-            yield return Asks("Bat", 27, 1, Nobody, 1, 1, 160.5f, 150.4f, 1f, 0f, false, 0d, 0);
+            yield return Asks("Bat", 27, 1, NoSuch, 1, 1, 160.5f, 150.4f, 1f, 0f, false, 0d, 0);
             yield return Asks("Leave a lamp", 28, (byte)LeftThing.Lamp, 1, Somewhere, No);
             yield return Asks("Leave a box", 28, (byte)LeftThing.Box, 1, Somewhere, No);
             yield return Asks("Leave Little Uncle", 28, (byte)LeftThing.Uncle, 1, Somewhere, No);
@@ -240,7 +240,7 @@ namespace Lantern.Tests.Rules
             yield return Asks("PassLight", 37);
             yield return Asks("StopPassing", 38);
             yield return Asks("Order", 40, 1, Somewhere);
-            yield return Asks("Kick", 41, 1, Nobody);
+            yield return Asks("Kick", 41, 1, NoSuch);
             yield return Asks("TakeOff", 42, (byte)WearKind.Boots, No, ABrick);
             yield return Asks("UseUp", 43, One, ABrick);
             yield return Asks("HoldLamp", 44, 1);
@@ -250,13 +250,13 @@ namespace Lantern.Tests.Rules
             yield return Asks("PlaceWall", 52, Somewhere, (ushort)WallKind.BuiltStone);
             yield return Asks("BreakWall", 53, Somewhere, (ushort)WallKind.BuiltStone);
             yield return Asks("WatchDoor", 54, Somewhere);
-            yield return Asks("EscapeNoose", 56, Nobody, 0d);
+            yield return Asks("EscapeNoose", 56, NoSuch, 0d);
             yield return Asks("Open a shop", 57, One, One);
             yield return Asks("Close a shop", 57, (byte)6);
             yield return Asks("UsePersonal", 58, new byte[16], byte.MaxValue);
             yield return Asks("Quest", 59, One);
             yield return Asks("Paint", 60, Somewhere, One, One, No, No, One);
-            yield return Asks("ReturnLetter", 61, Nobody, 0d, 1, One, 0d);
+            yield return Asks("ReturnLetter", 61, NoSuch, 0d, 1, One, 0d);
             yield return Asks("Sit", 63, 0d, Somewhere, No);
             yield return Asks("BuyStall", 202, (ushort)ItemKind.Brick);
             yield return Asks("CastConker", 203, ABlow);
@@ -264,18 +264,18 @@ namespace Lantern.Tests.Rules
 
         private static IEnumerable<TestCaseData> WhatThePcSaysByItself()
         {
-            yield return Asks("PickUp", 18, Nobody);
-            yield return Asks("Hits", 26, One, 1, 1, 0, 0, (byte)HitOn.Mob, Nobody, No, 0d);
+            yield return Asks("PickUp", 18, NoSuch);
+            yield return Asks("Hits", 26, One, 1, 1, 0, 0, (byte)HitOn.Mob, NoSuch, No, 0d);
             yield return Asks("Leave a flame", 28, (byte)LeftThing.Flame, 1, Somewhere, No);
-            yield return Asks("StartTune", 31, Nobody, 0d);
-            yield return Asks("BeHit", 32, (byte)HurtOf.Mob, Nobody, 0d, No, 0d);
-            yield return Asks("Here", 39, Nobody);
-            yield return Asks("StopShot", 45, (byte)HurtOf.Mob, Nobody, 0d, No, No);
-            yield return Asks("Ring", 46, Nobody);
+            yield return Asks("StartTune", 31, NoSuch, 0d);
+            yield return Asks("BeHit", 32, (byte)HurtOf.Mob, NoSuch, 0d, No, 0d);
+            yield return Asks("Here", 39, NoSuch);
+            yield return Asks("StopShot", 45, (byte)HurtOf.Mob, NoSuch, 0d, No, No);
+            yield return Asks("Ring", 46, NoSuch);
             yield return Asks("HitFlame", 49, 1, Somewhere, No);
             yield return Asks("Cushion", 50, 150.5f, 120f, Somewhere, 0d);
             yield return Asks("StopWatching", 55);
-            yield return Asks("CrossLine", 200, Nobody, 160.5f, 150.4f, 160.6f, 150.4f);
+            yield return Asks("CrossLine", 200, NoSuch, 160.5f, 150.4f, 160.6f, 150.4f);
             yield return Asks("SwingHand", 201, No);
         }
 
@@ -333,7 +333,7 @@ namespace Lantern.Tests.Rules
             LampAt(170);
             Pc a = Joined(1);
             var moves = MovesOn(a);
-            HoldsAndSaysNoMore(a, kind, Holding((byte)ThreadTo.Mob, Nobody), out _);
+            HoldsAndSaysNoMore(a, kind, Holding((byte)ThreadTo.Mob, NoSuch), out _);
             Assert.AreEqual(HomeResult.Thread, LastHomeAnswer(a));
             Play(3.5);
             Assert.IsEmpty(moves);
