@@ -59,7 +59,8 @@ namespace Lantern.Rules
                 foreach (SeenPlayer player in players)
                 {
                     Body body = player.Body;
-                    if (player.HasFallen || !MobSight.Sees(world, it.X, it.Y, body, it.Line.Sight))
+                    if (player.HasFallen || guests.TryGetValue(player.Id, out Guest guest) && !VisibleFrom(guest, body, it.X, it.Y)
+                        || !MobSight.Sees(world, it.X, it.Y, body, it.Line.Sight))
                         continue;
                     float dx = body.X - it.X, dy = body.Y - it.Y;
                     float square = dx * dx + dy * dy;

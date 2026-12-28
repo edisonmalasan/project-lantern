@@ -15,7 +15,7 @@ namespace Lantern.Tests.Rules
         // The whole table of section 2, copied, with the Items that came since.
         private static readonly (int Coins, ItemKind[] Items)[] Table =
         {
-            (108, new[] { ItemKind.ReturnedPost }),
+            (108, new[] { ItemKind.ReturnedPost, ItemKind.OtherBoot }),
             (72, new[] { ItemKind.StreetLamp, ItemKind.LowNote, ItemKind.GrumpyBox, ItemKind.PorchLight, ItemKind.ButtonMice,
                 ItemKind.SnowRoller, ItemKind.Icicle, ItemKind.ThighBone, ItemKind.CamelSpit }),
             (40, new[] { ItemKind.LamplighterCage }),

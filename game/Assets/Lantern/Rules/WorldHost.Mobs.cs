@@ -40,7 +40,7 @@ namespace Lantern.Rules
             if (luck == null)
                 throw new ArgumentNullException(nameof(luck));
             MobState it = MobsThere[mob];
-            if (it.Kind == MobKind.FourHump || Calms(mob, takingPart, byHelper))
+            if (it.Kind == MobKind.FourHump || Calms(mob, takingPart, rolls, luck, byHelper))
                 return;
             if (it.Kind == MobKind.LooseEnd && it.Act != MobAct.WoundPot && WindUp(mob, it))
                 return;
@@ -207,12 +207,22 @@ namespace Lantern.Rules
             writer.Write((byte)how);
         });
 
+        /// <summary>Publish after each UmbrellaBat.Passes. Only the natural opening leaves a Second Knot.</summary>
+        public void ShowBat(int mob, UmbrellaBat bat)
+        {
+            MobState before = MobsThere[mob];
+            if (before.Kind != MobKind.UmbrellaBat)
+                throw new ArgumentException("That is not an Umbrella Bat.", nameof(mob));
+            MobsThere.Set(mob, bat.Shown(before, clock), before.Act == MobAct.Rests && bat.OpenedNaturally
+                ? UmbrellaBat.HookOf(before) : null);
+        }
+
         // What it does has changed. Whoever knows it hears so at once.
-        private void MobActs(int mob)
+        private void MobActs(int mob, (float X, float Y)? oldTop)
         {
             MobStrikes(mob);
             if (!CanBeHeld(mob) || !MobsThere[mob].HoldsThread)
-                EndThreadsOn(ThreadEnd.OnMob(mob));
+                EndThreadsOn(ThreadEnd.OnMob(mob), oldTop);
             foreach (Guest guest in Everybody())
                 if (guest.Mobs.ContainsKey(mob))
                     TellMob(guest, mob);

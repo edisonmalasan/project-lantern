@@ -93,7 +93,7 @@ new = ""
 [[break]]
 name = "a fallen player sets it off"
 file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
-old = "!player.HasFallen\n            && "
+old = "player.VisibleFrom(Body.X, Body.Y)\n            && "
 new = ""
 
 [[break]]

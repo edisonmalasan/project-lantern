@@ -25,9 +25,9 @@ new = '''                else
 [[break]]
 name = "a blow on a calm one gives Light"
 file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
-old = '''            isNightTouched = true;
+old = '''own?.FacesLeft == true);
             return new HitAnswer(HitRefusal.None);'''
-new = '''            isNightTouched = true;
+new = '''own?.FacesLeft == true);
             return answer;'''
 
 [[break]]

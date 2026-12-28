@@ -22,7 +22,7 @@ namespace Lantern.Rules
         private static Mob Thief => Mob.Of(MobKind.ButtonThief);
 
         public static bool Sees(World world, Body thief, SeenPlayer player, bool inTheDark) =>
-            !player.HasFallen && MobSight.Sees(world, thief.X, thief.Y, player.Body, Thief.SightIn(inTheDark));
+            player.VisibleFrom(thief.X, thief.Y) && MobSight.Sees(world, thief.X, thief.Y, player.Body, Thief.SightIn(inTheDark));
 
         public static bool CanGrab(Body thief, Body player) => thief.IsWithin(Thief.AttackFar, player.X, player.Y);
 
@@ -37,8 +37,7 @@ namespace Lantern.Rules
                 if (player.HasFallen || (player.FacesRight ? thief.X < player.Body.X : thief.X > player.Body.X))
                     continue;
                 var at = new Spot((int)Math.Floor(player.Body.X), (int)Math.Floor(player.Body.Y));
-                float reach = (LightSource.Spirit(at, player.Light, player.MostLight).Strength - Light.Air)
-                    / (float)Light.Air;
+                float reach = LightSource.Spirit(at, player.Light, player.MostLight, player.Fused).Reach;
                 if (MobSight.Sees(world, player.Body.X, player.Body.Y, thief, reach))
                     return true;
             }

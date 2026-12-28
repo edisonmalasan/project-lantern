@@ -479,6 +479,7 @@ namespace Lantern.Rules
             {
                 character.Bag.Unpack(Messages.ReadRest(reader));
                 character.LearnBag();
+                CheckWornMoves();
             }
             else if (kind == MessageKind.Counter)
                 Counter = Messages.ReadAll(reader, ShopNow.Read);
@@ -489,6 +490,9 @@ namespace Lantern.Rules
                 (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.TooFewTickets)));
                 // Nobody pressed anything to pick a thing up: that it was gone, or had no room after all, is no news.
                 bool wasPickUp = moving.TryGetValue(number, out Moving asked) && asked.Loose != null;
+                // The Host's own player shares the bag, so there is no Character packet on that PC.
+                if (asked?.Worn != null)
+                    CheckWornMoves();
                 IsGathered(number);
                 HearAnswer(number, (Refusal)refusal);
                 HearDoorAnswer(number, (Refusal)refusal);
@@ -514,7 +518,7 @@ namespace Lantern.Rules
             else if (!HearOfMobs(kind, reader) && !HearOfCushions(kind, reader) && !HearOfGulps(kind, reader) && !HearOfThreads(kind, reader)
                 && !HearOfWeapons(kind, reader) && !HearOfPorchLights(kind, reader) && !HearOfBells(kind, reader) && !HearOfBurning(kind, reader) && !HearOfJars(kind, reader) && !HearOfFinds(kind, reader)
                 && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader) && !HearOfBalls(kind, reader) && !HearOfIce(kind, reader) && !HearOfRooms(kind, reader)
-                && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader) && !HearOfLines(kind, reader) && !HearOfConkers(kind, reader) && !HearOfBones(kind, reader)
+                && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader) && !HearOfLines(kind, reader) && !HearOfConkers(kind, reader) && !HearOfBones(kind, reader) && !HearOfBoots(kind, reader)
                 && !HearOfAdvice(kind, reader) && !HearOfNight(kind, reader)
                 && !HearOfLooseGround(kind, reader))
                 HearOfBosses(kind, reader);
@@ -628,6 +632,7 @@ namespace Lantern.Rules
             try
             {
                 character.Follow(asTheHostHasIt);
+                CheckWornMoves();
             }
             catch (Exception wrong) when (wrong is ArgumentException or SaveRefusedException)
             {

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -8,633 +7,689 @@ namespace Lantern.Tests.Rules
 {
     public sealed partial class WorldMessagesTests
     {
-        private Refusal AskAnswer(Pc pc, Refusal sent)
+        private Pc WearingFinds(bool local, params ItemKind[] kinds)
         {
-            Assert.AreEqual(Refusal.None, sent, "nothing was sent");
-            Play(0.5);
-            return pc.ToGuest == null ? Refusal.None : (Refusal)pc.ToGuest.Sent.Last(message => message[0] == TellsAnswer)[5];
+            SavedCharacter who = With(kinds.Select(kind => new Stack(kind, 1)).ToArray());
+            for (int i = 0; i < kinds.Length; i++)
+            {
+                Assert.IsTrue(who.Bag.Wear(10 + i, kinds[i], Accessory(i)));
+                Assert.IsTrue(who.Bag.SetHidden(Accessory(i), true));
+            }
+            return local ? JoinedHere(1, 160.5f, who) : Joined(1, character: who);
         }
 
-        // Slice 1: Turnip Grin and Wooden Head (#3H.2).
-
         [Test]
-        public void ACostumeMaskHidesOnlyItsPlaceAndNotAnotherCopyOrTheHat([Values] bool local)
+        public void FeltSolesSilenceFeetForEveryListenerEvenWhenHidden([Values] bool local)
         {
-            SavedCharacter who = With(new Stack(ItemKind.TurnipGrin, 1), new Stack(ItemKind.TurnipGrin, 1),
-                new Stack(ItemKind.WoodenHead, 1));
-            Pc reed = local ? JoinedHere(1, 160.5f, who) : Joined(1, character: who);
-            Pc friend = Joined(2, 163.5f);
-
-            for (int place = 10; place <= 12; place++)
-                Assert.AreEqual(Refusal.None, AskAnswer(reed, reed.Guest.Wear(place, reed.Body)));
-
-            Assert.AreEqual(0, HostsBag(reed).ArmourPoints);
-            foreach (Pc pc in new[] { reed, friend })
+            Pc reed = WearingFinds(local, ItemKind.FeltSoles, ItemKind.FeltSoles);
+            Pc wick = Joined(2, 170);
+            foreach (Pc listener in pcs)
             {
-                IReadOnlyDictionary<WearPlace, Thing> shown = pc.Guest.WornBy(1);
-                Assert.AreEqual((true, true), pc.Guest.CostumesOf(1));
-                Assert.AreEqual(2, shown.Values.Count(thing => thing.Kind == ItemKind.TurnipGrin));
-                Assert.AreEqual(1, shown.Values.Count(thing => thing.Kind == ItemKind.WoodenHead));
+                Assert.IsTrue(listener.Guest.SilentFeet(1));
+                Assert.IsFalse(listener.Guest.SilentFeet(2));
+                Assert.IsFalse(listener.Guest.WornBy(1).ContainsKey(Accessory(0)));
             }
-
-            Assert.AreEqual(Refusal.None, AskAnswer(reed, reed.Guest.HideWear(Accessory(0), true, reed.Body)));
-            Assert.IsTrue(HostsBag(reed).IsWearing(ItemKind.TurnipGrin));
-            foreach (Pc pc in new[] { reed, friend })
-            {
-                IReadOnlyDictionary<WearPlace, Thing> shown = pc.Guest.WornBy(1);
-                Assert.AreEqual((true, true), pc.Guest.CostumesOf(1));
-                Assert.AreEqual(1, shown.Values.Count(thing => thing.Kind == ItemKind.TurnipGrin));
-                Assert.AreEqual(ItemKind.TurnipGrin, shown[Accessory(1)].Kind);
-                Assert.AreEqual(ItemKind.WoodenHead, shown[Accessory(2)].Kind);
-            }
-
-            Assert.AreEqual(Refusal.None, AskAnswer(reed, reed.Guest.HideWear(Accessory(1), true, reed.Body)));
-            foreach (Pc pc in new[] { reed, friend })
-            {
-                IReadOnlyDictionary<WearPlace, Thing> shown = pc.Guest.WornBy(1);
-                Assert.AreEqual((false, true), pc.Guest.CostumesOf(1));
-                Assert.AreEqual(0, shown.Values.Count(thing => thing.Kind == ItemKind.TurnipGrin));
-                Assert.AreEqual(ItemKind.WoodenHead, shown[Accessory(2)].Kind);
-            }
-        }
-
-        // Slice 2: Shopping List (#3H.2).
-
-        [Test]
-        public void ShoppingListUpdatesPrivatelyWhenOneFriendMeetsAMobInSunkCity([Values] bool local)
-        {
-            truth.Fix(LandKind.SunkCity, new Area(140, Ground - 20, 40, 40));
-            var spot = new Spot(160, Ground);
-
-            var emptyWorld = new World(40, 40);
-            var emptyObjects = new WorldObjects(emptyWorld);
-            var shownBefore = new LandShown(emptyWorld, emptyObjects, new ArrivedChunks(emptyWorld, emptyObjects));
-            Assert.IsEmpty(ShoppingList.Of(shownBefore.Look(new Spot(20, 20)), new Met()), "none before that land arrives");
-
-            SavedCharacter Reader() => With(new Stack(ItemKind.ShoppingList, 1));
-            Pc reed = local ? JoinedHere(1, 160.5f, Reader()) : Joined(1, character: Reader());
-            Pc friend = Joined(2, 163.5f, Reader());
-            var shownReed = new LandShown(reed.Guest.World, reed.Guest.Objects, local ? null : reed.Guest.Ground);
-            var shownFriend = new LandShown(friend.Guest.World, friend.Guest.Objects, friend.Guest.Ground);
-            Assert.AreEqual(Refusal.None, AskAnswer(friend, friend.Guest.Wear(10, friend.Body)));
-            Assert.IsEmpty(friend.Guest.StillToMeet(shownFriend), "none before the first look");
-            shownReed.Look(spot);
-            shownFriend.Look(spot);
-            Assert.IsEmpty(reed.Guest.StillToMeet(shownReed), "in the bag only");
-            Assert.AreEqual(Refusal.None, AskAnswer(reed, reed.Guest.Wear(10, reed.Body)));
-            Assert.AreEqual(Refusal.None, AskAnswer(reed, reed.Guest.HideWear(Accessory(0), true, reed.Body)));
-
-            CollectionAssert.AreEqual(
-                new[] { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe },
-                reed.Guest.StillToMeet(shownReed));
-            CollectionAssert.AreEqual(
-                new[] { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe },
-                friend.Guest.StillToMeet(shownFriend));
-
-            int mob = Mobs.Add(new MobState(MobKind.Trundler, 162, Ground + 0.5f, true));
-            host.MobBeaten(mob, new[] { 1 }, new Rolls(_ => 0), _ => 0);
-            Play(0.5);
-
-            CollectionAssert.AreEqual(
-                new[] { MobKind.WickSnipper, MobKind.Downpipe, MobKind.MothLamp },
-                reed.Guest.StillToMeet(shownReed));
-            CollectionAssert.AreEqual(
-                new[] { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe },
-                friend.Guest.StillToMeet(shownFriend));
-
-            foreach (MobKind rest in new[] { MobKind.WickSnipper, MobKind.Downpipe, MobKind.MothLamp, MobKind.ButtonThief, MobKind.SiltDiver })
-            {
-                int next = Mobs.Add(new MobState(rest, 162, Ground + 0.5f, true));
-                host.MobBeaten(next, new[] { 1 }, new Rolls(_ => 0), _ => 0);
-            }
-            Play(0.5);
-
-            Assert.IsEmpty(reed.Guest.StillToMeet(shownReed));
-            CollectionAssert.AreEqual(
-                new[] { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe },
-                friend.Guest.StillToMeet(shownFriend));
-
-            Assert.IsTrue(host.Hurt(2, 100, HurtFrom.NoArmourHelps));
-            Play(0.3);
-            Assert.IsEmpty(friend.Guest.StillToMeet(shownFriend), "a Ghost keeps the picture only");
-        }
-
-        // Slice 3: Dirty Fingernails (#3H.2).
-
-        [Test]
-        public void DirtyFingernailsSpeedsHandAndFriendViewAndRestartsWhenRateChanges()
-        {
-            Set(162, 150, BlockKind.Silt);
-            Set(162, 151, BlockKind.MeadowSoil);
-            Set(163, 150, BlockKind.Stone);
-            (Pc reed, WorldHand hand) = Handed((10, new Stack(ItemKind.DirtyFingernails, 1)),
-                (11, new Stack(ItemKind.DirtyFingernails, 1)));
-            Pc wick = Joined(2, 158.5f);
-
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(11, reed.Body)));
-
-            // Two-Spot column takes the slower Spot (MeadowSoil: 1 / 1.875).
-            Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.04);
-            Assert.AreEqual(1.0 / 1.875, hand.Duration, 0.0001);
-
-            // Taking off the second copy keeps the faster swing running; taking off the last restarts it at 2/3 s.
             Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
-            Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.2);
-            HandPicture seen = WatchHand(wick);
-            Assert.AreEqual(1.0 / 1.875, hand.Duration, 0.0001, "still worn in the other place");
-            Assert.AreEqual(hand.Duration, seen.Duration, 0.0001);
-            Assert.AreEqual(hand.Progress, seen.Progress, 0.001);
-
+            Play(0.4);
+            Assert.IsTrue(wick.Guest.SilentFeet(1));
+            wick.ToGuest.StandStillUntil(now + 0.5);
             Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(1), reed.Body));
-            Use(hand, reed, Point(162.5f, 150.5f, use: true), 0.22);
-            Assert.AreEqual(2.0 / 3, hand.Duration, 0.0001);
-            Assert.Less(hand.Progress, 0.4, "restarted when rate changed");
-            Assert.AreEqual(BlockKind.MeadowSoil, KindAt(162, 151), "unfinished swing did not finish early");
-
-            // Only the time since confirmation counts towards the new swing.
-            Use(hand, reed, Point(162.5f, 150.5f, use: true), hand.Duration * (1 - hand.Progress) + Tick);
-            Play(0.5);
-            Assert.AreEqual(BlockKind.None, KindAt(162, 150));
-            Assert.AreEqual(BlockKind.None, KindAt(162, 151));
-
-            // Ordinary stone stays at 2/3 s even while wearing Dirty Fingernails.
-            int nails = Enumerable.Range(1, Bag.Places - 1).First(i => reed.Character.Bag[i].Kind == ItemKind.DirtyFingernails);
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(nails, reed.Body)));
-            Use(hand, reed, Point(163.5f, 150.5f, use: true), 0.3);
-            Assert.AreEqual(2.0 / 3, hand.Duration, 0.0001);
-            Assert.AreEqual(2.0 / 3, WatchHand(wick).Duration, 0.0001);
+            Play(0.3);
+            Assert.IsTrue(wick.Guest.SilentFeet(1));
+            Play(0.3);
+            Assert.IsFalse(wick.Guest.SilentFeet(1));
+            Assert.IsFalse(reed.Guest.SilentFeet(1));
         }
 
         [Test]
-        public void DirtyFingernailsLetHonestFastDiggingThrough([Values] bool local)
+        public void FeltSolesLetAnOwletSleepUntilItSeesAFriend()
         {
-            for (int x = 161; x <= 170; x++)
-            {
-                truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Silt);
-                truth[new Spot(x, Ground - 2)] = default(Block).Placed(BlockKind.MeadowSoil);
-            }
-            SavedCharacter who = With(new Stack(ItemKind.BellPick, 1), new Stack(ItemKind.DirtyFingernails, 1));
-            Pc reed = local ? JoinedHere(1, 165.5f, who) : Joined(1, 165.5f, who);
-            var hand = new WorldHand(reed.Guest, reed.Character);
-            var refused = new List<Refusal>();
-            reed.Guest.HostRefused += refused.Add;
-            Assert.AreEqual(Refusal.None, AskAnswer(reed, reed.Guest.Wear(10, reed.Body)));
-            Assert.AreEqual(Refusal.None, AskAnswer(reed, reed.Guest.Wear(11, reed.Body)));
-
-            for (int x = 163; x <= 167; x++)
-            {
-                Use(hand, reed, Point(x + 0.5f, Ground - 0.5f, use: true), 0.44);
-                Use(hand, reed, new HandInput(), Tick);
-            }
-            Play(0.5);
-            CollectionAssert.IsEmpty(refused, "honest fast digging at 150 ms is never refused");
-            for (int x = 163; x <= 167; x++)
-                Assert.AreEqual(BlockKind.None, KindAt(x, Ground - 1));
-        }
-
-        // Locate the charge for one loose Spot to within 10 microseconds using only accepted digs.
-        // Twelve stone Spots cost 12 / (1.5 * 1.75 * 3) seconds. The Host starts with 1.5 seconds saved.
-        [Test]
-        public void DirtyFingernailsChangeTheHostsChargeForOneLooseSpot([Values] bool worn, [Values] bool enough)
-        {
-            var silt = new Spot(160, Ground - 1);
-            truth[silt] = new Block(BlockKind.Silt);
-            Pc reed = JoinedHere(1, 160.5f, With(new Stack(ItemKind.DirtyFingernails, 1)));
-            if (worn)
-                Assert.AreEqual(Refusal.None, reed.Guest.Wear(10, reed.Body));
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(silt, reed.Body));
-            Assert.AreEqual(BlockKind.None, truth[silt].Kind);
-
-            var stone = (from x in Enumerable.Range(158, 4)
-                         from y in Enumerable.Range(Ground - 4, 3)
-                         select new Spot(x, y)).ToArray();
-            foreach (Spot spot in stone.Take(11))
-            {
-                Assert.AreEqual(Refusal.None, reed.Guest.Dig(spot, reed.Body));
-                Assert.AreEqual(BlockKind.None, truth[spot].Kind);
-            }
-            double charge = worn ? 1.0 / 18 : 1.0 / 15.75;
-            now += 12 / 7.875 + charge - 1.5 + (enough ? 0.000009 : -0.000009);
-            host.Tick(now);
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(stone.Last(), reed.Body));
-            Assert.AreEqual(enough ? BlockKind.None : BlockKind.Stone, truth[stone.Last()].Kind);
+            WearingFinds(true, ItemKind.FeltSoles);
+            var mind = new OwletMind();
+            var here = new Body(162.5f, Ground + 0.4f, 1, 1);
+            mind.Passes(Tick, host.OwletSees(mind, here));
+            Assert.IsTrue(mind.IsAsleep);
+            Pc wick = Joined(2, 176.5f);
+            mind.Passes(Tick, host.OwletSees(mind, here));
+            Assert.IsFalse(mind.IsAsleep);
+            Leave(wick);
+            Assert.IsTrue(host.OwletSees(mind, here));
         }
 
         [Test]
-        public void DirtyFingernailsLoseAnUnfinishedDigAtHomeAndCannotSwingAsAGhost()
+        public void FeltSolesLeaveWithTheWearerAndFallSilentOnlyAfterConfirmation()
         {
-            LampAt(164);
-            Set(163, Ground, BlockKind.Silt);
-            var who = With(new Stack(ItemKind.DirtyFingernails, 1));
-            Assert.IsTrue(who.Bag.Wear(10, ItemKind.DirtyFingernails));
-            Pc reed = JoinedHere(1, 160.5f, who);
-            Joined(2, 170.5f);
-            var hand = new WorldHand(reed.Guest, who);
-            HandInput dig = Point(163.5f, Ground + 0.5f, use: true);
-            Use(hand, reed, dig, 0.18);
-            Assert.Greater(hand.Progress, 0);
-            Assert.AreEqual(HealUse.Begin, HomeKey(reed));
-            SendHeld(reed);
-            Play(3.2);
-            Assert.AreEqual(HomeResult.Arrived, reed.Guest.HomeAnswer);
-            Use(hand, reed, dig, 0.12);
-            Assert.AreEqual(BlockKind.Silt, KindAt(163, Ground));
-            Assert.Greater(hand.Progress, 0);
-            Assert.IsTrue(host.Hurt(1, 100, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(LifeState.Ghost, Life(1).State);
-            Use(hand, reed, dig, 0.04);
-            Assert.AreEqual(0, hand.Progress);
-        }
-
-        // Slice 4: Bucket and Spade (#3H.2).
-
-        [Test]
-        public void BucketAndSpadeDoublesOnlyNaturalUnlentLooseGroundAndNeverObjectsWallsOrFalls([Values] bool local)
-        {
-            Spot naturalSand = new Spot(162, Ground), onLamp = new Spot(163, Ground), wallSpot = new Spot(162, Ground - 1),
-                secondSand = new Spot(163, Ground - 1), stoneSpot = new Spot(161, Ground - 1);
-            truth[naturalSand] = new Block(BlockKind.Sand);
-            truth[onLamp] = new Block(BlockKind.Sand);
-            truth[wallSpot] = new Block(BlockKind.Sand, wall: WallKind.BuiltStone);
-            truth[secondSand] = new Block(BlockKind.Sand);
-            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(163, Ground + 1)));
-
-            SavedCharacter full = With(new Stack(ItemKind.BucketAndSpade, 1), new Stack(ItemKind.DirtyFingernails, 1),
-                new Stack(ItemKind.RoundEyes, 1));
-            Assert.IsTrue(full.Bag.Wear(10, ItemKind.BucketAndSpade));
-            Assert.IsTrue(full.Bag.Wear(11, ItemKind.DirtyFingernails));
-            Assert.IsTrue(full.Bag.Wear(12, ItemKind.RoundEyes));
-            for (int place = 1; place < Bag.Places; place++)
-                if (full.Bag[place].IsNothing)
-                    full.Bag.Put(place, new Stack(ItemKind.Brick, 1));
-
-            Pc reed = local ? JoinedHere(1, 160.5f, full) : Joined(1, 160.5f, full);
-            Pc friend = Joined(2, 164.5f, With(new Stack(ItemKind.Sand, 2)));
-
-            IReadOnlyList<Stack> LooseAt(Spot spot) =>
-                loose.Ids.Where(id => loose.At(id) == spot).Select(id => loose[id]).ToList();
-
-            // Both reach naturalSand; winner digs first -> one loose stack of 2 even with a full bag, friend's dig gets nothing.
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(naturalSand, reed.Body));
-            byte[] original = reed.ToHost?.Sent.Last();
-            PlayATick();
-            Assert.AreEqual(Refusal.None, friend.Guest.Dig(naturalSand, friend.Body));
-            Play(0.5);
-            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 2) }, LooseAt(naturalSand));
-            CollectionAssert.AreEqual(LooseAt(naturalSand),
-                friend.Guest.Loose.Values.Where(one => one.Spot == naturalSand).Select(one => one.Stack).ToList());
-            Assert.IsEmpty(host.WhoIs(reed.Player).Owed.Things);
-
-            // Place sand back and dig it again -> only 1.
-            Assert.AreEqual(Refusal.None, friend.Guest.Place(10, naturalSand, BlockShape.Full, friend.Body, Nobody));
-            Play(0.5);
-            if (original != null)
-                host.Hear(reed.Player, original);
-            Assert.IsTrue(truth[naturalSand].IsPlaced, "a replay cannot dig its replacement");
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(naturalSand, reed.Body));
-            Play(0.5);
-            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 2), new Stack(ItemKind.Sand, 1) }, LooseAt(naturalSand));
-
-            // Dislodged object stays 1 while natural sand doubles; built wall stays 1; Firm stone stays 1.
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(onLamp, reed.Body));
-            Play(0.5);
-            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 2) }, LooseAt(onLamp));
-            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Lamp, 1) }, LooseAt(new Spot(163, Ground + 1)));
-
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(wallSpot, reed.Body));
-            Play(0.5);
-            Assert.AreEqual(Refusal.None, reed.Guest.BreakWall(wallSpot, reed.Body));
-            Play(0.5);
-            CollectionAssert.AreEquivalent(new[] { new Stack(ItemKind.Sand, 2), new Stack(ItemKind.StoneWall, 1) }, LooseAt(wallSpot));
-
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(stoneSpot, reed.Body));
-            Play(0.5);
-            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Stone, 1) }, LooseAt(stoneSpot));
-
-            // Natural lent Spot gives 0.
-            var lentSand = new Spot(157, Ground);
-            truth[lentSand] = new Block(BlockKind.Sand);
-            host.Changed(lentSand);
-            Play(0.5);
-            HushFights();
-            host.BossFightsOn(Hush.Number, new Area(lentSand.X, Ground, 1, 1));
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(lentSand, reed.Body));
-            Play(0.5);
-            Assert.AreEqual(BlockKind.None, truth[lentSand].Kind);
-            Assert.IsEmpty(LooseAt(lentSand));
-
-            // Make room, remove Bucket before the winning dig -> 1.
-            Assert.AreEqual(Refusal.None, reed.Guest.Throw(10, 1, 160.5f, Ground + 0.5f, reed.Body));
-            Play(0.5);
-            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
-            Play(0.5);
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(secondSand, reed.Body));
-            Play(0.5);
-            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 1) }, LooseAt(secondSand));
-        }
-
-        [Test]
-        public void BucketAndSpadeFollowsNaturalVsPlacedThroughFallingSand()
-        {
-            // Natural sand at 163, Ground + 2 over Stone at 163, Ground + 1 over air at 163, Ground.
-            truth[new Spot(163, Ground)] = new Block(BlockKind.None);
-            truth[new Spot(163, Ground + 1)] = new Block(BlockKind.Stone);
-            truth[new Spot(163, Ground + 2)] = new Block(BlockKind.Sand);
-            // Placed sand at 164, Ground + 2 over Stone at 164, Ground + 1 over air at 164, Ground.
-            truth[new Spot(164, Ground)] = new Block(BlockKind.None);
-            truth[new Spot(164, Ground + 1)] = new Block(BlockKind.Stone);
-            truth[new Spot(164, Ground + 2)] = default(Block).Placed(BlockKind.Sand);
-            // Natural sand falling onto a lent Spot at 166, Ground.
-            truth[new Spot(166, Ground)] = new Block(BlockKind.None);
-            truth[new Spot(166, Ground + 1)] = new Block(BlockKind.Stone);
-            truth[new Spot(166, Ground + 2)] = new Block(BlockKind.Sand);
-            // Two high natural sand at 168, Ground + 11..12 over Stone at Ground + 10; Timber arrives at Ground + 1 mid-fall so the second spills as 1.
-            truth[new Spot(168, Ground)] = new Block(BlockKind.None);
-            truth[new Spot(168, Ground + 1)] = new Block(BlockKind.None, wall: WallKind.Stone);
-            truth[new Spot(168, Ground + 10)] = new Block(BlockKind.Stone);
-            truth[new Spot(168, Ground + 11)] = new Block(BlockKind.Sand);
-            truth[new Spot(168, Ground + 12)] = new Block(BlockKind.Sand);
-
-            HushFights();
-            host.BossFightsOn(Hush.Number, new Area(166, Ground, 1, 1));
-
-            Pc reed = Joined(1, 165.5f, With(new Stack(ItemKind.BucketAndSpade, 1)));
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
-
-            IReadOnlyList<Stack> LooseAt(Spot spot) =>
-                loose.Ids.Where(id => loose.At(id) == spot).Select(id => loose[id]).ToList();
-
-            foreach (int x in new[] { 163, 164, 166, 168 })
-                Undercut(x, x == 168 ? Ground + 10 : Ground + 1);
-            // The Guest still sees sand as it leaves. The request arrives while the Spot is empty.
-            Play(LooseFalls.Warning);
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(163, Ground + 2), reed.Body));
-            Play(0.2);
-            Assert.AreEqual(BlockKind.None, truth[new Spot(163, Ground + 2)].Kind);
-            Assert.AreEqual(BlockKind.None, truth[new Spot(163, Ground)].Kind);
-            // Put Timber inside the falling column when only its lowest Block can still land.
-            LooseFall tall = reed.Guest.LooseFalls.Values.Single(fall => fall.From.X == 168);
-            while (tall.FootAt(now) >= Ground + 1)
-                PlayATick();
-            truth[new Spot(168, Ground + 1)] = new Block(BlockKind.None, wall: WallKind.Stone).Placed(BlockKind.Timber);
-            host.Changed(new Spot(168, Ground + 1));
-            Play(2.0);
-            Assert.IsEmpty(LooseAt(new Spot(163, Ground + 2)));
-            Assert.IsTrue(truth[new Spot(166, Ground)].IsPlaced);
-            Assert.AreEqual(BlockKind.Sand, truth[new Spot(168, Ground)].Kind);
-
-            // Settled natural sand -> 2; settled placed sand -> 1; natural sand settled onto lent -> marked Placed -> 1; blocked fall -> 1.
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(163, Ground), reed.Body));
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(164, Ground), reed.Body));
-            Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(166, Ground), reed.Body));
-            Play(0.5);
-
-            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 2) }, LooseAt(new Spot(163, Ground)));
-            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 1) }, LooseAt(new Spot(164, Ground)));
-            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 1) }, LooseAt(new Spot(166, Ground)));
-            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 1) }, LooseAt(new Spot(168, Ground + 2)));
-        }
-
-        // Slice 5: One More Coat (#3H.2).
-
-        [Test]
-        public void OneMoreCoatStartsAgainBetweenTwoTicksButNotOnASingleExchange()
-        {
-            Pc reed = JoinedHere(1, 160.5f, With(new Stack(ItemKind.OneMoreCoat, 1),
-                new Stack(new Thing(ItemKind.OneMoreCoat, colour: 1), 1)));
+            Pc wick = JoinedHere(2, 165, With());
+            Pc reed = Joined(1, character: WithAccessories());
+            reed.ToHost.StandStillUntil(now + 0.5);
             Assert.AreEqual(Refusal.None, reed.Guest.Wear(10, reed.Body));
-            Play(20);
-            Assert.AreEqual(Refusal.None, reed.Guest.Wear(11, reed.Body, Accessory(0)));
-            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(94, Life(1).Health);
-
-            Play(20);
-            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
-            Assert.IsFalse(HostsBag(reed).IsWearing(ItemKind.OneMoreCoat));
-            Assert.AreEqual(Refusal.None, reed.Guest.Wear(11, reed.Body));
-            Assert.IsTrue(HostsBag(reed).IsWearing(ItemKind.OneMoreCoat));
-            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(83, Life(1).Health);
-        }
-
-        [Test]
-        public void OneMoreCoatWaitsForTheHostAndIgnoresARepeatedWear()
-        {
-            Pc reed = Joined(1, character: With(new Stack(ItemKind.OneMoreCoat, 1)));
-            reed.ToHost.StandStillUntil(now + 1);
-            Assert.AreEqual(Refusal.None, reed.Guest.Wear(10, reed.Body));
-            byte[] wear = reed.ToHost.Sent.Last();
-            Play(0.5);
-            Assert.IsFalse(HostsBag(reed).IsWearing(ItemKind.OneMoreCoat));
-            Play(19.6);
-            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(89, Life(1).Health, "the first second was spent on the line");
-            Play(19);
-            host.Hear(reed.Player, wear);
-            Play(1.1);
-            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(83, Life(1).Health);
-        }
-
-        [TestCase(false, false, 11)]
-        [TestCase(false, true, 6)]
-        [TestCase(true, false, 11)]
-        [TestCase(true, true, 6)]
-        public void OneMoreCoatHalvesAtTwentyHostSecondsAndIgnoresSenderClock(bool local, bool twenty, int expected)
-        {
-            Pc reed = local ? JoinedHere(1, 160.5f, With(new Stack(ItemKind.OneMoreCoat, 1)))
-                : Joined(1, 160.5f, With(new Stack(ItemKind.OneMoreCoat, 1)));
-            Assert.AreEqual(Refusal.None, reed.Guest.Wear(10, reed.Body));
-            while (!HostsBag(reed).IsWearing(ItemKind.OneMoreCoat))
-                PlayATick();
-            double equippedAt = local ? now : now - Tick;
-            Play(0.5);
-            HushFights();
-            host.BossHurts = _ => 11;
-            BossAttack slam = Slam(160.5f);
-
-            // Step to just before 20 s (counting PretendLine) or 20.00 s by Host clock; send struck at +20.01 (within HurtsAhead).
-            Play(19.2);
-            double target = equippedAt + (twenty ? (local ? 20.0 : 19.96) : (local ? 19.99 : 19.86));
-            if (target > now)
-            {
-                now = target;
-                host.Tick(now);
-            }
-            var hurts = HurtsOf(reed);
-            reed.Guest.BeHit(HurtBy.Boss(Hush.Number, slam.Number), equippedAt + 20.01, reed.Body);
             Play(0.3);
-
-            Assert.AreEqual(100 - expected, Life(1).Health);
-            CollectionAssert.AreEqual(new[] { (HurtOf.Boss, expected) }, hurts);
-
-            // Second hit inside protection takes 0 and does not alter state.
-            reed.Guest.BeHit(HurtBy.Boss(Hush.Number, Slam(160.5f).Number), now, reed.Body);
-            Play(0.3);
-            CollectionAssert.AreEqual(new[] { (HurtOf.Boss, expected), (HurtOf.Boss, 0) }, hurts);
-        }
-
-        [Test]
-        public void OneMoreCoatKeepsClockOnRefusedHitsAndCactusZeroAndHalvesAfterArmourAndNoArmourHelps()
-        {
-            // Full stage-8 Lamplighter set gives 30 + 40 + 30 = 100 Armour; Mob floor on 100 health is 5, so Coat leaves 3.
-            SavedCharacter armoured = With(
-                new Stack(new Thing(ItemKind.LamplighterCage, 8), 1),
-                new Stack(new Thing(ItemKind.LamplighterCoat, 8), 1),
-                new Stack(new Thing(ItemKind.LamplighterBoots, 8), 1),
-                new Stack(ItemKind.OneMoreCoat, 1));
-            Pc reed = Joined(1, 160.5f, armoured);
-            for (int place = 10; place <= 13; place++)
-                Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(place, reed.Body)));
-            Assert.AreEqual(100, HostsBag(reed).ArmourPoints);
-
-            // Friend with 0 Armour also wears One More Coat.
-            Pc friend = Joined(2, 163.5f, With(new Stack(ItemKind.OneMoreCoat, 1)));
-            Assert.AreEqual(Refusal.None, Asked(friend, friend.Guest.Wear(10, friend.Body)));
-
-            Play(20.1);
-            // 10 raw at 100 Armour -> 5 (floor), halved by Coat -> 3. (Halving before Armour would stay 5.)
-            Assert.IsTrue(host.Hurt(1, 10, HurtFrom.Mob));
-            Assert.AreEqual(97, Life(1).Health);
-
-            // Refused hit (forged attack) on friend at 20 s leaves friend's Coat ready for the next real hit.
-            friend.Guest.BeHit(HurtBy.Host, now, friend.Body);
-            Play(0.3);
-            Assert.AreEqual(100, Life(2).Health);
-            Assert.IsTrue(host.Hurt(2, 11, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(94, Life(2).Health, "6 taken after NoArmourHelps");
-
-            // Accepted hurt restarted friend's clock: immediate next hit after protection takes full 11.
-            Play(1.1);
-            Assert.IsTrue(host.Hurt(2, 11, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(83, Life(2).Health);
-
-            // At 1 health Cactus takes 0 and does not restart Coat's 20 s clock.
-            objects.Put(new WorldObject(ObjectKind.Cactus, new Spot(165, Ground), 3));
-            host.ObjectsChanged(Chunk.Of(new Spot(165, Ground)));
-            Play(1.1);
-            Assert.IsTrue(host.Hurt(2, Life(2).Health - 1, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(1, Life(2).Health);
-            Play(20.1);
-            var cactusBody = new Body(165.5f, Ground + 0.4f, 0.8f, 0.8f);
-            host.See(2, cactusBody);
-            friend.Guest.BeHit(HurtBy.Cactus(new Spot(165, Ground)), now, cactusBody);
-            Play(0.3);
-            Assert.AreEqual(1, Life(2).Health);
-            host.GiveHealth(2, 100);
-            Assert.IsTrue(host.Hurt(2, 11, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(94, Life(2).Health, "still ready after 0 cactus hurt");
-        }
-
-        [Test]
-        public void OneMoreCoatHalvesPinsAndFallingLooseGround()
-        {
-            (_, int organ) = TrapCellar();
-            Pc reed = Joined(1, 160.5f, With(new Stack(ItemKind.OneMoreCoat, 1)));
-            List<(HurtOf, int)> hurts = TrapHurts(reed);
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
-
-            // Prepare falling natural sand above 175, Ground for friend (clear of the trap cellar).
-            truth[new Spot(175, Ground + 3)] = new Block(BlockKind.Stone);
-            truth[new Spot(175, Ground + 4)] = new Block(BlockKind.Sand);
-            Pc friend = Joined(2, 175.5f, With(new Stack(ItemKind.OneMoreCoat, 1)));
-            Assert.AreEqual(Refusal.None, Asked(friend, friend.Guest.Wear(10, friend.Body)));
-
-            Play(20.1);
-            TrapWalk(reed, 156.5f);
-            Play(1.0);
-            double began = reed.Guest.Traps[organ].Began;
-            TrapClaim(reed, organ, began, 0, 0.93);
-            Undercut(175, Ground + 3);
-            Play(2.0);
-
-            int pinDamage = (PinOrgan.ToPlayers + 1) / 2;
-            Assert.AreEqual(100 - pinDamage, Life(1).Health);
-            CollectionAssert.AreEqual(new[] { (HurtOf.Trap, pinDamage) }, hurts);
-
-            int fallDamage = (WorldHost.LooseGroundHurts + 1) / 2;
-            Assert.AreEqual(100 - fallDamage, Life(2).Health);
-        }
-
-        [Test]
-        public void OneMoreCoatKeepsClockThroughHideSwapAndHomeAndResetsOnRemovalFallAndRejoin()
-        {
-            LampAt(185);
-            SavedCharacter who = With(new Stack(ItemKind.OneMoreCoat, 1), new Stack(ItemKind.OneMoreCoat, 1));
-            for (int place = 1; place < Bag.Places; place++)
-                if (who.Bag[place].IsNothing)
-                    who.Bag.Put(place, new Stack(ItemKind.Brick, 1));
-            Pc reed = Joined(1, 160.5f, who);
-            Pc watcher = Joined(2, 163.5f);
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(11, reed.Body)));
-
-            // Fill places 10 and 11 with non-Coat items so every bag slot is occupied and TakeOff(Accessory(0)) is refused.
-            int timber = loose.Add(new Stack(ItemKind.Timber, 1), OnGround(160));
-            int sand = loose.Add(new Stack(ItemKind.Sand, 1), OnGround(160));
+            Assert.IsFalse(reed.Guest.SilentFeet(1));
+            Assert.IsFalse(wick.Guest.SilentFeet(1));
             Play(0.5);
-            Assert.AreEqual(Refusal.None, reed.Guest.PickUp(timber, reed.Body));
-            Assert.AreEqual(Refusal.None, reed.Guest.PickUp(sand, reed.Body));
-            Play(0.5);
-
-            // Hide, refused TakeOff, swap Coat for Coat in Accessory(0), remove 1 of 2 -> clock stays running.
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.HideWear(Accessory(0), true, reed.Body)));
-            Assert.AreEqual(Refusal.NoRoom, Asked(reed, reed.Guest.TakeOff(Accessory(0), reed.Body)));
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Throw(11, 1, 162.5f, Ground + 0.5f, reed.Body)));
-            int thirdCoat = loose.Add(new Stack(new Thing(ItemKind.OneMoreCoat, colour: 1), 1), OnGround(160));
-            Play(0.5);
-            Assert.AreEqual(Refusal.None, reed.Guest.PickUp(thirdCoat, reed.Body));
-            Play(0.5);
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(11, reed.Body, Accessory(0))));
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Throw(11, 1, 162.5f, Ground + 0.5f, reed.Body)));
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.TakeOff(Accessory(1), reed.Body)));
-
-            // Around 16 s worn, start Home: arrives at ~19.2 s; wait 1.5 s -> Coat finishes > 20 s (6 instead of 11).
-            Play(10.0);
-            Assert.AreEqual(HealUse.Begin, HomeKey(reed));
-            Play(0.5);
-            SendHeld(reed);
-            Play(3.2);
-            AssertAt(186.5f, reed.Body);
-            Play(1.5);
-            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(94, Life(1).Health, "home kept Coat's original clock");
-
-            // Taking off last Coat resets clock; re-wearing starts 20 s fresh.
-            Play(20.1);
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Throw(11, 1, 186.5f, Ground + 0.5f, reed.Body)));
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.TakeOff(Accessory(0), reed.Body)));
-            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(11, reed.Body)));
-            Play(1.0);
-            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(83, Life(1).Health);
-
-            // Falling to Ghost and getting up resets Coat's clock.
-            Play(19.0);
-            Assert.IsTrue(host.Hurt(1, 200, HurtFrom.NoArmourHelps));
-            Play(0.3);
-            Assert.AreEqual(LifeState.Ghost, Life(1).State);
-            host.See(2, reed.Body);
-            Play(4.0);
-            Assert.AreEqual(LifeState.Stands, Life(1).State);
-            // Over 20 seconds since the fatal hit, less than 20 since getting up.
-            Play(16.5);
-            int healthAfterGetUp = Life(1).Health;
-            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(healthAfterGetUp - 11, Life(1).Health, "getting up restarts Coat");
-
-            // Leaving after 19 s and rejoining costs all 20 s.
-            Play(19.0);
-            SavedCharacter saved = AsTheyWere(reed);
+            Assert.IsTrue(wick.Guest.SilentFeet(1));
             Leave(reed);
+            Assert.IsFalse(wick.Guest.SilentFeet(1));
+            Joined(1);
+            Assert.IsFalse(wick.Guest.SilentFeet(1));
+        }
+
+        [Test]
+        public void FeltSolesIgnoreBrokenFeetAndLightMessagesAndStopOnFalling()
+        {
+            WearingFinds(true, ItemKind.FeltSoles);
+            Pc wick = Joined(2);
+            byte[] state = wick.ToGuest.Sent.Last(b => b[0] == 161 && BitConverter.ToInt32(b, 1) == 1);
+            Assert.AreEqual(14, state.Length);
+            Assert.IsFalse(wick.ToGuest.Sent.Any(b => b[0] == 161 && BitConverter.ToInt32(b, 1) == 2),
+                "Ordinary footsteps and an unlit Fuse are the default on joining.");
+            byte[] loud = (byte[])state.Clone();
+            loud[5] = 0;
+            for (int length = 0; length < loud.Length; length++)
+            {
+                wick.Guest.Hear(loud.Take(length).ToArray());
+                Assert.IsTrue(wick.Guest.SilentFeet(1));
+            }
+            wick.Guest.Hear(loud.Append((byte)0).ToArray());
+            foreach (double bad in new[] { double.NaN, double.PositiveInfinity, -1 })
+            {
+                BitConverter.GetBytes(bad).CopyTo(loud, 6);
+                wick.Guest.Hear(loud);
+                Assert.IsTrue(wick.Guest.SilentFeet(1));
+            }
+            host.Hurt(1, 200, HurtFrom.Boss);
+            Play(0.4);
+            Assert.IsFalse(wick.Guest.SilentFeet(1));
+            state = (byte[])state.Clone();
+            state[5] = 2;
+            wick.Guest.Hear(state);
+            Assert.IsFalse(wick.Guest.SilentFeet(1));
+        }
+
+        private Pc ReadyToHeal(bool local, params ItemKind[] worn)
+        {
+            Pc reed = WearingFinds(local, worn);
+            Assert.IsTrue(host.Hurt(1, 50, HurtFrom.Boss));
+            host.GiveLight(1, 9);
+            Play(0.4);
+            return reed;
+        }
+
+        private float ReachOf(Pc listener, Pc who, double when) =>
+            listener.Guest.Shining(who.Player, who.Body, when).Value.Reach;
+
+        [Test]
+        public void SpareFuseDoublesThePaidLightForFiveSecondsAndRefreshes()
+        {
+            Pc reed = ReadyToHeal(true, ItemKind.SpareFuse, ItemKind.RoundEyes);
+            var thief = new Body(170.5f, reed.Body.Y, 1, 1);
+            TickAt(9.2);
+            reed.Guest.Heal(reed.Body);
+            TickAt(9.99);
+            Assert.AreEqual(8, ReachOf(reed, reed, now));
+            Assert.IsFalse(host.ThiefIsLit(thief));
+            TickAt(10);
+            Assert.AreEqual(13.2f, ReachOf(reed, reed, now));
+            Assert.IsTrue(host.ThiefIsLit(thief));
+            Assert.IsFalse(host.ThiefIsLit(new Body(150.5f, reed.Body.Y, 1, 1)));
+            Wall(166);
+            Assert.IsFalse(host.ThiefIsLit(thief));
+            truth[new Spot(166, Ground)] = default;
+
+            TickAt(13.2);
+            reed.Guest.Heal(reed.Body);
+            TickAt(14);
+            Assert.AreEqual(3, Life(1).Light);
+            Assert.AreEqual(10.6f, ReachOf(reed, reed, now));
+            var picture = new LightPicture(truth);
+            var view = new Picture(165, Ground + 1);
+            byte LampAtTen()
+            {
+                picture.Update(view, new[] { reed.Guest.Shining(1, reed.Body, now).Value }, Array.Empty<LightSource>(), 0);
+                return picture[new Spot(170, Ground)].Lamp;
+            }
+            TickAt(18.5);
+            Assert.IsTrue(host.ThiefIsLit(thief));
+            Assert.AreEqual(10.6f, ReachOf(reed, reed, now));
+            Assert.Greater(LampAtTen(), 0);
+            TickAt(19);
+            Assert.AreEqual(5.3f, ReachOf(reed, reed, now));
+            Assert.IsFalse(host.ThiefIsLit(thief));
+            Assert.AreEqual(0, LampAtTen());
+        }
+
+        [Test]
+        public void SpareFuseIsOneClockForBothPCsAndLateFriends([Values] bool local)
+        {
+            Pc reed = ReadyToHeal(local, ItemKind.SpareFuse, ItemKind.SpareFuse);
+            reed.Guest.Heal(reed.Body);
+            Play(0.4);
+            double at = Life(1).HealsAt.Value;
+            TickAt(at);
+            Play(0.3);
+            Assert.AreEqual(13.2f, ReachOf(reed, reed, now));
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+            Play(0.4);
+            TickAt(at + 4);
+            Pc late = Connect(2);
+            late.Guest.Join();
             Play(0.5);
-            reed = Joined(1, 160.5f, saved);
-            Play(1.5);
-            int healthAfterRejoin = Life(1).Health;
-            Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
-            Assert.AreEqual(healthAfterRejoin - 11, Life(1).Health, "rejoining restarts Coat");
-            Assert.NotNull(watcher);
+            Assert.AreEqual(13.2f, ReachOf(late, reed, now));
+            byte[] copy = late.ToGuest.Sent.Last(b => b[0] == 161 && BitConverter.ToInt32(b, 1) == 1);
+            Assert.AreEqual(at + 5, BitConverter.ToDouble(copy, 6));
+            late.Guest.Hear(copy);
+            Assert.AreEqual(6.6f, ReachOf(late, reed, at + 5));
+            Play(0.8);
+            Assert.AreEqual(6.6f, ReachOf(reed, reed, now));
+            Assert.AreEqual(0, BitConverter.ToDouble(late.ToGuest.Sent.Last(b => b[0] == 161 && BitConverter.ToInt32(b, 1) == 1), 6));
+        }
+
+        [Test]
+        public void SpareFuseNeedsPaymentAndWearAtTheFinish()
+        {
+            Pc reed = ReadyToHeal(true, ItemKind.SpareFuse);
+            reed.Guest.Heal(reed.Body);
+            Play(0.3);
+            reed.Guest.StopHeal(reed.Body);
+            host.GiveHealth(1, 3);
+            Play(1);
+            Assert.AreEqual(8, ReachOf(reed, reed, now));
+            reed.Guest.Heal(reed.Body);
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+            Play(1);
+            Assert.AreEqual(6.6f, ReachOf(reed, reed, now));
+            Bag bag = HostsBag(reed);
+            int slot = Enumerable.Range(0, Bag.Places).First(i => bag[i].Kind == ItemKind.SpareFuse);
+            reed.Guest.Heal(reed.Body);
+            Assert.AreEqual(Refusal.None, reed.Guest.Wear(slot, reed.Body));
+            Play(1);
+            Assert.AreEqual(10.6f, ReachOf(reed, reed, now));
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+            Assert.AreEqual(5.3f, ReachOf(reed, reed, now));
+            Assert.AreEqual(Refusal.None, reed.Guest.Wear(slot, reed.Body));
+            Assert.AreEqual(5.3f, ReachOf(reed, reed, now));
+        }
+
+        [TestCase(2, 8f, 8.01f)]
+        [TestCase(1, 6.66f, 6.68f)]
+        public void RoundEyesTakeOneThirdMoreWithoutRounding(int light, float edge, float beyond)
+        {
+            var spirit = new ShiningPlayer(1, new Body(0, 0, 1, 1), light, 4);
+            Assert.IsTrue(spirit.InOutlineRange(new Body(edge, 0, 1, 1)));
+            Assert.IsFalse(spirit.InOutlineRange(new Body(beyond, 0, 3, 3)));
+        }
+
+        [Test]
+        public void RoundEyesReadTheDarkCentreForTheOwnerAlone([Values] bool local)
+        {
+            Pc reed = WearingFinds(local, ItemKind.RoundEyes);
+            Pc wick = Joined(2);
+            int mob = Dummy(167, up: 0.4f);
+            Play(0.4);
+            var view = new Picture(164, Ground + 1);
+            var picture = new LightPicture(reed.Guest.World);
+            picture.Update(view, Array.Empty<ShiningPlayer>(), Array.Empty<LightSource>(), 0);
+            int cell = (Ground - picture.Corner.Y) * picture.Width + 167 - picture.Corner.X;
+            bool Outlined(Pc pc, Picture screen) => pc.Guest.Outlines(mob, pc.Body, screen, picture, now);
+            picture.Darkness[cell] = 127;
+            Assert.IsFalse(Outlined(reed, view));
+            picture.Darkness[cell] = 128;
+            Assert.IsTrue(Outlined(reed, view));
+            Assert.IsFalse(Outlined(wick, view));
+            Assert.IsFalse(Outlined(reed, new Picture(160, Ground + 1, 10, 8)));
+            Assert.AreEqual(128, picture.Darkness[cell]);
+            reed.Guest.World[new Spot(163, Ground)] = new Block(BlockKind.Stone);
+            Assert.IsFalse(Outlined(reed, view));
+        }
+
+        [Test]
+        public void RoundEyesUseTheFuseFirstAndLoseItsReachAtExpiry()
+        {
+            Pc reed = ReadyToHeal(true, ItemKind.SpareFuse, ItemKind.RoundEyes);
+            int near = Dummy(174.63f, up: 0.4f), far = Dummy(174.65f, up: 0.4f);
+            TickAt(9.2);
+            reed.Guest.Heal(reed.Body);
+            TickAt(10);
+            TickAt(13.2);
+            reed.Guest.Heal(reed.Body);
+            TickAt(14);
+            var view = new Picture(168, Ground + 1);
+            var picture = new LightPicture(truth);
+            picture.Update(view, Array.Empty<ShiningPlayer>(), Array.Empty<LightSource>(), 0);
+            Assert.IsTrue(reed.Guest.Outlines(near, reed.Body, view, picture, 18.5));
+            Assert.IsFalse(reed.Guest.Outlines(far, reed.Body, view, picture, 18.5));
+            Assert.IsFalse(reed.Guest.Outlines(near, reed.Body, view, picture, 19));
+        }
+
+        [Test]
+        public void HoldYourBreathHidesOnlyBeyondSixAndBeforeChoosing([Values] bool local)
+        {
+            Pc reed = WearingFinds(local, ItemKind.HoldYourBreath);
+            Joined(2, 174.51f);
+            host.See(1, reed.Body, jumped: true);
+            double start = now;
+            int? Chosen(float x) => MothLamp.Brightest(truth, new Body(x, reed.Body.Y, 1, 1),
+                host.PlayersForMobs(), Array.Empty<Spot>(), false)?.Player;
+            TickAt(start + 0.49);
+            Assert.AreEqual(1, Chosen(166.51f));
+            TickAt(start + 0.5);
+            Assert.AreEqual(1, Chosen(166.5f));
+            Assert.AreEqual(2, Chosen(166.51f));
+            Move(reed, 160.53f);
+            Assert.AreEqual(2, Chosen(166.54f));
+            Move(reed, 160.56f);
+            Assert.AreEqual(1, Chosen(166.57f));
+        }
+
+        [Test]
+        public void HoldYourBreathLeavesLampWarmthAndIgnoresAStationaryHeal()
+        {
+            Pc reed = ReadyToHeal(true, ItemKind.HoldYourBreath);
+            var nose = new NineBreaths();
+            var body = new Body(162.5f, Ground + 0.4f, 1, 1);
+            Warm? Feels(params Warm[] lamps) => nose.Nearest(body, host.PlayersForMobs(), lamps);
+            reed.Guest.Heal(reed.Body);
+            Assert.IsTrue(Feels().Value.IsHot);
+            TickAt(0.5);
+            Assert.IsNull(Feels());
+            Assert.AreEqual(170f, Feels(Warm.Lamp(170, Ground)).Value.X);
+            Move(reed, 160.56f);
+            Assert.AreEqual(160.56f, Feels().Value.X);
+        }
+
+        [Test]
+        public void HoldYourBreathStartsOverOnLandingOrLosingTheLastCopy()
+        {
+            Pc reed = WearingFinds(true, ItemKind.HoldYourBreath, ItemKind.HoldYourBreath);
+            var floor = new Spot(160, Ground - 1);
+            truth[floor] = default;
+            bool Hidden() => host.PlayersForMobs().Single().HoldingBreath;
+            TickAt(1);
+            Assert.IsFalse(Hidden());
+            truth[floor] = new Block(BlockKind.Stone, BlockShape.Platform);
+            TickAt(1.1);
+            TickAt(1.6);
+            Assert.IsTrue(Hidden());
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(1), reed.Body));
+            Assert.IsTrue(Hidden());
+            host.See(1, reed.Body, jumped: true);
+            Assert.IsFalse(Hidden());
+            TickAt(2.1);
+            Assert.IsTrue(Hidden());
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+            Assert.IsFalse(Hidden());
+        }
+
+        [Test]
+        public void HoldYourBreathHidesThePlayerButKeepsTheirLight()
+        {
+            Pc reed = WearingFinds(true, ItemKind.HoldYourBreath);
+            host.GiveLight(1, 9);
+            var there = new Body(167.5f, reed.Body.Y, 1, 1);
+            bool Seen() => ButtonThief.Sees(truth, there, host.PlayersForMobs().Single(), false);
+            Assert.IsTrue(Seen());
+            TickAt(0.5);
+            Assert.IsFalse(Seen());
+            Assert.IsFalse(host.OwletSees(new OwletMind(), there));
+            Assert.IsTrue(host.ThiefIsLit(there));
+            Move(reed, 160.56f);
+            Assert.IsTrue(host.OwletSees(new OwletMind(), there));
+            Assert.IsTrue(Seen());
+        }
+
+        private (int Id, Lantern.Rules.UmbrellaBat Mind) StuckBat()
+        {
+            var bat = new Lantern.Rules.UmbrellaBat(new Spot(163, Ground + 5));
+            int id = Mobs.Add(new MobState(MobKind.UmbrellaBat, bat.Body.X, bat.Body.Y, true));
+            for (int i = 0; i < 100 && bat.Phase != BatPhase.Sticks; i++)
+            {
+                bat.Passes(truth, 0.02, Array.Empty<SeenPlayer>());
+                host.ShowBat(id, bat);
+            }
+            Assert.AreEqual(MobAct.Rests, Mobs[id].Act);
+            return (id, bat);
+        }
+
+        private void RestBat(int id, Lantern.Rules.UmbrellaBat bat, int tenths)
+        {
+            for (int i = 0; i < tenths; i++)
+            {
+                bat.Passes(truth, 0.1, Array.Empty<SeenPlayer>());
+                host.ShowBat(id, bat);
+            }
+        }
+
+        private static (float X, float Y)? Knot(Pc pc, double time) =>
+            pc.Guest.KnotSwing(time, pc.Body, new ThreadInput { Held = true });
+
+        [Test]
+        public void SecondKnotKeepsOnlyTheOldTopUntilHalfASecondAfterOpening([Values] bool local, [Values] bool late)
+        {
+            Pc reed = WearingFinds(local, ItemKind.SecondKnot);
+            Pc wick = Joined(2, 161.5f);
+            var (id, bat) = StuckBat();
+            var top = Lantern.Rules.UmbrellaBat.HookOf(Mobs[id]);
+            double stuck = now;
+            Holds(reed, ThreadEnd.OnMob(id));
+            Holds(wick, ThreadEnd.OnMob(id));
+            if (late)
+                foreach (int x in new[] { 162, 164 })
+                    truth[new Spot(x, Ground)] = new Block(BlockKind.Stone);
+            TickAt(stuck + 2);
+            RestBat(id, bat, 20);
+            if (late)
+            {
+                Assert.AreEqual(ThreadEnd.OnMob(id), host.ThreadOf(1));
+                truth[new Spot(162, Ground)] = default;
+                TickAt(stuck + 3);
+                RestBat(id, bat, 10);
+            }
+            double opened = now;
+            Assert.AreEqual(MobAct.Flies, Mobs[id].Act);
+            Assert.IsTrue(host.ThreadOf(1).IsNothing && host.ThreadOf(2).IsNothing);
+            Play(0.2);
+            Assert.IsTrue(reed.Guest.Held.IsNothing && wick.Guest.Held.IsNothing);
+            Assert.IsNull(Knot(wick, now));
+            Assert.AreEqual(12, wick.ToGuest.Sent.Last(b => b[0] == 79 && BitConverter.ToInt32(b, 1) == 1).Length);
+            Assert.IsTrue(reed.Guest.OnThread(Plain(reed, ItemKind.StrayHand), 9, 0).Thread.IsNothing);
+            TickAt(opened + 0.3);
+            Assert.AreEqual(9f, reed.Guest.OnThread(Plain(reed, ItemKind.Springbow), 9, 0).MovesX);
+            TickAt(opened + 0.31);
+            Assert.IsTrue(reed.Guest.OnThread(Plain(reed, ItemKind.Springbow), 9, 0).Thread.IsNothing);
+            Assert.AreEqual(top, Knot(reed, opened + 0.499));
+            Assert.IsNull(Knot(reed, opened + 0.5));
+            Assert.IsFalse(reed.Guest.Threads.ContainsKey(1));
+        }
+
+        [TestCase("dug")]
+        [TestCase("cut")]
+        [TestCase("released")]
+        [TestCase("replaced")]
+        [TestCase("removed")]
+        [TestCase("jump")]
+        [TestCase("dash")]
+        [TestCase("control")]
+        [TestCase("wall")]
+        [TestCase("let go")]
+        public void SecondKnotCannotReturnAfterTheSwingEnds(string why)
+        {
+            Pc reed = WearingFinds(true, ItemKind.SecondKnot);
+            var (id, bat) = StuckBat();
+            Holds(reed, ThreadEnd.OnMob(id));
+            if (why == "dug") truth[new Spot(163, Ground - 1)] = default;
+            if (why == "cut") host.CutThread(1);
+            if (why == "released") reed.Guest.LetGo(reed.Body);
+            if (why == "replaced") reed.Guest.Hold(ThreadEnd.OnMob(Dummy(165)), reed.Body);
+            RestBat(id, bat, why == "dug" ? 1 : 20);
+            if (why is "dug" or "cut" or "released" or "replaced")
+            {
+                Assert.IsNull(Knot(reed, now));
+                return;
+            }
+            Assert.IsNotNull(Knot(reed, now));
+            if (why == "removed")
+            {
+                Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+                int slot = Enumerable.Range(0, Bag.Places).First(i => reed.Character.Bag[i].Kind == ItemKind.SecondKnot);
+                Assert.AreEqual(Refusal.None, reed.Guest.Wear(slot, reed.Body));
+            }
+            var wall = new Spot(161, Ground);
+            if (why == "wall") truth[wall] = new Block(BlockKind.Stone);
+            Assert.IsNull(reed.Guest.KnotSwing(now + 0.2, reed.Body, new ThreadInput
+            {
+                Held = why != "let go", Jump = why == "jump", Dash = why == "dash", Controlled = why == "control"
+            }));
+            truth[wall] = default;
+            Assert.IsNull(Knot(reed, now + 0.3));
+        }
+
+        [TestCase("late")]
+        [TestCase("expired")]
+        [TestCase("released")]
+        [TestCase("replaced")]
+        public void SecondKnotCanOnlyComeOnceForThatHold(string delivery)
+        {
+            Pc reed = WearingFinds(false, ItemKind.SecondKnot);
+            var (id, bat) = StuckBat();
+            Holds(reed, ThreadEnd.OnMob(id));
+            reed.ToGuest.StandStillUntil(now + 1);
+            RestBat(id, bat, 20);
+            byte[] grant = reed.ToGuest.Sent.Last(b => b[0] == 79);
+            Assert.AreEqual(28, grant.Length);
+            void Corrupt(int start, byte[] bytes)
+            {
+                byte[] bad = (byte[])grant.Clone();
+                bytes.CopyTo(bad, start);
+                reed.Guest.Hear(bad);
+                Assert.AreEqual(ThreadEnd.OnMob(id), reed.Guest.Held);
+            }
+            Corrupt(10, new byte[] { 1 });
+            Corrupt(11, new byte[] { 2 });
+            Corrupt(12, BitConverter.GetBytes(float.NaN));
+            Corrupt(16, BitConverter.GetBytes(-1f));
+            Corrupt(20, BitConverter.GetBytes(double.PositiveInfinity));
+            reed.Guest.Hear(grant.Append((byte)0).ToArray());
+            reed.Guest.Hear(grant.Take(27).ToArray());
+            Assert.AreEqual(ThreadEnd.OnMob(id), reed.Guest.Held);
+
+            if (delivery == "released") reed.Guest.LetGo(reed.Body);
+            if (delivery == "replaced") reed.Guest.Hold(ThreadEnd.OnMob(id), reed.Body);
+            Play(delivery == "expired" ? 0.6 : 0.15);
+            reed.Guest.Hear(grant);
+            Assert.AreEqual(delivery == "late", Knot(reed, now).HasValue);
+            Assert.AreEqual(delivery == "replaced", !reed.Guest.Held.IsNothing);
+            reed.Guest.LetGo(reed.Body);
+            reed.Guest.Hear(grant);
+            Assert.IsNull(Knot(reed, now));
+        }
+
+        [Test]
+        public void SecondKnotGivesNoSwingFromEitherEndOfTheCloth()
+        {
+            Pc reed = WearingFinds(true, ItemKind.SecondKnot);
+            int mob = Mummy();
+            Holds(reed, ThreadEnd.OnMob(mob));
+            reed.Guest.LetGo(reed.Body);
+            Assert.IsNull(Knot(reed, now));
+            Mobs.Set(mob, Mobs[mob].Doing(MobAct.Warns, now));
+            Assert.AreEqual(Refusal.None, reed.Guest.Pull(ThreadEnd.OnLooseEnd(mob), reed.Body));
+            Assert.AreEqual(MobAct.Spins, Mobs[mob].Act);
+            Assert.IsNull(Knot(reed, now));
+            double since = Mobs[mob].Since;
+            TickAt(since + 1.49);
+            Assert.AreEqual(MobAct.Spins, Mobs[mob].Act);
+            TickAt(since + 1.51);
+            Assert.AreEqual(MobAct.Goes, Mobs[mob].Act);
+        }
+
+        [Test]
+        public void SecondKnotCannotAimANewLongSting()
+        {
+            SavedCharacter who = Armed(ItemKind.SecondKnot, ItemKind.LongSting);
+            Assert.IsTrue(who.Bag.Wear(10, ItemKind.SecondKnot, Accessory(0)));
+            Pc reed = JoinedHere(1, 160.5f, who);
+            var (id, bat) = StuckBat();
+            ThreadEnd end = ThreadEnd.OnMob(id);
+            Holds(reed, end);
+            RestBat(id, bat, 20);
+            Assert.IsNotNull(Knot(reed, now));
+            reed.Guest.Use(new Blow(1, ++lastUse, ItemKind.LongSting, ItemKind.LongSting,
+                reed.Body.X, reed.Body.Y, 0, 0, now, thread: end), reed.Body);
+            Assert.IsEmpty(reed.Guest.Lines);
+        }
+
+        [Test]
+        public void SecondKnotNeedsSupportEvenOnTheLastTickOfRest()
+        {
+            Pc reed = WearingFinds(true, ItemKind.SecondKnot);
+            SavedCharacter who = With(new Stack(ItemKind.SecondKnot, 1));
+            Assert.IsTrue(who.Bag.Wear(10, ItemKind.SecondKnot, Accessory(0)));
+            Pc wick = Joined(2, 161.5f, who);
+            var (id, bat) = StuckBat();
+            Holds(reed, ThreadEnd.OnMob(id));
+            Holds(wick, ThreadEnd.OnMob(id));
+            RestBat(id, bat, 19);
+            truth[new Spot(163, Ground - 1)] = default;
+            RestBat(id, bat, 1);
+            Assert.AreEqual(MobAct.Flies, Mobs[id].Act);
+            Play(0.2);
+            foreach (Pc pc in pcs)
+            {
+                Assert.IsTrue(pc.Guest.Held.IsNothing);
+                Assert.IsNull(Knot(pc, now));
+            }
+        }
+
+        private static Body Aloft(Pc pc, float up) =>
+            new Body(pc.Body.X, pc.Body.Y + up, pc.Body.Width, pc.Body.Height);
+
+        [TestCase(4.99f, 0.12, 3.5f, true, true)]
+        [TestCase(4.99f, 0.12, 3.5f, true, false)]
+        [TestCase(4.99f, 0.12, 3.5f, false, true)]
+        [TestCase(4.99f, 0.12, 3.5f, false, false)]
+        [TestCase(5f, 0.12, 4f, true, true)]
+        [TestCase(5f, 0.12, 4f, true, false)]
+        [TestCase(5f, 0.12, 4f, false, true)]
+        [TestCase(5f, 0.12, 4f, false, false)]
+        [TestCase(5f, 0.121, 0f, true, true)]
+        [TestCase(5f, 0.121, 0f, true, false)]
+        [TestCase(5f, 0.121, 0f, false, true)]
+        [TestCase(5f, 0.121, 0f, false, false)]
+        public void BouncingBootsReadHeightAndOnePressAtTheLanding(float high, double early, float jump,
+            bool local, bool platform)
+        {
+            Pc pc = WearingFinds(local, ItemKind.BouncingBoots, ItemKind.ParasolHat);
+            Assert.AreEqual(10, ParasolHat.FallLimit(pc.Character.Bag, 20, up: true, dashing: false, forced: false));
+            if (platform)
+                pc.Guest.World[new Spot(160, Ground - 1)] = new Block(BlockKind.Stone, BlockShape.Platform);
+            var mover = new GridMover(pc.Guest.World, pc.Guest.Objects, pc.Guest.Ground);
+            Assert.AreEqual(0, pc.Guest.LandingJump(Aloft(pc, high), now, false, false));
+            Assert.AreEqual(0, pc.Guest.LandingJump(Aloft(pc, 1), now + 1, false, true));
+            Body feet = mover.UpOrDown(Aloft(pc, 1), -1.2f, false, out bool landed);
+            Assert.IsTrue(landed);
+            Assert.AreEqual(jump, pc.Guest.LandingJump(feet, now + 1 + early, landed, false));
+            Assert.AreEqual(0, pc.Guest.LandingJump(feet, now + 1.13, true, false));
+        }
+
+        [Test]
+        public void BouncingBootsDoNotSpendThePressPassingThroughAPlatform()
+        {
+            Pc pc = WearingFinds(true, ItemKind.BouncingBoots);
+            truth[new Spot(160, Ground + 1)] = new Block(BlockKind.Stone, BlockShape.Platform);
+            var mover = new GridMover(truth, objects);
+            pc.Guest.LandingJump(Aloft(pc, 7), now, false, false);
+            Body to = mover.UpOrDown(Aloft(pc, 3), -1.4f, true, out bool landed);
+            Assert.IsFalse(landed);
+            Assert.AreEqual(0, pc.Guest.LandingJump(to, now + 1, landed, true));
+            Assert.AreEqual(4, pc.Guest.LandingJump(pc.Body, now + 1.1, true, false));
+        }
+
+        [TestCase(1, 3.5f)]
+        [TestCase(2, 4f)]
+        public void BouncingBootsNeedContinuousWearFromPressToLanding(int pairs, float height)
+        {
+            Pc pc = WearingFinds(true, Enumerable.Repeat(ItemKind.BouncingBoots, pairs).ToArray());
+            pc.Guest.LandingJump(Aloft(pc, 6), now, false, false);
+            pc.Guest.LandingJump(Aloft(pc, 1), now + 1, false, true);
+            Assert.AreEqual(Refusal.None, pc.Guest.TakeOff(Accessory(0), pc.Body));
+            int slot = Enumerable.Range(0, Bag.Places).First(i => pc.Character.Bag[i].Kind == ItemKind.BouncingBoots);
+            Assert.AreEqual(Refusal.None, pc.Guest.Wear(slot, pc.Body));
+            Assert.AreEqual(height, pc.Guest.LandingJump(pc.Body, now + 1.1, true, false));
+        }
+
+        [Test]
+        public void BouncingBootsOnlyUseConfirmedWear()
+        {
+            Pc pc = Joined(1, character: With(new Stack(ItemKind.BouncingBoots, 1)));
+            pc.Guest.LandingJump(Aloft(pc, 6), now, false, false);
+            pc.ToGuest.StandStillUntil(now + 0.5);
+            Assert.AreEqual(Refusal.None, pc.Guest.Wear(10, pc.Body));
+            Play(0.3);
+            pc.Guest.LandingJump(Aloft(pc, 1), now, false, true);
+            Assert.AreEqual(3.5f, pc.Guest.LandingJump(pc.Body, now + 0.1, true, false));
+            Play(0.5);
+            pc.Guest.LandingJump(Aloft(pc, 6), now, false, false);
+            pc.Guest.LandingJump(Aloft(pc, 1), now + 1, false, true);
+            Assert.AreEqual(4, pc.Guest.LandingJump(pc.Body, now + 1.1, true, false));
+        }
+
+        [Test]
+        public void BouncingBootsLeaveTheCushionItsHigherJumpAndSpentLanding()
+        {
+            Pc pc = WearingFinds(true, ItemKind.BouncingBoots, ItemKind.SoftLanding);
+            float FromEight()
+            {
+                pc.Guest.LandingJump(Aloft(pc, 8), now, false, false);
+                Play(1);
+                pc.Guest.LandingJump(Aloft(pc, 1), now, false, true);
+                Play(0.08);
+                return pc.Guest.LandingJump(pc.Body, now, true, false);
+            }
+            Assert.AreEqual(6, FromEight());
+            Assert.IsTrue(pc.Guest.IsOnACushion(pc.Body));
+            Play(3.1);
+            Assert.AreEqual(4, FromEight());
+            Assert.IsFalse(pc.Guest.IsOnACushion(pc.Body));
+        }
+
+        [Test]
+        public void BouncingBootsRestartAtSupportAndSpendJumpOnTheKnot()
+        {
+            Pc pc = WearingFinds(true, ItemKind.SecondKnot, ItemKind.BouncingBoots);
+            var (id, bat) = StuckBat();
+            Holds(pc, ThreadEnd.OnMob(id));
+            RestBat(id, bat, 20);
+            pc.Guest.LandingJump(Aloft(pc, 6), now, false, false);
+            Assert.IsNotNull(Knot(pc, now));
+            var hop = new ThreadInput { Jump = true, Held = true };
+            Assert.IsNull(pc.Guest.KnotSwing(now + 0.1, pc.Body, hop));
+            Assert.AreEqual(0, pc.Guest.LandingJump(Aloft(pc, 1), now + 0.1, false, true, supported: true));
+            Assert.AreEqual(0, pc.Guest.LandingJump(pc.Body, now + 0.2, true, false));
+            pc.Guest.LandingJump(Aloft(pc, 9), now + 1, false, false);
+            pc.Guest.LandingJump(Aloft(pc, 3), now + 1.5, false, false, supported: true);
+            pc.Guest.LandingJump(Aloft(pc, 1), now + 2, false, true);
+            Assert.AreEqual(3.5f, pc.Guest.LandingJump(pc.Body, now + 2.1, true, false));
+        }
+
+        [Test]
+        public void BouncingBootsNeedANewPressAndAStandingPlayer()
+        {
+            Pc pc = WearingFinds(true, ItemKind.BouncingBoots);
+            pc.Guest.LandingJump(Aloft(pc, 6), 0, false, false);
+            Assert.AreEqual(0, pc.Guest.LandingJump(pc.Body, 1, true, false));
+            pc.Guest.LandingJump(Aloft(pc, 5), 2, false, false);
+            Assert.AreEqual(4, pc.Guest.LandingJump(pc.Body, 3, true, true));
+            Assert.AreEqual(0, pc.Guest.LandingJump(pc.Body, 3.02, true, false));
+            pc.Guest.LandingJump(Aloft(pc, 6), 4, false, false);
+            pc.Guest.LandingJump(Aloft(pc, 1), 5, false, true);
+            Assert.IsTrue(host.Hurt(1, 200, HurtFrom.Boss));
+            Assert.AreEqual(0, pc.Guest.LandingJump(pc.Body, 5.1, true, true));
+        }
+
+        [Test]
+        public void SpareFuseKeepsItsDeadlineAtHomeAndBreathStartsAgain()
+        {
+            LampAt(170);
+            Pc pc = WearingFinds(true, ItemKind.SpareFuse, ItemKind.HoldYourBreath);
+            Assert.IsTrue(host.Hurt(1, 10, HurtFrom.Boss));
+            host.GiveLight(1, 9);
+            TickAt(6); // The five seconds after taking damage have passed.
+            pc.Guest.Heal(pc.Body);
+            double paid = Life(1).HealsAt.Value;
+            TickAt(paid);
+            Assert.AreEqual(13.2f, ReachOf(pc, pc, now));
+            Assert.AreEqual(HealUse.Begin, HomeKey(pc));
+            SendHeld(pc);
+            Play(2.9);
+            Assert.IsTrue(host.PlayersForMobs().Single().HoldingBreath);
+            Play(0.2);
+            Assert.AreEqual(HomeResult.Arrived, pc.Guest.HomeAnswer);
+            Assert.IsFalse(host.PlayersForMobs().Single().HoldingBreath);
+            Assert.AreEqual(13.2f, ReachOf(pc, pc, now));
+            Play(0.6);
+            Assert.IsTrue(host.PlayersForMobs().Single().HoldingBreath);
+            TickAt(paid + 5);
+            Assert.AreEqual(6.6f, ReachOf(pc, pc, now));
         }
     }
 }

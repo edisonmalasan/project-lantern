@@ -61,7 +61,7 @@ namespace Lantern.Rules
                 Follows(helper, guest, step);
                 // Only what can be kicked.
                 if (helper.Kind.HitsToBoil > 0)
-                    RoomOf(helper);
+                    TrailOf(helper);
                 foreach ((int enemy, int damage) in step.Hits)
                     HelperHits(near, enemy, helper.Owner, damage, helper.Body, helper.Body.X, helper.Kind.Fetches && !step.Comes,
                         nose: !step.Comes && helper.Nose != null ? helper : null);
@@ -92,12 +92,12 @@ namespace Lantern.Rules
         }
 
         // All the room it was in a moment ago, up to where it is now.
-        private Body RoomOf(Helper helper)
+        private Trail TrailOf(Helper helper)
         {
             if (!helperTrails.TryGetValue(helper.Owner, out var was) || was.Helper != helper || was.Steams != helper.Steams)
                 helperTrails[helper.Owner] = was = (helper, helper.Steams, new Trail());
             was.Trail.Add(helper.Body, clock);
-            return was.Trail.Room();
+            return was.Trail;
         }
 
         // The whole list, for they are few. Where they only walked on, ten times a second is enough.
@@ -131,8 +131,9 @@ namespace Lantern.Rules
         private void Kick(Asked asked, int use, int owner)
         {
             Helper helper = Weapons.Helpers.Of(owner);
+            Trail trail = helper?.IsOut == true ? TrailOf(helper) : null;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
-                : Weapons.Kick(asked.Player, use, owner, world, clock, helper?.IsOut == true ? RoomOf(helper) : (Body?)null);
+                : Weapons.Kick(asked.Player, use, owner, world, clock, trail?.Room(), objects, trail?.Bodies);
             if (IsRefused(asked, WeaponAsk.Kick, use, refusal))
                 return;
             // Whoever kicks a friend's Kettle has helped them, and shares in what it beats (TakingPart).

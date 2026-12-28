@@ -31,8 +31,8 @@ namespace Lantern.Rules
         private readonly Dictionary<int, CrossFight> crossTwins = new Dictionary<int, CrossFight>();
 
         /// <summary>
-        /// A Cross Boot is beaten for the first time in this Night, by these players, Ghosts too. Each of them has one chance of
-        /// The Other Boot (2S): Odds.OfSpecial with rareNight, and Counter.Mob.
+        /// A Cross Boot is beaten for the first time in this Night, by these players, Ghosts too. Each of them has had their one
+        /// chance of The Other Boot (MobDrops.CalmedBoot), and has heard of it.
         /// </summary>
         public event Action<IReadOnlyList<int>> CrossBootCalmed;
 
@@ -68,8 +68,8 @@ namespace Lantern.Rules
                     night.CrossIsAt(one.Value.Twin, MobsThere[one.Key].X, MobsThere[one.Key].Y, MobsThere[one.Key].FacesRight);
         }
 
-        // Instead of MobBeaten: no coins, and the same lost thing lies there. False if this is no lost thing.
-        private bool Calms(int mob, IEnumerable<int> takingPart, bool byHelper)
+        // Instead of MobBeaten: no coins, at most The Other Boot, and the same lost thing lies there. False if this is no lost thing.
+        private bool Calms(int mob, IEnumerable<int> takingPart, Rolls rolls, Func<int, int> luck, bool byHelper)
         {
             if (!crossTwins.TryGetValue(mob, out CrossFight fight))
                 return false;
@@ -79,9 +79,32 @@ namespace Lantern.Rules
             bool isFirst = night.Calms(fight.Twin, it.X, stallPlot.Value, clock);
             Remove(mob, MobEnd.TakenAway);
             isNightTouched = true;
-            if (isFirst && gives && it.Kind == MobKind.CrossBoot && players.Count > 0)
+            bool isChance = isFirst && gives && it.Kind == MobKind.CrossBoot;
+            foreach (int player in players)
+            {
+                Guest guest = guests[player];
+                bool isNew = guest.Who.Met.Add(it.Kind);
+                if (isChance)
+                    MayWinABoot(mob, guest, rolls, luck(player));
+                else if (isNew)
+                    TellCharacter(guest);
+            }
+            if (isChance && players.Count > 0)
                 CrossBootCalmed?.Invoke(players);
             return true;
+        }
+
+        // A miss is told with the character, and is no find.
+        private static void MayWinABoot(int mob, Guest guest, Rolls rolls, int luck)
+        {
+            Loot loot = Loot.Roll(new[] { MobDrops.CalmedBoot }, guest.Who.Finds.BadLuck, rolls, luck);
+            Takes(guest, loot);
+            if (loot.Things.Count > 0)
+                guest.Send(Messages.Write(MessageKind.Got, writer =>
+                {
+                    writer.Write(mob);
+                    Messages.Write(writer, loot);
+                }));
         }
 
         // Its lace is caught in the warning: it trips, and kicks nobody.
@@ -241,7 +264,7 @@ namespace Lantern.Rules
             (int, Body)? nearest = null;
             float best = it.Line.Sight * it.Line.Sight;
             foreach (int player in guests.Keys.OrderBy(player => player))
-                if (InPlot(player) is Body body)
+                if (InPlot(player) is Body body && VisibleFrom(guests[player], body, it.X, it.Y))
                 {
                     float across = body.X - it.X, up = body.Y - it.Y, away = across * across + up * up;
                     if (away > best || nearest != null && away == best)

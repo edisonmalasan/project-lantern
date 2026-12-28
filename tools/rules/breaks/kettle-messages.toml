@@ -131,7 +131,7 @@ new = "false ? HitRefusal.TooOften\n                : Weapons.Kick("
 [[break]]
 name = "a kick counts where it was a moment ago"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "helper?.IsOut == true ? RoomOf(helper) : (Body?)null"
+old = "helper?.IsOut == true ? TrailOf(helper) : null"
 new = "null"
 
 [[break]]

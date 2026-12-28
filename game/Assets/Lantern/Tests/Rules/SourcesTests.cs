@@ -12,15 +12,6 @@ namespace Lantern.Tests.Rules
         private static IEnumerable<ItemKind> KnownItems => ((ItemKind[])Enum.GetValues(typeof(ItemKind)))
             .Where(kind => kind != ItemKind.None);
 
-        // Temporary allowlist for items whose source tickets (#99 Bun, #98 the Night) are not merged yet.
-        // Items 143 to 145 (Stamp, MapLetter, ReturnedPost) already have LostPostman in Mob.cs.
-        private static readonly HashSet<ItemKind> WaitingForSourceTicket = new HashSet<ItemKind>
-        {
-            ItemKind.Bun,
-            ItemKind.ColdBun,
-            ItemKind.ClaimTicket
-        };
-
         [Test]
         public void EveryKnownItemHasAtLeastOneSourceAndNoneTwice()
         {
@@ -28,10 +19,7 @@ namespace Lantern.Tests.Rules
             {
                 IReadOnlyList<Source> got = Sources.Of(kind);
                 CollectionAssert.AllItemsAreUnique(got, kind.ToString());
-                if (WaitingForSourceTicket.Contains(kind))
-                    Assert.IsEmpty(got, $"{kind} now has a source; take it out of WaitingForSourceTicket.");
-                else
-                    Assert.IsNotEmpty(got, $"{kind} has no source.");
+                Assert.IsNotEmpty(got, $"{kind} has no source.");
             }
         }
 
@@ -115,6 +103,34 @@ namespace Lantern.Tests.Rules
         public void ThighBoneHasOwnLineForNobodysTracks() => CollectionAssert.AreEqual(
             new[] { Source.Chests, Source.MobRare(MobKind.NobodysTracks) },
             Sources.Of(ItemKind.ThighBone));
+
+        // The Night's own rule gives it, so no table of drops lists it.
+        [Test]
+        public void TheOtherBootComesFromTheStallAndFromACrossBootWithLuck()
+        {
+            CollectionAssert.AreEqual(new[] { Source.Stall(10), Source.MobRare(MobKind.CrossBoot) }, Sources.Of(ItemKind.OtherBoot));
+            Assert.IsEmpty(MobDrops.LinesOf(MobKind.CrossBoot));
+        }
+
+        [Test]
+        public void AllThatTheStallSellsAndNothingElseComesFromIt()
+        {
+            foreach (ItemKind kind in KnownItems)
+                CollectionAssert.AreEqual(Stall.Stock.Where(one => one.Kind == kind).Select(one => Source.Stall(one.Tickets)),
+                    Sources.Of(kind).Where(one => one.Kind == SourceKind.Stall), kind.ToString());
+        }
+
+        [Test]
+        public void AClaimTicketIsForPairsAndABunIsForPeg()
+        {
+            foreach (ItemKind kind in KnownItems)
+            {
+                Source[] own = kind == ItemKind.ClaimTicket ? new[] { Source.Pairs }
+                    : kind == ItemKind.Bun || kind == ItemKind.ColdBun ? new[] { Source.Quest } : new Source[0];
+                IReadOnlyList<Source> got = Sources.Of(kind);
+                CollectionAssert.AreEqual(own, own.Length > 0 ? got : got.Where(one => one == Source.Pairs || one == Source.Quest), kind.ToString());
+            }
+        }
 
         [Test]
         public void GulpInsideSplitsAtOneInThree()
@@ -242,6 +258,8 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(Source.Sold(ResidentKind.Crumb, 4) == Source.Sold(ResidentKind.Crumb, 4));
             Assert.IsTrue(Source.Sold(ResidentKind.Crumb, 4) != Source.Sold(ResidentKind.Crumb, 30));
             Assert.IsTrue(Source.Sold(ResidentKind.Crumb, 4) != Source.Sold(ResidentKind.Peg, 4));
+            Assert.IsTrue(Source.Stall(10) == Source.Stall(10));
+            Assert.IsTrue(Source.Stall(10) != Source.Stall(15));
             Assert.IsTrue(Source.Made(ItemKind.Workbench) != Source.Made(ItemKind.Forge2));
             Assert.IsTrue(Source.MobOften(MobKind.Gulp) != Source.MobRare(MobKind.Gulp));
             Assert.IsTrue(Source.Beaten(Hush.Number) != Source.Beaten(Uncle.Number));

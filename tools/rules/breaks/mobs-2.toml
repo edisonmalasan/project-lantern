@@ -274,7 +274,7 @@ new = 'x < 0'
 [[break]]
 name = "a fallen player's Light does not draw it"
 file = "game/Assets/Lantern/Rules/MothLamp.cs"
-old = 'player.HasFallen || !MobSight.Sees'
+old = '!player.VisibleFrom(moth.X, moth.Y) || !MobSight.Sees'
 new = '!MobSight.Sees'
 
 [[break]]
@@ -292,7 +292,7 @@ new = 'away < 0'
 [[break]]
 name = "it does not pour at the fallen"
 file = "game/Assets/Lantern/Rules/MothLamp.cs"
-old = '!player.HasFallen && MobSight.Sees'
+old = 'player.VisibleFrom(moth.X, moth.Y) && MobSight.Sees'
 new = 'MobSight.Sees'
 
 [[break]]
@@ -364,7 +364,7 @@ new = '0, player.MostLight'
 [[break]]
 name = "the Thief does not see the fallen"
 file = "game/Assets/Lantern/Rules/ButtonThief.cs"
-old = '!player.HasFallen && MobSight.Sees(world, thief.X'
+old = 'player.VisibleFrom(thief.X, thief.Y) && MobSight.Sees(world, thief.X'
 new = 'MobSight.Sees(world, thief.X'
 
 [[break]]

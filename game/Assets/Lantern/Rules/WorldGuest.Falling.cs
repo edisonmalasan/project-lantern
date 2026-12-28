@@ -72,6 +72,7 @@ namespace Lantern.Rules
                     if (player == Player)
                     {
                         LastMove = number;
+                        ResetWornMoves();
                         homeArrival = why == (byte)MovedWhy.Home ? place : (Body?)null;
                     }
                     Moved?.Invoke(player, place, (MovedWhy)why);

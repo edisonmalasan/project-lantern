@@ -142,6 +142,7 @@ namespace Lantern.Rules
             if (Weapons.Helpers.Of(player)?.Nose != null)
                 Weapons.Helpers.Remove(player);
             RemoveConker(player);
+            EndBoots(player);
             LetGoOfTakenBy(player);
             RemoveBonesOf(player);
             RemoveLinesOf(player);
@@ -306,10 +307,20 @@ namespace Lantern.Rules
             if (!lives.TryGetValue(guest.Who.Id, out Vitals life))
                 lives.Add(guest.Who.Id, life = new Vitals(guest.Who.Finds.Health));
             guest.Life = life;
+            life.PaidHeal = () =>
+            {
+                if (guest.Who.Bag.IsWearing(ItemKind.SpareFuse))
+                    guest.FuseUntil = clock + 5;
+            };
             ShowsFace(guest);
             foreach (KeyValuePair<int, Guest> one in guests)
                 if (one.Value != guest && one.Value.Life != null)
+                {
                     guest.Send(AboutLife(one.Key, one.Value));
+                    var state = FeetAndLightOf(one.Value);
+                    if (state.Silent || state.Until > 0)
+                        guest.Send(AboutFeet(one.Key, state));
+                }
             TellLives();
             TellWornTo(guest);
             TellWorn();
@@ -317,6 +328,7 @@ namespace Lantern.Rules
 
         private void LeavesLife(int player, Guest guest)
         {
+            guest.Life.PaidHeal = null;
             guest.Life.StopHeal(clock);
             // Nobody waits for them. When they come back they wake, but not sooner than if they had stayed.
             guest.Life.GoesToItsLamp(clock);
@@ -337,6 +349,7 @@ namespace Lantern.Rules
                     continue;
                 one.Value.LifeTold = now;
                 TellEverybody(AboutLife(one.Key, one.Value));
+                TellFeet(one.Key, one.Value);
             }
         }
 

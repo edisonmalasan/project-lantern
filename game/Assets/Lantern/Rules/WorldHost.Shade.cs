@@ -55,7 +55,8 @@ namespace Lantern.Rules
             {
                 Guest guest = pair.Value;
                 if (!guest.Stands || shadeAgain.TryGetValue(guest.Who.Id, out double until) && clock + ShadeEpsilon < until
-                    || !(guest.Seen is Body body) || !KindShade.Calls(world, bird, body, guest.Life))
+                    || !(guest.Seen is Body body) || !VisibleFrom(guest, body, bird.X, bird.Y)
+                    || !KindShade.Calls(world, bird, body, guest.Life))
                     continue;
                 float square = (body.X - bird.X) * (body.X - bird.X) + (body.Y - bird.Y) * (body.Y - bird.Y);
                 if (square < distance || square == distance && pair.Key < number)
