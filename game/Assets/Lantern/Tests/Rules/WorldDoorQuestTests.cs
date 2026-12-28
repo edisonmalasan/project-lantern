@@ -648,13 +648,18 @@ namespace Lantern.Tests.Rules
                 CheckStep(req);
             }
 
-            // Rejoin both if away, drain lines, confirm both Quests completed or consistent and never paid twice.
+            // Rejoin both if away, drain lines, confirm both Quests completed, were paid, and never paid twice.
             Play(0.3);
             CheckStep(2000);
             foreach (int pId in new[] { 1, 2 })
                 if (!active.ContainsKey(pId))
                     active[pId] = Joined(pId, Peg.Feet.X + 0.5f, savedChars[pId]);
             Play(1.0);
+            Assert.IsTrue(harbour.Quests.BunDone);
+            Assert.IsTrue(harbour.Quests.DoorDone);
+            Assert.GreaterOrEqual(bunRewards[1] + bunRewards[2], 1);
+            Assert.GreaterOrEqual(doorRewards[1] + doorRewards[2], 1);
+            Assert.GreaterOrEqual(CountInAll(ItemKind.PaintPot, out _), 3);
             Assert.LessOrEqual(TotalBuns(), 1);
             Assert.That(bunRewards[1], Is.LessThanOrEqualTo(1));
             Assert.That(bunRewards[2], Is.LessThanOrEqualTo(1));
