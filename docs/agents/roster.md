@@ -12,20 +12,20 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Writer Designer, Level Designer and three helpers of the Producer (going home; falling sand, `#75` slice 3; the third set of bag icons). The others are paused.
+Working now: Producer, Writer Designer, Level Designer and three helpers of the Producer (your own bed, `#101` slice 7; falling sand, `#75` slice 3; the fifth set of bag icons). The others are paused.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | Counts (`accessory-places`, `boot-shadow`, `nobody-gifts`; next `peg-door`, the rest of the Boot, `camel-spit`, `cold-nose`, `cold-nose-fetch`), merges (`merge/night-whole`: Nobody Home and the whole Night), reviews | Counts finishing |
-| **Gameplay Programmer** | Paused | Going home: slices 1 to 5 passed their review but for one point (`feat/going-home-2`); a helper mends it: what ends the hold | Resume |
+| **Gameplay Programmer** | Paused | Going home: slices 1 to 5 passed (`feat/going-home-2` `ba33ae4a`), count to come; a helper builds slice 7, your own bed | Resume |
 | **Level Designer** | Working | `#95` slice 4 with `#99` slice 6: the painter's tools and Peg's pot in the shop (`feat/paint-tools`). The door in Peg's room (`feat/peg-door` `6e1b3dac`) passed its review and waits for its count | Producer review & count |
 | **Game Designer** | Paused | Its review of The Other Boot was done by a helper: passed | Resume |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Paused | Next: a second look at the House furniture; weakest are the lamp when it is out and the door icon at 32 px | Resume |
-| **Writer Designer** | Working | `#96` slice 3, carrying a letter to its door (`feat/postman-carry`). The Other Boot is complete (`feat/boot-stall` `e740d00f`) | Producer review & count |
+| **Writer Designer** | Working | `#96` slice 5, Returned Post (`feat/returned-post`). Slices 3 and 4 passed their review (`feat/postman-carry` `e8e559e0`) | Producer review & count |
 | **Lead Programmer** | Paused | `feat/unity-world` is up to date with `45eccc78`, rules green; [what to check at the first compile](waiting-for-unity.md) is written on that branch. Next: reviews | Resume |
 | **Item Programmer** | Paused | Helpers finished its work: Cold Nose (`feat/cold-nose-mend` `8f70d7eb`) and Long Sting (`feat/long-sting-2` `388d8e86`) passed their reviews and wait for their counts | Resume |
-| **Artist and Animator** | Paused | A helper brought Wick's new tones to the 21 pictures in `game/Assets` (merged). A helper draws the third set of bag icons (`art/bag-icons-3`) | Resume |
+| **Artist and Animator** | Paused | A helper brought Wick's new tones to the 21 pictures in `game/Assets` (merged). A helper drew the third and fourth sets of [bag icons](../design-system/bag-icons-4.md) (merged) and draws the fifth | Resume |
 | **UI/UX Designer** | Paused | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | Resume |
 | **Game Director** | Paused | Review of going home is written: mend, then build (`docs/review-going-home`) | Resume |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
