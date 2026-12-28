@@ -5,3 +5,49 @@ name = "1 · hide by kind"
 file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
 old = "private static Thing Visible(Bag bag, WearPlace where) => bag.IsHidden(where) ? null : bag.Worn(where);"
 new = "private static Thing Visible(Bag bag, WearPlace where) => bag.Gear.Any(one => bag.IsHidden(one.Key) && one.Value.Kind == bag.Worn(where)?.Kind) ? null : bag.Worn(where);"
+
+[[break]]
+name = "2 · count repeated Night entries"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = "seen.Add(kind) && !met.Has(kind)"
+new = "!met.Has(kind)"
+
+[[break]]
+name = "2 · includes met Mobs"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = "seen.Add(kind) && !met.Has(kind)"
+new = "seen.Add(kind)"
+
+[[break]]
+name = "2 · stops at two instead of three"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = "public const int Most = 3;"
+new = "public const int Most = 2;"
+
+[[break]]
+name = "2 · ignores Night list"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = '''            foreach (MobShare one in list.Night)
+                Take(one.Kind);'''
+new = ""
+
+[[break]]
+name = "2 · ignores Below list"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = '''            foreach (MobShare one in list.Below)
+                Take(one.Kind);'''
+new = ""
+
+[[break]]
+name = "2 · ignores InWeather list"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = '''            foreach ((Weather _, MobShare joins) in list.InWeather)
+                Take(joins.Kind);'''
+new = ""
+
+[[break]]
+name = "2 · ignores Rare list"
+file = "game/Assets/Lantern/Rules/ShoppingList.cs"
+old = '''            foreach ((MobKind kind, MobTime[] _) in list.Rare)
+                Take(kind);'''
+new = ""
