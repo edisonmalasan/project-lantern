@@ -305,3 +305,72 @@ Appended at the end of `SaveFile.RestOf(SavedWorld)` (older files `< 16` open cl
 | 8 | Selling a Claim ticket | `Prices` gets a `NoSale` reason of its own, for `refuse.sell_ticket` |
 | 9 | A boss holds the Night back | A fourth reason, `WaitBoss`, checked last, in the same notices (`night.wait_boss`). Without it the promised Night would just not come |
 | 10 | "Here" in the texts | `night.start_here` within 3 Blocks of the counter, `night.no_stall_here` inside the plot |
+
+## Read as a player would meet it: MEND
+
+2026-12-28, by the Writer in the Game Director's place ([brief D1](../agents/briefs.md)). Nothing played. **The rules above are unchanged; these are proposals.** The idea holds: two things that belong together, and you help. Five findings, the most important first. **Only finding 4 touches 2R-1.**
+
+### The numbers
+
+**How they were reckoned:** the arrivals from the table above. The rest from a small sum of one Night on a line, 40 Nights each: running at 9, thread 6 long, a player who needs 1.5 or 3 s to choose. No heights, no missed throws, no hits taken, so a real player is slower.
+
+| Players | Pairs that come before dawn | Goal, for each player | Tickets for each: one mover / always two | The tenth ticket, at the earliest |
+|---|---|---|---|---|
+| 1 | 45 | 20 | 45 / – | 2:15 |
+| 2 | 54 | 15 | 54 / 108 | 1:30, or 0:40 with double tickets |
+| 3 | 72 | 13 | 72 / 144 | 1:07, or 0:30 |
+| 4 | 90 | 12 or 13 | 90 / 180 | 0:54, or 0:24 |
+
+- **How many can one player make?** Nearly all 45 if they choose in 1.5 s, about 36 if they need 3 s and only tap. A pair takes 3 to 4 s at the quicker pace. The wait for the next one is the limit, not the player.
+- **Is 20 alone as fair as 50 for four?** As a goal, yes: all are in reach soon after their last pair comes, near 5:00. In tickets, no: four who swing together get up to four times as many each. **In step 2 that harms nobody,** for only one thing is on sale. Look at it again before 3T sells Outfit pieces for 5.
+- **How many Nights until the boot?** One, alone and with four, and every friend has their own tickets for it. Whoever ends a Night with 9 waits about 8 days of the clock on average for the next, 3.2 hours of play: three days of rest, then 1 in 6.
+
+### 1. It turns cross without a sign, even in your hand
+
+**Where:** section 4. Slices 2R-2 (the state) and 2R-4.
+
+**A new player does not understand cross before it can hurt.** A calm boot becomes a cross one in one step. `night.cross` comes in that same moment, and the first kick may follow after 0.6 s, for 34 of 100. Both mates come together, so both turn together. The clock also runs while you hold one: at 30 s the thread is torn from whoever is just doing it right. If nobody helps, five pairs stand there after one minute, and in 78 of 100 Nights at least four things are cross at once.
+
+**Smallest cure, one rule and three numbers:**
+- Send `CrossAt` with each twin, so that the picture can show the last 8 s (it stamps, it shuts and opens).
+- The 30 s stand still while it is held or waits.
+- After turning it does not attack for 2 s: time to read the line.
+- At most two pairs of boots and umbrellas at once; otherwise draw another kind. And say that cross twins ask `AttackTurns`, as every Mob does.
+
+### 2. Alone, the grass is empty most of the time
+
+**Where:** section 2, the interval. Slice 2R-2.
+
+One pair every 15 s, solved in about 4: **alone nothing at all is on the plot for about 6 of the 9 minutes,** with four still for about 3. And with one pair there is nothing to match: the stitches, the whole idea, mean something only when two pairs are there. It also needs one press: hold one still, and its mate walks into it.
+
+**Smallest cure:** whenever fewer than two pairs are on the plot, the next comes after 5 s at the latest. The table stays as it is for a full plot, so a slow player gets no more than now. In the same sum, together with the two pairs of finding 1, one player then makes about 60 to 100 pairs and the empty time falls to between 0 and 2.5 minutes. **Settle the Outfit prices only after this.** The test times in 2R-2 ("the goal's last pair at 4:45") then hold for a player who never clears the plot below two.
+
+### 3. Whoever comes late never sees them calm
+
+**Where:** the warning, and `CrossAt`. Words, screens and slice 2R-2. Not 2R-1: the plot is already sent with the warning.
+
+The warning is an umbrella and no word. Which side the stall is on stands there only when the Night begins. The plot can lie nearly 200 Blocks from the start, over 20 s of running on flat ground, and longer from a cellar. In 40 of 100 Nights the first pair can turn cross, at 0:30. So a new player may walk up to two angry boots and take it for an ordinary fight.
+
+**Smallest cure:** say the side with the warning (two new lines, left and right), and let the 30 s run only while a standing player is within 25 Blocks of the plot.
+
+### 4. A boss that falls a moment too late costs the whole Night — **changes 2R-1**
+
+**Where:** section 1, look 2 and `WaitBoss`.
+
+The Dim looks once. If a boss still fights at that moment, the promised Night is gone until the next Dim, 24 minutes of play away, even if he falls 10 s later. That is the worst reward for winning.
+
+**Smallest cure:** if `WaitBoss` is the only reason, go on looking until 3:00 into the Dim, and open as soon as no boss fights. At least 6 minutes are left, and the goal's last pair comes after 5. The three reasons of the plot stay as they are: one look. `night.wait_boss.do`, *The Night waits for another Dim.*, may then be said only after 3:00.
+
+This can be a small change after 2R-1 is merged. It needs no new message and no new byte in the file.
+
+### 5. After ten pairs there is nothing left to want
+
+**Where:** section 3, scoring. Slice 2R-3, and the picture.
+
+The boot is paid after 2 to 3 minutes. The goal, "All 20 pairs", gives a line and nothing else, and then 4 minutes are left. In step 4 Lost Property will be the answer: it wears what you did not pair. Until then the best moment of the Night passes without a sound.
+
+**Smallest cure:** a moment, no new prize. At the goal the stall's bell rings once, and everything calm on the plot stops and bows for 1 s. `PairScored(pairsScored, goal, movers)` already says when.
+
+### What is good and should stay
+
+A thing you put down waits 8 s. Friends get the same ticket, and two together get two. Nothing is lost by not coming. A Night that cannot open says why. The plot holds at most five pairs, so whoever does nothing is never buried.
