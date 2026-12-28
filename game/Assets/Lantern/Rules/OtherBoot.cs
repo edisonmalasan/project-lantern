@@ -82,7 +82,7 @@ namespace Lantern.Rules
             ArrivedChunks ground = null)
         {
             var cells = new Cells(world, objects, ground);
-            if (cells.IsInside(toeX, toeY) || count > 0)
+            if (cells.IsInside(toeX, toeY))
                 return null;
             float half = WidthOf(count) / 2;
             float left = cells.Side(toeX, toeY, -half), right = cells.Side(toeX, toeY, half);
