@@ -1,6 +1,6 @@
 # Numbers given out: Items, Mobs, Objects, messages and versions
 
-Split out from [STATE.md](../STATE.md) and checked directly against the C# code on **2026-12-28, 09:36** across `origin/next-playtest` (`29003345`), `origin/feat/friend-digs` (`952de02e`), `origin/feat/world-cues` (`77c198f3`), `origin/feat/crumb-return` (`eb22d47d`), `origin/feat/shop-swap` (`4a301cb9`), `origin/feat/shop-take-back` (`93f0029a`), and `origin/feat/unity-world` (`bde28584`). U2–U8, U4b (`feat/plain-looks`), `feat/shell-fixes`, `feat/shop-swap` and `feat/shop-take-back` add no new enum or message numbers. **Where a sheet and code differ, code wins.** Never change an existing saved or sent number; add new ones at the end.
+Split out from [STATE.md](../STATE.md) and checked directly against the C# code on **2026-12-28, 12:00** across `origin/next-playtest` (`d7a6d5a7`), `origin/feat/crumb-return` (`eb22d47d`), `origin/feat/shop-take-back` (`0f44c897`), `origin/feat/nobody-furnish` (`8a2da6c1`), `origin/feat/orchard-spread` (`4bb74a64`), and `origin/feat/unity-world` (`cd558e8a`). U2–U8, U4b, `feat/shell-fixes`, `feat/shop-take-back`, `feat/nobody-furnish` and `feat/orchard-spread` add no new `MessageKind` or `Messages.Version` numbers. **Where a sheet and code differ, code wins.** Never change an existing saved or sent number; add new ones at the end.
 
 ## Next free numbers (take from here; ask the Producer before claiming)
 
