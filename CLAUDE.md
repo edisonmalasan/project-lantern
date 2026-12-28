@@ -235,6 +235,12 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 - A new line or rumour is a number at the end of `AdviceLine` or `Rumour` (never change one), its place in the order in `Advice.Of`, and comes only together with its fight.
 - **The conversation** is `WorldGuest.CrumbTalk`, on each PC alone. Show `help.talk` exactly while `MayOpen(body)`; then `Open`, and `Ask` at each "What now?". `Heard` says which answer (kinds, never words), `Number` and `Count` are for the rings. Call `Step(body, Host time)` in every picture while `IsOpen`: it shuts by itself when they are too far away, hit or fallen, and when Crumb falls or is sent home. Then shut list, balloon and card together, without a line.
 
+### A bed of one's own
+
+Rules only (#101, `docs/sandbox/ticket-going-home.md`, slices 7a and 7b). While `WorldGuest.BedAt(body)` gives a bed and they stand still outside build mode, show `help.rest_here`; Interact calls `Rest(body)`. On `RestAnswered` show `bed.mine` for `Rested`, `bed.missing` for `NoBed` and `home.retry` for `Retry`. No night passes and nobody lies down.
+
+`SavedWorld.Beds` keeps, for each character, the bed they rested in last in this World. Touching a bed changes only `Lamps`. The bed may be gone: ask when somebody goes home. Nothing goes there yet, that is the *Latchkey* (slice 8).
+
 ### Crumb the baker
 
 Rules only (#92, `docs/sandbox/ticket-crumb.md`). Give the Host the whole `SavedWorld`. Its `Residents` keep the last completed step. The rooms alone keep the home and date. `WorldSession` collects `WorldHost.ResidentChanged` requests and saves them together on the first step when all fights have ended and the Saver is free.

@@ -146,8 +146,25 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(world.Residents.All.ContainsKey(ResidentKind.Peg));
             Assert.IsNull(world.Quests.Mark);
             saves.Save(world, Evening);
-            Assert.AreEqual(19, disk.Files[name][5]);
+            Assert.AreEqual(22, disk.Files[name][5]);
             Assert.AreEqual(1, saves.OpenWorld(id).It.Residents.All.Count);
+        }
+
+        // Written by version 19, by GitHub run 52313934120, before anybody had a bed of their own. Wren touched a lamp at 5, 1
+        // and then a bed at 3, 1. Never make it again.
+        private const string BeforeOwnBeds = "TE5UTgETBQARERERERERERERERERERERAQAAAAAAAAAAFKuu/GHfCAtPbGQgSGFyYm91cgAAAAAAAAAAKAAjAGEAAAACKAAjAAAAAABiGAWjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKADfkQAACHMKAneQAAAAIoACMAAQAAAGKAAkYcACrNgEOacVQeEgKj4YM9BCChwzCafrAHz6DJP7B4GqVHQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQERkNgNARGQ2A0BAAbuiEAAFFwV4VnAAAAAigAIwAAAAEAYqAxYBwFoyEwGgKDNgRonP1HjR8NgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQAIyOIQAABor9wXIAAAACKAAjAAEAAQBigAJGHAAqzYBDmpGQPC59o+KjITAaAgMfArD8O0qPhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCAA29EMAAGj7/zwAAAAAAAAAAAAOAAAARgEAAAAAAAAAACjEA0wKAAAATAEAAAAAfiGqFCsAAABXAQEAAABbrY8Py9mfRqFlcIZ3KJUOAgMAAAABAAAABQAAAAEAAADValj5AAAAAAAAAAAAAAAIAAAAVgEAAHjwCmQAAAAABwAAAFIBANRFOtcBAAAAAAAAAAAKAAAASAEAAAAAYgECBgwAAAAAAAAAAAAAAAAAAAAJAAAAUQEAAADNUjjcCgAAAFABAAAAACrBsehOAAAATgEA////////////////////////////////AAAAAP////////////////////8AAAAAAAAAAAAAAAABAAAAAQAAAAAAAAAAAADoUdgHPcSSXw==";
+
+        [Test]
+        public void AWorldFromBeforeOwnBedsOpensAndATouchedBedIsNobodysOwn()
+        {
+            var id = new Guid("11111111-1111-1111-1111-111111111111");
+            byte[] file = Convert.FromBase64String(BeforeOwnBeds);
+            Assert.AreEqual(19, file[5]);
+            var disk = new PretendDisk(new Dictionary<string, byte[]> { [id.ToString("N") + ".world"] = file });
+            SavedWorld world = new Saves(disk).OpenWorld(id).It;
+            var wren = new Guid("0f8fad5b-d9cb-469f-a165-70867728950e");
+            Assert.AreEqual(new[] { new Spot(3, 1), new Spot(5, 1) }, world.Lamps.Of(wren));
+            Assert.IsNull(world.Beds.Of(wren));
         }
 
         [Test]
@@ -158,7 +175,7 @@ namespace Lantern.Tests.Rules
             int organ = before.Traps.AddOrgan(new Spot(2, 1), true, thread);
             var disk = new PretendDisk();
             new Saves(disk).Save(before, Evening);
-            Assert.AreEqual(19, disk.Files[Id.ToString("N") + ".world"][5]);
+            Assert.AreEqual(22, disk.Files[Id.ToString("N") + ".world"][5]);
             SavedWorld after = new Saves(disk).OpenWorld(before.Id).It;
             CollectionAssert.AreEqual(new[] { thread, organ }, after.Traps.All.Select(one => one.Number));
             Assert.AreEqual(thread, after.Traps.Find(organ).TiedTo);
@@ -171,7 +188,7 @@ namespace Lantern.Tests.Rules
             var disk = new PretendDisk();
             new Saves(disk).Save(before, Evening);
             string name = Id.ToString("N") + ".world";
-            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Traps.Pack()).Count() + Part(before.Quests.Pack()).Count() + Part(before.Been.Pack()).Count() + Part(before.Night.Pack()).Count()).ToArray();
+            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Traps.Pack()).Count() + Part(before.Quests.Pack()).Count() + Part(before.Been.Pack()).Count() + Part(before.Night.Pack()).Count() + Part(before.Beds.Pack()).Count()).ToArray();
             file[5] = 14;
             disk.Files[name] = Closed(file);
 
@@ -1210,7 +1227,7 @@ namespace Lantern.Tests.Rules
             }
             saves.Save(character, Evening);
             byte[] file = disk.Files[Main];
-            Assert.AreEqual(19, file[5]);
+            Assert.AreEqual(22, file[5]);
             int first = file.Length - 4 - Part(character.Met.Pack()).Count() - Part(character.PackKnown()).Count() - 3 - 27;
             Assert.AreEqual(57, BitConverter.ToInt32(file, first - 4));
             CollectionAssert.AreEqual(Enumerable.Range(3, 27).Select(i => (byte)i), file.Skip(first).Take(27));
@@ -1245,7 +1262,7 @@ namespace Lantern.Tests.Rules
                 CollectionAssert.IsSubsetOf(new[] { ItemKind.Felt, ItemKind.BedSpring }, it.Known);
                 Assert.IsFalse(it.Known.Contains(ItemKind.Button));
                 saves.Save(it, Evening);
-                Assert.AreEqual(19, disk.Files[Main][5]);
+                Assert.AreEqual(22, disk.Files[Main][5]);
             }
         }
 
@@ -1399,7 +1416,7 @@ namespace Lantern.Tests.Rules
             else
                 saves.Save(world, Evening);
             byte[] file = disk.Files[name];
-            Assert.AreEqual(19, file[5]);
+            Assert.AreEqual(22, file[5]);
             int offset = NameAt + 1 + "Old Harbour".Length + 8 + 4;
             foreach (Chunk chunk in world.World.Chunks)
             {

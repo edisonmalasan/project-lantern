@@ -13,12 +13,22 @@ namespace Lantern.Rules
             or MessageKind.StopShot or MessageKind.CrossLine or MessageKind.Cushion or MessageKind.StartTune
             or MessageKind.Ring or MessageKind.StopWatching or MessageKind.Hold or MessageKind.Pull);
 
+        private readonly OwnBeds beds = new OwnBeds();
+
+        /// <summary>Somebody has another bed of their own now: SavedWorld.Beds. Save soon.</summary>
+        public event Action BedChanged;
+
         // The second field means free of the press rate limit, as for closing a shop.
         private (Action<Asked>, bool) ReadHome(BinaryReader reader)
         {
             var action = (HomeAction)reader.ReadByte();
             if (action == HomeAction.Begin)
                 return (BeginHome, false);
+            if (action == HomeAction.Rest)
+            {
+                Spot bed = Messages.ReadSpot(reader);
+                return (asked => Rest(asked, bed), false);
+            }
             int number = reader.ReadInt32();
             if (number <= 0 || action != HomeAction.Cancel && action != HomeAction.Held)
                 throw new InvalidDataException("Unknown home request.");
@@ -30,6 +40,21 @@ namespace Lantern.Rules
                 else if (guest.Trip?.Number == number)
                     StopHome(guest, HomeResult.Cancelled);
             }, true);
+        }
+
+        // This is the sleep that counts, by day too. Where they are now, not where they were a moment ago.
+        private void Rest(Asked asked, Spot spot)
+        {
+            Guest guest = asked.Guest;
+            StopHome(guest, HomeResult.Cancelled);
+            HomeResult answer = asked.IsTooFast ? HomeResult.Retry : HomeResult.NoBed;
+            if (asked.Number < 0 && guest.Seen is Body here && OwnBeds.IsIn(objects[spot], here))
+            {
+                answer = HomeResult.Rested;
+                if (beds.Rest(guest.Who.Id, objects[spot]))
+                    BedChanged?.Invoke();
+            }
+            AnswerHome(guest, asked.Number, answer);
         }
 
         private void BeginHome(Asked asked)

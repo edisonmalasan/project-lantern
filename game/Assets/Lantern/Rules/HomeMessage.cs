@@ -2,7 +2,7 @@ using System.IO;
 
 namespace Lantern.Rules
 {
-    internal enum HomeAction : byte { Begin = 1, Cancel = 2, Held = 3 }
+    internal enum HomeAction : byte { Begin = 1, Cancel = 2, Held = 3, Rest = 4 }
     public enum HomeSign : byte { Clear = 0, Lamp = 1 }
 
     // One private answer or one sign for friends. Read the whole packet before changing either.
@@ -52,7 +52,7 @@ namespace Lantern.Rules
                 throw new InvalidDataException("Unknown home message.");
             ushort stay = reader.ReadUInt16();
             int number = reader.ReadInt32();
-            var result = (HomeResult)Messages.ReadUpTo(reader, (int)HomeResult.Bun);
+            var result = (HomeResult)Messages.ReadUpTo(reader, (int)HomeResult.NoBed);
             int seconds = result == HomeResult.Hit ? reader.ReadByte() : 0;
             if (result == HomeResult.None || number <= 0 || result == HomeResult.Hit && (seconds < 1 || seconds > 5))
                 throw new InvalidDataException("Invalid answer to a home request.");
