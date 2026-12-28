@@ -30,6 +30,25 @@ namespace Lantern.Rules
             RingingWood = ringingWood;
             Sandglass = sandglass;
         }
+
+        /// <summary>
+        /// Those that the World maker laid into this World. Without a Plan it knows of none. The Plan does not keep the side
+        /// lands, but the same seed draws them again.
+        /// </summary>
+        public static AdvicePlaces Of(World world, WorldPlan plan)
+        {
+            if (plan == null)
+                return new AdvicePlaces();
+            bool hasGreen = plan.Finds.Exists(find => find.Kind == FindKind.EmptyPlot);
+            if (world.Width != WorldRecipe.Larger.Width)
+                return new AdvicePlaces(true, hasGreen);
+            SidePart[] parts = SideLayout.Draw(plan.Seed, plan.Attempt).SelectMany(side => side.Parts).ToArray();
+            SidePart fall = parts.Single(part => part.Kind == SideKind.FrozenFall), sand = parts.Single(part => part.Kind == SideKind.SandglassGround);
+            int above = WorldRecipe.Larger.FlatRow + 1;
+            return new AdvicePlaces(true, hasGreen,
+                new Area(fall.Flipped ? fall.X : fall.X + WorldMaker.RingingField, above, fall.Width - WorldMaker.RingingField, 16),
+                new Area(sand.X, above, sand.Width, 20));
+        }
     }
 
     /// <summary>

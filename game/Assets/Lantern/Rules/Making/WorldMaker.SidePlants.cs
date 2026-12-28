@@ -9,7 +9,7 @@ namespace Lantern.Rules
     public sealed partial class WorldMaker
     {
         // In the frozen fall's drawing the first column of the Ringing field.
-        private const int RingingField = 24;
+        internal const int RingingField = 24;
 
         // Which drawing a column of the World belongs to, and its column there.
         private sealed class DrawnColumn

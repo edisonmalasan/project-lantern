@@ -251,6 +251,7 @@ namespace Lantern.Rules
             personal = saved.Personal;
             traps = saved.Traps;
             been = saved.Been;
+            advicePlaces = AdvicePlaces.Of(saved.World, saved.Plan);
         }
 
         /// <summary>

@@ -153,9 +153,9 @@ new = '(hill.Contains(at) || advicePlaces.RingingWood?.Contains(at) == true)'
 name = "where they have been is not the World's, so it is not saved"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''            been = saved.Been;
-'''
+            advicePlaces'''
 new = '''            been = new WorldBeen();
-'''
+            advicePlaces'''
 
 [[break]]
 name = "the Host never looks again"

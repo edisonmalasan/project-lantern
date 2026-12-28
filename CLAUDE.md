@@ -229,7 +229,7 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 
 **"What now?"** (the same sheet, sections 6 and 8) is `WorldGuest.Advice`: one `AdviceLine` for the whole World and the open `Rumours`, numbers and never words. The Host works it out once a second and sends it with the welcome and at each change; nobody asks for it.
 
-- **Give the Host its places:** set `WorldHost.AdvicePlaces` before anybody comes in: whether the Belfry and Great-Uncle Gulp's green are in this World, and the areas of the Ringing Wood's and Old Sandglass's ground. What is not given is passed over: with nothing given, Crumb tells only of the room and the Forge.
+- **Its places:** a Host that has the whole `SavedWorld` reads from the Plan whether the Belfry and Great-Uncle Gulp's green are in this World, and where the Ringing Wood's and Old Sandglass's ground lie (`AdvicePlaces.Of`). In a World without a Plan, set `WorldHost.AdvicePlaces` before anybody comes in. What is not there is passed over.
 - Who stood in one of the two areas once has found it for all: `SavedWorld.Been`, saved.
 - A new line or rumour is a number at the end of `AdviceLine` or `Rumour` (never change one), its place in the order in `Advice.Of`, and comes only together with its fight.
 
