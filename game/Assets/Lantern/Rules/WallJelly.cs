@@ -26,7 +26,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>Whether it gets anywhere: there may be a wall beside it.</summary>
-        internal bool Moves => (Right ? ToX - FromX : FromX - ToX) > Body.Touch;
+        internal bool Moves => Right ? ToX > FromX : ToX < FromX;
 
         /// <summary>The same, and no further than this.</summary>
         internal MobPush AtMost(float far) =>

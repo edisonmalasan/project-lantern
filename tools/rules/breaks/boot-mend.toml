@@ -1,0 +1,17 @@
+[[break]]
+name = "a made-up piece of the Boot sends the ball on"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "(hit.Piece != 0 || hit.Flight != 0)"
+new = "hit.Flight != 0"
+
+[[break]]
+name = "a made-up flight of the Boot sends the ball on"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "(hit.Piece != 0 || hit.Flight != 0)"
+new = "hit.Piece != 0"
+
+[[break]]
+name = "a short push leaves the clock free"
+file = "game/Assets/Lantern/Rules/WallJelly.cs"
+old = "Right ? ToX > FromX : ToX < FromX"
+new = "(Right ? ToX - FromX : FromX - ToX) > Body.Touch"
