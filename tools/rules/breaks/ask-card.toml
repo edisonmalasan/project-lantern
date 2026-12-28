@@ -1,0 +1,134 @@
+# The card of "What is this for?" (#100, slice 3). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "a recipe is shown to whoever has held none of its materials"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'character.Known.Contains(need.Kind));'
+new = 'true);'
+
+[[break]]
+name = "a recipe is shown only once all its materials were held"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'bool IsKnown(Recipe recipe) => recipe.Needs.Any('
+new = 'bool IsKnown(Recipe recipe) => recipe.Needs.All('
+
+[[break]]
+name = "a hidden recipe is not counted"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'hidden.Add(made);'
+new = '{ }'
+
+[[break]]
+name = "a stronger weapon is left out"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'recipe.UpgradesTo > 0 ? new[] { Stronger } : '
+new = ''
+
+[[break]]
+name = "the card shows what makes the thing, not what is made from it"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'one.Needs.Any(need => need.Kind == about.Kind)'
+new = 'one.Makes.Any(need => need.Kind == about.Kind)'
+
+[[break]]
+name = "that it can be made is always named"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = '''                SourceKind.Made => Recipe.All.Any(recipe => recipe.Station == source.Station
+                    && recipe.Makes.Any(one => one.Kind == about.Kind) && IsKnown(recipe)),'''
+new = '                SourceKind.Made => true,'
+
+[[break]]
+name = "any known recipe of that station names it"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = '&& recipe.Makes.Any(one => one.Kind == about.Kind) && IsKnown(recipe)'
+new = '&& IsKnown(recipe)'
+
+[[break]]
+name = "a Mob nobody met is named"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'character.Met.Has(source.Mob)'
+new = 'true'
+
+[[break]]
+name = "a Mob with luck is always named"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'SourceKind.MobOften or SourceKind.MobRare =>'
+new = 'SourceKind.MobOften =>'
+
+[[break]]
+name = "a boss nobody beat is named"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'character.Met.HasBoss(source.Boss)'
+new = 'true'
+
+[[break]]
+name = "sources that are not named are not counted"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'hidden.Count + all.Count - from.Length'
+new = 'hidden.Count'
+
+[[break]]
+name = "a swap names what they do not know"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'character.Known.Where(kind => Prices.MaySwap(about, kind))'
+new = '((ItemKind[])Enum.GetValues(typeof(ItemKind))).Where(kind => kind != ItemKind.None && Prices.MaySwap(about, kind))'
+
+[[break]]
+name = "a swap names every known thing"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'character.Known.Where(kind => Prices.MaySwap(about, kind))'
+new = 'character.Known'
+
+[[break]]
+name = "swaps begin with the lowest stage"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = '.OrderByDescending(kind => Item.Of(kind).Stage)'
+new = '.OrderBy(kind => Item.Of(kind).Stage)'
+
+[[break]]
+name = "swaps of one stage stand backwards"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = '.ThenBy(kind => kind)'
+new = '.ThenByDescending(kind => kind)'
+
+[[break]]
+name = "the price is that of a new one"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'Prices.Pays(about).Coins'
+new = 'Prices.Pays(about.Kind).Coins'
+
+[[break]]
+name = "a chest not for crafting counts"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'Crafting.Usable(chests)'
+new = 'chests.ToArray()'
+
+[[break]]
+name = "an empty chest near has no line"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = 'near.Length > 0'
+new = 'near.Any(chest => chest.CountOf(about.Kind) > 0)'
+
+[[break]]
+name = "only what is named nowhere counts: the price is forgotten"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = ' && CrumbPays == 0'
+new = ''
+
+[[break]]
+name = "what is only counted counts as an answer"
+file = "game/Assets/Lantern/Rules/WhatFor.cs"
+old = ' && From.Count == 0;'
+new = ' && From.Count == 0 && Unknown == 0;'
+
+[[break]]
+name = "a found chest counts"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'it.Chest != null && !it.IsOfTheWorld && Reaches(player, it, Near)'
+new = 'it.Chest != null && Reaches(player, it, Near)'
+
+[[break]]
+name = "a chest counts however far away"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '!it.IsOfTheWorld && Reaches(player, it, Near)'
+new = '!it.IsOfTheWorld'

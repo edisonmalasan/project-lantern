@@ -220,6 +220,14 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 - Loose ground (`BlockType.Falls`, so far Rubble): when a Spot becomes empty, `LooseGround.Above` gives the pieces that come down, without changing the World. `LooseFalls` takes the turns on the Host: half a second of dust, then the piece leaves the World, falls, and is written where it lands. `WorldHost` steps it and hears of every Spot that becomes empty through `Changed`; objects say so by themselves when they go. Call `WorldHost.LooseGroundLandsNow` before **every** save, or what is in the air is lost. Not written yet: the picture's message, and what happens to somebody in the way.
 - A new character's bag comes from `Bag.ToStartWith()`. A better tool goes on by itself in `Bag.Add`.
 
+### What is this for?
+
+`docs/sandbox/ticket-ask-crumb.md`, sections 1 to 5. In `Lantern/Rules`; the game does not use it yet.
+
+- `WorldGuest.WhatIsFor(thing, body)` gives the card, a `WhatFor`: numbers and kinds, never words. Each PC makes it alone and nothing is sent. Make it anew when the bag, a chest near, `Known` or `Met` has changed. For a card reached by a name give the `ItemKind`.
+- It names only what this character knows; the rest is `Unknown`. `WhatFor.Stronger` in `Makes` is `for.stronger`. `IsForNothing`: Crumb says `crumb.for_nothing`.
+- Where a thing comes from is `Sources.Of`, read from the tables. A new recipe, Mob or find is on the cards by itself.
+
 ### Crumb the baker
 
 Rules only (#92, `docs/sandbox/ticket-crumb.md`). Give the Host the whole `SavedWorld`. Its `Residents` keep the last completed step. The rooms alone keep the home and date. `WorldSession` collects `WorldHost.ResidentChanged` requests and saves them together on the first step when all fights have ended and the Saver is free.
