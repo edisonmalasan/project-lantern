@@ -33,7 +33,9 @@ namespace Lantern.Rules
         /// <summary>A press sends a ball along the ground, by its own rules (RollerBall); holding repeats.</summary>
         Roll,
         /// <summary>Turn while held and throw on release.</summary>
-        Orbit
+        Orbit,
+        /// <summary>A whip sweeps across the aim. Holding repeats.</summary>
+        Line
     }
 
     /// <summary>What kind of weapon it is: what a thread adds to it (ThreadMoves), and later what makes it stronger.</summary>
@@ -160,7 +162,7 @@ namespace Lantern.Rules
             HandStyle.Throw when Kind == ItemKind.ThighBone => WeaponClass.Steel,
             HandStyle.Wound or HandStyle.Throw or HandStyle.Shoot or HandStyle.Roll => WeaponClass.Shot,
             HandStyle.Candle or HandStyle.Once or HandStyle.Hang or HandStyle.Scatter or HandStyle.Pull => WeaponClass.Spark,
-            HandStyle.Baton => WeaponClass.Flock,
+            HandStyle.Baton or HandStyle.Line => WeaponClass.Flock,
             _ => WeaponClass.Steel
         };
 
@@ -251,6 +253,9 @@ namespace Lantern.Rules
         public static readonly Weapon ButtonMice = new Weapon(ItemKind.ButtonMice, HandStyle.Baton, 0, 0.10, 0.23,
             new Power(10, 1.4f));
 
+        public static readonly Weapon LongSting = new Weapon(ItemKind.LongSting, HandStyle.Line, 0.12, 0.10, 0.28,
+            new Power(15, 6f));
+
         public static readonly Weapon ColdNose = new Weapon(ItemKind.ColdNose, HandStyle.Baton,
             ButtonMice.Start, ButtonMice.Hit, ButtonMice.Rest, ButtonMice.Of(1));
 
@@ -320,6 +325,7 @@ namespace Lantern.Rules
             ItemKind.WalkingKettle => WalkingKettle,
             ItemKind.ButtonMice => ButtonMice,
             ItemKind.ColdNose => ColdNose,
+            ItemKind.LongSting => LongSting,
             ItemKind.PorchLight => PorchLight,
             ItemKind.SleepyBells => SleepyBells,
             ItemKind.StayThere => StayThere,

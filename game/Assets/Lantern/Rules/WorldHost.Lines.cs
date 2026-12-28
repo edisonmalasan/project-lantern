@@ -1,0 +1,129 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    public sealed partial class WorldHost
+    {
+        // Keep contacts for late proposals after the picture has gone. Only a confirmed hit deals damage.
+        private sealed class Sweep
+        {
+            public LongSting Line;
+            public bool Paid, Over;
+            public readonly HashSet<int> Struck = new HashSet<int>();
+        }
+
+        private readonly Dictionary<(int Player, int Use), Sweep> lines = new Dictionary<(int, int), Sweep>();
+
+        private IEnumerable<HitTarget> InTheArc()
+        {
+            foreach (int mob in MobsThere.Ids)
+            {
+                yield return HitTarget.Mob(mob);
+                if (MobsThere[mob].Kind == MobKind.KindShade)
+                {
+                    yield return HitTarget.Mob(mob, 1);
+                    yield return HitTarget.Mob(mob, 2);
+                }
+                if (MobsThere[mob].Kind == MobKind.PantomimeCamel && MobsThere[mob].Act == MobAct.Tight)
+                    yield return HitTarget.Mob(mob, Camel.Buttons);
+            }
+            foreach (var pair in bosses)
+            {
+                yield return HitTarget.Boss(pair.Key);
+                yield return HitTarget.BossPart(pair.Key);
+                yield return HitTarget.Snare(pair.Key);
+                foreach (int number in pair.Value.PartBodies.Keys)
+                    yield return HitTarget.BossPart(pair.Key, (byte)number);
+            }
+        }
+
+        private void Trace(LongSting line, double through)
+        {
+            var targets = new List<(HitTarget, int, Body)>();
+            foreach (HitTarget target in InTheArc())
+                if (BodyOf(target, line.Blow.Player) is Body body && WeaponHost.Gap(body, line.Blow.X, line.Blow.Y) <= Weapon.LongSting.Of(1).Reach)
+                    targets.Add((target, EnemyOf(target), body));
+            line.Step(world, objects, targets, through);
+        }
+
+        private void StartLine(Blow blow)
+        {
+            var sweep = new Sweep { Line = new LongSting(blow) };
+            lines.Add((blow.Player, blow.Use), sweep);
+            Trace(sweep.Line, clock);
+            TellEverybody(AboutLine(blow, true));
+        }
+
+        private HitAnswer LineHit(Asked asked, WeaponHit hit, int enemy)
+        {
+            if (hit.Player != asked.Player || hit.Flight != 0 || hit.Piece != 0 ||
+                !lines.TryGetValue((asked.Player, hit.Use), out Sweep sweep))
+                return new HitAnswer(HitRefusal.UnknownUse);
+            LongSting line = sweep.Line;
+            if (!(hit.Time >= line.Blow.Time && hit.Time <= line.Until + 1e-6
+                && hit.Time >= clock - WeaponHost.Late && hit.Time <= clock + WeaponHost.Ahead))
+                return new HitAnswer(HitRefusal.TooLate);
+            if (sweep.Struck.Contains(enemy))
+                return new HitAnswer(HitRefusal.AlreadyHit);
+            if (!sweep.Over)
+                Trace(line, Math.Max(clock, hit.Time));
+            int damage = line.Damage(enemy, hit);
+            if (damage == 0)
+                return new HitAnswer(HitRefusal.TooFar);
+            sweep.Struck.Add(enemy);
+            return new HitAnswer(HitRefusal.None, Weapons.Doors.Raised(enemy, damage, clock));
+        }
+
+        private void StepLines()
+        {
+            if (lines.Count == 0)
+                return;
+            foreach (var pair in lines.ToArray())
+            {
+                Sweep sweep = pair.Value;
+                if (!sweep.Over)
+                {
+                    Trace(sweep.Line, clock);
+                    if (clock >= sweep.Line.Until)
+                    {
+                        sweep.Over = true;
+                        TellEverybody(AboutLine(sweep.Line.Blow, false));
+                    }
+                }
+                if (clock > sweep.Line.Until + WeaponHost.Late)
+                    lines.Remove(pair.Key);
+            }
+        }
+
+        private void RemoveLine((int Player, int Use) key)
+        {
+            if (lines.Remove(key, out Sweep sweep) && !sweep.Over)
+                TellEverybody(AboutLine(sweep.Line.Blow, false));
+        }
+
+        private void RemoveLinesOf(int player)
+        {
+            foreach (var key in lines.Keys.Where(key => key.Player == player).ToArray())
+                RemoveLine(key);
+        }
+
+        private void TellAllLines(Guest guest)
+        {
+            foreach (Sweep sweep in lines.Values)
+                if (!sweep.Over)
+                    guest.Send(AboutLine(sweep.Line.Blow, true));
+        }
+
+        private static byte[] AboutLine(Blow blow, bool present) => Messages.Write(MessageKind.Line, writer =>
+        {
+            writer.Write(blow.Player);
+            writer.Write(present);
+            if (present)
+                Messages.Write(writer, blow);
+            else
+                writer.Write(blow.Use);
+        });
+    }
+}

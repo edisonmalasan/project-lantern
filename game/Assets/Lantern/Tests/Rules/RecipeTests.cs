@@ -17,7 +17,7 @@ namespace Lantern.Tests.Rules
 
         // What the game has already of step 2.
         private static readonly string[] StepTwo = { "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots",
-            "Stone back wall", "Timber back wall", "Brick back wall", "Glass back wall", "Conker", "Cold Nose" };
+            "Stone back wall", "Timber back wall", "Brick back wall", "Glass back wall", "Conker", "Cold Nose", "Long Sting" };
 
         // And of step 3.
         private static readonly string[] StepThree = { "Forge 3", "Cold iron" };
@@ -95,7 +95,7 @@ namespace Lantern.Tests.Rules
                 "Workbench Lamp Platform StrayHand Springbow CandleWax PocketCandle WalkingKettle NineSkips Chest Door Table "
                 + "Chair Bed PracticeDummy Forge2 BrassBar Glass Brick Hook LampPost PaperLantern PearlLamp SnipperAxe "
                 + "RopeShot Upgrade2 BellPick Popper DinnerBell LamplighterCage LamplighterCoat LamplighterBoots "
-                + "StoneWall TimberWall BrickWall GlassWall Forge3 ColdIronBar Conker ColdNose",
+                + "StoneWall TimberWall BrickWall GlassWall Forge3 ColdIronBar Conker ColdNose LongSting",
                 string.Join(" ", Recipe.All.Select(recipe => recipe.UpgradesTo > 0 ? $"Upgrade{recipe.UpgradesTo}" : recipe.Makes[0].Kind.ToString())));
             for (int number = 0; number < Recipe.All.Count; number++)
                 Assert.AreEqual(number, Recipe.All[number].Number);
@@ -128,7 +128,7 @@ namespace Lantern.Tests.Rules
         {
             CollectionAssert.AreEquivalent(
                 new[] { "Stray Hand", "Springbow", "Pocket Candle", "Walking Kettle", "Nine Skips", "Street Lamp", "Low Note", "Grumpy Box", "Porch Light", "Button Mice", "Doorknocker",
-                    "Pond on a Stick", "Stay There", "Ten Drops", "Little Uncle", "Sleepy Bells", "Snow Roller", "Icicle", "Thigh Bone", "Bell Pull", "Under Glass", "Camel Spit", "Returned Post", "Conker", "Cold Nose" },
+                    "Pond on a Stick", "Stay There", "Ten Drops", "Little Uncle", "Sleepy Bells", "Snow Roller", "Icicle", "Thigh Bone", "Bell Pull", "Under Glass", "Camel Spit", "Returned Post", "Conker", "Cold Nose", "Long Sting" },
                 Items().Where(item => item.Group == ItemGroup.Weapon).Select(item => item.Name));
             CollectionAssert.AreEquivalent(
                 new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Scrap pick", "Axe", "Felt Soles", "Second Knot", "Spare Fuse", "Lamplighter brow plate", "Lamplighter coat", "Lamplighter boots", "Bouncing Boots", "Hard Head", "Turnip Grin", "Dirty Fingernails", "Soft Landing", "Round Eyes", "One More Coat", "Hold Your Breath", "Reel", "Bucket and Spade", "Shopping List", "Thumb Skates", "Hammer", "Parasol Hat", "Wooden Head", "Bun", "Cold bun", "Pot of paint", "Paintbrush", "Paint roller", "Scraper" },

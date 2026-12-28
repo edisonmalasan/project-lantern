@@ -1,0 +1,139 @@
+# Long Sting, ticket 2j (#91).
+
+[[break]]
+name = "move the saved number"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = "LongSting = 152"
+new = "LongSting = 153"
+
+[[break]]
+name = "spend one fewer bone"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = "(ItemKind.Bone, 8)"
+new = "(ItemKind.Bone, 7)"
+
+[[break]]
+name = "spend one fewer skin"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = "(ItemKind.StripedSkin, 4)"
+new = "(ItemKind.StripedSkin, 3)"
+
+[[break]]
+name = "start at the wrong time"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "HandStyle.Line, 0.12"
+new = "HandStyle.Line, 0.11"
+
+[[break]]
+name = "put the Line outside Flock"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "HandStyle.Baton or HandStyle.Line =>"
+new = "HandStyle.Baton =>"
+
+[[break]]
+name = "lose the last ray"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "next <= Last"
+new = "next < Last"
+
+[[break]]
+name = "skip the opening ray"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "private int next;"
+new = "private int next = 1;"
+
+[[break]]
+name = "turn left swings the wrong way"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "Blow.DirX < 0 ? -1 : 1"
+new = "Blow.DirX < 0 ? 1 : 1"
+
+[[break]]
+name = "mirror vertical aim"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "Blow.DirX < 0"
+new = "Blow.DirX <= 0"
+
+[[break]]
+name = "delay the middle ray"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "Duration * next / Last"
+new = "Duration * next / 119"
+
+[[break]]
+name = "let doors through"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "objects: objects"
+new = "objects: null"
+
+[[break]]
+name = "count contacts through cover"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "if (entry < stop)"
+new = "if (entry < float.PositiveInfinity)"
+
+[[break]]
+name = "prefer distant entries"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "OrderBy(t => t.Entry)"
+new = "OrderByDescending(t => t.Entry)"
+
+[[break]]
+name = "prefer higher numbers on a tie"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "ThenBy(t => t.Enemy)"
+new = "ThenByDescending(t => t.Enemy)"
+
+[[break]]
+name = "round the second down"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "1 => 11"
+new = "1 => 10"
+
+[[break]]
+name = "round the third down"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "2 => 8"
+new = "2 => 7"
+
+[[break]]
+name = "lose the last point"
+file = "game/Assets/Lantern/Rules/LongSting.cs"
+old = "_ => 5"
+new = "_ => 4"
+
+[[break]]
+name = "do damage twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "if (sweep.Struck.Contains(enemy))"
+new = "if (sweep.Struck.Count > 100)"
+
+[[break]]
+name = "permit a late stamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "hit.Time <= line.Until + 1e-6"
+new = "hit.Time <= line.Until + 0.2"
+
+[[break]]
+name = "take over an explicit aim"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "&& (said.DirX, said.DirY) == (0f, 0f)"
+new = ""
+
+[[break]]
+name = "aim at an unheld Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Conker.cs"
+old = "&& history.IsLive(said.Thread, said.Time)"
+new = ""
+
+[[break]]
+name = "pay on each Line hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "out Sweep line) && !line.Paid"
+new = "out Sweep line)"
+
+[[break]]
+name = "move the Line message"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "Line = 156"
+new = "Line = 158"

@@ -164,7 +164,8 @@ namespace Lantern.Rules
         NightState = 151,
         NightNotice = 152,
         Conker = 153,
-        ThighBone = 154
+        ThighBone = 154,
+        Line = 156
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -716,7 +717,7 @@ namespace Lantern.Rules
             // Throws for what this game does not know.
             ItemKind held = Item.Of((ItemKind)reader.ReadUInt16()).Kind, weapon = Item.Of((ItemKind)reader.ReadUInt16()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
-            (float dirX, float dirY) = ReadWay(reader);
+            (float dirX, float dirY) = weapon == ItemKind.LongSting ? (ReadNumber(reader), ReadNumber(reader)) : ReadWay(reader);
             double time = ReadTime(reader);
             int strength = reader.ReadByte();
             float size = ReadNumber(reader);

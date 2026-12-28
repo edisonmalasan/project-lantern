@@ -104,7 +104,8 @@ namespace Lantern.Rules
             Make(Forge, 3, ItemKind.Forge3, 1, (ItemKind.BellBronze, 10), (ItemKind.BrassBar, 10)),
             Make(GreatForge, 3, ItemKind.ColdIronBar, 1, (ItemKind.ColdIronOre, 2)),
             Make(Bench, 2, ItemKind.Conker, 1, (ItemKind.Chestnut, 1), (ItemKind.BrassBar, 6), (ItemKind.ThreadWax, 1)),
-            Make(Bench, 2, ItemKind.ColdNose, 1, (ItemKind.WhiteHide, 10), (ItemKind.Claw, 2)));
+            Make(Bench, 2, ItemKind.ColdNose, 1, (ItemKind.WhiteHide, 10), (ItemKind.Claw, 2)),
+            Make(Bench, 2, ItemKind.LongSting, 1, (ItemKind.Bone, 8), (ItemKind.StripedSkin, 4)));
 
         private static Recipe Make(ItemKind station, int stage, ItemKind made, int count, params (ItemKind, int)[] needs) =>
             new Recipe(station, stage, 0, new[] { new ItemCount(made, count) }, Counts(needs));

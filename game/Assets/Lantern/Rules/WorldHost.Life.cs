@@ -122,6 +122,7 @@ namespace Lantern.Rules
             RemoveConker(player);
             LetGoOfTakenBy(player);
             RemoveBonesOf(player);
+            RemoveLinesOf(player);
             LeaveCamels(player);
             EndThreads(player);
             EndSnaresOn(player, SnareEnd.Over);

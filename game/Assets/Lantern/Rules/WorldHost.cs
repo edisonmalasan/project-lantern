@@ -385,6 +385,7 @@ namespace Lantern.Rules
             ForgetLoads(player);
             LetGoOfTakenBy(player);
             RemoveBonesOf(player);
+            RemoveLinesOf(player);
             RemoveRollersOf(player);
             RemoveConker(player);
             if (guest.Who == null)
@@ -468,6 +469,7 @@ namespace Lantern.Rules
             TendSpins();
             TendTaken();
             StepBones();
+            StepLines();
             TendJars(passed);
             StepHelpers(passed);
             StepUncles();

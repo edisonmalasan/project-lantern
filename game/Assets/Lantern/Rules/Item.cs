@@ -156,7 +156,8 @@ namespace Lantern.Rules
         ColdIronBar = 148,
         Chestnut = 149,
         Conker = 150,
-        ColdNose = 151
+        ColdNose = 151,
+        LongSting = 152
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -337,7 +338,8 @@ namespace Lantern.Rules
             new Item(ItemKind.ColdIronBar, "Cold iron", ItemGroup.Material, 3, Many),
             new Item(ItemKind.Chestnut, "Chestnut", ItemGroup.Material, 1, Many),
             new Item(ItemKind.Conker, "Conker", ItemGroup.Weapon, 2, Some),
-            new Item(ItemKind.ColdNose, "Cold Nose", ItemGroup.Weapon, 2, Some)
+            new Item(ItemKind.ColdNose, "Cold Nose", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.LongSting, "Long Sting", ItemGroup.Weapon, 2, Some)
         };
 
         public readonly ItemKind Kind;
