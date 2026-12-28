@@ -19,8 +19,11 @@ namespace Lantern.Rules
         }
 
         // Check the routes named in the Plan, independently of what the maker recorded in Ways.
-        public static IReadOnlyList<string> SmallFailures(World world, WorldPlan plan, SmallPlan small)
+        private static IReadOnlyList<string> SmallFailures(World world, WorldPlan plan)
         {
+            SmallPlan small = plan.Small;
+            if (small == null)
+                return new[] { "S1 missing Small Plan" };
             var errors = new List<string>();
             var opened = new BitArray(world.Width * world.Height);
             var platforms = new BitArray(opened.Length);

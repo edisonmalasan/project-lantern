@@ -64,3 +64,15 @@ name = "allocate a World even before drawing the Plan"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
 old = "small = SmallPlan.Draw(seed, attempt, false, out string why);"
 new = "_ = Build(recipe); small = SmallPlan.Draw(seed, attempt, false, out string why);"
+
+[[break]]
+name = "lose the Small Plan after cutting the ways"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = "plan.Small = small;"
+new = "plan.Small = null;"
+
+[[break]]
+name = "leave the named places behind when the ground turns"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Turn.cs"
+old = "plan.Small?.TurnRound();"
+new = ""

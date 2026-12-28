@@ -63,8 +63,7 @@ namespace Lantern.Rules
                     }
                     WorldMaker maker = Build(current);
                     maker.RunSteps(small, mirror);
-                    IReadOnlyList<string> failed = small == null ? WorldCheck.Failures(maker.world, maker.plan, current)
-                        : WorldCheck.SmallFailures(maker.world, maker.plan, small);
+                    IReadOnlyList<string> failed = WorldCheck.Failures(maker.world, maker.plan, current);
                     if (failed.Count == 0)
                         return new MadeWorld(maker.world, maker.plan, failures, faults, worldsBuilt);
                     failures.Add($"attempt {attempt}: {string.Join("; ", failed)}");

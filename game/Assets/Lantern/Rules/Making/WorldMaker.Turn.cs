@@ -26,6 +26,7 @@ namespace Lantern.Rules
                     areas[i] = Across(areas[i]);
             }
 
+            plan.Small?.TurnRound();
             Array.Reverse(plan.Surface);
             Array.Reverse(plan.LayerBorder);
             plan.Start = Foot(plan.Start);

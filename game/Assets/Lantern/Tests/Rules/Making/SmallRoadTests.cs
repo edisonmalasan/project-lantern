@@ -37,6 +37,10 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, made.Plan.Attempt);
             Assert.AreEqual(1, made.WorldsBuilt);
             Assert.AreEqual(1, turned.WorldsBuilt);
+            Assert.NotNull(made.Plan.Small);
+            Assert.NotNull(turned.Plan.Small);
+            Assert.IsFalse(made.Plan.Small.Mirrored);
+            Assert.IsTrue(turned.Plan.Small.Mirrored);
             Assert.AreEqual(east.Start, made.Plan.Start);
             Assert.AreEqual(west.Start, turned.Plan.Start);
             Assert.IsFalse(east.Mirrored);
@@ -81,8 +85,8 @@ namespace Lantern.Tests.Rules
         {
             Assert.AreEqual(made.Plan.Attempt, turned.Plan.Attempt);
             CollectionAssert.AreEqual(made.Plan.LayerBorder.Reverse(), turned.Plan.LayerBorder);
-            CollectionAssert.AreEqual(east.Places.Select(place => place.Mirrored().ToString()),
-                west.Places.Select(place => place.ToString()));
+            CollectionAssert.AreEqual(made.Plan.Small.Places.Select(place => place.Mirrored().ToString()),
+                turned.Plan.Small.Places.Select(place => place.ToString()));
             for (int y = 0; y < 600; y++)
                 for (int x = 0; x < 2000; x++)
                     if (!made.World[new Spot(x, y)].Equals(turned.World[new Spot(1999 - x, y)]))
@@ -93,7 +97,7 @@ namespace Lantern.Tests.Rules
         public void EveryWayComesHomeOnBothSides()
         {
             foreach (MadeWorld side in new[] { made, turned })
-                Assert.IsEmpty(WorldCheck.SmallFailures(side.World, side.Plan, side == made ? east : west));
+                Assert.IsEmpty(WorldCheck.Failures(side.World, side.Plan, WorldRecipe.Small));
         }
 
         [Test]
@@ -108,7 +112,7 @@ namespace Lantern.Tests.Rules
                 made.World[spots[2]] = new Block(BlockKind.Rubble);
                 made.World[spots[3]] = new Block(BlockKind.Stone);
                 made.Plan.Surface[35] = 400;
-                var errors = WorldCheck.SmallFailures(made.World, made.Plan, east);
+                var errors = WorldCheck.Failures(made.World, made.Plan, WorldRecipe.Small);
                 foreach (string check in new[] { "C01", "C08", "C10", "C11", "C13" })
                     Assert.IsTrue(errors.Any(error => error.StartsWith(check)), check + " missing " + string.Join("\n", errors));
             }
@@ -129,7 +133,7 @@ namespace Lantern.Tests.Rules
             {
                 var other = old.Kind == BlockKind.Stone ? BlockKind.HardStone : BlockKind.Stone;
                 made.World[spot] = new Block(other, wall: WallKind.Stone);
-                var errors = WorldCheck.SmallFailures(made.World, made.Plan, east);
+                var errors = WorldCheck.Failures(made.World, made.Plan, WorldRecipe.Small);
                 Assert.IsTrue(errors.Any(error => error.StartsWith("S3") && error.Contains("basin_1")));
             }
             finally
@@ -155,7 +159,7 @@ namespace Lantern.Tests.Rules
             {
                 foreach (Spot spot in spots)
                     made.World[spot] = new Block(kind, wall: WallKind.Stone);
-                var errors = WorldCheck.SmallFailures(made.World, made.Plan, east);
+                var errors = WorldCheck.Failures(made.World, made.Plan, WorldRecipe.Small);
                 Assert.IsTrue(errors.Any(error => error.StartsWith(check) && error.Contains(name)), string.Join("\n", errors));
             }
             finally

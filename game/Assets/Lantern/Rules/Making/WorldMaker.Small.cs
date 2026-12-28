@@ -9,6 +9,7 @@ namespace Lantern.Rules
         // All the work is done with the Belfry to the east. Only then do the World and its Plan turn.
         private void RunSmallSteps(SmallPlan small, bool mirror)
         {
+            plan.Small = small;
             plan.Start = small.Start;
             plan.Belfry = small.Belfry;
             plan.BelfryFloor = new Spot(plan.Belfry.X + plan.Belfry.Width / 2, plan.Start.Y);
@@ -26,10 +27,7 @@ namespace Lantern.Rules
             CutSmallWays(small);
 
             if (mirror)
-            {
                 TurnRound(world, plan);
-                small.TurnRound();
-            }
             world.SkyFrom = plan.SkyFrom;
             world.LowestGround = SmallPlaces.FlatRow;
             world.Fix(LandKind.SunkCity, mirror ? SmallPlaces.Mirrored(SmallPlaces.City) : SmallPlaces.City);

@@ -26,6 +26,8 @@ namespace Lantern.Rules
         /// <summary>One line for each check that failed, beginning with its number. Empty for a good World.</summary>
         public static IReadOnlyList<string> Failures(World world, WorldPlan plan, WorldRecipe recipe)
         {
+            if (recipe.IsSmall)
+                return SmallFailures(world, plan);
             var check = new WorldCheck(world, plan, recipe);
             check.AskAll();
             return check.failures;
