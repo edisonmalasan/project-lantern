@@ -1,23 +1,23 @@
 # Numbers given out: Items, Mobs, Objects, messages and versions
 
-Split out from [STATE.md](../STATE.md) and checked directly against the C# code on **2026-12-28, 12:00** across `origin/next-playtest` (`d7a6d5a7`), `origin/feat/crumb-return` (`eb22d47d`), `origin/feat/shop-take-back` (`0f44c897`), `origin/feat/nobody-furnish` (`8a2da6c1`), `origin/feat/orchard-spread` (`4bb74a64`), and `origin/feat/unity-world` (`cd558e8a`). U2–U8, U4b, `feat/shell-fixes`, `feat/shop-take-back`, `feat/nobody-furnish` and `feat/orchard-spread` add no new `MessageKind` or `Messages.Version` numbers. **Where a sheet and code differ, code wins.** Never change an existing saved or sent number; add new ones at the end.
+Split out from [STATE.md](../STATE.md) and checked directly against the C# code on **2026-12-28, 13:20** across `origin/next-playtest` (`503415a4`), `origin/feat/orchard-spread` (`3b7a8067`), `origin/feat/nobody-furnish` (`8a2da6c1`), `origin/feat/feel-world-3` (`5cc3fa3c`), `origin/feat/shop-live-crumb` (`3fa0e981`), `origin/feat/slope-grass` (`0ca7c51f`), `origin/feat/cactus-pricks` (`38e2eb37`), and `origin/feat/unity-world` (`3aed95f6`). **Where a sheet and code differ, code wins.** Never change an existing saved or sent number; add new ones at the end.
 
 ## Next free numbers (take from here; ask the Producer before claiming)
 
 | Kind | File | Highest in `next-playtest` | Kept on open branches / reserved | **Next free** |
 |---|---|---|---|---|
-| `ItemKind` | `Item.cs` | 148 (`ColdIronBar`) | 137–138 (2J res.), 146 (`The Other Boot`, 2S res.) | **149** |
-| `MobKind` | `Mob.cs` | 44 (`FourHump`) | — | **45** |
+| `ItemKind` | `Item.cs` | 148 (`ColdIronBar`) | 137–138 (2J res.), 146 (`The Other Boot`, 2S res.), 149–150 (Chestnut, Conker, #91), 151 (Cold Nose), 152 (Long Sting), 153 (`ClaimTicket`, 2R) | **154** |
+| `MobKind` | `Mob.cs` | 44 (`FourHump`) | 45–46 (Cross Boot, Cross Umbrella, 2R) | **47** |
 | `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | — | **41** |
-| Request (`MessageKind`) | `Messages.cs` | 201 (`SwingHand`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome` | **202** |
-| Host message (`MessageKind`) | `Messages.cs` | **150** (`WorldCue`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S) | **151** |
-| `Refusal` | `Refusal.cs` | 26 (`NotForSale`) | — | **27** |
+| Request (`MessageKind`) | `Messages.cs` | 201 (`SwingHand`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 202 (`BuyStall`, 2R), 203 (Conker, #91) | **204** |
+| Host message (`MessageKind`) | `Messages.cs` | **150** (`WorldCue`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S); 151–152 (`NightState`, `NightNotice`, 2R), 153 (nut state, #91) | **154** |
+| `Refusal` | `Refusal.cs` | 26 (`NotForSale`) | 27–28 (`StallProtected`, `TooFewTickets`, 2R) | **29** |
 | `MobAct` | `MobsThere.cs` | 25 (`Along`) | 26–27 (reserved for Postman 2T) | **28** |
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
-| `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | — | **10** |
+| `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | 10 (`LostThing`, 2R) | **11** |
 | `HurtOf` | `Life.cs` | 6 (`Trap`) | 7 (`Cactus`, #81) | **8** |
-| `Messages.Version` | `Messages.cs` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident`) | 57 (`feat/cactus-pricks`, #81), 58 (#93 slice 6) | **59** |
-| `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | — | **16** |
+| `Messages.Version` | `Messages.cs` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident`) | 57 (`feat/cactus-pricks`, #81), 58 (#93 slice 6), 59 (Conker, #91) | **60** |
+| `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | 16 (`NightVersion`, 2R-1) | **17** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
 

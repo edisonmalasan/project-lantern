@@ -154,6 +154,6 @@ namespace Lantern.Rules
             !favourite && IsSwapped(give.Kind) && IsSwapped(get.Kind) && give.Kind != get.Kind && get.Stage <= give.Stage;
 
         private static bool IsSwapped(ItemKind kind) =>
-            Item.Of(kind).Group == ItemGroup.Material && pays[kind].Why != NoSale.Boss;
+            Item.Of(kind).Group == ItemGroup.Material && pays[kind].Why != NoSale.Boss && pays[kind].Why != NoSale.Quest;
     }
 }

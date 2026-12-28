@@ -1,6 +1,6 @@
 # What the player sees in step 3
 
-Where a drawing still shows a draft, use the final wording in [the step 3 sheet](words-step-3.md) or [the step 2 sheet](words-step-2.md) for shared lines.
+Use [the step 3 words](words-step-3.md) for the lines in these drawings. The sheet also points to the shared lines from [step 1](words-step-1.md), [step 2](words-step-2.md) and [Gear](words-later.md#6-the-bag-and-the-gear-page-steps-1-to-5a).
 
 For [The long way down](roadmap.md), from the Game Designer's `step-3.md` and `step-3-numbers.md` at `2df3d268`, especially section 2. These are wireframes. The geography, figures and numbers in a particular picture stand in for a game in progress. Nothing here has been played.
 
@@ -134,10 +134,10 @@ For Armour, Wear for looks is the second line, first for an Outfit. The three pl
 [![One finished potion waiting on the Shelf for whoever takes it, keyboard, 1280 × 720](look/step-3/shelf-take-1280.png)](look/step-3/shelf-take-1280.png)
 
 - Press E or tap D-pad up at a Brewing Shelf (`3I.1`). The Shelf holds one batch and saves its exact ingredients and remaining play time with the World (e.g. saving after 20 s reopens with 40 s left), or any uncollected finished potions still on it.
-- Starting a batch takes 2 glass and a valid pair (60 s to brew), or any unmatched pair of valid brewing ingredients for two Wrong potions. Refuse missing materials, unavailable recipes or an occupied Shelf (`shelf.busy`, `shelf.take_first`). Leaving has no effect.
+- Under **Recipes** (`shelf.recipes`), show the available pairs. The last row reads **Wrong potion** (`item.wrong_potion`) and **2 glass · any other pair** (`shelf.any_pair`). Two glass and a valid pair take 60 s to brew. An unmatched pair of valid brewing ingredients gives two Wrong potions. Refuse missing materials, unavailable recipes or an occupied Shelf (`shelf.busy` while brewing, `shelf.take_first` once finished). Leaving has no effect.
 - Spend 1 Light (`shelf.finish`) to complete a brewing batch at once. At zero it finishes once; never charge Light for an already finished batch.
-- Finished potions stay on the Shelf for any player in Use reach (`shelf.take`). The Host handles collection in receipt order, transfers only what fits and leaves any remainder on the Shelf.
-- Breaking a brewing Shelf drops the original ingredients including both glass. Breaking a finished Shelf drops only the uncollected potions.
+- Above **Take** (`shelf.take`), show `shelf.anyone` while finished potions wait. Anyone in reach can take what fits in their bag. The Host handles collection in receipt order and leaves any remainder on the Shelf.
+- Breaking a brewing Shelf drops the original ingredients including both glass (`shelf.break_brew`). Breaking a finished Shelf drops only the uncollected potions. Use `shelf.break_done.one` for the one bottle pictured and `shelf.break_done` for both.
 
 ### One press for health
 
@@ -153,11 +153,11 @@ Select a timed potion in Bag, Q or Y, then Mark for drinking. The small bottle a
 |---|---|
 | Empty place | Start the effect for 5 minutes unless its recipe gives another time |
 | Same effect already running | Refresh to full duration, once. Never add the two amounts or durations. Move it to the newer end |
-| Two different effects running | Before spending, show the incoming name and `drink.preview` (the `shelf.full` warning without *"Drink it?"*) with the oldest name and live time left. Keep both running |
+| Two different effects running | Before spending, show the incoming name and `drink.preview` with the oldest name and live time left. In the drawing it reads “This ends Miner's potion, 3:12 left.” Keep both running |
 | Bag preview | Show the warning on selection. Drink uses one dose immediately. Back out before Drink to keep it. No confirmation prompt |
 | Same request twice or contents changed | The Host validates the dose and applies once against live effects, expiring effects first. Refresh the display |
 
-A hold or hand use may start or refresh effects without displacing one. For a replacement show the oldest effect with `drink.bag` and keep the dose. Open Bag to preview and Drink. Never queue a replacement.
+A hold or hand use may start or refresh effects without displacing one. For a replacement show `drink.preview` and add `drink.bag` underneath only when using the hand or holding the button. Keep the dose. Open Bag to preview and Drink. Never queue a replacement.
 
 ### Reading and ending an effect
 
@@ -229,15 +229,17 @@ Use [Peg's reward panel](screens-two.md#peg-and-the-two-first-quests-step-2-tick
 
 ## Checking the drawings
 
-Run `node docs/sandbox/look/step-3/map.mjs` from the root. Use the same command with `gear.mjs`, `potions.mjs`, `dot.mjs` and `jobs.mjs` in turn. Each measures the labels it draws, checks for type under 27 and closes the renderer between pictures. [The common drawing code](look/step-3/screen.mjs) uses greyscale edges for type. Subpixel text put orange on gold letters.
+Run `node docs/sandbox/look/step-3/map.mjs --check` from the root. Repeat with `gear.mjs`, `potions.mjs`, `dot.mjs` and `jobs.mjs`. [The common drawing code](look/step-3/screen.mjs) checks every label against its width, the screen edges, the 60-character limit and the 27 px minimum at reference size. It checks both 1280 × 720 and 1920 × 1080 without writing pictures. To redraw just the two Shelf pictures, for instance, run `node docs/sandbox/look/step-3/potions.mjs --only=shelf,shelf-take`.
 
-The [delivery](look/postman/carried-1920.png) and travel studies use [one street display](look/street-hud.mjs). Run `node docs/sandbox/look/postman/make.mjs` for delivery. The four redrawn pictures stayed at least 10.62 from a danger in OKLab × 100. Including delivery the minimum stayed above 9.09. The required distance is 8.
+All 16 step 3 drawings passed at both sizes. The closest colour to a danger measured 8.92 from Snare in OKLab × 100, in Looks and Swap. Among the seven pictures with new text the closest measured 9.05, in Effects and the active job. The minimum is 8. Keep greyscale edges on the letters to avoid an orange fringe on gold.
+
+The [delivery](look/postman/carried-1920.png) and travel studies use [one street display](look/street-hud.mjs). Run `node docs/sandbox/look/postman/make.mjs` for delivery.
 
 For the two pin refusals, use the [current map words](words-step-3.md#1-the-world-map). The longer line needed 1147 of 1490 reference pixels across Segoe UI, Arial and Verdana at 150% type with a third added to its width. Check both 8 of 8 and 0 of 8 with the World full.
 
 All eight travel reasons fit the 676 px help line at 27 px in those three fonts. With a third added to the width, `map.travel_timeout` needs two lines in Verdana. Two lines also cover the full set at 125% and 150% type with that allowance.
 
-The separate `python tools/screens_check.py` checks the buttons, display rectangles and text sketches in [the second sheet](screens-two.md). It does not see these pictures. On 26 December the longest of the drafts below was measured across Segoe UI, Arial and Verdana with a third more room needed, up to 150% type, a 16-letter name and a 22-letter item.
+The separate `python tools/screens_check.py` checks the buttons, display rectangles and text sketches in [the second sheet](screens-two.md). It does not see these pictures. The large-type checks on 26 December used Segoe UI, Arial and Verdana with a third added to the width, up to 150% type, a 16-letter name and a 22-letter item.
 
 - Reserve up to four lines of 60 for a long preview on a 462-wide card, or above the footer in Bag. Keep the oldest effect, live time and `Drink` / `Back` clear. The two short prompts for drinking on hold fit one line in 600, leaving room for a sign.
 - At large type a single reward line can take two rows in 336. Page the notice one part at a time in the same corner, name and coins first, then the item and any full-bag reason. Give each part 5 s. Keep the named item on the card if a long translation cannot fit even alone. Keep the waiting symbol until the bag has room.
@@ -256,15 +258,28 @@ The separate `python tools/screens_check.py` checks the buttons, display rectang
 | 3N–3O | Count each lamp independently within 60 inclusive. Door and shop show the room land’s lamp. Show the other known lamp on the map too. |
 | 3M | Every board mirrors Dot from the next Bright after the letter. At five remaining offer the lamp job. At four or fewer skip ahead without adding lamps. |
 | 3M | Hand 10 plants to Dot. First chest fixes the land. Count two signs unread in the World. Track each crossing separately per player. Floor contact or leaving resets only that attempt. Keep an unfinished job through a missed Night, clearing only that Night’s pairs. |
-| Writer | Check the drafts below, especially the healing wait now that other potions exist and the names shared with Firsts. Remeasure in the final type |
+| Writer | Use `drink.wait` for every healing wait, including 1 s. Dot’s delivery job is *Three letters, three doors*. Measure again in the game's final type. |
 
-**Rule review of `b61500a4` (`3f0a0d96`, five redrawn PNGs and `screens-three.md` diff) — 2026-12-28 (Game Designer): MEND (2 rule/geography mends + 3 text-key notes for the Writer).**
+### Map review
 
-- **Passes:** (1) **Fog-of-war & hatch secrecy** (`map-1920.png`, `pins-1280.png`, `lamp-1280.png`): every boss, shrine, chest and landmark sits inside the revealed terrain mask with no hidden contents leaked, and pins over unseen hatch (including Reed's selected pin under its glow) reveal zero terrain; widest-view projection math (`(460, 272)`, `572 − (y + ½)/2`) matches the `1800 × 540` viewport at `(60, 152)`. (2) **Great Lamp 5 s hit lock & 10 s live waiting cue** (`lamp-1280.png`, `travel-1280.png`): `lamp-1280.png` shows the 3 s remaining lock (`2 s` after a hit), dimmed `Enter Travel` with no queued request or pin fallback, and Wick within 3 Blocks of the origin burning Great Lamp; `travel-1280.png` closes the map back to live vulnerable play at the origin lamp with party HUD/quick bar clear, shrinking 10 s bar (`7 s left`), `Stay within 3 Blocks`, and `DP up` `Cancel`. (3) **Owner pins** (`map-1920.png`, `pins-1280.png`): Reed's pin shows `Only Reed can take this pin out.` while keeping `A Pin here` open for your own pin; Wick's own pin at `8 of 8 · World 32 of 32` offers explicit `A Take out pin`. Absent-owner rules in the prose match `3B.2` (neither wireframe depicts an absent owner). (4) **Postman delivery HUD** (`carried-1920.png` vs `ticket-postman.md` & `screens-two.md`): Event bar (`12 of 30 pairs` for 2 players, `Tickets 14`), Postman following without throwing, sealed letter with no danger colour, right-edge door mark (`16 Blocks` within 12–20), lower-right 45 s ring (`43 s`), and buttonless `help.letter_door` (valid during the first 5 s) all pass.
-- **Mend 1 — Great Lamp & Small World land geography (`map-1920.png`, `lamp-1280.png`, `travel-1280.png`, `carried-1920.png`):** `map-1920.png` and `lamp-1280.png` place both burning Great Lamps side by side on one continuous green surface (clock tower beside windmill), while the destination says `The Long Meadow`. Under `3O.1` only **one Great Lamp per land** is allowed, and under [places-step-3.md](places-step-3.md#1-where-the-walk-begins--3a-3b-3c) the **Sunk City lies underground below the Long Meadow (`682–1107, 270–410`)** while the Meadow's surface neighbours are snowy **Whitewood** and sandy **Singing Dunes**. On the next redraw of `atlas.mjs`/`map.mjs`, put the two Great Lamps clearly in **two different lands** (e.g. origin underground in the Sunk City, or across a visible snow/sand border). Also note that the open-air clock-tower bridge in `travel-1280.png` and `carried-1920.png` is an illustrative street placeholder only: in play the Sunk City is underground and the Night of Lost Things stall stands on the Long Meadow surface (`ticket-postman.md` §6). *(Minor non-blocking note on `map-1920.png` / `pins-1280.png`: the far-right revealed cave pocket with a chest is disconnected from all tunnels — legal only as an earlier Visit's saved seen-picture.)*
-- **Mend 2 — `map.pins_full` vs `map.world_full` / `map.pin_full_world` at the 32-World limit (`screens-three.md:52, 267–269`):** line 52 references `map.world_full`, which is missing from the key table (lines 268–269 use `map.pin_full_personal` and `map.pin_full_world`). In addition, `map.pins_full` (`Take out a pin to mark a new spot.`) is only true when this player owns a pin they can remove (as in `pins-1280.png` at `8 of 8`): if the World is `32 of 32` while this player holds `0 of 8`, they cannot remove another owner's pin, so a refusal on a new Spot must show the World-full line (`map.pin_full_world`), never `map.pins_full`.
-- **Text-key notes sent directly to the Writer (do not edit `Lines for the Writer` here):** (1) add `map.owner_you` (`Pinned by you`) used in `pins-1280.png` (missing from the table, which only has `map.owner`); (2) align `map.world_full` (line 52) with `map.pin_full_world` (line 269) and distinguish the `32 of 32` / `0 of 8` refusal from `map.pins_full`; (3) `travel-1280.png` splits `Finding a safe spot` (left) and `7 s left` (right) into two labels above the bar, whereas line 276 joins them into one `map.wait_lamp` key (`Finding a safe spot · {number} s left`) — split into `map.wait_lamp` + `{number} s left` (or reuse `shelf.left`) and check `To the Long Meadow` vs `The Long Meadow` capitalization on `map.wait_dest`.
+The [map](#1-world-map) incorporates both corrections from the Game Designer’s review of `b61500a4` (recorded in `f7d17242`, corrected in `29e2d082` and `b3659f39`). The review also passed the hidden terrain, pin ownership, travel clocks and [Postman delivery](ticket-postman.md).
 
-## Lines for the Writer
+- The Great Lamps stand in separate lands. The Sunk City lies below the Long Meadow. The open-air bridge in the travel and delivery pictures stands in for the street.
+- At 8 personal pins use `map.pins_full`. Below 8 with 32 in the World use `map.world_full`, even when the player has no pin to remove. Use `map.owner_you` for the player's own pennant and `map.owner` for a friend's.
+- The travel cue uses `map.wait_dest` above the bar (“To: The Long Meadow”). Put `map.wait_lamp` (“Lighting the way”) on the left and `map.wait_left` (“7 s left”) on the right.
 
-**Written on 2026-12-28: [the words of step 3](words-step-3.md).** All 113 drafts that stood here are looked through there, with the keys that are reused. The text stands only in that sheet, and the drawings still show the drafts. Four keys are gone: `map.pin_full_personal`, `map.pin_full_world`, `drink.wait.one` and `shelf.wrong`.
+### Card and refusal widths
+
+The [potion cards](words-step-3.md#3-potions-and-the-brewing-shelf) have 410 px inside the 462 px box in [Bag](look/step-3/third-1280.png). Beside the time there are 320 px. These widths use Segoe UI at 30 px, rounded up to the next reference pixel across both screen sizes. The picture shows the Steady card. The other cards were measured separately.
+
+| Card | One line | Where to wrap |
+|---|---:|---|
+| Miner's potion | 317 px | Fits |
+| Glow potion | 399 px | Fits |
+| Steady potion | 414 px | After “Blows push you” (207 and 200 px) |
+| Heat potion | 483 px | After “Burning hurts you” (237 and 239 px) |
+| Calm potion | 423 px | After “Mobs turn up” (181 and 235 px) |
+| Loud potion | 379 px | Fits |
+| Wrong potion | 698 px | After “Harmless. For a minute,” (310 and 380 px). Only the first line has room beside the time. |
+
+The five [trap refusals](words-step-3.md#when-a-trap-cannot-be-placed-or-picked-up) each fit the 840 px line at 27 px. The longest, `refuse.thread_shape`, took 611 px.
