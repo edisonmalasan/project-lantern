@@ -239,7 +239,9 @@ Report actual damage without a fall through `WorldHost.ResidentHurt`. No step 2 
 
 ### The Night of Lost Things
 
-Rules only (#98, `docs/sandbox/ticket-night-of-lost-things.md`, slices 1 and 2). `WorldGuest.Night` holds the phase, the plot, the goal and the live twins, `NightNoticed` the lines that are said once. Twins come ten times a second while you are within 100 Blocks, so draw between two places. Both of a pair have the same `Stitch` (0 to 4). `CrossAt` is a time on the Host's clock, 0 while it stands still. A Glove that touches you sets `IsGloveSlowed`: multiply the walking speed by `MoveSpeedScale`. `ClearNightPair` is for slice 3 and the tests.
+Rules only (#98, `docs/sandbox/ticket-night-of-lost-things.md`, slices 1 and 2). `WorldGuest.Night` holds the phase, the plot, the goal and the live twins, `NightNoticed` the lines that are said once. Twins come ten times a second while you are within 100 Blocks, so draw between two places. Both of a pair have the same `Stitch` (0 to 4). `CrossAt` is a time on the Host's clock, 0 while it stands still. A Glove that touches you sets `IsGloveSlowed`: multiply the walking speed by `MoveSpeedScale`.
+
+Moving them (slice 3): tell a blow on a calm one as a hit on `HitTarget.LostThing(id)`: it is shoved, never hurt. `Hold`, `LetGo` and `Pull` take `ThreadEnd.OnLostThing(id)`; the Host moves the twin, nobody swings from it. Before a hold look at `NightTwin.HeldBy`: if it is somebody else, show `refuse.twin_held` (null is nobody, for the first player's number is 0). While `WaitingUntil` (Host time) is not over it stands and looks round. When a pair is found, both are gone from the next state and `PairsScored` has grown; everybody's Claim tickets come as `WorldGuest.Got` with Mob number 0. At `NightGoalReached` ring the stall's bell once and let every twin that nobody holds bow for a second: the Host makes them stand. The Host's game hears `WorldHost.PairScored`. `ClearNightPair` is for tests.
 
 ### Light in the World
 

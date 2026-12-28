@@ -1,0 +1,340 @@
+# Mistakes in moving the calm lost things, pairing and Claim tickets (#98, slice 2R-3).
+# The first ten are those the ticket names.
+
+[[break]]
+name = "a pair that nobody touched finds each other"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'bool brought = one.Mover(hostClock) != null || mate.Mover(hostClock) != null;'
+new = 'bool brought = true;'
+
+[[break]]
+name = "three seconds more after the wait"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'it.WaitingUntil = it.CountsUntil = hostClock + WaitSeconds;'
+new = '''it.WaitingUntil = hostClock + WaitSeconds;
+            it.CountsUntil = it.WaitingUntil + ShoveCounts;'''
+
+[[break]]
+name = "the end of the wait breaks off what has begun"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = '''                else if (brought)
+                    one.CloseSince ??= hostClock;'''
+new = '''                else
+                    one.CloseSince = brought ? one.CloseSince ?? hostClock : (double?)null;'''
+
+[[break]]
+name = "a blow on a calm one gives Light"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = '''            isNightTouched = true;
+            return new HitAnswer(HitRefusal.None);'''
+new = '''            isNightTouched = true;
+            return answer;'''
+
+[[break]]
+name = "two tickets for one who brought both"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = 'movers.Count > 1 ? 2 : 1'
+new = '2'
+
+[[break]]
+name = "tickets are lost with a full bag"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = '                Takes(guest, loot);'
+new = '''                guest.Who.Bag.Add(loot.Things[0]);
+                TellCharacter(guest);'''
+
+[[break]]
+name = "the 30 seconds run in a hand"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'StandsStill => HeldBy != null || '
+new = 'StandsStill => '
+
+[[break]]
+name = "the 30 seconds run in the wait"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = 'if (!anyNear || twin.StandsStill)'
+new = 'if (!anyNear || twin.HeldBy != null || twin.BowLeft > 0)'
+
+[[break]]
+name = "the bell rings at every pair after the goal"
+file = "game/Assets/Lantern/Rules/WorldGuest.Night.cs"
+old = 'before.PairsScored < Night.Goal && '
+new = ''
+
+[[break]]
+name = "the bell rings for whoever comes in"
+file = "game/Assets/Lantern/Rules/WorldGuest.Night.cs"
+old = 'before.Phase == NightPhase.Open && '
+new = ''
+
+[[break]]
+name = "a shove goes towards the attacker"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'it.X > fromX;'
+new = 'it.X < fromX;'
+
+[[break]]
+name = "whoever stands in it always pushes right"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'it.X == fromX ? facesRight'
+new = 'it.X == fromX ? true'
+
+[[break]]
+name = "a shove is a Block shorter"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'ShoveFar = 3f'
+new = 'ShoveFar = 2f'
+
+[[break]]
+name = "a shove goes off the plot"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'it.ShoveTo = Inside(plot, it.X + (right ? ShoveFar : -ShoveFar));'
+new = 'it.ShoveTo = it.X + (right ? ShoveFar : -ShoveFar);'
+
+[[break]]
+name = "a shove counts for four seconds"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'ShoveCounts = 3,'
+new = 'ShoveCounts = 4,'
+
+[[break]]
+name = "a shove leaves it waiting"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = '''            it.PulledBy = null;
+            it.WaitingUntil = it.BowLeft = 0;'''
+new = '            it.PulledBy = null;'
+
+[[break]]
+name = "a hand is slower"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'CarrySpeed = 12f'
+new = 'CarrySpeed = 10f'
+
+[[break]]
+name = "a tap is slower"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'PullSpeed = 18f'
+new = 'PullSpeed = 15f'
+
+[[break]]
+name = "a pull ends in the player"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'PullStopsAt = 1.2f'
+new = 'PullStopsAt = 0.2f'
+
+[[break]]
+name = "a pull goes on for a second"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'PullSeconds = 0.5'
+new = 'PullSeconds = 1'
+
+[[break]]
+name = "a pull goes off the plot"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'it.X : Inside(plot, to.X + Math.Sign(away) * PullStopsAt)'
+new = 'it.X : to.X + Math.Sign(away) * PullStopsAt'
+
+[[break]]
+name = "a hand carries it off the plot"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'Goes(it, Inside(plot, hand.X), CarrySpeed'
+new = 'Goes(it, hand.X, CarrySpeed'
+
+[[break]]
+name = "it waits nine seconds"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'WaitSeconds = 8'
+new = 'WaitSeconds = 9'
+
+[[break]]
+name = "the wait has no end"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = '''                    it.WaitingUntil = 0;
+                    changed = true;'''
+new = '                    changed = true;'
+
+[[break]]
+name = "only where they end counts, not their way"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'before * after <= 0 || '
+new = ''
+
+[[break]]
+name = "half a second is a quarter"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'PairSeconds = 0.5'
+new = 'PairSeconds = 0.25'
+
+[[break]]
+name = "they need not stay close"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = '''                if (!close)
+                    one.CloseSince = null;
+                else if (brought)'''
+new = '                if (close && brought)'
+
+[[break]]
+name = "nobody bows"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = '                        free.BowLeft = BowSeconds;'
+new = '                        free.BowLeft = 0;'
+
+[[break]]
+name = "they bow at every pair after the goal"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'if (PairsScored == Goal)'
+new = 'if (PairsScored >= Goal)'
+
+[[break]]
+name = "a slide uses up the bow"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = '                anyMoved |= Goes(it, end, ShoveSpeed, passed, turns: false);'
+new = '''                it.BowLeft = Math.Max(0, it.BowLeft - passed);
+                anyMoved |= Goes(it, end, ShoveSpeed, passed, turns: false);'''
+
+[[break]]
+name = "a slide goes as the face"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = 'if (turns)'
+new = 'if (true)'
+
+[[break]]
+name = "a Glove slows whoever carries it"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = ' || twin.HeldBy == player'
+new = ''
+
+[[break]]
+name = "the morning forgets the pairs"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = 'NightNoticeKind.Dawn, pairsScored: scored'
+new = 'NightNoticeKind.Dawn'
+
+[[break]]
+name = "the next Night begins with the pairs of the last"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''            PairsScored = 0;
+'''
+new = ''
+
+[[break]]
+name = "the file forgets the pairs"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '            PairsScored = scored;'
+new = '            PairsScored = 0;'
+
+[[break]]
+name = "a second hand takes it away"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = '''holder != asked.Player)
+                return Refusal.NotYet;'''
+new = '''holder != asked.Player)
+                return Refusal.None;'''
+
+[[break]]
+name = "a thread reaches it from anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = 'asked.There.IsWithin(threadTuning.Reach + MobBehind, it.X, it.Y)'
+new = 'true'
+
+[[break]]
+name = "a thread does not reach as far as at a Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = 'IsWithin(threadTuning.Reach + MobBehind, it.X'
+new = 'IsWithin(threadTuning.Reach, it.X'
+
+[[break]]
+name = "its holder may go anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = 'threadTuning.Reach * threadTuning.BreakStretch'
+new = '1000'
+
+[[break]]
+name = "its holder must be on the plot"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = 'threadTuning.Reach * threadTuning.BreakStretch'
+new = 'threadTuning.Reach'
+
+[[break]]
+name = "a thread stays on one that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = '(night.BodyOf(guest.Thread.Id) == null || !(guest.Seen is Body seen)'
+new = '(!(guest.Seen is Body seen)'
+
+[[break]]
+name = "Ghosts get no tickets"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = '''foreach (Guest guest in Everybody())
+            {
+                var loot'''
+new = '''foreach (Guest guest in Everybody().Where(one => one.Stands))
+            {
+                var loot'''
+
+[[break]]
+name = "nobody hears what they got"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = '                    writer.Write(0);'
+new = '                    writer.Write(1);'
+
+[[break]]
+name = "nobody hears of the pair"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = '                PairScored?.Invoke(pairs, night.Goal, movers);'
+new = '                _ = pairs;'
+
+[[break]]
+name = "nobody hears of a blow or a hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = 'stateChanged || isNightTouched'
+new = 'stateChanged'
+
+[[break]]
+name = "a thread that ends does not let go"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'was.To == ThreadTo.LostThing && night.LetGo(was.Id, player, clock)'
+new = 'false'
+
+[[break]]
+name = "a blow hits one that is far away or gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'return target.Part == 0 ? night.BodyOf(target.Number) : null;'
+new = 'return new Body(stallPlot.Value.X + 5, stallPlot.Value.Y + 1, 60, 5);'
+
+[[break]]
+name = "pairs are found before the Night"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = 'if (phase != NightPhase.Open && pairsScored > 0)'
+new = 'if (false)'
+
+[[break]]
+name = "one is held and waits"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = 'waitingUntil < 0 || heldBy.HasValue && waitingUntil != 0'
+new = 'waitingUntil < 0'
+
+[[break]]
+name = "one waits before the World"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = 'waitingUntil < 0 || heldBy.HasValue'
+new = 'heldBy.HasValue'
+
+[[break]]
+name = "nobody hears who holds it"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = 'CrossAt, HeldBy, WaitingUntil);'
+new = 'CrossAt, null, WaitingUntil);'
+
+[[break]]
+name = "a shop buys a Claim ticket"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''            Refuse(NoSale.Ticket, ItemKind.ClaimTicket);
+'''
+new = ''
+
+[[break]]
+name = "a shop swaps a Claim ticket"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''
+            && pays[kind].Why != NoSale.Ticket;'''
+new = ';'

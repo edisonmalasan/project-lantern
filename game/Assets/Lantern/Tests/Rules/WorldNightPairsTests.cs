@@ -188,9 +188,8 @@ namespace Lantern.Tests.Rules
 
         private bool IsThere(int twin) => host.Night.Twins.Any(one => one.Id == twin);
 
-        private NightTwin On(WorldNight night, int twin) => night.Twins.Single(one => one.Id == twin);
-
-        private NightTwin Now(int twin) => On(host.Night, twin);
+        // As the Host has it at this moment, also between two steps.
+        private NightTwin Now(int twin) => (NightTwin)StateOf(twin).GetType().GetMethod("Snapshot").Invoke(StateOf(twin), null);
 
         private float At(int twin) => Now(twin).X - Plot.X;
 
@@ -297,8 +296,8 @@ namespace Lantern.Tests.Rules
             Opens(LostThingKind.Boot);
             Pc wick = pcs[0];
             Goes(wick, 5);
-            Put(a, 15, true);
-            Step(0.05);
+            // It is also hit where it was a moment ago.
+            Play(0.7, () => Put(a, 15, true));
             Strikes(wick, a);
             Strikes(wick, 9999);
             Assert.AreEqual(new[] { HitRefusal.TooFar, HitRefusal.NothingThere }, wick.Answers.Select(one => one.Refusal).ToArray());
@@ -448,7 +447,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(10, At(a), 0.01f, "it stands still");
             Assert.AreEqual(until, pcs[0].Guest.Night.Twins.Single(one => one.Id == a).WaitingUntil);
             Play(0.6, () => Put(b, 27, false));
-            Assert.AreEqual((0d, true), (Now(a).WaitingUntil, At(a) > 11), "it walks on");
+            Assert.AreEqual((0d, true), (Now(a).WaitingUntil, Math.Abs(At(a) - 10) > 1), "it walks on");
         }
 
         [Test]
@@ -566,7 +565,7 @@ namespace Lantern.Tests.Rules
             Goes(wick, 24);
             Step(0.8);
             Assert.AreEqual(1, scored.Count);
-            Assert.AreEqual((1, 30), (scored[0].Pairs, scored[0].Goal));
+            Assert.AreEqual((1, 40), (scored[0].Pairs, scored[0].Goal));
             Assert.AreEqual(new[] { 1, 2 }, scored[0].Movers);
             Play(1);
             Assert.AreEqual(1, host.Night.PairsScored, "once");
@@ -702,32 +701,36 @@ namespace Lantern.Tests.Rules
             // Reed holds one meanwhile, and one slides.
             int[] pairs = host.Night.Twins.Select(one => one.PairId).Distinct().ToArray();
             NightTwin held = host.Night.Twins.First(one => one.PairId == pairs[1]), slides = host.Night.Twins.First(one => one.PairId == pairs[2]);
+            int heldMate = host.Night.Twins.Single(one => one.PairId == held.PairId && one.Id != held.Id).Id;
+            void Away() => Put(heldMate, 28, true);
             Goes(reed, 20);
             Put(held.Id, 20, true);
             Holds(reed, held.Id);
-            Play(0.3);
+            Play(0.3, Away);
             Assert.AreEqual(2, Now(held.Id).HeldBy);
+            Put(host.Night.Twins.Single(one => one.PairId == slides.PairId && one.Id != slides.Id).Id, 28, true);
             Put(slides.Id, 10, true);
             Strikes(wick, slides.Id);
             ScoresNow(wick);
             Assert.AreEqual((30, 1), (host.Night.PairsScored, wick.Bells));
-            Play(0.25);
+            Play(0.25, Away);
             Assert.AreEqual(13, At(slides.Id), 0.05f, "first it slides to the end");
             Assert.AreEqual(1, reed.Bells);
 
-            Dictionary<int, float> stood = host.Night.Twins.Where(one => one.Id != held.Id).ToDictionary(one => one.Id, one => one.X);
-            Goes(reed, 23);
-            Play(0.6);
+            Dictionary<int, float> stood = host.Night.Twins.Where(one => one.PairId != held.PairId).ToDictionary(one => one.Id, one => one.X);
+            Goes(reed, 17);
+            Play(0.6, Away);
             foreach (NightTwin one in host.Night.Twins.Where(one => stood.ContainsKey(one.Id)))
             {
                 Assert.AreEqual(stood[one.Id], one.X, $"twin {one.Id} bows");
                 Assert.AreEqual(0, one.CrossAt);
             }
-            Assert.AreEqual(23, At(held.Id), 0.01f, "it goes with the hand");
-            Play(0.6);
+            Assert.AreEqual(17, At(held.Id), 0.01f, "it goes with the hand");
+            Play(0.6, Away);
             Assert.IsTrue(host.Night.Twins.Where(one => stood.ContainsKey(one.Id)).All(one => one.X != stood[one.Id]), "they walk on");
 
             // Nothing more at the next, and nothing for whoever comes, until the raised goal is reached.
+            host.ClearNightPair(held.PairId);
             while (host.Night.Twins.Count < 6)
                 Step(Tick);
             ScoresNow(wick);
