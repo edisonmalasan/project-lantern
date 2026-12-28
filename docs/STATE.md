@@ -61,7 +61,7 @@ As of **2026-12-28, 16:20** on `next-playtest` (`Messages 64`, `Save 17`; `rules
 
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
-- **Working now (3 of 6):** Producer; Writer Designer (`#100` slice 5, `feat/ask-talk`); Level Designer (`#99` slice 4, second half, `feat/peg-bun-quest`).
+- **Working now (3 of 6):** Producer; Writer Designer (`#98` slice 2R-3, `feat/night-pairs`); Level Designer (`#99` slice 4, second half, `feat/peg-bun-quest`).
 - **Paused until 2026-12-31, 19:00:** Game Designer, Art Director, Assistant Producer.
 - **Paused (9 roles):** Gameplay Programmer, Lead Programmer, Item Programmer, Artist and Animator, UI/UX Designer, Game Director, QA Tester & Marketing paused; Sound Composer paused until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
