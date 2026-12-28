@@ -289,7 +289,7 @@ new = 'if (false)'
 [[break]]
 name = "one Light for each flight"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'int light = one.Struck[flight].Count == 0 ? 1 : 0;'
+old = 'int light = one.Struck[flight].All(HitTarget.IsNoEnemy) ? 1 : 0;'
 new = 'int light = 1;'
 
 [[break]]
@@ -487,7 +487,7 @@ new = 'if (false)'
 [[break]]
 name = "one Light for a note"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'made.Struck.Count == 0 && !made.Blow.IsBig ? 1 : 0;'
+old = 'NoEnemyIn(made.Struck) && !made.Blow.IsBig ? 1 : 0;'
 new = 'made.Blow.IsBig ? 0 : 1;'
 
 [[break]]

@@ -12,7 +12,7 @@ namespace Lantern.Tests.Rules
         private static IEnumerable<ItemKind> KnownItems => ((ItemKind[])Enum.GetValues(typeof(ItemKind)))
             .Where(kind => kind != ItemKind.None);
 
-        // Temporary allowlist for items whose source tickets (#99 Peg, #95 s4 paint tools) are not merged yet.
+        // Temporary allowlist for items whose source tickets (#99 Peg, #95 s4 paint tools, #98 the Night) are not merged yet.
         // Items 143 to 145 (Stamp, MapLetter, ReturnedPost) already have LostPostman in Mob.cs.
         private static readonly HashSet<ItemKind> WaitingForSourceTicket = new HashSet<ItemKind>
         {
@@ -21,7 +21,8 @@ namespace Lantern.Tests.Rules
             ItemKind.PaintPot,
             ItemKind.Brush,
             ItemKind.PaintRoller,
-            ItemKind.Scraper
+            ItemKind.Scraper,
+            ItemKind.ClaimTicket
         };
 
         [Test]

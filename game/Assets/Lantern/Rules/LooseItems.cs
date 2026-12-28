@@ -176,6 +176,14 @@ namespace Lantern.Rules
                 Leave(id, loose.Stack.With(loose.Stack.Count - 1));
         }
 
+        internal void ReplaceKind(int id, ItemKind kind)
+        {
+            if (!all.TryGetValue(id, out Loose loose) || loose.Stack.Kind == kind)
+                return;
+            loose.Stack = new Stack(kind, loose.Stack.Count);
+            Remember(id);
+        }
+
         /// <summary>
         /// Two stacks of the same Thing that lie close together become one, as far as one place would hold them. It lies
         /// where the second lay.

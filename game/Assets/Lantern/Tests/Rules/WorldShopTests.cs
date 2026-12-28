@@ -117,6 +117,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ClaimTicketsHaveNoPriceHereNeitherWay()
+        {
+            Pc reed = AtCrumb(Customer(999, new Stack(ItemKind.ClaimTicket, 30)));
+            int place = Enumerable.Range(0, Bag.Places).First(one => HostsBag(reed)[one].Kind == ItemKind.ClaimTicket);
+            Assert.AreEqual(Refusal.NotForSale, Sells(reed, place, 1));
+            Assert.AreEqual(Refusal.NotForSale, Sells(reed, place, 30));
+            Assert.AreEqual(Refusal.NotForSale, Buys(reed, ItemKind.ClaimTicket));
+            Assert.AreEqual((999, 30), (Coins(reed), HostsBag(reed).CountOf(ItemKind.ClaimTicket)));
+        }
+
+        [Test]
         public void FivePotionsADayAndNoLimitForOil()
         {
             Pc reed = AtCrumb(Customer(330));
@@ -355,6 +366,8 @@ namespace Lantern.Tests.Rules
         [TestCase(ItemKind.Button, ItemKind.Button)]
         [TestCase(ItemKind.BellBronze, ItemKind.Felt)]
         [TestCase(ItemKind.Stamp, ItemKind.BellBronze)]
+        [TestCase(ItemKind.ClaimTicket, ItemKind.Stamp)]
+        [TestCase(ItemKind.Stamp, ItemKind.ClaimTicket)]
         [TestCase(ItemKind.Timber, ItemKind.Felt)]
         [TestCase(ItemKind.Button, ItemKind.Timber)]
         public void CrumbRefusesTheWrongMaterialsEvenWhenBothAreKnown(ItemKind give, ItemKind want)

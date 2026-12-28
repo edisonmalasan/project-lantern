@@ -20,6 +20,9 @@ namespace Lantern.Rules
             var counted = new HashSet<CamelFight>();
             foreach (int id in MobsThere.Ids)
             {
+                // The Night's own things take nobody's place.
+                if (IsCrossTwin(id))
+                    continue;
                 Body body = MobsThere[id].Room;
                 if (MobSpawning.IsNear(player, body) && (!halves.TryGetValue(id, out CamelFight fight) || counted.Add(fight)))
                     yield return body;

@@ -1,0 +1,194 @@
+# Mistakes in the counter of the Night's stall and in when the Night opened (#98, slice 2R-5).
+# The first five are those the ticket names.
+
+[[break]]
+name = "the tickets are paid before the bag is asked for room"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            after.Pay(ItemKind.ClaimTicket, good.Tickets);
+            if (!after.Add(bought).IsNothing)'''
+new = '''            after.Pay(ItemKind.ClaimTicket, good.Tickets);
+            who.Bag.Pay(ItemKind.ClaimTicket, good.Tickets);
+            if (!after.Add(bought).IsNothing)'''
+
+[[break]]
+name = "the place that the tickets leave does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            after.Pay(ItemKind.ClaimTicket, good.Tickets);
+'''
+new = ''''''
+
+[[break]]
+name = "everybody's bad luck is forgotten"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            who.Finds.BadLuck.Forget(Counter.Mob(good.Kind));'''
+new = '''            foreach (Guest guest in Everybody())
+                guest.Who.Finds.BadLuck.Forget(Counter.Mob(good.Kind));'''
+
+[[break]]
+name = "it sells after dawn"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''night.Phase != NightPhase.Open || '''
+new = ''''''
+
+[[break]]
+name = "Crumb buys Claim tickets"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''            Refuse(NoSale.Ticket, ItemKind.ClaimTicket);
+'''
+new = ''''''
+
+[[break]]
+name = "nine are enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''CountOf(ItemKind.ClaimTicket) < good.Tickets)'''
+new = '''CountOf(ItemKind.ClaimTicket) < good.Tickets - 1)'''
+
+[[break]]
+name = "ten are not enough"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''CountOf(ItemKind.ClaimTicket) < good.Tickets)'''
+new = '''CountOf(ItemKind.ClaimTicket) <= good.Tickets)'''
+
+[[break]]
+name = "it is free"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            who.Bag.Pay(ItemKind.ClaimTicket, good.Tickets);
+'''
+new = ''''''
+
+[[break]]
+name = "they pay and get nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            who.Bag.Add(bought);
+'''
+new = ''''''
+
+[[break]]
+name = "the buyer's bad luck stays"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            who.Finds.BadLuck.Forget(Counter.Mob(good.Kind));
+'''
+new = ''''''
+
+[[break]]
+name = "the buyer's PC does not hear of the bag"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            Paid(asked.Guest);
+'''
+new = ''''''
+
+[[break]]
+name = "the counter reaches everywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''asked.IsFarFromThere || !Stall.IsNear(plot, asked.There)'''
+new = '''asked.IsFarFromThere'''
+
+[[break]]
+name = "the Host believes where they say they are"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''asked.IsFarFromThere || '''
+new = ''''''
+
+[[break]]
+name = "whoever heals can buy"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            if (asked.Guest.Life.HealsAt.HasValue)
+                return Refusal.NotYet;
+'''
+new = ''''''
+
+[[break]]
+name = "anything can be bought"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''one.IsOnSale && one.Kind == wanted'''
+new = '''one.IsOnSale'''
+
+[[break]]
+name = "the reach is five"
+file = "game/Assets/Lantern/Rules/Stall.cs"
+old = '''Reach = 3,'''
+new = '''Reach = 5,'''
+
+[[break]]
+name = "the page closes at three"
+file = "game/Assets/Lantern/Rules/Stall.cs"
+old = '''LeavesAt = 5;'''
+new = '''LeavesAt = 3;'''
+
+[[break]]
+name = "the counter is at the left end"
+file = "game/Assets/Lantern/Rules/Stall.cs"
+old = '''plot.X + WorldNight.PlotWidth / 2f'''
+new = '''plot.X'''
+
+[[break]]
+name = "something soon is on sale"
+file = "game/Assets/Lantern/Rules/Stall.cs"
+old = '''IsOnSale => Kind != ItemKind.None;'''
+new = '''IsOnSale => true;'''
+
+[[break]]
+name = "the Guest asks while it is shut"
+file = "game/Assets/Lantern/Rules/WorldGuest.Stall.cs"
+old = '''!IsIn || Night.Phase != NightPhase.Open'''
+new = '''!IsIn'''
+
+[[break]]
+name = "the largest pile is paid first"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''.OrderBy(place => stacks[place].Count).ToArray()'''
+new = '''.OrderByDescending(place => stacks[place].Count).ToArray()'''
+
+[[break]]
+name = "one pile alone pays"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''                count -= paid;
+'''
+new = '''                count = 0;
+'''
+
+[[break]]
+name = "nobody hears when it opened"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''            openedAt = hostClock;
+'''
+new = ''''''
+
+[[break]]
+name = "the time it opened outlasts the Night"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''            CrossSeen = false;
+            openedAt = null;
+'''
+new = '''            CrossSeen = false;
+'''
+
+[[break]]
+name = "the Guest forgets when it opened"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''slowed, pairsScored, crossSeen, openedAt);'''
+new = '''slowed, pairsScored, crossSeen);'''
+
+[[break]]
+name = "a Night opens at the warning"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''(phase != NightPhase.Open || openedAt < 0)'''
+new = '''openedAt < 0'''
+
+[[break]]
+name = "a Night opens before its World"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''(phase != NightPhase.Open || openedAt < 0)'''
+new = '''phase != NightPhase.Open'''
+
+[[break]]
+name = "the line stays too long"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''StartLineSeconds = 10;'''
+new = '''StartLineSeconds = 11;'''
+
+[[break]]
+name = "the line shows without an opening"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''OpenedAt is double opened && now < opened + StartLineSeconds'''
+new = '''now < (OpenedAt ?? now) + StartLineSeconds'''
