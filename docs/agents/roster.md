@@ -26,7 +26,7 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 | **Item Programmer** | Paused | `3a.2` slices 1 and 2 done, slice 3 begun (`feat/small-ground`); the Gameplay Programmer goes on | Its time and memory, then a review |
 | **Artist and Animator** | Paused | Three mends, *Parasol Hat* and *Bucket and Spade* are drawn (`art/night-mends`) | Art Director |
 | **UI/UX Designer** | Paused | The pictures of *Shopping List* and *Round Eyes* are drawn (`docs/screens-worn-finds`); the Writer Designer writes the page | A free place |
-| **Game Director** | Free | Going home passed their second look, on paper | A free place |
+| **Game Director** | Paused | Going home passed their second look, on paper | A free place |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
 | **QA Tester** | Paused | [No unfinished branch](briefs.md#paused--qa-tester) (independent code reviews & Unity `D1–D2` playtests) | Resume |
 | **Marketing** | Paused | [No unfinished branch](briefs.md#paused--marketing) (`names-step-3` merged `7be5a42e`) | Resume |
