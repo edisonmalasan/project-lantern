@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 
 namespace Lantern.Rules
@@ -168,6 +169,119 @@ namespace Lantern.Rules
 
         /// <summary>The foot of what stands in this nook: its left one, and its right one in a World turned round.</summary>
         public Spot FootOf(SmallPlace nook) => new Spot(Mirrored ? nook.Bounds.Right : nook.Bounds.X, nook.Bounds.Y);
+
+        // --- In the World's file ---
+
+        // A World keeps the Plan that it was made with, whatever becomes of the table. So these are not asked of the table.
+        private const int Nooks = 23;
+        // Of places, basins and fills. A World has some 170.
+        private const int MostInAList = 1000;
+
+        /// <summary>Everything in the Plan, in this order.</summary>
+        internal void Write(BinaryWriter writer)
+        {
+            void WriteSpot(Spot spot)
+            {
+                writer.Write(spot.X);
+                writer.Write(spot.Y);
+            }
+            void WriteArea(Area area)
+            {
+                writer.Write(area.X);
+                writer.Write(area.Y);
+                writer.Write(area.Width);
+                writer.Write(area.Height);
+            }
+
+            writer.Write(Mirrored);
+            WriteSpot(Start);
+            WriteSpot(Crumb);
+            WriteArea(Belfry);
+            WriteArea(CrumbPocket);
+            writer.Write(Places.Count);
+            foreach (SmallPlace place in Places)
+            {
+                writer.Write((byte)place.Kind);
+                writer.Write(place.Name);
+                WriteArea(place.Bounds);
+                writer.Write((byte)place.Side);
+                writer.Write(place.For != null);
+                if (place.For != null)
+                    writer.Write(place.For);
+            }
+            writer.Write(Basins.Count);
+            foreach (SmallBasin basin in Basins)
+            {
+                writer.Write(basin.Name);
+                writer.Write((byte)basin.Kind);
+                writer.Write(basin.Fills.Count);
+                foreach (Area fill in basin.Fills)
+                    WriteArea(fill);
+            }
+        }
+
+        /// <summary>What Write wrote, of a World of this size. Throws if it cannot be one.</summary>
+        internal static SmallPlan Read(BinaryReader reader, int width, int height)
+        {
+            if (width != SmallPlaces.Width || height != SmallPlaces.Height)
+                throw new InvalidDataException($"A World of {width} x {height} has the Plan of a Small World.");
+            var all = new Area(0, 0, width, height);
+
+            Spot ReadSpot()
+            {
+                var spot = new Spot(reader.ReadInt32(), reader.ReadInt32());
+                return all.Contains(spot) ? spot : throw new InvalidDataException($"The Plan has something at {spot}, outside its World.");
+            }
+            Area ReadArea(Area within)
+            {
+                var area = new Area(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+                // Asked so that no sum can run over.
+                bool isWithin = area.Width > 0 && area.Height > 0 && area.X >= within.X && area.Y >= within.Y
+                    && area.Width <= within.Right - area.X + 1 && area.Height <= within.Top - area.Y + 1;
+                return isWithin ? area : throw new InvalidDataException($"The Plan has {area}, which is not in {within}.");
+            }
+            int ReadCount()
+            {
+                int count = PackedRecord.ReadCount(reader);
+                // Asked before the memory is taken.
+                return count <= MostInAList ? count : throw new InvalidDataException($"The Plan has a list of {count}.");
+            }
+            T Known<T>(T kind) where T : Enum =>
+                Enum.IsDefined(typeof(T), kind) ? kind : throw new InvalidDataException($"The Plan has a {typeof(T).Name} this game does not know: {kind}.");
+
+            var plan = new SmallPlan
+            {
+                Mirrored = PackedRecord.ReadYesOrNo(reader), Start = ReadSpot(), Crumb = ReadSpot(), Belfry = ReadArea(all), CrumbPocket = ReadArea(all)
+            };
+            var places = new List<SmallPlace>();
+            for (int left = ReadCount(); left > 0; left--)
+            {
+                SmallKind kind = Known((SmallKind)reader.ReadByte());
+                string name = reader.ReadString();
+                Area bounds = ReadArea(all);
+                SmallSide side = Known((SmallSide)reader.ReadByte());
+                places.Add(new SmallPlace(kind, name, bounds, side, PackedRecord.ReadYesOrNo(reader) ? reader.ReadString() : null));
+            }
+            int nooks = places.Count(place => place.Kind == SmallKind.Nook);
+            if (nooks != Nooks)
+                throw new InvalidDataException($"The Plan has {nooks} nooks.");
+
+            var basins = new List<SmallBasin>();
+            for (int left = ReadCount(); left > 0; left--)
+            {
+                string name = reader.ReadString();
+                SmallPlace outline = places.Find(place => place.Name == name);
+                if (outline == null)
+                    throw new InvalidDataException($"The Plan has the basin {name} and no such place.");
+                BasinKind kind = Known((BasinKind)reader.ReadByte());
+                var fills = new Area[ReadCount()];
+                for (int i = 0; i < fills.Length; i++)
+                    fills[i] = ReadArea(outline.Bounds);
+                basins.Add(new SmallBasin(name, kind, fills));
+            }
+            (plan.Places, plan.Basins) = (places, basins);
+            return plan;
+        }
 
         /// <summary>Whether the two have a Spot in common.</summary>
         public static bool Share(Area one, Area other) =>

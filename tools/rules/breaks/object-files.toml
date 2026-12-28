@@ -261,7 +261,7 @@ new = 'saved -= waiting.Length;'
 [[break]]
 name = "files say version 3"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = BedVersion;'
+old = 'Version = SmallPlanVersion;'
 new = 'Version = 3;'
 
 [[break]]
@@ -279,10 +279,11 @@ new = 'new WorldObjects(world.World).WriteAll(writer);'
 [[break]]
 name = "no Plan in the file"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = '''            writer.Write((byte)(world.Plan == null ? 0 : hasKinds ? 2 : 1));
+old = '''            writer.Write((byte)(world.Plan == null ? 0 : small != null ? 3 : hasKinds ? 2 : 1));
             world.Plan?.Write(writer);
-            if (hasKinds)
+            if (hasKinds || small != null)
                 world.Plan.WriteKinds(writer);
+            small?.Write(writer);
 '''
 new = '''            writer.Write((byte)0);
 '''
@@ -290,7 +291,7 @@ new = '''            writer.Write((byte)0);
 [[break]]
 name = "a Plan in any way"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'if (plan > 2)'
+old = 'if (plan > (version >= SmallPlanVersion ? 3 : 2))'
 new = 'if (false)'
 
 [[break]]

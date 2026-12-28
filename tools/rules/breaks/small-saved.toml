@@ -1,0 +1,188 @@
+# The Plan of a Small World in its file: slice 3 of docs/sandbox/ticket-small-world.md. How: the top of tools/break_rules.py.
+
+[[break]]
+name = "the side of a place is not saved"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''writer.Write((byte)place.Side);'''
+new = '''writer.Write((byte)0);'''
+
+[[break]]
+name = "what a place is for is not saved"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''writer.Write(place.For != null);
+                if (place.For != null)'''
+new = '''writer.Write(false);
+                if (false)'''
+
+[[break]]
+name = "the second fill of a basin is lost"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''writer.Write(basin.Fills.Count);
+                foreach (Area fill in basin.Fills)'''
+new = '''writer.Write(1);
+                foreach (Area fill in basin.Fills.Take(1))'''
+
+[[break]]
+name = "the way round is not saved"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''writer.Write(Mirrored);'''
+new = '''writer.Write(false);'''
+
+[[break]]
+name = "Crumb stands at the start"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''WriteSpot(Crumb);'''
+new = '''WriteSpot(Start);'''
+
+[[break]]
+name = "the pocket is where the Belfry is"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''WriteArea(CrumbPocket);'''
+new = '''WriteArea(Belfry);'''
+
+[[break]]
+name = "version 22 had this Plan too"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''version >= SmallPlanVersion ? 3 : 2'''
+new = '''version >= BedVersion ? 3 : 2'''
+
+[[break]]
+name = "any way of writing"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''SmallPlanVersion ? 3 : 2'''
+new = '''SmallPlanVersion ? 9 : 2'''
+
+[[break]]
+name = "no kinds if no chamber has one"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''if (hasKinds || small != null)'''
+new = '''if (hasKinds)'''
+
+[[break]]
+name = "a World of any width"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''width != SmallPlaces.Width || '''
+new = ''''''
+
+[[break]]
+name = "a World of any height"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = ''' || height != SmallPlaces.Height'''
+new = ''''''
+
+[[break]]
+name = "a Spot outside the World"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''all.Contains(spot) ? spot'''
+new = '''true ? spot'''
+
+[[break]]
+name = "a place without a width"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''area.Width > 0 && '''
+new = ''''''
+
+[[break]]
+name = "a place without a height"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''area.Height > 0 && '''
+new = ''''''
+
+[[break]]
+name = "a place too far west"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''area.X >= within.X && '''
+new = ''''''
+
+[[break]]
+name = "a place too low"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = ''' && area.Y >= within.Y
+'''
+new = '''
+'''
+
+[[break]]
+name = "a place too far east"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''area.Width <= within.Right - area.X + 1 && '''
+new = ''''''
+
+[[break]]
+name = "a place too high"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = ''' && area.Height <= within.Top - area.Y + 1'''
+new = ''''''
+
+[[break]]
+name = "a place that ends at the edge is refused"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''within.Right - area.X + 1'''
+new = '''within.Right - area.X'''
+
+[[break]]
+name = "as many places as somebody likes"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''count <= MostInAList ?'''
+new = '''true ?'''
+
+[[break]]
+name = "at most 999 places"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''count <= MostInAList ?'''
+new = '''count < MostInAList ?'''
+
+[[break]]
+name = "a kind of place that there is not"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''Known((SmallKind)reader.ReadByte())'''
+new = '''(SmallKind)reader.ReadByte()'''
+
+[[break]]
+name = "a side that there is not"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''Known((SmallSide)reader.ReadByte())'''
+new = '''(SmallSide)reader.ReadByte()'''
+
+[[break]]
+name = "a kind of basin that there is not"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''Known((BasinKind)reader.ReadByte())'''
+new = '''(BasinKind)reader.ReadByte()'''
+
+[[break]]
+name = "too few nooks"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''if (nooks != Nooks)'''
+new = '''if (nooks > Nooks)'''
+
+[[break]]
+name = "too many nooks"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''if (nooks != Nooks)'''
+new = '''if (nooks < Nooks)'''
+
+[[break]]
+name = "a basin that is no place"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''if (outline == null)'''
+new = '''if (false)'''
+
+[[break]]
+name = "a fill anywhere in the World"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''ReadArea(outline.Bounds)'''
+new = '''ReadArea(all)'''
+
+[[break]]
+name = "the check number leaves the Small World's Plan out"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = '''            Plan.Small?.Write(writer);
+'''
+new = ''''''
+
+[[break]]
+name = "neither round nor not is round"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '''Mirrored = PackedRecord.ReadYesOrNo(reader)'''
+new = '''Mirrored = reader.ReadBoolean()'''
