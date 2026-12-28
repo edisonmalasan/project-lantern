@@ -9,8 +9,8 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `ItemKind` | `Item.cs` | **153** (`ClaimTicket`) | 146 (`The Other Boot`, 2S), 151 (Cold Nose), 152 (Long Sting), 154–161 (`HouseNail`, `Latchkey`, `HouseDoor`, `HouseTable`, `HouseChair`, `HouseBed`, `HouseChest`, `HouseLamp`, #93 slice 8), 162–166 (Turnip, Cone, Shade and Cave lamp, Good Pick Hand, #91 finds) | **167** |
 | `MobKind` | `Mob.cs` | **46** (`CrossUmbrella`) | — | **47** |
 | `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | 41–44 (Turnip, Cone, Shade and Cave lamp, #91 finds) | **45** |
-| Request (`MessageKind`) | `Messages.cs` | **203** (`CastConker`) | 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 204 (`HideWear`, 3H.1), 205 (going home), 206 (Long Sting, if needed), 207 (Hard Head, #91 finds) | **208** |
-| Host message (`MessageKind`) | `Messages.cs` | **154** (`ThighBone`) | 143–144 (2T), 145 (2S); 155 (`HomeAnswer`, going home), 156–157 (Long Sting), 158 (falling ground, #75 slice 3) | **159** |
+| Request (`MessageKind`) | `Messages.cs` | **204** (`HideWear`) | 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 205 (going home), 206 (`DropHand`, Ten Drops on a thread, #74), 207 (Hard Head, #91 finds) | **208** |
+| Host message (`MessageKind`) | `Messages.cs` | **154** (`ThighBone`) | 143–144 (2T), 145 (2S); 155 (`HomeAnswer`, going home), 156–157 (Long Sting), 158 (falling ground, #75 slice 3), 159 (`LitDrops`, #74) | **160** |
 | `Refusal` | `Refusal.cs` | **28** (`TooFewTickets`) | — | **29** |
 | `MobAct` | `MobsThere.cs` | 25 (`Along`) | 26–27 (reserved for Postman 2T) | **28** |
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
@@ -102,7 +102,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | 200–201 | Merged | `CrossLine` (200, 3C.2), `SwingHand` (201, U10) |
 | 202 | Reserved (not in code) | `BuyStall` (2R) |
 | 203 | Merged | `CastConker` (203, #91 `9103a643`) |
-| 204 | Reserved (not in code) | `HideWear` (3H.1) |
+| 204 | Merged | `HideWear` (3H.1) |
 
 **Messages from the Host (64–199):**
 
