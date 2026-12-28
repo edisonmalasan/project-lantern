@@ -119,5 +119,98 @@ namespace Lantern.Tests.Rules
             host.Tick(now = 4);
             Assert.AreEqual(HelperMood.Hides, Nose.Mood);
         }
+
+        [Test]
+        public void ColdNoseGuardsTheOrderInsteadOfBitingTheClosestAndDoesNotFetch()
+        {
+            Pc reed = KeeperOfNose();
+            int stack = loose.Add(new Stack(ItemKind.Brick, 1), OnGround(159));
+            Fight(2.1);
+            Assert.AreEqual(HelperMood.Hides, Nose.Mood);
+            int near = Dummy(160), far = Dummy(167);
+            Blow baton = Swing(reed, ItemKind.ColdNose);
+            reed.Guest.Order(baton.Use, OnGround(167), reed.Body);
+            Assert.AreEqual(HelperMood.Walks, Nose.Mood);
+            Fight(1.4);
+            Assert.AreEqual(60000, Mobs[near].Health);
+            Assert.AreEqual(60000 - 13, Mobs[far].Health);
+            Assert.AreEqual((Spot?)OnGround(167), Nose.SentTo);
+            Assert.AreEqual(ItemKind.None, Nose.Carries);
+            Assert.AreEqual(OnGround(159), loose.At(stack));
+            Fight(2);
+            Assert.AreNotEqual(HelperMood.Hides, Nose.Mood);
+        }
+
+        [Test]
+        public void ColdNoseMarkEndsHidingAndARejectedOrderCannotMoveIt()
+        {
+            Pc reed = KeeperOfNose();
+            host.Tick(now = 2);
+            reed.Guest.Order(999, OnGround(166), reed.Body);
+            Assert.AreEqual(HelperMood.Hides, Nose.Mood);
+            int id = Dummy(161);
+            Hit(reed, Swing(reed, ItemKind.ColdNose), HitTarget.Mob(id));
+            Assert.AreEqual(HelperMood.Walks, Nose.Mood);
+            Fight(0.4);
+            Assert.AreEqual(60000 - 10 - 13, Mobs[id].Health);
+        }
+
+        [Test]
+        public void ColdNoseCanBiteABossButDoesNothingElseToIt()
+        {
+            KeeperOfNose();
+            HushFights();
+            int hurt = 0;
+            host.BossStruck = (target, player, damage) => { hurt += damage; return damage; };
+            host.SeeBoss(Hush.Number, new Body(Nose.X, Ground + 1.6f, 2.4f, 3.2f), null);
+            host.LightWon += (player, light) => Assert.Fail("A bite earns no Light");
+            Fight(0.5);
+            Assert.AreEqual(13, hurt);
+            Assert.AreEqual(ItemKind.None, Nose.Carries);
+            Assert.IsEmpty(loose.Ids);
+        }
+
+        [TestCase("fall")]
+        [TestCase("leave")]
+        [TestCase("replace")]
+        public void ColdNoseStaysWhenAnotherWeaponIsHeldAndGoesWithItsKey(string why)
+        {
+            Pc reed = KeeperOfNose();
+            Helper original = Nose;
+            Fight(0.4);
+            Swing(reed, ItemKind.StrayHand);
+            Fight(2);
+            Assert.AreSame(original, Nose);
+            Assert.AreEqual(HelperMood.Hides, Nose.Mood);
+            if (why == "fall")
+                host.Hurt(9, 200, HurtFrom.Boss);
+            else if (why == "leave")
+                host.Disconnect(9);
+            else
+                Swing(reed, ItemKind.ButtonMice);
+            Assert.IsFalse(host.Weapons.Helpers.All.Contains(original));
+            Assert.AreEqual(why == "replace" ? 3 : 0, host.Weapons.Helpers.AllOf(9).Count);
+        }
+
+        [Test]
+        public void ColdNoseLateJoinShowsJustTheNoseAndRejectsForgedHelpers()
+        {
+            KeeperOfNose();
+            host.Tick(now = 2);
+            Pc late = Joined(2);
+            HelperState seen = late.Guest.Helpers[9];
+            Assert.AreEqual((ItemKind.ColdNose, HelperMood.Hides, 2d), (seen.Weapon, seen.Mood, seen.Since));
+            Assert.AreEqual(Refusal.NothingThere, late.Guest.Pull(ThreadEnd.OnHelper(9), late.Body));
+            byte[] list = late.ToGuest.Sent.Last(message => message[0] == HelpersMessage);
+            foreach (var wrong in new[] { (25, (byte)HelperMood.Whistles), (25, (byte)HelperMood.Flies),
+                (25, (byte)HelperMood.Sits), (25, (byte)7), (36, (byte)1), (37, (byte)ItemKind.Brick),
+                (14, (byte)ItemKind.WalkingKettle) })
+            {
+                var forged = (byte[])list.Clone();
+                forged[wrong.Item1] = wrong.Item2;
+                late.Guest.Hear(forged);
+                Assert.AreEqual(seen, late.Guest.Helpers[9], $"bad byte at {wrong.Item1}");
+            }
+        }
     }
 }
