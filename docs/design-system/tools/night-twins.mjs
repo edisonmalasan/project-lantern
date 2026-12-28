@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { drawn } from './drawn.mjs';
 import { readPng, writePng } from './sheet.mjs';
-import { Picture, lay, move } from './painted.mjs';
+import { Picture, lay, move, sized, chain } from './painted.mjs';
 import { minDanger66, nearestDanger } from './painted-light.mjs';
 import { parts } from './night-twin-parts.mjs';
 import { light, proof } from './night-twin-view.mjs';
@@ -13,7 +13,8 @@ const path=name=>fileURLToPath(new URL('../'+name,import.meta.url));
 const file=path('art/first-world/night-twins');
 const width=1024, height=512, pixelsPerUnit=160;
 const bodies=['glove-walk-1','glove-walk-2','glove-wait','hat-walk','hat-hop','odd-key','boot-calm','umbrella-open'];
-const names=[...bodies,'odd-key-tag','odd-key-glint'];
+const stitches=Array.from({length:5},(_,i)=>'stitch-'+i);
+const names=[...bodies,'odd-key-tag','odd-key-glint',...stitches];
 
 function build() {
   const png={width,height,data:Buffer.alloc(width*height*4)}, list=[];
@@ -38,6 +39,56 @@ const sweeps=['city','meadow'].map(land=>{
     levels.push(light(land,dim,d/10,l/5));
   return levels;
 });
+
+function checkMarks(cuts) {
+  const wearers=[...bodies.filter(name=>name!=='odd-key'),'odd-key-tag'];
+  const s=77/160;
+  for (const name of wearers) {
+    const part=cuts.get(name);
+    assert(part.stitch,'Missing anchor on '+name);
+    const [x,y]=part.stitch;
+    // Lay every combination in Dim, looking both ways. In each case the
+    // loop, dots or bars must still read against the dark backing.
+    for (const id of stitches) for (const face of [-1,1]) {
+      const dark=light('meadow',true,1,0), page=new Picture(16,16);
+      const centre=chain(move(8,8),sized(s));
+      lay(page,part.q,chain(centre,chain(sized(face,1),move(-x,-y))),{dark});
+      lay(page,cuts.get(id).q,chain(centre,move(-12,-12)),{dark});
+      let pale=0, ink=0;
+      for (let j=3;j<13;j++) for (let i=3;i<13;i++) {
+        const k=(j*16+i)*4;
+        assert(page.p[k+3]>.98,'Hole under '+id+' on '+name);
+        if (page.p[k+1]>.15) pale++;
+        if (page.p[k+1]<.04) ink++;
+      }
+      assert(pale>=9 && ink>=30,'Low contrast on '+name+' / '+id);
+    }
+  }
+  let closest=1;
+  // Compare ivory silhouettes on the smallest patch, including subpixel drift.
+  for (const dx of [0,.25,.5,.75]) for (const dy of [0,.25,.5,.75]) {
+    const masks=[];
+    for (const name of stitches) {
+      const {width,height,hingeX,hingeY,q}=cuts.get(name);
+      assert.deepEqual([width,height,hingeX,hingeY],[24,24,12,12]);
+      const icon=new Picture(14,14);
+      lay(icon,q,[s,0,0,s,7+dx-12*s,7+dy-12*s]);
+      const mask=Uint8Array.from({length:196},(_,i)=>icon.p[i*4+1]>.35);
+      assert(mask.reduce((a,b)=>a+b)>=9,name+' lost its stitches');
+      for (const other of masks) {
+        let different=0, union=0;
+        for (let i=0;i<196;i++) {
+          different+=mask[i]^other[i];
+          union+=mask[i]|other[i];
+        }
+        closest=Math.min(closest,different/union);
+      }
+      masks.push(mask);
+    }
+  }
+  assert(closest>=.25,'Stitches merge at game size');
+  console.log(wearers.length+' anchors. Closest two stitches differ over '+(100*closest).toFixed(1)+'% of the marked area.');
+}
 
 function check({png,json}) {
   const list=JSON.parse(readFileSync(file+'.json')), saved=readPng(file+'.png');
@@ -78,6 +129,7 @@ function check({png,json}) {
   }
   console.log(cuts.size+' cuts, 160 px/Block. Nearest danger (raw, third, lamp, 66, City 132, Meadow 132): '+
     lows.map(n=>n.toFixed(2)).join(' / '));
+  checkMarks(cuts);
   return cuts;
 }
 

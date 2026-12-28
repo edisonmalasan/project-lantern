@@ -20,6 +20,20 @@ A [NightTwin](../../game/Assets/Lantern/Rules/WorldNight.cs) has a 0.9 × 0.9 Bl
 
 The [movement rules](../../game/Assets/Lantern/Rules/WorldNight.Pairs.cs) move a held, pulled or shoved twin horizontally. Take its centre from the snapshot. Hops, rolls and sway are visual. Stop them when held or waiting. The rules offer `ThreadEnd.OnLostThing` for all five. No separate automatic snag or speed-7 roll for the key appears in the merged rules.
 
+## Matching the pair
+
+Read `NightTwin.Stitch` from the [Night snapshot](../../game/Assets/Lantern/Rules/WorldNight.cs). At the cut's `stitch` anchor place the centre of the matching 24 px cut. Use the tag's anchor for the key. Keep the badge upright through turns and mirrors, on top of the cloth, even on a cross mate. The backing spans 22 source pixels, just over 10 at play size.
+
+| Stitch | Cut | Ivory thread |
+|---|---|---|
+| 0 | `stitch-0` | Cross |
+| 1 | `stitch-1` | Button ring |
+| 2 | `stitch-2` | Three running dots |
+| 3 | `stitch-3` | Chevron |
+| 4 | `stitch-4` | Double bar |
+
+Use `PairId` to find the mate. [StepPairs](../../game/Assets/Lantern/Rules/WorldNight.Pairs.cs) can resolve a brought pair immediately on overlap, or after 0.5 s within 1 Block horizontally. Two untouched mates can simply pass. Only the Host knows `CloseSince` and every mover. A Guest can turn mates inward and pulse the stitches gently towards ivory when a carry or wait is visible in range. Let the snapshot remove them immediately on a match. The one-second bow belongs to the remaining free calm twins when the score reaches the goal.
+
 ## Rebuild and check
 
 From the root, run `node docs/design-system/tools/night-twins.mjs make` to redraw the sheet, list and picture. Use `picture` for the picture alone and `check` to compare without writing.

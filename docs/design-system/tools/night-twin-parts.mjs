@@ -84,6 +84,20 @@ const umbrella=handle+cord('M80 29V16',brass,6)+
   L('M16 79Q29 65 48 81Q78 65 111 81Q126 65 144 79',trim,5)+
   E(80,25,8,5,brass,out(3));
 
+// 22 px of dark backing inside a 24 px cell. The running dots need a
+// whole pixel of air between stitches at play size.
+const thread='#e3dec8';
+const marks=[
+  L('M6 6L18 18M6 18L18 6',thread,3.8),
+  E(12,12,6.5,6.5,'none',`stroke="${thread}" stroke-width="3.8"`),
+  [5,12,19].map(x=>E(x,12,2.3,3.2,thread)).join(''),
+  L('M5 17L12 6L19 17',thread,4),
+  L('M5.5 8H18.5M5.5 16H18.5',thread,3.8)
+].map((glyph,i)=>({
+  name:'stitch-'+i,x:848+32*i,y:424,width:24,height:24,hingeX:12,hingeY:12,
+  svg:P('M4 1.34H20L22.66 4V20L20 22.66H4L1.34 20V4Z',ink)+glyph
+}));
+
 // Hinge and stitch coordinates are local pixels measured from the top left.
 function cut(name,slot,svg,stitch,hinge=[80,152],extra={}) {
   return {name,x:8+168*(slot%6),y:8+168*Math.floor(slot/6),width:160,height:160,
@@ -101,5 +115,6 @@ export const parts=[
   {name:'odd-key-tag',x:848,y:344,width:64,height:64,hingeX:54,hingeY:10,stitch:[29,34],
     svg:G(tag,'translate(64 0) scale(-1 1)')},
   {name:'odd-key-glint',x:920,y:344,width:32,height:32,hingeX:16,hingeY:16,ownLight:true,
-    svg:P('M16 4L19 13L28 16L19 19L16 28L13 19L4 16L13 13Z','#bfd1dc',out(2))}
+    svg:P('M16 4L19 13L28 16L19 19L16 28L13 19L4 16L13 13Z','#bfd1dc',out(2))},
+  ...marks
 ];

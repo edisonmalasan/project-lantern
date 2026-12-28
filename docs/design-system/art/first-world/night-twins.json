@@ -138,6 +138,51 @@
       "hingeX": 16,
       "hingeY": 16,
       "ownLight": true
+    },
+    {
+      "name": "stitch-0",
+      "x": 848,
+      "y": 424,
+      "width": 24,
+      "height": 24,
+      "hingeX": 12,
+      "hingeY": 12
+    },
+    {
+      "name": "stitch-1",
+      "x": 880,
+      "y": 424,
+      "width": 24,
+      "height": 24,
+      "hingeX": 12,
+      "hingeY": 12
+    },
+    {
+      "name": "stitch-2",
+      "x": 912,
+      "y": 424,
+      "width": 24,
+      "height": 24,
+      "hingeX": 12,
+      "hingeY": 12
+    },
+    {
+      "name": "stitch-3",
+      "x": 944,
+      "y": 424,
+      "width": 24,
+      "height": 24,
+      "hingeX": 12,
+      "hingeY": 12
+    },
+    {
+      "name": "stitch-4",
+      "x": 976,
+      "y": 424,
+      "width": 24,
+      "height": 24,
+      "hingeX": 12,
+      "hingeY": 12
     }
   ]
 }

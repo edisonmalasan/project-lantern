@@ -23,16 +23,25 @@ export function light(land,dim,d,l) {
   return rgb.map((v,i)=>v+shift[i]*1.25*d*d*day/(day+bulb));
 }
 
-function pose(page,cuts,name,x,y,rgb,{turn=0,left=false,glint=false}={}) {
+function pose(page,cuts,name,x,y,rgb,{turn=0,left=false,glint=false,stitch,pulse=0}={}) {
   const body=cuts.get(name);
   const paint=(part,at)=>lay(page,part.q,at,{dark:part.ownLight?1:rgb});
+  function mark(part,m) {
+    const badge=cuts.get('stitch-'+stitch);
+    const [u,v]=point(m,part.stitch);
+    // Turn the anchor with its parent but keep the stitches upright.
+    const stamp=compose(move(u,v),sized(scale),move(-badge.hingeX,-badge.hingeY));
+    lay(page,badge.q,stamp,{dark:rgb.map(c=>c+pulse*Math.max(0,1-c))});
+  }
   const root=compose(move(x,y),sized(left?-scale:scale,scale),turned(turn));
   const at=chain(root,move(-body.hingeX,-body.hingeY));
   paint(body,at);
+  if (body.stitch) mark(body,at);
   if (body.bow) {
     const tag=cuts.get('odd-key-tag'), [u,v]=point(at,body.bow);
     const hangs=compose(move(u,v),sized(left?-scale:scale,scale),move(-tag.hingeX,-tag.hingeY));
     paint(tag,hangs);
+    mark(tag,hangs);
     if (glint) {
       const star=cuts.get('odd-key-glint');
       paint(star,chain(at,move(body.glint[0]-star.hingeX,body.glint[1]-star.hingeY)));
@@ -59,18 +68,18 @@ export function proof(cuts,write) {
     const at=x=>light(land,night,warm ? .36 : 1,night?
       Math.max(0,1-Math.min(...lamps.map(l=>Math.abs(x/B-l)))/7):0);
     labels.push([18,y+10,title,16,'#ffffff']);
-    function show(x,name,options={}) {
+    function show(x,name,stitch,options={}) {
       const dy=name==='umbrella-open' ? 1.5*B : 0;
-      pose(page,cuts,name,x,floor-dy,at(x),options);
+      pose(page,cuts,name,x,floor-dy,at(x),{stitch,...options});
     }
     function label(x,text) { labels.push([x,y+floor+21,text,15,mist,true]); }
     spirit(page,'wick',58,floor,'idle',night ? .3 : .075);
-    show(194,'glove-walk-1'); show(282,'glove-walk-2'); show(370,'glove-wait');
+    show(194,'glove-walk-1',0); show(282,'glove-walk-2',0,{left:true}); show(370,'glove-wait',3);
     label(238,'Glove   /   scurry'); label(370,'Wait');
-    show(510,'hat-walk'); show(612,'hat-hop'); label(561,'Hat   /   flee');
-    show(762,'odd-key'); show(870,'odd-key',{left:true,glint:true}); label(816,'Odd key   /   tag');
-    show(1010,'boot-calm'); label(1010,'Boot');
-    show(1140,'umbrella-open'); label(1140,'Umbrella');
+    show(510,'hat-walk',1); show(612,'hat-hop',1); label(561,'Hat   /   flee');
+    show(762,'odd-key',2); show(870,'odd-key',2,{left:true,glint:true}); label(816,'Odd key   /   tag');
+    show(1010,'boot-calm',3); label(1010,'Boot');
+    show(1140,'umbrella-open',4); label(1140,'Umbrella');
     spirit(page,'reed',w-72,floor,'idle',night ? .3 : .075);
     if (row===3) for (let i=0;i<page.p.length;i+=4) {
       const grey=(page.p[i]*.2126+page.p[i+1]*.7152+page.p[i+2]*.0722)/3;
