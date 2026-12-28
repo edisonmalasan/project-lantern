@@ -1,6 +1,6 @@
 # New weapons in use
 
-Drawn by script, waiting for the Art Director. Nothing here has run in Unity.
+Drawn by script. Art Director's verdict below. Nothing here has run in Unity.
 
 At game size: [Cold Nose and The Other Boot](pictures/weapons-in-use-1.png) · [Camel Spit and Long Sting](pictures/weapons-in-use-2.png) · [Ten Drops, Pond on a Stick, Returned Post](pictures/weapons-in-use-3.png) · [Four players at once](pictures/weapons-in-use-busy.png)
 
@@ -61,3 +61,13 @@ The boot in [Night of Lost Things](pictures/night-twins.png) is the Mob, not thi
 ## Checks
 
 `node docs/design-system/tools/weapons-in-use.mjs check` (about 40 s, no Unity) says whether sheet, list and pictures are up to date and whether anything is cut off. It measures what hits: the kick at 1.4 Blocks, both soles, the glob, a drop at 0.35 with its glow ending softly at 0.5, the cone at 5, the sting's last Block, the heads and the wheel. It keeps all paint at least 8 from the four danger colours in Bright, Dim, lamplight and one-third light, the tinted cuts in all four players' colours, and the outlines of whatever is in the hand, in the air, on the stick or over a Mob at least 25% apart, also from the first weapons.
+
+## Art Director's verdict
+
+**MEND the assembly. Keep the 64 cuts.** At 77 px per Block three attachments fail the [player-first rule](style.md). In order, change these in [the pictures](tools/weapons-in-use.mjs) and carry the same order into the game.
+
+1. **The Other Boot, picture 1 and four players.** The middle speed stroke runs straight through both of Wick's eyes. Draw `other-boot-kick` behind its wearer in every direction. Keep the hinge at the player's middle and the toe at 1.4 Blocks. Keep the enemy's red kick above the friendly shadows.
+2. **Returned Post, picture 3.** The bag strap crosses Tallow's forward eye. Keep the hinge on the fist and put the bag behind the wearer (`after: true` in `who`). Leave the envelopes showing beyond the coat. For both fixes, compare all four masks against the same pose empty-handed. All eye pixels must survive.
+3. **Long Sting, picture 2 and four players.** The haft comes out of Reed's brow and floats over Tallow at the wall. Pass the fist returned by `who` to `whip` for `spots[0]` in place of `at(.45)`. Lay the first joint 0.64 Blocks from that fist along the curve. Draw the grip under the hand. Keep the tip on the original 6-Block ray, or end at the wall. Show the start and middle on separate copies of Reed, one haft per hand.
+
+The four-player still keeps the pink letters and red arc visible through the friendly effects. In grey the turning cards have little tails and the hostile letters have square rims. Cold Nose's crouch, Camel Spit's trailing lobes, the bare Ten Drops stems and all seven Pond heads read in the Dim. The wheel and pond are closest at 25.4%, still clear by the bite out of the pond. Keep the quiet fills, dark joints and small pools of light. Ordinary paint cleared danger by at least 9.68. Four identical Helpers still need a play test before spending cuts on collars.

@@ -1,6 +1,6 @@
 # Turnip Grin and Wooden Head on the Lantern Spirit
 
-Drawn by script, waiting for the Art Director. Nothing here has run in Unity. It is the picture part of slice 1 of the ticket What the worn finds do (3H.2).
+Drawn by script. Art Director's verdict below. Nothing here has run in Unity. It is the picture part of slice 1 of the ticket What the worn finds do (3H.2).
 
 At game size: [Standing, with and without](pictures/worn-costumes.png) · [Running, in a fall, as a Ghost](pictures/worn-costumes-moving.png). [Three times as large](pictures/worn-costumes-close.png)
 
@@ -39,13 +39,13 @@ What is missing of the edge is the thin string of the leaf. At least two thirds 
 
 ## Which other worn finds should be seen
 
-[Gear and growing](../sandbox/gear-and-growing.md) says that friends see those Accessories "that can be seen", and counts 8 of about 25 for the whole game. **No sheet says which.** This is advice; none of them is drawn.
+[Gear and growing](../sandbox/gear-and-growing.md) says that friends see those Accessories "that can be seen", and counts 8 of about 25 for the whole game. None of the following is drawn on the body yet.
 
 | Find | Advice | Why |
 |---|---|---|
-| **Parasol Hat** | **Yes, first** | It is a hat, and friends see its wearer fall slower. It needs the hat's place, so with Wooden Head only one of the two shows. Closed on the brow it can keep the rule; an open one is wider than 1.2 masks, so opening it in a fall needs a decision |
+| **Parasol Hat** | **Yes, first** | Shares the hat's place with Wooden Head. Its open canopy shows a slow fall |
 | **Bucket and Spade** | **Yes** | A small bucket at the back of the hip. Nothing else is there, and it says who should dig the sand |
-| **One More Coat** | Perhaps, as a fur collar | A whole coat would hide the player's colour and fight with the Armour's coat |
+| **One More Coat** | Not now | A whole coat would hide the player's colour and fight with the Armour's coat |
 | **Bouncing Boots**, **Thumb Skates** | Not now | Feet are about 5 px at game size, and the Armour's boots are there |
 | **Round Eyes** | No | Goggles belong over the eyes, and those stay free. Only the owner sees what it does |
 | **Hard Head** | No | The brow belongs to the brow plate and the hats |
@@ -64,11 +64,26 @@ The Lamplighter's brow plate, coat and boots are Armour and not in this list.
 | Next to the Pantomime Camel | That Mob has no picture yet. The hat is a quarter of a Block high |
 | Icons | [Fifth](bag-icons-5.md) and [sixth sheet](bag-icons-6.md) |
 
-## To decide
+## Decisions
 
-- **Brow plate and hat.** My advice: a visible hat is drawn instead of the brow plate. The plate still protects.
-- **Which finds are seen,** from the table above. My advice: Parasol Hat, then Bucket and Spade.
+- **Brow plate and hat.** A visible hat hides the plate. The plate still protects. Show it again when no hat shows.
+- **Which finds are seen.** Parasol Hat first, then Bucket and Spade. Leave One More Coat off the figure for now.
 
 ## Checks
 
 `node docs/design-system/tools/worn-costumes.mjs check` (about 15 s, no Unity) says whether sheet, list and pictures are up to date and whether anything is cut off. It measures the rule for the head as above and that mask and hat do not overlap. It keeps all paint at least 8 from the four danger colours in Bright, Dim, lamplight, one-third light and the wearer's own light, and the outlines of the four players at least 25% apart.
+
+## Art Director's verdict
+
+**MEND Turnip Grin on Wick and Reed only.** At 77 px per Block I find the leaf first. Wick's grin shrinks to a pale chip and Reed's reads as a T in the Dim. The two opposing tooth cuts are clear at triple size. At game size they break up the curve.
+
+In [the face drawing](tools/worn-costume-parts.mjs), keep the leaf, skin, eye clearance and inset. On these two masks alone draw one continuous pale crescent, centred under the eyes, 9 px across on Wick and 8 on Reed at game size. Lift the ends 2 px above the middle. Keep 2 px of pale flesh through the bend and cut one 1 px nick into the top edge off centre. Keep the eyes the brightest marks. Check the curve in the running and falling rows at one-third grey.
+
+**Keep Wooden Head on all four.** Reed's is short in the muzzle but the swept ear and projecting wooden nose survive. At 1.19 mask widths and 30% brow coverage it has little room to grow. The brass edge, dark wood and single ear keep it distinct from a second flame. The four players remain easy to pick out with both pieces on, even as Ghosts. All eye looks clear, at least 87% of every tested fire outline remains and the closest pair of dressed players is 37.9% apart. Ordinary paint came within 8.17 of danger. Recheck the new cuts under both 132-level light sweeps.
+
+## Next two finds
+
+Use [the bag drawings](tools/bag-icons-6.mjs) for the shapes and colours. Sizes below are screen pixels at 77 px per Block. Use the same ink and light as the other worn cuts. Mirror with the wearer. Follow [the visible places](../sandbox/ticket-accessory-places.md) on both PCs. Hiding a picture leaves its effect intact.
+
+1. **Parasol Hat.** Use the first visible hat place, shared with Wooden Head. Pin a folded teal and ivory fan, 18 × 12 px including its brass button, to the middle of the brow. Turn it with the head. Only while the visible Parasol is slowing a feet-first free fall with Up held, spread the ribs from that pin over 0.10 s to a shallow 58 × 18 px scalloped canopy. The extra width is allowed only during that fall. Keep the centre behind the flame, with two lobes visible on each side. Keep eyes, rim and at least two thirds of the flame outline clear, including at low health. Fold immediately on release, landing, dash, forced travel or a Tether swing. A Ghost wears it folded.
+2. **Bucket and Spade.** Hang the handle from the back hip, under the arm, with half the pail outside the coat. A tapered teal pail 14 × 12 px, pale rim 2 px deep, with a wooden T grip rising 6 px above it and leaning back 20°. Keep both in one cut. Swing about the handle up to 12° behind a running step and settle on landing. Leave the digging hand, boots and thread clear. Show it on the trailing side of the Ghost at the same height below the collar, at three quarters strength.
