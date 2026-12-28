@@ -497,7 +497,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(NightPhase.Open, reed.Guest.Night.Phase);
 
             Spot floorInside = new Spot(plot.X, plot.Y);
-            Spot airInside = new Spot(plot.X + 2, plot.Y + 1);
+            Spot airInside = new Spot(plot.X + 4, plot.Y + 1);
             Spot topAirInside = new Spot(plot.Right, plot.Top);
             int stonesBefore = host.WhoIs(1).Bag.CountOf(ItemKind.Stone);
             int wallsBefore = host.WhoIs(1).Bag.CountOf(ItemKind.StoneWall);

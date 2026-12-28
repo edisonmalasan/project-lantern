@@ -150,7 +150,7 @@ namespace Lantern.Tests.Rules
             var disk = new PretendDisk();
             new Saves(disk).Save(before, Evening);
             string name = Id.ToString("N") + ".world";
-            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Traps.Pack()).Count()).ToArray();
+            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Traps.Pack()).Count() + Part(before.Night.Pack()).Count()).ToArray();
             file[5] = 14;
             disk.Files[name] = Closed(file);
 
