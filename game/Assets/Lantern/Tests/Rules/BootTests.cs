@@ -213,6 +213,9 @@ namespace Lantern.Tests.Rules
             AssertSole(18, 23, 16, 12, Over(20.5f, 13));
             // From below it is not there.
             AssertSole(18, 23, 14, 10, Over(20.5f, 11.5f));
+            // Nor is one that is all over it.
+            Put(21, 11, BlockShape.Platform);
+            AssertSole(18, 23, 14, 10, Over(20.5f, 10.4f));
         }
 
         [Test]

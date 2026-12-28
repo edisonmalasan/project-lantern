@@ -741,7 +741,8 @@ namespace Lantern.Tests.Rules
             Says(9, new byte[] { 4 });
             Says(9, new byte[] { 3 });
             Says(9, new byte[] { 0 });
-            Says(14, new byte[] { 0 });
+            // Narrow enough for no kick at all.
+            Says(14, new byte[] { 0 }.Concat(Number(160.9f)).Concat(Number(162)).ToArray());
             Says(14, new byte[] { 9 });
             foreach (int edge in new[] { 15, 19, 23, 27 })
                 Says(edge, Number(float.NaN));
