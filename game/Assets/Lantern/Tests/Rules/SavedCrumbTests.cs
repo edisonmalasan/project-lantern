@@ -22,14 +22,15 @@ namespace Lantern.Tests.Rules
         private static SavedWorld Open(byte[] bytes) =>
             new Saves(new PretendDisk(new Dictionary<string, byte[]> { [Name] = bytes })).OpenWorld(Id).It;
 
-        // How a World's file ends behind the Residents: no personal chests, nothing was bought, and there is no trap.
+        // How a World's file ends behind the Residents: no personal chests, nothing was bought, no trap, nowhere visited.
         private static byte[] NothingBought
         {
             get
             {
-                byte[] shop = new WorldShop().Pack(), traps = new WorldTraps().Pack();
+                byte[] shop = new WorldShop().Pack(), traps = new WorldTraps().Pack(), been = new WorldBeen().Pack();
                 return new byte[4].Concat(BitConverter.GetBytes(shop.Length)).Concat(shop)
-                    .Concat(BitConverter.GetBytes(traps.Length)).Concat(traps).ToArray();
+                    .Concat(BitConverter.GetBytes(traps.Length)).Concat(traps)
+                    .Concat(BitConverter.GetBytes(been.Length)).Concat(been).ToArray();
             }
         }
 
@@ -431,7 +432,7 @@ namespace Lantern.Tests.Rules
 
             SavedWorld saved = Open(With(entry));
             Assert.AreEqual(0, saved.Shop.Bought(owner, ItemKind.RestPotion, 0), "There was no shop yet.");
-            Assert.AreEqual(15, FileOf(saved)[5]);
+            Assert.AreEqual(18, FileOf(saved)[5]);
             var host = new WorldHost(Open(FileOf(saved)));
             var body = new Body(4.5f, 3, 1, 2);
             var wick = new SavedCharacter(owner, "Wick", Bag.ToStartWith());
@@ -465,7 +466,7 @@ namespace Lantern.Tests.Rules
             SavedWorld saved = Open(first);
             Assert.AreEqual(Pocket, saved.Residents.Crumb.Value.Feet);
             byte[] rewritten = FileOf(saved);
-            Assert.AreEqual(15, rewritten[5]);
+            Assert.AreEqual(18, rewritten[5]);
             Assert.AreEqual(NothingBought, rewritten.SkipLast(4).TakeLast(NothingBought.Length), "No personal chests and an empty shop before the check number");
             Assert.AreEqual(FileOf(Older(true)).Skip(40).SkipLast(4), FileOf(saved).Skip(40).SkipLast(4));
         }

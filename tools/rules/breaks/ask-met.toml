@@ -1,0 +1,133 @@
+# Whom a character has met and where a World has been (#100, slice 2). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "MobBeaten does not record whom they met"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'guest.Who.Met.Add(it.Kind);'
+new = '{ }'
+
+[[break]]
+name = "MobBeaten records Met after TellCharacter so Guests miss it"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''                guest.Who.Met.Add(it.Kind);
+                Takes(guest, loot);'''
+new = '''                Takes(guest, loot);
+                guest.Who.Met.Add(it.Kind);'''
+
+[[break]]
+name = "GivePrize does not record the boss"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'guest.Who.Met.AddBoss(prize.Boss);'
+new = '{ }'
+
+[[break]]
+name = "GivePrize records the boss after TellCharacter so Guests miss it"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''                    guest.Who.Met.AddBoss(prize.Boss);
+                    prize.GiveTo(guest.Who, rolls);
+                    TellCharacter(guest);'''
+new = '''                    prize.GiveTo(guest.Who, rolls);
+                    TellCharacter(guest);
+                    guest.Who.Met.AddBoss(prize.Boss);'''
+
+[[break]]
+name = "Learn does not join Met when two copies meet"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'Met.Join(other.Met);'
+new = '{ }'
+
+[[break]]
+name = "Met.Join drops bosses"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = 'bosses.UnionWith(other.bosses);'
+new = '{ }'
+
+[[break]]
+name = "Met.Join drops Mobs"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = 'mobs.UnionWith(other.mobs);'
+new = '{ }'
+
+[[break]]
+name = "Met.Unpack allows an unknown Mob number"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = 'Mob.Of((MobKind)number);'
+new = '{ }'
+
+[[break]]
+name = "Met.Unpack allows duplicate or unsorted Mobs"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = '''                if (number <= lastMob)
+                    throw new InvalidDataException($"Mob {number} is there twice or not in order.");'''
+new = '{ }'
+
+[[break]]
+name = "Met.Unpack allows an unknown boss number"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = '''                if (!IsKnownBoss(number))
+                    throw new InvalidDataException($"This game does not know boss {number}.");'''
+new = '{ }'
+
+[[break]]
+name = "Met.Unpack allows duplicate or unsorted bosses"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = '''                if (number <= lastBoss)
+                    throw new InvalidDataException($"Boss {number} is there twice or not in order.");'''
+new = '{ }'
+
+[[break]]
+name = "WorldBeen.Visit accepts non-place AdviceLines"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = '''        public bool Visit(AdviceLine place) => IsPlace(place)
+            ? places.Add(place)
+            : throw new ArgumentOutOfRangeException(nameof(place), place, "Only a place to be found can be visited.");'''
+new = '        public bool Visit(AdviceLine place) => places.Add(place);'
+
+[[break]]
+name = "WorldBeen.Unpack allows invalid or unsorted places"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = '''                if (number <= last || !IsPlace((AdviceLine)number))
+                    throw new InvalidDataException($"Place {number} is unknown, twice or not in order.");'''
+new = '{ }'
+
+[[break]]
+name = "SaveFile does not read Met from version 18 characters"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''                if (version >= AskVersion)
+                    character.Met.Unpack(ReadPart(reader));'''
+new = '''                if (version >= AskVersion)
+                    ReadPart(reader);'''
+
+[[break]]
+name = "SaveFile does not read Been from version 18 Worlds"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''            if (version >= AskVersion)
+                saved.Been.Unpack(ReadPart(reader));'''
+new = '''            if (version >= AskVersion)
+                ReadPart(reader);'''
+
+[[break]]
+name = "older character does not infer bosses from Gifts"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''                if (version < AskVersion)
+                    MetOldBosses(character);'''
+new = '{ }'
+
+[[break]]
+name = "older character ignores open boss cards"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = ' || character.Gifts.Cards.Contains(weapon)'
+new = ''
+
+[[break]]
+name = "older character ignores a boss's first-win gift"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''
+                    || prize.First != ItemKind.None && character.Gifts.Given.Contains(prize.First)'''
+new = ''
+
+[[break]]
+name = "older character counts the Reel as meeting Old Hush"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'prize.First != ItemKind.None && character.Gifts.Given.Contains(prize.First)'
+new = 'prize.First != ItemKind.None && character.Gifts.Given.Contains(prize.First) || prize.Remembered != ItemKind.None && character.Gifts.Given.Contains(prize.Remembered)'
