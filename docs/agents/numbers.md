@@ -6,9 +6,9 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 
 | Kind | File | Highest in `next-playtest` | Kept on open branches / reserved | **Next free** |
 |---|---|---|---|---|
-| `ItemKind` | `Item.cs` | **153** (`ClaimTicket`) | 146 (`The Other Boot`, 2S), 151 (Cold Nose), 152 (Long Sting), 154–161 (`HouseNail`, `Latchkey`, `HouseDoor`, `HouseTable`, `HouseChair`, `HouseBed`, `HouseChest`, `HouseLamp`, #93 slice 8), 162–166 (Turnip, Cone, Shade and Cave lamp, Good Pick Hand, #91 finds) | **167** |
+| `ItemKind` | `Item.cs` | **153** (`ClaimTicket`) | 146 (`The Other Boot`, 2S), 151 (Cold Nose), 152 (Long Sting), 154–161 (`HouseNail`, `Latchkey`, `HouseDoor`, `HouseTable`, `HouseChair`, `HouseBed`, `HouseChest`, `HouseLamp`, #93 slice 8), 162–166 (Turnip, Cone, Shade and Cave lamp, Good Pick Hand, #91 finds), 167 (Brewing Shelf, 3I.1, provisional) | **168** |
 | `MobKind` | `Mob.cs` | **46** (`CrossUmbrella`) | — | **47** |
-| `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | 41–44 (Turnip, Cone, Shade and Cave lamp, #91 finds) | **45** |
+| `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | 41–44 (Turnip, Cone, Shade and Cave lamp, #91 finds), 45 (Brewing Shelf, 3I.1, provisional) | **46** |
 | Request (`MessageKind`) | `Messages.cs` | **203** (`CastConker`) | 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 204 (`HideWear`, 3H.1), 205 (going home), 206 (Long Sting, if needed), 207 (Hard Head, #91 finds) | **208** |
 | Host message (`MessageKind`) | `Messages.cs` | **154** (`ThighBone`) | 143–144 (2T), 145 (2S); 155 (`HomeAnswer`, going home), 156–157 (Long Sting), 158 (falling ground, #75 slice 3) | **159** |
 | `HomeResult` | going home (#101) | — | 15 Rested, 16 NoBed, 17 Bed, 18 MissedBed (own bed, Latchkey), 19 a carried letter (`merge/letters`) | **20** |

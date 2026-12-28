@@ -116,7 +116,8 @@ namespace Lantern.Rules
                 throw new ArgumentNullException(nameof(chests));
             if (stations == null)
                 throw new ArgumentNullException(nameof(stations));
-            if (number < 0 || number >= Recipe.All.Count)
+            // A batch is started on its Shelf, and never made here: or its bottles would be there at once.
+            if (number < 0 || number >= Recipe.All.Count || Recipe.All[number].IsBatch)
                 return CraftAnswer.Wrong;
 
             Recipe recipe = Recipe.All[number];

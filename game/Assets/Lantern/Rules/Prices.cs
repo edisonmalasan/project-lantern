@@ -95,6 +95,7 @@ namespace Lantern.Rules
             (11, new[] { ItemKind.Forge2 }),
             (9, new[] { ItemKind.PocketCandle, ItemKind.NineSkips }),
             (8, new[] { ItemKind.StrayHand, ItemKind.Conker, ItemKind.ShadeLamp }),
+            (8, new[] { ItemKind.BrewingShelf }),
             (7, new[] { ItemKind.PearlLamp, ItemKind.HardHead, ItemKind.ThumbSkates }),
             (6, new[] { ItemKind.Chest, ItemKind.RestPotion }),
             (5, new[] { ItemKind.Workbench, ItemKind.PracticeDummy, ItemKind.LampPost, ItemKind.Stamp,

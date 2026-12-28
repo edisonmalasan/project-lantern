@@ -64,7 +64,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// Every recipe of whose materials they have held one. What can be made now stands first, then what only lacks
+        /// Every recipe of whose materials they have held one, but those of a Brewing Shelf, which has a page of its own. What can be made now stands first, then what only lacks
         /// something, then what needs a station that is not near.
         /// </summary>
         public static CraftPage Of(SavedCharacter character, IEnumerable<Chest> chests, IEnumerable<ItemKind> stations)
@@ -90,7 +90,7 @@ namespace Lantern.Rules
             // Rows of one rank stay in the order of the recipes.
             int Rank(CraftRow row) => row.Answer.Yes ? 0 : row.Answer.Station == ItemKind.None ? 1 : 2;
             return new CraftPage(here, near.Length,
-                Recipe.All.Where(recipe => recipe.Needs.Any(need => held.Contains(need.Kind))).Select(Row).OrderBy(Rank).ToArray());
+                Recipe.All.Where(recipe => !recipe.IsBatch && recipe.Needs.Any(need => held.Contains(need.Kind))).Select(Row).OrderBy(Rank).ToArray());
         }
     }
 }

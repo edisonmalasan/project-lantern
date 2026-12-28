@@ -140,7 +140,10 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.Forge3, 2, 2, Hold.Ground, ItemKind.Forge3, isStation: true) { Head = PondHead.Heavy, GrownFrom = ObjectKind.Forge2 },
             new ObjectType(ObjectKind.TurnipLamp, 1, 1, Hold.Ground, ItemKind.TurnipLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true },
             new ObjectType(ObjectKind.ConeLamp, 1, 1, Hold.Ground, ItemKind.ConeLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true },
-            new ObjectType(ObjectKind.ShadeLamp, 1, 1, Hold.Ground, ItemKind.ShadeLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true }
+            new ObjectType(ObjectKind.ShadeLamp, 1, 1, Hold.Ground, ItemKind.ShadeLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true },
+            // Not here yet: 44.
+            null,
+            new ObjectType(ObjectKind.BrewingShelf, 2, 1, Hold.Ground, ItemKind.BrewingShelf, isStation: true) { Head = PondHead.Plank }
         };
 
         public readonly ObjectKind Kind;
@@ -201,7 +204,7 @@ namespace Lantern.Rules
             IsAsHighAsMade = isAsHighAsMade;
         }
 
-        internal static bool IsKnown(ObjectKind kind) => kind != ObjectKind.None && (int)kind < all.Length;
+        internal static bool IsKnown(ObjectKind kind) => (int)kind < all.Length && all[(int)kind] != null;
 
         /// <summary>Throws for None and for a kind this game does not know.</summary>
         public static ObjectType Of(ObjectKind kind) => IsKnown(kind)

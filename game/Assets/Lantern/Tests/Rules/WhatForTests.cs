@@ -306,8 +306,9 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhatGoesIntoABatchSaysSoAndRestSaysThatItIsBrewed()
         {
-            foreach (ItemKind plant in Kinds(ItemKind.Lampcap, ItemKind.Glowbud))
-                CollectionAssert.AreEqual(Kinds(ItemKind.RestPotion), Card(plant, Who(Kinds(plant))).Makes, plant.ToString());
+            CollectionAssert.AreEqual(Kinds(ItemKind.RestPotion), Card(ItemKind.Glowbud, Who(Kinds(ItemKind.Glowbud))).Makes);
+            CollectionAssert.AreEqual(Kinds(ItemKind.CandleWax, ItemKind.PocketCandle, ItemKind.RestPotion),
+                Card(ItemKind.Lampcap, Who(Kinds(ItemKind.Lampcap))).Makes);
             CollectionAssert.AreEqual(Kinds(ItemKind.PearlLamp, ItemKind.GlassWall, ItemKind.BrewingShelf, ItemKind.RestPotion),
                 Card(ItemKind.Glass, Who(Kinds(ItemKind.Glass))).Makes);
 

@@ -61,7 +61,7 @@ namespace Lantern.Rules
         /// Brewed on a Brewing Shelf: it takes time, and what it makes waits on the Shelf. Ordinary crafting never does
         /// it, and it is not on that page.
         /// </summary>
-        public bool IsBatch => false;
+        public bool IsBatch => Station == ItemKind.BrewingShelf;
 
         private const ItemKind Hand = ItemKind.None, Bench = ItemKind.Workbench, Forge = ItemKind.Forge2,
             GreatForge = ItemKind.Forge3;
@@ -119,7 +119,9 @@ namespace Lantern.Rules
             Make(Bench, 2, ItemKind.ConeLamp, 1, (ItemKind.FirCone, 2), (ItemKind.Ice, 3), (ItemKind.LampOil, 1)),
             Make(Bench, 2, ItemKind.ShadeLamp, 1, (ItemKind.LongBone, 1), (ItemKind.Sacking, 2), (ItemKind.Bandage, 2), (ItemKind.LampOil, 1)),
             Make(Bench, 2, ItemKind.ThumbSkates, 1, (ItemKind.Ice, 6), (ItemKind.Fur, 4), (ItemKind.SummerGem, 1)),
-            Make(Bench, 2, ItemKind.ParasolHat, 1, (ItemKind.StripedSkin, 4), (ItemKind.Sacking, 2), (ItemKind.Bandage, 2)));
+            Make(Bench, 2, ItemKind.ParasolHat, 1, (ItemKind.StripedSkin, 4), (ItemKind.Sacking, 2), (ItemKind.Bandage, 2)),
+            Make(Bench, 2, ItemKind.BrewingShelf, 1, (ItemKind.Glass, 6), (ItemKind.LeadPipe, 4), (ItemKind.BrassBar, 2)),
+            Make(ItemKind.BrewingShelf, 2, ItemKind.RestPotion, 2, (ItemKind.Glass, 2), (ItemKind.Lampcap, 2), (ItemKind.Glowbud, 1)));
 
         private static Recipe House(ItemKind piece) =>
             Make(Bench, 2, piece, 1, (ItemKind.HouseNail, 1), (ItemKind.Timber, 6));

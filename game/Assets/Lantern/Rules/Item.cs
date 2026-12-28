@@ -364,7 +364,10 @@ namespace Lantern.Rules
             new Item(ItemKind.HouseLamp, "House lamp", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.TurnipLamp, "Turnip lamp", ItemGroup.Block, 1, Many, placesObject: true),
             new Item(ItemKind.ConeLamp, "Cone lamp", ItemGroup.Block, 2, Many, placesObject: true),
-            new Item(ItemKind.ShadeLamp, "Shade lamp", ItemGroup.Block, 2, Many, placesObject: true)
+            new Item(ItemKind.ShadeLamp, "Shade lamp", ItemGroup.Block, 2, Many, placesObject: true),
+            // Not here yet: 165 and 166.
+            null, null,
+            new Item(ItemKind.BrewingShelf, "Brewing Shelf", ItemGroup.Block, 2, Some, placesObject: true)
         };
 
         public readonly ItemKind Kind;

@@ -1,0 +1,116 @@
+# The Brewing Shelf (3I.1, docs/sandbox/ticket-brewing-shelf.md). Run with tools/break_rules.py.
+
+# ---- 1. The tables
+
+[[break]]
+name = "the Brewing Shelf comes before Long Sting among the recipes"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = '''
+            Make(Bench, 2, ItemKind.LongSting, 1, (ItemKind.Bone, 8), (ItemKind.StripedSkin, 4)),'''
+new = '''
+            Make(Bench, 2, ItemKind.BrewingShelf, 1, (ItemKind.Glass, 6), (ItemKind.LeadPipe, 4), (ItemKind.BrassBar, 2)),
+            Make(Bench, 2, ItemKind.LongSting, 1, (ItemKind.Bone, 8), (ItemKind.StripedSkin, 4)),'''
+
+[[break]]
+name = "a Brewing Shelf takes three lead pipes"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(Bench, 2, ItemKind.BrewingShelf, 1, (ItemKind.Glass, 6), (ItemKind.LeadPipe, 4)'
+new = 'Make(Bench, 2, ItemKind.BrewingShelf, 1, (ItemKind.Glass, 6), (ItemKind.LeadPipe, 3)'
+
+[[break]]
+name = "a batch gives three Rest potions"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(ItemKind.BrewingShelf, 2, ItemKind.RestPotion, 2,'
+new = 'Make(ItemKind.BrewingShelf, 2, ItemKind.RestPotion, 3,'
+
+[[break]]
+name = "ordinary crafting gives the bottles at once"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'number >= Recipe.All.Count || Recipe.All[number].IsBatch)'
+new = 'number >= Recipe.All.Count)'
+
+[[break]]
+name = "a batch stands on the ordinary crafting page"
+file = "game/Assets/Lantern/Rules/CraftPage.cs"
+old = 'recipe => !recipe.IsBatch && recipe.Needs'
+new = 'recipe => recipe.Needs'
+
+[[break]]
+name = "no recipe is a batch"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'public bool IsBatch => Station == ItemKind.BrewingShelf;'
+new = 'public bool IsBatch => false;'
+
+[[break]]
+name = "only Crumb's prices count for buying a batch"
+file = "game/Assets/Lantern/Rules/Brewing.cs"
+old = 'nameof(offers))).ToLookup('
+new = 'nameof(offers))).Where(offer => offer.Seller == ResidentKind.Crumb).ToLookup('
+
+[[break]]
+name = "whoever asks most sells the batch"
+file = "game/Assets/Lantern/Rules/Brewing.cs"
+old = 'asked[thing.Kind].Min()'
+new = 'asked[thing.Kind].Max()'
+
+[[break]]
+name = "the stall of the Night is not on sale"
+file = "game/Assets/Lantern/Rules/Brewing.cs"
+old = 'good => good.IsOnSale)'
+new = 'good => false)'
+
+[[break]]
+name = "a batch brews for half a minute"
+file = "game/Assets/Lantern/Rules/Brewing.cs"
+old = 'Seconds = 60;'
+new = 'Seconds = 30;'
+
+[[break]]
+name = "Crumb pays a coin more for a Brewing Shelf"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '(8, new[] { ItemKind.BrewingShelf })'
+new = '(9, new[] { ItemKind.BrewingShelf })'
+
+[[break]]
+name = "Brewing Shelves stack to 999"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'new Item(ItemKind.BrewingShelf, "Brewing Shelf", ItemGroup.Block, 2, Some, placesObject: true)'
+new = 'new Item(ItemKind.BrewingShelf, "Brewing Shelf", ItemGroup.Block, 2, Many, placesObject: true)'
+
+# ---- 2. It stands
+
+[[break]]
+name = "only the ground under the left half counts"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'Hold.Ground => below.All(IsGround),'
+new = 'Hold.Ground => IsGround(below[0]),'
+
+[[break]]
+name = "each half is a Shelf of its own"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'bySpot.Add(spot, it);'
+new = 'bySpot.Add(spot, it.Kind == ObjectKind.BrewingShelf ? new WorldObject(it.Thing, spot) : it);'
+
+[[break]]
+name = "a Brewing Shelf is one Block wide"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.BrewingShelf, 2, 1,'
+new = 'new ObjectType(ObjectKind.BrewingShelf, 1, 1,'
+
+[[break]]
+name = "a Brewing Shelf is no station"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ItemKind.BrewingShelf, isStation: true)'
+new = 'ItemKind.BrewingShelf)'
+
+[[break]]
+name = "a Brewing Shelf makes a pond of the Pond on a Stick"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ItemKind.BrewingShelf, isStation: true) { Head = PondHead.Plank }'
+new = 'ItemKind.BrewingShelf, isStation: true)'
+
+[[break]]
+name = "a number between two objects counts as known"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = '(int)kind < all.Length && all[(int)kind] != null;'
+new = 'kind != ObjectKind.None && (int)kind < all.Length;'

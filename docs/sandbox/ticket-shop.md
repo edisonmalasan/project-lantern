@@ -82,7 +82,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 |---:|---|
 | **72** | Icicle, ThighBone |
 | **12** | ParasolHat |
-| **8** | ShadeLamp |
+| **8** | ShadeLamp, BrewingShelf |
 | **7** | HardHead, ThumbSkates |
 | **3** | Bone, LongBone, StripedSkin, ConeLamp |
 | `Boss` | BellPull, UnderGlass |
