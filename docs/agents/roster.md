@@ -12,7 +12,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Game Designer, Item Programmer, Level Designer, Writer Designer and Artist. That is six, the most at one time.
+Working now: Producer, Game Designer, Item Programmer, Level Designer, Writer Designer and Art Director. That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
@@ -21,11 +21,11 @@ Working now: Producer, Game Designer, Item Programmer, Level Designer, Writer De
 | **Level Designer** | Working | `#91`, the finds of the lands: lamps, Hard Head, recipes (`feat/land-finds`). The painter's tools (`feat/paint-tools` `f872cb6b`) and the door in Peg's room (`feat/peg-door` `6e1b3dac`) passed their reviews and wait for their counts | Producer review & count |
 | **Game Designer** | Working | Second look at The Boot's mend, `feat/boot-mend` (`aa3ed8dc`) | The next review in line |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Free | [Verdict](../design-system/verdict-house-and-lamps.md) on the House furniture, lamps and icon sheets is merged. Next: look at the Artist's mends | The mends |
+| **Art Director** | Working | Second look at the seven mends on `art/verdict-mends` (`48084242`) | The next sheets |
 | **Writer Designer** | Working | `#96` slice 6, the Lost Postman comes in the Night (`feat/postman-night`). Slices 3 to 5 passed their reviews (`feat/returned-post` `0cb23b13`) | Producer review & count |
 | **Lead Programmer** | Free | Reviewed the three weapons joined on `merge/weapons`: two things to mend | A second look at that mend; `feat/unity-world` up to date after the merges |
 | **Item Programmer** | Working | Mends on `merge/weapons`: a Cold Nose walking home under falling ground, and recipe numbers kept (#91) | Lead Programmer |
-| **Artist and Animator** | Working | The mends of that verdict: Jelly, Moss wool, House signs, Patch cloth, Second Knot, Cone lamp, Sacking (`art/verdict-mends`) | Art Director |
+| **Artist and Animator** | Free | The seven mends are drawn | What the second look still asks |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
