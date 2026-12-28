@@ -597,6 +597,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 **Stage 2**
 
 - *Forge 2:* **Lamplighter brow plate** (10 brass bars, 20 silt pearls); **Lamplighter coat** (10 brass bars, 10 paper wings); **Lamplighter boots** (10 brass bars, 10 snipper iron).
+- *Workbench:* **Conker** (1 chestnut, 6 brass bars, 1 thread wax).
 - *Workbench:* **Big Spoon** (6 cactus, 8 raw sandstone, 2 timber); **Sewing Table** (10 timber, 4 snipper iron, 2 thread wax); **Stove** (12 bricks, 2 lead pipes, 2 brass bars); **Brewing Shelf** (6 glass, 4 lead pipes, 2 brass bars); **Chime shot** → 10 (1 glass, 1 brass bar); **Water shot** → 10 (1 lead pipe, 1 glass); **House furniture (each piece)** (1 house nail, 6 timber); **Tuning bell (cleans sick ground)** (4 Hush glass or green bronze, 4 brass bars); **Trapdoor** → 2 (1 stiff hinge, 4 timber); **Jar for a small animal** (2 glass); **Bucket** (3 brass bars); **Shell and sea glass lamp** (3 shells, 2 sea glass, 1 lamp oil); **Hour hand (time)** (2 brass bars, 1 glass); **Plumb line (depth)** (1 lead pipe, 1 thread wax).
 - *Sewing Table:* **Rug, curtain or flag** (3 felt, 2 moth thread).
 - *Later, step 4, Sewing Table:* **Dye** → 2 (1 thread wax, 1 siltweed); **Dark green dye** → 2 (1 patina, 1 thread wax).
@@ -747,6 +748,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Bed spring | 1 | old beds in empty houses | Springbow, Walking Kettle |
 | Candle wax | 1 | pots; in plenty in the Candle Works | Pocket Candle, House of Candles, Candle and 5 more |
 | Felt | 1 | Trundler | Bed, Practice dummy, Outfit piece and 16 more |
+| Chestnut | 1 | Fell a round tree at the foot in the Long Meadow, 1 in 5, step 2 | Conker |
 | Flat stone | 1 | Sunk City, in old stream beds; any shore | Nine Skips |
 | Glowbud | 1 | Sunk City, near lit lamps | Rest potion, Glow potion, Calm potion and 22 more |
 | Lamp oil | 1 | pots, street lamps; Moth Lamp | Lamp, Walking Kettle, Forge 2 and 16 more |
@@ -779,7 +781,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Siltweed | 2 | Sunk City | Miner's potion, Air potion, Calm potion and 13 more |
 | Snipper iron | 2 | Wick Snipper | Snipper axe and hammer, Chain saw, Lamplighter boots and 10 more |
 | Stiff hinge | 2 | Hinge Hound | Trapdoor |
-| Thread wax | 2 | Wick Snipper | Rope shot, Sewing Table, Dye and 24 more |
+| Thread wax | 2 | Wick Snipper | Rope shot, Sewing Table, Dye and 25 more |
 | Cap skin | 2 | Giant caps of the Lampcaps, cut with an axe; step 5 | Cap cushion, Lampcap furniture |
 | Spray spore | 2 | Lampcaps, in the Spray, caught with a tap of the thread; step 5 | Spore lamp, Glowing coating, Swapped coating |
 | Bell bronze | 3 | Old Hush | Bell pick, Forge 3, A weapon or piece upgraded to stage 3 and 2 more |

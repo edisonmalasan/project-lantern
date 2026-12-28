@@ -4,7 +4,7 @@ You do not fight the night; you reunite it. Gloves, hats, odd keys, boots and um
 
 Written 2026-12-28 by the Game Designer (AI) for [step 2](step-2.md), row `2R`, from `origin/next-playtest` (`b378e887`). **Rules only, no Unity, tests first.** Nothing here has been built or played in Unity. **Decided here** marks small rules or numbers filled in where the existing sheets left room; none contradict [design.md](../design.md) or [decisions.md](../decisions.md).
 
-**Sources (and which wins):** [events-and-places.md](events-and-places.md#the-night-of-lost-things--in-the-smallest-version), [night-stall.md](night-stall.md), [mob-numbers.md](mob-numbers.md#step-2-the-night-of-lost-things), [world.md](world.md#the-moon-dial), [step-2.md](step-2.md), [step-3.md](step-3.md) (Q2, Q6), [ticket-boot.md](ticket-boot.md) (§5–§6), [ticket-postman.md](ticket-postman.md) (§6), [words-step-2.md](words-step-2.md#the-night-of-lost-things-on-the-plain-bar), [screens-two.md](screens-two.md#the-plain-event-bar-the-night-of-lost-things-step-2). Where those sheets left a gap, this ticket wins.
+**Sources (and which wins):** [events-and-places.md](events-and-places.md#the-night-of-lost-things--in-the-smallest-version), [night-stall.md](night-stall.md), [mob-numbers.md](mob-numbers.md#step-2-the-night-of-lost-things), [world.md](world.md#the-moon-dial), [step-2.md](step-2.md), [step-3.md](step-3.md) (Q2, Q6), [ticket-boot.md](ticket-boot.md) (§5–§6), [ticket-postman.md](ticket-postman.md) (§6), [words-step-2.md](words-step-2.md#the-night-of-lost-things-on-the-plain-bar), [screens-two.md](screens-two.md#the-plain-event-bar-the-night-of-lost-things-step-2). Where those sheets left a gap or say something else, this ticket wins.
 
 **Four later tickets wait on this one:** [2S](ticket-boot.md) (Cross Boot drop & stall purchase), [2T](ticket-postman.md) slice 6 (Lost Postman in the Night), plus Step 3's **3T** (Hem arrives after the first Night, [decision 75](../decisions.md)), **3M** (Dot's *Lost and found* quest offered on the Bright before a Night, Q6), and **3E** (full Event bar & *Returned Post* at the stall).
 
@@ -57,7 +57,7 @@ Reserved in [numbers.md](../agents/numbers.md). Each slice that changes a messag
 3. **Later Nights:** after the first Night has opened once, at the start of every eligible Bright (`Day >= LastNightDay + 3`, enforcing the **at most once in three days** rule of [events-and-places.md](events-and-places.md#rules-for-all-of-them)), the Host draws once with its seeded `Chance`: **1 in 6** ([world.md](world.md#the-moon-dial), step-2 average before the moon dial).
    - **Saved at Bright (decision 75, Q6):** the draw happens once at Bright start and is saved as `TonightRolledDay` + `TonightHasNight`. Reloading mid-Bright never re-rolls, and Step 3's `3M` (Dot's *Lost and found* quest) can read `WillRunTonight` at Bright directly.
    - If `NightPending` is true (a promised or rolled Night was held because of a blocked plot or active boss fight), tonight is automatically scheduled without re-rolling.
-4. **Boss-fight exclusion (decided here):** if any boss has `BossPhase.Fighting` at the 60 s warning (`IntoDay >= BrightLasts - 60`), skip the warning; if any boss is still fighting when Dim begins, do not open — set `NightPending = true` so the Night waits for the next eligible Dim. Never start a Night while a boss fights, and never cancel an already-open Night if a player wakes a boss elsewhere during it (the Night finishes at dawn as usual).
+4. **Boss-fight exclusion (decided here):** if any boss has `BossPhase.Fighting` at the 60 s warning (`IntoDay >= BrightLasts - 60`), skip the warning; if any boss is still fighting when Dim begins, the Night waits for that fight for up to 3:00 (look 2 below), then for the next eligible Dim. Never start a Night while a boss fights, and never cancel an already-open Night if a player wakes a boss elsewhere during it (the Night finishes at dawn as usual).
 5. **Beds and offline time:** the clock advances only while somebody plays. From the 60 s warning until dawn, `WorldClock.Speed(..., eventOrBoss: true)` keeps clock speed at `1×` (**decided here**) so lying in beds cannot skip the warning or shorten the Night.
 
 ### Two checks on the plot (`night-stall.md`)
@@ -74,11 +74,12 @@ Check in this exact order and return the **first** failure:
 
 - Natural trees, pots and World-maker finds outside the plot are **not** player placements. Distance to a Base does not matter (`night-stall.md`).
 - **Look 1 (at `BrightLasts - 60` s, 60 s before Dim):**
-  - If clear: move to phase `Warning` and broadcast `NightNotice(Warning)` (clock face shows umbrella; clients show warning). Players may still dig and build in the plot.
+  - If clear: move to phase `Warning` and broadcast `NightNotice(Warning)` and `NightState`, which has the plot already (umbrella, and for 10 s `night.warn_left` or `night.warn_right` towards the counter; within 3 Blocks of it only the umbrella). Players may still dig and build in the plot.
   - If blocked: broadcast `NightNotice(BlockedAtWarning, reason)` so players have 60 s to mend it.
 - **Look 2 (at Dim start, `IsDim` becomes true):** only this look decides.
   - If clear (and no boss fights): **open the Night!** Move to phase `Open`, reserve columns `X..X+29`, rows `floorRow..floorRow+14`, record `LastNightDay = clock.Day`, clear `NightPending`, set `PeakPlayers = Clamp(standingAndConnectedPlayers, 1, 4)`, spawn Pair 1 immediately at slot `A`, and broadcast `NightState` + `NightNotice(Opened)`.
   - If blocked: broadcast `NightNotice(BlockedAtDim, reason)`, leave all builds untouched, set `NightPending = true`, and stay `None` until the next eligible Dim. No hidden pair timer or tickets while waiting.
+  - **If the plot is clear and only a boss holds it back (`WaitBoss`):** say nothing yet and go on looking until 3:00 into the Dim. As soon as no boss fights, check the plot again: clear, and the Night opens as above; not clear, and it is `BlockedAtDim` with that reason. If a boss still fights at 3:00, broadcast `NightNotice(BlockedAtDim, WaitBoss)` and set `NightPending = true`. A Night that opens late ends at the same dawn, and no time of its pairs changes. Nothing of the waiting is saved: a World opened again inside the three minutes decides from the clock and the bosses.
 
 ### Plot protection and dawn
 
@@ -94,7 +95,7 @@ Check in this exact order and return the **first** failure:
 
 ## 2. Twin spawning, five slots, wandering and cap
 
-Follow [night-stall.md](night-stall.md#one-plot-five-pairs) exactly:
+Follow [night-stall.md](night-stall.md#one-plot-five-pairs), with the arrivals and times written here:
 
 - **Five arrival slot pairs** (relative to plot left `X`, rows `floorRow+1..floorRow+2`, each footprint `2 × 2`):
   - `A`: `8–9` and `20–21` (12 apart)
@@ -105,19 +106,20 @@ Follow [night-stall.md](night-stall.md#one-plot-five-pairs) exactly:
   - Columns `10–11` and `18–19` are never spawn slots so a carried twin can wait beside the counter (`12–17`).
 - **Slot selection:** try `A` at opening, then `B, C, D, E, A` in order. Test both `2 × 2` footprints together against all connected standing players and all live twins (calm, calmed, or cross). If either overlaps, try the next letter. Advance the cycle from the letter **actually used**.
 - **Spawning:** both mates spawn on the floor (`y = floorRow + 1 + height / 2`), horizontally centred in their 2-column span (`X + col + 1.0`), facing inward (left mate faces right `+1`, right mate faces left `-1`).
-- **Five kinds & mix (decided here):** `Glove`, `Hat`, `OddKey`, `Boot`, `Umbrella`. Pick each pair's kind uniformly from the Host's seeded `Chance`, rejecting a third consecutive identical kind; if the first two pairs of a Night are neither `Boot` nor `Umbrella`, draw the third pair from `{Boot, Umbrella}` so players meet the cross mechanic every Night.
+- **Five kinds & mix (decided here):** `Glove`, `Hat`, `OddKey`, `Boot`, `Umbrella`. Pick each pair's kind uniformly from the Host's seeded `Chance`, rejecting a third consecutive identical kind; if the first two pairs of a Night are neither `Boot` nor `Umbrella`, draw the third pair from `{Boot, Umbrella}` so players meet the cross mechanic every Night. **At most two live pairs may be of `Boot` or `Umbrella`** (counted together, also cross and resting ones): with two there, draw only from `{Glove, Hat, OddKey}`, still never a third identical kind in a row. Draw the kind when the pair really arrives, not when it is held back.
 - **Visible stitching mark (`night-stall.md`):** assign each live pair an unused stitching pattern `0..4` (5 distinct patterns for the 5 max live pairs). Both mates share the pattern and keep it if one turns cross, so two pairs of the same kind (e.g., two Boot pairs) are always distinguishable without relying on colour alone.
 - **Cap & held arrival:** at most **5 unresolved pairs** live at once (including cross and resting twins). If 5 are live or no letter fits, hold **at most 1** arrival (never burst two at once, never spawn one twin alone, never spawn outside the plot). As soon as space opens and a letter fits, spawn that held pair and start the next interval from **actual arrival time**.
+- **Never fewer than two pairs for long:** while fewer than two unresolved pairs are live, the next arrival is at most **5 s** away: `NextPairIn = min(NextPairIn, 5)`, for every number of players and until dawn. It counts down as always and never starts afresh at 5. So the second pair of a Night comes at 0:05. With two or more live, the table alone counts.
 - **Party scaling (`PeakPlayers`):** update `PeakPlayers = max(PeakPlayers, clamp(connectedPlayers, 1, 4))` whenever someone joins during the Night; it never falls if someone leaves.
 
-| `PeakPlayers` | Goal (pairs) | Interval before goal's last pair | Goal's last pair arrives at | Interval after |
-|---|---|---|---|---|
-| 1 | 20 | 15 s | 4:45 | 10 s |
-| 2 | 30 | 10 s | 4:50 | 10 s |
-| 3 | 40 | 7.5 s | 4:53 | 7.5 s |
-| 4 | 50 | 6 s | 4:54 | 6 s |
+| `PeakPlayers` | Goal (pairs) | Interval before goal's last pair | Interval after | Goal's last pair, if two to four pairs are live from 0:05 on | The same, if every pair is gone at once |
+|---|---|---|---|---|---|
+| 1 | 20 | 15 s | 10 s | 4:35 | 1:35 |
+| 2 | 30 | 10 s | 10 s | 4:45 | 2:25 |
+| 3 | 40 | 7.5 s | 7.5 s | 4:50 | 3:15 |
+| 4 | 50 | 6 s | 6 s | 4:53 | 4:05 |
 
-*(Note: "before goal's last pair" means `PairsSpawned < Goal`; once `PairsSpawned >= Goal`, use the right-hand interval so extra pairs keep arriving until dawn and `night.pairs_all` can climb.)*
+*(Note: "before goal's last pair" means `PairsSpawned < Goal`; once `PairsSpawned >= Goal`, use the interval after so extra pairs keep arriving until dawn and `night.pairs_all` can climb.)*
 
 ### Calm twin movement (`mob-numbers.md`, decided here where missing)
 
@@ -128,8 +130,8 @@ All calm twins have body size `0.9 × 0.9` (**decided here**) and stay strictly 
 | **Glove** | Walks at `3` Blocks/s | Touching a standing player slows that player by 1/3 for `1 s` (refreshes on contact; no damage; ignored by Ghosts and by the player currently carrying it — **decided here**) | No |
 | **Hat** | Walks at `2` Blocks/s (**decided here**) | When any standing player comes within `3` Blocks, hops away from the nearest player at `6` Blocks/s (clamped to plot edges) | No |
 | **Odd key** | Rolls at `4` Blocks/s (**decided here**, up to `7` if pushed/sloped) | Attaches automatically to a free player thread that touches it, or when aimed directly (`mob-numbers.md`) | No |
-| **Boot** | Walks/hops at `3` Blocks/s (**decided here**) | Turns into **Cross Boot** after `30 s` unresolved | Yes |
-| **Umbrella** | Floats at `3` Blocks/s at `1.5` above floor (**decided here**) | Turns into **Cross Umbrella** after `30 s` unresolved | Yes |
+| **Boot** | Walks/hops at `3` Blocks/s (**decided here**) | Turns into **Cross Boot** when [its 30 s](#the-30-s-until-it-turns-cross) are over | Yes |
+| **Umbrella** | Floats at `3` Blocks/s at `1.5` above floor (**decided here**) | Turns into **Cross Umbrella** when [its 30 s](#the-30-s-until-it-turns-cross) are over | Yes |
 
 ---
 
@@ -152,7 +154,7 @@ All calm twins have body size `0.9 × 0.9` (**decided here**) and stay strictly 
 ### Pairing and scoring (`night-stall.md`)
 
 - **Who can pair:** only two twins with the same `PairId`, and only when **both are calm** (a calmed twin resting for 2 s counts as calm; a cross twin cannot pair until calmed — **decided here**).
-- **Brought by a player:** at least one of the two mates is currently held, waiting (`clock < WaitingUntil`), or recently shoved (`clock < MovedUntil`). If neither qualifies, they walk past each other and their 30 s timers keep running.
+- **Brought by a player:** at least one of the two mates is currently held, waiting (`clock < WaitingUntil`), or recently shoved (`clock < MovedUntil`). If neither qualifies, they walk past each other, and nothing changes about their 30 s.
 - **Contact & 0.5 s hold:**
   - **Instant contact:** if the swept move of either twin during a tick overlaps the mate's `0.9 × 0.9` body (including being carried or pulled right across the mate at the counter), they pair at once.
   - **Close hold:** otherwise, whenever centre distance `<= 1.0` Block and "brought by a player" is true, start/advance `CloseSince`. At `0.5` continuous seconds (`clock - CloseSince >= 0.5`), they pair.
@@ -163,14 +165,28 @@ All calm twins have body size `0.9 × 0.9` (**decided here**) and stay strictly 
   3. **Tickets:** check whether the two mates had **two different players** as their active/recent movers (e.g., Player A brought/held/waiting/shoved mate 0 and Player B brought/held/waiting/shoved mate 1 within their active windows). If yes, award **2 Claim tickets** to every connected player in the World; otherwise award **1 Claim ticket** to every connected player in the World (`night-stall.md`).
   4. Deliver via `WorldHost.Takes` (into Bag, or `Owed` if bag is full) and send `Got` / character update in the same step.
   5. Raise Host event `PairScored(pairsScored, goal, movers)` for `3M` (Dot's quest) and `3E`.
+- **The goal is a moment, not a prize:** when `PairsScored` becomes equal to `Goal`, the stall's bell rings once, and every calm twin on the plot that nobody holds stops and bows for **1 s**. A slide or pull under way ends first. The 30 s stand still meanwhile; a wait of 8 s and a pairing already begun go on. Then they walk on. The Host stops them; for bell and bow each PC sees in `NightState` that the count has just reached the goal, so there is no message of its own. If a friend raises the goal and it is reached again, it rings again. Never on joining or on opening a World.
 
 ---
 
 ## 4. Cross Boot, Cross Umbrella and calming
 
-After **30 s** of unresolved play time (`CrossAt = clock + 30.0`, ticking only while calm and not in 2 s post-calm rest), a **Boot** or **Umbrella** twin turns **cross**. (Gloves, Hats and Odd keys never turn cross. If a player is holding the twin when 30 s expires, end that thread first.)
+A **Boot** or **Umbrella** twin turns **cross** when its 30 s are over. Gloves, Hats and Odd keys never do.
 
-- On the first cross transition of a Night, set `CrossSeenThisNight = true` and send `NightNotice(FirstCross)` so clients show `night.cross` once that Night (`words-step-2.md:565`).
+### The 30 s until it turns cross
+
+Each of these twins has its own `TimerLeft`, 30 s when it arrives.
+
+- **It runs only while the twin is calm and somebody is near the plot.** Near is a **standing, connected player, not a Ghost,** whose middle is at most **25 Blocks** from the nearest point of the plot's rectangle. One is enough, anybody.
+- **When the last one leaves, falls or disconnects, it stands still** and keeps what is left. When somebody is near again it goes on from there; it never begins anew. What is cross already stays cross. Arrivals do not wait for anybody.
+- **It stands still while a player holds or pulls the twin and through the 8 s wait after it,** also through the 2 s rest after calming and the bow at the goal. So nothing turns cross on a thread: a twin with 1 s left when you took it turns cross 1 s after its 8 s are over. A blow ends the wait, and the time runs on at once.
+- **`CrossAt`** goes with each twin in `NightState`: the Host time at which it turns if nothing comes between, or 0 while the time stands still and for kinds that never turn. Send the state when it starts or stops. In the last **8 s** the picture shows it: the boot stamps, the umbrella snaps open and shut.
+
+### Cross
+
+- On the first cross transition of a Night, set `CrossSeenThisNight = true` and send `NightNotice(FirstCross)` so clients show `night.cross` once that Night.
+- **For 2 s after it turns it does not attack,** each time: no warning begins before that. It may move.
+- Cross twins ask `AttackTurns` as every Mob: at most 3 attack one player.
 - A cross twin enters `MobsThere` as a real hittable Mob (`MobKind.CrossBoot` or `MobKind.CrossUmbrella`), keeping its `PairId`, twin index (`0`/`1`), `Stitch` (`0..4`), and `ChanceSpent` flag, and staying inside the plot (`X..X+29`, `floorRow+1..floorRow+14`). It does **not** count toward normal `MobSpawning` caps.
 
 | Mob | Stage | Size | Health | Hit | Warning | Rest | Speed | Attack | Best answer |
@@ -189,7 +205,7 @@ When a cross twin's health drops to 0:
    - If `CrossBoot` (and once `2S` registers `ItemKind.OtherBoot`): for each eligible participant still connected (including Ghosts who took part, skipping `LeavesCoinsOnly`), roll `Loot.Roll` with `Odds.OfSpecial(Rarity.Chiming, rareNight: true)` (`2 in 25`, certain at 25th), player Luck, and `Counter.Mob(ItemKind.OtherBoot)`. Deliver wins via `Takes` (bag or `Owed`) and send character state even on a miss (to persist incremented misses).
    - Expose a Host callback/hook (`CrossBootCalmed(participants)`) so `2R-4` can be built and tested before `2S` merges!
 4. Clear combat participation (`TakingPart`), remove the Mob entry from `MobsThere`, and return the **same twin** to calm state at its floor spot (for Umbrella, lowered to float height after rest) with `CalmedUntil = clock + 2.0` (lies still for 2 s, invulnerable, cannot be shoved by the calming blow).
-5. When the 2 s end, its fresh **30 s** cross countdown starts (`CrossAt = clock + 30.0`). Beating it a second time in the same Night calms it again with **no second drop roll**. Its mate has its own independent `ChanceSpent` flag.
+5. When the 2 s end, its fresh **30 s** start (`TimerLeft = 30`, under the same rules). Beating it a second time in the same Night calms it again with **no second drop roll**. Its mate has its own independent `ChanceSpent` flag.
 
 ---
 
@@ -203,7 +219,7 @@ Follow [night-stall.md](night-stall.md#one-plot-five-pairs), [mob-numbers.md](mo
 
 | Slot | Item | Price (tickets) | Step 2 status |
 |---|---|---|---|
-| Left | Outfit piece | 5 | `shop.soon` (`Refusal.NotForSale`, unlocked in step 3 `3T`) |
+| Left | Outfit piece | 5 | `shop.soon` (`Refusal.NotForSale`, unlocked in step 3 `3T`; **its price is settled only after the Night has been played**) |
 | Middle (`bb`) | *The Other Boot* (`146`) | 10 | **On sale** once `2S` adds Item `146` (before `2S`, `2R-5` tests the engine with a test stock entry) |
 | Right | *Odd Glove* (pet) | 15 | `shop.soon` (`Refusal.NotForSale`, unlocked in step 4) |
 
@@ -232,13 +248,13 @@ Follow [night-stall.md](night-stall.md#one-plot-five-pairs), [mob-numbers.md](mo
 ### Wire messages
 
 1. **`NightState` (Host → Guests, reliable ordered):**
-   - Sent on: Night open, any pair spawn/score/calm/cross/carry/release, dawn end, and on **join** (full snapshot replacing any prior local state). Between discrete changes, send compact twin positions at the same cadence as Mobs (at most 10 twins, only to Guests within `100` Blocks or on state change — **decided here**).
-   - Fields: `Phase` (`None`/`Warning`/`Open`), `Plot` (`X`, `FloorRow`, `Width`, `Height`), `PairsScored` (ushort), `Goal` (ushort), `CrossSeen` (bool), `OpenedAt` (double, Host clock — a late joiner still sees the start line for 10 s from then on, as the sheets say), list of live twins (`<= 10`: `TwinId`, `PairId`, `Kind`, `Stitch`, `X`, `Y`, `Facing`, `Mood` [Calm/Calmed/Cross], `MobId` if Cross, `HeldBy` [0 if none], `WaitingUntil`, `CalmedUntil`).
+   - Sent on: the warning, Night open, any pair spawn/score/calm/cross/carry/release, a change of `CrossAt`, dawn end, and on **join** (full snapshot replacing any prior local state). Between discrete changes, send compact twin positions at the same cadence as Mobs (at most 10 twins, only to Guests within `100` Blocks or on state change — **decided here**).
+   - Fields: `Phase` (`None`/`Warning`/`Open`), `Plot` (`X`, `FloorRow`, `Width`, `Height`), `PairsScored` (ushort), `Goal` (ushort), `CrossSeen` (bool), `OpenedAt` (double, Host clock — a late joiner still sees the start line for 10 s from then on, as the sheets say), list of live twins (`<= 10`: `TwinId`, `PairId`, `Kind`, `Stitch`, `X`, `Y`, `Facing`, `Mood` [Calm/Calmed/Cross], `MobId` if Cross, `HeldBy` [0 if none], `WaitingUntil`, `CalmedUntil`, `CrossAt`).
    - Bound reader strictly: reject `> 10` twins, invalid `Stitch > 4`, invalid `Kind`, or non-finite coordinates before mutating Guest state.
 2. **`NightNotice` (Host → Guests, reliable ordered):**
    - One-shot events (never replayed to late joiners): `Warning`, `BlockedAtWarning(WaitReason)`, `BlockedAtDim(WaitReason)`, `Opened`, `FirstCross`, `Dawn(PairsScored)`.
 3. **Late join & disconnect:**
-   - A Guest joining mid-Night receives `NightState` (seeing exact stall plot, pair count, goal, all calm twins, and stitching on cross twins), updates `PeakPlayers` upward if the party grew, and never receives stale `Warning`/`Opened`/`FirstCross` notices.
+   - A Guest joining mid-Night receives `NightState` (seeing exact stall plot, pair count, goal, all calm twins, and stitching on cross twins), updates `PeakPlayers` upward if the party grew, and never receives stale `Warning`/`Opened`/`FirstCross` notices. Whoever joins during the warning has the plot from the state and sees the line with the side for 10 s.
    - If a player holding a twin disconnects or falls, the Host ends their thread and starts the twin's `8 s` wait cleanly.
 
 ### Save file (`SaveFile.Version` 16 and on)
@@ -252,7 +268,7 @@ Appended at the end of `SaveFile.RestOf(SavedWorld)` (older files `< 16` open cl
 - `NightPending` (bool — holds a promised Night delayed by blocked plot or boss fight)
 - `IsOpen` (bool) — if `true`, saves the active Night so closing and reopening mid-Night resumes cleanly:
   - `PairsScored`, `PeakPlayers`, `NextSlotLetter` (`0..4`), `NextPairIn` (seconds remaining until next arrival), `HasHeldArrival` (bool), `CrossSeen` (bool), `PairsSpawned` (ushort)
-  - Live twins (`<= 10`): `TwinId`, `PairId`, `Kind`, `Stitch`, `X`, `Y`, `Facing`, `Mood` (Calm/Calmed/Cross), `TimerLeft` (remaining 30 s cross countdown or 2 s calm rest), `ChanceSpent` (bool).
+  - Live twins (`<= 10`): `TwinId`, `PairId`, `Kind`, `Stitch`, `X`, `Y`, `Facing`, `Mood` (Calm/Calmed/Cross), `TimerLeft` (what is left of the 30 s, or of the 2 s calm rest; never `CrossAt`), `ChanceSpent` (bool).
   - **On load:** active player carries (`HeldBy`), blow shove timers (`MovedUntil`), and `CloseSince` reset to none; cross twins respawn in `MobsThere` idle (never mid-attack) with their saved `ChanceSpent` intact (`ticket-boot.md` §Saves). Never restore a spent twin as fresh in the same Night.
 
 ---
@@ -266,9 +282,9 @@ Appended at the end of `SaveFile.RestOf(SavedWorld)` (older files `< 16` open cl
 | Slice | Needs | Scope (under 1 hr) | What must pass |
 |---|---|---|---|
 | **2R-1 · Schedule, plot & dawn** | `WorldClock`, `WorldBosses`, `BlockHost` (all merged) | Guaranteed 2nd Dim after Old Hush (both Bright & Dim wins), 1-in-6 Bright roll, 3-day cooldown, boss-fight hold, beds `1×`, two plot checks (`WaitFloor`/`WaitAir`/`WaitBuilt` at 10 vs 11, Base at 21 OK), `StallProtected` reservation during Night, dawn cleanup & `FirstNightDone` | Break 1 floor cell before warning → warning says `WaitFloor`; mend before Dim → opens. Break between warning and Dim → holds `NightPending`. Dig/place/wall inside plot during Night → `StallProtected`, bag untouched; 1 col outside succeeds; after dawn inside succeeds. Old World without plot never starts. |
-| **2R-2 · Spawning, slots & wandering** | `2R-1` | 5 slots `A..E` mirrored & unmirrored, 2×2 occupancy check, stitching `0..4` unique per live pair, 5-pair cap + 1 held arrival (no burst), `PeakPlayers` 1–4 table & intervals, calm wandering + Glove slow / Hat hop / Odd key roll inside plot | Mirror plot: all 10 footprints fit, stall in `12..17`, separations 12–28. Stand on right `A` → both spawn at `B`. Fill all 5 pairs, pass 2 intervals, clear 2 pairs → only 1 spawns immediately. Goal's last pair arrives at 4:45 / 4:50 / 4:53 / 4:54 for 1–4 players. Joining mid-Night raises `PeakPlayers`; leaving never lowers it. |
-| **2R-3 · Moving, pairing & tickets** | `2R-2` | Blow shove 3 Blocks (0 damage, 0 Light, 3 s window), `ThreadTo.LostThing` carry & pull + 8 s wait (no +3 s after 8 s), instant overlap + 0.5 s within 1 Block (with finish-in-progress grace), `ItemKind.ClaimTicket`, 1 ticket each / 2 tickets for two-player pair, bag full → `Owed`, `PairScored` event | Untouched pair `A` meets at 2 s and walks past (0 tickets). Shove 1 → scores up to 3.0 s, not at 3.1 s. Carry & drop → waits 8 s; mate wanders in at 7 s (scores), at 9 s (walks past); carry mate in at 9 s (scores). Within 1 Block at 7.8 s → finishes 0.5 s at 8.3 s and scores. Carry across mate at counter → scores once. Two different movers → 2 tickets to every connected player. |
-| **2R-4 · Cross twins & calming** | `2R-3` | 30 s cross timer (Boots & Umbrellas only), `CrossBoot` (35 HP, 34 hit, 0.6 s warn, 2-Block kick + 4-Block push, lace-pull trip) & `CrossUmbrella` (35 HP, 34 hit, 0.7 s warn, 12-speed 9-Block dive, 1.2 s stuck), calming to 2 s rest + fresh 30 s, `ChanceSpent` once per twin per Night, `Odds.OfSpecial(..., rareNight: true)` hook for `2S`, `FirstCross` notice | Glove/Hat/Key never turn cross after 60 s. Boot/Umbrella turn cross at 30 s keeping `Stitch`. Pull Boot during 0.6 s warn → tripped to rest, 0 damage. Calming blow does not shove calm twin 3 Blocks. Defeat same Boot twice → `CrossBootCalmed` fires only on first defeat; mate still has its own chance. Dawn removes cross twins without drops. |
+| **2R-2 · Spawning, slots & wandering** | `2R-1` | 5 slots `A..E` mirrored & unmirrored, 2×2 occupancy check, stitching `0..4` unique per live pair, 5-pair cap + 1 held arrival (no burst), `PeakPlayers` 1–4 table & intervals, next pair within 5 s while fewer than two are live, at most two pairs of Boots and Umbrellas, `TimerLeft` with its pause while nobody is near, `CrossAt` in `NightState`, calm wandering + Glove slow / Hat hop / Odd key roll inside plot | Mirror plot: all 10 footprints fit, stall in `12..17`, separations 12–28. Stand on right `A` → both spawn at `B`. Fill all 5 pairs, pass 2 intervals, clear 2 pairs → only 1 spawns immediately. Alone, touch nothing: pairs at 0:00, 0:05, 0:20, 0:35 and 0:50, no sixth. Keep two to four live from 0:05 on: the goal's last pair comes at 4:35 / 4:45 / 4:50 / 4:53 for 1–4 players. Remove every pair as it comes: 1:35 / 2:25 / 3:15 / 4:05. With 12 s left and three live, clear two: the next comes 5 s later; with 3 s left, 3 s later. 1,000 seeds: never a third pair of Boots and Umbrellas. A player 25 Blocks from the plot: the 30 s run; at 26, or a Ghost beside the stall: they stand, `CrossAt` is 0. The last one leaves at 12 s and comes back a minute later: 18 s are left, on both PCs, also after closing and opening the World. Joining mid-Night raises `PeakPlayers`; leaving never lowers it. |
+| **2R-3 · Moving, pairing & tickets** | `2R-2` | Blow shove 3 Blocks (0 damage, 0 Light, 3 s window), `ThreadTo.LostThing` carry & pull + 8 s wait (no +3 s after 8 s), instant overlap + 0.5 s within 1 Block (with finish-in-progress grace), `ItemKind.ClaimTicket`, 1 ticket each / 2 tickets for two-player pair, bag full → `Owed`, `PairScored` event, the 30 s stand still while held, pulled or waiting, bell & bow at the goal | Untouched pair `A` meets at 2 s and walks past (0 tickets). Shove 1 → scores up to 3.0 s, not at 3.1 s. Carry & drop → waits 8 s; mate wanders in at 7 s (scores), at 9 s (walks past); carry mate in at 9 s (scores). Within 1 Block at 7.8 s → finishes 0.5 s at 8.3 s and scores. Carry across mate at counter → scores once. Two different movers → 2 tickets to every connected player. Hold a Boot with 1 s left for 20 s: still calm; let go: calm through its 8 s, `TimerLeft` is 0 1 s later. Shove it in its wait: the 1 s runs at once. Pair 20 of 20 → calm twins stand for 1 s, a held one does not; pair 21 → nothing; a friend joins, pair 30 of 30 → again. Join at 20 of 20 → no bell. |
+| **2R-4 · Cross twins & calming** | `2R-3` | Turning cross when `TimerLeft` is over (Boots & Umbrellas only), 2 s without an attack after it, `AttackTurns`, `CrossBoot` (35 HP, 34 hit, 0.6 s warn, 2-Block kick + 4-Block push, lace-pull trip) & `CrossUmbrella` (35 HP, 34 hit, 0.7 s warn, 12-speed 9-Block dive, 1.2 s stuck), calming to 2 s rest + fresh 30 s, `ChanceSpent` once per twin per Night, `Odds.OfSpecial(..., rareNight: true)` hook for `2S`, `FirstCross` notice | Glove/Hat/Key never turn cross after 60 s. Boot/Umbrella with a player near turn cross at 30 s keeping `Stitch`, no warning before 32 s. Four cross twins, one player → never more than 3 attack at once. All leave → a cross one stays cross, a calm one stays calm. Pull Boot during 0.6 s warn → tripped to rest, 0 damage. Calming blow does not shove calm twin 3 Blocks. Defeat same Boot twice → `CrossBootCalmed` fires only on first defeat; mate still has its own chance. Dawn removes cross twins without drops. |
 | **2R-5 · Stall counter & ticket shop** | `2R-1`, `2R-3` | Counter reach 3, `BuyStall`, atomic copy-bag deduction (freed ticket stack makes room), `shop.soon` slots (`NotForSale`), `BadLuck.Forget` hook on purchase, `ClaimTicket` unsellable at Crumb's shop | Buy at 9 tickets → refused, bag unchanged. Buy at 10 with 1 full bag where the 10-ticket stack frees the slot → succeeds. Duplicate request → charged once. Buy at dawn → `ShopShut`. Two buyers in one step → both succeed, 20 tickets deducted. Attempt to sell `ClaimTicket` to Crumb → refused. |
 | **2R-6 · The whole Night together & seams** | `2R-1`..`2R-5` | A whole Night with 1–4 players, late join & reconnect in the middle, close & reopen in the middle (`ChanceSpent` & `PairsScored` kept), a forged `NightState` refused, Host seams (`IsNightRunning`, `StallPlot`, `FirstNightDone`, `WillRunTonight`) for `2S`, `2T`, `3T`, `3M`, `3E` | 1–4 players at 150 ms / 2% loss: late joiner sees exact plot, pairs, stitching on cross twins and goal, no stale `Opened`/`FirstCross` notice. Close & reopen mid-Night with a spent Boot and 7 pairs → resumes at 7 pairs with Boot still spent (`ChanceSpent = true`), no duplicate roll. Older Version 15 World opens cleanly. |
 
@@ -277,9 +293,9 @@ Appended at the end of `SaveFile.RestOf(SavedWorld)` (older files `< 16` open cl
 | Slice | Plant one at a time |
 |---|---|
 | **2R-1** | Trigger first Night on the 1st Dim after Old Hush instead of the 2nd · re-roll `TonightHasNight` on reload · check distance to the plot edge instead of the stall rectangle · treat a World-maker tree outside the plot as a player placement · protect the plot during the 60 s warning (blocking repair) · let beds run at 5× during the Night |
-| **2R-2** | Allow two live Boot pairs to share one stitching mark · spawn two held pairs in a burst when two pairs clear together · lower `PeakPlayers` when a friend leaves · spawn only one twin when the second footprint is occupied · let a twin wander past `X + 29` |
-| **2R-3** | Score an untouched pair that walks past each other · add 3 s after the 8 s wait ends · cancel a 0.5 s pairing already in progress when the 8 s wait expires · pay Light or damage a calm twin on a weapon hit · pay 2 tickets when the same player moved both mates · drop tickets on a full bag instead of putting them in `Owed` |
-| **2R-4** | Turn a Glove cross at 30 s · delete the pair on 0 HP like an ordinary Mob · reset `ChanceSpent` when a calmed Boot gets cross again · shove the Boot 3 Blocks as calm on the same blow that calmed it · count cross twins against normal `MobSpawning` caps |
+| **2R-2** | Allow two live Boot pairs to share one stitching mark · spawn two held pairs in a burst when two pairs clear together · lower `PeakPlayers` when a friend leaves · spawn only one twin when the second footprint is occupied · let a twin wander past `X + 29` · set `NextPairIn` to 5 in every step, so that it never comes · hold back the second pair of a lone player until 0:15 · draw a third pair of Boots or Umbrellas · let a Ghost count as near · begin the 30 s anew when somebody comes back |
+| **2R-3** | Score an untouched pair that walks past each other · add 3 s after the 8 s wait ends · cancel a 0.5 s pairing already in progress when the 8 s wait expires · pay Light or damage a calm twin on a weapon hit · pay 2 tickets when the same player moved both mates · drop tickets on a full bag instead of putting them in `Owed` · let the 30 s run in a player's hand · let them run during the 8 s · ring again at each pair beyond the goal · ring for whoever joins |
+| **2R-4** | Turn a Glove cross at 30 s · begin a warning in the first 2 s after turning · let a fourth cross twin attack the same player · calm a cross twin because everybody left · delete the pair on 0 HP like an ordinary Mob · reset `ChanceSpent` when a calmed Boot gets cross again · shove the Boot 3 Blocks as calm on the same blow that calmed it · count cross twins against normal `MobSpawning` caps |
 | **2R-5** | Deduct tickets before checking bag room · reject a purchase when freeing the 10-ticket stack would have opened a slot · clear every player's `BadLuck` misses instead of only the buyer's · allow buying after dawn · allow selling `ClaimTicket` to Crumb |
 | **2R-6** | Replay `FirstCross` or `Opened` to a late joiner · drop `ChanceSpent` when reloading mid-Night · accept a forged `NightState` with 11 twins or `Stitch = 5` · fail to open a Version 15 World file |
 
@@ -306,71 +322,19 @@ Appended at the end of `SaveFile.RestOf(SavedWorld)` (older files `< 16` open cl
 | 9 | A boss holds the Night back | A fourth reason, `WaitBoss`, checked last, in the same notices (`night.wait_boss`). Without it the promised Night would just not come |
 | 10 | "Here" in the texts | `night.start_here` within 3 Blocks of the counter, `night.no_stall_here` inside the plot |
 
-## Read as a player would meet it: MEND
+## Read as a player would meet it: MEND, all five taken
 
-2026-12-28, by the Writer in the Game Director's place ([brief D1](../agents/briefs.md)). Nothing played. **The rules above are unchanged; these are proposals.** The idea holds: two things that belong together, and you help. Five findings, the most important first. **Only finding 4 touches 2R-1.**
+2026-12-28, by the Writer in the Game Director's place ([brief D1](../agents/briefs.md)). Nothing played. The Producer took all five cures the same day. **They are rules above and nothing here is needed to build:** the sign before it turns cross, two pairs at least, the side in the warning, and the moment at the goal. The fifth, a boss that falls a moment too late, belongs to 2R-1 and is the Level Designer's.
 
-### The numbers
+**The numbers before the cures,** reckoned with a small sum of the Night on a line, without heights, misses or hits. A real player is slower.
 
-**How they were reckoned:** the arrivals from the table above. The rest from a small sum of one Night on a line, 40 Nights each: running at 9, thread 6 long, a player who needs 1.5 or 3 s to choose. No heights, no missed throws, no hits taken, so a real player is slower.
+| Players | Pairs before dawn | Goal, for each player | Tickets for each: one mover / always two |
+|---|---|---|---|
+| 1 | 45 | 20 | 45 / – |
+| 2 | 54 | 15 | 54 / 108 |
+| 3 | 72 | 13 | 72 / 144 |
+| 4 | 90 | 12 or 13 | 90 / 180 |
 
-| Players | Pairs that come before dawn | Goal, for each player | Tickets for each: one mover / always two | The tenth ticket, at the earliest |
-|---|---|---|---|---|
-| 1 | 45 | 20 | 45 / – | 2:15 |
-| 2 | 54 | 15 | 54 / 108 | 1:30, or 0:40 with double tickets |
-| 3 | 72 | 13 | 72 / 144 | 1:07, or 0:30 |
-| 4 | 90 | 12 or 13 | 90 / 180 | 0:54, or 0:24 |
-
-- **How many can one player make?** Nearly all 45 if they choose in 1.5 s, about 36 if they need 3 s and only tap. A pair takes 3 to 4 s at the quicker pace. The wait for the next one is the limit, not the player.
-- **Is 20 alone as fair as 50 for four?** As a goal, yes: all are in reach soon after their last pair comes, near 5:00. In tickets, no: four who swing together get up to four times as many each. **In step 2 that harms nobody,** for only one thing is on sale. Look at it again before 3T sells Outfit pieces for 5.
-- **How many Nights until the boot?** One, alone and with four, and every friend has their own tickets for it. Whoever ends a Night with 9 waits about 8 days of the clock on average for the next, 3.2 hours of play: three days of rest, then 1 in 6.
-
-### 1. It turns cross without a sign, even in your hand
-
-**Where:** section 4. Slices 2R-2 (the state) and 2R-4.
-
-**A new player does not understand cross before it can hurt.** A calm boot becomes a cross one in one step. `night.cross` comes in that same moment, and the first kick may follow after 0.6 s, for 34 of 100. Both mates come together, so both turn together. The clock also runs while you hold one: at 30 s the thread is torn from whoever is just doing it right. If nobody helps, five pairs stand there after one minute, and in 78 of 100 Nights at least four things are cross at once.
-
-**Smallest cure, one rule and three numbers:**
-- Send `CrossAt` with each twin, so that the picture can show the last 8 s (it stamps, it shuts and opens).
-- The 30 s stand still while it is held or waits.
-- After turning it does not attack for 2 s: time to read the line.
-- At most two pairs of boots and umbrellas at once; otherwise draw another kind. And say that cross twins ask `AttackTurns`, as every Mob does.
-
-### 2. Alone, the grass is empty most of the time
-
-**Where:** section 2, the interval. Slice 2R-2.
-
-One pair every 15 s, solved in about 4: **alone nothing at all is on the plot for about 6 of the 9 minutes,** with four still for about 3. And with one pair there is nothing to match: the stitches, the whole idea, mean something only when two pairs are there. It also needs one press: hold one still, and its mate walks into it.
-
-**Smallest cure:** whenever fewer than two pairs are on the plot, the next comes after 5 s at the latest. The table stays as it is for a full plot, so a slow player gets no more than now. In the same sum, together with the two pairs of finding 1, one player then makes about 60 to 100 pairs and the empty time falls to between 0 and 2.5 minutes. **Settle the Outfit prices only after this.** The test times in 2R-2 ("the goal's last pair at 4:45") then hold for a player who never clears the plot below two.
-
-### 3. Whoever comes late never sees them calm
-
-**Where:** the warning, and `CrossAt`. Words, screens and slice 2R-2. Not 2R-1: the plot is already sent with the warning.
-
-The warning is an umbrella and no word. Which side the stall is on stands there only when the Night begins. The plot can lie nearly 200 Blocks from the start, over 20 s of running on flat ground, and longer from a cellar. In 40 of 100 Nights the first pair can turn cross, at 0:30. So a new player may walk up to two angry boots and take it for an ordinary fight.
-
-**Smallest cure:** say the side with the warning (two new lines, left and right), and let the 30 s run only while a standing player is within 25 Blocks of the plot.
-
-### 4. A boss that falls a moment too late costs the whole Night — **changes 2R-1**
-
-**Where:** section 1, look 2 and `WaitBoss`.
-
-The Dim looks once. If a boss still fights at that moment, the promised Night is gone until the next Dim, 24 minutes of play away, even if he falls 10 s later. That is the worst reward for winning.
-
-**Smallest cure:** if `WaitBoss` is the only reason, go on looking until 3:00 into the Dim, and open as soon as no boss fights. At least 6 minutes are left, and the goal's last pair comes after 5. The three reasons of the plot stay as they are: one look. `night.wait_boss.do`, *The Night waits for another Dim.*, may then be said only after 3:00.
-
-This can be a small change after 2R-1 is merged. It needs no new message and no new byte in the file.
-
-### 5. After ten pairs there is nothing left to want
-
-**Where:** section 3, scoring. Slice 2R-3, and the picture.
-
-The boot is paid after 2 to 3 minutes. The goal, "All 20 pairs", gives a line and nothing else, and then 4 minutes are left. In step 4 Lost Property will be the answer: it wears what you did not pair. Until then the best moment of the Night passes without a sound.
-
-**Smallest cure:** a moment, no new prize. At the goal the stall's bell rings once, and everything calm on the plot stops and bows for 1 s. `PairScored(pairsScored, goal, movers)` already says when.
-
-### What is good and should stay
-
-A thing you put down waits 8 s. Friends get the same ticket, and two together get two. Nothing is lost by not coming. A Night that cannot open says why. The plot holds at most five pairs, so whoever does nothing is never buried.
+- Alone, a quick player made nearly all, a slow one about 36, and the plot was empty for about 6 of 9 minutes. **With the cures** one player makes about 60 to 100, and it is empty for 0 to 2.5 minutes.
+- The goal is fair for one and for four. The tickets are not: four who swing together get far more. In step 2 only the boot is on sale, and one Night pays it for everybody.
+- **So the prices of the Outfit pieces are settled only after this is played** ([3T](step-3.md)).

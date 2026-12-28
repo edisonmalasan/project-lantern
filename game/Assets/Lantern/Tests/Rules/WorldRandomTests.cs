@@ -109,6 +109,8 @@ namespace Lantern.Tests.Rules
                     return places.Length == 0 ? random.Next(-1, Bag.Places + 1) : AnyOf(places);
                 }
                 Thing Seen(int place) => place < 0 || place >= Bag.Places || random.Next(20) == 0 ? AnyOf(found) : bag[place].Thing;
+                void UseDoor(WorldObject door) =>
+                    Did("used a door", host.Decide(player, ObjectRequest.UseDoor(++number, door.Spot, at.X, at.Y, !door.IsOpen), at, new Body[0], bag, characters[player]).Refusal == Refusal.None);
                 bool isCrowded = loose.Ids.Count() > LooseItems.Most - 50;
 
                 int what = random.Next(12);
@@ -172,6 +174,9 @@ namespace Lantern.Tests.Rules
                         Spot spot = seen != null && seen.Kind == ItemKind.Door ? new Spot(Near().X, 4) : Near();
                         ObjectAnswer put = host.Decide(player, ObjectRequest.Place(++number, spot, at.X, at.Y, place, seen), at, new Body[0], bag, characters[player]);
                         Did("put down", put.Refusal == Refusal.None);
+                        // Try each new door before a later action can take it or dig away its support.
+                        if (put.Refusal == Refusal.None && put.Truth.Kind == ObjectKind.Door)
+                            UseDoor(put.Truth);
                         if (put.Refusal == Refusal.None && put.Truth.Kind == ObjectKind.Chest)
                             Assert.AreEqual(characters[player], put.Truth.PlacedBy);
                         break;
@@ -187,7 +192,7 @@ namespace Lantern.Tests.Rules
                         WorldObject full = Array.Find(near, one => one.Chest != null && !one.IsOfTheWorld && !one.Chest.IsEmpty);
                         WorldObject it = full != null && random.Next(2) == 0 ? full : AnyOf(near);
                         if (door != null)
-                            Did("used a door", host.Decide(player, ObjectRequest.UseDoor(++number, door.Spot, at.X, at.Y, !door.IsOpen), at, new Body[0], bag, characters[player]).Refusal == Refusal.None);
+                            UseDoor(door);
                         if (random.Next(5) == 0)
                         {
                             Did("asked another thing to be a door", host.Decide(player, ObjectRequest.UseDoor(++number, it.Spot, at.X, at.Y, random.Next(2) == 0), at, new Body[0], bag, characters[player]).Refusal == Refusal.None);

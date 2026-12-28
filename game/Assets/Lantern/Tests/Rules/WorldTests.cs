@@ -573,9 +573,10 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheBiggestWorldTakesEightBytesForEachSpot()
         {
-            long before = GC.GetTotalMemory(true);
+            // Not the memory in use: what earlier tests leave behind can be cleared away in between.
+            long before = GC.GetAllocatedBytesForCurrentThread();
             var world = new World(5000, 1200);
-            double megabytes = (GC.GetTotalMemory(true) - before) / 1e6;
+            double megabytes = (GC.GetAllocatedBytesForCurrentThread() - before) / 1e6;
             GC.KeepAlive(world);
 
             Assert.AreEqual(48.0, megabytes, 1.0, "6 million Spots.");

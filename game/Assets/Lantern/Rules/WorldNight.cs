@@ -290,7 +290,7 @@ namespace Lantern.Rules
                         if (isBossFighting)
                             return (false, null);
                     }
-                    else if (dimSeconds > BossWaitSeconds)
+                    else if (BossWaitSeconds < dimSeconds)
                     {
                         dimLookedDay = clock.Day;
                         bool wasNotNone = Phase != NightPhase.None;

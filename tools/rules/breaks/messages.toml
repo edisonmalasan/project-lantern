@@ -1137,6 +1137,7 @@ old = '''
             TellAllTaken(guest);
             TellAllBalls(guest);
             TellAllRollers(guest);
+            TellAllConkers(guest);
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
@@ -1152,6 +1153,7 @@ new = '''
             TellAllTaken(guest);
             TellAllBalls(guest);
             TellAllRollers(guest);
+            TellAllConkers(guest);
             TellAllIce(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);

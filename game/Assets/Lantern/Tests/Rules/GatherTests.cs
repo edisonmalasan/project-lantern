@@ -25,9 +25,11 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void OnlyAFirGivesSomethingMoreAtItsFoot()
+        public void OnlyAFirAndARoundTreeGiveSomethingMoreAtTheirFeet()
         {
-            Gather fir = Gather.All.Single(line => line.AtFoot != null);
+            CollectionAssert.AreEquivalent(new[] { ObjectKind.Fir, ObjectKind.Tree },
+                Gather.All.Where(line => line.AtFoot != null).Select(line => line.Kind));
+            Gather fir = Gather.Of(ObjectKind.Fir);
             Assert.AreEqual(ObjectKind.Fir, fir.Kind);
             Assert.AreEqual(new[] { new Stack(ItemKind.Timber, 8), new Stack(ItemKind.FirCone, 1) }, fir.Falls(8, true, First, 0));
             Assert.AreEqual(new[] { new Stack(ItemKind.Timber, 8), new Stack(ItemKind.FirCone, 2) }, fir.Falls(8, true, Last, 0));
@@ -75,7 +77,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new[] { new Stack(ItemKind.Timber, 8), new Stack(ItemKind.Acorn, 1) }, fir.Falls(8, true, First, 0));
             Assert.AreEqual(new[] { new Stack(ItemKind.Timber, 8), new Stack(ItemKind.Acorn, 2) }, fir.Falls(8, true, Last, 0));
             Assert.AreEqual(new[] { new Stack(ItemKind.Timber, 5) }, fir.Falls(5, false, First, 0));
-            Assert.AreEqual(new[] { new Stack(ItemKind.Timber, 7) }, Gather.Of(ObjectKind.Tree).Falls(7, true, First, 0));
+            Assert.AreEqual(new[] { new Stack(ItemKind.Timber, 7) }, Gather.Of(ObjectKind.Tree).Falls(7, true, Last, 0));
             var seldom = new Gather(ObjectKind.Tree, GatherBy.Axe, new Stack(ItemKind.Timber, 1), new LootLine(ItemKind.Acorn, 1, 2, new Odds(1, 3, 0)));
             Assert.AreEqual(1, seldom.Falls(8, true, Last, 0).Count);
         }

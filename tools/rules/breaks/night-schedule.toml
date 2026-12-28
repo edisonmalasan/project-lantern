@@ -93,7 +93,7 @@ new = "it.Own = new byte[] { 0, 1 };"
 [[break]]
 name = "night: late first look past 3:00 into Dim still opens at once"
 file = "game/Assets/Lantern/Rules/WorldNight.cs"
-old = "else if (dimSeconds > BossWaitSeconds)"
+old = "else if (BossWaitSeconds < dimSeconds)"
 new = "else if (false)"
 
 [[break]]
