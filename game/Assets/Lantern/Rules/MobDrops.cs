@@ -25,9 +25,7 @@ namespace Lantern.Rules
         public static Loot Thanks(BadLuck badLuck, Rolls rolls, int luck, bool ofTheNight)
         {
             Mob line = Mob.Of(MobKind.LostPostman);
-            Loot loot = Loot.Roll(LinesOf(MobKind.LostPostman).Select(one => one.Counter == null ? one
-                : new LootLine(line.Special, 1, 1, Odds.OfSpecial(Item.Of(line.Special).Rarity, ofTheNight), Counter.Mob(line.Special))).ToList(),
-                badLuck, rolls, luck);
+            Loot loot = Loot.Roll(LinesOf(MobKind.LostPostman, ofTheNight), badLuck, rolls, luck);
             int stamps = loot.Things.FindIndex(one => one.Kind == line.Material);
             loot.Things[stamps] = new Stack(line.Material, loot.Things[stamps].Count + 1);
             return loot;
@@ -68,7 +66,7 @@ namespace Lantern.Rules
             if (kind == MobKind.LuckyGulp)
                 lines.Add(new LootLine(mob.Special, 1, 1, Odds.Always));
             else
-                lines.Add(new LootLine(mob.Special, 1, 1, Odds.OfSpecial(Item.Of(mob.Special).Rarity), Counter.Mob(mob.Special)));
+                lines.Add(new LootLine(mob.Special, 1, 1, Odds.OfSpecial(Item.Of(mob.Special).Rarity, rareNight), Counter.Mob(mob.Special)));
             if (mob.OtherSpecial != ItemKind.None)
                 lines.Add(new LootLine(mob.OtherSpecial, 1, 1, Odds.OfSpecial(Item.Of(mob.OtherSpecial).Rarity), Counter.Mob(mob.OtherSpecial)));
             return lines;
@@ -92,14 +90,14 @@ namespace Lantern.Rules
 
         /// <summary>
         /// All that one character gets from this Mob: inside is what a Gulp has swallowed, trail how many coins a Lucky one
-        /// has left behind. A pot's Light comes as lamp oil. coinsOnly as LeavesCoinsOnly says.
+        /// has left behind. A pot's Light comes as lamp oil. coinsOnly as LeavesCoinsOnly says, rareNight as LinesOf.
         /// </summary>
         public static Loot Roll(MobKind kind, Swallowed inside, int trail, BadLuck badLuck, Rolls rolls, int luck,
-            bool coinsOnly = false)
+            bool coinsOnly = false, bool rareNight = false)
         {
             if (trail < 0)
                 throw new ArgumentOutOfRangeException(nameof(trail), trail, "It cannot have left fewer than none.");
-            IReadOnlyList<LootLine> lines = LinesOf(kind);
+            IReadOnlyList<LootLine> lines = LinesOf(kind, rareNight);
             if (lines.Count == 0)
                 return new Loot();
             Loot loot = Loot.Roll(coinsOnly ? new[] { lines[0] } : lines, badLuck, rolls, luck);

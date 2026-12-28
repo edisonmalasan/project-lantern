@@ -477,7 +477,7 @@ new = 'mob.SecondCount, Odds.Always'
 [[break]]
 name = "the special thing is certain at twice the odds"
 file = "game/Assets/Lantern/Rules/MobDrops.cs"
-old = 'Odds.OfSpecial(Item.Of(mob.Special).Rarity)'
+old = 'Odds.OfSpecial(Item.Of(mob.Special).Rarity, rareNight)'
 new = 'new Odds(1, 10)'
 
 [[break]]

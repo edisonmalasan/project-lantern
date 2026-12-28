@@ -83,6 +83,8 @@ namespace Lantern.Rules
             public readonly Dictionary<int, MobState> Mobs = new Dictionary<int, MobState>();
             public double MobsNext;
             public double NightTwinsNext;
+            // When the Lost Postman of the Night came to them last.
+            public double MetPostman;
             // The bees and coins they know.
             public readonly HashSet<int> Bees = new HashSet<int>(), Coins = new HashSet<int>();
             // Null until they were let in. How everybody was told of it last, and which attacks hit them a moment ago.
@@ -502,6 +504,7 @@ namespace Lantern.Rules
             StepTraps(passed);
             TendAdvice();
             StepNight(passed);
+            StepNightPostman();
             TellBoots();
             TellBossesHealth();
             TellWorn();
