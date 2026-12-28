@@ -28,7 +28,8 @@ PARTS = 4  # as many as GitHub's machines have cores
 MOST_MEMORY = 12 * 1024 ** 3  # in bytes, for all parts. GitHub's machines have 16 GB, and the tests need about 3.
 # The slowest classes, slowest first, so that no two of the slowest share a part.
 SLOW = ["CityChambersTests", "CityFindsTests", "MeadowBurrowsTests", "LargerWorldTests", "ChambersOfKindsTests", "CityChecksTests",
-        "GreatPlacesTests", "MeadowPlacesTests", "WorldMessagesTests", "MadeWorldTests", "CraftingRandomTests", "PegRouteTests"]
+        "GreatPlacesTests", "MeadowPlacesTests", "WorldMessagesTests", "MadeWorldTests", "CraftingRandomTests", "PegRouteTests",
+        "SmallPlanSavedTests"]
 # Tests with a narrow limit of time. Beside others they fail by chance, and then every planted mistake looks noticed. So
 # they run after the parts, alone.
 ALONE = ["LowNoteTests.AStrikeAndItsListeningTakeLessThan1Ms"]
