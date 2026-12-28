@@ -451,9 +451,9 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. [Which sta
 
 M is that of the furthest stage the World has reached. **Night Watchman** (step 5) is the eleventh: it comes after ten Quests done.
 
-### The first two great works (step 4)
+### The first two great works (step 5a)
 
-Each has five parts of 100 M, 6,500 coins together in stage 4. Everybody pays in what they like, coins and materials apart, and after each part you see it.
+**Moved from step 4 to step 5a by [decision 76](../decisions.md).** Each has five parts of 100 M, 6,500 coins together in stage 4. Everybody pays in what they like, coins and materials apart, and after each part you see it.
 
 | | **The fountain** | **A row of street lamps** |
 |---|---|---|
@@ -581,8 +581,8 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 |---|---|
 | 2 | The four back walls, House furniture, the Lamplighter set, the Big Spoon |
 | 3 | Sewing Table; rug, curtain or flag; Brewing Shelf and with it the Rest potion you brew yourself; Tuning bell |
-| 4 | Stove, planter, jar, Chime shot, Water shot, the first two dyes ([decision 75](../decisions.md)), Spool, Hour hand, Plumb line, Compass Pin |
-| 5 | Bucket |
+| 4 | Stove, planter, jar, Chime shot, Water shot, the first two dyes ([decision 75](../decisions.md)), Spool |
+| 5 | Bucket; Hour hand, Plumb line and Compass Pin ([decision 76](../decisions.md)) |
 | 6 | Trapdoor, shell and sea glass lamp |
 
 **Stage 1**
@@ -615,7 +615,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 5, Brewing Shelf:* **Full Lamp potion** → 2 (2 glass, 3 lampcaps, 1 silt pearl); **Prickly potion** → 2 (2 glass, 2 snipper iron, 1 button); **Thin Smoke potion** → 2 (2 glass, 1 Hush dust or patina, 2 siltweed); **Good Eyes potion** → 2 (2 glass, 1 glowbud, 1 moth thread); **Builder's potion** → 2 (2 glass, 1 lampcap, 1 brick, 1 thread wax); **Light potion** → 2 (2 glass, 2 glowbuds, 1 lamp oil).
 - *Later, step 5, Stove:* **Cake (12 slices)** (6 glowbuds, 4 lampcaps, 1 silt pearl).
 - *Later, step 8, Sewing Table:* **Paper mask (of a Mob you have unmasked; any dye)** (2 paper wings, 1 dye); **Wrapping paper (any dye)** → 5 (1 paper wing, 1 dye).
-- *Later, step 4, Workbench:* **Compass Pin (left or right of the start, and how far)** (2 brass bars, 1 snipper iron).
+- *Later, step 5, Workbench:* **Compass Pin (left or right of the start, and how far)** (2 brass bars, 1 snipper iron).
 - *Later, step 6, Workbench:* **Shape wick (one for each shape)** → 5 (1 great wick).
 - *Later, step 6, Workbench:* **Trouble lamp** (1 lamp, 4 Hush glass or green bronze).
 
@@ -873,7 +873,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Armour | – | Lamplighter, Boiler Suit, Kitemaker | The other three |
 | Residents | None. Cheap to add: Crumb's knock under the start | Crumb, Peg, Dot, and Dab, who heals for coins. Pling as soon as Tunings are in | The rest, one at a time |
 | Great lamps | – | Yes: four Biomes | – |
-| Coins | – | Yes, with **two** great works | More |
+| Coins | – | Yes (the first two great works moved to step 5a, [decision 76](../decisions.md)) | More |
 | Growing | Wild plants only | Glowbud, Lampcap, Siltweed | Five plants |
 | Food and potions | – | Three dishes (Street toast, Fish on a stick, Cellar stew), five potions (Rest, Miner's, Glow, Air, Calm) | The rest |
 | Fishing | – | Yes, in the Cisterns (water only) | Other liquids, pets |
