@@ -461,15 +461,24 @@ namespace Lantern.Tests.Rules
             }
             Assert.AreNotEqual(default(Guid), bootSeed);
 
-            SetupOpenNight(id: bootSeed);
-            Pc p1 = pcs[0];
+            pcs.Clear();
+            now = 0;
+            plot = DefaultPlot;
+            world = new World(240, 240) { SkyFrom = 210 };
+            for (int y = 0; y <= Ground; y++)
+                for (int x = 0; x < world.Width; x++)
+                    world[new Spot(x, y)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+            saved = new SavedWorld(bootSeed, "Old Harbour", world);
+            host = new WorldHost(saved, stallPlot: plot);
+            saved.Bosses.IsBeaten(Hush.Number);
+
+            Pc p1 = JoinedHere(1, plot.X - 26f);
             Pc p2 = Joined(2, plot.X + 15f);
+            host.Hurt(2, 100, HurtFrom.Boss); // p2 is now a Ghost beside the stall!
+            AdvanceTo(1, WorldClock.BrightLasts);
+            Assert.AreEqual(NightPhase.Open, host.Night.Phase);
             int crossTwinId = host.Night.Twins.First(t => t.Kind == LostThingKind.Boot || t.Kind == LostThingKind.Umbrella).Id;
 
-            // Check both 25.0 sides, 26.0 far, and Ghost beside stall.
-            MovePlayer(p1, plot.X - 26f);
-            MovePlayer(p2, plot.X + 15f);
-            host.Hurt(2, 100, HurtFrom.Boss); // p2 is now a Ghost beside the stall!
             Play(10.0);
             Assert.AreEqual(30.0, host.Night.TimerLeftOf(crossTwinId), 0.1, "stays at 30 with Ghost beside stall and standing player at 26");
 
@@ -531,6 +540,26 @@ namespace Lantern.Tests.Rules
                 late.Guest.Hear(ms.ToArray());
             }
             Assert.AreEqual(before, late.Guest.Night);
+        }
+
+        [Test]
+        public void RemoteMovementSyncRespectsHundredBlockRangeAndCadence()
+        {
+            SetupOpenNight();
+            Pc nearRemote = Joined(2, plot.X + 50f);
+            Pc farRemote = Joined(3, plot.X + WorldNight.PlotWidth + 101f);
+            Play(6.0);
+
+            float nearX0 = nearRemote.Guest.Night.Twins[0].X;
+            float farX0 = farRemote.Guest.Night.Twins[0].X;
+            Play(0.5);
+
+            Assert.AreNotEqual(nearX0, nearRemote.Guest.Night.Twins[0].X, "remote guest within 100 receives periodic updates");
+            Assert.AreEqual(farX0, farRemote.Guest.Night.Twins[0].X, "remote guest beyond 100 skips periodic movement");
+
+            MovePlayer(farRemote, plot.X + WorldNight.PlotWidth + 100f);
+            Play(0.5);
+            Assert.AreEqual(nearRemote.Guest.Night.Twins[0].X, farRemote.Guest.Night.Twins[0].X, 0.001f);
         }
     }
 }

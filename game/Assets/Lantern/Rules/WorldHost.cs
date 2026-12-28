@@ -82,6 +82,7 @@ namespace Lantern.Rules
             // The Mobs they know, as they were told of them last, and when they may hear again where those are.
             public readonly Dictionary<int, MobState> Mobs = new Dictionary<int, MobState>();
             public double MobsNext;
+            public double NightTwinsNext;
             // The bees and coins they know.
             public readonly HashSet<int> Bees = new HashSet<int>(), Coins = new HashSet<int>();
             // Null until they were let in. How everybody was told of it last, and which attacks hit them a moment ago.
@@ -479,7 +480,7 @@ namespace Lantern.Rules
             ExpirePersonal(passed);
             StepCaravans(passed);
             StepTraps(passed);
-            StepNight();
+            StepNight(passed);
             TellBossesHealth();
             TellWorn();
             TellDoors();

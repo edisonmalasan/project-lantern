@@ -1,13 +1,17 @@
 using System;
 using System.IO;
+using System.Linq;
 
 namespace Lantern.Rules
 {
-    // Night of Lost Things state & notices on a Guest's PC (#98, slice 2R-1).
+    // Night of Lost Things state & notices on a Guest's PC (#98, slices 2R-1 & 2R-2).
     public sealed partial class WorldGuest
     {
         public NightState Night { get; private set; }
         public event Action<NightNotice> NightNoticed;
+
+        public bool IsGloveSlowed => Night.SlowedPlayers.Contains(Player);
+        public float MoveSpeedScale => IsGloveSlowed ? WorldNight.GloveSlowScale : 1f;
 
         internal bool IsStallProtected(Spot spot) =>
             Night.Phase == NightPhase.Open && Night.Plot.Contains(spot);

@@ -1,9 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Lantern.Rules
 {
-    // Schedule, plot checks, StallProtected and dawn of the Night of Lost Things (#98, slice 2R-1).
+    // Schedule, plot checks, StallProtected, dawn and twin spawning/wandering of the Night of Lost Things (#98, slices 2R-1 & 2R-2).
     public sealed partial class WorldHost
     {
         private readonly WorldNight night;
@@ -13,6 +14,14 @@ namespace Lantern.Rules
         public Area? StallPlot => stallPlot;
         public bool IsNightRunning => night.Phase == NightPhase.Open;
         public bool IsEventOrBoss => IsAnyFight || night.HoldsClock(lasting.Clock, stallPlot != null);
+
+        public bool ClearNightPair(int pairId)
+        {
+            if (!night.ClearPair(pairId))
+                return false;
+            BroadcastNightState();
+            return true;
+        }
 
         private bool IsStallProtected(Spot spot) =>
             night.Phase == NightPhase.Open && stallPlot is Area plot && plot.Contains(spot);
@@ -49,12 +58,20 @@ namespace Lantern.Rules
             return null;
         }
 
-        private void StepNight()
+        private void StepNight(double passed)
         {
-            (bool stateChanged, NightNotice? notice) = night.Step(
-                world, objects, lasting.Clock, lasting, stallPlot, NightSeed, IsAnyFight, StandingPlayersCount());
+            var standing = new List<(int Player, Body Body)>();
+            foreach (Guest guest in Everybody())
+                if (guest.Stands && guest.Seen is Body seen)
+                    standing.Add((guest.Player, seen));
+
+            (bool stateChanged, bool movedTwins, NightNotice? notice) = night.Step(
+                world, objects, lasting.Clock, lasting, stallPlot, NightSeed, IsAnyFight,
+                StandingPlayersCount(), standing, clock, passed);
             if (stateChanged)
                 BroadcastNightState();
+            else if (movedTwins)
+                BroadcastMovedTwins();
             if (notice is NightNotice told)
                 TellEverybody(Messages.Write(MessageKind.NightNotice, told.Write));
         }
@@ -68,10 +85,34 @@ namespace Lantern.Rules
                 return;
             }
             if (night.Phase != NightPhase.None)
+            {
+                joining.NightTwinsNext = clock + MobsEvery;
                 joining.Send(NightStateMessage());
+            }
         }
 
-        private void BroadcastNightState() => TellEverybody(NightStateMessage());
+        private void BroadcastNightState()
+        {
+            byte[] message = NightStateMessage();
+            foreach (Guest guest in Everybody())
+            {
+                guest.NightTwinsNext = clock + MobsEvery;
+                guest.Send(message);
+            }
+        }
+
+        private void BroadcastMovedTwins()
+        {
+            byte[] message = null;
+            foreach (Guest guest in Everybody())
+            {
+                if (!guest.IsOfTheHost && (clock < guest.NightTwinsNext || !WorldNight.IsWithinSyncRange(stallPlot, guest.Seen)))
+                    continue;
+                guest.NightTwinsNext = clock + MobsEvery;
+                message ??= NightStateMessage();
+                guest.Send(message);
+            }
+        }
 
         private byte[] NightStateMessage() =>
             Messages.Write(MessageKind.NightState, night.Snapshot(stallPlot).Write);

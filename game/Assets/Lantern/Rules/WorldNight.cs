@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -77,18 +79,65 @@ namespace Lantern.Rules
             : Kind == NightNoticeKind.Dawn ? $"{Kind} ({PairsScored})" : Kind.ToString();
     }
 
-    /// <summary>Snapshot of the Night of Lost Things on each PC (#98, slice 2R-1).</summary>
+    public enum LostThingKind : byte
+    {
+        Glove = 1,
+        Hat = 2,
+        OddKey = 3,
+        Boot = 4,
+        Umbrella = 5
+    }
+
+    /// <summary>One live lost thing twin during an open Night of Lost Things (#98, slice 2R-2).</summary>
+    public readonly struct NightTwin : IEquatable<NightTwin>
+    {
+        public readonly int Id;
+        public readonly int PairId;
+        public readonly LostThingKind Kind;
+        public readonly byte Stitch;
+        public readonly float X, Y;
+        public readonly bool FacesRight;
+        public readonly double CrossAt;
+
+        public NightTwin(int id, int pairId, LostThingKind kind, byte stitch, float x, float y, bool facesRight, double crossAt = 0)
+        {
+            Id = id;
+            PairId = pairId;
+            Kind = kind;
+            Stitch = stitch;
+            X = x;
+            Y = y;
+            FacesRight = facesRight;
+            CrossAt = crossAt;
+        }
+
+        public bool Equals(NightTwin other) =>
+            Id == other.Id && PairId == other.PairId && Kind == other.Kind && Stitch == other.Stitch
+            && X == other.X && Y == other.Y && FacesRight == other.FacesRight && CrossAt == other.CrossAt;
+
+        public override bool Equals(object other) => other is NightTwin twin && Equals(twin);
+        public override int GetHashCode() => HashCode.Combine(Id, PairId, Kind, Stitch, X, Y, FacesRight, CrossAt);
+        public static bool operator ==(NightTwin a, NightTwin b) => a.Equals(b);
+        public static bool operator !=(NightTwin a, NightTwin b) => !a.Equals(b);
+    }
+
+    /// <summary>Snapshot of the Night of Lost Things on each PC (#98, slices 2R-1 &amp; 2R-2).</summary>
     public readonly struct NightState : IEquatable<NightState>
     {
         public readonly NightPhase Phase;
         public readonly Area Plot;
         public readonly ushort Goal;
+        public readonly IReadOnlyList<NightTwin> Twins;
+        public readonly IReadOnlyList<int> SlowedPlayers;
 
-        public NightState(NightPhase phase, Area plot, ushort goal)
+        public NightState(NightPhase phase, Area plot, ushort goal,
+            IReadOnlyList<NightTwin> twins = null, IReadOnlyList<int> slowedPlayers = null)
         {
             Phase = phase;
             Plot = plot;
             Goal = goal;
+            Twins = twins ?? Array.Empty<NightTwin>();
+            SlowedPlayers = slowedPlayers ?? Array.Empty<int>();
         }
 
         internal void Write(BinaryWriter writer)
@@ -99,6 +148,24 @@ namespace Lantern.Rules
             writer.Write(Plot.Width);
             writer.Write(Plot.Height);
             writer.Write(Goal);
+            IReadOnlyList<NightTwin> liveTwins = Twins ?? Array.Empty<NightTwin>();
+            writer.Write((byte)liveTwins.Count);
+            for (int i = 0; i < liveTwins.Count; i++)
+            {
+                NightTwin t = liveTwins[i];
+                writer.Write(t.Id);
+                writer.Write(t.PairId);
+                writer.Write((byte)t.Kind);
+                writer.Write(t.Stitch);
+                writer.Write(t.X);
+                writer.Write(t.Y);
+                PackedRecord.WriteYesOrNo(writer, t.FacesRight);
+                writer.Write(t.CrossAt);
+            }
+            IReadOnlyList<int> slowed = SlowedPlayers ?? Array.Empty<int>();
+            writer.Write((byte)slowed.Count);
+            for (int i = 0; i < slowed.Count; i++)
+                writer.Write(slowed[i]);
         }
 
         internal static NightState Read(BinaryReader reader)
@@ -113,14 +180,66 @@ namespace Lantern.Rules
             bool validGoal = phase == NightPhase.Open ? goal >= 20 && goal <= 50 && goal % 10 == 0 : goal == 0;
             if (!validGoal)
                 throw new InvalidDataException("That Night state has an impossible goal.");
-            return new NightState(phase, plot, goal);
+
+            byte twinCount = Messages.ReadUpTo(reader, WorldNight.MaxLivePairs * 2);
+            if (phase != NightPhase.Open && twinCount > 0)
+                throw new InvalidDataException("A Night has twins outside an open Night.");
+            var twins = twinCount == 0 ? Array.Empty<NightTwin>() : new NightTwin[twinCount];
+            for (int i = 0; i < twinCount; i++)
+            {
+                int id = reader.ReadInt32();
+                int pairId = reader.ReadInt32();
+                if (id <= 0 || pairId <= 0)
+                    throw new InvalidDataException("A Night twin has an impossible id.");
+                var kind = (LostThingKind)Messages.ReadUpTo(reader, (int)LostThingKind.Umbrella);
+                if (kind < LostThingKind.Glove)
+                    throw new InvalidDataException("A Night twin has an unknown kind.");
+                byte stitch = Messages.ReadUpTo(reader, WorldNight.MaxLivePairs - 1);
+                float x = Messages.ReadNumber(reader);
+                float y = Messages.ReadNumber(reader);
+                bool facesRight = PackedRecord.ReadYesOrNo(reader);
+                double crossAt = Messages.ReadTime(reader);
+                bool canCross = kind == LostThingKind.Boot || kind == LostThingKind.Umbrella;
+                if (crossAt < 0 || (!canCross && crossAt != 0))
+                    throw new InvalidDataException("A Night twin has an impossible crossing time.");
+                twins[i] = new NightTwin(id, pairId, kind, stitch, x, y, facesRight, crossAt);
+            }
+
+            byte slowedCount = Messages.ReadUpTo(reader, 4);
+            if (phase != NightPhase.Open && slowedCount > 0)
+                throw new InvalidDataException("A Night has slowed players outside an open Night.");
+            var slowed = slowedCount == 0 ? Array.Empty<int>() : new int[slowedCount];
+            for (int i = 0; i < slowedCount; i++)
+                slowed[i] = reader.ReadInt32();
+
+            return new NightState(phase, plot, goal, twins, slowed);
         }
 
-        public bool Equals(NightState other) =>
-            Phase == other.Phase && Plot.X == other.Plot.X && Plot.Y == other.Plot.Y
-            && Plot.Width == other.Plot.Width && Plot.Height == other.Plot.Height && Goal == other.Goal;
+        public bool Equals(NightState other)
+        {
+            if (Phase != other.Phase || Plot.X != other.Plot.X || Plot.Y != other.Plot.Y
+                || Plot.Width != other.Plot.Width || Plot.Height != other.Plot.Height || Goal != other.Goal)
+                return false;
+            IReadOnlyList<NightTwin> aTwins = Twins ?? Array.Empty<NightTwin>();
+            IReadOnlyList<NightTwin> bTwins = other.Twins ?? Array.Empty<NightTwin>();
+            if (aTwins.Count != bTwins.Count)
+                return false;
+            for (int i = 0; i < aTwins.Count; i++)
+                if (!aTwins[i].Equals(bTwins[i]))
+                    return false;
+            IReadOnlyList<int> aSlowed = SlowedPlayers ?? Array.Empty<int>();
+            IReadOnlyList<int> bSlowed = other.SlowedPlayers ?? Array.Empty<int>();
+            if (aSlowed.Count != bSlowed.Count)
+                return false;
+            for (int i = 0; i < aSlowed.Count; i++)
+                if (aSlowed[i] != bSlowed[i])
+                    return false;
+            return true;
+        }
+
         public override bool Equals(object other) => other is NightState state && Equals(state);
-        public override int GetHashCode() => HashCode.Combine(Phase, Plot.X, Plot.Y, Plot.Width, Plot.Height, Goal);
+        public override int GetHashCode() =>
+            HashCode.Combine(Phase, Plot.X, Plot.Y, Plot.Width, Plot.Height, Goal, Twins?.Count ?? 0, SlowedPlayers?.Count ?? 0);
         public static bool operator ==(NightState a, NightState b) => a.Equals(b);
         public static bool operator !=(NightState a, NightState b) => !a.Equals(b);
     }
@@ -133,8 +252,38 @@ namespace Lantern.Rules
     {
         public const int PlotWidth = 30, PlotHeight = 15, StallWidth = 6, StallHeight = 6, StallOffsetX = 12, StallOffsetY = 1;
         public const double WarningSeconds = 60, BossWaitSeconds = 3 * 60, BuiltKeepClear = 10;
-        private const int CooldownDays = 3, BrightOdds = 6, ChanceStep = 70;
+        public const int SlotCount = 5, MaxLivePairs = 5;
+        public const double MinLowPopulationSeconds = 5.0, CrossSeconds = 30.0, GloveSlowSeconds = 1.0;
+        public const float TwinSize = 0.9f, FloorTwinYOffset = 1.45f, UmbrellaYOffset = 2.5f;
+        public const float MaxRangeNear = 25f, SyncRange = 100f, HatFleeRange = 3f, GloveSlowScale = 2f / 3f;
+        private const int CooldownDays = 3, BrightOdds = 6, ChanceStep = 70, TwinsChanceStep = 71;
         private const char Mark = 'N';
+
+        private sealed class TwinState
+        {
+            public readonly int Id, PairId;
+            public readonly LostThingKind Kind;
+            public readonly byte Stitch;
+            public float X, Y;
+            public bool FacesRight;
+            public double CrossAt, TimerLeft;
+
+            public TwinState(int id, int pairId, LostThingKind kind, byte stitch, float x, float y,
+                bool facesRight, double crossAt, double timerLeft)
+            {
+                Id = id;
+                PairId = pairId;
+                Kind = kind;
+                Stitch = stitch;
+                X = x;
+                Y = y;
+                FacesRight = facesRight;
+                CrossAt = crossAt;
+                TimerLeft = timerLeft;
+            }
+
+            public NightTwin Snapshot() => new NightTwin(Id, PairId, Kind, Stitch, X, Y, FacesRight, CrossAt);
+        }
 
         public bool FirstNightDone { get; private set; }
         public long? FirstNightDay { get; private set; }
@@ -144,12 +293,106 @@ namespace Lantern.Rules
         public bool NightPending { get; private set; }
         public NightPhase Phase { get; private set; }
         public byte PeakPlayers { get; private set; }
+        public ushort PairsSpawned { get; private set; }
+        public int NextSlotLetter { get; private set; }
+        public double NextPairIn { get; private set; }
+        public bool HasHeldArrival => heldArrivals > 0;
+        public IReadOnlyList<NightTwin> Twins => twinViews;
 
         private long warningLookedDay = -1, dimLookedDay = -1, bossWaitedDay = -1;
+        private int heldArrivals, nextPairId = 1, nextTwinId = 1, consecutiveSameKind;
+        private bool hadCrossable;
+        private LostThingKind? lastKind;
+        private readonly List<TwinState> twins = new List<TwinState>();
+        private readonly List<NightTwin> twinViews = new List<NightTwin>();
+        private readonly SortedDictionary<int, double> slowedUntil = new SortedDictionary<int, double>();
+        private readonly List<int> slowedPlayers = new List<int>();
 
         public static ushort GoalFor(int players) => (ushort)(10 + 10 * Math.Max(1, Math.Min(4, players)));
 
+        public static double IntervalFor(int peakPlayers, ushort pairsSpawned)
+        {
+            int players = Math.Clamp(peakPlayers, 1, 4);
+            ushort goal = GoalFor(players);
+            if (players == 1 && pairsSpawned >= goal)
+                return 10.0;
+            return players switch
+            {
+                1 => 15.0,
+                2 => 10.0,
+                3 => 7.5,
+                _ => 6.0
+            };
+        }
+
         public static Area StallOf(Area plot) => new Area(plot.X + StallOffsetX, plot.Y + StallOffsetY, StallWidth, StallHeight);
+
+        public static (Area Left, Area Right) SlotFootprints(Area plot, int slot)
+        {
+            if (slot < 0 || slot >= SlotCount)
+                throw new ArgumentOutOfRangeException(nameof(slot));
+            return (new Area(plot.X + 8 - 2 * slot, plot.Y + 1, 2, 2),
+                new Area(plot.X + 20 + 2 * slot, plot.Y + 1, 2, 2));
+        }
+
+        public double TimerLeftOf(int twinId)
+        {
+            for (int i = 0; i < twins.Count; i++)
+                if (twins[i].Id == twinId)
+                    return twins[i].TimerLeft;
+            return 0;
+        }
+
+        public LostThingKind DrawNextKindForTest(Chance chance, int pairsAlreadySpawned, int crossableLivePairs,
+            bool alreadyHadCrossable, LostThingKind? previousKind, int sameKindRun) =>
+            DrawNextKind(chance, pairsAlreadySpawned, crossableLivePairs, alreadyHadCrossable, previousKind, sameKindRun);
+
+        private static LostThingKind DrawNextKind(Chance chance, int pairsAlreadySpawned, int crossableLivePairs,
+            bool alreadyHadCrossable, LostThingKind? previousKind, int sameKindRun)
+        {
+            bool allowCrossable = crossableLivePairs < 2;
+            Span<LostThingKind> candidates = stackalloc LostThingKind[5];
+            int count = 0;
+            if (pairsAlreadySpawned == 2 && !alreadyHadCrossable && allowCrossable)
+            {
+                candidates[count++] = LostThingKind.Boot;
+                candidates[count++] = LostThingKind.Umbrella;
+            }
+            else
+            {
+                candidates[count++] = LostThingKind.Glove;
+                candidates[count++] = LostThingKind.Hat;
+                candidates[count++] = LostThingKind.OddKey;
+                if (allowCrossable)
+                {
+                    candidates[count++] = LostThingKind.Boot;
+                    candidates[count++] = LostThingKind.Umbrella;
+                }
+            }
+
+            if (previousKind is LostThingKind prev && sameKindRun >= 2)
+            {
+                for (int i = 0; i < count; i++)
+                    if (candidates[i] == prev)
+                    {
+                        candidates[i] = candidates[count - 1];
+                        count--;
+                        break;
+                    }
+            }
+
+            return candidates[chance.Range(0, count - 1)];
+        }
+
+        internal static bool IsWithinSyncRange(Area? stallPlot, Body? body) =>
+            stallPlot is Area plot && body is Body seen && IsWithinDistance(plot, seen.X, seen.Y, SyncRange);
+
+        private static bool IsWithinDistance(Area plot, float x, float y, float range)
+        {
+            float dx = x < plot.X ? plot.X - x : (x > plot.X + PlotWidth ? x - (plot.X + PlotWidth) : 0f);
+            float dy = y < plot.Y ? plot.Y - y : (y > plot.Y + PlotHeight ? y - (plot.Y + PlotHeight) : 0f);
+            return dx * dx + dy * dy <= range * range;
+        }
 
         /// <summary>Whether tonight's Bright roll / schedule means a Night will try to open at this Dim (seam for 3M).</summary>
         public bool WillRunTonight(WorldClock clock) =>
@@ -160,7 +403,8 @@ namespace Lantern.Rules
                 || (!clock.IsDim && clock.IntoDay >= WorldClock.BrightLasts - WarningSeconds && IsScheduledOn(clock.Day)));
 
         internal NightState Snapshot(Area? stallPlot) =>
-            new NightState(Phase, stallPlot ?? default, Phase == NightPhase.Open ? GoalFor(PeakPlayers) : (ushort)0);
+            new NightState(Phase, stallPlot ?? default, Phase == NightPhase.Open ? GoalFor(PeakPlayers) : (ushort)0,
+                twinViews.ToArray(), slowedPlayers.ToArray());
 
         private bool IsScheduledOn(long day) =>
             NightPending || (!FirstNightDone && FirstNightDay == day) || (TonightRolledDay == day && TonightHasNight);
@@ -169,10 +413,21 @@ namespace Lantern.Rules
         {
             if (Phase != NightPhase.Open)
                 return false;
-            byte next = (byte)Math.Max(1, Math.Min(4, standingPlayers));
+            byte next = (byte)Math.Clamp(standingPlayers, 1, 4);
             if (next <= PeakPlayers)
                 return false;
             PeakPlayers = next;
+            NextPairIn = Math.Min(NextPairIn, IntervalFor(PeakPlayers, PairsSpawned));
+            return true;
+        }
+
+        internal bool ClearPair(int pairId)
+        {
+            int removed = twins.RemoveAll(t => t.PairId == pairId);
+            if (removed == 0)
+                return false;
+            RefreshTwinViews();
+            ClampForLowPopulation();
             return true;
         }
 
@@ -218,24 +473,391 @@ namespace Lantern.Rules
             return isBossFighting ? NightWaitReason.WaitBoss : NightWaitReason.None;
         }
 
-        internal (bool StateChanged, NightNotice? Notice) Step(World world, WorldObjects objects, WorldClock clock,
-            WorldBosses bosses, Area? stallPlot, ulong seed, bool isBossFighting, int standingPlayers)
+        internal (bool StateChanged, bool Moved, NightNotice? Notice) Step(World world, WorldObjects objects, WorldClock clock,
+            WorldBosses bosses, Area? stallPlot, ulong seed, bool isBossFighting,
+            int standingPlayers, IReadOnlyList<(int Player, Body Body)> standing, double hostClock, double passed)
         {
             if (stallPlot == null)
-                return (false, null);
+                return (false, false, null);
             Area plot = stallPlot.Value;
 
             if (Phase == NightPhase.Open)
+                return StepOpen(plot, clock, seed, standingPlayers, standing, hostClock, passed);
+
+            (bool stateChanged, NightNotice? notice) = StepSchedule(world, objects, clock, bosses, plot, seed, isBossFighting, standingPlayers);
+            if (Phase == NightPhase.Open)
+                OnNightOpened(plot, seed, standing, hostClock);
+            return (stateChanged, false, notice);
+        }
+
+        private (bool StateChanged, bool Moved, NightNotice? Notice) StepOpen(Area plot, WorldClock clock, ulong seed,
+            int standingPlayers, IReadOnlyList<(int Player, Body Body)> standing, double hostClock, double passed)
+        {
+            if (!clock.IsDim)
             {
-                if (!clock.IsDim)
-                {
-                    Phase = NightPhase.None;
-                    FirstNightDone = true;
-                    PeakPlayers = 0;
-                    return (true, new NightNotice(NightNoticeKind.Dawn));
-                }
-                return (false, null);
+                ClearOpenState();
+                Phase = NightPhase.None;
+                FirstNightDone = true;
+                PeakPlayers = 0;
+                return (true, false, new NightNotice(NightNoticeKind.Dawn));
             }
+
+            bool discreteChanged = GrowPeakPlayers(standingPlayers);
+            bool moved = passed > 0 && StepWandering(plot, standing, passed);
+            if (StepGloveSlow(standing, hostClock))
+                discreteChanged = true;
+            bool anyNear = IsAnyStandingNear(plot, standing);
+            if (StepTimers(anyNear, hostClock, passed))
+                discreteChanged = true;
+
+            while (heldArrivals > 0 && LivePairsCount < MaxLivePairs)
+            {
+                if (!TrySpawnPair(plot, seed, standing, hostClock, anyNear))
+                    break;
+                heldArrivals--;
+                NextPairIn = IntervalFor(PeakPlayers, PairsSpawned);
+                discreteChanged = true;
+            }
+
+            if (passed > 0)
+            {
+                NextPairIn -= passed;
+                while (NextPairIn <= 1e-9)
+                {
+                    if (LivePairsCount >= MaxLivePairs || !TrySpawnPair(plot, seed, standing, hostClock, anyNear))
+                    {
+                        heldArrivals = Math.Min(heldArrivals + 1, 1);
+                        NextPairIn += IntervalFor(PeakPlayers, PairsSpawned);
+                        break;
+                    }
+                    discreteChanged = true;
+                    NextPairIn += IntervalFor(PeakPlayers, PairsSpawned);
+                }
+            }
+
+            ClampForLowPopulation();
+            RefreshTwinViews();
+            return (discreteChanged, moved, null);
+        }
+
+        private void OnNightOpened(Area plot, ulong seed, IReadOnlyList<(int Player, Body Body)> standing, double hostClock)
+        {
+            ClearOpenState();
+            bool anyNear = IsAnyStandingNear(plot, standing);
+            if (TrySpawnPair(plot, seed, standing, hostClock, anyNear))
+            {
+                NextPairIn = IntervalFor(PeakPlayers, PairsSpawned);
+                ClampForLowPopulation();
+            }
+            else
+            {
+                heldArrivals = 1;
+                NextPairIn = 0;
+            }
+            RefreshTwinViews();
+        }
+
+        private void ClearOpenState()
+        {
+            twins.Clear();
+            twinViews.Clear();
+            slowedUntil.Clear();
+            slowedPlayers.Clear();
+            PairsSpawned = 0;
+            NextPairIn = 0;
+            heldArrivals = 0;
+            NextSlotLetter = 0;
+            nextPairId = 1;
+            nextTwinId = 1;
+            lastKind = null;
+            consecutiveSameKind = 0;
+            hadCrossable = false;
+        }
+
+        private int LivePairsCount
+        {
+            get
+            {
+                int count = 0;
+                int lastId = -1;
+                for (int i = 0; i < twins.Count; i++)
+                {
+                    int id = twins[i].PairId;
+                    if (id != lastId)
+                    {
+                        lastId = id;
+                        count++;
+                    }
+                }
+                return count;
+            }
+        }
+
+        private int CrossableLivePairsCount
+        {
+            get
+            {
+                int count = 0;
+                int lastId = -1;
+                for (int i = 0; i < twins.Count; i++)
+                {
+                    TwinState t = twins[i];
+                    if (t.PairId == lastId)
+                        continue;
+                    lastId = t.PairId;
+                    if (t.Kind == LostThingKind.Boot || t.Kind == LostThingKind.Umbrella)
+                        count++;
+                }
+                return count;
+            }
+        }
+
+        private void ClampForLowPopulation()
+        {
+            if (LivePairsCount < 2)
+                NextPairIn = Math.Min(NextPairIn, MinLowPopulationSeconds);
+        }
+
+        private bool TrySpawnPair(Area plot, ulong seed, IReadOnlyList<(int Player, Body Body)> standing, double hostClock, bool anyNear)
+        {
+            for (int offset = 0; offset < SlotCount; offset++)
+            {
+                int slot = (NextSlotLetter + offset) % SlotCount;
+                (Area left, Area right) = SlotFootprints(plot, slot);
+                bool leftFree = !IsFootprintBlocked(left, standing);
+                bool rightFree = !IsFootprintBlocked(right, standing);
+                if (!leftFree || !rightFree)
+                    continue;
+
+                var chance = new Chance(seed, unchecked((int)(LastNightDay ?? 0) * 1024 + PairsSpawned), TwinsChanceStep);
+                LostThingKind kind = DrawNextKind(chance, PairsSpawned, CrossableLivePairsCount, hadCrossable, lastKind, consecutiveSameKind);
+                byte stitch = NextFreeStitch();
+                int pairId = nextPairId++;
+                float y = kind == LostThingKind.Umbrella ? plot.Y + UmbrellaYOffset : plot.Y + FloorTwinYOffset;
+                bool canCross = kind == LostThingKind.Boot || kind == LostThingKind.Umbrella;
+                double timerLeft = canCross ? CrossSeconds : 0;
+                double crossAt = canCross && anyNear ? hostClock + CrossSeconds : 0;
+
+                if (leftFree)
+                    twins.Add(new TwinState(nextTwinId++, pairId, kind, stitch, left.X + 1f, y, true, crossAt, timerLeft));
+                if (rightFree)
+                    twins.Add(new TwinState(nextTwinId++, pairId, kind, stitch, right.X + 1f, y, false, crossAt, timerLeft));
+
+                PairsSpawned++;
+                NextSlotLetter = (slot + 1) % SlotCount;
+                if (lastKind == kind)
+                    consecutiveSameKind++;
+                else
+                {
+                    lastKind = kind;
+                    consecutiveSameKind = 1;
+                }
+                if (canCross)
+                    hadCrossable = true;
+                return true;
+            }
+            return false;
+        }
+
+        private byte NextFreeStitch()
+        {
+            for (byte stitch = 0; stitch < MaxLivePairs; stitch++)
+            {
+                bool used = false;
+                for (int i = 0; i < twins.Count; i++)
+                    if (twins[i].Stitch == stitch)
+                    {
+                        used = true;
+                        break;
+                    }
+                if (!used)
+                    return stitch;
+            }
+            return 0;
+        }
+
+        private bool IsFootprintBlocked(Area box, IReadOnlyList<(int Player, Body Body)> standing)
+        {
+            float left = box.X, bottom = box.Y, right = box.X + box.Width, above = box.Y + box.Height;
+            for (int i = 0; i < standing.Count; i++)
+                if (standing[i].Body.Overlaps(left, bottom, right, above))
+                    return true;
+            for (int i = 0; i < twins.Count; i++)
+                if (new Body(twins[i].X, twins[i].Y, TwinSize, TwinSize).Overlaps(left, bottom, right, above))
+                    return true;
+            return false;
+        }
+
+        private static bool IsAnyStandingNear(Area plot, IReadOnlyList<(int Player, Body Body)> standing)
+        {
+            for (int i = 0; i < standing.Count; i++)
+                if (IsWithinDistance(plot, standing[i].Body.X, standing[i].Body.Y, MaxRangeNear))
+                    return true;
+            return false;
+        }
+
+        private bool StepWandering(Area plot, IReadOnlyList<(int Player, Body Body)> standing, double passed)
+        {
+            if (twins.Count == 0)
+                return false;
+            float minX = plot.X + TwinSize / 2f;
+            float maxX = plot.X + PlotWidth - TwinSize / 2f;
+            bool anyMoved = false;
+            for (int i = 0; i < twins.Count; i++)
+            {
+                TwinState twin = twins[i];
+                bool facesRight = twin.FacesRight;
+                float speed = twin.Kind switch
+                {
+                    LostThingKind.Glove => 3f,
+                    LostThingKind.Hat => HatSpeedAndDirection(twin, standing, ref facesRight),
+                    LostThingKind.OddKey => 4f,
+                    LostThingKind.Boot => 3f,
+                    LostThingKind.Umbrella => 3f,
+                    _ => 3f
+                };
+                float x = twin.X + (facesRight ? 1f : -1f) * speed * (float)passed;
+                if (x < minX)
+                {
+                    x = minX;
+                    facesRight = true;
+                }
+                else if (x > maxX)
+                {
+                    x = maxX;
+                    facesRight = false;
+                }
+                if (Math.Abs(x - twin.X) > 1e-6f || facesRight != twin.FacesRight)
+                    anyMoved = true;
+                twin.X = x;
+                twin.FacesRight = facesRight;
+            }
+            return anyMoved;
+        }
+
+        private static float HatSpeedAndDirection(TwinState hat, IReadOnlyList<(int Player, Body Body)> standing, ref bool facesRight)
+        {
+            float bestDistSq = HatFleeRange * HatFleeRange;
+            Body? nearest = null;
+            for (int i = 0; i < standing.Count; i++)
+            {
+                Body body = standing[i].Body;
+                float dx = body.X - hat.X;
+                float dy = body.Y - hat.Y;
+                float d2 = dx * dx + dy * dy;
+                if (d2 <= bestDistSq)
+                {
+                    bestDistSq = d2;
+                    nearest = body;
+                }
+            }
+            if (nearest is Body player)
+            {
+                facesRight = hat.X >= player.X;
+                return 6f;
+            }
+            return 2f;
+        }
+
+        private bool StepGloveSlow(IReadOnlyList<(int Player, Body Body)> standing, double hostClock)
+        {
+            for (int s = 0; s < standing.Count; s++)
+            {
+                (int player, Body body) = standing[s];
+                for (int i = 0; i < twins.Count; i++)
+                {
+                    TwinState twin = twins[i];
+                    if (twin.Kind != LostThingKind.Glove)
+                        continue;
+                    var twinBody = new Body(twin.X, twin.Y, TwinSize, TwinSize);
+                    if (twinBody.Overlaps(body.X - body.Width / 2f, body.Y - body.Height / 2f,
+                        body.X + body.Width / 2f, body.Y + body.Height / 2f))
+                    {
+                        slowedUntil[player] = hostClock + GloveSlowSeconds;
+                        break;
+                    }
+                }
+            }
+
+            if (slowedUntil.Count > 0)
+            {
+                var expired = new List<int>();
+                foreach (KeyValuePair<int, double> entry in slowedUntil)
+                {
+                    if (entry.Value <= hostClock + 1e-9 || !ContainsStandingPlayer(standing, entry.Key))
+                        expired.Add(entry.Key);
+                }
+                for (int i = 0; i < expired.Count; i++)
+                    slowedUntil.Remove(expired[i]);
+            }
+
+            bool changed = slowedUntil.Count != slowedPlayers.Count;
+            if (!changed)
+            {
+                int idx = 0;
+                foreach (int player in slowedUntil.Keys)
+                    if (slowedPlayers[idx++] != player)
+                    {
+                        changed = true;
+                        break;
+                    }
+            }
+            if (changed)
+            {
+                slowedPlayers.Clear();
+                foreach (int player in slowedUntil.Keys)
+                    slowedPlayers.Add(player);
+            }
+            return changed;
+        }
+
+        private static bool ContainsStandingPlayer(IReadOnlyList<(int Player, Body Body)> standing, int player)
+        {
+            for (int i = 0; i < standing.Count; i++)
+                if (standing[i].Player == player)
+                    return true;
+            return false;
+        }
+
+        private bool StepTimers(bool anyNear, double hostClock, double passed)
+        {
+            bool changed = false;
+            for (int i = 0; i < twins.Count; i++)
+            {
+                TwinState twin = twins[i];
+                if (twin.Kind != LostThingKind.Boot && twin.Kind != LostThingKind.Umbrella)
+                    continue;
+                if (!anyNear)
+                {
+                    if (twin.CrossAt != 0)
+                    {
+                        twin.CrossAt = 0;
+                        changed = true;
+                    }
+                    continue;
+                }
+                if (twin.CrossAt == 0)
+                {
+                    twin.TimerLeft = Math.Min(twin.TimerLeft, CrossSeconds);
+                    changed = true;
+                }
+                if (passed > 0)
+                    twin.TimerLeft = Math.Max(0, twin.TimerLeft - passed);
+                twin.CrossAt = hostClock + twin.TimerLeft;
+            }
+            return changed;
+        }
+
+        private void RefreshTwinViews()
+        {
+            twinViews.Clear();
+            for (int i = 0; i < twins.Count; i++)
+                twinViews.Add(twins[i].Snapshot());
+        }
+
+        private (bool StateChanged, NightNotice? Notice) StepSchedule(World world, WorldObjects objects, WorldClock clock,
+            WorldBosses bosses, Area plot, ulong seed, bool isBossFighting, int standingPlayers)
+        {
 
             if (!bosses.WasBeaten(Hush.Number))
                 return (false, null);
@@ -343,10 +965,38 @@ namespace Lantern.Rules
             writer.Write(PeakPlayers);
             writer.Write(warningLookedDay);
             writer.Write(dimLookedDay);
+            writer.Write(PairsSpawned);
+            writer.Write(NextPairIn);
+            writer.Write((byte)NextSlotLetter);
+            writer.Write((byte)heldArrivals);
+            writer.Write(nextPairId);
+            writer.Write(nextTwinId);
+            writer.Write(hadCrossable);
+            writer.Write((byte)(lastKind ?? 0));
+            writer.Write((byte)consecutiveSameKind);
+            writer.Write((byte)twins.Count);
+            for (int i = 0; i < twins.Count; i++)
+            {
+                TwinState t = twins[i];
+                writer.Write(t.Id);
+                writer.Write(t.PairId);
+                writer.Write((byte)t.Kind);
+                writer.Write(t.Stitch);
+                writer.Write(t.X);
+                writer.Write(t.Y);
+                PackedRecord.WriteYesOrNo(writer, t.FacesRight);
+                writer.Write(t.TimerLeft);
+            }
         });
 
         public void Unpack(byte[] packed)
         {
+            var loadedTwins = new List<TwinState>();
+            ushort spawned = 0;
+            double pairIn = 0;
+            int slotLetter = 0, held = 0, nPairId = 1, nTwinId = 1, sameRun = 0;
+            bool hadCross = false;
+            LostThingKind? prevKind = null;
             (bool firstDone, long? firstDay, long? lastDay, long rolledDay, bool tonight, bool pending,
                 NightPhase phase, byte peak, long warnDay, long dimDay) = PackedRecord.Read(packed, Mark, reader =>
             {
@@ -364,6 +1014,52 @@ namespace Lantern.Rules
                     throw new InvalidDataException("A Night day is below -1.");
                 if (p == NightPhase.Open ? (pk < 1 || pk > 4) : pk != 0)
                     throw new InvalidDataException("A Night has an impossible player count.");
+
+                ushort sp = reader.ReadUInt16();
+                double nIn = Messages.ReadTime(reader);
+                byte sl = Messages.ReadUpTo(reader, SlotCount - 1);
+                byte h = Messages.ReadUpTo(reader, 1);
+                int pid = reader.ReadInt32();
+                int tid = reader.ReadInt32();
+                bool hc = PackedRecord.ReadYesOrNo(reader);
+                byte lkByte = Messages.ReadUpTo(reader, (int)LostThingKind.Umbrella);
+                byte sr = Messages.ReadUpTo(reader, 2);
+                byte tCount = Messages.ReadUpTo(reader, MaxLivePairs * 2);
+                if (nIn < 0 || pid < 1 || tid < 1)
+                    throw new InvalidDataException("A Night has impossible counters.");
+                if (p != NightPhase.Open && (tCount > 0 || sp > 0 || h > 0))
+                    throw new InvalidDataException("A closed Night holds twins.");
+
+                loadedTwins.Clear();
+                for (int i = 0; i < tCount; i++)
+                {
+                    int id = reader.ReadInt32();
+                    int pairId = reader.ReadInt32();
+                    if (id <= 0 || pairId <= 0 || id >= tid || pairId >= pid)
+                        throw new InvalidDataException("A saved twin has an impossible id.");
+                    var kind = (LostThingKind)Messages.ReadUpTo(reader, (int)LostThingKind.Umbrella);
+                    if (kind < LostThingKind.Glove)
+                        throw new InvalidDataException("A saved twin has an unknown kind.");
+                    byte stitch = Messages.ReadUpTo(reader, MaxLivePairs - 1);
+                    float x = Messages.ReadNumber(reader);
+                    float y = Messages.ReadNumber(reader);
+                    bool facesRight = PackedRecord.ReadYesOrNo(reader);
+                    double timerLeft = Messages.ReadTime(reader);
+                    bool canCross = kind == LostThingKind.Boot || kind == LostThingKind.Umbrella;
+                    if (timerLeft < 0 || timerLeft > CrossSeconds || (!canCross && timerLeft != 0))
+                        throw new InvalidDataException("A saved twin has an impossible timer.");
+                    loadedTwins.Add(new TwinState(id, pairId, kind, stitch, x, y, facesRight, 0, timerLeft));
+                }
+
+                spawned = sp;
+                pairIn = nIn;
+                slotLetter = sl;
+                held = h;
+                nPairId = pid;
+                nTwinId = tid;
+                hadCross = hc;
+                prevKind = lkByte == 0 ? (LostThingKind?)null : (LostThingKind)lkByte;
+                sameRun = sr;
                 return (fDone, fDay == -1 ? (long?)null : fDay, lDay == -1 ? (long?)null : lDay, rDay, tHas, pend, p, pk, wDay, dDay);
             });
             FirstNightDone = firstDone;
@@ -376,6 +1072,20 @@ namespace Lantern.Rules
             PeakPlayers = peak;
             warningLookedDay = warnDay;
             dimLookedDay = dimDay;
+            PairsSpawned = spawned;
+            NextPairIn = pairIn;
+            NextSlotLetter = slotLetter;
+            heldArrivals = held;
+            nextPairId = nPairId;
+            nextTwinId = nTwinId;
+            hadCrossable = hadCross;
+            lastKind = prevKind;
+            consecutiveSameKind = sameRun;
+            slowedUntil.Clear();
+            slowedPlayers.Clear();
+            twins.Clear();
+            twins.AddRange(loadedTwins);
+            RefreshTwinViews();
         }
     }
 }
