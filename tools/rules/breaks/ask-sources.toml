@@ -3,7 +3,7 @@
 [[break]]
 name = "BossPrize.All leaves out Great-Uncle Gulp"
 file = "game/Assets/Lantern/Rules/BossPrize.cs"
-old = 'new[] { Hush.Prize, Uncle.Prize }'
+old = 'new[] { Hush.Prize, Uncle.Prize, NobodyHome.Prize }'
 new = 'new[] { Hush.Prize }'
 
 [[break]]

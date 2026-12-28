@@ -352,11 +352,12 @@ namespace Lantern.Rules
         public bool Has(ItemKind kind) => Bag.CountOf(kind) > 0 || Owed.Things.Any(stack => stack.Kind == kind);
 
         /// <summary>This is theirs from now on: into the bag, and what has no room there is owed to them.</summary>
-        internal void Receives(Stack stack)
+        internal bool Receives(Stack stack)
         {
             Stack rest = Bag.Add(stack);
             if (!rest.IsNothing)
                 Owed.Add(rest);
+            return !rest.IsNothing;
         }
 
         /// <summary>

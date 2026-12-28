@@ -124,14 +124,21 @@ namespace Lantern.Rules
             {
                 case MessageKind.Boss:
                 {
-                    BossState state = Messages.ReadAll(reader, Messages.ReadBoss);
+                    (BossState state, bool owed) = Messages.ReadAll(reader, r =>
+                    {
+                        BossState boss = Messages.ReadBoss(r);
+                        return (boss, NobodyHouse.Outline(boss).HasValue && PackedRecord.ReadYesOrNo(r));
+                    });
                     // The wake is told before any sent-home marks, even if the baker stays on the same Spot.
                     if (state.Phase == BossPhase.Fighting
                         && (!bosses.TryGetValue(state.Boss, out BossState previous) || previous.Phase != BossPhase.Fighting))
                         sentHome.Clear();
                     bool yours = state.Boss == NobodyHome.Number && state.Phase == BossPhase.Beaten && state.PartHealth == 0
                         && bosses.TryGetValue(state.Boss, out BossState was) && NobodyHouse.Outline(was).HasValue;
+                    bool reward = owed && bosses.TryGetValue(state.Boss, out BossState last) && last.Phase == BossPhase.Fighting;
                     bosses[state.Boss] = state;
+                    if (reward)
+                        HomePrizeOwed?.Invoke();
                     if (yours)
                         HomeIsYours?.Invoke();
                     if (state.Phase != BossPhase.Fighting)

@@ -199,9 +199,10 @@ namespace Lantern.Rules
                 SetBoss(now.With(now.Health - took, 0));
             else if (homeFight.Beat() && lasting.IsBeaten(NobodyHome.Number))
             {
-                // Slice 8 gives the participants their prize here, before the pending win can be saved.
+                var newlyOwed = new HashSet<int>();
+                GivePrize(NobodyHome.Prize, guests.Keys.Where(homeFight.IsIn), Rolls, newlyOwed);
                 BossKeeps(NobodyHome.Number, home.Whole);
-                SetBoss(now.With(0, 1).In(BossPhase.Beaten, clock));
+                SetBoss(now.With(0, 1).In(BossPhase.Beaten, clock), newlyOwed);
                 HouseChanged?.Invoke();
             }
             return took;
