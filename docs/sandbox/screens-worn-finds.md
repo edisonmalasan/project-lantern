@@ -20,15 +20,15 @@ Drawn by the UI/UX Designer, written down by the Writer Designer, for slices 2 a
 
 [![At the upper left only the description. At the upper right Nobody's Tracks, Pantomime Camel and Loose End. At the lower left only Silt Diver. At the lower right: You have met everybody here. They remember you.](look/worn-finds/cards-1280.png)](look/worn-finds/cards-1280.png)
 
-`WorldGuest.StillToMeet` gives an empty list for several reasons. **The card must tell them apart.** Ask in this order:
+`WorldGuest.StillToMeet` gives an empty list for several reasons. **The card must tell them apart,** and the rules say which it is: ask `WorldGuest.ShoppingSays` with the same `LandShown`.
 
-| What is true | Below the description |
-|---|---|
-| The List is not worn, or you have fallen | Nothing |
-| The land is not known yet (`LandShown.Now` is null) | Nothing. The names come when enough ground has arrived |
-| The land has no Mobs of its own in the rules yet (all five parts of `MobLists.Real.Of(land)` are empty). Today that is **the Caverns** and the open sky | Nothing, never "met everybody" |
-| One to three are left | `shopping.here` and the names |
-| Nobody is left | `shopping.none` |
+| `ShoppingSays` | What is true | Below the description |
+|---|---|---|
+| `Nothing` | The List is not worn, or you have fallen | Nothing |
+| `NotKnownYet` | The land is not known yet | Nothing. The names come when enough ground has arrived |
+| `NoListHere` | The land has no Mobs of its own in the rules yet. Today that is **the Caverns** and the open sky | Nothing, never "met everybody" |
+| `Names` | One to three are left | `shopping.here` and the names from `StillToMeet` |
+| `MetEverybody` | Nobody is left | `shopping.none` |
 
 ### A friend, and danger
 
