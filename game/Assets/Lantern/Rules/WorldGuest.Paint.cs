@@ -70,8 +70,7 @@ namespace Lantern.Rules
         private void HearPainted(BinaryReader reader)
         {
             PaintStroke stroke = Messages.ReadAll(reader, r => PaintStroke.Read(r, World));
-            if (!stroke.Spots.Any(IsUnknown))
-                guess?.Painted(stroke);
+            guess?.Painted(stroke, Ground);
         }
     }
 }

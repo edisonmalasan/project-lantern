@@ -552,5 +552,128 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(truth[low], reed.Guest.World[low]);
             Assert.AreEqual(29, reed.Guest.PaintLeft(4));
         }
+
+        [Test]
+        public void PaintStrokeTheBagPrecedesTheAnswerAndEachColourHasItsOwnRest()
+        {
+            SavedCharacter who = Painter();
+            who.Bag.Put(14, new Stack(new Thing(ItemKind.PaintPot, colour: 4), 9), favourite: true);
+            who.PaintPots[6] = 12;
+            Pc reed = Joined(1, character: who);
+            int start = reed.ToGuest.Sent.Count;
+            Stroke(reed, Tile);
+            Assert.AreEqual(29, reed.Guest.PaintLeft(4));
+            Assert.AreEqual(12, reed.Guest.PaintLeft(6));
+            reed.ToHost.Cut();
+            host.Hear(1, reed.ToHost.Sent.Last());
+            CollectionAssert.AreEqual(new byte[] { 69, PaintReply },
+                reed.ToGuest.Sent.Skip(start).Select(m => m[0]).Where(k => k == 69 || k == PaintReply));
+            Play(0.5);
+            Assert.AreEqual(29, reed.Guest.PaintLeft(4));
+            Assert.AreEqual(12, reed.Guest.PaintLeft(6));
+            Assert.AreEqual(9, reed.Character.Bag[14].Count);
+            Assert.AreEqual(Refusal.None, reed.Guest.Paint(new[] { Tile }, PaintSide.Block, 0, reed.Body));
+            Play(0.5);
+            Assert.AreEqual(0, truth[Tile].Paint);
+            Assert.AreEqual(29, reed.Guest.PaintLeft(4));
+        }
+
+        [Test]
+        public void PaintStrokeTheOtherSideAndAnUnansweredWallSurviveTheReply()
+        {
+            Pc reed = Joined(1, character: Painter()), other = Joined(2);
+            Assert.AreEqual(Refusal.None, reed.Guest.PlaceWall(WallAt, WallKind.BuiltBrick, reed.Body));
+            Assert.AreEqual(Refusal.None, reed.Guest.Paint(new[] { WallAt }, PaintSide.Wall, 4, reed.Body));
+            reed.ToHost.Cut();
+            host.Hear(1, reed.ToHost.Sent.Last(m => m[0] == 52));
+            Play(0.5);
+            Assert.AreEqual(4, reed.Guest.World[WallAt].WallPaint);
+            host.Hear(1, reed.ToHost.Sent.Last(m => m[0] == AsksPaint));
+            Play(0.5);
+            Assert.AreEqual(4, truth[WallAt].WallPaint);
+            Assert.AreEqual(truth[WallAt], other.Guest.World[WallAt]);
+            Assert.AreEqual(truth[WallAt], reed.Guest.World[WallAt]);
+            Assert.AreEqual(8, reed.ToGuest.Sent.Single(m => m[0] == PaintReply).Length);
+        }
+
+        [Test]
+        public void PaintStrokeNoToolIsCheckedBeforeThePlace()
+        {
+            Pc reed = Joined(1, character: Painter());
+            Stroke(reed, Tile);
+            byte[] request = reed.ToHost.Sent.Last();
+            reed.ToHost.Cut();
+            HostsBag(reed).Put(10, default);
+            BitConverter.GetBytes(180f).CopyTo(request, 7);
+            host.Hear(1, request);
+            Assert.AreEqual(Refusal.NotInTheBag, (Refusal)reed.ToGuest.Sent.Single(m => m[0] == PaintReply)[5]);
+        }
+
+        [Test]
+        public void PaintStrokeARollerStopsAtTheEndOfTheFirstRow()
+        {
+            SavedCharacter who = Painter();
+            who.PaintPots[4] = 3;
+            who.Bag.Put(12, default);
+            Pc reed = Joined(1, character: who), friend = Joined(2);
+            var nine = Painting.At(ItemKind.PaintRoller, new Spot(161, Ground - 2)).ToArray();
+            Stroke(reed, nine);
+            Assert.AreEqual(25, reed.ToHost.Sent.Last().Length);
+            Play(0.5);
+            byte[] answer = reed.ToGuest.Sent.Single(m => m[0] == PaintReply);
+            Assert.AreEqual((7, 0, 57), ((int)answer[7], (int)answer[8], answer.Length));
+            for (int i = 0; i < nine.Length; i++)
+            {
+                Assert.AreEqual(i < 3 ? 4 : 0, truth[nine[i]].Paint);
+                Assert.AreEqual(truth[nine[i]], reed.Guest.World[nine[i]]);
+                Assert.AreEqual(truth[nine[i]], friend.Guest.World[nine[i]]);
+            }
+        }
+
+        [Test]
+        public void PaintStrokeLosingTheLinePaysOnlyForTheOneThatArrived()
+        {
+            Pc reed = Joined(1, character: Painter());
+            Spot other = new Spot(161, Ground - 1);
+            Stroke(reed, Tile);
+            Stroke(reed, other);
+            host.Hear(1, reed.ToHost.Sent.First(m => m[0] == AsksPaint));
+            Leave(reed);
+            Pc back = Joined(1, character: new SavedCharacter(reed.Character.Id, "Reed", new Bag()));
+            Assert.AreEqual(4, back.Guest.World[Tile].Paint);
+            Assert.AreEqual(0, back.Guest.World[other].Paint);
+            Assert.AreEqual(29, back.Guest.PaintLeft(4));
+        }
+
+        [Test]
+        public void PaintStrokeARequestPastThePressLimitInTheNextSecond()
+        {
+            Pc reed = Joined(1, character: Painter());
+            Stroke(reed, Tile);
+            byte[] request = reed.ToHost.Sent.Last();
+            reed.ToHost.Cut();
+            for (int i = 0; i < 22; i++)
+                Arrives(reed, request);
+            host.Tick(now + 1);
+            for (int i = 0; i < 16; i++)
+                Arrives(reed, request);
+            byte[][] replies = reed.ToGuest.Sent.Where(m => m[0] == PaintReply).ToArray();
+            Assert.AreEqual(38, replies.Length);
+            Assert.IsTrue(replies.Take(37).All(m => m[5] == (byte)Refusal.None));
+            Assert.AreEqual(Refusal.TooFast, (Refusal)replies[37][5]);
+        }
+
+        [Test]
+        public void PaintStrokeWhileOneChunkNeedsSendingAgainStillUpdatesTheOther()
+        {
+            Pc reed = Joined(1), wick = JoinedHere(2, 160.5f, Painter());
+            Spot left = new Spot(159, Tile.Y);
+            // The Host sent both. This PC could only use the first.
+            reed.Guest.Ground.Forget(Chunk.Of(Tile));
+            Stroke(wick, left, Tile);
+            Play(0.5);
+            Assert.AreEqual(4, reed.Guest.World[left].Paint);
+            Assert.AreEqual(0, reed.Guest.World[Tile].Paint);
+        }
     }
 }

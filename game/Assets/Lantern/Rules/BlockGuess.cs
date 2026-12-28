@@ -28,6 +28,7 @@ namespace Lantern.Rules
         private readonly List<Pending> waiting = new List<Pending>();
         // Only Spots with an unanswered request need a second copy.
         private readonly Dictionary<Spot, Block> known = new Dictionary<Spot, Block>();
+        private int latestBlockAnswer;
         private readonly Func<int> nextNumber;
         private int lastNumber;
 
@@ -133,10 +134,14 @@ namespace Lantern.Rules
             Replay();
         }
 
-        internal void Painted(PaintStroke stroke)
+        internal void Painted(PaintStroke stroke, ArrivedChunks ground)
         {
             bool redraw = false;
             foreach (Spot at in stroke.Spots)
+            {
+                // One of the Chunks sent may have arrived damaged and be on its way again.
+                if (ground.IsUnknown(at))
+                    continue;
                 if (known.TryGetValue(at, out Block before))
                 {
                     known[at] = stroke.Over(before);
@@ -144,6 +149,7 @@ namespace Lantern.Rules
                 }
                 else
                     world[at] = stroke.Over(world[at]);
+            }
             if (redraw)
                 Replay();
         }
@@ -160,6 +166,7 @@ namespace Lantern.Rules
         /// <summary>The Host's answer to a request of this PC.</summary>
         public void Hear(BlockAnswer answer)
         {
+            latestBlockAnswer = Math.Max(latestBlockAnswer, answer.Number);
             waiting.RemoveAll(request => request.Number == answer.Number);
             Hear(answer.Spot, answer.Truth);
         }
@@ -215,10 +222,13 @@ namespace Lantern.Rules
                 Spot spot = request.Spot;
                 stillWaiting.Add(spot);
                 Block block = shown[spot];
+                // A later dig may already have removed the support. It says nothing about
+                // what held this earlier placement when the player asked for it.
+                bool overtaken = request.Number < latestBlockAnswer;
                 if (request.IsWall)
                 {
                     if (block.Wall == request.Seen.Wall && (request.Wall == WallKind.None
-                        || block.Kind == BlockKind.None && WallPlacing.HasHold(Read, spot)))
+                        || block.Kind == BlockKind.None && (overtaken || WallPlacing.HasHold(Read, spot))))
                         shown[spot] = block.Walled(request.Wall);
                 }
                 else if (request.IsDig)
@@ -226,7 +236,7 @@ namespace Lantern.Rules
                     if (block.Kind == request.Seen.Kind && block.Shape == request.Seen.Shape && block.IsPlaced == request.Seen.IsPlaced)
                         shown[spot] = block.Dug();
                 }
-                else if (block.Kind == BlockKind.None && Placing.HasHold(Read, spot))
+                else if (block.Kind == BlockKind.None && (overtaken || Placing.HasHold(Read, spot)))
                     shown[spot] = block.Placed(request.Kind, request.Shape);
             }
             foreach (var pair in shown)
