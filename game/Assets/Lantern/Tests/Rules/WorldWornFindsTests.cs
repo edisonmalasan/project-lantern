@@ -618,7 +618,8 @@ namespace Lantern.Tests.Rules
             host.See(2, reed.Body);
             Play(4.0);
             Assert.AreEqual(LifeState.Stands, Life(1).State);
-            Play(1.5);
+            // Over 20 seconds since the fatal hit, less than 20 since getting up.
+            Play(16.5);
             int healthAfterGetUp = Life(1).Health;
             Assert.IsTrue(host.Hurt(1, 11, HurtFrom.NoArmourHelps));
             Assert.AreEqual(healthAfterGetUp - 11, Life(1).Health, "getting up restarts Coat");

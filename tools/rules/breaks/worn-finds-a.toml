@@ -7,6 +7,12 @@ old = "private static Thing Visible(Bag bag, WearPlace where) => bag.IsHidden(wh
 new = "private static Thing Visible(Bag bag, WearPlace where) => bag.Gear.Any(one => bag.IsHidden(one.Key) && one.Value.Kind == bag.Worn(where)?.Kind) ? null : bag.Worn(where);"
 
 [[break]]
+name = "1 · the picture leaves out the grin"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = "shown.Any(piece => piece.Kind == ItemKind.TurnipGrin)"
+new = "false"
+
+[[break]]
 name = "2 · count repeated Night entries"
 file = "game/Assets/Lantern/Rules/ShoppingList.cs"
 old = "seen.Add(kind) && !met.Has(kind)"
@@ -53,10 +59,28 @@ old = '''            foreach ((MobKind kind, MobTime[] _) in list.Rare)
 new = ""
 
 [[break]]
+name = "2 · a List in the bag still gives names"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = " && character.Bag.IsWearing(ItemKind.ShoppingList)"
+new = ""
+
+[[break]]
+name = "2 · a Ghost reads the List"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = " && life.State == LifeState.Stands"
+new = ""
+
+[[break]]
 name = "3 · multiplies bonuses instead of adding"
 file = "game/Assets/Lantern/Rules/Digging.cs"
-old = "Math.Max(extraFaster, 0) + (bag != null && bag.IsWearing(ItemKind.DirtyFingernails) && CountsForFingernails(kind) ? FingernailsFaster : 0);"
-new = "bag != null && bag.IsWearing(ItemKind.DirtyFingernails) && CountsForFingernails(kind) ? ((100 + Math.Max(extraFaster, 0)) * (100 + FingernailsFaster) / 100) - 100 : Math.Max(extraFaster, 0);"
+old = "return Math.Min(100 - bonus, Math.Max(0, extraFaster)) + bonus;"
+new = "return (100 + extraFaster) * (100 + bonus) / 100 - 100;"
+
+[[break]]
+name = "3 · lets the bonus exceed 100 percent"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = "Math.Min(100 - bonus, Math.Max(0, extraFaster))"
+new = "Math.Max(0, extraFaster)"
 
 [[break]]
 name = "3 · treats all Firm Blocks alike"
@@ -114,6 +138,18 @@ old = "Digging.Faster(asked.Bag, world[spot].Kind, MostFaster)"
 new = "MostFaster + (Digging.CountsForFingernails(world[spot].Kind) ? Digging.FingernailsFaster : 0)"
 
 [[break]]
+name = "3 · home keeps an unfinished swing"
+file = "game/Assets/Lantern/Rules/WorldGuest.Falling.cs"
+old = "LastMove = number;"
+new = "if (why != (byte)MovedWhy.Home) LastMove = number;"
+
+[[break]]
+name = "3 · a Ghost keeps swinging"
+file = "game/Assets/Lantern/Rules/WorldHand.cs"
+old = " || guest.Lives.TryGetValue(guest.Player, out LifeNow life) && life.State != LifeState.Stands"
+new = ""
+
+[[break]]
 name = "4 · WorldHost.Dig skips Bucket and Spade wear check"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = "asked.Seen, OthersThan(asked.Guest), asked.Bag.IsWearing(ItemKind.BucketAndSpade));"
@@ -128,24 +164,20 @@ new = "(asked.Bag.IsWearing(ItemKind.BucketAndSpade) || asked.Bag.CountOf(ItemKi
 [[break]]
 name = "4 · doubles placed loose ground too"
 file = "game/Assets/Lantern/Rules/BlockHost.cs"
-old = "Stack doubled = doubleLooseDug && !dug.IsPlaced && !IsLent(spot) && Digging.GroundOf(dug.Kind) == Ground.Loose"
-new = "Stack doubled = doubleLooseDug && !IsLent(spot) && Digging.GroundOf(dug.Kind) == Ground.Loose"
+old = "doubleLooseDug && !dug.IsPlaced && Digging.GroundOf(dug.Kind) == Ground.Loose"
+new = "doubleLooseDug && Digging.GroundOf(dug.Kind) == Ground.Loose"
 
 [[break]]
 name = "4 · doubles Firm ground too"
 file = "game/Assets/Lantern/Rules/BlockHost.cs"
-old = "Stack doubled = doubleLooseDug && !dug.IsPlaced && !IsLent(spot) && Digging.GroundOf(dug.Kind) == Ground.Loose"
-new = "Stack doubled = doubleLooseDug && !dug.IsPlaced && !IsLent(spot)"
+old = "doubleLooseDug && !dug.IsPlaced && Digging.GroundOf(dug.Kind) == Ground.Loose"
+new = "doubleLooseDug && !dug.IsPlaced"
 
 [[break]]
-name = "4 · omits the lent check on drops"
+name = "4 · a Bucket gets the natural sand on lent ground"
 file = "game/Assets/Lantern/Rules/BlockHost.cs"
-old = '''            if (dug.IsPlaced || !IsLent(spot))
-            {
-                Stack doubled'''
-new = '''            if (true)
-            {
-                Stack doubled'''
+old = "if (dug.IsPlaced || !IsLent(spot))"
+new = "if (dug.IsPlaced || !IsLent(spot) || doubleLooseDug)"
 
 [[break]]
 name = "5 · One More Coat halves before Armour"
@@ -213,3 +245,15 @@ name = "5 · One More Coat keeps clock running after taking off the last copy"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
 old = "if (!guest.Stands || !guest.Who.Bag.IsWearing(ItemKind.OneMoreCoat))"
 new = "if (!guest.Stands)"
+
+[[break]]
+name = "5 · a removal between ticks is missed"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = "            KeepCoat(asked.Guest);\n        }\n\n        private static void HideWear"
+new = "        }\n\n        private static void HideWear"
+
+[[break]]
+name = "5 · repeated Wear rewinds the Coat clock"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "if (stay != guest.Stay || number <= guest.LastRequest)"
+new = "if (number <= guest.LastRequest && kind == MessageKind.Wear && guest.CoatSince.HasValue) guest.CoatSince = clock;\n            if (stay != guest.Stay || number <= guest.LastRequest)"

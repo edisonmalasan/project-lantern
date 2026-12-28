@@ -153,6 +153,7 @@ namespace Lantern.Rules
                 seen.Clear();
                 See(body, now);
                 SafeGround = body;
+                Swing = null;
                 SentTo = number;
                 // They crossed nothing and came into nothing on the way.
                 TrapFrom = null;

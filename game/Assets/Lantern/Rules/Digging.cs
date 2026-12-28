@@ -39,8 +39,11 @@ namespace Lantern.Rules
                 or BlockKind.MeadowSoil or BlockKind.FrozenSoil;
 
         /// <summary>Total percentage faster for this bag and Block, adding Dirty Fingernails once when eligible.</summary>
-        public static int Faster(Bag bag, BlockKind kind, int extraFaster = 0) =>
-            Math.Max(extraFaster, 0) + (bag != null && bag.IsWearing(ItemKind.DirtyFingernails) && CountsForFingernails(kind) ? FingernailsFaster : 0);
+        public static int Faster(Bag bag, BlockKind kind, int extraFaster = 0)
+        {
+            int bonus = CountsForFingernails(kind) && bag != null && bag.IsWearing(ItemKind.DirtyFingernails) ? FingernailsFaster : 0;
+            return Math.Min(100 - bonus, Math.Max(0, extraFaster)) + bonus;
+        }
 
         /// <summary>
         /// How long a pick of this power works on one Block, or null if it never gets through. One swing cuts a whole

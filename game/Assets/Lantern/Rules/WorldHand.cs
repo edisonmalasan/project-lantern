@@ -47,6 +47,7 @@ namespace Lantern.Rules
         // For how long the button has been held on this Spot, and its expected duration.
         private Spot? working;
         private double worked, workingTakes;
+        private int lastMove;
 
         public WorldHand(WorldGuest guest, SavedCharacter character)
         {
@@ -100,6 +101,12 @@ namespace Lantern.Rules
         public Refusal Step(double seconds, HandInput input, Body player, IEnumerable<Body> others, double now)
         {
             HandPicture before = Picture;
+            if (lastMove != guest.LastMove)
+            {
+                lastMove = guest.LastMove;
+                Rest();
+                before = default;
+            }
             Refusal answer = Act(seconds, input, player, others);
             // now is network time at the end of this step. A push travels with the actual request.
             if (Duration > 0)
@@ -129,7 +136,7 @@ namespace Lantern.Rules
             tool = Tool.Pick;
             Action = Deed.None;
             Progress = Duration = 0;
-            if (!guest.IsIn)
+            if (!guest.IsIn || guest.Lives.TryGetValue(guest.Player, out LifeNow life) && life.State != LifeState.Stands)
             {
                 Rest();
                 return Refusal.None;

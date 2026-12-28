@@ -88,9 +88,10 @@ namespace Lantern.Rules
             var drops = new List<Drop>();
             if (dug.IsPlaced || !IsLent(spot))
             {
-                Stack doubled = doubleLooseDug && !dug.IsPlaced && !IsLent(spot) && Digging.GroundOf(dug.Kind) == Ground.Loose
-                    && !Item.Dug(dug).IsNothing ? Item.Dug(dug).With(Item.Dug(dug).Count * 2) : default;
-                drops.Add(new Drop(doubled.IsNothing ? loose.Add(Item.Dug(dug), spot) : loose.Add(doubled, spot), spot));
+                Stack stack = Item.Dug(dug);
+                if (doubleLooseDug && !dug.IsPlaced && Digging.GroundOf(dug.Kind) == Ground.Loose)
+                    stack = stack.With(stack.Count * 2);
+                drops.Add(new Drop(loose.Add(stack, spot), spot));
             }
             drops.AddRange(objects.LetGo(spot, loose));
             return drops;
