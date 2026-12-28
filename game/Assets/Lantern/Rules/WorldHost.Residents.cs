@@ -210,7 +210,7 @@ namespace Lantern.Rules
                     walk.Check = false;
                     return;
                 }
-                if (ResidentBusy?.Invoke(it.Kind) == true)
+                if (IsBusy(it.Kind) || ResidentBusy?.Invoke(it.Kind) == true)
                 {
                     walk.Check = true;
                     if (it.Next.HasValue)
@@ -402,7 +402,10 @@ namespace Lantern.Rules
                     if (other.Key != now.Kind)
                         other.Value.Check = true;
             if (sentHome || now.Act == ResidentAct.Fallen)
+            {
+                CloseShops(now.Kind, sentHome ? ShopClosed.SentHome : ShopClosed.ResidentHit);
                 ResidentUnavailable?.Invoke(now.Kind);
+            }
             TellEverybody(AboutResident(now, sentHome: sentHome, unseen: unseen));
             if (now.Kind == ResidentKind.Crumb && IsAwake(now) != IsAwake(was) && residents.All.ContainsKey(ResidentKind.Peg))
                 TellQuests();

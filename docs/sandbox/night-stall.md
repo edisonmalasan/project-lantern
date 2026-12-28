@@ -2,7 +2,7 @@
 
 Stand at the counter and look both ways. The first pair is six Blocks to either side. Even the farthest two start on the same stretch of grass. They come to the players, and a player who turns back towards the stall meets the other twin. Left alone they walk past each other, each looking the wrong way. That is the joke, and the players' work.
 
-Use [the Event](events-and-places.md#the-night-of-lost-things--in-the-smallest-version), [the numbers](mob-numbers.md#step-2-the-night-of-lost-things) and [the words](words-step-2.md#the-night-of-lost-things-on-the-plain-bar). [Step 2](step-2.md) ends at dawn. Lost Property waits until 4a. **LD** marks the Level Designer's choices for tests. No playtest yet. The Game Director's [six changes](review-places-step-2.md#the-night-of-lost-things) are in.
+Use [the Event](events-and-places.md#the-night-of-lost-things--in-the-smallest-version), [the numbers](mob-numbers.md#step-2-the-night-of-lost-things) and [the words](words-step-2.md#the-night-of-lost-things-on-the-plain-bar). [Step 2](step-2.md) ends at dawn. Lost Property waits until 4a. **LD** marks the Level Designer's choices for tests. No playtest yet. The Game Director's [six changes](review-places-step-2.md#the-night-of-lost-things) are in. **When pairs arrive and when the 30 s run was changed on 2026-12-28:** [ticket 2R](ticket-night-of-lost-things.md#2-twin-spawning-five-slots-wandering-and-cap) wins over the table and the checks below.
 
 ## The ground already there
 

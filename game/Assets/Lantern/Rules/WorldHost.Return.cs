@@ -9,16 +9,25 @@ namespace Lantern.Rules
 
     public sealed partial class WorldHost
     {
-        /// <summary>While any customer is there, wait before taking a voluntary step.</summary>
+        /// <summary>Other reasons to wait before a voluntary step, in addition to the live shop.</summary>
         public Func<ResidentKind, bool> ResidentBusy { get; set; }
 
-        /// <summary>End conversations and close the shop on a fall or when sent home.</summary>
+        /// <summary>End conversations on a fall or when sent home. The shops have already closed.</summary>
         public event Action<ResidentKind> ResidentUnavailable;
 
         private static readonly HashSet<ResidentAttack> harmful = new HashSet<ResidentAttack>();
 
         public bool HitResident(ResidentKind who, ResidentAttack attack) =>
             harmful.Contains(attack) && ResidentFalls(who);
+
+        /// <summary>Report health actually lost without falling. No step 2 attack deals such damage.</summary>
+        public bool ResidentHurt(ResidentKind who, int damage)
+        {
+            if (!residents.All.TryGetValue(who, out ResidentState it) || !IsAwake(it) || damage <= 0)
+                return false;
+            CloseShops(who, ShopClosed.ResidentHit);
+            return true;
+        }
 
         private static bool IsAwake(ResidentState it) => it.Act == ResidentAct.ToLamp || it.Act == ResidentAct.Waiting
             || it.Act == ResidentAct.ToRoom || it.Act == ResidentAct.Housed;

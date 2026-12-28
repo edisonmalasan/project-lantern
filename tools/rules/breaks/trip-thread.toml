@@ -338,7 +338,7 @@ new = '_ = ('
 [[break]]
 name = "a claim for a pin is not read"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'ReadUpTo(reader, (int)HurtOf.Trap)'
+old = 'ReadUpTo(reader, (int)HurtOf.Cactus)'
 new = 'ReadUpTo(reader, (int)HurtOf.Trap - 1)'
 
 [[break]]

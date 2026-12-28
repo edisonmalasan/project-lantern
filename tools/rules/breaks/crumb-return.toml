@@ -145,8 +145,8 @@ new = ""
 [[break]]
 name = "the baker walks away from a customer"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = "if (ResidentBusy?.Invoke(it.Kind) == true"
-new = "if (ResidentBusy?.Invoke(it.Kind) == false"
+old = "if (IsBusy(it.Kind) || ResidentBusy?.Invoke(it.Kind) == true"
+new = "if (IsBusy(it.Kind) || ResidentBusy?.Invoke(it.Kind) == false"
 
 [[break]]
 name = "after the last customer there is no recheck"
