@@ -316,8 +316,8 @@ namespace Lantern.Tests.Rules
             }
             IsDamaged(Changed(5, 22), "version 22 had no such Plan");
             IsDamaged(Changed(WayAt(good), 4), "a way of writing that nobody knows");
-            IsDamaged(FileOf(WorldWith(Good, 2000, 60)), "a World that is lower");
-            IsDamaged(FileOf(WorldWith(Good, 60, 600)), "a World that is narrower");
+            IsDamaged(FileOf(WorldWith(Good, 2000, 601)), "a World that is higher");
+            IsDamaged(FileOf(WorldWith(Good, 2001, 600)), "a World that is wider");
         }
 
         // ---- A newer game

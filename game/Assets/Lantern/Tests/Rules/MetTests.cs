@@ -126,8 +126,8 @@ namespace Lantern.Tests.Rules
             saves.Save(before, Evening);
             saves.Save(world, Evening);
 
-            Assert.AreEqual(22, disk.Files[CharacterName][5]);
-            Assert.AreEqual(22, disk.Files[WorldName][5]);
+            Assert.AreEqual(23, disk.Files[CharacterName][5]);
+            Assert.AreEqual(23, disk.Files[WorldName][5]);
 
             SavedCharacter reopened = new Saves(disk).OpenCharacter(CharacterId).It;
             CollectionAssert.AreEqual(new[] { MobKind.Trundler, MobKind.Gulp }, reopened.Met.Mobs);
@@ -271,7 +271,7 @@ namespace Lantern.Tests.Rules
 
             var disk = new PretendDisk();
             new Saves(disk).Save(opened, Evening);
-            Assert.AreEqual(22, disk.Files[WorldName][5]);
+            Assert.AreEqual(23, disk.Files[WorldName][5]);
         }
 
         // ---- Numbers of a later game

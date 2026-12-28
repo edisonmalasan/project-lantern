@@ -662,7 +662,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(NightPhase.Warning, host.Night.Phase);
 
             SavedWorld reopenedWarn = Reopen(saved, out byte[] warnFile);
-            Assert.AreEqual(22, warnFile[5]);
+            Assert.AreEqual(23, warnFile[5]);
             Assert.AreEqual(NightPhase.Warning, reopenedWarn.Night.Phase);
             AttachHostFrom(reopenedWarn);
             Pc p1 = JoinedHere(1);
@@ -808,7 +808,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(NightPhase.None, host.Night.Phase);
 
             SavedWorld midWait = Reopen(saved, out byte[] waitFile);
-            Assert.AreEqual(22, waitFile[5]);
+            Assert.AreEqual(23, waitFile[5]);
             AttachHostFrom(midWait);
             // Boss still fights after reopen -> keeps waiting; falls before 3:00 -> opens!
             host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));

@@ -42,6 +42,7 @@ namespace Lantern.Rules
     /// MapVersion (21) appends, in a World, the chests that map letters have named. Older Worlds have none. Version 20
     /// is the accessory places, in the bag.
     /// BedVersion (22) appends, in a World, the bed in which each character rested last. Older Worlds have none.
+    /// SmallPlanVersion (23) has, in a Small World, the third way of writing the Plan: with SmallPlan at its end.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
@@ -59,7 +60,8 @@ namespace Lantern.Rules
         // Version 20 introduces PackedBag v4.
         private const byte MapVersion = 21;
         private const byte BedVersion = 22;
-        private const byte Version = BedVersion;
+        private const byte SmallPlanVersion = 23;
+        private const byte Version = SmallPlanVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -193,12 +195,15 @@ namespace Lantern.Rules
             writer.Write(world.Visits.Pack());
             writer.Write((ushort)world.World.SkyFrom);
             world.Objects.WriteAll(writer);
-            // The way in which this Plan is written: 1, or 2 with the kinds of its chambers after it. Another way gets another number.
+            // The way in which this Plan is written: 1, or 2 with the kinds of its chambers after it, or 3 for a Small World,
+            // always with the kinds and then its own part. Another way gets another number.
             bool hasKinds = world.Plan != null && world.Plan.HasKinds;
-            writer.Write((byte)(world.Plan == null ? 0 : hasKinds ? 2 : 1));
+            SmallPlan small = world.Plan?.Small;
+            writer.Write((byte)(world.Plan == null ? 0 : small != null ? 3 : hasKinds ? 2 : 1));
             world.Plan?.Write(writer);
-            if (hasKinds)
+            if (hasKinds || small != null)
                 world.Plan.WriteKinds(writer);
+            small?.Write(writer);
             WritePart(writer, world.Finds.Pack());
             WritePart(writer, world.Loose.Pack());
             WritePart(writer, world.Lamps.Pack());
@@ -371,12 +376,14 @@ namespace Lantern.Rules
             {
                 saved.Objects.ReadAll(reader);
                 byte plan = reader.ReadByte();
-                if (plan > 2)
+                if (plan > (version >= SmallPlanVersion ? 3 : 2))
                     throw new InvalidDataException($"The Plan is written in a way this game does not know: {plan}.");
-                if (plan == 1 || plan == 2)
+                if (plan >= 1)
                     saved.Plan = WorldPlan.Read(reader, width);
-                if (plan == 2)
+                if (plan >= 2)
                     saved.Plan.ReadKinds(reader);
+                if (plan >= 3)
+                    saved.Plan.Small = SmallPlan.Read(reader, width, height);
             }
             if (version >= 4)
             {
