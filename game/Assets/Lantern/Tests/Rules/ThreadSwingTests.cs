@@ -166,7 +166,7 @@ namespace Lantern.Tests.Rules
         }
 
         // LanternTether's swing round a hook or a Block, without Unity.
-        private sealed class Swinging
+        internal sealed class Swinging
         {
             private const float Tight = 0.02f;
             private readonly GridMoverTests.Runner runner;
