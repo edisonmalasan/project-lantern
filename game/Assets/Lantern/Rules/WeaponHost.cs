@@ -79,6 +79,7 @@ namespace Lantern.Rules
             // Where the thread ends that it runs along, once that is settled, and whether they let go of it meanwhile.
             public Body? End;
             public bool HasLetGo;
+            public ThreadEnd SpitOn;
             // Which piece of it has hit whom.
             public readonly HashSet<(int Piece, int Enemy)> Struck = new HashSet<(int, int)>();
             // The stuck flames it has asked to leap.

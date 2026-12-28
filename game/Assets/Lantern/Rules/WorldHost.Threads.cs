@@ -330,6 +330,7 @@ namespace Lantern.Rules
             if (was.IsNothing)
                 return;
             guest.Thread = default;
+            StepSpits();
             if (was.IsWake)
                 waking.RemoveAll(hold => hold.Player == player);
             guest.ThreadBefore = was;

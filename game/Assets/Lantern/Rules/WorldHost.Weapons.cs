@@ -119,6 +119,11 @@ namespace Lantern.Rules
                 SendsRoller(accepted);
             // A hook is kept with the use from now on.
             Weapons.EndOf(asked.Player, accepted.Use, WhereIs);
+            if (accepted.Weapon == ItemKind.CamelSpit && ThreadSpark.Runs(accepted))
+            {
+                runningSpits.Add(accepted);
+                StepSpits();
+            }
         }
 
         // Weapons has seen that they have it, and gives one use number no second yes: so it is taken once.
@@ -253,13 +258,42 @@ namespace Lantern.Rules
 
         // ---- Hits
 
+        private readonly List<Blow> runningSpits = new List<Blow>();
+
+        // Follow moving ends up to arrival. Only the travel is cancelled by a cut.
+        private void StepSpits()
+        {
+            for (int i = runningSpits.Count - 1; i >= 0; i--)
+            {
+                Blow cast = runningSpits[i];
+                if (!guests.TryGetValue(cast.Player, out Guest guest) || !cast.Thread.Equals(guest.Thread)
+                    || !(WhereIs(cast.Thread) is Body end))
+                {
+                    runningSpits.RemoveAt(i);
+                    Weapons.Stopped(cast.Player, cast.Use);
+                    continue;
+                }
+                Blow arrived = CamelSpit.AtEnd(cast, end.X, end.Y);
+                if (clock < arrived.Time)
+                    continue;
+                runningSpits.RemoveAt(i);
+                if (Weapons.ReleaseSpit(arrived) && arrived.IsBig)
+                    FreezeSpit(arrived);
+            }
+        }
+
         private bool FirstInSpit(Blow blow, WeaponHit hit, Body room)
         {
+            if (ThreadSpark.Runs(blow))
+                return false;
             if (blow.IsBig)
                 return hit.Time >= blow.Time && hit.Time < blow.Time + Weapon.CamelSpit.Big.Hit
                     && hit.Time <= clock + WeaponHost.Ahead && CamelSpit.InCone(world, objects, blow, room);
             if (!(hit.Time >= blow.Time && hit.Time < blow.Time + CamelSpit.Life && hit.Time <= clock + 0.1))
                 return false;
+            ThreadEnd tied = Weapons.SpitOn(blow);
+            if (!tied.IsNothing)
+                return ThreadSpark.IsTiedTo(tied, hit.Target);
             var targets = WhatHelpersSee(new Body(blow.X, blow.Y, 0, 0))
                 .Where(one => !one.Target.Equals(hit.Target)).Select(one => (one.Target, one.Body)).ToList();
             targets.Add((hit.Target, room));

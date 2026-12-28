@@ -37,6 +37,15 @@ namespace Lantern.Rules
             return best;
         }
 
+        /// <summary>When the spark reaches a live end, it starts there along the thread. No second use or charge.</summary>
+        public static Blow AtEnd(Blow blow, float x, float y)
+        {
+            double dx = x - blow.X, dy = y - blow.Y;
+            double at = blow.Time + Math.Sqrt(dx * dx + dy * dy) / ThreadSpark.Speed;
+            var way = dx == 0 && dy == 0 ? Direction(blow) : ShotPath.Way(x - blow.X, y - blow.Y);
+            return new Blow(blow.Player, blow.Use, blow.Held, blow.Weapon, x, y, way.X, way.Y, at, isBig: blow.IsBig);
+        }
+
         private static (float X, float Y) Direction(Blow blow) =>
             blow.DirX == 0 && blow.DirY == 0 ? (blow.FacesLeft ? -1f : 1f, 0f) : ShotPath.Way(blow.DirX, blow.DirY);
 

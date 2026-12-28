@@ -363,6 +363,7 @@ namespace Lantern.Rules
             blocks.Forget(player);
             things.Forget(player);
             threadsOnBlocks.Forget(player);
+            runningSpits.RemoveAll(one => one.Player == player);
             ForgetFrost(player);
             Weapons.Forget(player);
             TakingPart.Forget(player);
@@ -458,6 +459,7 @@ namespace Lantern.Rules
             TendSpins();
             TendTaken();
             StepBones();
+            StepSpits();
             TendJars(passed);
             StepHelpers(passed);
             StepUncles();
