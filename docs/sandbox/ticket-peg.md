@@ -39,6 +39,20 @@ As in 2G: to the first lamp, one step in 0.25 s, with nobody beside them if need
 - **This has to be proved.** The World maker checks that a *player* comes to Peg's door and back. A player jumps, a Resident does not: they step one row, or climb at a wall. Nobody has checked that a way without a jump leads from the cellar to the lamp. [Slice 1](#slice-1-peg-knocks-wakes-and-walks) begins with that test. **If it fails, stop and tell the Producer:** then the maker or the walking must change, and that is not Peg's.
 - With the door still shut and no other hole Peg waits in the cellar and tries again when something is dug (2G).
 
+**The proof was made on 2026-12-28 and failed:** in only 25 of 100 Worlds can Peg walk the whole way (the longest is 981 steps, about 4 minutes). The maker promises a way for players, who jump. **The Producer's answer: the Worlds and the walking stay as they are, and Peg knows a way of their own.** Not played yet.
+
+| | The rule, for Peg on the first way to the lamp only |
+|---|---|
+| A whole way to the lamp | Peg walks it, as above |
+| No whole way, and Peg cannot leave the cellar | Peg waits in the cellar, as above. Being unseen changes nothing |
+| No whole way, but Peg can leave the cellar | Peg walks to the footing they can reach that is nearest to the lamp (columns and rows added, then fewer steps, then the left one) and waits there |
+| Waiting there, and nobody in the World, standing or a Ghost, within 40 Blocks for 10 seconds together | Peg stands at their waiting place by the lamp. If no place is free there, Peg stays and tries again |
+| A whole way opens while Peg waits | Peg walks it |
+
+- It is one move on the Host, told like any other step, with no line of text and no flight across the screen. Nobody sees Peg go. Somebody at the lamp sees Peg arrive.
+- The 10 seconds are not saved. A World with nobody in it does not count them.
+- The bun can be handed over before and after it, and its time runs on. While Peg thanks somebody they do not go.
+
 **Two at one lamp.** 2G gives two waiting places: one column from the lamp towards the start, then one on the other side. **A place where another Resident waits is taken.** With the lamp at 396 and the start at 400 the first to come stands at 397, the second at 395.
 
 ### 3. Peg's room
@@ -255,7 +269,7 @@ Each can be tested, reviewed and merged alone.
 
 Use the existing list of Residents, protect the figure and give the file and messages the whole shape of both Quests.
 
-**First of all,** for seeds 1 to 100 of `WorldRecipe.Larger`: take out the two Timber Blocks, let Peg walk, and they stand at the lamp. Say how many steps the longest way has. **Nobody has proved this way yet, so nothing else of this ticket begins before the test is green.**
+**First of all,** for seeds 1 to 100 of `WorldRecipe.Larger`: take out the two Timber Blocks, let Peg walk, and they stand at the lamp. Say how many steps the longest way has. **Done, and it failed in 75 of 100:** [the answer](#2-the-way-home). The test that must be green now, for the same 100 seeds: with the two Blocks out, Peg can leave the cellar, and either walks to the lamp or has a place to wait and a free place by the lamp.
 
 Use `ResidentWays` and `ResidentWays.ByLamp` from Peg's feet for that test. `WorldCheck.WayToPeg` checks the player's way. Once the test passes, extend these parts of 2G.
 
