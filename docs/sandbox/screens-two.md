@@ -38,8 +38,8 @@ Sizes are for a screen of 1920 by 1080. A wider screen shows the same picture wi
 | (Wick) wants to come                                                           |
 |                                 (the game)                                     |
 |                                                                                |
-| Reed: found a door!                                            Luck +10: beetle|
-|                          Slope, rising right . Front . 84      + 12 Stone      |
+| Reed: found a door!      Slope, up to the right · Front        Luck +10: beetle|
+|                                Reach 5 · 84 more               + 12 Stone      |
 |[1][2][3][4][5][6][7][8] (p)     [Z] Next shape                                 |
 +--------------------------------------------------------------------------------+
 ```
@@ -1123,7 +1123,7 @@ One card for every thing in the game, from any list, also from a chest or the no
 
 | In your hand | **Z** (LB and RB): the next kind | Hold it: the choice card | **X** (LB and X), in build mode: the other side |
 |---|---|---|---|
-| Block, hammer | Full, half, slope rising right, slope rising left, the two on the ceiling, platform | The seven shapes as pictures | Front or back wall |
+| Block, hammer | Full Block → Half Block → Slope, up to the right → Slope, up to the left → Ceiling, up to the right → Ceiling, up to the left → Platform where the material allows it | Pictures in that order, with the chosen name and its card below | Front or back wall |
 | Thread tool, Spindle | Channel: plain, knotted, beaded, twisted | The four, each with an eye to hide it | Lay or take away (Spindle also: one to all) |
 | Switch clips | – | – | Fit or take off |
 | **A back wall** (after X, step 2) | Stone, timber, brick, glass | [The four, with how many](#the-four-back-walls-step-2) | Back to the Block |
@@ -1136,10 +1136,22 @@ One card for every thing in the game, from any list, also from a chest or the no
 
 The key says "kind" on its help line, for instance "[Z] Next colour".
 
-- **The build strip** over the help line always says the four things you must know: *"Slope, rising right . Front . Reach 5 . 84 more"*. With a line drawn: *"14 of 84"*.
+- **The hammer.** Use [the shape names](words-step-2.md#the-shapes-of-a-block) in button order, `shape.full`, `shape.half`, `shape.rises_right`, `shape.rises_left`, `shape.ceiling_right`, `shape.ceiling_left`, then `block.platform`. Hold Z or hold LB and RB together for the pictures. Give the selected name its own line and its `.card` up to two lines. The first hint on the front is `help.hammer`. After that, show `help.shape` beside Z or LB + RB.
+- **The build strip** above the help line reads *“Slope, up to the right · Front · Reach 5 · 84 more”*. Use `shape.rises_right`, `build.front`, `build.reach` with the current reach and `build.more` with the available count. While drawing, replace just the last part with “14 of 84”.
 - **Taking** (middle mouse or Ctrl; LB and A) takes **what is under the frame into your hand, with its shape, colour or channel.** On a painted Block with the brush in hand it takes the colour.
 - **Cancel a line, box or stroke with Swap** (Q, or a tap of LB). The first sheet said the Tether button. That cannot work: you may be hanging on that very thread while you draw.
 - **C stays the set power, in build mode too,** because the Scaffold set's ladders are wanted exactly there. It was "take a Block" in the first sheet.
+
+**When the strip needs two lines**, keep the shape and side together, then the reach and count. Drop the middle separator at the break. Centre both lines.
+
+```
+   Ceiling, up to the right · Front
+         Reach 5 · 9999 more
+```
+
+Allow 12 pixels at each end at 1920 × 1080, 8 at 1280 × 720. That leaves 676 and 450 whole pixels for words. The longest example fits on one line in Segoe UI and Arial at 27 and 18. In Verdana it needs 722 and 482 pixels, rounded up. Split as shown, the longer line takes 408 and 272, leaving room for a third more.
+
+Keep the lower edge still and add 36 pixels above (24 at 720). If the help line also wraps, move the whole strip up by the same amount again. Keep both boxes clear of edge arrows.
 
 **The same small house, both ways**
 
@@ -1171,7 +1183,7 @@ The key says "kind" on its help line, for instance "[Z] Next colour".
 
 - **The number is what you can still put up:** loose back walls, and four for each Block of that kind in your bag. So nobody has to reckon or to make them first. The Block becomes four at the moment you need the first.
 - A kind you have nothing of is pale, with "none" under it. Z leaves it out.
-- **The build strip says:** *"Glass back wall . Back . Reach 5 . 32 more"*.
+- **The build strip** reads *“Glass back wall · Back · Reach 5 · 32 more”* (`wall.glass`, `build.back`, `build.reach`, `build.more`). Use the same break after the side.
 
 **While you work on the back**
 
