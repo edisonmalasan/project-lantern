@@ -30,7 +30,7 @@ What it means day to day:
 
 ## Where we are
 
-As of **2026-12-28, 22:08** on `next-playtest` (`Messages 68`, `Save 19`; the rules run on each merge). **Merged since 18:25:** the Night of Lost Things up to its stall (`#98` 2R-1 to 2R-5), Peg up to the bun Quest (`#99` slices 1 to 4), the House furniture and its icons, Wick's new tones in the Unity pictures, the ticket and screens for going home (`#101`).
+As of **2026-12-29, 01:55** on `next-playtest` (`Messages 71`, `Save 20`; the rules run on each merge). **Merged since 28 December, 18:25:** all of Peg but the talk (`#99`), painting whole (`#95`), Nobody Home's won house, the accessory places, the whole Night of Lost Things (`#98`), the House furniture and its icons, Wick's new tones in the Unity pictures, the ticket and screens for going home (`#101`).
 
 **`feat/unity-world` (`3aed95f6`, `Messages 55`) adds wall/Block help, device checks and 36 shell mistakes** (`rules` `52224604763` green; **still never compiled in Unity**; needs merge-in of `9103a643`). See [unity-side.md](sandbox/unity-side.md) & [tickets.md](agents/tickets.md).
 
@@ -48,9 +48,8 @@ As of **2026-12-28, 22:08** on `next-playtest` (`Messages 68`, `Save 19`; the ru
 
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` | Merged last: Nobody Home's won house and gifts, the whole Night of Lost Things, the accessory places | **70**, `Save 20` | `rules` `52344920882` green; all planted mistakes noticed | The merges below, in this order |
-| `merge/paint` | The door in Peg's room (`#99` slice 5), the painter's tools and Peg's pots (`#95` slice 4, `#99` slice 6) | **71** | `rules` `52345334733` green; `peg-door` all noticed | The count `paint-tools` (`52345017744` running) |
-| `merge/sand` | The same with the falling sand that everybody sees (`#75` slice 3); `MovedWhy.Pushed` is 4 | **72** | `rules` `52345289511` green; PASS | Its count (`falling-news`) |
+| `next-playtest` | Merged last: the door in Peg's room, the painter's tools and Peg's pots (`#95` slice 4, `#99` slices 5 and 6) | **71**, `Save 20` | `rules` `52351599242` running, the same code was green in `52345334733`; all planted mistakes noticed | The merges below, in this order |
+| `merge/sand` | The same with the falling sand that everybody sees (`#75` slice 3); `MovedWhy.Pushed` is 4 | **72** | `rules` `52345289511` green; PASS | Its count (`falling-news`, `52351616780` running) |
 | `merge/home` | The same with going home, slices 1 to 5 (`#101`) | **73** | `rules` `52345383407` green; PASS | Its count (`going-home`, `52345011382` running) |
 | `merge/weapons` | The same with Camel Spit, Cold Nose and Long Sting (`#91`). The Item Programmer joins them | 74, 75, 76 | `rules` `52346572969` green at `3dfda96c`; the Lead Programmer found two things, the Item Programmer mends them | That mend and a second look. The counts `camel-spit` (`52345023757`) and `cold-nose` (`52345029963`) running, then `cold-nose-fetch`, `long-sting` |
 | `merge/boot` (`d17fa6b0`) → `feat/boot-mend` | The Other Boot, `2S-1` to `2S-5`. The Game Designer found places where a kick goes through a wall; the Gameplay Programmer mends them | next | `rules` `52315666501` green; `boot-shadow` all noticed | The mend, its review, then the counts `boot-fall`, `boot-twin`, `boot-stall` |
