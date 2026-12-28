@@ -48,7 +48,7 @@ As of **2026-12-29, 01:55** on `next-playtest` (`Messages 71`, `Save 20`; the ru
 
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` | Merged last: the door in Peg's room, the painter's tools and Peg's pots (`#95` slice 4, `#99` slices 5 and 6) | **71**, `Save 20` | `rules` `52351599242` running, the same code was green in `52345334733`; all planted mistakes noticed | The merges below, in this order |
+| `next-playtest` | Merged last: the door in Peg's room, the painter's tools and Peg's pots (`#95` slice 4, `#99` slices 5 and 6) | **71**, `Save 20` | `rules` `52351599242` green; all planted mistakes noticed | The merges below, in this order |
 | `merge/sand` | The same with the falling sand that everybody sees (`#75` slice 3); `MovedWhy.Pushed` is 4 | **72** | `rules` `52345289511` green; PASS | Its count (`falling-news`, `52351616780` running) |
 | `merge/home` | The same with going home, slices 1 to 5 (`#101`) | **73** | `rules` `52345383407` green; PASS | Its count (`going-home`, `52345011382` running) |
 | `merge/weapons` | The same with Camel Spit, Cold Nose and Long Sting (`#91`). The Item Programmer joins them | 74, 75, 76 | `rules` `52350279101` green at `11d5bed5`; PASS | The counts `camel-spit` (`52345023757`) and `cold-nose` (`52345029963`) running, then `cold-nose-fetch`, `long-sting`, `weapons-together` |
