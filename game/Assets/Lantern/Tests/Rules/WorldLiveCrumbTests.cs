@@ -110,7 +110,9 @@ namespace Lantern.Tests.Rules
                 Leave(reed);
             else
                 reed.Guest.CloseShop(reed.Body);
-            Play(3);
+            Play(9);
+            Assert.IsNull(Walker.Next, "the first reader is still there");
+            Play(4);
             Assert.AreEqual((ResidentAct.Housed, OnGround(171)), (Walker.Act, Walker.Feet));
         }
 
@@ -184,7 +186,7 @@ namespace Lantern.Tests.Rules
             House(170);
             AtTheLamp();
             Pc wick = JoinedHere(1, CrumbAt, Customer(30));
-            PlayATick();
+            Play(10.1);
             Assert.AreEqual(OnGround(164), Walker.Next);
             wick.Guest.OpenShop(BakerKind, wick.Body);
             Assert.IsTrue(wick.Guest.Counter.IsOpen);
@@ -282,7 +284,7 @@ namespace Lantern.Tests.Rules
             wick.Guest.OpenShop(ResidentKind.Peg, wick.Body);
             Assert.IsTrue(wick.Guest.Counter.IsOpen);
             House(170);
-            Play(3);
+            Play(13);
             Assert.AreEqual(ResidentAct.Housed, Walker.Act);
             Assert.IsTrue(wick.Guest.Counter.IsOpen);
         }
@@ -312,6 +314,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Baker, Walker.Feet);
             wick.Guest.CloseShop(wick.Body);
             PlayATick();
+            Assert.IsNull(Walker.Next);
+            Play(10.1);
             Assert.AreEqual(OnGround(164), Walker.Next);
         }
 
@@ -322,7 +326,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1, CrumbAt, Customer(30));
             byte[] open = Held(reed, reed.Guest.OpenShop(BakerKind, reed.Body));
             House(170);
-            Play(3);
+            Play(13);
             Assert.AreEqual(OnGround(171), Walker.Feet);
             host.Hear(reed.Player, open);
             Play(0.5);
