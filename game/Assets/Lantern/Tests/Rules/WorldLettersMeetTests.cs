@@ -385,6 +385,34 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, fell.Count);
         }
 
+        [Test]
+        public void LettersMeetAWallThatTakesNoHoldOfABowingPostmanWithFreshJellyOnHim()
+        {
+            Pc wick = Shooter(196.5f), reed = JoinedHere(2, 160.5f, With());
+            int id = LosesALetter();
+            LostLetter letter = LetterOf(id).Value;
+            Wall(200);
+            Move(reed, letter.At.X + 0.5f);
+            Mobs.Set(id, Mobs[id].At(198.5f, Ground + 0.9f, false));
+            Fight(0.2);
+            double hit = now;
+            Shoot(wick, id);
+            Assert.AreEqual((1, 0), (pushes.Count, hung.Count), "the wall is still a Block away");
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeLetter(id, reed.Body));
+            Move(reed, letter.Door.X + 1);
+            Ticks(2);
+            Assert.AreEqual(MobAct.Bows, Mobs[id].Act);
+            // The push has brought him to the wall.
+            Mobs.Set(id, Mobs[id].At(199.5f, Ground + 0.9f, false));
+            double since = Mobs[id].Since;
+            Assert.Less(now, hit + 0.4, "the jelly still sticks");
+            Ticks(30);
+            Assert.AreEqual((MobAct.Bows, since, 199.5f), (Mobs[id].Act, Mobs[id].Since, Mobs[id].X));
+            Assert.AreEqual((0, 0), (hung.Count, fell.Count));
+            Play(2);
+            Assert.IsFalse(Mobs.Has(id));
+        }
+
         // ---- Returned Post
 
         [Test]

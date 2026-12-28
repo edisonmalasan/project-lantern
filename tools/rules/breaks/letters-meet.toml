@@ -155,3 +155,9 @@ name = "a letter flies back through a shut door"
 file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
 old = "platformsStop: false, objects: objects)"
 new = "platformsStop: false)"
+
+[[break]]
+name = "a wall takes a bowing Postman"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = "!bows.ContainsKey(mob) && "
+new = ""
