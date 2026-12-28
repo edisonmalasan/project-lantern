@@ -89,6 +89,112 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, objects.All.Count(it => house.Inside.Contains(it.Spot) && it.Type.IsRoomLight));
         }
 
+        [Test]
+        public void NobodyWonBothDoorsReportTheSameRoomEvenWhenOpen()
+        {
+            PendingHome();
+            Play(1);
+            Pc reed = Comes(1, 3), wick = Comes(2, 16);
+            foreach (Pc pc in new[] { reed, wick })
+            {
+                Spot door = At(pc == reed ? 1 : 18, 0);
+                Opens(pc, door);
+                Assert.AreEqual(8, pc.Guest.DoorSays.PassedCount);
+                Assert.AreEqual(Refusal.None, Asked(pc, pc.Guest.UseDoor(door, true, pc.Body)));
+                Assert.IsFalse(objects.IsShutDoor(door));
+            }
+            CheckWonRoom();
+            Spot wall = At(10, 3);
+            truth[wall] = truth[wall].Walled(WallKind.None);
+            host.Changed(wall);
+            Play(1);
+            Assert.IsFalse(reed.Guest.DoorSays.BackWallsComplete);
+            Assert.IsFalse(wick.Guest.DoorSays.BackWallsComplete);
+            truth[wall] = truth[wall].Walled(WallKind.BuiltBrick);
+            host.Changed(wall);
+            Play(1);
+            Assert.IsTrue(reed.Guest.DoorSays.IsRoom && wick.Guest.DoorSays.IsRoom);
+            Assert.AreEqual(Refusal.None, harbour.Rooms.Assign(ResidentKind.Crumb, At(1, 0), reed.Body.X));
+            Assert.AreEqual(Refusal.Taken, harbour.Rooms.Assign(ResidentKind.Peg, At(18, 0), wick.Body.X));
+        }
+
+        [Test]
+        public void NobodyWonNoSpareFloorLeavesTheGiftsLooseAndBothDoorstepsFree()
+        {
+            PendingHome();
+            for (int x = 3; x <= 15; x += 2)
+                Furniture(ItemKind.Workbench, x);
+            Play(1);
+            Assert.AreEqual(1, Lies(ItemKind.Lamp));
+            Assert.AreEqual(1, Lies(ItemKind.Chair));
+            Assert.AreEqual(1, Lies(ItemKind.Table));
+            Assert.IsNull(objects[At(2, 0)]);
+            Assert.IsNull(objects[At(17, 0)]);
+            RoomReport room = harbour.Rooms.ReportFor(At(1, 0), At(3, 0).X);
+            Assert.AreEqual(5, room.PassedCount);
+            Assert.IsFalse(room.HasTable || room.HasLight || room.HasChair);
+        }
+
+        [Test]
+        public void NobodyWonTheChestAndItsContentsComeBackOnceWithTheInsideDoor()
+        {
+            PendingHome();
+            for (int x = 3; x <= 4; x++)
+                truth[At(x, 1)] = default(Block).Placed(BlockKind.Brick);
+            var chest = new WorldObject(ItemKind.Chest, At(3, 2));
+            chest.Chest.Put(2, new Stack(ItemKind.Timber, 15));
+            objects.Put(chest);
+            truth[At(14, 2)] = default(Block).Placed(BlockKind.Brick);
+            Furniture(ItemKind.Door, 14);
+            loose.Add(new Stack(ItemKind.Stone, 3), At(18, 2));
+            Play(1);
+            CheckWonRoom();
+            Assert.AreEqual(1, Lies(ItemKind.Chest));
+            Assert.AreEqual(1, Lies(ItemKind.Door));
+            Assert.AreEqual(15, Lies(ItemKind.Timber));
+            Assert.AreEqual(3, Lies(ItemKind.Brick));
+            Assert.AreEqual(3, Lies(ItemKind.Stone));
+            Assert.IsTrue(loose.Ids.All(id => house.Inside.Contains(loose.At(id))));
+            Assert.IsNull(objects[At(3, 2)]);
+            Assert.IsNull(objects[At(14, 0)]);
+        }
+
+        [Test]
+        public void NobodyWonSicknessStillPreventsMovingIn()
+        {
+            PendingHome();
+            Spot near = At(-2, -1);
+            truth[near] = new Block(BlockKind.Stone).Turned(Sickness.Crumble);
+            Play(1);
+            Assert.AreEqual(Sickness.Crumble, truth[near].Sickness);
+            RoomReport room = harbour.Rooms.ReportFor(At(1, 0), At(3, 0).X);
+            Assert.IsFalse(room.SafeFromSickness);
+            Assert.AreEqual(7, room.PassedCount);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void NobodyWonBothLayoutsKeepTheHooksAndTheSameDrawing(bool flipped)
+        {
+            bool Matches(MadeWorld made) => MeadowGroundTests.LayoutOf(made.Plan).Parts
+                .Single(part => part.Kind == MeadowKind.CrookedHouse).Flipped == flipped;
+            MadeWorld made = Enumerable.Range(1, 100).Select(seed => WorldMaker.Make((ulong)seed, WorldRecipe.Larger)).First(Matches);
+            var saved = new SavedWorld(System.Guid.NewGuid(), "Hook End", made);
+            saved.Bosses.IsBeaten(NobodyHome.Number);
+            Use(saved);
+            house = new NobodyHouse(Home.Place);
+            Assert.AreEqual(house.Whole, NobodyHouse.Outline(Home));
+            Play(1);
+            CheckWonRoom();
+            foreach (int x in new[] { 6, 13 })
+            {
+                Assert.IsTrue(harbour.Plan.Finds.Any(find => find.Kind == FindKind.Hook && find.Spot == At(x, 5)));
+                Assert.AreEqual(WallKind.BuiltTimber, truth[At(x, 5)].Wall);
+            }
+            Assert.AreEqual(ObjectKind.Lamp, objects[At(8, 0)].Kind);
+            Assert.AreEqual(ObjectKind.Chair, objects[At(11, 0)].Kind);
+        }
+
         private void CheckWonRoom()
         {
             Assert.AreEqual((BossPhase.Beaten, 0), (Home.Phase, Home.PartHealth));
@@ -185,9 +291,12 @@ namespace Lantern.Tests.Rules
                 Assert.IsTrue(harbour.Bosses.IsStillToLeave(NobodyHome.Number));
                 AssertShut(0, false);
                 AssertShut(1, false);
-                int near = column < 10 ? 1 : 18;
-                own.Place(10, At(near, 1), BlockShape.Full, body, Nobody);
-                Assert.AreEqual(BlockKind.None, truth[At(near, 1)].Kind);
+                int near = column < 10 ? 0 : 19;
+                int inside = column < 10 ? 2 : 17;
+                own.Place(10, At(near, 0), BlockShape.Full, body, Nobody);
+                own.Place(10, At(inside, 0), BlockShape.Full, body, Nobody);
+                Assert.AreEqual(BlockKind.None, truth[At(near, 0)].Kind);
+                Assert.AreEqual(BlockKind.None, truth[At(inside, 0)].Kind);
                 if (i == 0)
                     Use(Reopened(harbour));
             }
