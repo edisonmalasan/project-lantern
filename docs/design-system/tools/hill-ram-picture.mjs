@@ -8,11 +8,13 @@ import { Picture, copy, lay, move, chain, sized } from './painted.mjs';
 import { drawn, mix, real } from './drawn.mjs';
 import { part } from './meadow-together.mjs';
 import { writePng } from './sheet.mjs';
-import { at, show, daylight, lamp } from './hill-ram-view.mjs';
+import { readMob, daylight, lamp } from './hill-ram-view.mjs';
+const id = process.argv.slice(2).find(a => a !== 'moving') ?? 'hill-ram';
+const { at, show } = readMob(id);
 import { moving } from './moving.mjs';
 
 const path = name => fileURLToPath(new URL('../' + name, import.meta.url));
-const W = 1800, H = 402, S = 77, floor = 319, page = new Picture(W, 3 * H), words = [];
+const W = 1800, H = id === 'hill-ram' ? 402 : 336, S = 77, floor = H - 83, page = new Picture(W, 3 * H), words = [];
 const Mask = createRequire(import.meta.url)('../art/mask-art.js');
 const wick = drawn(Mask.player({ who: 'wick', pose: 'idle', glow: .075 }),
   240, 240, { x: 120, y: 200, scale: S * .8 / 100 });
@@ -49,9 +51,10 @@ function meadow(w, night = false) {
 function caption(x, y, text) { words.push([x, y + H - 43, text, 17, '#f6eedc', true]); }
 function row(y, poses, light, night = false) {
   const view = meadow(W, night);
-  poses.forEach(([name, time, label, flip], i) => {
-    const x = 140 + i * 276;
-    show(view, at(name, time), { x, y: floor, light, flip });
+  poses.forEach(([name, time, label, flip, health, up = 0], i) => {
+    const x = id === 'hill-ram' ? 140 + i * 276 : 144 + i * 330;
+    if (name === 'hurt' && id === 'crowcoat') show(view, at('stands', time, health), { x, y: floor, light, flip });
+    show(view, at(name, time, health), { x, y: floor - up * S, light, flip });
     caption(x, y, label);
   });
   lay(view, wick, [-1, 0, 0, 1, W - 68 + 120, floor - 200]);
@@ -59,18 +62,35 @@ function row(y, poses, light, night = false) {
   caption(W - 74, y, 'Wick');
 }
 
-row(0, [
-  ['lies', 0, 'Calm'], ['stands', .5, 'Standing'], ['walks', .39, 'Walk'],
-  ['trots', .07, 'Trot'], ['warns', .45, 'Warning  ·  0.45 s'], ['rushes', .07, 'Rush  ·  daylight']
-], daylight);
-row(H, [
-  ['stamps', .5, 'Stamp  ·  0.50 s'], ['warns', .24, 'Birds rise  ·  0.24 s'],
-  ['warns', .52, 'Second scrape'], ['rushes', .18, 'Rush  ·  lamplight', true],
-  ['stunned', .12, 'Stunned', true], ['hurt', .29, 'Sods falling', true]
-], lamp, true);
+if (id === 'crowcoat') {
+  row(0, [
+    ['thing', 0, 'On the pole'], ['stands', .45, 'Five crows'], ['walks', .16, 'Three crows', false, 20],
+    ['frozen', 0, 'Caught in the light'], ['beaten', .88, 'Beaten']
+  ], daylight);
+  row(H, [
+    ['warns', .16, 'Rustle  ·  0.16 s'], ['warns', .76, 'Fork up  ·  0.76 s'],
+    ['strikes', .08, 'Swing  ·  0.08 s'], ['rests', .15, 'One left', false, 10], ['hurt', .35, 'A pair escapes', false, 20]
+  ], lamp, true);
+} else {
+  row(0, [
+    ['lies', 0, 'Calm'], ['stands', .5, 'Standing'], ['walks', .39, 'Walk'],
+    ['trots', .07, 'Trot'], ['warns', .45, 'Warning  ·  0.45 s'], ['rushes', .07, 'Rush  ·  daylight']
+  ], daylight);
+  row(H, [
+    ['stamps', .5, 'Stamp  ·  0.50 s'], ['warns', .24, 'Birds rise  ·  0.24 s'],
+    ['warns', .52, 'Second scrape'], ['rushes', .18, 'Rush  ·  lamplight', true],
+    ['stunned', .12, 'Stunned', true], ['hurt', .29, 'Sods falling', true]
+  ], lamp, true);
+}
 
-const grey = meadow(844);
-for (const [x, name, time, label] of [[135, 'warns', .46, 'Warning'], [419, 'rushes', .05, 'Rush'], [706, 'rests', .7, 'Rest']]) {
+const comparison = id === 'crowcoat'
+  ? { grey: [['warns', .7], ['strikes', .08], ['rests', .15]], move: 'strikes', t: .08, x: 53, y: 255, per: 134 }
+  : { grey: [['warns', .46], ['rushes', .05], ['rests', .7]], move: 'rushes', t: .09, x: 38, y: 394, per: 208 };
+const greyWidth = id === 'crowcoat' ? 990 : 844;
+const grey = meadow(greyWidth);
+for (const [i, [name, time]] of comparison.grey.entries()) {
+  const x = id === 'crowcoat' ? 116 + i * 330 : [135, 419, 706][i];
+  const label = ['Warning', id === 'hill-ram' ? 'Rush' : 'Strike', 'Rest'][i];
   show(grey, at(name, time), { x, y: floor, light: [1/3, 1/3, 1/3] });
   caption(x, H * 2, label + '  ·  ⅓ light');
 }
@@ -80,16 +100,16 @@ for (let i = 0; i < grey.p.length; i += 4) {
 }
 lay(page, grey, move(0, H * 2));
 for (const hot of [false, true]) {
-  const panel = new Picture(478, H), x = 844 + (hot ? panel.w : 0);
+  const panel = new Picture((W - greyWidth) / 2, H), x = greyWidth + (hot ? panel.w : 0);
   const bg = [...real('#58717a'), 1];
   for (let i = 0; i < panel.p.length; i += 4) panel.p.set(bg, i);
-  show(panel, at('rushes', .09).map(q => ({ ...q, hot: hot && q.hot })),
-    { x: 38, y: 394, per: 208, light: lamp });
+  show(panel, at(comparison.move, comparison.t).map(q => ({ ...q, hot: hot && q.hot })),
+    { x: comparison.x, y: comparison.y, per: comparison.per, light: lamp });
   lay(page, panel, move(x, H * 2));
   caption(x + panel.w / 2, 2 * H, hot ? 'Same pose, warning on' : 'Detail in lamplight, warning off');
 }
 
-const out = path('pictures/hill-ram-parts.png'), raw = out + '.raw.png';
+const out = path('pictures/' + id + '-parts.png'), raw = out + '.raw.png';
 const png = page.bytes();
 for (let y = H - 52; y < page.h; y += H) {
   for (let i = y * W * 4; i < (y + 52) * W * 4; i += 4) png.data.set([22, 33, 43, 255], i);
@@ -97,21 +117,36 @@ for (let y = H - 52; y < page.h; y += H) {
 writePng(raw, png);
 try { write(raw, out, words); } finally { unlinkSync(raw); }
 
-// One unobstructed rush, in real time. Only this demonstration supplies a path.
-// Keep the indexed animation separate from the full-colour proof.
-if (process.argv[2] === 'moving') {
-  const wide = 14 * S, high = 348, rate = 30, background = meadow(wide);
-  const start = .5, warn = start + 1, charge = warn + .7, stop = charge + 10 / 13;
+// Only the demonstration supplies positions. Keep the indexed animation separate from the colour proof.
+function sequence(file, blocks, length, night, frame) {
+  const wide = blocks * S, high = H - 54, rate = 30, background = meadow(wide, night);
   const shoot = i => {
-    const t = i / rate, scene = copy(background);
-    const parts = t < start ? at('lies', t) : t < warn ? at('stamps', t - start)
-      : t < charge ? at('warns', t - warn) : t < stop ? at('rushes', t - charge) : at('rests', t - stop);
-    const x = (2 + Math.min(10, Math.max(0, (t - charge) * 13))) * S;
-    show(scene, parts, { x, y: floor, light: daylight });
+    const scene = copy(background);
+    frame(scene, i / rate);
     const { data } = scene.bytes(), rgb = Buffer.alloc(wide * high * 3);
     for (let j = 0; j < wide * high; j++) for (let c = 0; c < 3; c++) rgb[3*j + c] = data[4*j + c];
     return rgb;
   };
-  console.log(moving(path('pictures/hill-ram-charge.png'),
-    { wide, high, rate, many: Math.ceil((stop + 1.2) * rate), shoot, still: true, rest: 1 }));
+  console.log(moving(path('pictures/' + file + '.png'),
+    { wide, high, rate, many: Math.ceil(length * rate), shoot, still: true, rest: 1 }));
+}
+
+if (process.argv.includes('moving')) {
+  if (id === 'crowcoat') {
+    sequence('crowcoat-swing', 10, 4.2, true, (scene, t) => {
+      const walk = Math.min(.64, t) + Math.max(0, Math.min(.32, t - 1.3));
+      const parts = t < .64 ? at('walks', t) : t < 1 ? at('warns', t - .64) :
+        t < 1.3 ? at('frozen', 0) : t < 1.62 ? at('walks', t - 1.3) :
+        t < 2.42 ? at('warns', t - 1.62) : t < 2.62 ? at('strikes', t - 2.42) : at('rests', t - 2.62);
+      show(scene, parts, { x: (1.6 + 5 * walk) * S, y: floor, light: lamp });
+    });
+  } else {
+    const start = .5, warn = start + 1, charge = warn + .7, stop = charge + 10 / 13;
+    sequence('hill-ram-charge', 14, stop + 1.2, false, (scene, t) => {
+      const parts = t < start ? at('lies', t) : t < warn ? at('stamps', t - start)
+        : t < charge ? at('warns', t - warn) : t < stop ? at('rushes', t - charge) : at('rests', t - stop);
+      const x = (2 + Math.min(10, Math.max(0, (t - charge) * 13))) * S;
+      show(scene, parts, { x, y: floor, light: daylight });
+    });
+  }
 }

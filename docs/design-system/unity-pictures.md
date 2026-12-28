@@ -72,6 +72,7 @@ These are the settings of `Drawn/signs.png`, which the game has already. The pla
 | `Drawn/gulp` | 1024 × 704 | 200 | by its list, 17 pictures | Clamp | sRGB | 2048 | mobs -30 | lit |
 | `Drawn/crumb` | 512 × 192 | 200 | by its list, 6 pictures | Clamp | sRGB | 2048 | mobs -30 | lit |
 | `Drawn/hill-ram` | 1024 × 420 | 160 | by its list, 24 pictures | Clamp | sRGB | 2048 | mobs -30 | lit |
+| `Drawn/crowcoat` | 1024 × 312 | 160 | by its list, 9 pictures | Clamp | sRGB | 2048 | mobs -30 | lit |
 <!-- end -->
 
 ### Bag and quick bar
@@ -104,6 +105,8 @@ Show the whole 56 × 56 cell at 1:1 on `deep` (`#111c28`). Its 44 × 44 picture 
 - **own light:** drawn as it is in the file, with the ordinary sprite material. `ownLight` says so for each part: flames, aim frame, icons.
 
 The [Hill Ram](hill-ram-parts.md) is lit as a Mob. When it warns or strikes, apply [tint the part, keep the ink](painted.md#tint-the-part-keep-the-ink) to both draws of `horn`. Leave `ownLight` false on the sheet. Pass 2 copies its `motion` file to `Drawn/hill-ram-motion.json` beside the cuts. The motion reader and warning shader still need wiring in Unity.
+
+The [Crowcoat](meadow-mob-moves.md#crowcoat) uses the same settings. Pass 2 copies `Drawn/crowcoat-motion.json`. Only the moving `hayfork` takes Sweep.
 
 ## Checked, and not checked
 
