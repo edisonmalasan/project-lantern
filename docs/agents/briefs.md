@@ -29,7 +29,7 @@ Every paused role is listed below with its exact branch, head commit, and unfini
 ### Artist and Animator
 
 - **Done and merged:** the lost things (#98), the Lost Postman (#96), Peg (#99), and all that stood in the World without a picture ([world-things.md](../design-system/world-things.md)).
-- **In work (a helper):** `art/weapons-in-use`: how the new weapons and the two costumes look while used. The traps of step 3 are drawn and passed.
+- **Also merged:** the seven new weapons in use ([weapons-in-use.md](../design-system/weapons-in-use.md)). **In work (a helper):** `art/worn-costumes`: *Turnip Grin* and *Wooden Head* on the Lantern Spirit. The traps of step 3 are drawn and passed.
 
 ### Paused — UI/UX Designer
 

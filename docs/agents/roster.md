@@ -12,7 +12,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-29, 02:55, Asia/Manila)
 
-Working now: Producer, Item Programmer, Level Designer, Writer Designer and two helpers of the Producer (joining what waits behind the letters, `merge/beds`; drawing the new weapons in use, `art/weapons-in-use`). That is six, the most at one time.
+Working now: Producer, Item Programmer, Level Designer, Writer Designer and two helpers of the Producer (joining what waits behind the letters, `merge/beds`; drawing the two costumes, `art/worn-costumes`). That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
@@ -21,11 +21,11 @@ Working now: Producer, Item Programmer, Level Designer, Writer Designer and two 
 | **Level Designer** | Working | Builds the worn finds, slices 1 to 5 (`feat/worn-finds`); the ticket is READY | Reviews the Small World's plan (`feat/small-plan`) |
 | **Game Designer** | Paused | The ticket `3H.2` is written | What its review asks |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Paused | The Lost Postman PASS, merged | The new weapons in use, once drawn (Peg and the things in the World are merged, judged by the Producer) |
+| **Art Director** | Paused | The Lost Postman PASS, merged | The two costumes, once drawn (Peg, the things in the World and the weapons in use are merged, judged by the Producer) |
 | **Writer Designer** | Working | One small guard for the letters, then the missing words (`docs/words-gaps-2`) | Producer |
 | **Lead Programmer** | Paused | Three reviews waiting were given to others | `feat/unity-world` up to date after the merges |
 | **Item Programmer** | Working | Builds the worn finds, slices 6 to 11 (`feat/worn-finds-b`) | What the counts find |
-| **Artist and Animator** | Paused | Peg is drawn by a helper and merged (#99) | The new weapons and worn finds in use |
+| **Artist and Animator** | Paused | Peg is drawn by a helper and merged (#99) | The two costumes, and other worn finds that show |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |
 | **Game Director** | Free | Going home passed their second look, on paper | A free place |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
