@@ -10,14 +10,12 @@ namespace Lantern.Rules
         {
             bool may = asked.Bag.MayWear(place, seen, where);
             FinishWear(asked, where, asked.Bag.Wear(place, seen, where) ? Refusal.None : may ? Refusal.NoRoom : Refusal.Changed);
-            KeepCoat(asked.Guest);
         }
 
         private void TakeOff(Asked asked, WearPlace where, Thing seen)
         {
             bool isThere = asked.Bag.IsOpen(where) && asked.Bag.Worn(where) == seen;
             FinishWear(asked, where, asked.Bag.TakeOff(where, seen) ? Refusal.None : isThere ? Refusal.NoRoom : Refusal.Changed);
-            KeepCoat(asked.Guest);
         }
 
         private static void HideWear(Asked asked, WearPlace where, bool hidden) =>
@@ -46,7 +44,8 @@ namespace Lantern.Rules
                     guest.Send(AboutWorn(one.Key, piece.Key, piece.Value));
         }
 
-        // Of whom anything has changed.
+        // Called after each request as well as on entry and each tick. Taking off the last Coat
+        // and wearing it again between ticks must count as two separate exchanges.
         private void TellWorn()
         {
             foreach (KeyValuePair<int, Guest> one in guests.ToList())

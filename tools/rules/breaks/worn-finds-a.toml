@@ -248,9 +248,9 @@ new = "if (!guest.Stands)"
 
 [[break]]
 name = "5 · a removal between ticks is missed"
-file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
-old = "            KeepCoat(asked.Guest);\n        }\n\n        private static void HideWear"
-new = "        }\n\n        private static void HideWear"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            TellWorn();\n            TellLoose();"
+new = "            if (kind != MessageKind.TakeOff) TellWorn();\n            TellLoose();"
 
 [[break]]
 name = "5 · repeated Wear rewinds the Coat clock"
