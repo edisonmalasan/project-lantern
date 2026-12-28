@@ -117,21 +117,22 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(BlockKind.Stone, KindAt(158, 150));
         }
 
-        [Test]
-        public void ABlockThatThePickCannotOpenIsShownWithWhyNotAndSaidAtThePress()
+        [TestCase(161, TestName = "{m}(Stone in front)")]
+        [TestCase(163, TestName = "{m}(Stone behind)")]
+        public void ABlockThatThePickCannotOpenIsShownWithWhyNotAndSaidAtThePress(int stoneX)
         {
             Set(162, 150, BlockKind.HardStone);
-            Set(163, 150, BlockKind.Stone);
+            Set(stoneX, 150, BlockKind.Stone);
             (Pc reed, WorldHand hand) = Handed();
 
             List<Refusal> said = Use(hand, reed, Point(162.5f, 150.5f, use: true), 2);
 
-            Assert.AreEqual(new Spot(162, 150), hand.Target, "not the soft one behind it");
+            Assert.AreEqual(new Spot(162, 150), hand.Target, "the HardStone under the mouse");
             Assert.AreEqual(Refusal.PickTooWeak, hand.Why);
             Assert.AreEqual(WorldHand.Deed.None, hand.Action);
             Assert.AreEqual(0, hand.Duration);
             CollectionAssert.AreEqual(new[] { Refusal.PickTooWeak }, said, "once for the press");
-            Assert.AreEqual(BlockKind.Stone, KindAt(163, 150));
+            Assert.AreEqual(BlockKind.Stone, KindAt(stoneX, 150));
         }
 
         [Test]
