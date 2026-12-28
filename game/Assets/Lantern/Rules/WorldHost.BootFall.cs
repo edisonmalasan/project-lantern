@@ -33,7 +33,7 @@ namespace Lantern.Rules
         /// The one blow of this weapon, for whatever plays it again: the boot at its full width comes down over this toe in the
         /// same moment, for this player and with this damage. Nothing of it stays.
         /// </summary>
-        public void DropsBoot(int player, float toeX, float toeY, int damage)
+        public void DropsBoot(int player, float toeX, float toeY, int damage, bool facesLeft = false)
         {
             if (OtherBoot.Shadow(world, objects, toeX, toeY, 0, OtherBoot.Most, clock) is BootShadow it)
                 SoleMeets(player, new Sole(it, toeY, it.Landing), it.Landing, damage, () => true);

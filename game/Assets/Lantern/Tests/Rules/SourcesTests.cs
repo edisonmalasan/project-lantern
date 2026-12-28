@@ -22,8 +22,6 @@ namespace Lantern.Tests.Rules
             ItemKind.Brush,
             ItemKind.PaintRoller,
             ItemKind.Scraper,
-            // #98's cross twin and its stall give it: 2S-4 and 2S-5 of docs/sandbox/ticket-boot.md.
-            ItemKind.OtherBoot,
             ItemKind.ClaimTicket
         };
 
@@ -121,6 +119,14 @@ namespace Lantern.Tests.Rules
         public void ThighBoneHasOwnLineForNobodysTracks() => CollectionAssert.AreEqual(
             new[] { Source.Chests, Source.MobRare(MobKind.NobodysTracks) },
             Sources.Of(ItemKind.ThighBone));
+
+        // The Night's own rule gives it, so no table of drops lists it.
+        [Test]
+        public void TheOtherBootComesFromACrossBootWithLuck()
+        {
+            CollectionAssert.Contains(Sources.Of(ItemKind.OtherBoot), Source.MobRare(MobKind.CrossBoot));
+            Assert.IsEmpty(MobDrops.LinesOf(MobKind.CrossBoot));
+        }
 
         [Test]
         public void GulpInsideSplitsAtOneInThree()
