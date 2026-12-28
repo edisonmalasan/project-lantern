@@ -43,7 +43,7 @@ namespace Lantern.Tests.Rules
                 (type.Width, type.Height, type.Hold, type.Item, type.Shines, type.IsRoomLight, type.Head));
             Assert.AreEqual(kind == ItemKind.ConeLamp ? 3 : 8, Prices.Pays(new Thing(kind, 1)).Coins);
 
-            Pc reed = Joined(1, 160.5f, With(new Stack(kind, 1)));
+            Pc reed = Joined(1, 160.5f, With(new Stack(new Thing(kind, 2), 1)));
             Assert.IsFalse(reed.Guest.Objects.Lights.Any());
         }
 
@@ -123,22 +123,20 @@ namespace Lantern.Tests.Rules
                 {
                     bool wall = x == 158 || x == 169 || y == Ground + 5;
                     truth[new Spot(x, y)] = wall
-                        ? new Block(BlockKind.Stone, wall: WallKind.Stone)
-                        : new Block(BlockKind.None, wall: WallKind.Stone);
+                        ? new Block(BlockKind.Stone, wall: WallKind.BuiltStone)
+                        : new Block(BlockKind.None, wall: WallKind.BuiltStone);
                 }
             var door = new Spot(158, Ground);
-            truth[door] = new Block(BlockKind.None, wall: WallKind.Stone);
-            truth[new Spot(158, Ground + 1)] = new Block(BlockKind.None, wall: WallKind.Stone);
+            truth[door] = new Block(BlockKind.None, wall: WallKind.BuiltStone);
+            truth[new Spot(158, Ground + 1)] = new Block(BlockKind.None, wall: WallKind.BuiltStone);
             objects.Put(new WorldObject(ItemKind.Door, door));
             objects.Put(new WorldObject(ItemKind.Table, new Spot(164, Ground)));
             objects.Put(new WorldObject(ItemKind.Chair, new Spot(166, Ground)));
 
             Assert.IsFalse(RoomCheck.FromDoor(truth, objects, door, 160.5f).Report.IsRoom, "no light before placing");
 
-            SavedCharacter who = With(new Stack(kind, 1), new Stack(ItemKind.BellPull, 1));
+            SavedCharacter who = With(new Stack(new Thing(kind, 2), 1), new Stack(ItemKind.BellPull, 1));
             Pc reed = isTheHosts ? JoinedHere(1, 160.5f, who) : Joined(1, 160.5f, who);
-            var moved = new List<(int Player, Body Place, MovedWhy Why)>();
-            reed.Guest.Moved += (p, place, why) => moved.Add((p, place, why));
             Assert.AreEqual(Refusal.None, reed.Guest.PutObject(FindPlace(reed, kind), spot, reed.Body, Nobody));
             Play(0.3);
 
@@ -173,7 +171,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.ToLamp(reed.Body);
             Play(0.3);
             AssertStands(reed.Player, 100, 3);
-            Assert.AreEqual(162 + 1.5f, moved.Last().Place.X, 0.01f);
+            Assert.AreEqual(162 + 1.5f, reed.Body.X, 0.01f);
 
             // Save, reopen and let a late friend see the placed lamp.
             SavedWorld saved = SavedAndOpened();
@@ -197,7 +195,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ThumbSkatesKeepGripOnIceClearIceAndFrostGulpStripsOnOwnerPc([Values] bool isTheHosts)
+        public void ThumbSkatesKeepGripOnIceClearIceAndFrostGulpStripsOnOwnerPc([Values] bool isTheHosts, [Values] bool hidden)
         {
             var iceSpot = new Spot(170, Ground - 1);
             var clearIceSpot = new Spot(174, Ground - 1);
@@ -212,17 +210,12 @@ namespace Lantern.Tests.Rules
             Play(0.3);
 
             // 1. Worn (normal and hidden): full grip everywhere.
-            foreach (bool hidden in new[] { false, true })
-            {
-                Pc worn = isTheHosts
-                    ? JoinedHere(1, 161.5f, WearingAccessory(ItemKind.ThumbSkates, hidden))
-                    : Joined(1, 161.5f, WearingAccessory(ItemKind.ThumbSkates, hidden));
-                Assert.IsFalse(worn.Guest.IsOnIce(onStrip));
-                Assert.IsFalse(worn.Guest.IsOnIce(onIce));
-                Assert.IsFalse(worn.Guest.IsOnIce(onClearIce));
-                if (!isTheHosts)
-                    Leave(worn);
-            }
+            Pc worn = isTheHosts
+                ? JoinedHere(1, 161.5f, WearingAccessory(ItemKind.ThumbSkates, hidden))
+                : Joined(1, 161.5f, WearingAccessory(ItemKind.ThumbSkates, hidden));
+            Assert.IsFalse(worn.Guest.IsOnIce(onStrip));
+            Assert.IsFalse(worn.Guest.IsOnIce(onIce));
+            Assert.IsFalse(worn.Guest.IsOnIce(onClearIce));
 
             // 2. Unworn in bag (including favourite) and Owed: still slippery on all three.
             SavedCharacter unwornBag = NewCharacter("Unworn");
@@ -239,20 +232,15 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ParasolHatHalvesFreeFallOnlyWhenWornAndHoldingUp([Values] bool isTheHosts)
+        public void ParasolHatHalvesFreeFallOnlyWhenWornAndHoldingUp([Values] bool isTheHosts, [Values] bool hidden)
         {
-            foreach (bool hidden in new[] { false, true })
-            {
-                Pc worn = isTheHosts
-                    ? JoinedHere(1, 160.5f, WearingAccessory(ItemKind.ParasolHat, hidden))
-                    : Joined(1, 160.5f, WearingAccessory(ItemKind.ParasolHat, hidden));
-                Assert.AreEqual(10f, worn.Guest.FallLimit(20f, up: true, dashing: false, forced: false));
-                Assert.AreEqual(20f, worn.Guest.FallLimit(20f, up: false, dashing: false, forced: false));
-                Assert.AreEqual(20f, worn.Guest.FallLimit(20f, up: true, dashing: true, forced: false));
-                Assert.AreEqual(20f, worn.Guest.FallLimit(20f, up: true, dashing: false, forced: true));
-                if (!isTheHosts)
-                    Leave(worn);
-            }
+            Pc worn = isTheHosts
+                ? JoinedHere(1, 160.5f, WearingAccessory(ItemKind.ParasolHat, hidden))
+                : Joined(1, 160.5f, WearingAccessory(ItemKind.ParasolHat, hidden));
+            Assert.AreEqual(10f, worn.Guest.FallLimit(20f, up: true, dashing: false, forced: false));
+            Assert.AreEqual(20f, worn.Guest.FallLimit(20f, up: false, dashing: false, forced: false));
+            Assert.AreEqual(20f, worn.Guest.FallLimit(20f, up: true, dashing: true, forced: false));
+            Assert.AreEqual(20f, worn.Guest.FallLimit(20f, up: true, dashing: false, forced: true));
 
             SavedCharacter unwornBag = NewCharacter("Unworn");
             unwornBag.Bag.Put(1, new Stack(ItemKind.ParasolHat, 1), favourite: true);

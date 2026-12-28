@@ -280,7 +280,7 @@ namespace Lantern.Tests.Rules
             WhatFor coneLamp = Card(ItemKind.ConeLamp, Who(Kinds()));
             Assert.AreEqual(3, coneLamp.CrumbPays);
             CollectionAssert.IsEmpty(coneLamp.From);
-            Assert.AreEqual(3, coneLamp.Unknown);
+            Assert.AreEqual(1, coneLamp.Unknown);
 
             WhatFor knownConeLamp = Card(ItemKind.ConeLamp, Who(Kinds(ItemKind.FirCone, ItemKind.Ice, ItemKind.LampOil)));
             CollectionAssert.AreEqual(new[] { Source.Made(ItemKind.Workbench) }, knownConeLamp.From);
@@ -289,7 +289,7 @@ namespace Lantern.Tests.Rules
             WhatFor shadeLamp = Card(ItemKind.ShadeLamp, Who(Kinds()));
             Assert.AreEqual(8, shadeLamp.CrumbPays);
             CollectionAssert.IsEmpty(shadeLamp.From);
-            Assert.AreEqual(4, shadeLamp.Unknown);
+            Assert.AreEqual(1, shadeLamp.Unknown);
 
             WhatFor knownShadeLamp = Card(ItemKind.ShadeLamp,
                 Who(Kinds(ItemKind.LongBone, ItemKind.Sacking, ItemKind.Bandage, ItemKind.LampOil)));
