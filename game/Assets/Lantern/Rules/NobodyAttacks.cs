@@ -18,7 +18,12 @@ namespace Lantern.Rules
     {
         /// <summary>The little door of his stove, a part only while it is open.</summary>
         Door = 1,
-        Set = 2
+        Set = 2,
+        // One sign per kind of furniture. Its position is the middle of the lower edge.
+        GlowLight = 3, GlowTable = 4, GlowChair = 5,
+        CountedLight = 6, CountedTable = 7, CountedChair = 8,
+        TippedLight = 9, TippedTable = 10, TippedChair = 11,
+        TippedTurnLight = 12, TippedTurnTable = 13, TippedTurnChair = 14
     }
 
     /// <summary>

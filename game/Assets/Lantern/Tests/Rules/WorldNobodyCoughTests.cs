@@ -31,6 +31,8 @@ namespace Lantern.Tests.Rules
         // Each PC flies the balls for its own player, and says every hit three times.
         private void FliesOut(BossAttack cough, params Pc[] all)
         {
+            WaitFor(() => all.All(pc => pc.Guest.Attacks.TryGetValue(NobodyHome.Number, out BossAttack heard)
+                && heard.Number == cough.Number));
             var flights = all.Select(pc => new CoughFlight((NobodyCough)NobodyOrders.Strike(AttackOn(pc), house), truth)).ToList();
             float since = (float)(now - cough.Begins);
             while (since < 1.5f)
@@ -94,8 +96,10 @@ namespace Lantern.Tests.Rules
             TheDimBegins();
             BossAttack cough = NextCough(friend);
             HurtBy by = HurtBy.Boss(NobodyHome.Number, cough.Number);
-            foreach (int ball in new[] { 0, 1, 2, 1 })
-                friend.Guest.StopShot(by, ball, now, friend.Body);
+            foreach (int ball in new[] { 0, 1, 2 })
+                Assert.IsTrue(friend.Guest.StopShot(by, ball, now, friend.Body));
+            Fight(0.3);
+            Assert.IsTrue(friend.Guest.StopShot(by, 1, now, friend.Body), "the earlier refusals made room for another request");
             Fight(0.5);
 
             Assert.AreEqual(3, friend.Guest.StopsLeft(now));
