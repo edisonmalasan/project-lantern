@@ -7,7 +7,7 @@ import { readPng, writePng } from './sheet.mjs';
 import { Picture, lay, move, sized, chain } from './painted.mjs';
 import { minDanger66, nearestDanger, signal, dangers } from './painted-light.mjs';
 import { parts } from './night-twin-parts.mjs';
-import { light, proof, lane } from './night-twin-view.mjs';
+import { light, proof, lane, bearing, turning } from './night-twin-view.mjs';
 
 const path=name=>fileURLToPath(new URL('../'+name,import.meta.url));
 const file=path('art/first-world/night-twins');
@@ -95,6 +95,21 @@ function checkMarks(cuts) {
 }
 
 function checkWarnings(cuts) {
+  for (const name of ['boot-calm','umbrella-open']) {
+    for (const [mood,deadline,time] of [['Calm',30,21.99],['Calm',0,22.1],['Calmed',30,22.1],['Calm',30,30]])
+      assert.deepEqual(turning(name,mood,deadline,time),{});
+    assert.deepEqual(turning(name,'Calm',30,22.125),turning(name,'Calm',37,29.125),'Pause shifted beat');
+  }
+  assert(turning('boot-calm','Calm',30,22.2).lift>13);
+  assert(turning('boot-calm','Calm',30,22.31).squash<.85);
+  assert.equal(turning('umbrella-open','Calm',30,22).swap,'umbrella-shut-dart');
+  assert.deepEqual(turning('umbrella-open','Calm',30,22.25),{});
+  const first={act:'Warns',x:0,y:1.5,aimX:1.2,aimY:1};
+  const warning=bearing(first,{left:-10,right:10,floor:.45,top:8});
+  assert(Math.abs(warning[2]-2.52)<1e-6);
+  assert.equal(bearing({...first,act:'Goes'}),null);
+  assert.deepEqual(bearing({act:'Strikes',x:-.63,y:1.2375,fromX:0,fromY:1.5,aimX:-2.52,aimY:.45}),
+    [0,1.5,-2.52,-1.05],'Use the new bearing from release, even mid-dive');
   const boot=cuts.get('boot-cross'), dart=cuts.get('umbrella-shut-dart');
   const glow=cuts.get('wait-glow'), star=cuts.get('boot-lace-glint');
   assert(glow.ownLight && star.ownLight);
