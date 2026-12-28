@@ -395,9 +395,9 @@ namespace Lantern.Tests.Rules
         }
 
         // These numbers may change only when a change is meant to change the Small Worlds.
-        [TestCase(1ul, 0ul)]
-        [TestCase(2ul, 0ul)]
-        [TestCase(42ul, 0ul)]
+        [TestCase(1ul, 1782798964175470227ul)]
+        [TestCase(2ul, 12007467212440668052ul)]
+        [TestCase(42ul, 16589780614906454902ul)]
         public void TheSameSeedGivesTheSamePlanForEver(ulong seed, ulong expected)
         {
             SmallPlan plan = null;

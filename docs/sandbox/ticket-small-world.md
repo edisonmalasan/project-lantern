@@ -197,3 +197,12 @@ Then two or three lines in CLAUDE.md at `WorldMaker`: what `SmallPlan.Draw` give
 1. **A Whitewood shaft across Rare 1's way** (columns 580, 586, 588 or 594, 26 attempts in 100): that attempt is thrown away. No shared landing. The player then never meets a way down just there; nothing else changes.
 2. **The drift to Flame 1** may be up to 104 columns long.
 3. **Granted:** `SaveFile.Version` 23, plan format 3, maker step 56.
+
+**What building it showed** (slices 1 and 2, `SmallPlaces.cs` and `SmallPlan.cs`):
+
+- **Flame 1 can stand one row lower,** at 399. Where the Meadow's west shaft turns aside at the Dark Square, the drift of that turn has its floor in row 402, and that is the highest row of a tunnel with its floor at 399. The search finds the next row by itself. The paper count did not look at this.
+- The search takes the rows and columns of each nook from one window (`SmallPlaces.Windows`): one row high on a road, one Spot for rare 1 and rare 2, 395 to 415 for flames 1 and 2. So it needs no rule of its own for roads.
+- A shaft keeps one column to the ways into other places too, not only to the rooms. That is what ends an attempt at rare 1.
+- The Belfry and Crumb's pocket are not asked for in the search, for nothing comes near them; the test over 200 seeds checks that.
+- The fixed numbers of today's 800 × 240 Worlds are in `TheSameSeedGivesTheSameLargerWorldForEver`, under a name of its own, so that the lists of mistakes can leave out just that one.
+- "The step back goes two back" is no planted mistake: it needs more than one changed line. `TheOneBeforeStepsBackAndNoOther` asks for it.
