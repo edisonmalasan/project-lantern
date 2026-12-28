@@ -1,0 +1,160 @@
+# The reserved places of the Small World: slices 1 and 2 of docs/sandbox/ticket-small-world.md. How: the top of
+# tools/break_rules.py.
+
+[[break]]
+name = "the turned World forgets the width of a place"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'new Area(Width - area.X - area.Width, area.Y'
+new = 'new Area(Width - area.X, area.Y'
+
+[[break]]
+name = "the last column becomes the first"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'new Spot(Width - 1 - spot.X, spot.Y)'
+new = 'new Spot(Width - spot.X, spot.Y)'
+
+[[break]]
+name = "west becomes east"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'side == West ? East : side'
+new = 'side == West ? West : side'
+
+[[break]]
+name = "east becomes west"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'side == East ? West : side;'
+new = 'side;'
+
+[[break]]
+name = "the way into a turned place is turned"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'SmallPlaces.Mirrored(Bounds), SmallPlaces.Mirrored(Side), For)'
+new = 'SmallPlaces.Mirrored(Bounds), Side, For)'
+
+[[break]]
+name = "a turned place still says what it is for"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'SmallPlaces.Mirrored(Side), For)'
+new = 'SmallPlaces.Mirrored(Side))'
+
+[[break]]
+name = "the fills are turned"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'Select(fill => SmallPlaces.Mirrored(fill))'
+new = 'Select(fill => fill)'
+
+[[break]]
+name = "the turned fills are from west to east"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'Fills.Reverse().Select'
+new = 'Fills.Select'
+
+[[break]]
+name = "the molten goes to row 30"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'new Area(682, 22, 36, 9)'
+new = 'new Area(682, 22, 36, 10)'
+
+[[break]]
+name = "the lake goes to row 183"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'new Area(1573, 168, 9, 16)'
+new = 'new Area(1573, 168, 9, 17)'
+
+[[break]]
+name = "the tank goes to row 207"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'new Area(1332, 196, 35, 12)'
+new = 'new Area(1332, 196, 35, 13)'
+
+[[break]]
+name = "a basin has walls"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'new Area(1182, 22, 36, 9)'
+new = 'new Area(1181, 22, 37, 9)'
+
+[[break]]
+name = "a basin has a floor"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'new Area(1682, 22, 36, 9)'
+new = 'new Area(1682, 21, 36, 10)'
+
+[[break]]
+name = "the divider is three wide"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'new Area(1522, 168, 48, 16)'
+new = 'new Area(1522, 168, 49, 16)'
+
+[[break]]
+name = "the bands have the widths of the sheet"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = '''272, 461),
+            new SmallBand("Whitewood", 462,'''
+new = '''272, 462),
+            new SmallBand("Whitewood", 463,'''
+
+[[break]]
+name = "the bands touch"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'new SmallBand("Big Green", 1348,'
+new = 'new SmallBand("Big Green", 1349,'
+
+[[break]]
+name = "the City lies in its rows"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'new Area(682, 270, 426, 141)'
+new = 'new Area(682, 270, 426, 142)'
+
+[[break]]
+name = "a place is where the sheet has it"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = '"ice_hall", 520, 385'
+new = '"ice_hall", 520, 386'
+
+[[break]]
+name = "a place is what the sheet says"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'Place(LaterHall, "exchange"'
+new = 'Place(Footprint, "exchange"'
+
+[[break]]
+name = "a place says what it is for"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = '"exchange_approach", 538, 250, 4, 26, West, "exchange"'
+new = '"exchange_approach", 538, 250, 4, 26, West'
+
+[[break]]
+name = "the whole nook stands in its columns"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'last - first + 2 - NookWidth'
+new = 'last - first + 1'
+
+[[break]]
+name = "a flame has the columns of the sheet"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'OnTheStreet("flame_5", 1240, 1359)'
+new = 'OnTheStreet("flame_5", 1240, 1360)'
+
+[[break]]
+name = "no nook stands in the floor of the street"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'last, 351, 351)'
+new = 'last, 350, 351)'
+
+[[break]]
+name = "no nook stands in the floor of the low road"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'last, 141, 141)'
+new = 'last, 140, 141)'
+
+[[break]]
+name = "a cellar is in rows 395 to 415"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'last, 395, 415)'
+new = 'last, 395, 416)'
+
+[[break]]
+name = "rare 1 has one Spot"
+file = "game/Assets/Lantern/Rules/Making/SmallPlaces.cs"
+old = 'new Area(590, 400, 1, 1)'
+new = 'new Area(590, 400, 2, 1)'

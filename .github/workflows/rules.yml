@@ -73,6 +73,9 @@ jobs:
             echo "== $check"
             python3 "tools/$check.py" || status=1
           done
+          echo "== check_places"
+          python3 tools/check_places.py || status=1
+          python3 tools/check_places.py --test || status=1
           exit $status
 
   # Players have Windows, and some tests of real files run only there.
