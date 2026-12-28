@@ -161,6 +161,8 @@ namespace Lantern.Rules
         MobHit = 148,
         FriendHand = 149,
         WorldCue = 150,
+        NightState = 151,
+        NightNotice = 152,
         Conker = 153,
         ThighBone = 154
     }
@@ -194,7 +196,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 66;
+        public const ushort Version = 67;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {

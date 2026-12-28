@@ -1,0 +1,103 @@
+# Twin spawning, slots A..E, stitching, 5-pair cap, <2-pair 5 s rule, wandering, 30 s CrossAt and sync (#98, slice 2R-2).
+
+[[break]]
+name = "night twins: allows two live Boot or Umbrella pairs to share one stitching mark"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "byte stitch = NextFreeStitch();"
+new = "byte stitch = 0;"
+
+[[break]]
+name = "night twins: spawns two held pairs in a burst when two pairs clear together"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "heldArrivals = Math.Min(heldArrivals + 1, 1);"
+new = "heldArrivals = heldArrivals + 1;"
+
+[[break]]
+name = "night twins: lowers PeakPlayers when a friend leaves"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "if (next <= PeakPlayers)"
+new = "if (next == PeakPlayers)"
+
+[[break]]
+name = "night twins: spawns only one twin when the second footprint is occupied"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "if (!leftFree || !rightFree)"
+new = "if (!leftFree)"
+
+[[break]]
+name = "night twins: lets a twin wander past X + 29"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "else if (x > maxX)"
+new = "else if (false)"
+
+[[break]]
+name = "night twins: sets NextPairIn to 5 in every step so the second pair never comes"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "NextPairIn = Math.Min(NextPairIn, MinLowPopulationSeconds);"
+new = "NextPairIn = MinLowPopulationSeconds;"
+
+[[break]]
+name = "night twins: holds back the second pair of a lone player until 0:15"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "if (LivePairsCount < 2)"
+new = "if (LivePairsCount < 1)"
+
+[[break]]
+name = "night twins: draws a third pair of Boots or Umbrellas"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "bool allowCrossable = crossableLivePairs < 2;"
+new = "bool allowCrossable = crossableLivePairs < 3;"
+
+[[break]]
+name = "night twins: lets a Ghost count as standing near the plot"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = "if (guest.Stands && guest.Seen is Body seen)"
+new = "if (guest.Seen is Body seen)"
+
+[[break]]
+name = "night twins: begins the 30 s countdown anew when a player comes back"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "twin.TimerLeft = Math.Min(twin.TimerLeft, CrossSeconds);"
+new = "twin.TimerLeft = CrossSeconds;"
+
+[[break]]
+name = "night twins: hears of eleven twins"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "byte twinCount = Messages.ReadUpTo(reader, WorldNight.MaxLivePairs * 2);"
+new = "byte twinCount = Messages.ReadUpTo(reader, WorldNight.MaxLivePairs * 2 + 1);"
+
+[[break]]
+name = "night twins: hears of a sixth stitching mark"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "byte stitch = Messages.ReadUpTo(reader, WorldNight.MaxLivePairs - 1);"
+new = "byte stitch = Messages.ReadUpTo(reader, WorldNight.MaxLivePairs);"
+
+[[break]]
+name = "night twins: hears of five slowed players"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "byte slowedCount = Messages.ReadUpTo(reader, 4);"
+new = "byte slowedCount = Messages.ReadUpTo(reader, 5);"
+
+[[break]]
+name = "night twins: hears of twins at the warning"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "if (phase != NightPhase.Open && twinCount > 0)"
+new = "if (false)"
+
+[[break]]
+name = "night twins: hears of a Glove that turns cross"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "if (crossAt < 0 || (!canCross && crossAt != 0))"
+new = "if (crossAt < 0)"
+
+[[break]]
+name = "night twins: hears of a twin of no kind"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "                var kind = (LostThingKind)Messages.ReadUpTo(reader, (int)LostThingKind.Umbrella);\n                if (kind < LostThingKind.Glove)\n                    throw new InvalidDataException(\"A Night twin has an unknown kind.\");\n"
+new = "                var kind = (LostThingKind)Messages.ReadUpTo(reader, (int)LostThingKind.Umbrella);\n"
+
+[[break]]
+name = "night twins: hears of a twin of a sixth kind"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "                var kind = (LostThingKind)Messages.ReadUpTo(reader, (int)LostThingKind.Umbrella);\n                if (kind < LostThingKind.Glove)\n                    throw new InvalidDataException(\"A Night twin has an unknown kind.\");\n"
+new = "                var kind = (LostThingKind)Messages.ReadUpTo(reader, (int)LostThingKind.Umbrella + 1);\n                if (kind < LostThingKind.Glove)\n                    throw new InvalidDataException(\"A Night twin has an unknown kind.\");\n"

@@ -928,7 +928,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.WakeNeedsLight += () => tips++;
             Assert.AreEqual(Refusal.None, reed.Guest.Hold(ThreadEnd.OnObject(Baker), reed.Body));
             Assert.AreEqual(3, reed.Guest.LightLeft);
-            byte[] answer = { 71, 1, 0, 0, 0, 27 };
+            byte[] answer = { 71, 1, 0, 0, 0, 28 };
             reed.Guest.Hear(answer);
             Assert.IsTrue(reed.Guest.Held.IsWake);
             Assert.AreEqual(0, tips);

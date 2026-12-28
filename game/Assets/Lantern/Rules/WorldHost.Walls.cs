@@ -6,6 +6,8 @@ namespace Lantern.Rules
         private void PlaceWall(Asked asked, Spot spot, WallKind wall)
         {
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : IsKept(spot) ? Refusal.Protected : WallBag.Take(asked.Bag.Copy(), wall);
+            if (refusal != Refusal.TooFast && IsStallProtected(spot))
+                refusal = Refusal.StallProtected;
             BlockAnswer answer = refusal == Refusal.None
                 ? blocks.Decide(asked.Player, BlockRequest.PlaceWall(asked.Number, spot, asked.There.X, asked.There.Y, wall), asked.Seen, OthersThan(asked.Guest))
                 : new BlockAnswer(asked.Number, spot, refusal, world[spot]);
@@ -24,6 +26,8 @@ namespace Lantern.Rules
             // Out of the same time as digging: they have only one pair of hands. Null without a hammer: then the rules say why.
             double takes = (WallDigging.SecondsFor(hammer) ?? 0) / WallDigging.MostInASwing;
             Refusal refusal = asked.IsTooFast || takes > asked.Guest.Digging ? Refusal.TooFast : IsKept(spot) ? Refusal.Protected : Refusal.None;
+            if (refusal != Refusal.TooFast && IsStallProtected(spot))
+                refusal = Refusal.StallProtected;
             BlockAnswer answer = refusal == Refusal.None
                 ? blocks.Decide(asked.Player, BlockRequest.BreakWall(asked.Number, spot, asked.There.X, asked.There.Y, hammer, saw), asked.Seen, OthersThan(asked.Guest))
                 : new BlockAnswer(asked.Number, spot, refusal, world[spot]);

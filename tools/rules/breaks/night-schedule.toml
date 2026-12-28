@@ -1,0 +1,103 @@
+# Schedule, two looks at the plot, StallProtected and dawn (#98, slice 2R-1).
+
+[[break]]
+name = "night: triggers first Night on the 1st Dim after Old Hush instead of the 2nd"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "FirstNightDay = bosses.BeatenOn(Hush.Number).Value + (bosses.FirstWonInDim(Hush.Number) ? 2 : 1);"
+new = "FirstNightDay = bosses.BeatenOn(Hush.Number).Value + (bosses.FirstWonInDim(Hush.Number) ? 1 : 0);"
+
+[[break]]
+name = "night: forgets Bright roll on reload"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "return (fDone, fDay == -1 ? (long?)null : fDay, lDay == -1 ? (long?)null : lDay, rDay, tHas, pend, p, pk, wDay, dDay);"
+new = "return (fDone, fDay == -1 ? (long?)null : fDay, lDay == -1 ? (long?)null : lDay, -1, false, pend, p, pk, wDay, dDay);"
+
+[[break]]
+name = "night: checks WaitBuilt distance to the plot edge instead of the stall rectangle"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "Area stall = StallOf(plot);"
+new = "Area stall = plot;"
+
+[[break]]
+name = "night: treats a World-maker tree outside the plot as a player placement"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "(objects[spot] is WorldObject it && !it.IsOfTheWorld)"
+new = "objects[spot] != null"
+
+[[break]]
+name = "night: skips checking objects and planted things in the plot air"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "world[spot].Kind != BlockKind.None || !objects.IsFree(spot)"
+new = "world[spot].Kind != BlockKind.None"
+
+[[break]]
+name = "night: skips WaitBoss when a boss is fighting"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "return isBossFighting ? NightWaitReason.WaitBoss : NightWaitReason.None;"
+new = "return NightWaitReason.None;"
+
+[[break]]
+name = "night: stops waiting for a boss immediately at Dim start"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "public const double WarningSeconds = 60, BossWaitSeconds = 3 * 60, BuiltKeepClear = 10;"
+new = "public const double WarningSeconds = 60, BossWaitSeconds = -1, BuiltKeepClear = 10;"
+
+[[break]]
+name = "night: still opens when a boss falls after 3:00 into the Dim"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "if (dimSeconds > BossWaitSeconds)"
+new = "if (false)"
+
+[[break]]
+name = "night: opens when a boss falls without rechecking a spoilt plot"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "NightWaitReason reason = PlotProblem(world, objects, plot, isBossFighting);"
+new = "NightWaitReason reason = bossWaitedDay == clock.Day ? NightWaitReason.None : PlotProblem(world, objects, plot, isBossFighting);"
+
+[[break]]
+name = "night: allows Nights every two days instead of three"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "private const int CooldownDays = 3,"
+new = "private const int CooldownDays = 2,"
+
+[[break]]
+name = "night: protects the plot during the 60 s warning too"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = "night.Phase == NightPhase.Open && stallPlot is Area plot && plot.Contains(spot);"
+new = "night.Phase != NightPhase.None && stallPlot is Area plot && plot.Contains(spot);"
+
+[[break]]
+name = "night: lets beds run at 5x from the warning through dawn"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "hasPlot && (Phase != NightPhase.None"
+new = "false && (Phase != NightPhase.None"
+
+[[break]]
+name = "night: returns Protected instead of StallProtected on Dig"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ": IsStallProtected(spot) ? new BlockAnswer(asked.Number, spot, Refusal.StallProtected, world[spot])"
+new = ": IsStallProtected(spot) ? new BlockAnswer(asked.Number, spot, Refusal.Protected, world[spot])"
+
+[[break]]
+name = "night: ignores a friend joining in the middle for PeakPlayers and Goal"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = "bool grew = night.GrowPeakPlayers(StandingPlayersCount());"
+new = "bool grew = false;"
+
+[[break]]
+name = "night: wipes Own[0] when Old Hush first falls in the Dim"
+file = "game/Assets/Lantern/Rules/WorldBosses.cs"
+old = "it.Own = new byte[] { it.Own.Length > 0 ? it.Own[0] : (byte)0, 1 };"
+new = "it.Own = new byte[] { 0, 1 };"
+
+[[break]]
+name = "night: late first look past 3:00 into Dim still opens at once"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "else if (BossWaitSeconds < dimSeconds)"
+new = "else if (false)"
+
+[[break]]
+name = "night: skips reading saved Night state from Version 19 files"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "if (version >= NightVersion)"
+new = "if (version > NightVersion)"

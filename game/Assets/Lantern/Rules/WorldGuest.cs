@@ -110,6 +110,8 @@ namespace Lantern.Rules
         /// <summary>Digs with the pick that is worn. None if it may: then it is dug here at once, and the Host is asked.</summary>
         public Refusal Dig(Spot spot, Body player)
         {
+            if (IsStallProtected(spot))
+                return Refusal.StallProtected;
             if (!IsIn)
                 return Refusal.Protected;
             int pick = character.Bag.PowerOf(Tool.Pick);
@@ -137,6 +139,8 @@ namespace Lantern.Rules
         /// </summary>
         public Refusal Place(int bagPlace, Spot spot, BlockShape shape, Body player, IEnumerable<Body> others)
         {
+            if (IsStallProtected(spot))
+                return Refusal.StallProtected;
             if (!IsIn)
                 return Refusal.Protected;
             Thing thing = Seen(bagPlace);
@@ -176,6 +180,7 @@ namespace Lantern.Rules
             ObjectType type = ObjectType.Of(thing.Kind);
             Refusal refusal = type == null ? Refusal.CannotBePlaced
                 : Ground != null && WorldObject.SpotsOf(spot, type.Width, type.Height).Any(Ground.IsUnknown) ? Refusal.Protected
+                : WorldObject.SpotsOf(spot, type.Width, type.Height).Any(IsStallProtected) ? Refusal.StallProtected
                 : Objects.MayPlace(type.Kind, spot, player, others);
             if (refusal != Refusal.None)
                 return refusal;
@@ -194,6 +199,8 @@ namespace Lantern.Rules
             WorldObject it = IsIn ? Objects[spot] : null;
             if (it == null)
                 return Refusal.NothingThere;
+            if (it.Spots.Any(IsStallProtected))
+                return Refusal.StallProtected;
             Ask(MessageKind.TakeObject, player, writer =>
             {
                 Messages.Write(writer, spot);
@@ -477,7 +484,7 @@ namespace Lantern.Rules
                 TakeObjects(reader);
             else if (kind == MessageKind.Done)
             {
-                (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NotForSale)));
+                (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.StallProtected)));
                 // Nobody pressed anything to pick a thing up: that it was gone, or had no room after all, is no news.
                 bool wasPickUp = moving.TryGetValue(number, out Moving asked) && asked.Loose != null;
                 IsGathered(number);
@@ -506,7 +513,7 @@ namespace Lantern.Rules
                 && !HearOfWeapons(kind, reader) && !HearOfPorchLights(kind, reader) && !HearOfBells(kind, reader) && !HearOfBurning(kind, reader) && !HearOfJars(kind, reader) && !HearOfFinds(kind, reader)
                 && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader) && !HearOfBalls(kind, reader) && !HearOfIce(kind, reader) && !HearOfRooms(kind, reader)
                 && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader) && !HearOfConkers(kind, reader) && !HearOfBones(kind, reader)
-                && !HearOfAdvice(kind, reader))
+                && !HearOfAdvice(kind, reader) && !HearOfNight(kind, reader))
                 HearOfBosses(kind, reader);
         }
 
@@ -637,7 +644,8 @@ namespace Lantern.Rules
             var cameOut = (BlockKind)reader.ReadUInt16();
             var shape = (BlockShape)reader.ReadByte();
             var cameDown = (WallKind)reader.ReadUInt16();
-            if (refusal > Refusal.WallThere || !BlockType.IsKnown(cameOut) || shape > Block.NewestShape || !WallType.IsKnown(cameDown))
+            if (refusal > Refusal.WallThere && refusal != Refusal.StallProtected
+                || !BlockType.IsKnown(cameOut) || shape > Block.NewestShape || !WallType.IsKnown(cameDown))
                 throw new InvalidDataException("There is no such answer.");
             return new BlockAnswer(number, spot, refusal, truth, cameOut, cameOutShape: shape, cameDown: cameDown);
         }

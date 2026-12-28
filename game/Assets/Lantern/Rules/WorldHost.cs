@@ -82,6 +82,7 @@ namespace Lantern.Rules
             // The Mobs they know, as they were told of them last, and when they may hear again where those are.
             public readonly Dictionary<int, MobState> Mobs = new Dictionary<int, MobState>();
             public double MobsNext;
+            public double NightTwinsNext;
             // The bees and coins they know.
             public readonly HashSet<int> Bees = new HashSet<int>(), Coins = new HashSet<int>();
             // Null until they were let in. How everybody was told of it last, and which attacks hit them a moment ago.
@@ -203,7 +204,7 @@ namespace Lantern.Rules
         public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null,
             Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null, WorldBosses bosses = null,
             WorldFinds finds = null, WorldPlan plan = null, Guid id = default, WorldRooms rooms = null, WorldResidents residents = null,
-            WorldShop shop = null)
+            WorldShop shop = null, WorldNight night = null, Area? stallPlot = null)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
@@ -221,6 +222,8 @@ namespace Lantern.Rules
             this.residents = residents ?? WorldResidents.From(plan, world, objects, this.rooms);
             this.shop = shop ?? new WorldShop();
             Counters = ResidentCounter;
+            this.night = night ?? new WorldNight();
+            this.stallPlot = ValidatePlot(world, stallPlot) ?? FindStallPlot(world, plan);
             objects.Removed += (it, kept) => checkPocket = true;
             objects.Added += it => checkWay = true;
             objects.Removed += (it, kept) => checkWay = true;
@@ -244,7 +247,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>For a World that was opened or made: everything of it that is saved.</summary>
-        public WorldHost(SavedWorld saved, ThreadTuning threads = null, Func<ItemKind, Weapon> weapons = null)
+        public WorldHost(SavedWorld saved, ThreadTuning threads = null, Func<ItemKind, Weapon> weapons = null, Area? stallPlot = null)
             : this((saved ?? throw new ArgumentNullException(nameof(saved))).World, saved.Objects, saved.Loose, saved.Visits, threads, weapons,
                 saved.Lamps, saved.Bosses, saved.Finds, saved.Plan, saved.Id, saved.Rooms, saved.Residents, saved.Shop)
         {
@@ -253,6 +256,8 @@ namespace Lantern.Rules
             quests = saved.Quests;
             been = saved.Been;
             advicePlaces = AdvicePlaces.Of(saved.World, saved.Plan);
+            night = saved.Night;
+            this.stallPlot = ValidatePlot(world, stallPlot) ?? FindStallPlot(world, plan);
         }
 
         /// <summary>
@@ -329,6 +334,7 @@ namespace Lantern.Rules
             TellQuests(guest);
             TellAllTraps(guest);
             TellAdvice(guest);
+            TellAllNight(guest);
             CameIn?.Invoke(player);
             return end;
         }
@@ -482,6 +488,7 @@ namespace Lantern.Rules
             StepCaravans(passed);
             StepTraps(passed);
             TendAdvice();
+            StepNight(passed);
             TellBossesHealth();
             TellWorn();
             TellDoors();
@@ -634,6 +641,7 @@ namespace Lantern.Rules
             TellQuests(guest);
             TellAllTraps(guest);
             TellAdvice(guest);
+            TellAllNight(guest);
             CameIn?.Invoke(player);
         }
 
@@ -1092,6 +1100,7 @@ namespace Lantern.Rules
             double takes = (Digging.SecondsFor(world[spot], pick, MostFaster) ?? 0) / MostInASwing;
             BlockAnswer answer = asked.IsTooFast || takes > asked.Guest.Digging
                 ? new BlockAnswer(asked.Number, spot, Refusal.TooFast, world[spot])
+                : IsStallProtected(spot) ? new BlockAnswer(asked.Number, spot, Refusal.StallProtected, world[spot])
                 : IsKept(spot) ? new BlockAnswer(asked.Number, spot, Refusal.Protected, world[spot])
                 : blocks.Decide(asked.Player, BlockRequest.Dig(asked.Number, spot, asked.There.X, asked.There.Y, pick, saw),
                     asked.Seen, OthersThan(asked.Guest));
@@ -1106,6 +1115,8 @@ namespace Lantern.Rules
         private void Place(Asked asked, Spot spot, BlockShape shape, int place, Thing thing)
         {
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : IsTaken(spot) ? Refusal.Protected : MayUse(asked.Bag, place, thing, shape);
+            if (refusal != Refusal.TooFast && IsStallProtected(spot))
+                refusal = Refusal.StallProtected;
             if (refusal == Refusal.None && IsBridged(spot))
                 refusal = Refusal.SomebodyThere;
             BlockAnswer answer = refusal == Refusal.None
@@ -1142,10 +1153,22 @@ namespace Lantern.Rules
 
         private void UseObject(Asked asked, ObjectRequest request)
         {
-            if (request.What == ObjectRequest.Wish.Place && request.Thing != null && ObjectType.Of(request.Thing.Kind) is ObjectType type
-                && WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsTaken))
+            if (request.What == ObjectRequest.Wish.Place && request.Thing != null && ObjectType.Of(request.Thing.Kind) is ObjectType type)
             {
-                Finish(asked, Refusal.Protected);
+                if (WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsStallProtected))
+                {
+                    Finish(asked, Refusal.StallProtected);
+                    return;
+                }
+                if (WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsTaken))
+                {
+                    Finish(asked, Refusal.Protected);
+                    return;
+                }
+            }
+            if (request.What == ObjectRequest.Wish.Take && objects[request.Spot] is WorldObject taken && taken.Spots.Any(IsStallProtected))
+            {
+                Finish(asked, Refusal.StallProtected);
                 return;
             }
             if (request.What == ObjectRequest.Wish.Place && request.Thing != null && ObjectType.Of(request.Thing.Kind) is ObjectType wide

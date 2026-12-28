@@ -330,7 +330,7 @@ namespace Lantern.Tests.Rules
                     "SomebodyThere=7", "CannotBePlaced=8", "Changed=9", "AlreadyAnswered=10",
                     "NotEmpty=11", "NotInTheBag=12", "TooFast=13", "NotYet=14", "NoRoom=15", "HoldsNoThread=16",
                     "CannotBeUsedUp=17", "NotNeeded=18", "TakenAlready=19", "HasEnough=20", "WallThere=21", "NoLight=22",
-                    "ShopShut=23", "TooFewCoins=24", "SoldOut=25", "NotForSale=26" },
+                    "ShopShut=23", "TooFewCoins=24", "SoldOut=25", "NotForSale=26", "StallProtected=27" },
                 Enum.GetValues(typeof(Refusal)).Cast<Refusal>().Select(value => $"{value}={(int)value}").ToArray());
         }
 
