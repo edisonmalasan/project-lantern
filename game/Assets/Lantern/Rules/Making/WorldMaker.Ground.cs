@@ -171,8 +171,8 @@ namespace Lantern.Rules
 
         private void FillGround(Chance chance)
         {
-            plan.LayerBorder = WavyLine(chance, recipe.LayerBorderRows);
-            int[] hardBand = WavyLine(chance, recipe.HardBandRows);
+            var (border, hardBand) = GroundLines(chance, recipe);
+            plan.LayerBorder = border;
             for (int x = 0; x < recipe.Width; x++)
                 for (int y = 0; y < recipe.Height; y++)
                 {
@@ -196,13 +196,19 @@ namespace Lantern.Rules
             return BlockKind.Stone;
         }
 
+        // Replaying this step also lets the check distinguish stone from hard stone inside a reservation.
+        internal static (int[], int[]) GroundLines(Chance chance, WorldRecipe recipe) =>
+            (WavyLine(chance, recipe.LayerBorderRows, recipe.Width), WavyLine(chance, recipe.HardBandRows, recipe.Width));
+
+        private int[] WavyLine(Chance chance, Amount rows) => WavyLine(chance, rows, recipe.Width);
+
         /// <summary>
         /// Never more than one step between neighbours. In the hard band this is needed: whoever digs down to it
         /// must be able to climb out of every dent.
         /// </summary>
-        private int[] WavyLine(Chance chance, Amount rows)
+        private static int[] WavyLine(Chance chance, Amount rows, int width)
         {
-            var line = new int[recipe.Width];
+            var line = new int[width];
             line[0] = Pick(chance, rows);
             for (int x = 1; x < line.Length; x++)
                 line[x] = Math.Min(Math.Max(line[x - 1] + chance.Range(-1, 1), rows.Least), rows.Most);

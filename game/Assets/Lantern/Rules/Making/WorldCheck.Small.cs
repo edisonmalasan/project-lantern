@@ -59,6 +59,12 @@ namespace Lantern.Rules
                 if (!OnFoot(world, segment, high, low))
                     Report("S1", shaft.Name, low);
 
+                for (int x = a.X; x <= a.Right; x++)
+                {
+                    var above = new Spot(x, top + 1);
+                    if (Digging.GroundOf(world[above].Kind) == Ground.Loose)
+                        Report("S4", shaft.Name, above);
+                }
                 int previous = a.Y;
                 bool broken = false;
                 for (int y = a.Y + 1; y <= top; y++)
@@ -110,12 +116,15 @@ namespace Lantern.Rules
                         }
                     }
                     var above = new Spot(x, a.Top + 1);
-                    if (BlockType.Of(world[above].Kind).Falls)
+                    if (Digging.GroundOf(world[above].Kind) == Ground.Loose)
                         Report("S4", road.Name, above);
                 }
             }
 
             // S3. Only the intended road and shaft interiors can cross an unbuilt reservation.
+            var (_, hardBand) = WorldMaker.GroundLines(new Chance(plan.Seed, plan.Attempt, 2), WorldRecipe.SmallFor(small));
+            if (small.Mirrored)
+                Array.Reverse(hardBand);
             foreach (SmallPlace place in small.Places)
             {
                 Area a = place.Bounds;
@@ -127,10 +136,9 @@ namespace Lantern.Rules
                             continue;
                         var spot = new Spot(x, y);
                         Block block = world[spot];
-                        bool natural = y > SmallPlaces.FlatRow ? block == default
-                            : block.Shape == BlockShape.Full && block.Wall == WallKind.Stone
-                                && (block.Kind == BlockKind.Stone && y > 30 || block.Kind == BlockKind.HardStone && y <= 38);
-                        if (!natural)
+                        Block natural = y > SmallPlaces.FlatRow ? default
+                            : new Block(y <= hardBand[x] ? BlockKind.HardStone : BlockKind.Stone, wall: WallKind.Stone);
+                        if (block != natural)
                         {
                             Report("S3", place.Name, spot);
                             cut = true;
