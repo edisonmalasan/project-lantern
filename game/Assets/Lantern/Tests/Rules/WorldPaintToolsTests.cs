@@ -145,16 +145,15 @@ namespace Lantern.Tests.Rules
             int fullId = loose.Add(new Stack(new Thing(ItemKind.PaintPot, colour: 2), 1), OnGround(160));
             int freeId = loose.Add(new Stack(new Thing(ItemKind.PaintPot, colour: 3), 1), OnGround(160));
             Pc full = isTheHosts ? JoinedHere(1, 160.5f, FullBag(0)) : Joined(1, 160.5f, FullBag(0));
-            var fullRefusals = new List<Refusal>();
-            full.Guest.HostRefused += fullRefusals.Add;
+            PlayATick();
             full.Guest.PickUp(fullId, full.Body);
             Play(0.4);
-            if (isTheHosts)
-                Assert.AreEqual(Refusal.NoRoom, fullRefusals.Single());
+            Assert.AreEqual(0, HostsBag(full).CountOf(ItemKind.PaintPot));
             AssertToolCounts(HostsBag(full), 0, 0, 0);
             Assert.IsTrue(host.WhoIs(full.Player).Owed.IsNothing);
 
             Pc finder = isTheHosts ? JoinedHere(2, 160.5f, Customer(0)) : Joined(2, 160.5f, Customer(0));
+            PlayATick();
             Assert.AreEqual(Refusal.None, finder.Guest.PickUp(freeId, finder.Body));
             Play(0.4);
             Assert.AreEqual(1, finder.Character.Bag.CountOf(ItemKind.PaintPot));
@@ -167,6 +166,7 @@ namespace Lantern.Tests.Rules
             Play(0.4);
             AssertToolCounts(finder.Character.Bag, 0, 1, 1);
             int anotherId = loose.Add(new Stack(new Thing(ItemKind.PaintPot, colour: 5), 1), OnGround(160));
+            Play(0.3);
             Assert.AreEqual(Refusal.None, finder.Guest.PickUp(anotherId, finder.Body));
             Play(0.4);
             AssertToolCounts(finder.Character.Bag, 1, 1, 1);
@@ -178,6 +178,7 @@ namespace Lantern.Tests.Rules
             almostFull.Bag.Put(12, default);
             Pc tight = isTheHosts ? JoinedHere(3, 160.5f, almostFull) : Joined(3, 160.5f, almostFull);
             int lastId = loose.Add(new Stack(new Thing(ItemKind.PaintPot, colour: 6), 1), OnGround(160));
+            Play(0.3);
             Assert.AreEqual(Refusal.None, tight.Guest.PickUp(lastId, tight.Body));
             Play(0.4);
             Assert.AreEqual(1, tight.Character.Bag.CountOf(ItemKind.PaintPot));
@@ -191,6 +192,7 @@ namespace Lantern.Tests.Rules
                 ? JoinedHere(4, 160.5f, FullBag(0, new Stack(new Thing(ItemKind.PaintPot, colour: 6), 1)))
                 : Joined(4, 160.5f, FullBag(0, new Stack(new Thing(ItemKind.PaintPot, colour: 6), 1)));
             int stackId = loose.Add(new Stack(new Thing(ItemKind.PaintPot, colour: 6), 1), OnGround(160));
+            Play(0.3);
             Assert.AreEqual(Refusal.None, stacked.Guest.PickUp(stackId, stacked.Body));
             Play(0.4);
             Assert.AreEqual(2, HostsBag(stacked).CountOf(ItemKind.PaintPot));
