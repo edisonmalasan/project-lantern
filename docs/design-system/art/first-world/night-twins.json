@@ -1,0 +1,143 @@
+{
+  "name": "night-twins",
+  "pixelsPerUnit": 160,
+  "width": 1024,
+  "height": 512,
+  "parts": [
+    {
+      "name": "glove-walk-1",
+      "x": 8,
+      "y": 8,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        71,
+        36
+      ]
+    },
+    {
+      "name": "glove-walk-2",
+      "x": 176,
+      "y": 8,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        71,
+        36
+      ]
+    },
+    {
+      "name": "glove-wait",
+      "x": 344,
+      "y": 8,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        71,
+        128
+      ]
+    },
+    {
+      "name": "hat-walk",
+      "x": 512,
+      "y": 8,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        81,
+        92
+      ]
+    },
+    {
+      "name": "hat-hop",
+      "x": 680,
+      "y": 8,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        82,
+        103
+      ]
+    },
+    {
+      "name": "odd-key",
+      "x": 848,
+      "y": 8,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "bow": [
+        57,
+        65
+      ],
+      "roll": [
+        80,
+        80
+      ],
+      "glint": [
+        25,
+        35
+      ]
+    },
+    {
+      "name": "boot-calm",
+      "x": 8,
+      "y": 176,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 152,
+      "stitch": [
+        46,
+        32
+      ]
+    },
+    {
+      "name": "umbrella-open",
+      "x": 176,
+      "y": 176,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 57,
+      "stitch": [
+        80,
+        57
+      ]
+    },
+    {
+      "name": "odd-key-tag",
+      "x": 848,
+      "y": 344,
+      "width": 64,
+      "height": 64,
+      "hingeX": 54,
+      "hingeY": 10,
+      "stitch": [
+        29,
+        34
+      ]
+    },
+    {
+      "name": "odd-key-glint",
+      "x": 920,
+      "y": 344,
+      "width": 32,
+      "height": 32,
+      "hingeX": 16,
+      "hingeY": 16,
+      "ownLight": true
+    }
+  ]
+}
