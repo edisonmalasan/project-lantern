@@ -146,9 +146,11 @@ namespace Lantern.Rules
 
         private void Brings(Helper mouse, Guest owner, Load load)
         {
-            bool wasBun = Item.IsBun(mouse.Carries);
+            ItemKind kind = loose[load.Id].Kind;
+            bool wasBun = Item.IsBun(kind);
             Guest whom = load.To is int to ? guests[to] : owner;
-            loose.Bring(load.Id, whom.Who.Bag);
+            if (loose.Bring(load.Id, whom.Who.Bag) > 0 && kind == ItemKind.PaintPot && GivePaintTools(whom.Who))
+                TellCharacter(whom);
             if (loose[load.Id].IsNothing)
             {
                 loads.Remove(mouse);

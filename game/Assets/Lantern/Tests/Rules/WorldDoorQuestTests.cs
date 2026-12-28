@@ -304,21 +304,31 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(rewards[4][0].Owed);
             Assert.AreEqual(3, HostsBag(a).CountOf(ItemKind.PaintPot));
             Assert.AreEqual(0, HostsBag(c).CountOf(ItemKind.PaintPot));
-            Assert.AreEqual(3, c.Character.Owed.Things.Sum(s => s.Count));
+            Assert.AreEqual(6, c.Character.Owed.Things.Sum(s => s.Count), "3 pots + 3 tools owed");
             Assert.AreEqual(1, HostsBag(d).CountOf(ItemKind.PaintPot));
-            Assert.AreEqual(2, d.Character.Owed.Things.Sum(s => s.Count));
+            Assert.AreEqual(5, d.Character.Owed.Things.Sum(s => s.Count), "2 pots + 3 tools owed");
+            foreach (Pc pc in new[] { a, b })
+                foreach (ItemKind tool in new[] { ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper })
+                    Assert.AreEqual(1, HostsBag(pc).CountOf(tool), $"player {pc.Player}: {tool}");
 
-            // Freeing 3 slots on Ghost C brings exact same 3 colours from Owed into C's bag!
+            // Freeing 3 slots on Ghost C brings exact same 3 colours from Owed into C's bag; 3 more bring the tools!
             Assert.AreEqual(Refusal.None, Asked(c, c.Guest.Throw(10, 1, c.Body.X, c.Body.Y, c.Body)));
             Assert.AreEqual(Refusal.None, Asked(c, c.Guest.Throw(11, 1, c.Body.X, c.Body.Y, c.Body)));
             Assert.AreEqual(Refusal.None, Asked(c, c.Guest.Throw(12, 1, c.Body.X, c.Body.Y, c.Body)));
             Play(0.5);
             Assert.AreEqual(3, c.Character.Bag.CountOf(ItemKind.PaintPot));
-            Assert.IsTrue(c.Character.Owed.IsNothing);
+            Assert.AreEqual(3, c.Character.Owed.Things.Sum(s => s.Count));
             var cColours = Enumerable.Range(1, Bag.Places - 1)
                 .Where(i => c.Character.Bag[i].Kind == ItemKind.PaintPot)
                 .Select(i => c.Character.Bag[i].Thing.Colour).OrderBy(x => x).ToArray();
             CollectionAssert.AreEquivalent(new[] { rewards[3][0].First, rewards[3][0].Second, rewards[3][0].Third }, cColours);
+            Assert.AreEqual(Refusal.None, Asked(c, c.Guest.Throw(13, 1, c.Body.X, c.Body.Y, c.Body)));
+            Assert.AreEqual(Refusal.None, Asked(c, c.Guest.Throw(14, 1, c.Body.X, c.Body.Y, c.Body)));
+            Assert.AreEqual(Refusal.None, Asked(c, c.Guest.Throw(15, 1, c.Body.X, c.Body.Y, c.Body)));
+            Play(0.5);
+            Assert.IsTrue(c.Character.Owed.IsNothing);
+            foreach (ItemKind tool in new[] { ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper })
+                Assert.AreEqual(1, c.Character.Bag.CountOf(tool), tool.ToString());
 
             // Late joiner after done gets no reward & no colours; save/reopen keeps done & null mark.
             Leave(d);
@@ -358,7 +368,11 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, ref1.Count + ref2.Count);
             Assert.AreEqual(Refusal.Taken, ref1.Concat(ref2).Single());
             foreach (Pc p in new[] { p1, p2, p3, p4 })
+            {
                 Assert.AreEqual((1, 60, 3), (paidCounts[p.Player], Coins(p), HostsBag(p).CountOf(ItemKind.PaintPot)));
+                foreach (ItemKind tool in new[] { ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper })
+                    Assert.AreEqual(1, HostsBag(p).CountOf(tool), $"player {p.Player}: {tool}");
+            }
         }
 
         [Test]
