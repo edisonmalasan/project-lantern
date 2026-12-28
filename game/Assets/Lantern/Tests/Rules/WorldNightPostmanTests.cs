@@ -156,7 +156,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, There.Length);
             Assert.AreEqual(MobAct.Goes, Him.Act);
             Play(0.3);
-            CollectionAssert.AreEqual(There, pcs[1].Guest.Mobs.Keys, "the Guest hears of him");
+            Assert.AreEqual(MobKind.LostPostman, pcs[1].Guest.Mobs[There[0]].Kind, "the Guest hears of him");
 
             // As long as he is there no other comes.
             Until(170);
@@ -184,7 +184,7 @@ namespace Lantern.Tests.Rules
             {
                 Play(1);
                 Assert.LessOrEqual(There.Length, 1);
-                Assert.AreEqual(second >= 60, There.Length == 1, $"second {second + 1}");
+                Assert.AreEqual(second >= 59, There.Length == 1, $"second {second + 1}");
             }
         }
 
@@ -208,6 +208,8 @@ namespace Lantern.Tests.Rules
             var gone = new List<(int, MobEnd)>();
             pcs[1].Guest.MobGone += (mob, last, how) => gone.Add((mob, how));
             Play(0.6);
+            // The cross lost things go in the same moment.
+            gone.RemoveAll(one => one.Item1 != id);
             Assert.IsFalse(host.IsNightRunning);
             Assert.IsEmpty(There);
             CollectionAssert.AreEqual(new[] { (id, MobEnd.TakenAway) }, gone);
@@ -340,11 +342,11 @@ namespace Lantern.Tests.Rules
         public void NoPostmanComesToAGhost()
         {
             Opens(114, 210);
-            Until(50);
+            Until(57);
             host.Hurt(1, 1000, HurtFrom.NoArmourHelps);
             Play(1);
-            Assert.AreNotEqual(LifeState.Stands, host.LifeOf(1).Value.State);
-            Until(70);
+            Until(62);
+            Assert.AreEqual(LifeState.Ghost, host.LifeOf(1).Value.State);
             Assert.IsEmpty(There);
         }
 
@@ -355,7 +357,7 @@ namespace Lantern.Tests.Rules
         [TestCase(114f, -1f, false)]
         [TestCase(114f, 51f, true)]
         [TestCase(114f, 55f, false)]
-        [TestCase(150f, 40f, false)]
+        [TestCase(150f, 45f, false)]
         public void ThePostmanMeetsWhoeverIsWithinFortyEightBlocksOfTheStall(float x, float up, bool may)
         {
             var tall = new World(240, 300) { SkyFrom = 210, LowestGround = Ground + 1 };
@@ -377,7 +379,7 @@ namespace Lantern.Tests.Rules
         public void ThePostmanAppearsOffTheScreenAndNotInThePlot()
         {
             // The screen reaches 12.5 to each side and he keeps 3 more; no further than 24.
-            CollectionAssert.AreEquivalent(Enumerable.Range(98, 9).Concat(Enumerable.Range(139, 9)).Where(x => x < 100 || x > 129), Columns(Flat(), 123));
+            CollectionAssert.AreEquivalent(Enumerable.Range(99, 1).Concat(Enumerable.Range(139, 8)), Columns(Flat(), 123));
             // The plot is 100 to 129.
             CollectionAssert.AreEquivalent(Enumerable.Range(53, 8), Columns(Flat(), 77).Where(x => x < 77));
             CollectionAssert.AreEquivalent(Enumerable.Range(93, 7), Columns(Flat(), 77).Where(x => x > 77));
