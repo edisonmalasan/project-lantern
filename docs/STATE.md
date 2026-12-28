@@ -53,23 +53,25 @@ As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the ru
 | `feat/peg-bun` (`5f882488`) | `#99` slice 4, first half: the two buns, chests, saving and leaving. **Left:** asking Crumb, the 300 seconds, handing over, the reward | — | Green (`52256931451`), Producer PASS | Count running (`52269987933`); second half `feat/peg-bun-quest` in work |
 | `feat/night-schedule` (`598bc152`) → `feat/night-twins` (`369ae704`) → `feat/night-pairs` (`78e243d9`) → `feat/night-cross` (`040f4bb8`) → `feat/night-stall` (`d09c5c24`) | `#98` `2R-1` the schedule, `2R-2` the twins, `2R-3` pairs and tickets, `2R-4` cross twins, `2R-5` the ticket shop | **61**, `Save 19` | All green; `2R-1`, `2R-3`, `2R-4` and `2R-5` PASS; `2R-2` PASS, with a test by the Producer that the Writer Designer read | Counts; merges after Peg and `feat/ask-met` |
 | `feat/nobody-house-won` (`a4c304b5`) → `feat/nobody-gifts` | `#93` `2L-7` the won house; `2L-8` the gifts, by the Lead Programmer | —, then **66** or later | `2L-7` green (`52276195692`), Producer PASS; `2L-8` in work | `2L-7` needs its count |
-| `feat/camel-spit` | `#91` Camel Spit, by the Item Programmer | **66** or later | In work | Rules, review, count |
+| `feat/camel-spit` (`e2356d0d`) | `#91` Camel Spit, by the Item Programmer | **66** or later | Green (`52278352150`), Producer PASS | Its count (47 mistakes) |
+| `feat/accessory-places` | `3H.1` the Accessory places, by the Gameplay Programmer | next number, `Save 20` | In work | Rules, review, count |
 | `feat/unity-world` (`3aed95f6`) | Full evening-1 shell (wall/Block help, device checks, 36 mistakes) | **55** | `rules` `52224604763` green | Merge `9103a643` in, then real Unity compile (never merge uncompiled) |
 
 ## 4. Working now, and next when a place is free
 
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
-- **Working now (3 of 6):** Producer; Writer Designer (`#98` slice 2R-4, `feat/night-cross`); Level Designer (`#99` slice 4, second half, `feat/peg-bun-quest`).
-- **Paused until 2026-12-31, 19:00:** Game Designer, Art Director, Assistant Producer.
-- **Paused (9 roles):** Gameplay Programmer, Lead Programmer, Item Programmer, Artist and Animator, UI/UX Designer, Game Director, QA Tester & Marketing paused; Sound Composer paused until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
+- **Working now (6 of 6):** Producer; Lead Programmer (`#93` `2L-8`); Gameplay Programmer (`3H.1`); Writer Designer (`#98` `2R-6`); Level Designer (`#99` slice 4, second half); Artist and Animator (step-3 traps).
+- **Waiting for a free place:** Item Programmer, Game Designer, Art Director, UI/UX Designer, Game Director.
+- **Paused until 2026-12-31, 19:00:** Assistant Producer.
+- **Paused:** QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
 ## 5. What only the user can do
 
 1. **Give Unity a place to run:** either the Windows memory test ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)) + 24 hours crash-free (say before starting so all work is pushed), or Unity's free cloud (`cloud.unity.com` Build Automation — free plan is on, create project *"Project Lantern"*; stop if asked for a card).
    **The thirteenth blue screen** came on 2026-12-26 at about 12:22 (code 0x0A, like the twelfth), with no Unity and no tests running. Nothing was lost. There is still no memory test.
 2. **Listen to the sounds:** answer the 5 short questions at the top of [docs/sounds/README.md](sounds/README.md) (files 1–7 merged; none in `Resources/Audio` yet).
-3. **Paused roles:** Gameplay Programmer, Lead Programmer, Item Programmer, Artist and Animator, UI/UX Designer, Game Director, QA Tester and Marketing are paused; Sound Composer is paused until `2026-12-30, 03:00` ([roster.md](agents/roster.md)).
+3. **Paused roles:** QA Tester and Marketing ([roster.md](agents/roster.md)).
 4. **Approve deleting ~310 old branches:** merged and finished `count/*`/`check/*` branches on GitHub await your yes; nothing is deleted before then.
 5. **Story answers before step 5:** which boss changes the World (*Long Patience* in `design.md` vs recommended *Long Herd* in newer sheets), and great wave only far out at the Shores ([story-lands.md](sandbox/story-lands.md)).
 
