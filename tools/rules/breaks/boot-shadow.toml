@@ -76,7 +76,7 @@ platformsStop: false) == null'''
 name = "the Host believes a kick through a wall"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = '''
-if (boot && !OtherBoot.IsInView(world, objects, own.Value, room))'''
+if (boot && !OtherBoot.IsInView(world, objects, own.Value, room, trail?.Bodies))'''
 new = '''
 if (false)'''
 

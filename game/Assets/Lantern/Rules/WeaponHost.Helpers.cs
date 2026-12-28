@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Lantern.Rules
 {
@@ -52,9 +53,10 @@ namespace Lantern.Rules
         /// <summary>
         /// A player's PC says that a use hit the Helper of `owner`, their own or a friend's: it flies where they aimed.
         /// The first kick counts. room is all the room it was in a moment ago, for the kicker sees it late; without one,
-        /// where it is now.
+        /// where it is now. places are its actual bodies in that room, for cover.
         /// </summary>
-        public HitRefusal Kick(int player, int use, int owner, World world, double now, Body? room = null, WorldObjects objects = null)
+        public HitRefusal Kick(int player, int use, int owner, World world, double now, Body? room = null,
+            WorldObjects objects = null, IEnumerable<Body> places = null)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -70,7 +72,7 @@ namespace Lantern.Rules
             bool shot = weapon.Shoots && !made.Blow.IsBig;
             if (shot && (made.Struck.Count > 0 || made.Stuck))
                 return HitRefusal.AlreadyHit;
-            if (!CanReach(player, made, room ?? helper.Body, world, now, objects))
+            if (!CanReach(player, made, room ?? helper.Body, world, now, objects, places))
                 return HitRefusal.TooFar;
             if (helper.Mood != HelperMood.Whistles)
                 return helper.Mood == HelperMood.Flies || helper.HasJustWhistled(now) ? HitRefusal.TooLate : HitRefusal.NothingThere;
@@ -83,10 +85,11 @@ namespace Lantern.Rules
         }
 
         // Whether this use can have hit something there, by the way its weapon reaches.
-        private bool CanReach(int player, Made made, Body target, World world, double now, WorldObjects objects)
+        private bool CanReach(int player, Made made, Body target, World world, double now, WorldObjects objects,
+            IEnumerable<Body> places = null)
         {
             if (made.Blow.Weapon == ItemKind.OtherBoot)
-                return OtherBoot.IsInView(world, objects, made.Blow, target);
+                return OtherBoot.IsInView(world, objects, made.Blow, target, places);
             Weapon weapon = Weapon.Find(made.Blow.Weapon);
             // Moths that seek a target kick nobody, nor does what runs along a thread.
             if (made.Blow.IsBig && weapon.Style == HandStyle.Hang || ThreadSpark.Runs(made.Blow))

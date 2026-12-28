@@ -28,6 +28,26 @@ namespace Lantern.Rules
                     places.RemoveAt(0);
             }
 
+            // Cover needs the actual bodies. The box for reach can have corners it never occupied.
+            public IEnumerable<Body> Bodies
+            {
+                get
+                {
+                    // Try the latest first. A stationary target needs only one cover check.
+                    for (int i = places.Count - 1; i >= 0; i--)
+                    {
+                        Body body = places[i].Body;
+                        if (i + 1 < places.Count)
+                        {
+                            Body newer = places[i + 1].Body;
+                            if (body.X == newer.X && body.Y == newer.Y && body.Width == newer.Width && body.Height == newer.Height)
+                                continue;
+                        }
+                        yield return body;
+                    }
+                }
+            }
+
             /// <summary>All the room it was in, as one box.</summary>
             public Body Room()
             {
@@ -257,10 +277,10 @@ namespace Lantern.Rules
             if (target.On == HitOn.Mob && target.Part == Camel.Rope && MobsThere.Has(target.Number)
                 && MobsThere[target.Number].Kind == MobKind.PantomimeCamel)
                 return CutNoose(asked, hit);
-            if (!(RoomOf(target, asked.Player) is Body room))
+            if (!(RoomOf(target, asked.Player, out Trail trail) is Body room))
                 return new HitAnswer(HitRefusal.NothingThere);
             if (target.On == HitOn.LostThing)
-                return Shoves(asked, hit, room);
+                return Shoves(asked, hit, room, trail);
             // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
             // below. What leaps or rings at the end of a thread comes from there, but to whom is tied to it along the thread.
             Body? end = hit.Player == asked.Player ? Weapons.EndOf(asked.Player, hit.Use, WhereIs) : null;
@@ -274,7 +294,7 @@ namespace Lantern.Rules
             if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
                 return new HitAnswer(HitRefusal.NothingThere);
             bool boot = own?.Weapon == ItemKind.OtherBoot;
-            if (boot && !OtherBoot.IsInView(world, objects, own.Value, room))
+            if (boot && !OtherBoot.IsInView(world, objects, own.Value, room, trail?.Bodies))
                 return new HitAnswer(HitRefusal.NothingThere);
             bool bone = own?.Weapon == ItemKind.ThighBone;
             bool small = bone && target.On == HitOn.Mob && target.Part == 0 && MobsThere[target.Number].Line.IsSmall;
@@ -339,14 +359,15 @@ namespace Lantern.Rules
         }
 
         // Where a hit may be on it: wherever it was a moment ago. Null if there is nothing to hit.
-        private Body? RoomOf(HitTarget target, int attacker)
+        private Body? RoomOf(HitTarget target, int attacker, out Trail trail)
         {
+            trail = null;
             if (!(BodyOf(target, attacker) is Body body))
                 return null;
             // A head that went down must not leave a hittable trail through the skin.
             if (target.On == HitOn.Mob && MobsThere[target.Number].Kind == MobKind.KindShade)
                 return body;
-            if (!trails.TryGetValue((target.On, target.Number, target.Part), out Trail trail))
+            if (!trails.TryGetValue((target.On, target.Number, target.Part), out trail))
                 return body;
             trail.Add(body, clock);
             return trail.Room();

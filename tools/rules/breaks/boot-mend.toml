@@ -31,8 +31,8 @@ new = "kick, knot))\n                    return new HitAnswer(HitRefusal.TooFar)
 [[break]]
 name = "a kick reaches the Kettle through a door"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "RoomOf(helper) : (Body?)null, objects"
-new = "RoomOf(helper) : (Body?)null, null"
+old = "trail?.Room(), objects, trail?.Bodies"
+new = "trail?.Room(), null, trail?.Bodies"
 
 [[break]]
 name = "a kick reaches the flame through a door"
@@ -111,3 +111,33 @@ name = "a blocked ball has to wait a tenth of a second"
 file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
 old = "one.Ball.Run > 0 && one.Ball.At == clock"
 new = "one.Ball.Run > 0 && clock - one.Ball.At < 0.1"
+
+[[break]]
+name = "the Boot sees a corner between two places of a Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "own.Value, room, trail?.Bodies"
+new = "own.Value, room, null"
+
+[[break]]
+name = "the Boot only looks for the Mob at its last place"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "own.Value, room, trail?.Bodies"
+new = "own.Value, room, trail?.Bodies.Take(1)"
+
+[[break]]
+name = "the Boot only looks where the Mob started"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "own.Value, room, trail?.Bodies"
+new = "own.Value, room, trail?.Bodies.Reverse().Take(1)"
+
+[[break]]
+name = "the Boot sees the empty corner of a Kettle's jump"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "trail?.Room(), objects, trail?.Bodies"
+new = "trail?.Room(), objects, null"
+
+[[break]]
+name = "a kick cannot reach the Kettle where it was visible"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "trail?.Room(), objects, trail?.Bodies"
+new = "trail?.Room(), objects, trail?.Bodies.Take(1)"

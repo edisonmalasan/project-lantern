@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Lantern.Rules
 {
@@ -211,8 +212,16 @@ namespace Lantern.Rules
             }
         }
 
-        // The Host's: it sees a late picture, so only whether something of the room that it was in is in view.
-        internal static bool IsInView(World world, WorldObjects objects, Blow kick, Body room) =>
-            Icicle.Meets(world, kick, room, Reach + WeaponHost.Beyond, (0f, 0f), objects);
+        // A late picture can show any body in the trail, but never the space between two of them.
+        internal static bool IsInView(World world, WorldObjects objects, Blow kick, Body room, IEnumerable<Body> places = null)
+        {
+            bool Sees(Body body) => Icicle.Meets(world, kick, body, Reach + WeaponHost.Beyond, (0f, 0f), objects);
+            if (places == null)
+                return Sees(room);
+            foreach (Body body in places)
+                if (Sees(body))
+                    return true;
+            return false;
+        }
     }
 }
