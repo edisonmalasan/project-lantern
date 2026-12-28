@@ -118,6 +118,8 @@ namespace Lantern.Rules
                 // The things stay in the chest. Their bad luck has changed too.
                 if (isNew)
                     Give(asked.Player, guest, spot, new Loot { Coins = coins });
+                if (named.Opened(guest.Who.Id, spot))
+                    TellNamedChest(guest);
             }
             Finish(asked, refusal);
         }
@@ -150,6 +152,8 @@ namespace Lantern.Rules
             Spot[] taken = finds.TakenBy(guest.Who.Id).Concat(guest.Who.Finds.TakenIn(id)).ToArray();
             if (taken.Length > 0)
                 TellTaken(guest, taken);
+            if (named.Of(guest.Who.Id) != null)
+                TellNamedChest(guest);
         }
 
         private static void TellTaken(Guest guest, IReadOnlyCollection<Spot> taken) => guest.Send(Messages.Write(MessageKind.Taken, writer =>

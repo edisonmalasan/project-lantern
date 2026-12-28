@@ -257,6 +257,7 @@ namespace Lantern.Rules
             been = saved.Been;
             advicePlaces = AdvicePlaces.Of(saved.World, saved.Plan);
             night = saved.Night;
+            named = saved.Named;
             this.stallPlot = ValidatePlot(world, stallPlot) ?? FindStallPlot(world, plan);
             // Before anybody comes in and hears of them.
             if (this.stallPlot != null)
