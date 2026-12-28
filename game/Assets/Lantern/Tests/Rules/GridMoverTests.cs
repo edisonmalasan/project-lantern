@@ -87,7 +87,7 @@ namespace Lantern.Tests.Rules
             Fill(20, Floor, 20, Floor, shape);
             Body? wide = mover.Widened(new Body(20.5f, Floor + 1.4f, 0.8f, 1), 1);
             Assert.AreEqual(becomes, wide.Value.X, 0.011f);
-            Assert.IsTrue(mover.StandsOn(wide.Value, Body.Touch, false));
+            Assert.IsTrue(mover.StandsOn(wide.Value, 0.02f, false));
         }
 
         // ---- As today's movement, on flat ground
