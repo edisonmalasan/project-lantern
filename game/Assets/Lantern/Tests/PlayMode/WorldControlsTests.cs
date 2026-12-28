@@ -64,12 +64,17 @@ namespace Lantern.Tests
                 player.Disable();
                 try
                 {
-                    Send(pad, new GamepadState { leftTrigger = 1 }.WithButton(GamepadButton.RightShoulder));
+                    Send(pad, new GamepadState { leftTrigger = 1, rightTrigger = 1 }.WithButton(GamepadButton.RightShoulder));
                     Assert.IsTrue(thread.Read(Vector2.zero).Off);
                     Assert.IsFalse(walk.Read().DashPressed);
-                    Send(pad, new GamepadState());
+                    Assert.IsFalse(buttons.Read().Use);
                 }
                 finally { player.Enable(); }
+                Assert.IsFalse(buttons.Read().Use, "held across Resume");
+                Send(pad, new GamepadState());
+                Assert.IsFalse(buttons.Read().Use);
+                Send(pad, new GamepadState { rightTrigger = 1 });
+                Assert.IsTrue(buttons.Read().Use, "a fresh press");
                 Assert.IsFalse(thread.Read(Vector2.zero).Pressed);
                 Assert.IsFalse(walk.Read().DashPressed);
             }

@@ -52,7 +52,7 @@ namespace Lantern
             MenuUi.Label(column, UiText.PauseHint);
             notice = MenuUi.Message(column);
             menu.SetActive(false);
-            controlsPage = MenuPage.Controls(transform);
+            controlsPage = MenuPage.Controls(transform, world);
             settingsPage = MenuPage.Settings(transform);
 
             session.Changed += ShowNotice;
@@ -163,9 +163,9 @@ namespace Lantern
                 return;
 
             IsOpen = false;
+            EventSystem.current.SetSelectedGameObject(null);
             menu.SetActive(false);
             IsCovering = false;
-            EventSystem.current.SetSelectedGameObject(null);
             GiveControlsBack();
         }
 

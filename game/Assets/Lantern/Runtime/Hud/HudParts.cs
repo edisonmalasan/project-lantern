@@ -81,6 +81,19 @@ namespace Lantern
             return image;
         }
 
+        // A shape as well as a colour identifies the selected button or place.
+        public static RectTransform Corners(RectTransform parent)
+        {
+            var marks = Part(parent, "Corners", Middle, Vector2.zero, parent.sizeDelta + new Vector2(10, 10));
+            foreach (var corner in new[] { Vector2.zero, TopLeft, Vector2.right, Vector2.one })
+            {
+                Picture(marks, "Horizontal", corner, Vector2.zero, new Vector2(14, 4), Light);
+                Picture(marks, "Vertical", corner, Vector2.zero, new Vector2(4, 14), Light);
+            }
+            marks.gameObject.SetActive(false);
+            return marks;
+        }
+
         public static Text Words(Transform parent, string name, Vector2 corner, Vector2 place, Vector2 size,
             int fontSize, TextAnchor alignment)
         {

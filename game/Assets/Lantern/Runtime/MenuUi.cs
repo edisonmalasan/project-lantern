@@ -97,7 +97,7 @@ namespace Lantern
             ((RectTransform)row.transform).sizeDelta = new Vector2(1560, 38);
             for (int i = 0; i < cells.Length; i++)
             {
-                Text cell = NewText(row.transform, cells[i], 26, Color.white);
+                Text cell = NewText(row.transform, cells[i], 27, Color.white);
                 cell.alignment = TextAnchor.MiddleLeft;
                 cell.horizontalOverflow = HorizontalWrapMode.Overflow;
                 Fill(cell.rectTransform);
@@ -136,6 +136,14 @@ namespace Lantern
             colors.pressedColor = new Color(0.85f, 0.65f, 0.1f);
             colors.disabledColor = new Color(0.35f, 0.35f, 0.38f);
             control.colors = colors;
+            RectTransform corners = HudParts.Corners((RectTransform)target.transform);
+            var focus = target.AddComponent<EventTrigger>();
+            var selected = new EventTrigger.Entry { eventID = EventTriggerType.Select };
+            var cleared = new EventTrigger.Entry { eventID = EventTriggerType.Deselect };
+            selected.callback.AddListener(_ => HudParts.Show(corners, true));
+            cleared.callback.AddListener(_ => HudParts.Show(corners, false));
+            focus.triggers.Add(selected);
+            focus.triggers.Add(cleared);
             return control;
         }
 

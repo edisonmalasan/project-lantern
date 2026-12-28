@@ -13,3 +13,14 @@ Tether on a friend | Hold to swing from them, tap to pull them. They break it wi
 As a fallen Ghost | Move to float, Attack to shove
 Menu | Escape | Start
 Full screen/window | Alt + Enter
+
+# World: Move | A and D, or arrow keys | Left stick
+# World: Jump | Space | South button (A)
+# World: Dash | Left Shift or K | Right shoulder (RB) or east button (B)
+# World: Tether (hold) | Right mouse or L | Left trigger (LT)
+# World: Aim | Mouse | Right stick
+# World: Use (hold to dig) | Left mouse or H | Right trigger (RT)
+# World: Choose a place | 1 to 8 or mouse wheel | D-pad left or right
+# World: Swap weapon | Q | Tap left shoulder (LB)
+# World: Menu | Escape | Start
+# World: Full screen/window | Alt + Enter

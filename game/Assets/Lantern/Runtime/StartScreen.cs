@@ -97,6 +97,8 @@ namespace Lantern
             if (session.State != SessionState.Idle)
             {
                 settingsPage.Close();
+                if (menu.activeSelf && EventSystem.current != null)
+                    EventSystem.current.SetSelectedGameObject(null);
                 menu.SetActive(false);
                 return;
             }
@@ -158,6 +160,8 @@ namespace Lantern
         internal void Hide()
         {
             back.Disable();
+            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == cancel.gameObject)
+                EventSystem.current.SetSelectedGameObject(null);
             menu.SetActive(false);
         }
 

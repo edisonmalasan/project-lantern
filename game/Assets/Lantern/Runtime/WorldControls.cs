@@ -186,7 +186,7 @@ namespace Lantern
         private readonly InputAction aim, use;
         private readonly List<InputAction> owned = new();
         private HandInput pending;
-        private bool mouseAim = true;
+        private bool mouseAim = true, waitForRelease;
         private Vector2? lastMouse;
 
         public WorldButtons(InputActionAsset actions)
@@ -195,6 +195,7 @@ namespace Lantern
             use = new InputAction("Use", InputActionType.Button, "<Mouse>/leftButton");
             use.AddBinding("<Keyboard>/h");
             use.AddBinding("<Gamepad>/rightTrigger");
+            use.canceled += _ => waitForRelease = false;
             Listen(use, context =>
             {
                 pending.Use = true;
@@ -230,9 +231,12 @@ namespace Lantern
             HandInput input = pending;
             pending = default;
             if (!aim.enabled || PauseMenu.IsCovering)
+            {
+                waitForRelease = use.IsPressed();
                 return default;
+            }
 
-            input.Use |= use.IsPressed();
+            input.Use = !waitForRelease && (input.Use || use.IsPressed());
             Vector2 stick = aim.ReadValue<Vector2>();
             Vector2? mouse = Mouse.current?.position.ReadValue();
             if (mouse.HasValue && lastMouse.HasValue && (mouse.Value - lastMouse.Value).magnitude > 3f)
