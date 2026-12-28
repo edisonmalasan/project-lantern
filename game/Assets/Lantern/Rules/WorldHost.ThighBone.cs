@@ -27,7 +27,7 @@ namespace Lantern.Rules
         // Preserve the places of other attacks. At the same instant the closest contact can end this throw.
         private void OrderBoneHits(Asked asked, WeaponHit[] hits)
         {
-            if (hits.Length < 2 || bones.Count == 0)
+            if (asked.IsTooFast || hits.Length < 2 || bones.Count == 0)
                 return;
             foreach (var group in hits.Select((hit, index) => (hit, index))
                 .Where(one => one.hit.Player == asked.Player && bones.ContainsKey((asked.Player, one.hit.Use)))
@@ -149,10 +149,15 @@ namespace Lantern.Rules
                 {
                     Spot from = MobWalking.PlaceOf(it.Line, it.Room);
                     MobWay way = MobWalking.Way(world, it.Line, from, hand);
-                    if (way.Next == from && !way.Reaches)
-                        return false;
-                    // Way stops in the neighbouring cell. Close the last fraction to the delivery radius.
-                    one.Next = way.Next == from ? hand : it.Line.BodyAt(way.Next);
+                    if (way.Next == from)
+                    {
+                        // Way stops in a neighbouring cell. Close the last fraction along the ground.
+                        if (!way.Reaches || Math.Abs(hand.Y - it.Y) >= ThighBone.Delivery)
+                            return false;
+                        one.Next = new Body(hand.X, it.Y, it.Line.Width, it.Line.Height);
+                    }
+                    else
+                        one.Next = it.Line.BodyAt(way.Next);
                 }
                 Body next = one.Next.Value;
                 double dx = next.X - it.X, dy = next.Y - it.Y;

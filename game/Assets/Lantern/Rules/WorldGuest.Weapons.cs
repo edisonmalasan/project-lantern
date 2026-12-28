@@ -60,7 +60,7 @@ namespace Lantern.Rules
         /// </summary>
         public event Action<WeaponAsk, int, HitRefusal> WeaponRefused;
 
-        /// <summary>A Doorknocker opened this until then, for everybody. A boss and its Boss Part are open together.</summary>
+        /// <summary>A knock or a delivered bone opened this until then, for everybody. A boss and its Boss Part are open together.</summary>
         public event Action<HitTarget, double> Opened;
 
         /// <summary>The box of this player plays its tune since then. Its TuneFrom says so too.</summary>

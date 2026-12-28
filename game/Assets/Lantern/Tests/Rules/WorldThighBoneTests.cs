@@ -10,7 +10,7 @@ namespace Lantern.Tests.Rules
     {
         private Pc Thrower(int player, float x = 159.5f) => JoinedHere(player, x, Armed(ItemKind.ThighBone));
 
-        // The same three targets are in reach of a bone 0.2 s after release.
+        // A target near column 163 is in reach 0.2 s after release from 159.5.
         private Blow BoneHits(Pc pc, int mob)
         {
             Blow bone = Swing(pc, ItemKind.ThighBone);
@@ -291,6 +291,99 @@ namespace Lantern.Tests.Rules
             Fight(0.6);
             Assert.IsEmpty(friend.Guest.Bones);
             Assert.IsFalse(host.Weapons.Doors.IsOpen(mob, now));
+        }
+
+        [Test]
+        public void AThighBoneCanFirstHitOnTheReturn()
+        {
+            Pc reed = Thrower(9);
+            int mob = Dummy(163);
+            var answers = AnswersOf(reed);
+            host.GiveLight(9, -3);
+            Blow blow = Swing(reed, ItemKind.ThighBone);
+            Hit(reed, blow, HitTarget.Mob(mob));
+            Fight(0.9);
+            Hit(reed, blow, HitTarget.Mob(mob));
+            Fight(0.5);
+            CollectionAssert.AreEqual(new[] { 0, 23 }, answers.Select(a => a.Answer.Damage));
+            Assert.AreEqual(1, Life(9).Light);
+            Assert.AreEqual(1, BoneCount(reed));
+        }
+
+        [Test]
+        public void TheThirdThighBoneHitOnAnAlreadyTakenMobSpendsTheCountWithoutStealingIt()
+        {
+            Pc reed = Thrower(9), friend = Thrower(2);
+            int mob = Dummy(163);
+            var ball = new Taker(TakerKind.Ball, friend.Player, 5);
+            Assert.IsTrue(host.TakeAlong(mob, ball, now + 2));
+            TwoSmallHits(9);
+            Blow blow = BoneHits(reed, mob);
+            Fight(0.1);
+            Assert.AreEqual(0, BoneCount(reed));
+            Assert.AreEqual(ball, host.TakerOf(mob));
+            Assert.IsNull(reed.Guest.Bones[(9, blow.Use)].Carrier);
+        }
+
+        [Test]
+        public void TheThighBoneCannotHitAfterTheThrowerFallsAndWakes()
+        {
+            Pc reed = Thrower(9);
+            int mob = Dummy(163);
+            TwoSmallHits(9);
+            Blow blow = Swing(reed, ItemKind.ThighBone);
+            Fight(0.2);
+            host.Hurt(9, 200, HurtFrom.Boss);
+            host.StartAgain(new[] { 9 });
+            Hit(reed, blow, HitTarget.Mob(mob));
+            Fight(0.2);
+            Assert.IsEmpty(reed.Guest.Bones);
+            Assert.AreEqual(0, BoneCount(reed));
+            Assert.AreEqual(60000, Mobs[mob].Health);
+        }
+
+        [Test]
+        public void AThighBoneThreadSweepCannotReachThroughCover()
+        {
+            Pc reed = Thrower(9, 160.1f);
+            var blow = Forged(Plain(reed, ItemKind.ThighBone), OnLampPost, 22);
+            var bone = new ThighBone(blow);
+            Body body = new Body(158.8f, Ground + 0.4f, 0.1f, 0.1f);
+            Assert.AreEqual(now, bone.Meets(truth, objects, body, now, now));
+            Wall(159);
+            Assert.IsNull(bone.Meets(truth, objects, body, now, now));
+        }
+
+        [Test]
+        public void AThighBoneCanTouchAtReleaseAndASecondTargetEarnsNoMoreLight()
+        {
+            Pc reed = Thrower(9);
+            int here = Dummy(159.5f), later = Dummy(163);
+            var answers = AnswersOf(reed);
+            Blow blow = Swing(reed, ItemKind.ThighBone);
+            Hit(reed, blow, HitTarget.Mob(here));
+            Fight(0.2);
+            Hit(reed, blow, HitTarget.Mob(later));
+            CollectionAssert.AreEqual(new[] { (23, 1), (23, 0) },
+                answers.Select(a => (a.Answer.Damage, a.Answer.Light)));
+        }
+
+        [Test]
+        public void TheThighBoneLosesTheRunnerAtTwoSecondsEvenIfTheHandKeepsMoving()
+        {
+            Pc reed = Thrower(9);
+            int mob = Dummy(163);
+            TwoSmallHits(9);
+            BoneHits(reed, mob);
+            double start = now;
+            reed.Body = new Body(132, Ground + 0.4f, 0.8f, 0.8f);
+            host.See(9, reed.Body);
+            Fight(1.94);
+            Assert.IsNotNull(host.TakerOf(mob));
+            Fight(0.1);
+            Assert.IsNull(host.TakerOf(mob));
+            Assert.IsFalse(host.Weapons.Doors.IsOpen(mob, now));
+            Assert.IsFalse(host.MobStops.MayStop(mob, start + 4.9));
         }
     }
 }

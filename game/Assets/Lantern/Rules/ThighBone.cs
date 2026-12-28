@@ -92,7 +92,8 @@ namespace Lantern.Rules
         {
             if (Carrier.HasValue || from > to || from >= Until)
                 return null;
-            if (from <= Blow.Time && to >= Blow.Time && !Blow.Thread.IsNothing && WeaponHost.Gap(body, Blow.X, Blow.Y) <= Sweep)
+            float startRadius = Blow.Thread.IsNothing ? Power.Round : Sweep;
+            if (from <= Blow.Time && to >= Blow.Time && WeaponHost.Gap(body, Blow.X, Blow.Y) <= startRadius)
             {
                 float x = Math.Clamp(Blow.X, body.X - body.Width / 2, body.X + body.Width / 2);
                 float y = Math.Clamp(Blow.Y, body.Y - body.Height / 2, body.Y + body.Height / 2);
