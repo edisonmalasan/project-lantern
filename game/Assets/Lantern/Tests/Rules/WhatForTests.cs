@@ -269,7 +269,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(Kinds(ItemKind.ShadeLamp), longBone.Makes);
 
             WhatFor skin = Card(ItemKind.StripedSkin, Who(Kinds(ItemKind.StripedSkin)));
-            CollectionAssert.AreEqual(Kinds(ItemKind.ParasolHat), skin.Makes);
+            CollectionAssert.AreEqual(Kinds(ItemKind.LongSting, ItemKind.ParasolHat), skin.Makes);
 
             WhatFor bandage = Card(ItemKind.Bandage, Who(Kinds(ItemKind.Bandage)));
             CollectionAssert.AreEqual(Kinds(ItemKind.ShadeLamp, ItemKind.ParasolHat), bandage.Makes);
