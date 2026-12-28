@@ -522,7 +522,7 @@ new = 'power.Reach'
 [[break]]
 name = "one Light for each use"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'made.Struck.Count == 0 && !big ? 1 : 0;'
+old = 'NoEnemyIn(made.Struck) && !big ? 1 : 0;'
 new = 'big ? 0 : 1;'
 
 [[break]]

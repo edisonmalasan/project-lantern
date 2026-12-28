@@ -311,6 +311,26 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new[] { HitRefusal.None, HitRefusal.AlreadyHit }, wick.Answers.Select(one => one.Refusal).ToArray());
         }
 
+        [Test]
+        public void ASwingThatShovesOneFirstStillGivesTheLightOfItsFirstMob([Values] bool withATwin)
+        {
+            Opens(LostThingKind.Boot);
+            Pc wick = pcs[0];
+            int light = 0;
+            host.LightWon += (_, won) => light += won;
+            Goes(wick, 9);
+            Put(a, 10, true);
+            int mob = host.MobsThere.Add(new MobState(MobKind.Trundler, Plot.X + 10, Ground + 1.6f, true).With(1000));
+            Step(Tick);
+            var blow = new Blow(1, ++lastUse, ItemKind.StrayHand, ItemKind.StrayHand, wick.Body.X, wick.Body.Y, 1, 0, now, 1);
+            wick.Guest.Use(blow, wick.Body);
+            if (withATwin)
+                wick.Guest.Hit(new WeaponHit(1, blow.Use, HitTarget.LostThing(a), now), now, wick.Body);
+            wick.Guest.Hit(new WeaponHit(1, blow.Use, HitTarget.Mob(mob), now), now, wick.Body);
+            Assert.IsTrue(wick.Answers.All(one => one.Refusal == HitRefusal.None));
+            Assert.AreEqual((withATwin ? 2 : 1, 1, 1), (wick.Answers.Count, wick.Answers.Last().Light, light));
+        }
+
         [TestCase(2.9, true)]
         [TestCase(3.1, false)]
         public void AShovedOneCountsForThreeSeconds(double after, bool scores)

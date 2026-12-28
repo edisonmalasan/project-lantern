@@ -58,7 +58,7 @@ namespace Lantern.Rules
             if (!(canBe && Gap(there, made.Blow.X, made.Blow.Y) <= ran + Beyond && Gap(target, there.X, there.Y) <= reach + Beyond))
                 return new HitAnswer(HitRefusal.TooFar);
 
-            int light = made.Struck.Count == 0 ? 1 : 0;
+            int light = NoEnemyIn(made.Struck) ? 1 : 0;
             made.End = there;
             made.Struck.Add((0, enemy));
             return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, weapon.Of(made.Blow).Damage, now), light);

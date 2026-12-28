@@ -344,3 +344,9 @@ name = "a jar may sit on a lost thing"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller || on.On == HitOn.LostThing)'
 new = 'if (on.On == HitOn.Snare || on.On == HitOn.Roller)'
+
+[[break]]
+name = "a lost thing uses up the Light of a swing"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'struck.All(one => HitTarget.IsNoEnemy(one.Enemy))'
+new = 'struck.Count == 0'
