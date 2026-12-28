@@ -93,8 +93,8 @@ new = 'Refusal why = Refusal.None;'
 [[break]]
 name = "taking back says nothing of a shut shop"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
-old = '=> asked.Guest.ShopIsOpen ? Refusal.NotForSale : Refusal.ShopShut;'
-new = '=> Refusal.NotForSale;'
+old = 'does = asked => TakeBack(asked.Guest, number, count);'
+new = 'does = asked => asked.Guest.ShopIsOpen ? TakeBack(asked.Guest, number, count) : Refusal.Changed;'
 
 [[break]]
 name = "any shop sells what Crumb sells"
@@ -153,8 +153,8 @@ new = 'false)'
 [[break]]
 name = "the things stay"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
-old = 'asked.Bag.Take(place, seen, count);'
-new = ''
+old = 'Stack sold = asked.Bag.Take(place, seen, count);'
+new = 'Stack sold = new Stack(seen, count);'
 
 [[break]]
 name = "one is paid for"
@@ -165,8 +165,8 @@ new = 'paid.Coins'
 [[break]]
 name = "the most coins run over"
 file = "game/Assets/Lantern/Rules/WorldHost.Shop.cs"
-old = 'Owed.Sum(asked.Guest.Who.Coins, paid.Coins * count)'
-new = 'asked.Guest.Who.Coins + paid.Coins * count'
+old = 'Owed.Sum(before, paid.Coins * count)'
+new = 'before + paid.Coins * count'
 
 [[break]]
 name = "what is owed stays owed"

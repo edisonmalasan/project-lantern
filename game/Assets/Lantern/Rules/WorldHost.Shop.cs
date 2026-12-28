@@ -55,12 +55,11 @@ namespace Lantern.Rules
                     does = asked => Swap(asked, place, saw, wanted);
                     break;
                 }
-                // Taking back comes in slice 4. Its message is already whole.
                 case ShopWish.TakeBack:
                 {
-                    r.ReadInt32();
-                    r.ReadUInt16();
-                    does = NotYetBuilt;
+                    int number = r.ReadInt32();
+                    int count = r.ReadUInt16();
+                    does = asked => TakeBack(asked.Guest, number, count);
                     break;
                 }
                 case ShopWish.Close:
@@ -101,8 +100,6 @@ namespace Lantern.Rules
             }
             return Refusal.None;
         }
-
-        private Refusal NotYetBuilt(Asked asked) => asked.Guest.ShopIsOpen ? Refusal.NotForSale : Refusal.ShopShut;
 
         private Refusal CanTrade(Guest guest)
         {
@@ -179,10 +176,34 @@ namespace Lantern.Rules
             Paid paid = Prices.Pays(seen, asked.Bag.IsFavourite(place));
             if (paid.Why != NoSale.None)
                 return Refusal.NotForSale;
-            asked.Bag.Take(place, seen, count);
-            // Whoever has nearly the most there can be gets what still fits.
-            asked.Guest.Who.Coins = Owed.Sum(asked.Guest.Who.Coins, paid.Coins * count);
+            Stack sold = asked.Bag.Take(place, seen, count);
+            int before = asked.Guest.Who.Coins;
+            asked.Guest.Who.Coins = Owed.Sum(before, paid.Coins * count);
+            asked.Guest.Sold.Add(sold, paid.Coins, asked.Guest.Who.Coins - before);
             Paid(asked.Guest);
+            return Refusal.None;
+        }
+
+        private Refusal TakeBack(Guest guest, int number, int count)
+        {
+            Refusal why = CanTrade(guest);
+            if (why != Refusal.None)
+                return why;
+            var rows = guest.Sold.Rows;
+            int index = rows.FindIndex(row => row.Number == number);
+            if (guest.ShopWith != ResidentKind.Crumb || index < 0 || rows[index].Things.Count != count)
+                return Refusal.Changed;
+            SoldRow row = rows[index];
+            SavedCharacter who = guest.Who;
+            if (who.Coins < row.Coins)
+                return Refusal.TooFewCoins;
+            // Try the whole row, including any change of worn tool, before committing either side.
+            if (!who.Bag.Copy().Add(row.Things).IsNothing)
+                return Refusal.NoRoom;
+            who.Bag.Add(row.Things);
+            who.Coins -= row.Coins;
+            rows.RemoveAt(index);
+            Paid(guest);
             return Refusal.None;
         }
 
@@ -197,7 +218,7 @@ namespace Lantern.Rules
         {
             guest.CounterDay = rooms.Day;
             var now = new ShopNow(guest.ShopIsOpen, guest.ShopWith, guest.ShopWhy,
-                shop.Bought(guest.Who.Id, ItemKind.RestPotion, rooms.Day), Array.Empty<SoldRow>(), 0);
+                shop.Bought(guest.Who.Id, ItemKind.RestPotion, rooms.Day), guest.Sold.Rows, 0);
             guest.Send(Messages.Write(MessageKind.Counter, now.Write));
         }
 

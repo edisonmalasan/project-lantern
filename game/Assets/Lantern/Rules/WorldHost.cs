@@ -114,6 +114,7 @@ namespace Lantern.Rules
             public ResidentKind ShopWith;
             public ShopClosed ShopWhy;
             public long CounterDay;
+            public readonly JustSold Sold = new JustSold();
             // The last that ended, and when.
             public ThreadEnd ThreadBefore;
             public double ThreadEnded;
