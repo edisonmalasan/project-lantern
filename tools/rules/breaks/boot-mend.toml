@@ -51,3 +51,21 @@ name = "a kick turns a hidden letter"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = "blow.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, blow, letter)"
 new = "false"
+
+[[break]]
+name = "the Boot strikes from the toe even after the sole was clipped"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = "(sole.Is.Left + sole.Is.Right) / 2"
+new = "sole.Is.Left + OtherBoot.WidthOf(sole.Is.Count) / 2"
+
+[[break]]
+name = "one player grows the other player's boot"
+file = "game/Assets/Lantern/Rules/WorldHost.Boot.cs"
+old = "kickers.Add(kick.Player, one = new Kicker());"
+new = "kickers.Add(kick.Player, one = kickers.Values.FirstOrDefault() ?? new Kicker());"
+
+[[break]]
+name = "a refusal loses the other player's accepted shadow"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = "bootGuesses.RemoveAll(kick => kick.Use == number);"
+new = "bootGuesses.RemoveAll(kick => kick.Use == number);\n                        foreach (int owner in new List<int>(boots.Keys))\n                            if (owner != Player) boots.Remove(owner);"

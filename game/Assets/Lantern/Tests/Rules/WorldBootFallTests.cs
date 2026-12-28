@@ -497,5 +497,35 @@ namespace Lantern.Tests.Rules
             }
             Assert.AreEqual(left[0], left[1]);
         }
+
+        [Test]
+        public void TheBootStrikesFromTheCentreOfTheClippedSoleAtRelease()
+        {
+            Pc wick = Kicker(true);
+            int target = Dummy(161.5f);
+            var origins = new List<Body>();
+            host.IsGuarded = (mob, from) =>
+            {
+                if (mob == target)
+                    origins.Add(from);
+                return false;
+            };
+            TickAt(1);
+            Kicks(wick);
+            // Cut the right edge back from 162.9 to 162 and lower the ceiling.
+            truth[new Spot(162, Ground)] = new Block(BlockKind.Stone);
+            truth[new Spot(161, Ground + 3)] = new Block(BlockKind.Stone);
+            TickAt(1.6);
+            BootShadow sole = host.BootsOf(9).Falling.Value;
+            Assert.AreEqual(161.45f, MiddleOfBoot(sole), 0.003);
+            Assert.AreEqual(Ground + 3, sole.Top, 0.003);
+            truth[new Spot(162, Ground)] = default;
+            truth[new Spot(161, Ground + 3)] = default;
+            MoveKicker(wick, 168);
+            Kicks(wick);
+            TickAt(1.85);
+            Assert.AreEqual(161.45f, origins.Single().X, 0.003);
+            Assert.AreEqual(Ground + 3, origins.Single().Y, 0.003);
+        }
     }
 }

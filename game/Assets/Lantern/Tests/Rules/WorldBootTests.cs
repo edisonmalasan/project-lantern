@@ -780,5 +780,75 @@ namespace Lantern.Tests.Rules
             Says(31, BitConverter.GetBytes(double.PositiveInfinity));
             Says(14, new byte[] { 8 }, isGood: true);
         }
+
+        [Test]
+        public void TheBootComesBackFromTheFileWithoutItsWaitingShadow()
+        {
+            Pc wick = Kicker(true);
+            TickAt(1);
+            Kicks(wick);
+            TickAt(1.1);
+            Assert.IsNotNull(host.BootsOf(wick.Player).Waiting);
+            var saves = new Saves(new PretendDisk());
+            saves.Save(wick.Character, harbour, ThatEvening);
+            saves.Close(wick.Character);
+            saves.Close(harbour);
+
+            SavedWorld opened = saves.OpenWorld(harbour.Id).It;
+            SavedCharacter back = saves.OpenCharacter(wick.Character.Id).It;
+            host = new WorldHost(opened);
+            pcs.Clear();
+            Pc again = JoinedHere(wick.Player, 160.5f, back);
+            Assert.AreEqual(1, back.Bag.CountOf(Boot));
+            Assert.IsTrue(host.BootsOf(again.Player).AreNone);
+            Assert.IsEmpty(again.Guest.Kickers);
+            int mob = Dummy(BootToe);
+            TickAt(1.85);
+            Assert.AreEqual(60_000, Mobs[mob].Health);
+            Kicks(again);
+            Assert.AreEqual(1, host.BootsOf(again.Player).Waiting.Value.Count);
+        }
+
+        [Test]
+        public void ARefusedThirdKickLeavesBothPlayersBootsAtTheirOwnSizes()
+        {
+            Pc reed = Kicker(false), wick = JoinedHere(9, 160.5f, Armed(Boot));
+            int mob = Dummy(BootToe);
+            Kicks(reed);
+            Fight(0.34);
+            Kicks(reed);
+            Kicks(wick);
+            Fight(0.22);
+            Boots two = host.BootsOf(reed.Player), one = host.BootsOf(wick.Player);
+            Assert.AreEqual((2, 1), (two.Waiting.Value.Count, one.Waiting.Value.Count));
+            foreach (BootShadow shadow in new[] { two.Waiting.Value, one.Waiting.Value })
+                Assert.AreEqual(OtherBoot.WidthOf(shadow.Count), shadow.Right - shadow.Left, 0.001);
+
+            void BothStillThere()
+            {
+                Assert.AreEqual(two, host.BootsOf(reed.Player));
+                Assert.AreEqual(one, host.BootsOf(wick.Player));
+                foreach (Pc pc in pcs)
+                {
+                    Assert.AreEqual(two, pc.Guest.BootsOf(reed.Player, now));
+                    Assert.AreEqual(one, pc.Guest.BootsOf(wick.Player, now));
+                }
+            }
+
+            BothStillThere();
+            var refused = RefusedOf(reed);
+            reed.ToGuest.StandStillUntil(now + 0.16);
+            var third = new Blow(reed.Player, ++lastUse, Boot, Boot, reed.Body.X + 20, reed.Body.Y, 1, 0, now);
+            reed.Guest.Use(third, reed.Body);
+            Fight(0.1);
+            Assert.IsEmpty(refused);
+            Assert.AreEqual(3, reed.Guest.BootsOf(reed.Player, now).Waiting.Value.Count);
+            Assert.AreEqual(one, reed.Guest.BootsOf(wick.Player, now));
+            Fight(0.15);
+            Assert.AreEqual((WeaponAsk.Use, third.Use, HitRefusal.TooFar), refused.Single());
+            BothStillThere();
+            Fight(0.6);
+            Assert.AreEqual(60_000 - 32 - 16, Mobs[mob].Health);
+        }
     }
 }
