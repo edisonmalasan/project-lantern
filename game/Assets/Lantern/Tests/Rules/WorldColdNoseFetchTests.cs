@@ -195,19 +195,22 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(loose.IsCarried(id));
         }
 
+        private static int Mirrored(int x, bool left) => left ? 320 - x : x;
+
         // The Mice show what the ordinary way does there.
         [Test]
-        public void ColdNoseFetchesOutOfAWideDipAsTheMiceDo([Values(1, 3)] int depth, [Values] bool mice)
+        public void ColdNoseFetchesOutOfAWideDipAsTheMiceDo([Values(1, 3)] int depth, [Values] bool atTheFarWall, [Values] bool left,
+            [Values] bool mice)
         {
             Pc reed = KeeperOfNose();
             Fight(0.4);
             if (mice)
                 Swing(reed, ItemKind.ButtonMice);
-            for (int x = 163; x <= 173; x++)
-                Hole(depth, x);
+            for (int x = 163; x <= (atTheFarWall ? 169 : 173); x++)
+                Hole(depth, Mirrored(x, left));
             Fight(0.1);
             byte steams = Nose.Steams;
-            int id = loose.Add(new Stack(ItemKind.Brick, 7), new Spot(168, Ground - depth));
+            int id = loose.Add(new Stack(ItemKind.Brick, 7), new Spot(Mirrored(atTheFarWall ? 169 : 168, left), Ground - depth));
             PlayUntil(() => loose.IsCarried(id), 2);
             Assert.AreEqual(HelperMood.Walks, Nose.Mood);
             PlayUntil(() => HostsBag(reed).CountOf(ItemKind.Brick) == 7, 4);
@@ -216,12 +219,14 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(steams, Nose.Steams);
         }
 
+        // Too deep for the ordinary way.
         [Test]
-        public void ColdNoseClimbsAlongAWallWhereTheOtherSideIsOpen()
+        public void ColdNoseClimbsFromTheLipOnItsOwnersSide([Values] bool left, [Values] bool openBeyond)
         {
             Pc reed = KeeperOfNose();
-            Hole(15, 167);
-            int id = DownTheShaft(15);
+            if (openBeyond)
+                Hole(15, Mirrored(167, left));
+            int id = DownTheShaft(15, Mirrored(166, left));
             byte steams = Nose.Steams;
             PlayUntil(() => loose.IsCarried(id), 4);
             Assert.AreEqual(HelperMood.Climbs, Nose.Mood);
