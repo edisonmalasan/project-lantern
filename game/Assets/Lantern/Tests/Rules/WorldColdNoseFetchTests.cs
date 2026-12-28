@@ -168,11 +168,12 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(reaches, loose[id].IsNothing);
         }
 
-        [Test]
-        public void ColdNoseLeavesTheStackWhereTheWayBackClosed()
+        [TestCase(20)]
+        [TestCase(10)]
+        public void ColdNoseLeavesTheStackWhereTheWayBackClosed(int depth)
         {
             KeeperOfNose();
-            int id = DownTheShaft();
+            int id = DownTheShaft(depth);
             PlayUntil(() => loose.IsCarried(id), 4);
             Fight(0.4);
             Spot was = loose.At(id);
@@ -230,6 +231,67 @@ namespace Lantern.Tests.Rules
             else
                 Assert.Less(loose.At(id).Y, Ground);
             AssertTheSameThings();
+        }
+
+        [Test]
+        public void ColdNoseShowsALateFriendTheHoldAndAThreadPullEndsIt()
+        {
+            Pc reed = KeeperOfNose();
+            int mob = SnipperForNose();
+            PlayUntil(() => Nose.Mood == HelperMood.Holds, 3);
+            double held = Nose.Since;
+            Pc late = Connect(2);
+            late.Guest.Join();
+            PlayUntil(() => late.Guest.Helpers.ContainsKey(9) && late.Guest.Mobs.ContainsKey(mob), 1.5);
+            HelperState seen = late.Guest.Helpers[9];
+            Assert.AreEqual((HelperMood.Holds, held, mob), (seen.Mood, seen.Since, seen.TakenMob));
+            Assert.AreEqual(MobAct.Along, late.Guest.Mobs[mob].Act);
+            Assert.AreEqual(Refusal.None, reed.Guest.Pull(ThreadEnd.OnMob(mob), reed.Body));
+            Fight(0.2);
+            Assert.IsNull(host.TakerOf(mob));
+            Assert.AreEqual(0, late.Guest.Helpers[9].TakenMob);
+        }
+
+        [Test]
+        public void ColdNoseLetsGoBeforeItsOwnBodyEntersANewWall()
+        {
+            KeeperOfNose();
+            int mob = SnipperForNose();
+            PlayUntil(() => host.TakerOf(mob).HasValue, 2);
+            Wall(165);
+            PlayUntil(() => !host.TakerOf(mob).HasValue, 0.4);
+            Assert.GreaterOrEqual(Nose.X, 166.4f);
+            Assert.Greater(Mobs[mob].X, Nose.X);
+        }
+
+        [Test]
+        public void ColdNoseCanLoseTheRaceOnTheWayDown()
+        {
+            Pc reed = KeeperOfNose();
+            int id = DownTheShaft();
+            PlayUntil(() => Nose.Y < Ground - 10, 3);
+            var other = Bag.ToStartWith();
+            Assert.AreEqual(7, loose.PickUp(id, other, 2, now));
+            Fight(4);
+            Assert.AreEqual(7, other.CountOf(ItemKind.Brick));
+            Assert.AreEqual(0, HostsBag(reed).CountOf(ItemKind.Brick));
+            Assert.AreEqual(ItemKind.None, Nose.Carries);
+            Assert.AreNotEqual(HelperMood.Climbs, Nose.Mood);
+            Assert.GreaterOrEqual(Nose.Y, Ground);
+        }
+
+        [Test]
+        public void ColdNoseLeavesAFullBagAloneUntilThereIsRoom()
+        {
+            Pc reed = KeeperOfNose();
+            Fill(reed);
+            int id = loose.Add(new Stack(ItemKind.Brick, 7), OnGround(169));
+            float from = Nose.X;
+            Fight(1);
+            Assert.AreEqual(from, Nose.X);
+            HostsBag(reed).Put(20, default);
+            PlayUntil(() => loose.IsCarried(id), 2);
+            PlayUntil(() => HostsBag(reed).CountOf(ItemKind.Brick) == 7, 2);
         }
     }
 }

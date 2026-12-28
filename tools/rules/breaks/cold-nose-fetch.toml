@@ -1,0 +1,139 @@
+# Cold Nose 4b, ticket 2j (#91).
+
+[[break]]
+name = "take ten of forty"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "4 * it.Health >= it.Line.Health"
+new = "4 * it.Health > it.Line.Health"
+
+[[break]]
+name = "leave nine of forty"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "4 * it.Health >= it.Line.Health"
+new = "4 * (it.Health + 1) >= it.Line.Health"
+
+[[break]]
+name = "release on the way home too early"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "HaulTime = 2"
+new = "HaulTime = 1"
+
+[[break]]
+name = "let go a step late"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "HoldTime = 2"
+new = "HoldTime = 2.1"
+
+[[break]]
+name = "drop before the two seconds are up"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "HoldTime = 2"
+new = "HoldTime = 1.9"
+
+[[break]]
+name = "start the hold too far away"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "prey.IsWithin(1, owner.X"
+new = "prey.IsWithin(2, owner.X"
+
+[[break]]
+name = "walk the Mob home slowly"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "float left = helper.Kind.Speed * (float)dt;"
+new = "float left = 5f * (float)dt;"
+
+[[break]]
+name = "keep going during the hold"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "else if (!nose.Holding)"
+new = "else if (nose.Mob != 0)"
+
+[[break]]
+name = "cannot recall it with prey"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " && helper.Mood != HelperMood.Hauls"
+new = ""
+
+[[break]]
+name = "stop one short of the bottom"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "feet - bottom.Y > 20"
+new = "feet - bottom.Y >= 20"
+
+[[break]]
+name = "allow the twenty first Block"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "feet - bottom.Y > 20"
+new = "feet - bottom.Y > 21"
+
+[[break]]
+name = "exclude a shaft twelve across"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "owner.X) > helper.Kind.Sight"
+new = "owner.X) >= helper.Kind.Sight"
+
+[[break]]
+name = "fetch down a shaft thirteen away"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "owner.X) > helper.Kind.Sight"
+new = "owner.X) > helper.Kind.Sight + 1"
+
+[[break]]
+name = "climb at a different speed"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "x, y, helper.Kind.Speed * (float)dt"
+new = "x, y, 6f * (float)dt"
+
+[[break]]
+name = "keep climbing toward a sealed lip"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "if (!OpenShaft(mouth, up ? SpotOf(helper).Y : bottom.Y)"
+new = "if (!up && !OpenShaft(mouth, bottom.Y)"
+
+[[break]]
+name = "leave the saved stack at the bottom"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "loose.MoveTo(load.Id, SpotOf(helper));"
+new = ""
+
+[[break]]
+name = "leave the stack for everyone"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "LayDown(helper, SpotOf(helper), helper.Owner);"
+new = "LayDown(helper, SpotOf(helper), null);"
+
+[[break]]
+name = "refuse recall on the climb"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " && helper.Mood != HelperMood.Climbs"
+new = ""
+
+[[break]]
+name = "search only as far as a mouse"
+file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
+old = "Mice.IsNear(seen, Middle(spot), mouse.Kind.Sight)"
+new = "Mice.IsNear(seen, Middle(spot), Mice.FetchFar)"
+
+[[break]]
+name = "walk into cover that blocks the Helper first"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "!HasRoomFor(next) || !CarriesTo(mob"
+new = "!CarriesTo(mob"
+
+[[break]]
+name = "hide in a shallow sealed shaft"
+file = "game/Assets/Lantern/Rules/WorldHost.ColdNose.cs"
+old = "if (helper.Nose.Mouth != null)\n                helper.Nose.Reset();"
+new = ""
+
+[[break]]
+name = "lose the carried Mob number"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write(helper.TakenMob);"
+new = "writer.Write(helper.TakenMob + 1);"
+
+[[break]]
+name = "leave the climbing Helper off the screen when loaded"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "mood is HelperMood.Walks or HelperMood.Climbs;"
+new = "mood == HelperMood.Walks;"

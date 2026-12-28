@@ -25,6 +25,10 @@ namespace Lantern.Rules
             int mob = helper.Nose.Mob;
             helper.Nose.Mob = 0;
             helper.Nose.Holding = false;
+            // A blocked return can leave it inside the leash but below the lip. Give it time
+            // to follow (or turn to steam if stuck) before it can hide there.
+            if (helper.Nose.Mouth != null)
+                helper.Nose.Reset();
             helper.Nose.Mouth = null;
             fetches.Remove(helper);
             // On departure ForgetLoads makes the stack public instead.
