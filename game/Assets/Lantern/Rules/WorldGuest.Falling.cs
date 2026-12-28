@@ -68,7 +68,7 @@ namespace Lantern.Rules
                         throw new InvalidDataException("Nobody is moved for nothing.");
                     if (player == Player)
                     {
-                        knot = null;
+                        ResetWornMoves();
                         homeArrival = why == (byte)MovedWhy.Home ? place : (Body?)null;
                     }
                     Moved?.Invoke(player, place, (MovedWhy)why);

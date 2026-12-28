@@ -650,8 +650,9 @@ namespace Lantern.Tests.Rules
             Pc pc = WearingFinds(true, ItemKind.BouncingBoots);
             pc.Guest.LandingJump(Aloft(pc, 6), 0, false, false);
             Assert.AreEqual(0, pc.Guest.LandingJump(pc.Body, 1, true, false));
-            pc.Guest.LandingJump(Aloft(pc, 6), 2, false, false);
+            pc.Guest.LandingJump(Aloft(pc, 5), 2, false, false);
             Assert.AreEqual(4, pc.Guest.LandingJump(pc.Body, 3, true, true));
+            Assert.AreEqual(0, pc.Guest.LandingJump(pc.Body, 3.02, true, false));
             pc.Guest.LandingJump(Aloft(pc, 6), 4, false, false);
             pc.Guest.LandingJump(Aloft(pc, 1), 5, false, true);
             Assert.IsTrue(host.Hurt(1, 200, HurtFrom.Boss));

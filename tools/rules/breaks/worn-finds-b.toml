@@ -261,7 +261,7 @@ new = "!input.Jump && !input.Off"
 [[break]]
 name = "Knot returns when the Host takes it off and puts it back between steps"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = "if (asked?.Worn != null)\n                    CheckKnot();"
+old = "if (asked?.Worn != null)\n                    CheckWornMoves();"
 new = ""
 
 [[break]]
@@ -275,3 +275,69 @@ name = "Knot loses the opening instant to rounding"
 file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
 old = "now + KnotSeconds >= point.Until"
 new = "now >= point.Until - KnotSeconds"
+
+[[break]]
+name = "Boots miss the last press at the boundary"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "now > press.Value + 0.12"
+new = "now >= press.Value + 0.12"
+
+[[break]]
+name = "Boots accept a stale press"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "now > press.Value + 0.12"
+new = "now > press.Value + 0.13"
+
+[[break]]
+name = "Boots round a short fall up"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "drop >= 5"
+new = "drop >= 4.99f"
+
+[[break]]
+name = "Boots need more than five"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "drop >= 5"
+new = "drop > 5"
+
+[[break]]
+name = "Boots need only be worn on landing"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "pressedInBoots && drop >= 5"
+new = "drop >= 5"
+
+[[break]]
+name = "Boots forget they were taken off between steps"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "if (!character.Bag.IsWearing(ItemKind.BouncingBoots))\n                pressedInBoots = false;"
+new = ""
+
+[[break]]
+name = "Boots spend one press twice"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "double? press = jumpAt;\n            jumpAt = null;"
+new = "double? press = jumpAt;"
+
+[[break]]
+name = "Boots add their jump to jelly"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "return JellyCushion.JumpsHigh;"
+new = "return JellyCushion.JumpsHigh + 4;"
+
+[[break]]
+name = "Boots forget that the cushion spent a landing"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "fall.JumpsFromACushion();"
+new = ""
+
+[[break]]
+name = "Boots reuse the press that left the Knot"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "jumpAt = null;\n                return 0;"
+new = "jumpAt = now;\n                return 0;"
+
+[[break]]
+name = "Boots count the fall before a ledge"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "fall.Lands(player, stands, supported, out float drop)"
+new = "fall.Lands(player, stands, false, out float drop)"

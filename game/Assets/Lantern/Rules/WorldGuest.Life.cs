@@ -82,7 +82,7 @@ namespace Lantern.Rules
                     {
                         hands.Remove(player);
                         if (player == Player)
-                            knot = null;
+                            ResetWornMoves();
                     }
                     if (player == Player)
                         casts.RemoveAll(one => one.Use <= life.LastCast);

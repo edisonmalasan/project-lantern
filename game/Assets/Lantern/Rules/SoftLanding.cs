@@ -78,9 +78,13 @@ namespace Lantern.Rules
         /// Call it in every step, with where they are after it. holds: a thread or a ledge, or they are in water. True if they
         /// land now and a cushion belongs under them.
         /// </summary>
-        public bool Lands(Body player, bool stands, bool holds)
+        public bool Lands(Body player, bool stands, bool holds) => Lands(player, stands, holds, out _);
+
+        // The same fall decides Bouncing Boots. Only a new landing has a distance.
+        internal bool Lands(Body player, bool stands, bool holds, out float drop)
         {
             float feet = JellyCushion.FeetOf(player);
+            drop = 0;
             if (!stands)
             {
                 isInTheAir = true;
@@ -88,6 +92,8 @@ namespace Lantern.Rules
                 return false;
             }
             bool isDeep = highest - feet >= From - Body.Touch, lands = isInTheAir, isSpent = leavesNone;
+            if (lands && !holds && highest is float top)
+                drop = Math.Max(0, top - feet);
             highest = feet;
             isInTheAir = false;
             if (lands)

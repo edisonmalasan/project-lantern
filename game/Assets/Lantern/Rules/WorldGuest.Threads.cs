@@ -51,12 +51,6 @@ namespace Lantern.Rules
             return null;
         }
 
-        private void CheckKnot()
-        {
-            if (!character.Bag.IsWearing(ItemKind.SecondKnot))
-                knot = null;
-        }
-
         /// <summary>
         /// This blow with what the player's thread adds to it (ThreadMoves), as the Host will most likely have it. Show that
         /// one, and give it to Use. The speed is in Blocks a second; sinceLetGo: how long ago they let go, 0 while they hang.
