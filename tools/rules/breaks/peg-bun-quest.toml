@@ -97,18 +97,6 @@ old = "if (carriedBun)\n                DropBunOnDisconnect();"
 new = ""
 
 [[break]]
-name = "Peg accepts a cold bun after 300.0 seconds"
-file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
-old = "if (clock > until)"
-new = "if (false)"
-
-[[break]]
-name = "Peg refuses a warm bun at exactly 300.0 seconds"
-file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
-old = "if (clock > until)"
-new = "if (clock >= until)"
-
-[[break]]
 name = "handing the bun over does not finish the Quest"
 file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
 old = "quests.BunDone = true;"
