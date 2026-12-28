@@ -1,0 +1,334 @@
+# Ticket 3a.2: the ground of the Small World (`2000 × 600`)
+
+Written 2026-12-29 by the Writer Designer (AI), for the Producer, the Level Designer and the Lead Programmer. Branch `docs/ticket-small-ground` from `origin/feat/small-plan` (`a3929b46`). **On paper: nothing here has been built, measured or played.** Where a time or a size was measured, it says where; every other one is an estimate.
+
+**In one sentence:** [3a.1](ticket-small-world.md) says where everything will be, `3a.2` turns that Plan into Blocks with today's World maker, so that somebody can walk from the start to both ends, down to the bottom and home again.
+
+**Sources:** [step 3](step-3.md) (row 3a, sections 4 and 5), [the places of step 3](places-step-3.md), [widths and depths](lands-fit.md), [the numbers of step 3](step-3-numbers.md), [the lands maker](ticket-lands-maker.md), [the chamber kinds](ticket-chamber-kinds.md), [the great places](ticket-great-places.md), and the code in `Rules/Making` as it is on that branch.
+
+**It needs** 3a.1 slice 3 (the Plan in `WorldPlan.Small`, saved) before its own slice 3. Slices 1 and 2 can begin at once.
+
+---
+
+## 1. What it makes, and what it leaves
+
+| `3a.2` makes | It leaves |
+|---|---|
+| The World of 2000 × 600: its edge, all ground up to row 420, open air above it everywhere | **3a.3:** the ways from a road to the doors of later halls, the walk past each and back with the right pick |
+| The four roads, the eight shafts that join them, the dip under the Library | **3a.4:** the same seed opened again from a file, a Guest who joins, the sizes on real Worlds |
+| The Long Meadow with all that stands in it, Crumb, the Belfry, the crooked house, the seed's seven shafts | **3b:** all ores but those drawn in the Mother Lode, the basins and the Tank, torn walls |
+| The Whitewood and the Dunes: ground, drawn pieces, plants, the two ways at row 386, the ice hall and the tomb | **3A.2:** the 23 nooks and what lies in them |
+| The Great Cave, the Old Mine, the Mother Lode | **3c, 3d, 3g, 3h, 3i, 3C:** their rooms, ground and traps |
+| The shaft and landing in the Big Green (1600–1603) | The nook at the end of it |
+| Ordinary chambers with their kinds, ledges, hooks and side passages; the finds of today | More finds than today's World has (question 4) |
+| Turning the finished World round | |
+
+**What is reserved for a later slice stays whole natural stone,** with one exception: a road runs through it where the Plan says so. The street crosses the Wheelhouse, the Dark Square, the Ballroom and the steam valve; the upper Caverns road the first shrine, the Webs, the Glass Cave, the Great Pipe and the spring plate; the lower one the Great Pipe, the second shrine, the Hanging Rain and the popper mine (and the Great Cave and the Old Mine, which are built here). Without the road through them nobody could walk. Each later slice puts its room round that road.
+
+**Nobody is offered a Small World yet.** `Larger` stays what a new World is, until the Producer says otherwise (question 3).
+
+---
+
+## 2. Numbers asked for
+
+| Kind | Ask for | Why |
+|---|---|---|
+| Maker step (`Chance`) | **57**, one number | How wide and high each ordinary chamber is. Every other step has its number already: a step that today's World has too keeps it, as `WorldMaker.Larger.cs` says |
+
+**No** new `SaveFile.Version` (23 of 3a.1 has the Plan), message, `Messages.Version`, `LandKind`, `BlockKind`, `ObjectKind` or `FindKind`.
+
+---
+
+## 3. How it is made: today's maker, not a second one
+
+### 3.1 One attempt
+
+`WorldMaker.Make(seed, WorldRecipe.Small)` is the same loop as today, up to 20 attempts.
+
+1. **The Plan first.** `SmallPlan.Draw(seed, attempt, out why)`. Null is `NoRoom` with that reason. **This comes before `new World`:** today the constructor makes the World at once, so a failed Plan would cost 9.6 MB each time, and 26 of 100 fail ([why](ticket-small-world.md#3-one-attempt)).
+2. **West to east,** as if the Belfry were always to the right. So the Plan is asked for not turned round here: `Draw(seed, attempt, isMirrored: false, …)`, and the side that the seed wants is kept for step 4. The places are the same either way, because the turn is the last thing that is drawn.
+3. **The steps** of 3.3.
+4. **Turn the World and its Plan round,** if the seed says so (3.4).
+5. **Ask the checks** (section 6), of the World as the player gets it. A failure throws the whole attempt away. Nothing is patched.
+
+After 20 attempts there is no World, and the player is asked for another seed, as today. An error of ours in one attempt is written down in `Faults` and the next attempt follows, as today; the runs over many seeds fail over it.
+
+### 3.2 What binds today's steps to 800 × 240, and how it is loosened
+
+I read every step. Most need nothing but other columns and rows.
+
+| Today | Change |
+|---|---|
+| Meadow steps read their columns from `MeadowLayout.Parts`, their rows from `recipe.FlatRow` | None, if they get **the layout already moved.** `SmallLayouts` (new, small) moves each part by 485 or 505 and makes the dark wood 50 wide. `SmallPlan` has those numbers as constants: it uses the same function from then on, so that they stand once |
+| `DeadTreeFrom = 10` and `PlantDarkWood` count for a wood 30 wide | They count from the part's own width: `(width − 10) / 2`. For 30 that is 10, as today |
+| Side steps read `SideLayout`, and `recipe.Areas` for the ground | The layouts are turned to Whitewood west, Dunes east and moved by 482 and 508. `Areas` are those of the bands |
+| `MeadowLayout.Mirrored` and the side layouts turn round in a World 800 wide | Not used here: the whole World is turned (3.4) |
+| `StartColumn`, `StartFlat`, `CrumbPocket`, `Crumb` are fixed in the recipe | In Small the start is at 885 or 905. **The recipe is made for this Plan:** `WorldRecipe.SmallFor(plan)`, and `WorldCheck` gets the same one |
+| `ChooseFixedPlaces` draws the Belfry's side | Small takes start, Belfry, pocket and Crumb from the Plan, and draws only the lamp's 3 to 6 columns, with the same step 3 |
+| Chambers fill 16 × 4 places and are joined to their neighbours, row to row | **New code,** the only larger piece: 3.3, step 9. It uses `Cut`, `CutTunnel`, `CutShaft`, `LayPlatform`, `ChooseKinds`, `AddLedgesOf`, `AddHook` and `FitOutChambers` as they are |
+| `ChooseGreatPlaces` looks for a place | Small says where: `new GreatPlace(kind, left, floor, …)`; `StampGreatPlaces` as it is |
+| `IsReserved` asks every place for every Spot | A mask, one bit for each Spot, filled when something is reserved. The answers are the same. With 151 places and 1.2 million Spots it would otherwise be up to 180 million questions a pass |
+| `LayPlatform` looks through all finds for each Spot | A set of the hooks' Spots |
+
+The two last rows also make today's Worlds a little faster and may not change them by one Block.
+
+### 3.3 The steps, in order
+
+Numbers in brackets are the steps' rows of random numbers.
+
+1. Reserve every place of the Plan in the mask, and the Belfry, the start and the pocket.
+2. The surface: 420 everywhere, then the Meadow's hills (42) and the side pieces' own ground.
+3. Fill the ground (2): stone, the edge, back walls. Then the Meadow's soil from 407 up (today's 177 + 230).
+4. The Meadow: Belfry, green, house, cottages, mill, pond (43), stone patches (41), burrows in 411–419 (45), Crumb, start and lamp (3), plants (44).
+5. **The four roads,** from the Plan: floor at 350, 250, 140 and 56, six clear above. The upper Caverns road dips to 228 between 152 and 247.
+6. **The shafts:** the eight from road to road, the one at 900 on down to floor 2, the two of the dip, the Big Green's with its landing at 399, and the seed's seven with their drifts. All 4 wide with `CutShaft`, a Platform every third row counted from the lower floor, beginning anew at each road.
+7. The ways at 386 under the side lands, then the great places at their fixed columns: ice hall 520, tomb 1302, Great Cave 530, Old Mine 710 with its lift to 250, Mother Lode 1010 with its shaft to 140 (54, 55 only for what they draw besides their place).
+8. A lamp stand at each stair foot (question 5).
+9. **Ordinary chambers** (57): for each floor, slot by slot from the west: 20 to 40 wide, 8 to 14 high, centred in 48 columns beginning at 16 + 48 s. Passage to the nearest shaft along its floor, three high; if a chamber of the same floor lies on the way, the passage ends there, for that one goes on. **Skipped,** without a new draw, if chamber or passage would cut anything reserved that is no road, or leaves less than one column to it. Two that a shaft runs through need no passage. Then kinds (51), ledges (4), what is in them (52).
+10. Rough walls (6), loose ground (8). None over a road, a shaft or a way of the Plan: nothing may fall into the way home.
+11. The side lands' ground (48, 49), their pieces, niches (53) and plants (50).
+12. Finds (10), slopes, `SkyFrom` as today, `LowestGround` **420** (the sheet's; today's maker takes the lowest dry ground, which a pond moves), the fixed places City and Belfry.
+
+**"Floor" is the Block one stands on, in every sheet of step 3 and here.** Feet are one row higher. `Chamber.Floor`, `CutTunnel` and `CutShaft` mean the row of the **feet.** So a chamber "at floor 190" has `Floor` 191, and a road "at 350" is cut from 351 to 356. This is the likeliest mistake in the whole ticket; slice 3 has a test for it.
+
+**What the bands get** in this slice:
+
+| Band | Ground |
+|---|---|
+| Whitewood, Meadow, Dunes | As today, their own ground down to a wavy line at 293 to 300, so that from 300 up all of it is theirs |
+| Shore, Library, Orchard, Big Green, Leaf Deep, Short Shore | Level at 420, plain stone. **They have no Blocks of their own yet** |
+| All below | Stone. The hard band as today, up to a wavy line at 30 to 38: below every road |
+
+### 3.4 Turning round
+
+One function for the World and the Plan, called last.
+
+- A Spot at `x` goes to `1999 − x`, an area to `2000 − x − w`. The shapes that rise to the right and to the left change places, on floors and on ceilings. Paint and marks go with their Block.
+- In the Plan: `Surface`, `LayerBorder`, every area and Spot, chambers with their ledges, ways and all of `Small`. Slot `s` becomes `40 − s`: the 41 slots lie evenly between 16 and 1983.
+- **A thing wider than one Block is named by its left foot.** It goes to `2000 − x − w` with the width from `ObjectType`; today that is only the empty plot, 8 wide.
+- **The Belfry is not turned.** `HushHall` and the check of the drawing read it from its left wall, its middle hook stands in column 15 of 32 and not in the middle, and in today's Worlds with the Belfry to the left it stands unturned too. So its hook goes back to its column after the turn. The crooked house is the same both ways round.
+
+It swaps in place, a row at a time, so that there is never a second World in memory.
+
+---
+
+## 4. How today's Worlds stay the same to the Block
+
+- Six fixed numbers hold them already: three seeds of 400 × 120 (`TheSameSeedGivesTheSameWorldForEver`), three of 800 × 240 (`TheSameSeedGivesTheSameLargerWorldForEver`). They are made from every Block and the whole Plan. **No slice of this ticket may change one of the six.** If one changes, the slice is wrong, not the number.
+- Three seeds do not go through every branch. Slice 1 and slice 2, which touch shared code, therefore also compare **100 seeds of `Larger` once:** `tools/world.py` prints one number out of the numbers of seeds 1 to 100, on `feat/small-plan` before and on the slice after. The report names both. It is no test that stays: it would cost 30 seconds in every run.
+- Small gets fixed numbers of its own at the end of slice 7, not before: until then each slice changes it on purpose. Nobody has a Small World until then.
+
+---
+
+## 5. Size, time, and who can measure it
+
+### 5.1 In memory
+
+| | Size | Known from |
+|---|---|---|
+| The World, 1.2 million Spots of 8 bytes | 9.6 MB | the code. `technical-plan.md` still says 6 bytes and 7 MB, from before paint |
+| Chunks | 63 × 19 = 1,197 | the code |
+| The walker, while a World is checked | about 100 to 150 MB for a moment, nearly all for the walk that digs | estimate from its lists |
+
+So making one takes well under 200 MB on top of the game. The limit is [1 GB for the whole game](step-3.md).
+
+### 5.2 On the wire
+
+**The size of the World changes nothing for a Guest who joins.** They get the World's facts (its size, two rows, two fixed places: under 60 bytes), then only the 5 × 5 Chunks round them, and then what comes into view, at most 32,000 bytes a second. The Plan is never sent. Made ground packs to about 211 bytes a Chunk (200 Chunks of `Larger`: 42,236 bytes, measured on GitHub), so somebody can stand after **5 to 6 kB, much less than a second.** What a Guest is sent on a long walk is 3S.2's.
+
+### 5.3 On the disk
+
+| | Estimate | |
+|---|---|---|
+| Blocks | 0.25 to 0.3 MB | 1,197 Chunks at 211 bytes |
+| Plan and objects | 0.05 to 0.1 MB | |
+| Saving while one plays | 10 pictures of 128 Chunks, 0.6 ms each on this PC without Unity | writing goes on another thread already |
+| Opening | not known | slice 7 measures it |
+
+### 5.4 Time to make one
+
+Measured in the green run 52366181655 on GitHub: a World of 400 × 120 takes 21 ms (built for speed), one of 800 × 240 with a test's own checks 0.25 to 0.33 s (built for testing, four at once). By the number of Spots a Small World is 6.25 of the larger one: **0.5 to 2 s on GitHub, if nothing grows faster than the World.** Section 3.2 takes out the two things that do.
+
+| Question | GitHub | Only Unity on the 8 GB PC |
+|---|---|---|
+| Time to make, save, open | Yes, on its machine: **limit 5 s for one World,** a quarter of the 20 s of step 3, because Unity's runtime and this PC are slower by a factor nobody has measured | The 20 s themselves |
+| Memory for making | Yes: the most at once. **Limit 300 MB** | 1 GB for the whole game |
+| Bytes in a file and for a Guest | Yes, exactly | |
+| How many attempts | Yes, exactly | |
+| Frames, light, drawing, how the walk feels | No | Yes |
+
+If it takes longer than 5 s, the walk that digs is the first to change: Chunk by Chunk, ending when all targets are met, as [places-two](places-two.md) asks. Not before it is measured.
+
+---
+
+## 6. The checks
+
+### 6.1 In the maker, for every World a player gets
+
+`WorldCheck` as today, plus `WorldCheck.Small.cs`.
+
+- **As they are, with this recipe's numbers:** C01, C02, C04, C05, C08, C09, C10 to C13, C16, C17, C18, C20, C21, C25, C62, C63, C66, C67.
+- **Not asked of Small until 3b:** C07 and C14 (ores). **Until its question is answered:** C64 (Peg). C06 and C19 ask for the Street Lamp and the near entrance; they stay, if the answer to question 4 is yes.
+- C03 and C15 count what this recipe says; C65 counts brass and is asked without that line until 3b.
+
+New:
+
+| | What it asks |
+|---|---|
+| **S1 The way home on foot** | With a walker that **only walks and jumps** (3 up, 5 across; no dash, no thread, no digging), from the start: down one of the Meadow's shafts to the street, along each of the four roads to both ends, up and down each of the eight shafts, to the bottom at 900, to the landing of Rare 2 by the street. And back. Whoever has just begun can do all of it |
+| **S2 Every place** | With the walker of today (dash and thread, no digging), there and back: the surface from column 2 to 1997, each of the seven shafts, both ways at 386, each door of the five great places, each ordinary chamber. By digging: Crumb |
+| **S3 Nothing was cut** | Every reserved place that is not built yet is whole natural ground, but for the roads that the Plan lets through |
+| **S4 The ways are clear** | Each road is six clear above its floor from end to end, but for Platforms of a shaft; nothing loose lies over a way |
+
+**The targets come from `WorldPlan.Small`, not from a list in the check.** So a new place is asked for by itself.
+
+### 6.2 Over many seeds
+
+The `rules` run has about 2 of its 10 minutes left (7 min 55 s in the run above). So:
+
+- **In `rules`,** at most **15 seconds** for this whole ticket: one Small World of each side, made once for all test classes that look at it, and the rules' own tests on small drawn Worlds.
+- **A job of its own, `small`,** beside `rules` and `windows` in `rules.yml`, with its own 10 minutes. It runs `python3 tools/world.py --small 1 100`: 100 seeds, each with **both sides forced,** 200 Worlds, built for speed, one on each processor. It fails if a seed gives none, if the maker has an error, if fewer than 95 of 100 attempts **that had a Plan** pass, or if a limit of 5.4 is broken. It prints attempts, times, memory and bytes. Estimate: 1 to 2 minutes with four processors. If it is ever over 5, it takes 50 seeds, and the other 50 by hand before a merge.
+- It is part of the same workflow, so the run is only green when it is. Nothing is hidden in a run that nobody looks at.
+
+---
+
+## 7. Slices
+
+Each is merged alone. Lists of mistakes go to `tools/rules/breaks/small-ground-N.toml`. From slice 7 on, the fixed numbers of Small go into `does_not_count`.
+
+### Slice 1: the same Worlds, faster, and the measuring
+
+The mask for `IsReserved`, the set of hooks for `LayPlatform`, `--small` in `tools/world.py` and the job `small`. Until slice 3 the job measures a plain World of 2000 × 600 with the four roads and eight shafts cut by the tool: time and memory of today's walker on it, with and without digging. **This is the first real number of the ticket; it goes to the Producer before slice 3 begins.**
+
+1. *Given* places that overlap, lie at the edge and reach out of the World, *when* every Spot of a small World is asked, *then* mask and list answer alike.
+2. *Given* a hook and a Platform laid across it, *then* the hook stays.
+3. The six numbers of section 4 and the one of 100 seeds are as before.
+
+*Planted mistakes:* the mask forgets a place's last column; its top row; a place reserved after the first question is not in it; the Platform takes the hook's Spot.
+
+### Slice 2: the layouts, moved
+
+`SmallLayouts.Of(seed, attempt, plan)`: Meadow and side layouts in columns of the World, turned round if the World is. `SmallPlan` uses the same moves. The dark wood counts from its width. `WorldRecipe.SmallFor(plan)`. No Blocks yet.
+
+1. *Given* seeds 1 to 200, *then* the Meadow's parts cover 693–1096 without gap or overlap, the wood is 50 wide and every other part as wide as today.
+2. The snow's parts cover 496–681 and the sand's 1108–1293, each with the same end towards the Meadow as in the World of 800.
+3. The shafts of the layouts are those of `SmallPlan`, for all 200.
+4. *Given* a wood 30 wide, *then* the dead tree and each tree stand where they stand today; 50 wide, the dead tree is in the middle again.
+5. Turned round, a part at `x` is at `2000 − x − w`, and its shaft at `1996 − x`.
+6. The six numbers and the 100 seeds as before.
+
+*Planted mistakes:* 485 for a part behind the wood; a Whitewood drawn east is not turned; the wood stays 30; the dead tree stays at 10; the shaft is turned like a Spot; the recipe keeps the start at 885.
+
+### Slice 3: the bones
+
+`WorldRecipe.Small`, the third branch in `RunSteps`, the Plan before the World, steps 1, 3, 5 and 6 without the seed's shafts, the turn, S1, S3 and S4. The surface is level stone, with a start on it. Until slice 4 one gets down by the Big Green's shaft.
+
+1. **Floor and feet:** *given* the road at 350, *then* 350 is solid, 351 to 356 are air and 357 is solid, at three columns away from any shaft. The same for the other three, with their numbers written out in the test.
+2. *Given* a seed whose first attempt has no Plan, *when* it is made, *then* the reason is in `Failures`, the World comes from a later attempt, and no World was made for the first.
+3. S1 on both sides. *Given* one Platform taken out of shaft 1100 between 250 and 350, *then* S1 names that shaft; the same for one Block put into a road, for one road ending a column early, and for the landing at 399.
+4. The shaft at 900 ends on floor 2, and rows 0 and 1 are frame everywhere.
+5. S3: *given* one Block taken out of the Stitch hall, or out of a basin, *then* it is named; the street through the Wheelhouse is not.
+6. S4: *given* silt over the street, *then* it is named.
+7. **The turn,** on a small drawn World with each of the seven shapes, paint, marks, a hook and a plot 8 wide: written out by hand what comes out; twice gives the first back. Then for one real seed: Block by Block, the World with the side forced one way is the other one turned.
+
+*Planted mistakes:* a road cut one row too low; `CutShaft` given the floor instead of the feet; Platforms counted from above; no landing at 399; the dip is left out; S1 may use the dash; S1 does not ask for the way back; S3 forgets the basins; the turn forgets ceilings' shapes; the plot is turned like a Spot; the World is made before the Plan.
+
+### Slice 4: the Meadow comes across
+
+Steps 2 to 4, the seven shafts with their drifts, Crumb, Belfry, fixed places. C02, C04, C10 to C13, C16 to C21 and C62, C63 begin to count.
+
+1. *Given* one seed with the wood west and one with it east, each on both sides, *then* start, pocket, Crumb and Belfry are where the Plan says, and C62 and C63 pass.
+2. **Nothing was lost:** *given* the same seed and attempt in 800 and in Small, *then* both Meadows have as many cottages, trees of the green, dens with a chest, signposts and plots.
+3. The Belfry is as drawn on both sides, with its middle hook in column 15, and `HushHall` finds its walls and its memory lamp's place free.
+4. A shaft that turns at 402 can be walked down and up, with a landing at both turns. The seed is found by looking for one, not fixed.
+5. The two border signs stand at 693 and 1096; between them and the next land are the eleven columns of each House Oak, level.
+6. Standing at 409 one is in the City, at 411 in the Meadow; under the City at 269 in the Caverns.
+
+*Planted mistakes:* the hills keep today's rows; the burrow runs through the pocket; the hook is turned; the drift has its floor at 401; a sign stays in its old column; the City begins at 271.
+
+### Slice 5: snow and sand
+
+Steps 7 (the ways at 386, ice hall, tomb) and 11. C66.
+
+1. *Given* both sides, *then* C66 holds in both lands from the street up, with 330 Blocks, and in the Meadow's burrows with 220.
+2. The drawn pieces stand as drawn, turned or not, in every order that ten seeds give.
+3. From each side shaft one walks along 386 through the hall or past the tomb to the Meadow's side and back.
+4. Clear ice: 4 to 6 niches, none in a hall kept for later.
+5. In 462–495 and 1294–1347 the ground is that of the land and level, and no plant stands in a place of the Plan.
+
+*Planted mistakes:* the land's ground ends at 340; snow lies under a drawn piece; the way at 386 stops at the hall's wall; plants ignore the reserved places; the sand is laid west.
+
+### Slice 6: the great places and the ordinary chambers
+
+Steps 7 (the rest), 9, 10 and 12. C15, C67, S2.
+
+1. **Which slots are free** (counted in section 8): *given* the Plan with the largest and with the smallest chambers, *then* those slots, written out.
+2. *Given* a drawn Plan with one place that a chamber would touch, one that its passage would touch, and one beside it with a column between: skipped, skipped, built. And the next slot is not drawn anew.
+3. A chamber whose passage meets another one ends there, and S2 passes for both.
+4. The Mine's lift is climbed from 141 to 251, the Lode's shaft from its floor to 141, and the lower road goes through the Great Cave by its low way.
+5. No two neighbours of the same kind, as today; City kinds only in 682–1107 and 270–410.
+6. Rubble and silt over no way, on 10 seeds.
+
+*Planted mistakes:* a place may be touched; only the chamber is asked and not its passage; the passage goes to the farther shaft; a skipped slot takes no numbers, so that all others change; the chamber is not centred; the lift ends at 250; rubble is laid over a shaft.
+
+*(A skipped slot takes its two numbers all the same: then a place that moves by a slice of its own does not change every chamber after it.)*
+
+### Slice 7: who reads the old columns, and the fixed numbers
+
+Four places outside the maker know only a World 800 wide. In a Small one they find nothing today, without an error:
+
+| Where | What it would do | Then |
+|---|---|---|
+| `AdvicePlaces.Of` (`Advice.cs`) | Crumb never names the Ringing Wood or Old Sandglass | reads `SmallLayouts` |
+| `FindStallPlot` (`WorldHost.Night.cs`) | the Night of Lost Things has no stall | the same |
+| `Water` (`FourHump.cs`) | Four-Hump does not avoid the basin of Old Sandglass | the same |
+| `isFirstWorld` (`WorldHost.Gathering.cs`) | nothing: it asks for the first World | stays |
+
+1. *Given* one Small World of each side, *then* each of the three gives the area where the Blocks of that thing are, asked from the Blocks and not from the layout.
+2. In a World of 800 the three answers are as today, for 20 seeds.
+3. `new SavedWorld(…)` with a Small World works, Crumb waits in their pocket, and the World packed, opened and packed again has the same bytes. **Time and bytes of it are printed.** (Whole files are 3a.4's.)
+4. **The fixed numbers of Small** for three seeds, among them one of each side; made on GitHub twice, on Linux and Windows.
+
+*Planted mistakes:* the width of `Larger` is asked in one of the three; the layout is not turned; the row stays 191.
+
+Then a few lines in CLAUDE.md beside `WorldMaker`: that Small is made west to east and turned last, that a floor in the sheets is a Block, and how `world.py --small` is run.
+
+---
+
+## 8. Counted on paper
+
+With a small script over the 151 places, outside the repository.
+
+- **Ordinary chambers:** at floor 190, 21 of 41 slots are free if every chamber is the largest, 25 if the smallest. At floor 304, 29 either way. **So 50 to 54 in all;** the World of 800 has 60, on a sixth of the Spots.
+
+  | Floor | Free with the largest chambers | Free only with smaller ones |
+  |---|---|---|
+  | 190 | 0–5, 8, 9, 13, 17–23, 26, 29, 30, 33, 34 | 6, 10, 14, 28 |
+  | 304 | 5–13, 21–40 | none |
+
+- **The Sunk City loses nearly all of its chambers.** Its columns are slots 14 to 22. At 304, slots 14 to 20 fall to the pin organ's two ways and the Stitch hall; two are left, 21 and 22, and 22 reaches into the Dunes. Today the City has 24. See question 1.
+- **Peg's cellar is in none of the sheets of step 3:** not in `places.toml`, not in `places-step-3.md`. [places-two](places-two.md) says that it hangs under a chamber that the seed picks, as today, and there are hardly any left. See question 2.
+- **A row at 386 in the City,** where today's highest row would be (156 + 230) and where the ways of the side lands run: slots 15 to 21 are free with the largest chambers, 14 and 22 with smaller ones, less what the drifts to Flames 1 and 2 cut in some seeds. Peg's cellar would hang under it at 373–380. It must be 100 columns or more from the start ([Peg](ticket-peg.md)) and clear of the Wheelhouse and the Ballroom: that leaves slots **14 and 15.**
+
+**Where the sheets differ from each other or from the Plan as built:**
+
+| | |
+|---|---|
+| Shafts at the Dark Square and the Ballroom turn at 382 in one line of [the places](places-step-3.md), at 402 in another | 402, as `SmallPlan` does |
+| The Meadow's border signs move "to the new border" (682 and 1107), where the House Oaks stand | They stand in the first column inside the oaks, 693 and 1096. The Meadow's soil goes to 682 and 1107 |
+| High Islands and Black Above: "ground and reservations only" | No sheet draws any ground there, and the Plan reserves none. Rows 475 to 599 are air |
+
+---
+
+## 9. Questions for the Producer
+
+Each changes what a player sees. My advice is what the slices above assume, but for 1 and 2, which add to slice 6.
+
+1. **May the City have a third row of chambers, at 386?** Without it the Sunk City under the start is a street, seven drawn or reserved rooms and one or two chambers: the part of the World that everybody sees first is emptier than today. **Advice: yes,** City slots 14 to 22 only, today's size and kinds, joined to each other and to the Meadow's shafts as today. It is no new idea but the old top row, carried across like the ice hall. The Level Designer should look at it.
+2. **Where is Peg?** **Advice:** as today, under a City chamber of that row, 100 columns or more from the start, cellar at 373–380, in slot 14 or 15 by the seed (15 if 14 is cut). If question 1 is no: under one of the chambers at 304 next to the City, and the Level Designer says which. The three Lampcap Cellars and the Lamplighter's Room likewise: Cellars in the row at 386, the Room at 190.
+3. **What does a player see in the lands that are not built?** Level stone at 420, 900 columns of it. The rules call such a surface the **Long Meadow** (it is what is there when nothing else is), so its music plays and its Mobs come. **Advice:** leave it so, and offer no Small World to players before the Orchard, the Big Green and Leaf Deep have their ground. Until then new Worlds stay 800 × 240.
+4. **How many finds?** No sheet says how many pots, heaps, flat stones, beds, silt and stream beds or pipe mouths a Small World has. The one number is about 120 chests ([World](world.md)). **Advice:** in this slice as many as in the World of 800, in the lands that came across; more with each land that is built. The Street Lamp and the near way down as today.
+5. **The lamp stands at the stair feet: lit or not?** The sheet says "a lit stand marks a way home". Eight shafts at four roads are about 32 lamps, each keeps Mobs away and each is a place to wake up. **Advice:** they stand there unlit, as the one at the Meadow's crossroads, and players light their own way home.
+6. **No ore before 3b?** Then nobody can make tools in a Small World between 3a.2 and 3b. **Advice:** yes, because nobody plays in one before then (question 3), and laying them twice would change every fixed number.
+
+**For the Lead Programmer:** the limits in 5.4 (5 s, 300 MB on GitHub) are mine. Slice 1 gives the first real numbers; please set them then.
