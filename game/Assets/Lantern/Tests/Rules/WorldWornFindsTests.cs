@@ -329,5 +329,141 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(host.OwletSees(new OwletMind(), there));
             Assert.IsTrue(Seen());
         }
+
+        private (int Id, Lantern.Rules.UmbrellaBat Mind) StuckBat()
+        {
+            var bat = new Lantern.Rules.UmbrellaBat(new Spot(163, Ground + 5));
+            int id = Mobs.Add(new MobState(MobKind.UmbrellaBat, bat.Body.X, bat.Body.Y, true));
+            for (int i = 0; i < 100 && bat.Phase != BatPhase.Sticks; i++)
+            {
+                bat.Passes(truth, 0.02, Array.Empty<SeenPlayer>());
+                host.ShowBat(id, bat);
+            }
+            Assert.AreEqual(MobAct.Rests, Mobs[id].Act);
+            return (id, bat);
+        }
+
+        private void RestBat(int id, Lantern.Rules.UmbrellaBat bat, int tenths)
+        {
+            for (int i = 0; i < tenths; i++)
+            {
+                bat.Passes(truth, 0.1, Array.Empty<SeenPlayer>());
+                host.ShowBat(id, bat);
+            }
+        }
+
+        private static (float X, float Y)? Knot(Pc pc, double time) =>
+            pc.Guest.KnotSwing(time, pc.Body, new ThreadInput { Held = true });
+
+        [Test]
+        public void SecondKnotKeepsOnlyTheOldTopUntilHalfASecondAfterOpening([Values] bool local, [Values] bool late)
+        {
+            Pc reed = WearingFinds(local, ItemKind.SecondKnot);
+            Pc wick = Joined(2, 161.5f);
+            var (id, bat) = StuckBat();
+            var top = Lantern.Rules.UmbrellaBat.HookOf(Mobs[id]);
+            double stuck = now;
+            Holds(reed, ThreadEnd.OnMob(id));
+            Holds(wick, ThreadEnd.OnMob(id));
+            if (late)
+                foreach (int x in new[] { 162, 164 })
+                    truth[new Spot(x, Ground)] = new Block(BlockKind.Stone);
+            TickAt(stuck + 2);
+            RestBat(id, bat, 20);
+            if (late)
+            {
+                Assert.AreEqual(ThreadEnd.OnMob(id), host.ThreadOf(1));
+                truth[new Spot(162, Ground)] = default;
+                TickAt(stuck + 3);
+                RestBat(id, bat, 10);
+            }
+            double opened = now;
+            Assert.AreEqual(MobAct.Flies, Mobs[id].Act);
+            Assert.IsTrue(host.ThreadOf(1).IsNothing && host.ThreadOf(2).IsNothing);
+            Play(0.2);
+            Assert.IsTrue(reed.Guest.Held.IsNothing && wick.Guest.Held.IsNothing);
+            Assert.IsNull(Knot(wick, now));
+            Assert.AreEqual(top, Knot(reed, opened + 0.499));
+            Assert.IsNull(Knot(reed, opened + 0.5));
+            Assert.IsFalse(reed.Guest.Threads.ContainsKey(1));
+        }
+
+        [TestCase("dug")]
+        [TestCase("cut")]
+        [TestCase("released")]
+        [TestCase("replaced")]
+        [TestCase("removed")]
+        [TestCase("jump")]
+        [TestCase("dash")]
+        [TestCase("control")]
+        [TestCase("wall")]
+        [TestCase("let go")]
+        public void SecondKnotCannotReturnAfterTheSwingEnds(string why)
+        {
+            Pc reed = WearingFinds(true, ItemKind.SecondKnot);
+            var (id, bat) = StuckBat();
+            Holds(reed, ThreadEnd.OnMob(id));
+            if (why == "dug") truth[new Spot(163, Ground - 1)] = default;
+            if (why == "cut") host.CutThread(1);
+            if (why == "released") reed.Guest.LetGo(reed.Body);
+            if (why == "replaced") reed.Guest.Hold(ThreadEnd.OnMob(Dummy(165)), reed.Body);
+            RestBat(id, bat, why == "dug" ? 1 : 20);
+            if (why is "dug" or "cut" or "released" or "replaced")
+            {
+                Assert.IsNull(Knot(reed, now));
+                return;
+            }
+            Assert.IsNotNull(Knot(reed, now));
+            if (why == "removed")
+                Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+            var wall = new Spot(161, Ground);
+            if (why == "wall") truth[wall] = new Block(BlockKind.Stone);
+            Assert.IsNull(reed.Guest.KnotSwing(now + 0.2, reed.Body, new ThreadInput
+            {
+                Held = why != "let go", Jump = why == "jump", Dash = why == "dash", Controlled = why == "control"
+            }));
+            truth[wall] = default;
+            Assert.IsNull(Knot(reed, now + 0.3));
+        }
+
+        [TestCase("late")]
+        [TestCase("expired")]
+        [TestCase("released")]
+        [TestCase("replaced")]
+        public void SecondKnotCanOnlyComeOnceForThatHold(string delivery)
+        {
+            Pc reed = WearingFinds(false, ItemKind.SecondKnot);
+            var (id, bat) = StuckBat();
+            Holds(reed, ThreadEnd.OnMob(id));
+            reed.ToGuest.StandStillUntil(now + 1);
+            RestBat(id, bat, 20);
+            byte[] grant = reed.ToGuest.Sent.Last(b => b[0] == 79);
+            Assert.AreEqual(28, grant.Length);
+            void Corrupt(int start, byte[] bytes)
+            {
+                byte[] bad = (byte[])grant.Clone();
+                bytes.CopyTo(bad, start);
+                reed.Guest.Hear(bad);
+                Assert.AreEqual(ThreadEnd.OnMob(id), reed.Guest.Held);
+            }
+            Corrupt(10, new byte[] { 1 });
+            Corrupt(11, new byte[] { 2 });
+            Corrupt(12, BitConverter.GetBytes(float.NaN));
+            Corrupt(16, BitConverter.GetBytes(-1f));
+            Corrupt(20, BitConverter.GetBytes(double.PositiveInfinity));
+            reed.Guest.Hear(grant.Append((byte)0).ToArray());
+            reed.Guest.Hear(grant.Take(27).ToArray());
+            Assert.AreEqual(ThreadEnd.OnMob(id), reed.Guest.Held);
+
+            if (delivery == "released") reed.Guest.LetGo(reed.Body);
+            if (delivery == "replaced") reed.Guest.Hold(ThreadEnd.OnMob(id), reed.Body);
+            Play(delivery == "expired" ? 0.6 : 0.15);
+            reed.Guest.Hear(grant);
+            Assert.AreEqual(delivery == "late", Knot(reed, now).HasValue);
+            Assert.AreEqual(delivery == "replaced", !reed.Guest.Held.IsNothing);
+            reed.Guest.LetGo(reed.Body);
+            reed.Guest.Hear(grant);
+            Assert.IsNull(Knot(reed, now));
+        }
     }
 }
