@@ -109,6 +109,8 @@ namespace Lantern.Rules
         Woke = 1,
         /// <summary>A friend brought them back, and they are beside that friend.</summary>
         GotUp = 2,
+        /// <summary>They held Heal to travel home.</summary>
+        Home = 3,
         /// <summary>Loose ground came down on them, and they are beside it, or on top.</summary>
         Pushed = 4
     }

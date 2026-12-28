@@ -185,6 +185,9 @@ namespace Lantern.Rules
 
         private void Leave(Asked asked, LeftThing what, int use, Spot spot, CellSide side)
         {
+            // A flame sticks by itself, where it flew. All else is put there.
+            if (what != LeftThing.Flame)
+                StopHome(asked.Guest, HomeResult.Cancelled);
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
                 : what != LeftThing.Flame && RoomFor(what, spot).Any(falls.IsInTheWay) ? HitRefusal.NothingThere

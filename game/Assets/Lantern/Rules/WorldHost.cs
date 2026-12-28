@@ -75,6 +75,8 @@ namespace Lantern.Rules
             private readonly List<(double From, Body Body)> seen = new List<(double, Body)>();
             public int LastRequest;
             public double HandChanges = SavedUp * PressesASecond;
+            public HomeHold Trip;
+            public readonly HashSet<Guest> HomeWatchers = new HashSet<Guest>();
             public HandMotion Swing;
             public readonly Dictionary<Guest, HandMotion> WatchingHand = new Dictionary<Guest, HandMotion>();
             // The Version of their bag that they were told of.
@@ -374,8 +376,13 @@ namespace Lantern.Rules
                 return;
             bool carriedBun = bunCarrier == player;
             guests.Remove(player);
+            guest.Trip = null;
+            TellHomeSigns(player, guest);
             foreach (Guest owner in guests.Values)
+            {
+                owner.HomeWatchers.Remove(guest);
                 owner.WatchingHand.Remove(guest);
+            }
             StopWatching(guest);
             LeaveCamels(player);
             blocks.Forget(player);
@@ -427,6 +434,8 @@ namespace Lantern.Rules
             if (!guests.TryGetValue(player, out Guest guest) || guest.SentTo != 0)
                 return;
             guest.See(body, clock);
+            if (guest.Trip != null && !HomeHold.Still(guest.Trip.Start, body))
+                StopHome(guest, HomeResult.Cancelled);
             guest.FacesLeft = facesLeft;
         }
 
@@ -505,6 +514,7 @@ namespace Lantern.Rules
             TellWorn();
             TellDoors();
             TellHands();
+            StepGoingHome();
             foreach ((int player, Guest guest) in Players())
             {
                 TellBag(guest);
@@ -676,7 +686,7 @@ namespace Lantern.Rules
             // The whole message is read before anything is done, also before its number counts.
             (ushort stay, int number, float x, float y, (Action<Asked> does, bool closes)) = Messages.ReadAll(reader, r =>
                 (r.ReadUInt16(), r.ReadInt32(), r.ReadSingle(), r.ReadSingle(),
-                    kind == MessageKind.Shop ? ReadShop(r) : (ReadWish(kind, r), false)));
+                    kind == MessageKind.Home ? ReadHome(r) : kind == MessageKind.Shop ? ReadShop(r) : (ReadWish(kind, r), false)));
             if (stay != guest.Stay || number <= guest.LastRequest)
                 return;
             guest.LastRequest = number;
@@ -704,7 +714,9 @@ namespace Lantern.Rules
             var asked = new Asked(player, guest, number, seen, x, y, isTooFast);
             // To a Block belongs what is truly there, a new thread ends the old one, and weapons have answers of their own:
             // those say no themselves.
-            if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Paint
+            if (guest.Trip != null && InterruptsHome(kind))
+                StopHome(guest, HomeResult.Cancelled);
+            if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Home && kind != MessageKind.Paint
                 && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)
                 Finish(asked, Refusal.TooFast);
             else
