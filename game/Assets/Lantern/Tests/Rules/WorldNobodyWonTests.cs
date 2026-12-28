@@ -14,6 +14,81 @@ namespace Lantern.Tests.Rules
             Use(Reopened(harbour));
         }
 
+        [Test]
+        public void NobodyWonTheNewsComesOnceAfterTheHouseAndNeverOnJoining()
+        {
+            PendingHome();
+            WorldGuest own = host.JoinHere(1, With(), InHouse(1.5f));
+            Pc reed = Comes(2, 6);
+            int mine = 0, theirs = 0;
+            own.HomeIsYours += () => mine++;
+            reed.Guest.HomeIsYours += () =>
+            {
+                theirs++;
+                Assert.AreEqual(BlockKind.Timber, reed.Guest.World[At(1, 2)].Kind);
+                Assert.AreEqual(ObjectKind.Door, reed.Guest.Objects[At(1, 0)].Kind);
+                Assert.AreEqual(ObjectKind.Chair, reed.Guest.Objects[At(11, 0)].Kind);
+                Assert.AreEqual(0, reed.Guest.Bosses[NobodyHome.Number].PartHealth);
+            };
+            Assert.AreEqual(house.Whole, NobodyHouse.Outline(reed.Guest.Bosses[NobodyHome.Number]));
+            Assert.IsTrue(house.ShowsWait(Home, InHouse(1.5f)));
+            Assert.IsTrue(house.ShowsWait(Home, InHouse(19.5f, 2)));
+            Assert.IsFalse(house.ShowsWait(Home, InHouse(19.5f)));
+            Assert.IsFalse(house.ShowsWait(Home, reed.Body));
+            host.See(1, InHouse(0.5f));
+            Play(1);
+            Assert.AreEqual((1, 1), (mine, theirs));
+            Assert.IsNull(NobodyHouse.Outline(Home));
+            Assert.IsFalse(house.ShowsWait(Home, InHouse(1.5f)));
+            Pc wick = Connect(3, house.Whole.X + 12);
+            Stand(wick, 12);
+            wick.Guest.HomeIsYours += () => theirs++;
+            wick.Guest.Join();
+            Play(2);
+            Assert.AreEqual(0, wick.Guest.Bosses[NobodyHome.Number].PartHealth);
+            Assert.AreEqual((1, 1), (mine, theirs));
+        }
+
+        [Test]
+        public void NobodyWonSavesTheWinBeforeTakingDownTheShutters()
+        {
+            Pc reed = ByHisStove();
+            WaitForTheOpenStove();
+            host.SetBoss(Home.With(1, 0));
+            SavedWorld pending = null;
+            host.HouseChanged += () =>
+            {
+                if (Home.PartHealth != 1)
+                    return;
+                Assert.IsTrue(harbour.Bosses.IsStillToLeave(NobodyHome.Number));
+                AssertShut(0, true);
+                AssertShut(1, true);
+                Assert.IsNull(pending);
+                pending = Reopened(harbour);
+            };
+            Hit(reed, Swing(reed), Stove);
+            Fight(1);
+            Assert.IsNotNull(pending);
+            CheckWonRoom();
+            Use(pending);
+            Assert.AreEqual(1, Home.PartHealth);
+            Play(1);
+            CheckWonRoom();
+        }
+
+        [Test]
+        public void NobodyWonFurnishingLeadsToTheSameRoom()
+        {
+            Pc reed = Furnish();
+            int wins = 0;
+            reed.Guest.HomeIsYours += () => wins++;
+            Fight(31);
+            CheckWonRoom();
+            Assert.AreEqual(1, wins);
+            Assert.AreEqual(ObjectKind.PearlLamp, objects[At(8, 0)].Kind);
+            Assert.AreEqual(1, objects.All.Count(it => house.Inside.Contains(it.Spot) && it.Type.IsRoomLight));
+        }
+
         private void CheckWonRoom()
         {
             Assert.AreEqual((BossPhase.Beaten, 0), (Home.Phase, Home.PartHealth));
