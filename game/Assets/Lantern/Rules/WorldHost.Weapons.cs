@@ -92,6 +92,7 @@ namespace Lantern.Rules
 
         private void Use(Asked asked, Blow said, bool cast)
         {
+            StepBoots();
             Blow accepted = said;
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : said.IsBig && IsHeldFast(asked.Player) ? HitRefusal.HeldFast
@@ -113,6 +114,7 @@ namespace Lantern.Rules
                 RemoveConker(asked.Player);
             if (accepted.Weapon == ItemKind.SnowRoller)
                 SendsRoller(accepted);
+            CastsShadow(accepted);
             // A hook is kept with the use from now on.
             Weapons.EndOf(asked.Player, accepted.Use, WhereIs);
         }
@@ -274,6 +276,9 @@ namespace Lantern.Rules
             Blow? own = hit.Player == asked.Player ? Weapons.BlowOf(asked.Player, hit.Use) : null;
             if (own is Blow stab && stab.Weapon == ItemKind.Icicle && !Icicle.IsInView(world, stab, room))
                 return new HitAnswer(HitRefusal.NothingThere);
+            bool boot = own?.Weapon == ItemKind.OtherBoot;
+            if (boot && !OtherBoot.IsInView(world, objects, own.Value, room))
+                return new HitAnswer(HitRefusal.NothingThere);
             bool bone = own?.Weapon == ItemKind.ThighBone;
             bool small = bone && target.On == HitOn.Mob && target.Part == 0 && MobsThere[target.Number].Line.IsSmall;
             bool conker = own?.Weapon == ItemKind.Conker;
@@ -324,6 +329,10 @@ namespace Lantern.Rules
                 nut.Paid = true;
                 answer = new HitAnswer(HitRefusal.None, damage, 1);
             }
+            if (boot)
+                answer = new HitAnswer(HitRefusal.None, damage, Weapons.Pays(asked.Player, hit.Use, damage), answer.Opens);
+            if (boot && damage > 0 && !(newBody || ranApart) && target.On == HitOn.Mob)
+                KickPushes(target.Number, own.Value);
             if (answer.Light > 0)
             {
                 GiveLight(asked.Player, answer.Light);
@@ -564,6 +573,7 @@ namespace Lantern.Rules
             guest.Send(AboutBossFires());
             guest.Send(AboutJars());
             TellAllBones(guest);
+            TellAllBoots(guest);
             TellAllMarks(guest);
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)

@@ -1,0 +1,152 @@
+{
+ "name": "bag-icons-3",
+ "pixelsPerUnit": 56,
+ "width": 448,
+ "height": 112,
+ "parts": [
+  {
+   "name": "claim-ticket",
+   "x": 0,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "bun",
+   "x": 56,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "cold-bun",
+   "x": 112,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "other-boot",
+   "x": 168,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "stamp",
+   "x": 224,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "map-letter",
+   "x": 280,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "returned-post",
+   "x": 336,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "white-hide",
+   "x": 392,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "claw",
+   "x": 0,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "bone",
+   "x": 56,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "striped-skin",
+   "x": 112,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "long-bone",
+   "x": 168,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "fir-cone",
+   "x": 224,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "turnip-lantern",
+   "x": 280,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "sacking",
+   "x": 336,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "bandage",
+   "x": 392,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  }
+ ]
+}

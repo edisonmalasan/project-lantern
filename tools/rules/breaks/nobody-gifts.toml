@@ -1,0 +1,205 @@
+# Nobody Home, #93 slice 8. Prizes, debt and House pieces.
+
+[[break]]
+name = "twenty nails instead of twelve"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = "ItemKind.HouseNail, 12"
+new = "ItemKind.HouseNail, 20"
+
+[[break]]
+name = "no key for a first win"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = "Array.Empty<ItemKind>(), ItemKind.Latchkey"
+new = "Array.Empty<ItemKind>(), ItemKind.None"
+
+[[break]]
+name = "offer an empty list of cards"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = "Weapons.Count == 0 ? default : "
+new = ""
+
+[[break]]
+name = "skip First together with the cards"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = "if (First != ItemKind.None"
+new = "if (Weapons.Count > 0 && First != ItemKind.None"
+
+[[break]]
+name = "give another Latchkey in a second World"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = "who.Gifts.GivesOnce(First)"
+new = "(who.Gifts.GivesOnce(First) || First == ItemKind.Latchkey)"
+
+[[break]]
+name = "forget the debt for the key when the nails fit"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = "owed |= who.Receives(Material."
+new = "owed = who.Receives(Material."
+
+[[break]]
+name = "a full bag loses the nails once the key is owed"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = "owed |= who.Receives(Material."
+new = "owed = owed || who.Receives(Material."
+
+[[break]]
+name = "an old debt sets the new flag"
+file = "game/Assets/Lantern/Rules/BossPrize.cs"
+old = "return owed;"
+new = "return !who.Owed.IsNothing;"
+
+[[break]]
+name = "miss a partial stack"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "return !rest.IsNothing;"
+new = "return !rest.IsNothing && rest.Count == stack.Count;"
+
+[[break]]
+name = "skip the Ghost"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "guests.Keys.Where(homeFight.IsIn)"
+new = "guests.Keys.Where(id => homeFight.IsIn(id) && guests[id].Stands)"
+
+[[break]]
+name = "pay an outsider"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "guests.Keys.Where(homeFight.IsIn)"
+new = "guests.Keys"
+
+[[break]]
+name = "pay twice at the win"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "GivePrize(NobodyHome.Prize, guests.Keys.Where(homeFight.IsIn), Rolls, newlyOwed);"
+new = "GivePrize(NobodyHome.Prize, guests.Keys.Where(homeFight.IsIn), Rolls, newlyOwed);\n                GivePrize(NobodyHome.Prize, guests.Keys.Where(homeFight.IsIn), Rolls, newlyOwed);"
+
+[[break]]
+name = "lose the debt before announcing it"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "clock), newlyOwed);"
+new = "clock), null);"
+
+[[break]]
+name = "miss the Host's notice"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "newlyOwed.Contains(player)"
+new = "!guest.IsOfTheHost && newlyOwed.Contains(player)"
+
+[[break]]
+name = "tell every player when just one is owed"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "newlyOwed.Contains(player)"
+new = "newlyOwed.Count > 0"
+
+[[break]]
+name = "repeat a notice on joining"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "guest.Send(AboutBoss(one.Value.Now));"
+new = "guest.Send(AboutBoss(one.Value.Now, true));"
+
+[[break]]
+name = "omit the recipient flag"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "writer.Write(owed);"
+new = "writer.Write(false);"
+
+[[break]]
+name = "pay again on reopening"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "guest.Send(AboutBoss(one.Value.Now));"
+new = "if (NobodyHouse.Outline(one.Value.Now).HasValue)\n                    NobodyHome.Prize.GiveTo(guest.Who, Rolls);\n                guest.Send(AboutBoss(one.Value.Now));"
+
+[[break]]
+name = "pay a late joiner"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "guest.Send(AboutBoss(one.Value.Now));"
+new = "if (one.Key == NobodyHome.Number && one.Value.Now.Phase == BossPhase.Beaten && one.Value.Now.PartHealth == 0)\n                    NobodyHome.Prize.GiveTo(guest.Who, Rolls);\n                guest.Send(AboutBoss(one.Value.Now));"
+
+[[break]]
+name = "suppress the notice"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "if (reward)"
+new = "if (reward && !owed)"
+
+[[break]]
+name = "announce the debt twice"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "HomePrizeOwed?.Invoke();"
+new = "{ HomePrizeOwed?.Invoke(); HomePrizeOwed?.Invoke(); }"
+
+[[break]]
+name = "place the ordinary Thing"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = "new WorldObject(request.Thing, request.Spot, character)"
+new = "new WorldObject(type.Item, request.Spot, character)"
+
+[[break]]
+name = "load a House chair as a plain one"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = "new WorldObject(thing, spot, placedBy)"
+new = "new WorldObject(thing.Kind == ItemKind.HouseChair ? new Thing(ItemKind.Chair) : thing, spot, placedBy)"
+
+[[break]]
+name = "take down an ordinary chair instead"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = "new Stack(it.Thing, 1)"
+new = "new Stack(it.Type.Item, 1)"
+
+[[break]]
+name = "craft without a nail"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = "(ItemKind.HouseNail, 1), "
+new = ""
+
+[[break]]
+name = "use five Timber per piece"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = "(ItemKind.HouseNail, 1), (ItemKind.Timber, 6)"
+new = "(ItemKind.HouseNail, 1), (ItemKind.Timber, 5)"
+
+[[break]]
+name = "swallow a House nail"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = "&& kind != ItemKind.HouseNail"
+new = ""
+
+[[break]]
+name = "sell the nail"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = "Refuse(NoSale.Boss, ItemKind.HouseNail, ItemKind.Latchkey);"
+new = "Refuse(NoSale.Boss, ItemKind.Latchkey); table.Add(ItemKind.HouseNail, new Paid(2));"
+
+[[break]]
+name = "lose the House door"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = "ItemKind.HouseDoor => Of(ObjectKind.Door)"
+new = "ItemKind.HouseDoor => null"
+
+[[break]]
+name = "lose the House table"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = "ItemKind.HouseTable => Of(ObjectKind.Table)"
+new = "ItemKind.HouseTable => null"
+
+[[break]]
+name = "lose the House chair"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = "ItemKind.HouseChair => Of(ObjectKind.Chair)"
+new = "ItemKind.HouseChair => null"
+
+[[break]]
+name = "lose the House bed"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = "ItemKind.HouseBed => Of(ObjectKind.Bed)"
+new = "ItemKind.HouseBed => null"
+
+[[break]]
+name = "lose the House chest"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = "ItemKind.HouseChest => Of(ObjectKind.Chest)"
+new = "ItemKind.HouseChest => null"
+
+[[break]]
+name = "lose the House lamp"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = "ItemKind.HouseLamp => Of(ObjectKind.Lamp)"
+new = "ItemKind.HouseLamp => null"

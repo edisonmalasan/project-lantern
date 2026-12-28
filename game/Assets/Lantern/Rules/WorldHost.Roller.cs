@@ -65,7 +65,10 @@ namespace Lantern.Rules
             // Somebody has built in it.
             if (next == null)
                 return new HitAnswer(HitRefusal.NothingThere);
-            HitRefusal refusal = Weapons.SendsOn(asked.Player, hit.Use, hit.Target.Number, new Body(x, feet + wide / 2, wide, wide), world, clock);
+            var room = new Body(x, feet + wide / 2, wide, wide);
+            if (blow is Blow kick && kick.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, kick, room))
+                return new HitAnswer(HitRefusal.NothingThere);
+            HitRefusal refusal = Weapons.SendsOn(asked.Player, hit.Use, hit.Target.Number, room, world, clock);
             if (refusal != HitRefusal.None)
                 return new HitAnswer(refusal);
             // As whoever kicks a friend's Kettle.

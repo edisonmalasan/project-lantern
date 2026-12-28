@@ -92,6 +92,7 @@ namespace Lantern.Rules
             Host.CameIn += Arrived;
             saver = new Saver(saves, Character, Saved);
             Host.ResidentChanged += ResidentChanged;
+            Host.HouseChanged += ResidentChanged;
             Host.BedChanged += ResidentChanged;
             State = WorldSessionState.Playing;
             Ask();

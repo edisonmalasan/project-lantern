@@ -29,7 +29,7 @@ A chest somebody made has no `chest-light`. If a House chest should ever be foun
 
 [Sheet](art/first-world/house-icons.png), two rows of four 56 px cells with the drawing in the middle 44, as on [the second sheet](bag-icons-2.md) · [Cells](art/first-world/house-icons.json) · `house-door`, `house-table`, `house-chair`, `house-bed`, `house-chest`, `house-lamp`, `house-nail`, `latchkey`
 
-The House nail is one forged nail with a wisp of the roof tied round it. The Latchkey's bow is the front of a house with its window open. It says house and key, and nothing about going home or a bed: that comes in a later slice.
+The House nail is one forged nail with a wisp of the roof tied round it. The Latchkey's bow is the front of a house with its window open. It says house and key, and nothing about going home or a bed: that comes in a later slice. The door's icon was drawn again on 2026-12-28: frame, round window and knob first, so that it reads as a door at 32 px. Its sign is left out there.
 
 ## Redraw and check
 

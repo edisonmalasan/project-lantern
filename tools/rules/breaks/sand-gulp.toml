@@ -363,8 +363,8 @@ new = 'int secondCount = 3'
 [[break]]
 name = "Bucket and Spade is Quiet"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = ' or ItemKind.BucketAndSpade'
-new = ''
+old = 'ItemKind.LittleUncle or ItemKind.BucketAndSpade'
+new = 'ItemKind.LittleUncle'
 
 [[break]]
 name = "a Guest cannot read that it builds"

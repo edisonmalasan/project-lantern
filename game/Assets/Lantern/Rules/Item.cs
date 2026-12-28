@@ -151,13 +151,21 @@ namespace Lantern.Rules
         Stamp = 143,
         MapLetter = 144,
         ReturnedPost = 145,
-        // 146 is given out as well.
+        OtherBoot = 146,
         Forge3 = 147,
         ColdIronBar = 148,
         Chestnut = 149,
         Conker = 150,
         // 151 and 152 are given out as well.
-        ClaimTicket = 153
+        ClaimTicket = 153,
+        HouseNail = 154,
+        Latchkey = 155,
+        HouseDoor = 156,
+        HouseTable = 157,
+        HouseChair = 158,
+        HouseBed = 159,
+        HouseChest = 160,
+        HouseLamp = 161
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -332,15 +340,22 @@ namespace Lantern.Rules
             new Item(ItemKind.Stamp, "Stamp", ItemGroup.Material, 3, Many),
             new Item(ItemKind.MapLetter, "Map letter", ItemGroup.Potion, 3, Some),
             new Item(ItemKind.ReturnedPost, "Returned Post", ItemGroup.Weapon, 3, Some),
-            // Not here yet: 146.
-            null,
+            new Item(ItemKind.OtherBoot, "The Other Boot", ItemGroup.Weapon, 3, Some),
             new Item(ItemKind.Forge3, "Forge 3", ItemGroup.Block, 3, Some, placesObject: true),
             new Item(ItemKind.ColdIronBar, "Cold iron", ItemGroup.Material, 3, Many),
             new Item(ItemKind.Chestnut, "Chestnut", ItemGroup.Material, 1, Many),
             new Item(ItemKind.Conker, "Conker", ItemGroup.Weapon, 2, Some),
             // Not here yet: 151 and 152.
             null, null,
-            new Item(ItemKind.ClaimTicket, "Claim ticket", ItemGroup.Material, 3, Many)
+            new Item(ItemKind.ClaimTicket, "Claim ticket", ItemGroup.Material, 3, Many),
+            new Item(ItemKind.HouseNail, "House nail", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.Latchkey, "Latchkey", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.HouseDoor, "House door", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.HouseTable, "House table", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.HouseChair, "House chair", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.HouseBed, "House bed", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.HouseChest, "House chest", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.HouseLamp, "House lamp", ItemGroup.Block, 2, Some, placesObject: true)
         };
 
         public readonly ItemKind Kind;
@@ -359,7 +374,7 @@ namespace Lantern.Rules
                 or ItemKind.LittleUncle or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.DirtyFingernails or ItemKind.RoundEyes or ItemKind.ThumbSkates => Rarity.Ticking,
             ItemKind.TurnipGrin or ItemKind.OneMoreCoat or ItemKind.SnowRoller
                 or ItemKind.HoldYourBreath or ItemKind.Icicle or ItemKind.ThighBone
-                or ItemKind.UnderGlass or ItemKind.WoodenHead or ItemKind.CamelSpit or ItemKind.ReturnedPost => Rarity.Chiming,
+                or ItemKind.UnderGlass or ItemKind.WoodenHead or ItemKind.CamelSpit or ItemKind.OtherBoot or ItemKind.ReturnedPost => Rarity.Chiming,
             ItemKind.BellPull => Rarity.Striking,
             _ => Rarity.Quiet
         };
@@ -370,6 +385,10 @@ namespace Lantern.Rules
             ItemKind.LamplighterCage => WearKind.Cage,
             ItemKind.LamplighterCoat => WearKind.Coat,
             ItemKind.LamplighterBoots => WearKind.Boots,
+            ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.BouncingBoots
+                or ItemKind.HardHead or ItemKind.TurnipGrin or ItemKind.DirtyFingernails or ItemKind.SoftLanding
+                or ItemKind.RoundEyes or ItemKind.OneMoreCoat or ItemKind.HoldYourBreath or ItemKind.ThumbSkates
+                or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.WoodenHead => WearKind.Accessory,
             _ => WearPlace.Of(Tool).Kind
         };
 

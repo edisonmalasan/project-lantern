@@ -264,6 +264,8 @@ namespace Lantern.Rules
             // Before anybody comes in and hears of them.
             if (this.stallPlot != null)
                 TendCross();
+            else
+                night.HasNoStall();
         }
 
         /// <summary>
@@ -395,6 +397,7 @@ namespace Lantern.Rules
             helperTrails.Remove(player);
             ForgetLoads(player);
             LetGoOfTakenBy(player);
+            kickers.Remove(player);
             RemoveBonesOf(player);
             RemoveRollersOf(player);
             RemoveConker(player);
@@ -457,6 +460,7 @@ namespace Lantern.Rules
             if (now > clock)
                 clock = now;
             LetGoOfTheLost();
+            StepBoots();
             foreach (Guest guest in Everybody())
                 if (guest.Seen is Body stands)
                     guest.Still.Passes(passed, stands.X, stands.Y);
@@ -506,6 +510,7 @@ namespace Lantern.Rules
             StepTraps(passed);
             TendAdvice();
             StepNight(passed);
+            TellBoots();
             TellBossesHealth();
             TellWorn();
             TellDoors();
@@ -729,7 +734,7 @@ namespace Lantern.Rules
         private static bool MayBeAskedFallen(MessageKind kind) => IsFree(kind) || kind == MessageKind.ToLamp || kind == MessageKind.Shove
             || kind == MessageKind.BeHit || kind == MessageKind.Hits || kind == MessageKind.ChooseCard || kind == MessageKind.MoveInBag
             || kind == MessageKind.Mark || kind == MessageKind.Wear || kind == MessageKind.TakeOff
-            || kind == MessageKind.SortBag || kind == MessageKind.Sit;
+            || kind == MessageKind.HideWear || kind == MessageKind.SortBag || kind == MessageKind.Sit;
 
         /// <summary>Who asks, under which number, and from where.</summary>
         private readonly struct Asked
@@ -936,6 +941,12 @@ namespace Lantern.Rules
                     WearPlace where = Messages.ReadWearPlace(r);
                     Thing saw = Messages.ReadThing(r);
                     return asked => TakeOff(asked, where, saw);
+                }
+                case MessageKind.HideWear:
+                {
+                    WearPlace where = Messages.ReadWearPlace(r);
+                    bool hidden = PackedRecord.ReadYesOrNo(r);
+                    return asked => HideWear(asked, where, hidden);
                 }
                 case MessageKind.UseUp:
                 {
@@ -1210,6 +1221,9 @@ namespace Lantern.Rules
             if (answer.Refusal == Refusal.None)
                 TellObjects(Chunk.Of(spot));
             Finish(asked, answer.Refusal);
+            if (request.What == ObjectRequest.Wish.Place && answer.Refusal == Refusal.None
+                && answer.Truth?.Kind == ObjectKind.Door)
+                DoorHung(asked.Player, answer.Truth.Spot);
         }
 
         private void UseChest(Asked asked, Spot spot, Func<Chest, bool> use)

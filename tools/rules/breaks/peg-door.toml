@@ -1,0 +1,115 @@
+# Peg's door quest (#99, slice 5): asking Peg, taking the marked door down, hanging any door at the mark, and paint-pot + coin rewards.
+
+[[break]]
+name = "door Quest request 3 is ignored like before"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "Finish(asked, AskDoor(asked));"
+new = "Finish(asked, ChangedQuest(asked));"
+
+[[break]]
+name = "asking about the door succeeds while Peg is not in their room"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (!(quests.Mark is Spot mark) || residents.All[ResidentKind.Peg].Act != ResidentAct.Housed)"
+new = "if (!(quests.Mark is Spot mark))"
+
+[[break]]
+name = "asking about the door leaves the marked door hanging"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "objects.Fall(door, loose);\n                TellObjects(Chunk.Of(mark));"
+new = "TellObjects(Chunk.Of(mark));"
+
+[[break]]
+name = "remote PCs still see the marked door standing after Peg takes it down"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "objects.Fall(door, loose);\n                TellObjects(Chunk.Of(mark));"
+new = "objects.Fall(door, loose);"
+
+[[break]]
+name = "hanging any door finishes the Quest even off the marked Spot"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (quests.Mark != spot)"
+new = "if (quests.DoorDone)"
+
+[[break]]
+name = "hanging the marked door does not mark the Quest done"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "quests.DoorDone = true;\n            quests.Mark = null;"
+new = "quests.Mark = null;"
+
+[[break]]
+name = "hanging the marked door keeps the chalk mark"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "quests.DoorDone = true;\n            quests.Mark = null;"
+new = "quests.DoorDone = true;"
+
+[[break]]
+name = "UseObject never finishes the door Quest when a door is hung"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "if (request.What == ObjectRequest.Wish.Place && answer.Refusal == Refusal.None\n                && answer.Truth?.Kind == ObjectKind.Door)\n                DoorHung(asked.Player, answer.Truth.Spot);"
+new = ""
+
+[[break]]
+name = "opening or shutting a marked door finishes the Quest"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "if (request.What == ObjectRequest.Wish.Place && answer.Refusal == Refusal.None"
+new = "if (answer.Refusal == Refusal.None"
+
+[[break]]
+name = "placing a non-door object at the marked Spot finishes the Quest"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "if (request.What == ObjectRequest.Wish.Place && answer.Refusal == Refusal.None\n                && answer.Truth?.Kind == ObjectKind.Door)"
+new = "if (request.What == ObjectRequest.Wish.Place && answer.Refusal == Refusal.None)"
+
+[[break]]
+name = "finishing the door Quest does not ask for a save"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "PayDoorReward(by);\n            SaveResidents();"
+new = "PayDoorReward(by);"
+
+[[break]]
+name = "every player gets the same three colours instead of their own lot"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "foreach ((int _, Guest guest) in Players())\n            {\n                (byte first, byte second, byte third) = DrawPlainColours();"
+new = "(byte first, byte second, byte third) = DrawPlainColours();\n            foreach ((int _, Guest guest) in Players())\n            {"
+
+[[break]]
+name = "a plain colour roll can draw the same colour twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "return (pool[0], pool[1], pool[2]);"
+new = "return (pool[0], pool[0], pool[1]);"
+
+[[break]]
+name = "the door reward can draw special colours beyond the 12 plain ones"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "byte[] pool = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };"
+new = "byte[] pool = { 13, 14, 15, 4, 5, 6, 7, 8, 9, 10, 11, 12 };"
+
+[[break]]
+name = "overflow paint pots from the door reward are lost instead of owed"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "if (!left.IsNothing)\n                    {\n                        guest.Who.Owed.Add(left);\n                        anyOwed = true;\n                    }"
+new = ""
+
+[[break]]
+name = "the door reward omits the 60 coins"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "guest.Who.Coins = Owed.Sum(guest.Who.Coins, 60);\n            TellCharacter(guest);\n            guest.Send(state.Pack(reward));"
+new = "TellCharacter(guest);\n            guest.Send(state.Pack(reward));"
+
+[[break]]
+name = "remote PCs do not hear the door reward pots and coins right away"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "TellCharacter(guest);\n            guest.Send(state.Pack(reward));"
+new = "guest.Send(state.Pack(reward));"
+
+[[break]]
+name = "the QuestReward claims nothing is owed when door reward pots overflow"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "new QuestReward(by, door: true, owed: anyOwed, first, second, third)"
+new = "new QuestReward(by, door: true, owed: false, first, second, third)"
+
+[[break]]
+name = "the QuestReward omits the three pot colours"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = "new QuestReward(by, door: true, owed: anyOwed, first, second, third)"
+new = "new QuestReward(by, door: false, owed: anyOwed)"

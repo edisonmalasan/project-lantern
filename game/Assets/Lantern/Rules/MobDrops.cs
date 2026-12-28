@@ -10,6 +10,13 @@ namespace Lantern.Rules
     /// </summary>
     public static class MobDrops
     {
+        /// <summary>
+        /// What a Cross Boot may give whoever took part, the first time that it is beaten in a Night. LinesOf has nothing of it,
+        /// for beating it again gives nothing.
+        /// </summary>
+        public static readonly LootLine CalmedBoot = new LootLine(ItemKind.OtherBoot, 1, 1,
+            Odds.OfSpecial(Item.Of(ItemKind.OtherBoot).Rarity, rareNight: true), Counter.Mob(ItemKind.OtherBoot));
+
         internal static void AddPackReward(Loot loot, BadLuck badLuck, Rolls rolls, int luck)
         {
             Mob line = Mob.Of(MobKind.NobodysTracks);
