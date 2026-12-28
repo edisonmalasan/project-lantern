@@ -843,7 +843,7 @@ namespace Lantern.Tests.Rules
             {
                 (passing, 5, new byte[] { 2 }), (rescue, 5, new byte[] { 1 }), (rescue, 5, new byte[] { 3 }), (passing, 21, nan),
                 (rescue, 26, nan), (rescue, 34, nan), (rescue, 34, new byte[8]), (rescue, 34, BitConverter.GetBytes(double.PositiveInfinity)),
-                (moved, 9, new byte[] { 0 }), (moved, 9, new byte[] { 4 }),
+                (moved, 9, new byte[] { 0 }), (moved, 9, new byte[] { 5 }),
                 (moved, 10, nanF), (moved, 14, nanF), (moved, 18, nanF), (moved, 22, nanF), (again, 1, new byte[] { 1 }), (again, 1, new byte[] { 3 })
             })
             {

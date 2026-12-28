@@ -109,8 +109,9 @@ namespace Lantern.Rules
         Woke = 1,
         /// <summary>A friend brought them back, and they are beside that friend.</summary>
         GotUp = 2,
+        // 3 is given out already.
         /// <summary>Loose ground came down on them, and they are beside it, or on top.</summary>
-        Pushed = 3
+        Pushed = 4
     }
 
     /// <summary>How a player is, as everybody hears it.</summary>
