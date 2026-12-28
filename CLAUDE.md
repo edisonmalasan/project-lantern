@@ -220,7 +220,7 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 
 ### Crumb the baker
 
-Rules only (#92, `docs/sandbox/ticket-crumb.md`). Give the Host the whole `SavedWorld`. Its `Residents` keep the last completed step. The rooms alone keep the home and date. When `WorldHost.ResidentChanged` fires, ask the Saver to save.
+Rules only (#92, `docs/sandbox/ticket-crumb.md`). Give the Host the whole `SavedWorld`. Its `Residents` keep the last completed step. The rooms alone keep the home and date. `WorldSession` collects `WorldHost.ResidentChanged` requests and saves them together on the first step when all fights have ended and the Saver is free.
 
 Every PC has `WorldGuest.Residents`, even before the ground arrives. Use one `ResidentListener` per listener. Call `Listen` with the Residents' values, listener body and World clock time even when muted. Lean the flame along the returned direction, play the knock at its gain if audible and show `help.knock` on `First`. A stopped figure is the object at its feet. Draw nobody for a pending return or restoration.
 
@@ -229,6 +229,10 @@ Use `WorldGuest.WakeAim(body)` for the cell to point at and `help.wake_thread`. 
 Draw the walking baker at `ResidentState.FeetAt(now)`, the middle of the feet in Blocks at Host time. Hide a fallen baker. On `WorldGuest.BakerWaits`, show `resident.waits` and `resident.waits.do`. Use `crumb.no_room` here. A late join gets the position and step without the arrival lines.
 
 At the lamp the Host chooses a free room, nobody need have read its card. The card of that room says `WaitingResident`. On `WorldGuest.BakerMovedIn`, show `resident.moved_in`; a late join gets no line. The home and its day are in `SavedWorld.Rooms` alone.
+
+On `WorldGuest.BakerFell`, show `resident.fell`. On `BakerSentHome`, show the trip home even if the feet stayed put. Both are events for those present. After a fall the Host uses the World day to return the baker at the next Bright. A boss sends them home at once and keeps them there through the fight. The room and move-in date stay theirs even if only the lamp is safe.
+
+Use `WorldHost.ResidentBusy` to say whether any customer still has the shop open. On `ResidentUnavailable`, end conversations and shopping with that Resident.
 
 ### Light in the World
 

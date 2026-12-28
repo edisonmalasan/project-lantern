@@ -77,6 +77,18 @@ namespace Lantern.Rules
             return home.Anchor;
         }
 
+        // An arrival needs footing, not a new room verdict or another move-in date.
+        internal Spot? ReturnSpot(ResidentKind resident)
+        {
+            if (HomeOf(resident) is not Spot anchor)
+                return null;
+            IReadOnlyCollection<Spot> inside = homes[resident].Inside;
+            return inside.Where(at => ResidentWays.Stands(world, at) && inside.Contains(new Spot(at.X, at.Y + 1)))
+                .OrderBy(at => Math.Abs(at.X - anchor.X) + Math.Abs(at.Y - anchor.Y))
+                .ThenBy(at => at.Y).ThenBy(at => at.X)
+                .Select(at => (Spot?)at).FirstOrDefault();
+        }
+
         internal FoundRoom Find(Spot door, float playerX)
         {
             FoundRoom found = RoomCheck.FromDoor(world, objects, door, playerX, IsBossPlace);

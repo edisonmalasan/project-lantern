@@ -237,6 +237,7 @@ namespace Lantern.Rules
             if (plan != null)
                 HushLeavesHisLamp(new HushHall(plan.Belfry));
             FindHome();
+            ReturnOnOpening();
         }
 
         /// <summary>For a World that was opened or made: everything of it that is saved.</summary>

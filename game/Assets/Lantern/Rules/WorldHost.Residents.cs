@@ -16,13 +16,15 @@ namespace Lantern.Rules
         /// <summary>Ask the World's Saver for a save. Never save a thread or a half-finished step.</summary>
         public event System.Action ResidentChanged;
 
-        // Only the change that wakes them names a rescuer. A join carries the state alone.
-        private static byte[] AboutResident(ResidentState it, int? rescuer = null) =>
+        // Only the change itself names a rescuer or marks a trip home. A join carries the state alone.
+        private static byte[] AboutResident(ResidentState it, int? rescuer = null, bool sentHome = false) =>
             Messages.Write(MessageKind.Resident, writer =>
             {
                 it.Write(writer, step: true);
                 if (rescuer.HasValue)
                     writer.Write(rescuer.Value);
+                if (sentHome)
+                    writer.Write((byte)1);
             });
 
         private void TellResidents(Guest guest)
@@ -54,6 +56,7 @@ namespace Lantern.Rules
         {
             public Stack<Spot> Way;
             public bool Check = true;
+            public int? HeldBy;
         }
 
         private readonly Dictionary<ResidentKind, Walk> walks = new Dictionary<ResidentKind, Walk>();
@@ -119,11 +122,13 @@ namespace Lantern.Rules
             checkWay = false;
             foreach (ResidentState it in residents.All.Values.ToArray())
             {
-                if (!walks.TryGetValue(it.Kind, out Walk walk))
-                    walks.Add(it.Kind, walk = new Walk());
+                Walk walk = WalkOf(it.Kind);
                 walk.Check |= changed;
                 // In the order of their numbers: whoever comes first has chosen when the next one looks.
-                if (it.Act == ResidentAct.ToLamp || it.Act == ResidentAct.Waiting || it.Act == ResidentAct.ToRoom)
+                if (it.Act == ResidentAct.Fallen && rooms.Day > it.FellOn
+                    || it.Act == ResidentAct.ReturnPending && walk.Check)
+                    BringBack(it, walk);
+                else if (IsAwake(it) && !walk.HeldBy.HasValue)
                     Go(it, walk);
                 if (saveOwed)
                     SaveResidents();
@@ -136,6 +141,22 @@ namespace Lantern.Rules
                 return;
 
             Spot at = it.Feet;
+            if (ResidentWays.Stands(world, at))
+            {
+                // A lamp fallback keeps its old room. Never bid for a second one.
+                if (it.Act == ResidentAct.Housed || it.Act == ResidentAct.Waiting && rooms.HomeOf(it.Kind).HasValue)
+                {
+                    walk.Check = false;
+                    return;
+                }
+                if (ResidentBusy?.Invoke(it.Kind) == true)
+                {
+                    walk.Check = true;
+                    if (it.Next.HasValue)
+                        TellBaker(new ResidentState(it.Kind, it.Act, at, it.Door, it.Right));
+                    return;
+                }
+            }
             bool dropping = it.Dropping;
             ResidentAct act = it.Act;
             Spot? door = it.Door;
@@ -179,12 +200,19 @@ namespace Lantern.Rules
 
             void Decide()
             {
-                if (act == ResidentAct.Waiting)
+                if (act == ResidentAct.Waiting || act == ResidentAct.Housed)
                     act = ResidentAct.ToLamp;
                 dropping = ResidentWays.Drops(world, at, dropping);
                 walk.Way = null;
                 if (dropping || !ResidentWays.Clear(world, at))
                     return;
+                if (rooms.HomeOf(it.Kind).HasValue)
+                {
+                    // Forced out by the ground. Stop as soon as they have footing.
+                    if (ResidentWays.Stands(world, at))
+                        act = ResidentAct.Housed;
+                    return;
+                }
                 // In mid-air they keep where they were going, so that the file has it, and choose again where they land.
                 if (door is Spot to)
                 {
@@ -209,6 +237,11 @@ namespace Lantern.Rules
                 {
                     walk.Check = false;
                     Decide();
+                    if (act == ResidentAct.Housed)
+                    {
+                        TellBaker(new ResidentState(it.Kind, act, at));
+                        return;
+                    }
                 }
                 if (walk.Way != null && walk.Way.Count == 0)
                 {
@@ -253,7 +286,7 @@ namespace Lantern.Rules
                     step = ResidentWays.Escape(world, at);
                 if (step?.Y < 0 || step == null && !ResidentWays.Clear(world, at))
                 {
-                    TellBaker(new ResidentState(it.Kind, ResidentAct.Fallen, at, fellOn: rooms.Day));
+                    Fall(it, at);
                     return;
                 }
 
@@ -278,11 +311,13 @@ namespace Lantern.Rules
             }
         }
 
-        private void TellBaker(ResidentState now)
+        private void TellBaker(ResidentState now, bool sentHome = false)
         {
             ResidentState was = residents.All[now.Kind];
             residents.Set(now);
-            TellEverybody(AboutResident(now));
+            if (sentHome || now.Act == ResidentAct.Fallen)
+                ResidentUnavailable?.Invoke(now.Kind);
+            TellEverybody(AboutResident(now, sentHome: sentHome));
             // The cards say who is on the way, also where nothing about the room has changed.
             if (was.Door != now.Door || was.Right != now.Right)
             {

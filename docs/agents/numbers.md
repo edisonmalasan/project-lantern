@@ -16,7 +16,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | — | **10** |
 | `HurtOf` | `Life.cs` | 6 (`Trap`) | — | **7** |
-| `Messages.Version` | `Messages.cs` | **55** (`feat/world-cues` merged) | **56** (in code on `feat/crumb-return` `eb22d47d`, `#92` sent-home flag in `Resident`, no new message) | **57** |
+| `Messages.Version` | `Messages.cs` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident`) | — | **57** |
 | `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | — | **16** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
@@ -25,7 +25,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 
 | Format | Current (`next-playtest`) | Open branches / history |
 |---|---|---|
-| `Messages.Version` | **55** (`feat/world-cues` merged) | Merge order: **56** `feat/crumb-return` (`eb22d47d`, sent-home flag in `Resident` 136, no new message). Bump by 1 on every merge that changes a message |
+| `Messages.Version` | **56** (`feat/crumb-return` merged, sent-home flag in `Resident` 136) | None waiting. Bump by 1 on every merge that changes a message |
 | `SaveFile.Version` (World & character) | **15** (`TrapVersion`) | 9 face, 10 rooms, 11 Crumb (`ResidentVersion`), 12 personal chests (`PersonalVersion`), 13 paint (`PaintVersion`), 14 shop (`ShopVersion`), 15 traps (`TrapVersion`) |
 | `PackedChunk.Version` | **2** | 1 base 6-row Chunk, 2 adds Block & wall paint, **3** reserved for liquids |
 | `Saves.KnownKinds` | **5** | Shared across all new kinds since the last game with players (`WithHammers = 5` in `SaveFile.cs`) |

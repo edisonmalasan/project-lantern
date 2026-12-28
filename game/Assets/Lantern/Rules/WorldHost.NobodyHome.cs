@@ -173,6 +173,7 @@ namespace Lantern.Rules
                 Area gap = home.Gaps[side];
                 if (isShut[side] || bodies.Any(body => NobodyHouse.IsInTheWayOf(body, gap)))
                     continue;
+                SendResidentsHome(NobodyHome.Number, gap);
                 isShut[side] = true;
                 MoveOutOfTheWay(side);
                 foreach (Spot spot in SpotsOf(gap))
