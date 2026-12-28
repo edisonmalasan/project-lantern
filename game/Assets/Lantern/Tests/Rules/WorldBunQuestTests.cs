@@ -21,11 +21,13 @@ namespace Lantern.Tests.Rules
             Assert.AreNotEqual(ResidentAct.Stopped, harbour.Residents.All[who].Act);
         }
 
-        // Crumb stays where they are: whoever has a home and stands by the lamp does not set out. The door is at 20.
-        private void CrumbMovesInFarAway()
+        // They stay where they are: whoever has a home and stands by the lamp does not set out. The door is at 20.
+        private void CrumbMovesInFarAway() => MovesInFarAway(BakerKind);
+
+        private void MovesInFarAway(ResidentKind who)
         {
             House(20);
-            Assert.AreEqual(Refusal.None, harbour.Rooms.Assign(BakerKind, OnGround(20), 22));
+            Assert.AreEqual(Refusal.None, harbour.Rooms.Assign(who, OnGround(20), 22));
         }
 
         private void ClearPcs()
@@ -175,6 +177,7 @@ namespace Lantern.Tests.Rules
         public void CrumbHasTheBunOnlyOnceCrumbHasARoom()
         {
             FreshBothByTheLamp();
+            MovesInFarAway(Carpenter);
             Pc a = Joined(1, host.Counters(BakerKind).Value.X);
             Assert.AreEqual(BunStage.NotYet, a.Guest.Quests.Bun);
             Assert.AreEqual(Refusal.Changed, AskQuestSync(a, QuestWish.TakeBun));

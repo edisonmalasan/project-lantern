@@ -193,6 +193,6 @@ namespace Lantern.Rules
         }
 
         private byte[] NightStateMessage() =>
-            Messages.Write(MessageKind.NightState, night.Snapshot(stallPlot).Write);
+            Messages.Write(MessageKind.NightState, night.Snapshot(stallPlot, SoldTonight()).Write);
     }
 }

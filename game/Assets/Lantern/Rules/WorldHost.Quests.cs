@@ -64,7 +64,8 @@ namespace Lantern.Rules
                 seconds = 1e-4f;
             BunStage bun = quests.BunDone ? BunStage.Done
                 : bunUntil.HasValue ? warmNow ? BunStage.Warm : BunStage.Cold
-                : hasPeg && Crumb is ResidentState baker && IsAwake(baker) ? BunStage.Ready : BunStage.NotYet;
+                : hasPeg && Crumb is ResidentState baker && IsAwake(baker) && rooms.HomeOf(ResidentKind.Crumb).HasValue ? BunStage.Ready
+                : BunStage.NotYet;
             return new QuestState(bun, bunCarrier, seconds, right, depth, quests.Mark, quests.DoorDone);
         }
 
@@ -171,7 +172,7 @@ namespace Lantern.Rules
 
         private Refusal TakeBun(Asked asked)
         {
-            if (!residents.All.ContainsKey(ResidentKind.Peg) || quests.BunDone)
+            if (QuestsNow().Bun is BunStage.NotYet or BunStage.Done)
                 return ChangedQuest(asked);
             if (bunUntil is double until)
             {

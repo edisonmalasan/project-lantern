@@ -1,0 +1,230 @@
+# The first evening: Crumb's bun, the first Night, the Lost Postman in it, one of each at the stall, and the rumour of the
+# crooked house (rulings of 2026-12-29; #96, #98, #99, #100; docs/sandbox/first-two-hours.md).
+
+[[break]]
+name = "Crumb has the bun without a room"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = '''IsAwake(baker) && rooms.HomeOf(ResidentKind.Crumb).HasValue ?'''
+new = '''IsAwake(baker) ?'''
+
+[[break]]
+name = "any Resident's room is enough for the bun"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = '''rooms.HomeOf(ResidentKind.Crumb).HasValue ?'''
+new = '''(rooms.HomeOf(ResidentKind.Crumb) ?? rooms.HomeOf(ResidentKind.Peg)).HasValue ?'''
+
+[[break]]
+name = "Crumb gives the bun whatever the page says"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = '''if (QuestsNow().Bun is BunStage.NotYet or BunStage.Done)'''
+new = '''if (QuestsNow().Bun is BunStage.Done)'''
+
+[[break]]
+name = "a second bun after the Quest is done"
+file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
+old = '''if (QuestsNow().Bun is BunStage.NotYet or BunStage.Done)'''
+new = '''if (QuestsNow().Bun is BunStage.NotYet)'''
+
+[[break]]
+name = "nobody hears that Crumb has moved in"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = ''' || was.Act == ResidentAct.ToRoom && now.Act == ResidentAct.Housed)'''
+new = ''')'''
+
+[[break]]
+name = "a win in the Dim still costs a day"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''bosses.BeatenOn(Hush.Number).Value + 1;'''
+new = '''bosses.BeatenOn(Hush.Number).Value + (clock.IsDim ? 2 : 1);'''
+
+[[break]]
+name = "an older World is planned anew"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''            if (FirstNightDay == null)
+'''
+new = '''            if (!FirstNightDone && Phase == NightPhase.None)
+'''
+
+[[break]]
+name = "an open Night needs no day"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''if (p == NightPhase.Open && lDay < 0)'''
+new = '''if (p == NightPhase.Open && lDay < -1)'''
+
+[[break]]
+name = "the stall sells as many as they like"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            if (HasBoughtTonight(who, good.Kind))
+                return Refusal.SoldOut;
+'''
+new = ''''''
+
+[[break]]
+name = "the tickets are asked before what was bought"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            if (HasBoughtTonight(who, good.Kind))
+                return Refusal.SoldOut;
+            if (who.Bag.CountOf(ItemKind.ClaimTicket) < good.Tickets)
+                return Refusal.TooFewTickets;
+'''
+new = '''            if (who.Bag.CountOf(ItemKind.ClaimTicket) < good.Tickets)
+                return Refusal.TooFewTickets;
+            if (HasBoughtTonight(who, good.Kind))
+                return Refusal.SoldOut;
+'''
+
+[[break]]
+name = "only somebody who has it is refused"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''if (HasBoughtTonight(who, good.Kind))'''
+new = '''if (who.Bag.CountOf(good.Kind) > 0)'''
+
+[[break]]
+name = "what is bought is not written down"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            shop.Buys(who.Id, good.Kind, night.LastNightDay.Value);
+'''
+new = ''''''
+
+[[break]]
+name = "one for each player in a World and not in a Night"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            shop.Bought(who.Id, kind, night.LastNightDay.Value) > 0;'''
+new = '''            shop.Bought(who.Id, kind, night.LastNightDay.Value) + shop.Bought(who.Id, kind, night.FirstNightDay.Value) > 0;'''
+
+[[break]]
+name = "in the first moment of the morning there is one more"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            shop.Bought(who.Id, kind, night.LastNightDay.Value) > 0;'''
+new = '''            shop.Bought(who.Id, kind, rooms.Day) > 0;'''
+
+[[break]]
+name = "nobody hears at once who has bought"
+file = "game/Assets/Lantern/Rules/WorldHost.Stall.cs"
+old = '''            isNightTouched = true;
+'''
+new = ''''''
+
+[[break]]
+name = "sold out for one is sold out for all"
+file = "game/Assets/Lantern/Rules/WorldGuest.Stall.cs"
+old = '''Night.Sold?.Contains((Player, kind)) == true'''
+new = '''Night.Sold?.Any(one => one.Kind == kind) == true'''
+
+[[break]]
+name = "sold out is everything"
+file = "game/Assets/Lantern/Rules/WorldGuest.Stall.cs"
+old = '''Night.Sold?.Contains((Player, kind)) == true'''
+new = '''Night.Sold?.Any(one => one.Player == Player) == true'''
+
+[[break]]
+name = "their own PC asks for a second"
+file = "game/Assets/Lantern/Rules/WorldGuest.Stall.cs"
+old = '''            if (IsSoldOut(wanted))
+                return Refusal.SoldOut;
+'''
+new = ''''''
+
+[[break]]
+name = "thirteen may be sold"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''MostSold = 12'''
+new = '''MostSold = 13'''
+
+[[break]]
+name = "eleven may be sold"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''MostSold = 12'''
+new = '''MostSold = 11'''
+
+[[break]]
+name = "the stall sells at the warning"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''if (phase != NightPhase.Open && sold.Length > 0)'''
+new = '''if (false)'''
+
+[[break]]
+name = "nothing can be sold"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''                if (kind == ItemKind.None)
+                    throw new InvalidDataException("Nobody bought that.");
+'''
+new = ''''''
+
+[[break]]
+name = "two states with other buyers are the same"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''            return (Sold ?? Array.Empty<(int, ItemKind)>()).SequenceEqual(other.Sold ?? Array.Empty<(int, ItemKind)>());'''
+new = '''            return true;'''
+
+[[break]]
+name = "he comes after 170 seconds in the first Night"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = '''InTheFirstNight = 180'''
+new = '''InTheFirstNight = 170'''
+
+[[break]]
+name = "he comes after 190 seconds in the first Night"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = '''InTheFirstNight = 180'''
+new = '''InTheFirstNight = 190'''
+
+[[break]]
+name = "every Night is like the first"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = '''night.FirstNightDone ? NightPostman.FirstAfter : NightPostman.InTheFirstNight'''
+new = '''NightPostman.InTheFirstNight'''
+
+[[break]]
+name = "the first Night is like every other"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = '''night.FirstNightDone ? NightPostman.FirstAfter : NightPostman.InTheFirstNight'''
+new = '''NightPostman.FirstAfter'''
+
+[[break]]
+name = "the house is told of before it smokes"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = '''places.HasCrookedHouse && NobodyHouse.HasSmoked(clock) && '''
+new = '''places.HasCrookedHouse && '''
+
+[[break]]
+name = "the house is told of only while it smokes"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '''clock.Time >= WorldClock.BrightLasts - SmokesBefore;'''
+new = '''!clock.IsDim && clock.IntoDay >= WorldClock.BrightLasts - SmokesBefore;'''
+
+[[break]]
+name = "the house is told of only in the Dim"
+file = "game/Assets/Lantern/Rules/NobodyHouse.cs"
+old = '''clock.Time >= WorldClock.BrightLasts - SmokesBefore;'''
+new = '''clock.Time >= WorldClock.BrightLasts;'''
+
+[[break]]
+name = "a house that is not there"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = '''places.HasCrookedHouse && NobodyHouse'''
+new = '''NobodyHouse'''
+
+[[break]]
+name = "the house is told of after the win"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = ''' && !bosses.WasBeaten(NobodyHome.Number))'''
+new = ''')'''
+
+[[break]]
+name = "the house is told of before the pond"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = '''rumours.Add(Rumour.NobodyHome);'''
+new = '''rumours.Insert(0, Rumour.NobodyHome);'''
+
+[[break]]
+name = "no made World has the house"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = '''NobodyHouse.Find(world, plan, isTurned: false) != null;'''
+new = '''false;'''
+
+[[break]]
+name = "every made World has the house"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = '''NobodyHouse.Find(world, plan, isTurned: false) != null;'''
+new = '''true;'''

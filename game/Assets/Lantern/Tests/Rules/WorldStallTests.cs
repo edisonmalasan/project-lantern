@@ -240,7 +240,8 @@ namespace Lantern.Tests.Rules
         public void ItIsSoldOutForWhoeverBoughtAndOnAllPcsAtOnce()
         {
             Begins();
-            Pc wick = JoinedHere(1, With(20)), reed = Joined(2, With(20));
+            Pc wick = JoinedHere(1, With(20)), reed = Joined(2, With(20)), far = Joined(3, With(0));
+            Goes(far, WorldNight.PlotWidth + WorldNight.SyncRange + 5);
             Opens();
             Assert.IsFalse(reed.Guest.IsSoldOut(Sold));
             Assert.AreEqual(Refusal.None, Buys(reed));
@@ -248,6 +249,7 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(reed.Guest.IsSoldOut(ItemKind.LampOil));
             Assert.IsFalse(wick.Guest.IsSoldOut(Sold), "a friend has their own");
             CollectionAssert.AreEqual(new[] { (2, Sold) }, wick.Guest.Night.Sold);
+            CollectionAssert.AreEqual(new[] { (2, Sold) }, far.Guest.Night.Sold, "where the lost things are too far off to be told of");
             Assert.AreEqual(Refusal.None, Buys(wick));
             Has(wick, 1, 10);
             Has(reed, 1, 10);
@@ -256,11 +258,16 @@ namespace Lantern.Tests.Rules
         [Test]
         public void GivingItAwayOrPuttingItInAChestGivesNoSecond()
         {
-            Pc reed = AtTheStall(With(20));
-            Assert.AreEqual(Refusal.None, Buys(reed));
-            Bag bag = host.WhoIs(2).Bag;
+            Begins();
+            Pc wick = JoinedHere(1, With(20));
+            Opens();
+            Assert.AreEqual(Refusal.None, wick.Guest.BuyStall(Sold, wick.Body));
+            Bag bag = host.WhoIs(1).Bag;
             bag.Put(Enumerable.Range(1, Bag.Places - 1).First(place => bag[place].Kind == Sold), default);
-            Assert.AreEqual(Refusal.SoldOut, reed.Guest.BuyStall(Sold, reed.Body));
+            // The Host answers this one: they hear of the first with the next step.
+            Assert.AreEqual(Refusal.None, wick.Guest.BuyStall(Sold, wick.Body));
+            Assert.AreEqual(new[] { Refusal.SoldOut }, wick.Refused.ToArray());
+            Has(wick, 0, 10);
         }
 
         // Whoever comes under the number of somebody who left is somebody else.

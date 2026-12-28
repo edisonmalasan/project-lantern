@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -816,6 +817,24 @@ namespace Lantern.Tests.Rules
             host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Beaten, 0.2, 1, 0, 0));
             JumpTo(1, WorldClock.BrightLasts + 80);
             Assert.AreEqual(NightPhase.Open, host.Night.Phase);
+        }
+
+        // The stall counts by that day.
+        [Test]
+        public void ANightThatIsOpenHasADayOnWhichItOpened()
+        {
+            SetupWorld();
+            JoinedHere(1);
+            saved.Bosses.IsBeaten(Hush.Number);
+            JumpTo(1, WorldClock.BrightLasts - WorldNight.WarningSeconds);
+            JumpTo(1, WorldClock.BrightLasts);
+            byte[] packed = saved.Night.Pack();
+            Assert.DoesNotThrow(() => new WorldNight().Unpack(packed));
+            // After the letter, the version, one yes or no and the day of the first Night.
+            const int lastDay = 1 + 1 + 1 + 8;
+            Assert.AreEqual(1, BitConverter.ToInt64(packed, lastDay));
+            byte[] forged = Closed(packed.Take(lastDay).Concat(BitConverter.GetBytes(-1L)).Concat(packed.Skip(lastDay + 8)).SkipLast(4).ToArray());
+            Assert.Throws<InvalidDataException>(() => new WorldNight().Unpack(forged));
         }
 
         [Test]

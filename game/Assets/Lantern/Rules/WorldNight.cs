@@ -159,6 +159,9 @@ namespace Lantern.Rules
         /// <summary>What the stall has no more of for whom in this Night: which player, and which thing they bought.</summary>
         public readonly IReadOnlyList<(int Player, ItemKind Kind)> Sold;
 
+        // Four players, and three places at the stall.
+        private const int MostSold = 12;
+
         /// <summary>So long after it opened the line with the side of the stall is shown, also to whoever joins.</summary>
         public const double StartLineSeconds = 10;
 
@@ -218,6 +221,12 @@ namespace Lantern.Rules
             writer.Write((byte)slowed.Count);
             for (int i = 0; i < slowed.Count; i++)
                 writer.Write(slowed[i]);
+            writer.Write((byte)Sold.Count);
+            foreach ((int player, ItemKind kind) in Sold)
+            {
+                writer.Write(player);
+                writer.Write((ushort)kind);
+            }
         }
 
         internal static NightState Read(BinaryReader reader)
@@ -286,7 +295,19 @@ namespace Lantern.Rules
             for (int i = 0; i < slowedCount; i++)
                 slowed[i] = reader.ReadInt32();
 
-            return new NightState(phase, plot, goal, twins, slowed, pairsScored, crossSeen, openedAt);
+            var sold = new (int, ItemKind)[Messages.ReadUpTo(reader, MostSold)];
+            if (phase != NightPhase.Open && sold.Length > 0)
+                throw new InvalidDataException("The stall sells only in an open Night.");
+            for (int i = 0; i < sold.Length; i++)
+            {
+                int player = reader.ReadInt32();
+                ItemKind kind = Item.Of((ItemKind)reader.ReadUInt16()).Kind;
+                if (kind == ItemKind.None)
+                    throw new InvalidDataException("Nobody bought that.");
+                sold[i] = (player, kind);
+            }
+
+            return new NightState(phase, plot, goal, twins, slowed, pairsScored, crossSeen, openedAt, sold);
         }
 
         public bool Equals(NightState other)
@@ -309,7 +330,7 @@ namespace Lantern.Rules
             for (int i = 0; i < aSlowed.Count; i++)
                 if (aSlowed[i] != bSlowed[i])
                     return false;
-            return true;
+            return (Sold ?? Array.Empty<(int, ItemKind)>()).SequenceEqual(other.Sold ?? Array.Empty<(int, ItemKind)>());
         }
 
         public override bool Equals(object other) => other is NightState state && Equals(state);
@@ -487,9 +508,9 @@ namespace Lantern.Rules
         /// <summary>When it opened, by the Host's clock. Null while none is open, and in a World that was opened since.</summary>
         public double? OpenedAt => openedAt;
 
-        internal NightState Snapshot(Area? stallPlot) =>
+        internal NightState Snapshot(Area? stallPlot, IReadOnlyList<(int, ItemKind)> sold = null) =>
             new NightState(Phase, stallPlot ?? default, Goal, twinViews.ToArray(), slowedPlayers.ToArray(), PairsScored, CrossSeen,
-                openedAt);
+                openedAt, sold);
 
         private bool IsScheduledOn(long day) =>
             NightPending || (!FirstNightDone && FirstNightDay == day) || (TonightRolledDay == day && TonightHasNight);
@@ -987,7 +1008,7 @@ namespace Lantern.Rules
 
             if (FirstNightDay == null)
             {
-                FirstNightDay = bosses.BeatenOn(Hush.Number).Value + (bosses.FirstWonInDim(Hush.Number) ? 2 : 1);
+                FirstNightDay = bosses.BeatenOn(Hush.Number).Value + 1;
                 if (!FirstNightDone && (clock.Day > FirstNightDay.Value || (clock.Day == FirstNightDay.Value && clock.IsDim)))
                     NightPending = true;
             }
@@ -1139,6 +1160,8 @@ namespace Lantern.Rules
                 long dDay = reader.ReadInt64();
                 if (fDay < -1 || lDay < -1 || rDay < -1 || wDay < -1 || dDay < -1)
                     throw new InvalidDataException("A Night day is below -1.");
+                if (p == NightPhase.Open && lDay < 0)
+                    throw new InvalidDataException("A Night is open that opened on no day.");
                 if (p == NightPhase.Open ? (pk < 1 || pk > 4) : pk != 0)
                     throw new InvalidDataException("A Night has an impossible player count.");
 

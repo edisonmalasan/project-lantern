@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -24,6 +25,8 @@ namespace Lantern.Rules
             if (!good.IsOnSale)
                 return Refusal.NotForSale;
             SavedCharacter who = asked.Guest.Who;
+            if (HasBoughtTonight(who, good.Kind))
+                return Refusal.SoldOut;
             if (who.Bag.CountOf(ItemKind.ClaimTicket) < good.Tickets)
                 return Refusal.TooFewTickets;
 
@@ -36,8 +39,20 @@ namespace Lantern.Rules
             who.Bag.Pay(ItemKind.ClaimTicket, good.Tickets);
             who.Bag.Add(bought);
             who.Finds.BadLuck.Forget(Counter.Mob(good.Kind));
+            shop.Buys(who.Id, good.Kind, night.LastNightDay.Value);
+            // Everybody hears of it with the next step.
+            isNightTouched = true;
             Paid(asked.Guest);
             return Refusal.None;
         }
+
+        // One of each for everybody in a Night, wherever the first has gone. Counted by the day on which this Night opened: in
+        // the morning the clock is a day further before the Night is over.
+        private bool HasBoughtTonight(SavedCharacter who, ItemKind kind) =>
+            shop.Bought(who.Id, kind, night.LastNightDay.Value) > 0;
+
+        private (int, ItemKind)[] SoldTonight() => night.Phase != NightPhase.Open ? Array.Empty<(int, ItemKind)>()
+            : (from one in Players() from good in StallStock where good.IsOnSale && HasBoughtTonight(one.Guest.Who, good.Kind)
+               select (one.Player, good.Kind)).ToArray();
     }
 }

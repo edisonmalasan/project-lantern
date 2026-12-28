@@ -43,14 +43,16 @@ namespace Lantern.Rules
             if (plan == null)
                 return new AdvicePlaces();
             bool hasGreen = plan.Finds.Exists(find => find.Kind == FindKind.EmptyPlot);
+            // Once it has turned its owner is beaten, and nothing is told of it any more.
+            bool hasHouse = NobodyHouse.Find(world, plan, isTurned: false) != null;
             if (world.Width != WorldRecipe.Larger.Width)
-                return new AdvicePlaces(true, hasGreen);
+                return new AdvicePlaces(true, hasGreen, hasCrookedHouse: hasHouse);
             SidePart[] parts = SideLayout.Draw(plan.Seed, plan.Attempt).SelectMany(side => side.Parts).ToArray();
             SidePart fall = parts.Single(part => part.Kind == SideKind.FrozenFall), sand = parts.Single(part => part.Kind == SideKind.SandglassGround);
             int above = WorldRecipe.Larger.FlatRow + 1;
             return new AdvicePlaces(true, hasGreen,
                 new Area(fall.Flipped ? fall.X : fall.X + WorldMaker.RingingField, above, fall.Width - WorldMaker.RingingField, 16),
-                new Area(sand.X, above, sand.Width, 20));
+                new Area(sand.X, above, sand.Width, 20), hasHouse);
         }
     }
 
@@ -69,7 +71,7 @@ namespace Lantern.Rules
         {
             if (line < AdviceLine.Room || line > AdviceLine.AllTold)
                 throw new ArgumentOutOfRangeException(nameof(line), line, "There is no such line.");
-            if (rumours.Any(one => one != Rumour.GreatUncleGulp) || rumours.Distinct().Count() != rumours.Length)
+            if (rumours.Any(one => one < Rumour.GreatUncleGulp || one > Rumour.NobodyHome) || rumours.Distinct().Count() != rumours.Length)
                 throw new ArgumentException("A rumour is unknown or told twice.", nameof(rumours));
             Line = line;
             Rumours = Array.AsReadOnly((Rumour[])rumours.Clone());
@@ -79,7 +81,8 @@ namespace Lantern.Rules
         /// The first that is not done, in the order of the ticket's table and not of the numbers. All but been looks at what
         /// is so now.
         /// </summary>
-        public static Advice Of(bool hasCrumbARoom, bool isThereAForge2, WorldBosses bosses, WorldBeen been, AdvicePlaces places)
+        public static Advice Of(bool hasCrumbARoom, bool isThereAForge2, WorldBosses bosses, WorldBeen been, AdvicePlaces places,
+            WorldClock clock)
         {
             AdviceLine line = !hasCrumbARoom ? AdviceLine.Room
                 : !isThereAForge2 ? AdviceLine.Forge
@@ -87,9 +90,12 @@ namespace Lantern.Rules
                 : places.RingingWood.HasValue && !been.Has(AdviceLine.RingingWood) ? AdviceLine.RingingWood
                 : places.Sandglass.HasValue && !been.Has(AdviceLine.Sandglass) ? AdviceLine.Sandglass
                 : AdviceLine.AllTold;
-            return places.HasUncleGreen && isThereAForge2 && !bosses.WasBeaten(Uncle.Number)
-                ? new Advice(line, Rumour.GreatUncleGulp)
-                : new Advice(line);
+            var rumours = new List<Rumour>();
+            if (places.HasUncleGreen && isThereAForge2 && !bosses.WasBeaten(Uncle.Number))
+                rumours.Add(Rumour.GreatUncleGulp);
+            if (places.HasCrookedHouse && NobodyHouse.HasSmoked(clock) && !bosses.WasBeaten(NobodyHome.Number))
+                rumours.Add(Rumour.NobodyHome);
+            return new Advice(line, rumours.ToArray());
         }
 
         public bool Equals(Advice other) => other != null && Line == other.Line && Rumours.SequenceEqual(other.Rumours);

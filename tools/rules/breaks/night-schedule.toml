@@ -1,10 +1,10 @@
 # Schedule, two looks at the plot, StallProtected and dawn (#98, slice 2R-1).
 
 [[break]]
-name = "night: triggers first Night on the 1st Dim after Old Hush instead of the 2nd"
+name = "night: triggers first Night on the day of the win"
 file = "game/Assets/Lantern/Rules/WorldNight.cs"
-old = "FirstNightDay = bosses.BeatenOn(Hush.Number).Value + (bosses.FirstWonInDim(Hush.Number) ? 2 : 1);"
-new = "FirstNightDay = bosses.BeatenOn(Hush.Number).Value + (bosses.FirstWonInDim(Hush.Number) ? 1 : 0);"
+old = "FirstNightDay = bosses.BeatenOn(Hush.Number).Value + 1;"
+new = "FirstNightDay = bosses.BeatenOn(Hush.Number).Value;"
 
 [[break]]
 name = "night: forgets Bright roll on reload"

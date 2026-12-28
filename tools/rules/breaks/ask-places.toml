@@ -15,14 +15,14 @@ new = "bool hasGreen = true;"
 [[break]]
 name = "no made World has a Belfry"
 file = "game/Assets/Lantern/Rules/Advice.cs"
-old = "new AdvicePlaces(true, hasGreen,"
-new = "new AdvicePlaces(false, hasGreen,"
+old = "new AdvicePlaces(true, hasGreen,\n"
+new = "new AdvicePlaces(false, hasGreen,\n"
 
 [[break]]
 name = "the first World has no Belfry"
 file = "game/Assets/Lantern/Rules/Advice.cs"
-old = "return new AdvicePlaces(true, hasGreen);"
-new = "return new AdvicePlaces(false, hasGreen);"
+old = "return new AdvicePlaces(true, hasGreen, hasC"
+new = "return new AdvicePlaces(false, hasGreen, hasC"
 
 [[break]]
 name = "the wood is always to the right of the fall"

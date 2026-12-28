@@ -50,7 +50,8 @@ namespace Lantern.Rules
         }
 
         private Advice AdviceNow() => Advice.Of(rooms.HomeOf(ResidentKind.Crumb) != null,
-            objects.All.Any(it => it.Type.IsStation && ObjectType.DoesTheWorkOf(it.Type.Item, ItemKind.Forge2)), lasting, been, advicePlaces);
+            objects.All.Any(it => it.Type.IsStation && ObjectType.DoesTheWorkOf(it.Type.Item, ItemKind.Forge2)), lasting, been, advicePlaces,
+            lasting.Clock);
 
         // To whoever comes in: what all the others have. If it is no longer so, they all hear it together at the next look.
         private void TellAdvice(Guest guest)

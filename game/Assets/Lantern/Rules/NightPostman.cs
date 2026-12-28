@@ -10,8 +10,11 @@ namespace Lantern.Rules
     /// </summary>
     public static class NightPostman
     {
-        /// <summary>In seconds: after the stall has opened, after the last one was gone, and the end of the Dim in which none comes.</summary>
-        public const double FirstAfter = 60, NextAfter = 45, NoneInTheLast = 60;
+        /// <summary>
+        /// In seconds: after the stall has opened, in the first Night of a World and in every later one, after the last one was
+        /// gone, and the end of the Dim in which none comes.
+        /// </summary>
+        public const double InTheFirstNight = 180, FirstAfter = 60, NextAfter = 45, NoneInTheLast = 60;
 
         /// <summary>Who is no further from the stall than this may meet him, in Blocks.</summary>
         public const float NearStall = 48;
