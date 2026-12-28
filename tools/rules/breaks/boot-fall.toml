@@ -17,12 +17,12 @@ new = '''
 Enemy: one.Target.Enemy'''
 
 [[break]]
-name = "whose a part was is asked after the blow"
+name = "a part that is hit does not count for its body"
 file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
 old = '''
 !sole.Met.Add(enemy)'''
 new = '''
-!sole.Met.Add(EnemyOf(target)) || !sole.Met.Add(target.Enemy) && enemy != target.Enemy'''
+!sole.Met.Add(target.Enemy)'''
 
 [[break]]
 name = "the sole spends a splinter"
