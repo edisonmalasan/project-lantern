@@ -17,6 +17,7 @@ namespace Lantern
         private LanternTether thread;
         private IReadOnlyDictionary<int, LanternSpirit> players;
         private WorldEffects effects;
+        private WorldCueSounds cues;
         private readonly Dictionary<int, Listener> listening = new();
         private readonly List<int> gone = new();
         private readonly HashSet<Spot> lamps = new();
@@ -43,12 +44,15 @@ namespace Lantern
             controls.Refused += Refused;
             controls.PickedUp += PickedUp;
             thread.WorldThreadStepped += ThreadStepped;
+            cues = new WorldCueSounds(me, PlayCue);
         }
 
         private void OnDestroy() => Release();
 
         private void Release()
         {
+            cues?.Dispose();
+            cues = null;
             if (controls != null)
             {
                 controls.Refused -= Refused;
@@ -236,7 +240,24 @@ namespace Lantern
         private void Play(string name, int player, Body there)
         {
             Body here = owner.Movement.WorldBody;
-            var mix = effects.Mix(name, player != me.Player, there.X - here.X, there.Y - here.Y);
+            Play(name, player, effects.Mix(name, player != me.Player, there.X - here.X, there.Y - here.Y));
+        }
+
+        private void PlayCue(string name, Spot? at)
+        {
+            if (!isActiveAndEnabled || owner == null)
+                return;
+            if (at is Spot spot)
+            {
+                // All falling ground shares the sheet's repeat limit for each sound.
+                Play(name, -1, effects.MixAt(name, spot, owner.Movement.WorldBody));
+            }
+            else
+                Local(name);
+        }
+
+        private void Play(string name, int player, (float volume, float pan) mix)
+        {
             if (mix.volume <= 0)
                 return;
             double now = AudioSettings.dspTime;
@@ -327,6 +348,38 @@ namespace Lantern
         }
     }
 
+    // Only the player whose waking place changed hears the lamp. Loose ground has a place on both PCs.
+    internal sealed class WorldCueSounds : IDisposable
+    {
+        private readonly WorldGuest me;
+        private readonly Action<string, Spot?> play;
+
+        internal WorldCueSounds(WorldGuest me, Action<string, Spot?> play)
+        {
+            this.me = me;
+            this.play = play;
+            me.LampTouched += Touched;
+            me.LooseTrickle += Trickle;
+            me.LooseLands += Landed;
+        }
+
+        private void Touched(int player, Spot at)
+        {
+            if (player == me.Player)
+                play("lamp-touched", null);
+        }
+
+        private void Trickle(Spot at) => play("loose-trickle", at);
+        private void Landed(Spot at) => play("loose-lands", at);
+
+        public void Dispose()
+        {
+            me.LampTouched -= Touched;
+            me.LooseTrickle -= Trickle;
+            me.LooseLands -= Landed;
+        }
+    }
+
     // Read the composer's list once per session. Each PC takes turns through its own clips.
     [Serializable]
     internal sealed class WorldEffects
@@ -401,6 +454,9 @@ namespace Lantern
                 material = block.Wall == WallKind.BuiltTimber ? "timber" : "stone";
             return "place-" + (material ?? "timber");
         }
+
+        internal (float volume, float pan) MixAt(string name, Spot spot, Body listener) =>
+            Mix(name, true, spot.X + 0.5f - listener.X, spot.Y + 0.5f - listener.Y);
 
         internal (float volume, float pan) Mix(string name, bool friend, float x, float y)
         {
