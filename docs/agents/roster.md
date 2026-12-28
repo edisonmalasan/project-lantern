@@ -12,16 +12,16 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Writer Designer and one helper of the Producer (the *Latchkey*, `#101` slice 8). That is six, the most at one time.
+Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Writer Designer and Art Director. That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | Counts (`going-home`, `paint-tools`, `camel-spit`, `cold-nose`; next `falling-news`, `cold-nose-fetch`, `long-sting`), merges (`merge/paint`, `merge/sand`, `merge/home`), reviews | Counts finishing |
-| **Gameplay Programmer** | Working | Mends The Other Boot (`feat/boot-mend`) after the Game Designer's review. Going home (`feat/going-home-2`) and your own bed (`feat/own-bed` `9e929be0`) passed | Review & count |
+| **Gameplay Programmer** | Working | Mends The Other Boot (`feat/boot-mend`) after the Game Designer's review. Going home (`feat/going-home-2`) and your own bed (`feat/own-bed` `9e929be0`) passed, and the *Latchkey* by a helper (`feat/latchkey` `a912954e`) | Review & count |
 | **Level Designer** | Working | `#91`, the finds of the lands: lamps, Hard Head, recipes (`feat/land-finds`). The painter's tools (`feat/paint-tools` `f872cb6b`) and the door in Peg's room (`feat/peg-door` `6e1b3dac`) passed their reviews and wait for their counts | Producer review & count |
 | **Game Designer** | Free | Reviewed The Other Boot: mend. Next: a second look at the mend | A free place |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Free | Next: a second look at the House furniture, the [lamps of the lands](../design-system/land-lamps.md) and the new icon sheets | A free place |
+| **Art Director** | Working | A second look at the House furniture, the [lamps of the lands](../design-system/land-lamps.md) and icon sheets 3 to 6 (`verdict/house-and-lamps`) | Producer |
 | **Writer Designer** | Working | `#96` slice 6, the Lost Postman comes in the Night (`feat/postman-night`). Slices 3 to 5 passed their reviews (`feat/returned-post` `0cb23b13`) | Producer review & count |
 | **Lead Programmer** | Free | `feat/unity-world` is up to date with `45eccc78`, rules green; [what to check at the first compile](waiting-for-unity.md) is written on that branch. Next: bring that branch up to date again, after the merges | A free place |
 | **Item Programmer** | Working | Joins Camel Spit, Cold Nose and Long Sting (`merge/weapons`) | Counts |
