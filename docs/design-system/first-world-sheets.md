@@ -11,7 +11,7 @@ By the Artist, 2026-12-26, for [the feel World](../sandbox/first-playtest-world.
 | Pass | What | Files to copy |
 |---|---|---|
 | 0 | The first evening: plain Blocks, from [plain-blocks.json](plain-blocks.json) | none |
-| **1** | **The first pictures: all drawn.** Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain | 33 |
+| **1** | **The first pictures: all drawn.** Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain | 34 |
 | 2 | The painted Meadow with oak, moss stone, flowers, hazel, hills, Gulp, Hill Ram, Crowcoat, Dandelion Owlet, Crumb and Crumb's stall, lamp, Workbench, Scrap heap and 14 bag icons | 20 more |
 
 ![Every thing at true size, taken from its file](pictures/first-world-sheets.png)
@@ -82,6 +82,40 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 | Old Hush, the first boss | Drawn, **already in the game** | `Resources/Drawn/bell` |
 | Icons for the quick bar | Drawn, 59 of them. **Meadow soil, Hammer, Forge 3 and the cold iron bar are drawn, to be painted** | `icons.png` in look/step-1, 72 × 72 each |
 | Bag and quick bar in pass 2 | 14 painted icons. [Full health and the last flame](pictures/audition-icons.png) | [icons-painted.png](art/first-world/icons-painted.png) and [its list](art/first-world/icons-painted.json), 56 × 56 each |
+| Step 2 screens | Drawn, pass 1. Eight door checks in two states, the umbrella face, 15 paint patches and four back walls | [step-2-ui.png](art/first-world/step-2-ui.png) and [its list](art/first-world/step-2-ui.json) |
+
+### Step 2 screens
+
+[Contact proof at both sizes](pictures/step-2-ui.png) · [Door card](../sandbox/screens-two.md#what-the-door-tells-you-step-2) · [Text keys](../sandbox/words-step-2.md) · [Import settings](unity-pictures.md#pass-1)
+
+Use the `picture` field in `Drawn/step-2-ui`. Only the World list prefixes these names with `ui-`. Use the whole centred cut. The sheet stores twice the width and height shown at 1920 × 1080. Keep the numbers, words, counts and selection corners on the screen so each PC can update them independently.
+
+| Picture | At 1080p | At 720p | How to choose it |
+|---|---|---|---|
+| `room-…` | 48 | 32 | Use the two rows below. Append `-missing` for a broken outline when that check fails. Keep the word or measurement below the picture. |
+| `event-umbrella` | 78 | 52 | The [Night of Lost Things](../sandbox/screens-two.md#the-plain-event-bar-the-night-of-lost-things-step-2). Use the face alone during the warning. |
+| `paint-1` through `paint-12`, then `paint-25`, `paint-26`, `paint-27` | 56 | 37 | Read by saved number. Each pattern sits on the [listed paint colour](../sandbox/machines-and-building.md#the-27-colours). Chalk keeps a clear centre, Ash has two short marks and Soot has a diagonal between two dots. |
+| `wall-stone`, `wall-timber`, `wall-brick`, `wall-glass` | 56 | 37 | Built back walls in Z order, [WallKind](../../game/Assets/Lantern/Rules/Block.cs) 4 to 7. |
+
+Follow [RoomReport.PassedCount](../../game/Assets/Lantern/Rules/RoomReport.cs) from left to right. The four columns fit the 632 × 470 card with 138 pixels reserved below for the two hints.
+
+| Row | First | Second | Third | Fourth |
+|---|---|---|---|---|
+| Top | `door` · HasDoor | `light` · HasLight | `table` · HasTable | `chair` · HasChair |
+| Bottom | `walls` · WallsClosed | `back` · BackWallsComplete | `size` · HasGoodSize | `safe` · SafeFromSickness && !InBossPlace |
+
+The roof surrounds a hole. The back wall is solid staggered masonry. The diagonal rule has two arrowheads. The shield keeps its pointed base even when the check mark disappears. The proof shows all sixteen at 32 px on sky, in grey and as one-colour silhouettes.
+
+Rebuild from the repository root. The proof uses Windows for its labels.
+
+```text
+node docs/design-system/tools/step-2-ui.mjs
+node docs/design-system/tools/step-2-ui-proof.mjs
+node docs/design-system/tools/first-world.mjs list
+node docs/design-system/tools/first-world.mjs check
+```
+
+The check reads the saved PNG and tests the sheet and both screen sizes over `deep` and the top and horizon of the daylight Meadow sky. The closest colour is brick to Snare at 11.32 in OKLab × 100, above the minimum of 8. At 32 px, thresholding alpha at half gives sixteen distinct silhouettes. The closest pair differs across 34.2% of the pixels either covers. This catches duplicate shapes. Judge recognition from the proof and check again after BC7 import.
 
 ### The 14 bag icons
 
@@ -114,7 +148,7 @@ The check compares every pixel on `deep` with Slam, Sweep, Toll and Snare. It ch
 
 ## The list for the programmer
 
-[first-world.json](art/first-world/first-world.json) has 54 pictures, 312 parts and 5 oaks. [first-world.mjs](tools/first-world.mjs) writes it from the sheets, so nobody edits it by hand.
+[first-world.json](art/first-world/first-world.json) has 55 pictures, 348 parts and 5 oaks. [first-world.mjs](tools/first-world.mjs) writes it from the sheets, so nobody edits it by hand.
 
 When a sheet has a `motion` file the copy command includes it beside the sheet as `<sheet>-motion.json`, with its own `.meta`. The counts above cover PNGs only.
 
@@ -126,7 +160,7 @@ When a sheet has a `motion` file the copy command includes it beside the sheet a
 - **An oak:** `hook` is the place of its hook, from the foot, in Blocks. Its wood is one picture, then each leaf with its place from the foot in Blocks, its scale, and whether it hangs behind the wood.
 - **A thing of several parts** is in `sets`: so far Crumb's stall. Its pieces are in the order of drawing, each with its place from the foot of the thing, in Blocks. `who` is not a part: there stands Crumb, with that move.
 - **Layers** go from back to front by number, and `orders` has the sorting order of each. `ownLight` means that darkness does not dim it: flames, aim frames, icons.
-- **Compressed** is BC7, in Unity *High Quality*. Every side divides by 4. The estimate is 39.4 MB for pass 1 and 21.8 MB more for pass 2. Uncompressed it would be four times that.
+- **Compressed** is BC7, in Unity *High Quality*. Every side divides by 4. The estimate is 40.0 MB for pass 1 and 21.8 MB more for pass 2. Uncompressed it would be four times that.
 - **Not on the list:** the players. `Resources/Figures` stays uncompressed, as decided.
 
 **Into the game.** The Lead Programmer decided the folders: `Resources/Drawn` for sheets with a list, `Resources/World` for what repeats. One command puts them there, but only when the Lead says so. Nothing is in `game/Assets` yet:
