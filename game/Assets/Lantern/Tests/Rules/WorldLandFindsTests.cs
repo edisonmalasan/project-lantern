@@ -192,7 +192,8 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(pushes);
 
             // 2. Worn (including hidden) -> succeeds; replay dash number -> AlreadyAnswered; far place -> TooFar; rejoin resets dash number.
-            Pc reed = HardHeadDasher(isTheHosts, hidden: hidden);
+            nextDash = 0;
+            Pc reed = isTheHosts ? JoinedHere(1, 160.5f, WearingHead(hidden)) : Joined(1, 160.5f, WearingHead(hidden));
             var refused = new List<Refusal>();
             reed.Guest.HostRefused += refused.Add;
             Play(0.1);
@@ -334,13 +335,15 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(x + dir * 2.5f + dir * 3f, push.At(push.Since + MobPush.Lasts), 1e-4f);
 
             // 2. Cover wall stops the sweep before mobBehindWall (which an unclipped sweep would overlap) and clips push to cover.
-            int wallCol = facesLeft ? 157 : 163;
+            float x2 = 180.5f;
+            WalkTo(reed, x2);
+            int wallCol = facesLeft ? 177 : 183;
             Wall(wallCol, Ground, Ground + 4);
-            int mobBehindWall = Dummy(facesLeft ? 156.0f : 165.0f);
-            int mobBeforeWall = Dummy(facesLeft ? 159.5f : 161.5f);
+            int mobBehindWall = Dummy(facesLeft ? 176.0f : 185.0f);
+            int mobBeforeWall = Dummy(facesLeft ? 179.5f : 181.5f);
             Play(2.1);
             pushes.Clear();
-            DashHead(reed, x: x, y: y, facesLeft: facesLeft);
+            DashHead(reed, x: x2, y: y, facesLeft: facesLeft);
             Play(0.2);
             MobPush clipped = pushes.Single(p => p.Mob == mobBeforeWall).Push;
             Assert.AreEqual(1, pushes.Count, "mobBehindWall is shielded by cover");
@@ -348,7 +351,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(wallEdge - dir * (Mob.Of(MobKind.Trundler).Width / 2f), clipped.ToX, 1e-4f);
 
             // 3. Mob already flush against cover in push direction moves nothing and invokes no MobPushed.
-            int flushCol = facesLeft ? 140 : 180;
+            int flushCol = facesLeft ? 130 : 200;
             Wall(flushCol, Ground, Ground + 4);
             float flushEdge = facesLeft ? flushCol + 1f : flushCol;
             int flushMob = Dummy(flushEdge - dir * (Mob.Of(MobKind.Trundler).Width / 2f));
@@ -381,9 +384,11 @@ namespace Lantern.Tests.Rules
             // Push of friendMob at 163.5 clips against shut door at 165 (edge 165 - width/2 = 165 - 0.8 = 164.2)!
             Assert.AreEqual(164.2f, pushes.Single().Push.ToX, 1e-4f);
 
-            // Open the door and wait 1.99s -> friendMob STILL on WallJelly.PushEvery cooldown (NOT pushed!), behindDoor IS pushed!
+            // Open the door (walking in reach first) within 2 s -> friendMob STILL on WallJelly.PushEvery cooldown (NOT pushed!), behindDoor IS pushed!
+            WalkTo(reed, 162.5f);
             Assert.AreEqual(Refusal.None, reed.Guest.UseDoor(new Spot(165, Ground), true, reed.Body));
-            Play(1.99);
+            Play(1.5);
+            Assert.IsFalse(objects.IsShutDoor(new Spot(165, Ground)), "door should be open");
             pushes.Clear();
             DashHead(reed, x: 162.5f, y: reed.Body.Y, facesLeft: false);
             Play(0.2);
