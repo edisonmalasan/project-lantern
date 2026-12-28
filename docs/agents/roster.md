@@ -12,7 +12,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-29, 02:55, Asia/Manila)
 
-Working now: Producer, Item Programmer, Level Designer and three helpers of the Producer (building the Small World's plan, `feat/small-plan`; review of the letters; drawing the things without a picture, `art/world-things`). That is six, the most at one time.
+Working now: Producer, Item Programmer, Level Designer, Writer Designer and two helpers of the Producer (building the Small World's plan, `feat/small-plan`; drawing the things without a picture, `art/world-things`). That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Working now: Producer, Item Programmer, Level Designer and three helpers of the 
 | **Game Designer** | Paused | The ticket `3H.2` is written | What its review asks |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Paused | The Lost Postman PASS, merged | The things without a picture, once drawn (Peg is drawn and merged, judged by the Producer) |
-| **Writer Designer** | Free | The letters are joined onto The Boot (`merge/letters`) | What its review asks |
+| **Writer Designer** | Working | Three mends to the letters (`merge/letters`) | A second look by the reviewer |
 | **Lead Programmer** | Paused | Three reviews waiting were given to others | `feat/unity-world` up to date after the merges |
 | **Item Programmer** | Working | Builds the worn finds, slices 6 to 11 (`feat/worn-finds-b`) | A look at the mends of Little Uncle's weapons |
 | **Artist and Animator** | Paused | Peg is drawn by a helper and merged (#99) | The things without a picture ([brief](briefs.md)) |
