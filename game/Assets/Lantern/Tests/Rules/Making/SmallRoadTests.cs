@@ -96,12 +96,31 @@ namespace Lantern.Tests.Rules
                 Assert.IsEmpty(WorldCheck.SmallFailures(side.World, side.Plan, side == made ? east : west));
         }
 
+        [Test]
+        public void AReservationKeepsItsOriginalStoneAtTheWavyBorder()
+        {
+            var spot = new Spot(186, 33);
+            Block old = made.World[spot];
+            try
+            {
+                var other = old.Kind == BlockKind.Stone ? BlockKind.HardStone : BlockKind.Stone;
+                made.World[spot] = new Block(other, wall: WallKind.Stone);
+                var errors = WorldCheck.SmallFailures(made.World, made.Plan, east);
+                Assert.IsTrue(errors.Any(error => error.StartsWith("S3") && error.Contains("basin_1")));
+            }
+            finally
+            {
+                made.World[spot] = old;
+            }
+        }
+
         [TestCase(1100, 280, 4, BlockKind.None, "S1", "shaft_1100")]
         [TestCase(1100, 252, 1, BlockKind.Stone, "S1", "road_upper_caverns_east")]
         [TestCase(1863, 351, 1, BlockKind.Stone, "S1", "road_street")]
         [TestCase(1612, 400, 1, BlockKind.Stone, "S1", "big_green_rare_2_landing")]
         [TestCase(942, 302, 1, BlockKind.None, "S3", "stitch_hall")]
         [TestCase(186, 27, 1, BlockKind.None, "S3", "basin_1")]
+        [TestCase(1602, 421, 1, BlockKind.Silt, "S4", "big_green_rare_2_shaft")]
         [TestCase(635, 357, 1, BlockKind.Silt, "S4", "road_street")]
         [TestCase(640, 356, 1, BlockKind.Stone, "S4", "road_street")]
         public void TheCheckNamesTheBrokenPlace(int x, int y, int width, BlockKind kind, string check, string name)
