@@ -288,7 +288,10 @@ namespace Lantern.Rules
             ShowsFace(guest);
             foreach (KeyValuePair<int, Guest> one in guests)
                 if (one.Value != guest && one.Value.Life != null)
+                {
                     guest.Send(AboutLife(one.Key, one.Value));
+                    guest.Send(AboutFeet(one.Key, FeetOf(one.Value)));
+                }
             TellLives();
             TellWornTo(guest);
             TellWorn();
@@ -316,6 +319,7 @@ namespace Lantern.Rules
                     continue;
                 one.Value.LifeTold = now;
                 TellEverybody(AboutLife(one.Key, one.Value));
+                TellFeet(one.Key, one.Value);
             }
         }
 

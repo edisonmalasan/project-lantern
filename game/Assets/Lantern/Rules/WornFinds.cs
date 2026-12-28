@@ -1,0 +1,55 @@
+using System.Collections.Generic;
+using System.IO;
+
+namespace Lantern.Rules
+{
+    // Only what another player needs to hear and see. The finds themselves may be hidden.
+    public sealed partial class WorldHost
+    {
+        private static (bool Silent, double Until) FeetOf(Guest guest) =>
+            (guest.Stands && guest.Who.Bag.IsWearing(ItemKind.FeltSoles), 0);
+
+        private void TellFeet(int player, Guest guest)
+        {
+            var state = FeetOf(guest);
+            if (guest.FeetTold == state)
+                return;
+            guest.FeetTold = state;
+            TellEverybody(AboutFeet(player, state));
+        }
+
+        private static byte[] AboutFeet(int player, (bool Silent, double Until) state) =>
+            Messages.Write(MessageKind.FeetAndLight, writer =>
+            {
+                writer.Write(player);
+                writer.Write(state.Silent);
+                writer.Write(state.Until);
+            });
+
+        /// <summary>Use as the sight input to OwletMind.Passes. A hit still wakes it directly.</summary>
+        public bool OwletSees(OwletMind mind, Body owlet)
+        {
+            foreach (Guest guest in guests.Values)
+                if (guest.Stands && guest.Seen is Body body && !(mind.IsAsleep && FeetOf(guest).Silent)
+                    && MobSight.Sees(world, owlet.X, owlet.Y, body, Mob.Of(MobKind.DandelionOwlet).Sight))
+                    return true;
+            return false;
+        }
+    }
+
+    public sealed partial class WorldGuest
+    {
+        private readonly Dictionary<int, (bool Silent, double Until)> feet = new Dictionary<int, (bool, double)>();
+
+        /// <summary>Suppress this player's steps and landings only. Home, tools, dash and falling ground keep their sounds.</summary>
+        public bool SilentFeet(int player) => feet.TryGetValue(player, out var state) && state.Silent;
+
+        private void HearFeet(BinaryReader reader)
+        {
+            var state = Messages.ReadAll(reader, r =>
+                (Player: r.ReadInt32(), Silent: Messages.ReadUpTo(r, 1) == 1, Until: r.ReadDouble()));
+            if (lives.ContainsKey(state.Player) && double.IsFinite(state.Until) && state.Until >= 0)
+                feet[state.Player] = (state.Silent, state.Until);
+        }
+    }
+}

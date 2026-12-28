@@ -166,6 +166,7 @@ namespace Lantern.Rules
         Line = 156,
         LineMarks = 157,
         LooseFall = 158,
+        FeetAndLight = 161,
 
         // More requests from a Guest, now that 63 is taken.
         CrossLine = 200,
@@ -205,7 +206,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 77;
+        public const ushort Version = 79;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {

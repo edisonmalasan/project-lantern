@@ -90,11 +90,15 @@ namespace Lantern.Rules
                     hands.Remove(gone);
                     homeSigns.Remove(gone);
                     worn.Remove(gone);
+                    feet.Remove(gone);
                     faces.Remove(gone);
                     boots.Remove(gone);
                     return true;
                 case MessageKind.Face:
                     HearOfFace(reader);
+                    return true;
+                case MessageKind.FeetAndLight:
+                    HearFeet(reader);
                     return true;
                 case MessageKind.Worn:
                     HearOfWorn(reader);
