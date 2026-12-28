@@ -1,0 +1,7 @@
+# Batch A of what the worn finds do (3H.2, slices 1 to 5). How this works: tools/break_rules.py
+
+[[break]]
+name = "1 · hide by kind"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = "private static Thing Visible(Bag bag, WearPlace where) => bag.IsHidden(where) ? null : bag.Worn(where);"
+new = "private static Thing Visible(Bag bag, WearPlace where) => bag.Gear.Any(one => bag.IsHidden(one.Key) && one.Value.Kind == bag.Worn(where)?.Kind) ? null : bag.Worn(where);"
