@@ -22,7 +22,7 @@ Three roles work right now: Producer, Writer Designer and Level Designer. The ot
 | **Game Designer** | Back; waits for a free place | `#100` slice 2 is merged; no unfinished branch | Next brief |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Back; waits for a free place | The 77 px comparison of the side lands' plants (`docs/verdict-side-plants`), then the verdict on the frost mint (W5) | The Artist's frost mint |
-| **Writer Designer** | Working | `#98` `2R-4`: cross twins (`feat/night-cross` on `feat/night-pairs`) | Producer review & count |
+| **Writer Designer** | Working | `#98` `2R-5`: the stall's counter (`feat/night-stall` on `feat/night-cross`), with `OpenedAt` | Producer review & count |
 | **Lead Programmer** | Working | `#93` `2L-7`, then `2L-8` (`feat/nobody-house-won`); later the `feat/unity-world` sync | Producer review & count |
 | **Item Programmer** | Working | `#91` Camel Spit (`feat/camel-spit`) | Producer review & count |
 | **Artist and Animator** | Working | Frost mint (W5, `art/frost-mint`); then the `3C.3–6` traps | A reviewer |
