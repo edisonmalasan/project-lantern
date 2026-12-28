@@ -10,10 +10,18 @@ namespace Lantern.Tests.Rules
     {
         private static readonly Stack Jelly = new Stack(ItemKind.SoftLanding, 1);
 
-        [Test]
-        public void EverybodySeesTheCushionAndAFriendStandsOnIt([Values] bool isOfTheHost)
+        private static SavedCharacter WithCushion(bool hidden = false)
         {
-            Pc reed = isOfTheHost ? JoinedHere(1, 160.5f, With(Jelly)) : Joined(1, character: With(Jelly)), wick = Joined(2, 164.5f);
+            SavedCharacter who = With(Jelly);
+            Assert.IsTrue(who.Bag.Wear(10, ItemKind.SoftLanding));
+            who.Bag.SetHidden(new WearPlace(WearKind.Accessory), hidden);
+            return who;
+        }
+
+        [Test]
+        public void EverybodySeesTheCushionAndAFriendStandsOnIt([Values] bool isOfTheHost, [Values] bool hidden)
+        {
+            Pc reed = isOfTheHost ? JoinedHere(1, 160.5f, WithCushion(hidden)) : Joined(1, character: WithCushion(hidden)), wick = Joined(2, 164.5f);
             Assert.IsFalse(reed.Guest.IsOnACushion(reed.Body));
             reed.Guest.LandsOnACushion(reed.Body, now);
             Assert.IsTrue(reed.Guest.IsOnACushion(reed.Body), "at once");
@@ -46,7 +54,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ItGoesWithItsGroundAndDoesNotComeBackWithIt()
         {
-            Pc reed = Joined(1, character: With(Jelly)), wick = Joined(2, 164.5f);
+            Pc reed = Joined(1, character: WithCushion()), wick = Joined(2, 164.5f);
             reed.Guest.LandsOnACushion(reed.Body, now);
             Play(0.3);
             var ground = new Spot(160, Ground - 1);
@@ -68,7 +76,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ACushionThatCannotBeIsNotPassedOn()
         {
-            Pc reed = Joined(1, character: With(Jelly)), wick = Joined(2, 164.5f);
+            Pc reed = Joined(1, character: WithCushion()), wick = Joined(2, 164.5f);
             void Refused(Refusal why, string what)
             {
                 Play(1);
@@ -76,9 +84,17 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(why, LastAnswer(reed), what);
             }
 
+            HostsBag(wick).Put(10, Jelly);
+            Play(0.5);
+            int before = wick.ToHost.Sent.Count;
+            wick.Guest.LandsOnACushion(wick.Body, now);
+            Assert.IsEmpty(wick.Guest.Cushions);
+            Assert.AreEqual(before, wick.ToHost.Sent.Count);
+            // A dishonest PC wears it locally while the real one is still in the bag.
+            Assert.IsTrue(wick.Character.Bag.Wear(10, Jelly.Thing));
             wick.Guest.LandsOnACushion(wick.Body, now);
             Play(1);
-            Assert.IsEmpty(reed.Guest.Cushions, "They do not have the thing.");
+            Assert.IsEmpty(reed.Guest.Cushions, "The Host checks what is worn.");
             Assert.AreEqual(Refusal.NotInTheBag, LastAnswer(wick));
             Play(3);
             wick.Guest.CushionsPass(now);
@@ -132,7 +148,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ADamagedMessageAboutACushionChangesNothing()
         {
-            Pc reed = Joined(1, character: With(Jelly)), wick = Joined(2, 164.5f);
+            Pc reed = Joined(1, character: WithCushion()), wick = Joined(2, 164.5f);
             reed.Guest.LandsOnACushion(reed.Body, now);
             Play(0.5);
             byte[] about = wick.ToGuest.Sent.Last(message => message[0] == 124);
@@ -149,7 +165,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AGhostLandsOnNothing()
         {
-            Pc reed = Joined(1, character: With(Jelly)), wick = Joined(2, 164.5f);
+            Pc reed = Joined(1, character: WithCushion()), wick = Joined(2, 164.5f);
             host.Hurt(1, 100, HurtFrom.NoArmourHelps);
             Play(0.3);
             Assert.AreEqual(LifeState.Ghost, Life(1).State);

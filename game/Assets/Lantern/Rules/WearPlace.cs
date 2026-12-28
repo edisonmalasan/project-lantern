@@ -15,7 +15,8 @@ namespace Lantern.Rules
         Boots = 3,
         Pick = 4,
         Axe = 5,
-        Hammer = 6
+        Hammer = 6,
+        Accessory = 7
     }
 
     /// <summary>One place in which something is worn: its kind, and which of them, counted from 0.</summary>
@@ -30,8 +31,9 @@ namespace Lantern.Rules
             Number = number;
         }
 
-        /// <summary>There is such a place, and something can be worn in it. So far there is one of each kind.</summary>
-        public bool IsOpen => Kind > WearKind.None && Kind <= WearKind.Hammer && Number == 0;
+        /// <summary>Whether this place can exist. Bag.IsOpen checks a particular character.</summary>
+        public bool IsOpen => Kind == WearKind.Accessory ? Number >= 0 && Number < Bag.MostAccessoryPlaces
+            : Kind > WearKind.None && Kind <= WearKind.Hammer && Number == 0;
 
         /// <summary>Where this tool is worn.</summary>
         public static WearPlace Of(Tool tool) => new WearPlace(tool switch

@@ -53,7 +53,8 @@ namespace Lantern.Rules
         private const byte QuestVersion = 17;
         private const byte AskVersion = 18;
         private const byte NightVersion = 19;
-        private const byte Version = NightVersion;
+        // Version 20 introduces PackedBag v4.
+        private const byte Version = 20;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.

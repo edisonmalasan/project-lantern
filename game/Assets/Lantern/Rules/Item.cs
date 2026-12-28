@@ -386,6 +386,10 @@ namespace Lantern.Rules
             ItemKind.LamplighterCage => WearKind.Cage,
             ItemKind.LamplighterCoat => WearKind.Coat,
             ItemKind.LamplighterBoots => WearKind.Boots,
+            ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.BouncingBoots
+                or ItemKind.HardHead or ItemKind.TurnipGrin or ItemKind.DirtyFingernails or ItemKind.SoftLanding
+                or ItemKind.RoundEyes or ItemKind.OneMoreCoat or ItemKind.HoldYourBreath or ItemKind.ThumbSkates
+                or ItemKind.BucketAndSpade or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.WoodenHead => WearKind.Accessory,
             _ => WearPlace.Of(Tool).Kind
         };
 
