@@ -1,0 +1,121 @@
+# Camel Spit, ticket 2j (#91).
+
+[[break]]
+name = "it is a Shot"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "ItemKind.CamelSpit => WeaponClass.Spark"
+new = "ItemKind.CamelSpit => WeaponClass.Shot"
+
+[[break]]
+name = "a longer start"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "ItemKind.CamelSpit, HandStyle.Shoot, 0.04"
+new = "ItemKind.CamelSpit, HandStyle.Shoot, 0.1"
+
+[[break]]
+name = "a weaker spit"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "new Power(11, 9f, 15f"
+new = "new Power(10, 9f, 15f"
+
+[[break]]
+name = "a slower spit"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "11, 9f, 15f, 0.6f"
+new = "11, 9f, 12f, 0.6f"
+
+[[break]]
+name = "it falls too fast"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = "0.6f, 10f, round: 0.2f"
+new = "0.6f, 12f, round: 0.2f"
+
+[[break]]
+name = "the thin part of a shot hits a wall"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = "Blow.Weapon == ItemKind.CamelSpit ? Power.Round : Radius"
+new = "Radius"
+
+[[break]]
+name = "ties go to the higher number"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "one.Target.Number < target.Number"
+new = "one.Target.Number > target.Number"
+
+[[break]]
+name = "a shorter slow"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "Slows = 2"
+new = "Slows = 1"
+
+[[break]]
+name = "the idle picture comes early"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "Idle = 20"
+new = "Idle = 18"
+
+[[break]]
+name = "the fallen are targets"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = " || player.HasFallen"
+new = ""
+
+[[break]]
+name = "the idle picture repeats"
+file = "game/Assets/Lantern/Rules/CamelSpit.cs"
+old = "next = double.PositiveInfinity"
+new = "next = now + Idle"
+
+[[break]]
+name = "a friend can claim a hit behind a closer Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "!FirstInSpit(spit, hit, room)"
+new = "spit.IsBig"
+
+[[break]]
+name = "no slowing after a hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "Slow(target.Number, CamelSpit.Slows);"
+new = "Slow(target.Number, 0);"
+
+[[break]]
+name = "slow lasts through its end"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = "now < SlowedUntil"
+new = "now <= SlowedUntil"
+
+[[break]]
+name = "a slow adds time"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = "Math.Max(until, SlowedUntil)"
+new = "until + SlowedUntil"
+
+[[break]]
+name = "a slow always halves travel"
+file = "game/Assets/Lantern/Rules/Lasting.cs"
+old = "2f / 3 : 1"
+new = "1f / 2 : 1"
+
+[[break]]
+name = "late arrivals see no slow"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "writer.Write(lasting.SlowedUntil);"
+new = "writer.Write(0.0);"
+
+[[break]]
+name = "a thread does not halve travel"
+file = "game/Assets/Lantern/Rules/WorldHost.MobEffects.cs"
+old = "TravelSpeed(clock, HeldOnThread(mob))"
+new = "TravelSpeed(clock, false)"
+
+[[break]]
+name = "even a slowed hop goes the whole way"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = "(to.X - At.X) * factor"
+new = "(to.X - At.X)"
+
+[[break]]
+name = "a Guest rounds the landing"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = "mob.FromX, mob.AimX);"
+new = "mob.FromX, null);"

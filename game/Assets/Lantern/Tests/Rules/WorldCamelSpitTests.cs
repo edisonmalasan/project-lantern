@@ -105,7 +105,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void CamelSpitSlowsTravelWithoutRetimingHopsOrPushes([Values] bool held)
         {
-            int id = Mobs.Add(new MobState(MobKind.FrostGulp, 164.5f, Ground + 0.5f, true));
+            int id = Mobs.Add(new MobState(MobKind.FrostGulp, 165f, Ground + 0.5f, true));
             host.Slow(id, 2);
             MobState it = Mobs[id];
             var hops = new Hopping(it.Line, new Spot(164, Ground));
@@ -114,7 +114,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(hops.Start(truth, to, it, now, held));
             Assert.AreEqual(seconds, hops.Now.Seconds, 0.00001);
             Body landing = hops.Now.At(seconds);
-            Assert.AreEqual(164.5 + (held ? 2.0 : 4.0) / 3, landing.X, 0.001);
+            Assert.AreEqual(it.X + (held ? 2.0 : 4.0) / 3, landing.X, 0.001);
             MobState shown = it.Doing(MobAct.Hops, now, landing.X, landing.Y);
             Assert.AreEqual(landing.X, Hop.Of(truth, shown).At(seconds).X, 0.001);
             Assert.AreEqual(HopStep.Landed, hops.Passes(truth, seconds, held));
