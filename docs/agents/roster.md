@@ -18,10 +18,10 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 | **Producer** | Working | The counts of The Boot, then its merge | Counts finishing |
 | **Gameplay Programmer** | Working | Finishes the worn finds, slices 1 to 5, and joins them with 6 to 11 (`feat/worn-finds`) | Review |
 | **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
-| **Game Designer** | Free | Read The Boot: one double Light found | Review of `feat/worn-finds` |
+| **Game Designer** | Working | The build ticket for the Brewing Shelf, `3I.1` (`docs/ticket-brewing-shelf`) | Review of `feat/worn-finds` |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | Judged Peg (passed), the things in the World, the weapons in use and the two costumes | The Artist's mends, then *Parasol Hat* and *Bucket and Spade* |
-| **Writer Designer** | Working | Brings the pages of open tickets and briefs up to date (`docs/pages-december-29`) | What its reader asks |
+| **Writer Designer** | Free | Brought the pages of tickets and briefs up to date | What its reader asks |
 | **Lead Programmer** | Free | Reviewed the joins of `merge/beds`: sound, three planted mistakes to mend | `feat/unity-world` up to date with `next-playtest` |
 | **Item Programmer** | Working | The ground of the Small World, `3a.2` slices 1 and 2 (`feat/small-ground`) | Its time and memory, then a review |
 | **Artist and Animator** | Working | Three mends for the Art Director, then *Parasol Hat* and *Bucket and Spade* on the body (`art/night-mends`) | Art Director |
@@ -37,7 +37,6 @@ Working now: Producer, Item Programmer, Gameplay Programmer, Lead Programmer, Ar
 |---|---|---|
 | **Art Director** | Second look at the three mends the Artist has pushed: one continuous grin, the apple tree's shadows and light, and what the weapons in use hid of the masks and the fist | `art/night-mends` (`a6c5b3c9`), against the verdicts at the end of [worn-costumes.md](../design-system/worn-costumes.md), [world-things.md](../design-system/world-things.md) and [weapons-in-use.md](../design-system/weapons-in-use.md) |
 | **UI/UX Designer** | Draw on paper the two worn finds that only their wearer sees, and that no screen sheet has: the names on the card of the *Shopping List*, and the outline that *Round Eyes* gives to Mobs in the dark | [Ticket 3H.2](https://github.com/edisonmalasan/project-lantern/blob/docs/ticket-worn-finds/docs/sandbox/ticket-worn-finds.md), its rulings; [the words](../sandbox/words-step-2.md#things-to-wear-and-to-use); outline not in a danger's, a player's or a thread's colour |
-| **Game Designer** | Write the build ticket for `3I.1`, the Brewing Shelf: one batch, saved with the World, finished for 1 Light. No code or ticket exists, and it needs no other step 3 slice | [Row 3I and section 4](../sandbox/step-3.md#4-the-order-for-two-to-four-programmers), [numbers](../sandbox/step-3-numbers.md#3i--shelf), [the Shelf on the screen](../sandbox/screens-three.md#brewing-on-the-shelf) |
 | **Game Director** | Read *The first two hours* against what has been built since: it says nothing of the Lost Postman, going home, the bed of one's own or the worn finds. Our first playtest is measured against that page. A review with cures; the Game Designer mends | [first-two-hours.md](../sandbox/first-two-hours.md) (of 2026-12-25), [ticket-postman.md](../sandbox/ticket-postman.md), [ticket-going-home.md](../sandbox/ticket-going-home.md) |
 | **Level Designer** (from 2027-01-03) | Look at the Sunk City's third row of chambers at 386, and where Peg's cellar fits under it: only slots 14 and 15 do. Best before `3a.2` slice 7 is built | [Ticket 3a.2](https://github.com/edisonmalasan/project-lantern/blob/docs/ticket-small-ground/docs/sandbox/ticket-small-ground.md), sections 8 and 9 |
 
