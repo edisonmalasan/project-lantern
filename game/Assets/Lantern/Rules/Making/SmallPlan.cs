@@ -254,10 +254,13 @@ namespace Lantern.Rules
                 Mirrored = PackedRecord.ReadYesOrNo(reader), Start = ReadSpot(), Crumb = ReadSpot(), Belfry = ReadArea(all), CrumbPocket = ReadArea(all)
             };
             var places = new List<SmallPlace>();
+            var names = new HashSet<string>();
             for (int left = ReadCount(); left > 0; left--)
             {
                 SmallKind kind = Known((SmallKind)reader.ReadByte());
                 string name = reader.ReadString();
+                if (!names.Add(name))
+                    throw new InvalidDataException($"The Plan has two places with the name {name}.");
                 Area bounds = ReadArea(all);
                 SmallSide side = Known((SmallSide)reader.ReadByte());
                 places.Add(new SmallPlace(kind, name, bounds, side, PackedRecord.ReadYesOrNo(reader) ? reader.ReadString() : null));

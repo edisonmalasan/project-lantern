@@ -186,3 +186,9 @@ name = "neither round nor not is round"
 file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
 old = '''Mirrored = PackedRecord.ReadYesOrNo(reader)'''
 new = '''Mirrored = reader.ReadBoolean()'''
+
+[[break]]
+name = "two places with one name"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = 'if (!names.Add(name))'
+new = 'if (false)'
