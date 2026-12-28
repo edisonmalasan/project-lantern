@@ -43,6 +43,7 @@ namespace Lantern.Tests.Rules
             MakeWorld(320);
             BothByTheLamp();
             ClearPcs();
+            now = 34;
         }
 
         private void FreshTwoCounters()
@@ -284,12 +285,12 @@ namespace Lantern.Tests.Rules
             SetupPegAndCrumb(1, wakePeg: true);
             crumbX = host.Counters(BakerKind).Value.X;
             Pc thrower = JoinedHere(2, crumbX, With());
-            Pc keeper = MouseKeeper(x: crumbX + 7f);
+            Pc keeper = MouseKeeper(x: crumbX + 9f);
             IReadOnlyList<Helper> mice = CallMice(keeper);
             double taken3 = now;
             Assert.AreEqual(Refusal.None, AskQuestSync(thrower, QuestWish.TakeBun));
             int tSlot = FindPlace(thrower, ItemKind.Bun);
-            now = taken3 + 297.5;
+            now = taken3 + 298.0;
             host.Tick(now);
             thrower.Guest.Throw(tSlot, 1, crumbX + 2f, Ground + 0.4f, thrower.Body);
             Play(0.2);
@@ -297,7 +298,7 @@ namespace Lantern.Tests.Rules
             loose.MoveTo(mLooseId, OnGround((int)crumbX + 2));
             PlayUntil(() => mice.Any(m => m.Carries == ItemKind.Bun), 2.5);
             Helper carrierMouse = mice.Single(m => m.Carries == ItemKind.Bun);
-            PutPlayerAt(keeper, crumbX + 18f);
+            PutPlayerAt(keeper, carrierMouse.X + 13f);
             while (now < taken3 + 300.1)
                 PlayATick();
             Assert.AreEqual(ItemKind.ColdBun, carrierMouse.Carries);
@@ -413,6 +414,7 @@ namespace Lantern.Tests.Rules
             int thrownId = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
             loose.MoveTo(thrownId, OnGround((int)crumbX + 2));
             PlayUntil(() => mice.Any(m => m.Carries == ItemKind.Bun), 5);
+            Play(0.3);
             Assert.AreEqual((BunStage.Warm, (int?)c.Player), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
             Assert.AreEqual(Refusal.Changed, AskQuestSync(a, QuestWish.TakeBun));
 
@@ -424,7 +426,7 @@ namespace Lantern.Tests.Rules
             int cSlot = FindPlace(c, ItemKind.Bun);
             PutPlayerAt(a, crumbX + 7f + 8f);
             c.Guest.Throw(cSlot, 1, a.Body.X, a.Body.Y, c.Body, a.Player);
-            Play(0.2);
+            Play(0.3);
             Assert.AreEqual((BunStage.Warm, (int?)c.Player), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
             PlayUntil(() => HostsBag(a).CountOf(ItemKind.Bun) == 1, 10);
             Assert.AreEqual((BunStage.Warm, (int?)2), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
