@@ -23,6 +23,18 @@ All have feet of roots, forged nails and a small sign without a word: the item c
 
 A chest somebody made has no `chest-light`. If a House chest should ever be found, the plain light fits its gap.
 
+## The eight bag icons
+
+![In the bag, in colour, in grey and at 32 px](pictures/house-icons.png)
+
+[Sheet](art/first-world/house-icons.png), two rows of four 56 px cells with the drawing in the middle 44, as on [the second sheet](bag-icons-2.md) · [Cells](art/first-world/house-icons.json) · `house-door`, `house-table`, `house-chair`, `house-bed`, `house-chest`, `house-lamp`, `house-nail`, `latchkey`
+
+The House nail is one forged nail with a wisp of the roof tied round it. The Latchkey's bow is the front of a house with its window open. It says house and key, and nothing about going home or a bed: that comes in a later slice.
+
 ## Redraw and check
 
 `node docs/design-system/tools/house-furniture.mjs` writes the sheet, the list and the picture. With `check` it only compares: cells and hinges against the plain ones, the 4 px grid and gaps, feet on the floor, nothing cut off, the table's height, and the distance to the four danger colours in full light, a third, lamplight and 132 mixtures of both.
+
+`node docs/design-system/tools/house-icons.mjs` does the same for the icons, `--check` without writing: clear margins, no name used twice, every two outlines at least 25% apart at 32 px, and the distance to the danger colours on the bag's ground.
+
+After BC7 in Unity look again at the signs' strings and the bars of the lamp's window, the thinnest lines here.
