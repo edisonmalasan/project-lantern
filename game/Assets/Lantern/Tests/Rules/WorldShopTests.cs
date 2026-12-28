@@ -846,6 +846,75 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(wick.Guest.Counter.IsOpen, "also without another request");
         }
 
+        [TestCase(ShopClosed.ResidentHit)]
+        [TestCase(ShopClosed.SentHome)]
+        public void CrumbClosesForBothCustomersButNotForPegs(ShopClosed why)
+        {
+            Pc reed = AtCrumb(Customer(0, new Stack(ItemKind.Button, 12)));
+            Pc wick = AtCrumb(Customer(0, new Stack(ItemKind.Felt, 5)), 2);
+            host.Counters = _ => new Body(CrumbAt, Ground + 0.4f, 1, 2);
+            Pc ash = Joined(3);
+            Assert.AreEqual(Refusal.None, Asked(ash, ash.Guest.OpenShop(ResidentKind.Peg, ash.Body)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 12));
+            Assert.AreEqual(Refusal.None, Sells(wick, 10, 5));
+            host.CloseShops(ResidentKind.Crumb, why);
+            Play(0.5);
+            Assert.IsTrue(ash.Guest.Counter.IsOpen);
+            foreach (Pc pc in new[] { reed, wick })
+            {
+                ShopNow shut = pc.Guest.Counter;
+                Assert.AreEqual((false, why, 60f), (shut.IsOpen, shut.Why, shut.SecondsLeft));
+                Assert.AreEqual(Refusal.None, Asked(pc, pc.Guest.OpenShop(ResidentKind.Crumb, pc.Body)));
+                Assert.AreEqual(Refusal.None, TakesBack(pc, shut.Rows.Single()));
+                AssertAsTold(pc);
+            }
+            Assert.AreEqual(12, HostsBag(reed).CountOf(ItemKind.Button));
+            Assert.AreEqual(5, HostsBag(wick).CountOf(ItemKind.Felt));
+        }
+
+        [TestCase(1, 1)]
+        [TestCase(60, 1)]
+        [TestCase(60.1, 0)]
+        public void CrumbLosesTheShopJustBeforeBrightButTheRowsUseHostTime(double later, int rows)
+        {
+            harbour.Clock.Passes(1439);
+            Pc wick = SoldHere();
+            wick.Guest.Buy(ItemKind.RestPotion, wick.Body);
+            Assert.AreEqual(1, wick.Guest.Counter.PotionsToday);
+            host.CloseShops(ResidentKind.Crumb, ShopClosed.ResidentHit);
+            harbour.Clock.Passes(1);
+            host.Tick(100 + later);
+            wick.Guest.OpenShop(ResidentKind.Crumb, wick.Body);
+            Assert.AreEqual((true, 0, rows), (wick.Guest.Counter.IsOpen, wick.Guest.Counter.PotionsToday, wick.Guest.Counter.Rows.Count));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void CrumbDecidesOnceEvenWhenTheShopClosesWhileTheReplyIsOnTheWay(bool hitFirst)
+        {
+            Pc reed = AtCrumb(Customer(0, new Stack(ItemKind.Button, 12)));
+            Assert.AreEqual(Refusal.None, Sells(reed, 10, 12));
+            SoldRow row = reed.Guest.Counter.Rows.Single();
+            byte[] request = Held(reed, reed.Guest.TakeBack(row, reed.Body));
+            reed.ToGuest.StandStillUntil(now + 1);
+            int before = reed.ToGuest.Sent.Count;
+            if (hitFirst)
+                host.Hurt(1, 5, HurtFrom.NoArmourHelps);
+            host.Hear(1, request);
+            if (!hitFirst)
+                host.Hurt(1, 5, HurtFrom.NoArmourHelps);
+            host.Hear(1, request);
+            Assert.AreEqual(36, reed.Character.Coins);
+            Play(1.5);
+            Assert.AreEqual(1, Told(reed, TellsAnswer, before));
+            Assert.AreEqual(hitFirst ? Refusal.ShopShut : Refusal.None,
+                (Refusal)reed.ToGuest.Sent.Last(bytes => bytes[0] == TellsAnswer)[5]);
+            Assert.AreEqual(ShopClosed.Hit, reed.Guest.Counter.Why);
+            Assert.AreEqual(hitFirst ? 1 : 0, reed.Guest.Counter.Rows.Count);
+            Assert.AreEqual(hitFirst ? (36, 0) : (0, 12), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Button)));
+            AssertAsTold(reed);
+        }
+
         // ---- Open and shut
 
         [Test]
