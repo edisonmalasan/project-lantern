@@ -21,9 +21,13 @@ namespace Lantern.Tests.Rules
 
         private Pc Chairs()
         {
-            Pc reed = Furnish(2, false);
+            OpenTheCrookedHouse(false);
+            host.Rolls = new Rolls(n => 0);
             Furniture(ItemKind.Chair, 10);
             Furniture(ItemKind.Chair, 13);
+            Pc reed = Comes(1, 10);
+            Comes(2, 14);
+            TheDimBegins();
             Fight(0.4);
             return reed;
         }
@@ -92,7 +96,7 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(late.Guest.CanSit(At(13, 0), 0, late.Body));
             Fight(1.4);
             Assert.IsTrue(late.Guest.CanSit(At(13, 0), 0, late.Body));
-            Pc back = Connect(1, house.Whole.X + 11, reed.Character);
+            Pc back = Connect(1, house.Whole.X + 11, new SavedCharacter(reed.Character.Id, "Reed", Bag.ToStartWith()));
             Stand(back, 11);
             back.Guest.Join();
             Fight(0.7);
