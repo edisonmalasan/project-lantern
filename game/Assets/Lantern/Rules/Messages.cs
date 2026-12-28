@@ -181,7 +181,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 53;
+        public const ushort Version = 56;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {

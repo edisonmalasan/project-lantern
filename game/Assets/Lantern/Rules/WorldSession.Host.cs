@@ -90,6 +90,7 @@ namespace Lantern.Rules
             StartsAt = start;
             Host.CameIn += Arrived;
             saver = new Saver(saves, Character, Saved);
+            Host.ResidentChanged += Ask;
             State = WorldSessionState.Playing;
             Ask();
         }
