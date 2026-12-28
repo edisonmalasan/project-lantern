@@ -96,25 +96,26 @@ const seal = p('M-11 11V-2Q0 -18 11 -2V11Z',ink)+dot(5,3,2.2,gold);
 const envelope = p('M-24 -16H24V16H-24Z',paper,ink,3)
   +line('M-23 -14L0 1L23 -14','#836e50',2)+group(0,2,seal);
 
-export function delivery(words) {
-  const title = group(960,50,
-    mirror(p('M-219 0L-306 -1L-230 -3Z',gild)+star(-225,-1,.7,gold))
+export function delivery(words,{type=1,refusal}={}) {
+  const title = group(960,50*type,
+    (type===1?mirror(p('M-219 0L-306 -1L-230 -3Z',gild)+star(-225,-1,.7,gold)):'')
     +label(0,9,words('night.lost_things'),428,36,paper,'middle')
     +group(-191,34,p('M-22 0Q-15 -17 0 -15Q14 -17 22 0Q14 -5 8 0Q0 -5 -8 0Q-14 -5 -22 0',gold)
       +line('M0 -19V10Q0 22 9 14',gold,3))
     +label(-151,44,words('night.pairs').replace('{number}',12).replace('{need}',30),193,27,paper)
-    +star(52,35,.65,gild)+label(79,44,words('night.tickets').replace('{number}',14),160,27,gold));
-  const direction=group(1805,666,
+    +star(52,35,.65,gild)+label(79,44,words('night.tickets').replace('{number}',14),160,27,gold),type);
+  const direction=group(1869-64*type,666,
     glow(-56,0,156,.95,'shade')+glow(-42,0,112,.96,'shade')
     +label(-49,10,'16 Blocks',157,29,paper,'end',true)
     +p('M-27 29V-8Q-24 -28 0 -35Q24 -28 27 -8V29Z',gold,ink,3)+group(0,1,seal,1.84)
-    +p('M39 -19L64 0L39 19L46 0Z',gold,ink,3));
-  const timer=group(1732,958,dot(0,0,41,ink,'#344c57',5)
+    +p('M39 -19L64 0L39 19L46 0Z',gold,ink,3),type);
+  const timer=group(1872-140*type,958,dot(0,0,41,ink,'#344c57',5)
     +line('M0 -41A41 41 0 1 1 -11 -39.5',gold,5)+group(0,0,envelope,.95)
-    +label(63,12,'43 s',108,34,gold,'start',true));
-  return scene(2,true)+glow(963,-45,548,.92,'shade')+glow(963,4,365,.8,'shade')+title
-    + postman()+figure(0,932,752,1,{pose:'run',glow:.45})
-    +group(932,594,arrow)+group(986,699,`<g transform="rotate(9)">${envelope}</g>`)
-    +direction+timer+group(960,1040,mirror(rule(221,0,115)+star(219,0,.6,gold))
+    +label(63,12,'43 s',108,34,gold,'start',true),type);
+  const help = refusal ?? group(960,1040,mirror(rule(221,0,115)+star(219,0,.6,gold))
       +label(0,11,words('help.letter_door'),422,31,paper,'middle',true));
+  return scene(2,true,{type})+glow(963,-45,548,.92,'shade')+glow(963,4,365,.8,'shade')+title
+    + postman()+figure(0,932,752,1,{pose:refusal?'idle':'run',glow:.45})
+    +group(932,refusal?581:594,arrow)+group(986,699,`<g transform="rotate(9)">${envelope}</g>`)
+    +direction+timer+help;
 }

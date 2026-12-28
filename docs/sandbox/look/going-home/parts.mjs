@@ -1,5 +1,5 @@
 // Returning to the last lamp. All dimensions here are on the 1920 x 1080 drawing.
-import { figure } from '../wire.mjs';
+import { figure, ghost } from '../wire.mjs';
 import { glow, repeat, star } from '../city.mjs';
 import { box, dot, flame, gold, group, ink, label, line, p, paper, thread } from '../step-3/screen.mjs';
 
@@ -42,13 +42,12 @@ const seal = {
   fight: line('M-15 15L12 -12M-15 3L-3 15M15 15L-12 -12M15 3L3 15',paper,4)
     +p('M-16 -16L-14 -5L-5 -14Z M16 -16L14 -5L5 -14Z',gold),
   hit: dot(0,0,16,'none',paper,3)+line('M0 -10V0L8 5',gold,4),
-  ghost: p('M-16 14Q-13 6 -14 -1C-16 -22 16 -22 14 -1Q13 6 16 14L7 10L0 16L-7 10Z',paper)
-    +line('M-5 -4L-4 2M5 -4L4 2',ink,4),
+  ghost: dot(0,0,20,paper)+ghost(2,0,36,.59),
   letter: box(-19,-13,38,26,paper,2)+line('M-19 -11L0 2L19 -11',ink,3)+dot(0,3,5,gold,ink,2),
   heal: p('M-5 -16H5V-5H16V5H5V16H-5V5H-16V-5H-5Z',paper),
   changed: p('M-20 -1L0 -17L20 -1H14V15H-14V-1Z',paper)
     +line('M4 -14L-4 0H4L-4 16',ink,4),
-  rest: bed, lamp, bed
+  mine: bed, lamp, bed
 };
 
 function clasp(key,type,icon) {
