@@ -103,6 +103,14 @@ namespace Lantern.Tests.Rules
             return pc;
         }
 
+        /// <summary>The character from its own file, as its PC opens it before the next visit.</summary>
+        private static SavedCharacter Opened(SavedCharacter character)
+        {
+            var disk = new PretendDisk();
+            new Saves(disk).Save(character, Evening);
+            return new Saves(disk).OpenCharacter(character.Id).It;
+        }
+
         private static Body BodyAt(float at) => new Body(Plot.X + at, Ground + 1.5f, 0.8f, 0.8f);
 
         private void Goes(Pc pc, float at)
@@ -281,7 +289,7 @@ namespace Lantern.Tests.Rules
             Pc other = Joined(2, With(10));
             Assert.IsFalse(other.Guest.IsSoldOut(Sold));
             Assert.AreEqual(Refusal.None, Buys(other));
-            Pc again = Joined(3, reed.Character);
+            Pc again = Joined(3, Opened(reed.Character));
             Assert.IsTrue(again.Guest.IsSoldOut(Sold), "it comes with the welcome");
             Assert.AreEqual(Refusal.SoldOut, again.Guest.BuyStall(Sold, again.Body));
             Assert.AreEqual(20, host.WhoIs(3).Bag.CountOf(ItemKind.ClaimTicket));
@@ -458,8 +466,8 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = AtTheStall(With(20));
             Assert.AreEqual(Refusal.None, Buys(reed));
-            SavedCharacter bought = reed.Character;
             host.Disconnect(2);
+            SavedCharacter bought = Opened(reed.Character);
             var disk = new PretendDisk();
             new Saves(disk).Save(saved, Evening);
             saved = new Saves(disk).OpenWorld(saved.Id).It;
