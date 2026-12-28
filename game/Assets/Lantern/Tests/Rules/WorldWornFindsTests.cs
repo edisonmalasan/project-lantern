@@ -74,7 +74,7 @@ namespace Lantern.Tests.Rules
                 ShoppingList.Of(shownFriend.Look(spot), friend.Character.Met));
 
             int mob = Mobs.Add(new MobState(MobKind.Trundler, 162, Ground + 0.5f, true));
-            host.MobBeaten(mob, new[] { 1 }, new Rolls(), _ => 0);
+            host.MobBeaten(mob, new[] { 1 }, new Rolls(_ => 0), _ => 0);
             Play(0.5);
 
             CollectionAssert.AreEqual(
@@ -87,7 +87,7 @@ namespace Lantern.Tests.Rules
             foreach (MobKind rest in new[] { MobKind.WickSnipper, MobKind.Downpipe, MobKind.MothLamp, MobKind.ButtonThief, MobKind.SiltDiver })
             {
                 int next = Mobs.Add(new MobState(rest, 162, Ground + 0.5f, true));
-                host.MobBeaten(next, new[] { 1 }, new Rolls(), _ => 0);
+                host.MobBeaten(next, new[] { 1 }, new Rolls(_ => 0), _ => 0);
             }
             Play(0.5);
 
@@ -150,16 +150,17 @@ namespace Lantern.Tests.Rules
                 truth[new Spot(x, Ground - 1)] = new Block(BlockKind.Silt);
                 truth[new Spot(x, Ground - 2)] = default(Block).Placed(BlockKind.MeadowSoil);
             }
-            SavedCharacter who = With(new Stack(ItemKind.FuriousPick, 1), new Stack(ItemKind.DirtyFingernails, 1));
+            SavedCharacter who = With(new Stack(ItemKind.BellPick, 1), new Stack(ItemKind.DirtyFingernails, 1));
             Pc reed = local ? JoinedHere(1, 165.5f, who) : Joined(1, 165.5f, who);
             var hand = new WorldHand(reed.Guest, reed.Character);
             var refused = new List<Refusal>();
             reed.Guest.HostRefused += refused.Add;
+            Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(10, reed.Body)));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.Wear(11, reed.Body)));
 
             for (int x = 163; x <= 167; x++)
             {
-                Use(hand, reed, Point(x + 0.5f, Ground - 1.5f, use: true), 0.3);
+                Use(hand, reed, Point(x + 0.5f, Ground - 0.5f, use: true), 0.44);
                 Use(hand, reed, new HandInput(), Tick);
             }
             Play(0.5);
@@ -255,7 +256,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Sand, 2) }, LooseAt(naturalSand));
             CollectionAssert.AreEqual(LooseAt(naturalSand),
                 friend.Guest.Loose.Values.Where(one => one.Spot == naturalSand).Select(one => one.Stack).ToList());
-            Assert.IsFalse(host.HasOwed(reed.Character.Id));
+            Assert.IsEmpty(host.WhoIs(reed.Player).Owed.Things);
 
             // Place sand back and dig it again -> only 1.
             Assert.AreEqual(Refusal.None, friend.Guest.Place(10, naturalSand, BlockShape.Full, friend.Body, Nobody));
@@ -338,7 +339,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(BlockKind.None, truth[new Spot(163, Ground + 2)].Kind);
             Assert.AreEqual(BlockKind.None, truth[new Spot(163, Ground)].Kind);
             reed.Guest.Dig(new Spot(163, Ground + 2), reed.Body);
-            truth[new Spot(168, Ground + 1)] = default(Block).Placed(BlockKind.Timber, wall: WallKind.Stone);
+            truth[new Spot(168, Ground + 1)] = new Block(BlockKind.None, wall: WallKind.Stone).Placed(BlockKind.Timber);
             host.Changed(new Spot(168, Ground + 1));
             Play(2.0);
             Assert.IsEmpty(LooseAt(new Spot(163, Ground + 2)));

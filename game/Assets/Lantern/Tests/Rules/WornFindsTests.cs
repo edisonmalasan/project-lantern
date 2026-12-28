@@ -20,7 +20,7 @@ namespace Lantern.Tests.Rules
             foreach (MobKind kind in kinds)
             {
                 int mob = host.MobsThere.Add(new MobState(kind, 21.5f, 10.5f, true));
-                host.MobBeaten(mob, new[] { 1 }, new Rolls(), _ => 0);
+                host.MobBeaten(mob, new[] { 1 }, new Rolls(_ => 0), _ => 0);
             }
             return who.Met;
         }
