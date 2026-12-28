@@ -12,7 +12,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Lead Programmer and Artist. That is six, the most at one time.
+Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Writer Designer and Artist. That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
@@ -22,8 +22,8 @@ Working now: Producer, Gameplay Programmer, Item Programmer, Level Designer, Lea
 | **Game Designer** | Free | Second look at The Boot's mend: four things still to mend | A third look, at those four |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | All seven mends PASS, merged | The lost things, once drawn |
-| **Writer Designer** | **Next free place** | `#96` slice 6 is written; the review found two things to mend ([brief](briefs.md)) | That mend |
-| **Lead Programmer** | Working | A second look at the joined weapons (`11d5bed5`) | The mends of the Lost Postman; `feat/unity-world` up to date after the merges |
+| **Writer Designer** | Working | Two mends and a missing test for the Lost Postman's Night (`feat/postman-night`, [brief](briefs.md)) | Lead Programmer |
+| **Lead Programmer** | Free | The joined weapons (`11d5bed5`) PASS | A second look at the Lost Postman's mends; `feat/unity-world` up to date after the merges |
 | **Item Programmer** | Working | `#74`: Ten Drops on a thread and its Big Spark, the Springy and Round heads (`feat/uncle-weapons-2`). Both mends on `merge/weapons` (`11d5bed5`) are done | Mends from the second look |
 | **Artist and Animator** | Working | The creatures of the Night of Lost Things (`art/lost-things`, #98) | The Lost Postman, then Peg, from [the same plan](../design-system/painted-step-2-npcs.md) |
 | **UI/UX Designer** | Free | The [going-home screens](../sandbox/screens-going-home.md) are done and merged | A free place |

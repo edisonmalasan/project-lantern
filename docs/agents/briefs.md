@@ -26,7 +26,7 @@ Every paused role is listed below with its exact branch, head commit, and unfini
 - **Branch & head:** `origin/feat/camel-spit` at `751ee148` (`#91` Camel Spit, `Messages 65`; `rules` `52240458417` red). *(Earlier branch `origin/feat/thigh-bone` `d2af2ea0` is already finished, Producer PASS, and queued in count `52244521437`.)*
 - **Left unfinished:** 4 code commits + 1 test commit (`a2aa6ba3`..`751ee148`) are pushed, but `rules` `52240458417` failed; fix the failure, merge `origin/next-playtest` (`9103a643`), finish remaining Camel Spit slices/planted mistakes per `ticket-land-weapons.md`, pass Linux & Windows `rules`, and hand off. See [Brief P1](#p1-next-free-programmer-finish-camel-spit-91-featcamel-spit). **Report to the Producer only.**
 
-### Next free place: Writer Designer, two mends of the Lost Postman's Night (#96, slice 6)
+### In work: Writer Designer, two mends of the Lost Postman's Night (#96, slice 6)
 
 Branch `feat/postman-night` from `ba651cbe`. The Lead Programmer's review, failing test first for each:
 
