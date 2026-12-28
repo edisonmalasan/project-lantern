@@ -363,6 +363,7 @@ namespace Lantern.Rules
             blocks.Forget(player);
             things.Forget(player);
             threadsOnBlocks.Forget(player);
+            ForgetFrost(player);
             Weapons.Forget(player);
             TakingPart.Forget(player);
             foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Player == player).ToList())

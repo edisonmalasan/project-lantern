@@ -37,6 +37,53 @@ namespace Lantern.Rules
             return best;
         }
 
+        private static (float X, float Y) Direction(Blow blow) =>
+            blow.DirX == 0 && blow.DirY == 0 ? (blow.FacesLeft ? -1f : 1f, 0f) : ShotPath.Way(blow.DirX, blow.DirY);
+
+        /// <summary>Use the centre, including on the edge. Cover is tested separately for each target.</summary>
+        public static bool InCone(World world, WorldObjects objects, Blow blow, Body body)
+        {
+            var aim = Direction(blow);
+            double dx = body.X - blow.X, dy = body.Y - blow.Y;
+            double distance = Math.Sqrt(dx * dx + dy * dy);
+            return distance <= Weapon.CamelSpit.Big.Power.Reach
+                && dx * aim.X + dy * aim.Y >= distance * Math.Cos(Math.PI / 6) - 1e-6
+                && CellCast.First(world, blow.X, blow.Y, body.X, body.Y, 0, false, objects: objects) == null;
+        }
+
+        /// <summary>Look down on the near side of cover and grow the ice only across unbroken support.</summary>
+        internal static IceStrip? Frost(World world, WorldObjects objects, Blow blow)
+        {
+            var aim = Direction(blow);
+            float reach = Weapon.CamelSpit.Big.Power.Reach;
+            float x = blow.X + aim.X * reach, y = blow.Y + aim.Y * reach;
+            if (CellCast.First(world, blow.X, blow.Y, x, y, 0, false, objects: objects) is CellHit hit)
+            {
+                x = hit.X - aim.X * CellCast.Hair;
+                y = hit.Y - aim.Y * CellCast.Hair;
+            }
+            int middle = (int)Math.Floor(x);
+            for (int row = (int)Math.Floor(y); row >= y - 3; row--)
+            {
+                bool Free(int col) => world[new Spot(col, row)].Kind == BlockKind.None
+                    && !objects.IsShutDoor(new Spot(col, row));
+                bool Fits(int col) => Free(col) && world[new Spot(col, row - 1)].CarriesFeet;
+                if (!Free(middle))
+                    break;
+                if (!Fits(middle))
+                    continue;
+                float left = x - 1.5f, right = x + 1.5f;
+                for (int col = middle - 1; col + 1 > left; col--)
+                    if (!Fits(col))
+                        left = col + 1;
+                for (int col = middle + 1; col < right; col++)
+                    if (!Fits(col))
+                        right = col;
+                return new IceStrip(row, left, right, blow.Time, maker: blow.Player, duration: 4);
+            }
+            return null;
+        }
+
         /// <summary>First swept contact up to network time now. A solid cell or shut door wins a tie.</summary>
         public static WeaponHit? First(World world, WorldObjects objects, Blow blow,
             IReadOnlyList<(HitTarget Target, Body Body)> targets, double now)

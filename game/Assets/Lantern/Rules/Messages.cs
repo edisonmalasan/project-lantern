@@ -492,6 +492,8 @@ namespace Lantern.Rules
             writer.Write(strip.Right);
             writer.Write(strip.At);
             writer.Write(strip.Lost);
+            writer.Write(strip.Maker);
+            writer.Write(strip.Duration);
         }
 
         public static IceStrip ReadIce(BinaryReader reader)
@@ -500,7 +502,7 @@ namespace Lantern.Rules
             float left = ReadNumber(reader), right = ReadNumber(reader);
             if (!(right > left && right - left <= Slide.Far + CellCast.Hair))
                 throw new InvalidDataException("No strip of ice is so long.");
-            return new IceStrip(row, left, right, ReadTime(reader), reader.ReadByte());
+            return new IceStrip(row, left, right, ReadTime(reader), reader.ReadByte(), reader.ReadInt32(), ReadTime(reader));
         }
 
         public static void Write(BinaryWriter writer, MobState mob)

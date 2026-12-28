@@ -325,5 +325,79 @@ namespace Lantern.Tests.Rules
                 }
             }
         }
+
+        private Blow CastSpit(Pc pc, bool big = true, Body? end = null, float up = 0)
+        {
+            var blow = new Blow(pc.Player, ++lastUse, ItemKind.CamelSpit, ItemKind.CamelSpit,
+                pc.Body.X, pc.Body.Y, 1, up, now, isBig: big);
+            if (end is Body there)
+            {
+                blow = pc.Guest.AlongThread(blow, there.X, there.Y);
+                Assert.IsTrue(ThreadSpark.Runs(blow));
+            }
+            pc.Guest.Use(blow, pc.Body);
+            return blow;
+        }
+
+        [Test]
+        public void CamelSpitBigChecksTimeCoverAndCentresOnceAndNeverSlows()
+        {
+            Pc reed = Spitter(9);
+            int near = Dummy(163), edge = Dummy(165, up: 1.2f), far = Dummy(165.01f, up: 1.2f);
+            int high = Dummy(164, up: 4), hidden = Dummy(164, up: 3.3f), late = Dummy(162);
+            Wall(162, Ground + 2, Ground + 2);
+            BigSpark spark = Weapon.CamelSpit.Big;
+            Assert.AreEqual((0.30, 0.10, 0.60), (spark.Start, spark.Hit, spark.Rest));
+            Blow cast = CastSpit(reed);
+            reed.Guest.Use(cast, reed.Body);
+            foreach (int id in new[] { near, near, edge, far, high, hidden })
+                Hit(reed, cast, HitTarget.Mob(id));
+            Fight(0.2);
+            Hit(reed, cast, HitTarget.Mob(late));
+            Assert.AreEqual(0, Life(9).Light);
+            foreach (int id in new[] { near, edge })
+            {
+                Assert.AreEqual(60000 - 55, Mobs[id].Health);
+                Assert.IsFalse(Mobs[id].Lasting.IsSlowed(now));
+                Assert.AreEqual(0, host.Weapons.Marks.CountOf(HitTarget.Mob(id), 9, ItemKind.CamelSpit));
+            }
+            foreach (int id in new[] { far, high, hidden, late })
+                Assert.AreEqual(60000, Mobs[id].Health);
+        }
+
+        [Test]
+        public void CamelSpitIceHasAMakerAndLastsFourSecondsOnEveryPc()
+        {
+            Pc reed = Spitter(9);
+            CastSpit(reed);
+            Pc late = JoinedHere(4, 163, With());
+            Fight(0.3);
+            IceStrip strip = late.Guest.Ice.Single();
+            Assert.AreEqual((163.5f, 166.5f, Ground, 9, 4d), (strip.Left, strip.Right, strip.Row, strip.Maker, strip.Duration));
+            Assert.AreEqual(host.Ice.Single(), strip);
+            host.Tick(now = 3.99);
+            Assert.IsTrue(host.Ice.Any());
+            host.Tick(now = 4);
+            Assert.IsEmpty(host.Ice);
+            Assert.IsEmpty(late.Guest.Ice);
+        }
+
+        [Test]
+        public void CamelSpitIceStopsAtTheWallAndTheFirstGapAndNeedsSupport()
+        {
+            Pc reed = Spitter(9);
+            Wall(164);
+            truth[new Spot(162, Ground - 1)] = default;
+            CastSpit(reed);
+            IceStrip strip = host.Ice.Single();
+            Assert.AreEqual(163, strip.Left, 0.001);
+            Assert.AreEqual(164, strip.Right, 0.001);
+            Fight(1);
+            host.GiveLight(9, 3);
+            CastSpit(reed, up: 2);
+            Assert.AreEqual(1, host.Ice.Count());
+            host.Disconnect(9);
+            Assert.IsEmpty(host.Ice);
+        }
     }
 }

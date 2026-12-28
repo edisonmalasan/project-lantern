@@ -124,6 +124,8 @@ namespace Lantern.Rules
             asked.Guest.PassesAt = null;
             asked.Guest.LastCast = blow.Use;
             TellLives();
+            if (blow.Weapon == ItemKind.CamelSpit && !ThreadSpark.Runs(blow))
+                FreezeSpit(blow);
             if (blow.Weapon == ItemKind.BellPull)
                 Weapons.Pulls(blow, world, objects, clock);
             if (blow.Weapon == ItemKind.PorchLight)
@@ -249,6 +251,9 @@ namespace Lantern.Rules
 
         private bool FirstInSpit(Blow blow, WeaponHit hit, Body room)
         {
+            if (blow.IsBig)
+                return hit.Time >= blow.Time && hit.Time < blow.Time + Weapon.CamelSpit.Big.Hit
+                    && hit.Time <= clock + WeaponHost.Ahead && CamelSpit.InCone(world, objects, blow, room);
             if (!(hit.Time >= blow.Time && hit.Time < blow.Time + CamelSpit.Life && hit.Time <= clock + 0.1))
                 return false;
             var targets = WhatHelpersSee(new Body(blow.X, blow.Y, 0, 0))
@@ -321,7 +326,7 @@ namespace Lantern.Rules
             if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
                 HoldFast(body);
-            if (damage > 0 && !newBody && target.On == HitOn.Mob && own?.Weapon == ItemKind.CamelSpit)
+            if (damage > 0 && !newBody && target.On == HitOn.Mob && own is { Weapon: ItemKind.CamelSpit, IsBig: false })
                 Slow(target.Number, CamelSpit.Slows);
             if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow glass && glass.Weapon == ItemKind.UnderGlass)
                 LandsJar(body, asked.Player);

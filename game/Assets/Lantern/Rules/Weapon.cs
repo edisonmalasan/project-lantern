@@ -298,7 +298,8 @@ namespace Lantern.Rules
             new Power(14, 16f, 8f, 2f, 0f, fastest: 30f));
 
         public static readonly Weapon CamelSpit = new Weapon(ItemKind.CamelSpit, HandStyle.Shoot, 0.04, 0, 0.36,
-            new Power(11, 9f, 15f, 0.6f, 10f, round: 0.2f));
+            new Power(11, 9f, 15f, 0.6f, 10f, round: 0.2f))
+            .With(new BigSpark(0.30, 0.10, 0.60, new Power(55, 5f)));
         public static readonly Weapon ThighBone = new Weapon(ItemKind.ThighBone, HandStyle.Throw, 0.1, 0, 0.56,
             new Power(23, 9f, 16f, 2f));
         public static readonly Weapon Conker = new Weapon(ItemKind.Conker, HandStyle.Orbit, 0.1, 0.1, 0.3,
