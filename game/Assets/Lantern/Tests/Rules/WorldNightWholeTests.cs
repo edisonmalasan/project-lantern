@@ -233,7 +233,7 @@ namespace Lantern.Tests.Rules
 
         private void Beats(Pc pc, int mob)
         {
-            if (now < pc.ActsAt || mob == 0)
+            if (now < pc.ActsAt || !host.MobsThere.Has(mob))
                 return;
             pc.ActsAt = now + 0.6;
             Goes(pc, host.MobsThere[mob].X - 1);
