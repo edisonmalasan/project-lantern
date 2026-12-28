@@ -227,6 +227,7 @@ namespace Lantern.Rules
         public WeaponHost(PlantedLamps lamps = null, GrumpyBoxes boxes = null, Func<ItemKind, Weapon> weapons = null)
         {
             find = weapons ?? Weapon.Find;
+            Stings.Aim += FollowLine;
             Lamps = lamps ?? new PlantedLamps();
             Boxes = boxes ?? new GrumpyBoxes();
         }

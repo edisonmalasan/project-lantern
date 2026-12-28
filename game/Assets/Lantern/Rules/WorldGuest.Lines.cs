@@ -10,8 +10,31 @@ namespace Lantern.Rules
         /// <summary>Live sweeps, with the aim the Host accepted. Draw with LongSting.EndOf.</summary>
         public IReadOnlyDictionary<(int Player, int Use), Blow> Lines => lines;
 
+        public IReadOnlyList<LineMark> LineMarks { get; private set; } = System.Array.Empty<LineMark>();
+
         private bool HearOfLines(MessageKind kind, BinaryReader reader)
         {
+            if (kind == MessageKind.LineMarks)
+            {
+                LineMarks = Messages.ReadAll(reader, r =>
+                {
+                    var marks = new LineMark[r.ReadByte()];
+                    for (int i = 0; i < marks.Length; i++)
+                    {
+                        int owner = r.ReadInt32();
+                        ItemKind lineKey = (ItemKind)r.ReadUInt16();
+                        HitTarget target = Messages.ReadTarget(r);
+                        int percent = r.ReadByte();
+                        double since = Messages.ReadTime(r);
+                        bool passed = PackedRecord.ReadYesOrNo(r);
+                        if (lineKey != ItemKind.LongSting || percent != 15 || target.On is HitOn.Snare or HitOn.Roller)
+                            throw new InvalidDataException("No such Line mark.");
+                        marks[i] = new LineMark(owner, lineKey, target, percent, since, passed);
+                    }
+                    return marks;
+                });
+                return true;
+            }
             if (kind != MessageKind.Line)
                 return false;
             var line = Messages.ReadAll(reader, r =>

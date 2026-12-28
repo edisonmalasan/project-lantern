@@ -165,7 +165,8 @@ namespace Lantern.Rules
         NightNotice = 152,
         Conker = 153,
         ThighBone = 154,
-        Line = 156
+        Line = 156,
+        LineMarks = 157
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>

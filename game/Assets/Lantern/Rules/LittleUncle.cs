@@ -81,6 +81,7 @@ namespace Lantern.Rules
         public bool Bridges(Spot spot) => Shape == LittleShape.Bridge && spot.Y == Hole.Mouth.Y
             && spot.X >= Hole.Mouth.X && spot.X < Hole.Mouth.X + Hole.MouthWide;
 
+        internal void Unmark() => marked = null;
         internal void Mark(int mob) => marked = mob;
 
         /// <summary>

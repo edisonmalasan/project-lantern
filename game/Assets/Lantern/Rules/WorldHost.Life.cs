@@ -123,6 +123,7 @@ namespace Lantern.Rules
             LetGoOfTakenBy(player);
             RemoveBonesOf(player);
             RemoveLinesOf(player);
+            Weapons.Stings.Forget(player);
             LeaveCamels(player);
             EndThreads(player);
             EndSnaresOn(player, SnareEnd.Over);

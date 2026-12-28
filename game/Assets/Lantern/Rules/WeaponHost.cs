@@ -262,6 +262,7 @@ namespace Lantern.Rules
             // The baton of any Flock weapon points all your Helpers at a Mob.
             if (weapon.Style == HandStyle.Baton)
             {
+                Stings.Order(player, now);
                 Helpers.Mark(player, enemy);
                 Uncles.Mark(player, enemy);
             }
@@ -316,6 +317,7 @@ namespace Lantern.Rules
             ForgetPorchLight(player);
             ForgetPulls(player);
             Marks.Forget(player);
+            Stings.Forget(player);
         }
 
         /// <summary>After a lost fight: what stands of this player's is back in their hands, and nothing of theirs sulks.</summary>

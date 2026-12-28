@@ -11,6 +11,7 @@ namespace Lantern.Rules
         {
             public LongSting Line;
             public bool Paid, Over;
+            public HitTarget? Marked;
             public readonly HashSet<int> Struck = new HashSet<int>();
         }
 
@@ -76,8 +77,29 @@ namespace Lantern.Rules
             return new HitAnswer(HitRefusal.None, Weapons.Doors.Raised(enemy, damage, clock));
         }
 
+        // A proposal can arrive after the visible sweep. Keep the original end time and the ray order.
+        private void MarkTip(Sweep sweep)
+        {
+            if (!sweep.Over)
+                return;
+            Blow blow = sweep.Line.Blow;
+            foreach (HitTarget target in sweep.Line.Tips)
+            {
+                if (target.On == HitOn.Snare || !sweep.Struck.Contains(EnemyOf(target)))
+                    continue;
+                if (sweep.Marked is HitTarget previous && previous.Equals(target))
+                    return;
+                if (!BodyOf(target, blow.Player).HasValue)
+                    continue;
+                sweep.Marked = target;
+                Weapons.Stings.Put(blow.Player, blow.Weapon, BodyWith(target), 15, sweep.Line.Until);
+                return;
+            }
+        }
+
         private void StepLines()
         {
+            Weapons.Stings.Expire(clock);
             if (lines.Count == 0)
                 return;
             foreach (var pair in lines.ToArray())
@@ -89,6 +111,7 @@ namespace Lantern.Rules
                     if (clock >= sweep.Line.Until)
                     {
                         sweep.Over = true;
+                        MarkTip(sweep);
                         TellEverybody(AboutLine(sweep.Line.Blow, false));
                     }
                 }
@@ -108,6 +131,49 @@ namespace Lantern.Rules
             foreach (var key in lines.Keys.Where(key => key.Player == player).ToArray())
                 RemoveLine(key);
         }
+
+        // Only defeat passes a sting. A departing, hidden or replaced body merely loses it.
+        private void EndLineMarks(HitTarget old, Body? defeated)
+        {
+            int enemy = EnemyOf(old);
+            if (!Weapons.Stings.All.Any(mark => mark.Target.Enemy == enemy))
+                return;
+            HitTarget? next = null;
+            if (defeated is Body from)
+            {
+                float best = 4 * 4;
+                foreach (int id in MobsThere.Ids)
+                {
+                    MobState mob = MobsThere[id];
+                    if (id == enemy || mob.Health <= 0 || mob.Line.IsLeftAlone || !(BodyOf(mob) is Body body))
+                        continue;
+                    float dx = body.X - from.X, dy = body.Y - from.Y;
+                    float square = dx * dx + dy * dy;
+                    if (square > best || square == best && next.HasValue && id > next.Value.Number
+                        || CellCast.First(world, from.X, from.Y, body.X, body.Y, 0, false, objects: objects) != null)
+                        continue;
+                    best = square;
+                    next = HitTarget.Mob(id);
+                }
+            }
+            Weapons.Stings.Gone(enemy, next, clock);
+        }
+
+        private void TellLineMarks() => TellEverybody(AboutLineMarks());
+
+        private byte[] AboutLineMarks() => Messages.Write(MessageKind.LineMarks, writer =>
+        {
+            writer.Write((byte)Weapons.Stings.All.Count);
+            foreach (LineMark mark in Weapons.Stings.All)
+            {
+                writer.Write(mark.Owner);
+                writer.Write((ushort)mark.Line);
+                Messages.Write(writer, mark.Target);
+                writer.Write((byte)mark.Percent);
+                writer.Write(mark.Since);
+                writer.Write(mark.Passed);
+            }
+        });
 
         private void TellAllLines(Guest guest)
         {

@@ -323,10 +323,15 @@ namespace Lantern.Rules
                 nut.Paid = true;
                 answer = new HitAnswer(HitRefusal.None, damage, 1);
             }
-            if (damage > 0 && lines.TryGetValue((asked.Player, hit.Use), out Sweep line) && !line.Paid)
+            if (lines.TryGetValue((asked.Player, hit.Use), out Sweep line))
             {
-                line.Paid = true;
-                answer = new HitAnswer(HitRefusal.None, damage, 1);
+                if (damage > 0 && !line.Paid)
+                {
+                    line.Paid = true;
+                    answer = new HitAnswer(HitRefusal.None, damage, 1);
+                }
+                if (!newBody)
+                    MarkTip(line);
             }
             if (answer.Light > 0)
             {
@@ -561,6 +566,8 @@ namespace Lantern.Rules
             guest.Send(AboutJars());
             TellAllBones(guest);
             TellAllLines(guest);
+            if (Weapons.Stings.All.Count > 0)
+                guest.Send(AboutLineMarks());
             TellAllMarks(guest);
             foreach (GrumpyBox box in Weapons.Boxes.All)
                 if (box.TuneFrom != null)
@@ -598,7 +605,7 @@ namespace Lantern.Rules
                 if (!box.FiresBy(clock))
                     continue;
                 Punch punch = box.Strikes(world, Everybody().Where(guest => guest.Stands && guest.Seen.HasValue).Select(guest => guest.Seen.Value),
-                    near.Select(one => (one.Enemy, one.Body)).ToList());
+                    near.Select(one => (one.Enemy, one.Body)).ToList(), Weapons.Stings.Enemy(box.Owner));
                 TellEverybody(Messages.Write(MessageKind.Punch, writer =>
                 {
                     writer.Write(box.Owner);
@@ -611,7 +618,7 @@ namespace Lantern.Rules
                     HitTarget target = near.Find(one => one.Enemy == enemy).Target;
                     // An earlier fist may have beaten it.
                     if (BodyOf(target, box.Owner) != null && !Stopped(target, from))
-                        Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage, from.X, byHelper: true, origin: from);
+                        Hurt(target, box.Owner, Weapons.BoxHit(box.Owner, enemy, clock).Damage, from.X, byHelper: true, origin: from);
                 }
             }
         }

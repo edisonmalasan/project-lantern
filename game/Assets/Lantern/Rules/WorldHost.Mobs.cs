@@ -174,6 +174,7 @@ namespace Lantern.Rules
 
         private void Remove(int mob, MobEnd how)
         {
+            EndLineMarks(HitTarget.Mob(mob), how == MobEnd.Beaten ? MobsThere[mob].Room : (Body?)null);
             caravans.Remove(mob);
             ReleaseCamel(mob);
             camels.Remove(mob);

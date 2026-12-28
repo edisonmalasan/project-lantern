@@ -351,6 +351,8 @@ namespace Lantern.Rules
         public bool HasJustWhistled(double now) => now - whistleEnded <= NewsTakes;
 
         /// <summary>Its player hit this Mob with the baton: that is what it goes for now.</summary>
+        internal void Unmark() => marked = null;
+
         internal void Mark(int mob)
         {
             Nose?.Reset();

@@ -10,6 +10,28 @@ namespace Lantern.Rules
         /// hit of its does.
         /// </summary>
         public Helpers Helpers { get; } = new Helpers();
+        public LineMarks Stings { get; } = new LineMarks();
+
+        private void FollowLine(int player, int? enemy)
+        {
+            if (enemy is int mob)
+            {
+                Helpers.Mark(player, mob);
+                Uncles.Mark(player, mob);
+            }
+            else
+            {
+                foreach (Helper helper in Helpers.AllOf(player))
+                    helper.Unmark();
+                Helpers.Bells.Of(player)?.Unmark();
+                Uncles.Of(player)?.Unmark();
+            }
+        }
+
+        public HitAnswer HelperHit(int owner, int enemy, int damage, double now) =>
+            HelperHit(enemy, Stings.Raised(owner, enemy, damage, now), now);
+
+        public HitAnswer BoxHit(int owner, int enemy, double now) => HelperHit(owner, enemy, GrumpyBox.Damage, now);
 
         // A player has one helper key: the Kettle brings the box back, the box the Kettle, and the bells either.
         private void CallHelper(Blow blow)
@@ -23,6 +45,8 @@ namespace Lantern.Rules
                 Helpers.CallBells(blow.Player);
             else
                 Helpers.Call(blow.Player, walks);
+            if (Stings.Enemy(blow.Player) is int enemy)
+                FollowLine(blow.Player, enemy);
         }
 
         /// <summary>A player's PC says that the baton of this use was held: their Helper is sent to this Spot.</summary>
@@ -43,6 +67,7 @@ namespace Lantern.Rules
                 return HitRefusal.TooFar;
             if (!world.Contains(spot) || CellCast.First(world, seen.X, seen.Y, x, y, 0f, false, objects: objects) != null)
                 return HitRefusal.NothingThere;
+            Stings.Order(player, now);
             foreach (Helper one in Helpers.AllOf(player))
                 one.Order(spot, now);
             made.Planted = true;

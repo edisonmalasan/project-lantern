@@ -15,6 +15,13 @@ namespace Lantern.Rules
         private int next;
         private readonly Dictionary<int, (WeaponHit Hit, int Rank)> first = new Dictionary<int, (WeaponHit, int)>();
 
+        private readonly Dictionary<int, (int Ray, float Distance, HitTarget Target)> tips =
+            new Dictionary<int, (int, float, HitTarget)>();
+
+        /// <summary>Last tip contact first. A hit with the haft can still reach the tip on a later ray.</summary>
+        public IEnumerable<HitTarget> Tips => tips.Values.OrderByDescending(t => t.Ray).ThenByDescending(t => t.Distance)
+            .ThenBy(t => t.Target.Number).Select(t => t.Target);
+
         public LongSting(Blow blow) => Blow = blow;
 
         private (float X, float Y) Ray(int ray)
@@ -53,7 +60,15 @@ namespace Lantern.Rules
                 {
                     float entry = Camel.First(target.Body, (Blow.X, Blow.Y), end, 0);
                     if (entry < stop)
+                    {
                         along.Add((entry, target.Enemy, target.Target));
+                        const float tip = 5f;
+                        var five = (Blow.X + (end.X - Blow.X) * tip / Reach, Blow.Y + (end.Y - Blow.Y) * tip / Reach);
+                        float distance = tip + Camel.First(target.Body, five, end, 0) * (Reach - tip);
+                        if (distance < stop * Reach && (!tips.TryGetValue(target.Enemy, out var before)
+                            || next > before.Ray || distance > before.Distance))
+                            tips[target.Enemy] = (next, distance, target.Target);
+                    }
                 }
                 foreach (var one in along.OrderBy(t => t.Entry).ThenBy(t => t.Enemy).ThenBy(t => t.Target.Part))
                 {

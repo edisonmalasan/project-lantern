@@ -545,10 +545,12 @@ file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = '''
 if (weapon.Style == HandStyle.Baton)
             {
+                Stings.Order(player, now);
                 Helpers.Mark'''
 new = '''
 if (made.Blow.Weapon == ItemKind.WalkingKettle)
             {
+                Stings.Order(player, now);
                 Helpers.Mark'''
 
 [[break]]

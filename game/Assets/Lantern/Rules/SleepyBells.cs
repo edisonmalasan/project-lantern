@@ -119,6 +119,7 @@ namespace Lantern.Rules
 
         /// <summary>Its player hit this enemy with a baton: whichever bell sees it takes it first.</summary>
         public void Mark(int enemy) => marked = enemy;
+        internal void Unmark() => marked = null;
 
         /// <summary>
         /// Somebody who swings on a thread touched one: all that hang drop at once. False if none that hangs is so near, or
