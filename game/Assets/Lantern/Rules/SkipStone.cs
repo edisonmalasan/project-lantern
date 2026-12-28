@@ -191,7 +191,7 @@ namespace Lantern.Rules
         /// <summary>Replace the predicted hold and flight once, including any skips since. Ignore stale answers.</summary>
         public bool CorrectBat(int flight, StoneBat bat)
         {
-            if (predictedHold == 0 || flight != Flight || bat.Player != Owner)
+            if (predictedHold == 0 || flight != Flight || bat.Player != Owner || !double.IsPositiveInfinity(ends))
                 return false;
             arcs.RemoveRange(predictedHold, arcs.Count - predictedHold);
             predictedHold = 0;

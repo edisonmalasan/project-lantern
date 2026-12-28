@@ -153,3 +153,9 @@ name = "the batter hears a second message even in the clear"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = "if (said.X != accepted.X || said.Y != accepted.Y)"
 new = "if (true)"
+
+[[break]]
+name = "a late correction brings back a finished stone"
+file = "game/Assets/Lantern/Rules/SkipStone.cs"
+old = "bat.Player != Owner || !double.IsPositiveInfinity(ends)"
+new = "bat.Player != Owner"
