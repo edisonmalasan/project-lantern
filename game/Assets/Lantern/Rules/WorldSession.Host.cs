@@ -113,7 +113,7 @@ namespace Lantern.Rules
             Saved.Clock.Passes(passed);
             Host.Tick(now);
             CountPlay(passed);
-            if ((now >= nextSave || residentSaveDue && !IsSaving) && !Host.IsAnyFight)
+            if ((now >= nextSave || residentSaveDue) && !IsSaving && !Host.IsAnyFight)
             {
                 residentSaveDue = false;
                 Ask();

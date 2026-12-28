@@ -241,7 +241,7 @@ new = ""
 [[break]]
 name = "a Resident can start a save in the middle of a fight"
 file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
-old = "(now >= nextSave || residentSaveDue && !IsSaving) && !Host.IsAnyFight"
+old = "(now >= nextSave || residentSaveDue) && !IsSaving && !Host.IsAnyFight"
 new = "now >= nextSave && !Host.IsAnyFight || residentSaveDue && !IsSaving"
 
 [[break]]
@@ -253,8 +253,14 @@ new = "private void ResidentChanged() { if (Host.IsAnyFight) residentSaveDue = t
 [[break]]
 name = "a Resident save waits in the Saver where a fight cannot stop it"
 file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
-old = "residentSaveDue && !IsSaving"
-new = "residentSaveDue"
+old = "residentSaveDue) && !IsSaving"
+new = "residentSaveDue)"
+
+[[break]]
+name = "the timer queues a deferred Resident save behind a running one"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = "(now >= nextSave || residentSaveDue) && !IsSaving"
+new = "(now >= nextSave || residentSaveDue && !IsSaving)"
 
 [[break]]
 name = "the Resident save is repeated on every safe step"

@@ -287,7 +287,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void CrumbReturnDoesNotQueueBehindASaveThatEndsDuringAFight()
+        public void CrumbReturnDoesNotQueueBehindASaveThatEndsDuringAFight([Values] bool timerAlsoDue)
         {
             OpensWithCrumb();
             host.Session.Save();
@@ -295,7 +295,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(host.Session.IsSaving);
             WorldHost here = host.Session.Host;
             Assert.IsTrue(here.ResidentFalls(ResidentKind.Crumb));
-            PlayATick();
+            PlayATick(timerAlsoDue ? WorldSession.SavesEvery : Tick);
             BossState fight = WakesBesideCrumb();
             here.SetBoss(fight);
             PlayUntil(() => !host.Session.IsSaving, 5, "the earlier snapshot finishes");
