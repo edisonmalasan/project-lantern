@@ -155,7 +155,9 @@ namespace Lantern.Rules
         Forge3 = 147,
         ColdIronBar = 148,
         Chestnut = 149,
-        Conker = 150
+        Conker = 150,
+        // 151 and 152 are given out as well.
+        ClaimTicket = 153
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -334,7 +336,10 @@ namespace Lantern.Rules
             new Item(ItemKind.Forge3, "Forge 3", ItemGroup.Block, 3, Some, placesObject: true),
             new Item(ItemKind.ColdIronBar, "Cold iron", ItemGroup.Material, 3, Many),
             new Item(ItemKind.Chestnut, "Chestnut", ItemGroup.Material, 1, Many),
-            new Item(ItemKind.Conker, "Conker", ItemGroup.Weapon, 2, Some)
+            new Item(ItemKind.Conker, "Conker", ItemGroup.Weapon, 2, Some),
+            // Not here yet: 151 and 152.
+            null, null,
+            new Item(ItemKind.ClaimTicket, "Claim ticket", ItemGroup.Material, 3, Many)
         };
 
         public readonly ItemKind Kind;

@@ -48,10 +48,12 @@ As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the ru
 
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` | Merged since: the ask card, Peg's bun to carry, "What now?" and its places, the conversation with Crumb (`#100` is all in), the Night's schedule and twins (`#98` `2R-1`, `2R-2`), four painted step-3 traps | **67**, World **17**, `Save 19` | `rules` `52288549818` for the conversation; then for the Night | The merges below |
+| `next-playtest` | Merged since: the ask card, Peg's bun to carry, "What now?" and its places, the conversation with Crumb (`#100` is closed), the Night's schedule and twins (`#98` `2R-1`, `2R-2`), four painted step-3 traps | **67**, World **17**, `Save 19` | `rules` `52289837344` running for the Night | The merges below |
 | `feat/peg-bun-quest` (`9fb988d9`) | `#99` slice 4, second half, by the Level Designer: asking Crumb, the 300 seconds, handing over, the reward | — | Green (`52280939661`), Producer PASS | Its count (26 mistakes, `52288423325` running) |
 | `feat/night-pairs` (`78e243d9`) → `feat/night-cross` (`040f4bb8`) → `feat/night-stall` (`d09c5c24`) → `feat/night-whole` (`c7a4fc4c`) | `#98` `2R-3` pairs and tickets, `2R-4` cross twins, `2R-5` the ticket shop, `2R-6` the whole Night together | **61**, `Save 19` | All green; `2R-1`, `2R-3`, `2R-4`, `2R-5` and `2R-6` PASS; `2R-2` PASS, with a test by the Producer that the Writer Designer read | Counts; merges after Peg and `feat/ask-met` |
 | `feat/nobody-house-won` (`a4c304b5`) → `feat/nobody-gifts` (`81b3bbe1`) | `#93` `2L-7` the won house; `2L-8` the gifts, by the Lead Programmer. They land together | —, then **66** or later | Both green (`52276195692`, `52280335804`), Producer PASS | Their counts (39 and 34 mistakes) |
+| `feat/cold-nose` (`1ba2b2bc`) | `#91` Cold Nose, first slice, by the Item Programmer | next number | Green (`52288429659`), Producer PASS | Its count (30 mistakes) |
+| `feat/boot-shadow` | `2S-1` and `2S-2`, The Other Boot, by the Writer Designer | next number | In work | Rules, review, count |
 | `feat/camel-spit` (`e2356d0d`) | `#91` Camel Spit, by the Item Programmer | **66** or later | Green (`52278352150`), Producer PASS | Its count (47 mistakes) |
 | `feat/accessory-places` (`18fa1801`) | `3H.1` the Accessory places, by the Gameplay Programmer | next number, `Save 20` | Green (`52282383473`), Producer PASS | Its count (51 mistakes) |
 | `feat/peg-door` | `#99` slice 5, the door in Peg's room, by the Level Designer | — | In work | Rules, review, count |
@@ -62,17 +64,17 @@ As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the ru
 
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
-- **Working now (6 of 6):** Producer; Lead Programmer (brings `feat/unity-world` up to date); Item Programmer (`#91` Cold Nose, first slice); Level Designer (`#99` slice 5); Game Director (reads the going-home ticket); Artist and Animator (Wick's tones, then the House furniture and its icons).
-- **Waiting for a free place:** Gameplay Programmer, Writer Designer, Game Designer, Art Director, UI/UX Designer.
+- **Working now (6 of 6):** Producer; Lead Programmer (brings `feat/unity-world` up to date); Writer Designer (`2S` The Other Boot); Level Designer (`#99` slice 5); Game Director (reads the going-home ticket); Artist and Animator (Wick's tones, then the House furniture and its icons).
+- **Waiting for a free place:** Item Programmer, Gameplay Programmer, Game Designer, Art Director, UI/UX Designer.
 - **Paused until 2026-12-31, 19:00:** Assistant Producer.
-- **Paused:** QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
+- **Paused:** Lead Programmer, Artist, Game Director, QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
 ## 5. What only the user can do
 
 1. **Give Unity a place to run:** either the Windows memory test ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)) + 24 hours crash-free (say before starting so all work is pushed), or Unity's free cloud (`cloud.unity.com` Build Automation — free plan is on, create project *"Project Lantern"*; stop if asked for a card).
    **The thirteenth blue screen** came on 2026-12-26 at about 12:22 (code 0x0A, like the twelfth), with no Unity and no tests running. Nothing was lost. There is still no memory test.
 2. **Listen to the sounds:** answer the 5 short questions at the top of [docs/sounds/README.md](sounds/README.md) (files 1–7 merged; none in `Resources/Audio` yet).
-3. **Paused roles:** QA Tester and Marketing ([roster.md](agents/roster.md)).
+3. **Paused roles:** Lead Programmer, Artist, Game Director, QA Tester and Marketing ([roster.md](agents/roster.md)).
 4. **Approve deleting ~310 old branches:** merged and finished `count/*`/`check/*` branches on GitHub await your yes; nothing is deleted before then.
 5. **Story answers before step 5:** which boss changes the World (*Long Patience* in `design.md` vs recommended *Long Herd* in newer sheets), and great wave only far out at the Shores ([story-lands.md](sandbox/story-lands.md)).
 

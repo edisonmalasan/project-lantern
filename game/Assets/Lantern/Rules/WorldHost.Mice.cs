@@ -43,7 +43,10 @@ namespace Lantern.Rules
 
         private void LayDown(Helper mouse, Spot spot, int? player)
         {
+            bool wasBun = Item.IsBun(mouse.Carries);
             loose.PutDown(loads[mouse].Id, spot, player);
+            if (wasBun && player.HasValue)
+                SetBunCarrier(null);
             loads.Remove(mouse);
             mouse.Carries = ItemKind.None;
         }
@@ -137,16 +140,21 @@ namespace Lantern.Rules
             loads.Add(mouse, new Load { Id = id, To = to });
             mouse.Carries = loose[id].Kind;
             fetches.Remove(mouse);
+            if (Item.IsBun(mouse.Carries))
+                SetBunCarrier(mouse.Owner);
         }
 
         private void Brings(Helper mouse, Guest owner, Load load)
         {
+            bool wasBun = Item.IsBun(mouse.Carries);
             Guest whom = load.To is int to ? guests[to] : owner;
             loose.Bring(load.Id, whom.Who.Bag);
             if (loose[load.Id].IsNothing)
             {
                 loads.Remove(mouse);
                 mouse.Carries = ItemKind.None;
+                if (wasBun)
+                    SetBunCarrier(load.To ?? mouse.Owner);
             }
             // A friend's bag is full: back with it. Their own is full too: it lies at their feet.
             else if (load.To != null)

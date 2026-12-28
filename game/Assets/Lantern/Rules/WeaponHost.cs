@@ -185,7 +185,7 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.AlreadyHit);
             HitAnswer answer = style == HandStyle.Once && (hit.Piece == 0 || made.Blow.IsBig)
                 ? HitNote(player, hit.Use, enemy, target, hit.Target.IsBoss, world, now, hit.Piece)
-                : Hit(player, hit.Use, enemy, target, now, hit.Target.IsBoss, hit.Piece, hit.Target.On != HitOn.Snare);
+                : Hit(player, hit.Use, enemy, target, now, hit.Target.IsBoss, hit.Piece, hit.Target.On != HitOn.Snare && hit.Target.On != HitOn.LostThing);
             if (style == HandStyle.Scatter && answer.Refusal == HitRefusal.None)
                 made.Landed[allowance] = landed + 1;
             return answer;
@@ -257,7 +257,7 @@ namespace Lantern.Rules
             if (made.Blow.Weapon == ItemKind.StreetLamp && made.Blow.Strength >= 2 && !TakeUp(made))
                 return new HitAnswer(HitRefusal.NothingThere);
 
-            int light = made.Struck.Count == 0 && !big ? 1 : 0;
+            int light = NoEnemyIn(made.Struck) && !big ? 1 : 0;
             made.Struck.Add((piece, enemy));
             // The baton of any Flock weapon points all your Helpers at a Mob.
             if (weapon.Style == HandStyle.Baton)
@@ -271,6 +271,9 @@ namespace Lantern.Rules
             bool opens = hasDoor && made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
             return new HitAnswer(HitRefusal.None, damage, light, opens);
         }
+
+        // The first enemy that a use hits gives its Light. A lost thing that it shoved before is none.
+        private static bool NoEnemyIn(HashSet<(int Piece, int Enemy)> struck) => struck.All(one => HitTarget.IsNoEnemy(one.Enemy));
 
         /// <summary>What hits have left for later ones: counts, splinters and what grows back. Call Gone when a body is.</summary>
         public HitMarks Marks { get; } = new HitMarks();

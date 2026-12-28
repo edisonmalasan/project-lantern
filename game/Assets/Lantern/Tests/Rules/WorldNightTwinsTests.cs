@@ -528,7 +528,8 @@ namespace Lantern.Tests.Rules
 
         /// <summary>A whole NightState as it comes over the line: so many twins, all like this one, and so many slowed.</summary>
         private byte[] State(int twins, int slowed = 0, int id = 1, int pair = 1, byte kind = (byte)LostThingKind.Boot,
-            byte stitch = 0, float x = 110, float y = 191, double crossAt = 7, NightPhase phase = NightPhase.Open)
+            byte stitch = 0, float x = 110, float y = 191, double crossAt = 7, NightPhase phase = NightPhase.Open,
+            int pairs = 0, bool isHeld = false, double waits = 0, bool crossSeen = false, byte mood = 0, int mob = 0, double calmed = 0)
         {
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes);
@@ -537,6 +538,8 @@ namespace Lantern.Tests.Rules
             foreach (int side in new[] { plot.X, plot.Y, plot.Width, plot.Height })
                 writer.Write(side);
             writer.Write((ushort)(phase == NightPhase.Open ? 20 : 0));
+            writer.Write((ushort)pairs);
+            writer.Write(crossSeen);
             writer.Write((byte)twins);
             for (int n = 0; n < twins; n++)
             {
@@ -548,6 +551,13 @@ namespace Lantern.Tests.Rules
                 writer.Write(y);
                 writer.Write(true);
                 writer.Write(crossAt);
+                writer.Write(isHeld);
+                if (isHeld)
+                    writer.Write(0);
+                writer.Write(waits);
+                writer.Write(mood);
+                writer.Write(mob);
+                writer.Write(calmed);
             }
             writer.Write((byte)slowed);
             for (int n = 0; n < slowed; n++)
@@ -562,7 +572,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(2, plot.X + 15f);
 
             // The most there can be is heard. So what is refused below is refused for the one thing that is wrong in it.
-            reed.Guest.Hear(State(10, slowed: 4, stitch: 4));
+            reed.Guest.Hear(State(10, slowed: 4, stitch: 4, pairs: 20, isHeld: true));
             NightState before = reed.Guest.Night;
             Assert.AreEqual((10, 4, 4), (before.Twins.Count, before.SlowedPlayers.Count, (int)before.Twins[9].Stitch));
 
@@ -581,6 +591,20 @@ namespace Lantern.Tests.Rules
                 ("a Glove that turns cross", State(1, kind: (byte)LostThingKind.Glove)),
                 ("twins at the warning", State(1, phase: NightPhase.Warning)),
                 ("slowed at the warning", State(0, slowed: 1, phase: NightPhase.Warning)),
+                ("pairs at the warning", State(0, pairs: 1, phase: NightPhase.Warning)),
+                ("waits before the World", State(1, waits: -1)),
+                ("held and waits", State(1, isHeld: true, waits: 7)),
+                ("cross at the warning", State(0, phase: NightPhase.Warning, crossSeen: true)),
+                ("cross and nobody saw it", State(1, crossAt: 0, mood: 2, mob: 3)),
+                ("a cross Glove", State(1, kind: (byte)LostThingKind.Glove, crossAt: 0, crossSeen: true, mood: 2, mob: 3)),
+                ("cross and turns cross", State(1, crossSeen: true, mood: 2, mob: 3)),
+                ("cross and held", State(1, crossAt: 0, isHeld: true, crossSeen: true, mood: 2, mob: 3)),
+                ("cross and waits", State(1, crossAt: 0, waits: 7, crossSeen: true, mood: 2, mob: 3)),
+                ("cross and no Mob", State(1, crossAt: 0, crossSeen: true, mood: 2)),
+                ("a Mob and calm", State(1, crossSeen: true, mob: 3)),
+                ("cross and at rest", State(1, crossAt: 0, crossSeen: true, mood: 2, mob: 3, calmed: 7)),
+                ("a rest before the World", State(1, crossAt: 0, crossSeen: true, mood: 1, calmed: -1)),
+                ("no such mood", State(1, crossAt: 0, crossSeen: true, mood: 3)),
                 ("one byte too many", State(1).Append((byte)0).ToArray()),
                 ("one byte too few", State(1).SkipLast(1).ToArray())
             };

@@ -74,12 +74,13 @@ namespace Lantern.Rules
         }
 
         // What can be hurt itself: there the flame needs no leap.
-        internal static bool IsOnABody(ThreadEnd end) => end.To == ThreadTo.Mob || end.To == ThreadTo.BossPart;
+        internal static bool IsOnABody(ThreadEnd end) => end.To == ThreadTo.Mob || end.To == ThreadTo.BossPart || end.To == ThreadTo.LostThing;
 
         internal static bool IsHook(ThreadEnd end) => end.To == ThreadTo.Block || end.To == ThreadTo.Object || end.To == ThreadTo.Lamp;
 
         internal static bool IsTiedTo(ThreadEnd end, HitTarget target) =>
             end.To == ThreadTo.Mob ? target.On == HitOn.Mob && target.Number == end.Id
+            : end.To == ThreadTo.LostThing ? target.On == HitOn.LostThing && target.Number == end.Id
             : end.To == ThreadTo.BossPart && target.On == HitOn.BossPart && target.Number == end.Id && target.Part == end.Part;
     }
 }

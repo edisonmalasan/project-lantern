@@ -793,8 +793,8 @@ namespace Lantern.Tests.Rules
             var sixHits = (byte[])told.Clone();
             sixHits[12] = 6;
             reed.Guest.Hear(sixHits);
-            // Nobody and these two have no part, the byte after the number of a Mob. All else is as it should be.
-            foreach (HitOn none in new[] { (HitOn)0, HitOn.Snare, HitOn.Roller })
+            // Nobody and these three have no part, the byte after the number of a Mob. All else is as it should be.
+            foreach (HitOn none in new[] { (HitOn)0, HitOn.Snare, HitOn.Roller, HitOn.LostThing })
             {
                 byte[] wrong = told.Take(7).Concat(told.Skip(8)).ToArray();
                 wrong[2] = (byte)none;

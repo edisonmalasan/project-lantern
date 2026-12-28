@@ -151,7 +151,7 @@ namespace Lantern.Rules
             if (!(nearest <= TargetRadius + Beyond))
                 return new HitAnswer(HitRefusal.TooFar);
 
-            int light = one.Struck[flight].Count == 0 ? 1 : 0;
+            int light = one.Struck[flight].All(HitTarget.IsNoEnemy) ? 1 : 0;
             one.Struck[flight].Add(enemy);
             int damage = SkipStone.Damage(Math.Min(stone.At(world, passed).Skips, stone.At(world, time).Skips));
             return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, damage, now), light);
@@ -181,7 +181,7 @@ namespace Lantern.Rules
             if (!(FromLine(ways[way], line, target) <= Beyond))
                 return new HitAnswer(HitRefusal.TooFar);
 
-            int light = made.Struck.Count == 0 && !made.Blow.IsBig ? 1 : 0;
+            int light = NoEnemyIn(made.Struck) && !made.Blow.IsBig ? 1 : 0;
             made.Struck.Add((0, enemy));
             return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, line.DamageOn(world, target, boss), now), light);
         }

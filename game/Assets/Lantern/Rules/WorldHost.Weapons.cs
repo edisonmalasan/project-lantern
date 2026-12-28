@@ -259,6 +259,8 @@ namespace Lantern.Rules
                 return CutNoose(asked, hit);
             if (!(RoomOf(target, asked.Player) is Body room))
                 return new HitAnswer(HitRefusal.NothingThere);
+            if (target.On == HitOn.LostThing)
+                return Shoves(asked, hit, room);
             // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such
             // below. What leaps or rings at the end of a thread comes from there, but to whom is tied to it along the thread.
             Body? end = hit.Player == asked.Player ? Weapons.EndOf(asked.Player, hit.Use, WhereIs) : null;
@@ -368,6 +370,8 @@ namespace Lantern.Rules
                         : null;
                 case HitOn.BossPart when target.Part > 0:
                     return BodyOfPart(target);
+                case HitOn.LostThing:
+                    return night.BodyOf(target.Number);
                 default:
                     if (!bossBodies.TryGetValue(target.Number, out (Body? Body, Body? Part) there) || !(BossNow(target.Number) is BossState boss)
                         || boss.Phase == BossPhase.Lost || boss.Phase == BossPhase.Beaten)
@@ -449,6 +453,12 @@ namespace Lantern.Rules
         {
             foreach (int mob in MobsThere.Ids)
                 Follow(HitTarget.Mob(mob), BodyOf(MobsThere[mob]));
+            IReadOnlyList<int> lost = night.TwinIds;
+            foreach (int twin in lost)
+                Follow(HitTarget.LostThing(twin), night.BodyOf(twin));
+            // The next Night counts them from 1 again.
+            foreach ((HitOn on, int twin, byte _) in trails.Keys.Where(key => key.Item1 == HitOn.LostThing && !lost.Contains(key.Item2)).ToList())
+                trails.Remove((on, twin, 0));
             foreach (KeyValuePair<int, (Body? Body, Body? Part)> one in bossBodies)
             {
                 Follow(HitTarget.Boss(one.Key), one.Value.Body);

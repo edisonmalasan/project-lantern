@@ -361,13 +361,13 @@ namespace Lantern.Rules
                 Write(writer, end.Spot);
             if (end.To == ThreadTo.Block)
                 writer.Write((byte)end.Side);
-            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.LooseEnd || end.To == ThreadTo.CamelHead || end.To == ThreadTo.Lamp || end.To == ThreadTo.BossPart || end.To == ThreadTo.Helper)
+            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.LooseEnd || end.To == ThreadTo.CamelHead || end.To == ThreadTo.Lamp || end.To == ThreadTo.BossPart || end.To == ThreadTo.Helper || end.To == ThreadTo.LostThing)
                 writer.Write(end.Id);
             if (end.To == ThreadTo.BossPart || end.To == ThreadTo.Helper)
                 writer.Write(end.Part);
         }
 
-        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.Helper) switch
+        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.LostThing) switch
         {
             ThreadTo.Block => ThreadEnd.OnBlock(ReadSpot(reader), (CellSide)ReadUpTo(reader, (int)CellSide.Slope)),
             ThreadTo.Object => ThreadEnd.OnObject(ReadSpot(reader)),
@@ -378,16 +378,17 @@ namespace Lantern.Rules
             ThreadTo.Lamp => ThreadEnd.OnLamp(reader.ReadInt32()),
             ThreadTo.BossPart => ThreadEnd.OnBossPart(reader.ReadInt32(), reader.ReadByte()),
             ThreadTo.Helper => ThreadEnd.OnHelper(reader.ReadInt32(), reader.ReadByte()),
+            ThreadTo.LostThing => ThreadEnd.OnLostThing(reader.ReadInt32()),
             _ => default
         };
 
-        /// <summary>Only a friend, a Mob or a Helper can be pulled.</summary>
+        /// <summary>Only a friend, a Mob, a Helper or a lost thing can be pulled.</summary>
         public static ThreadEnd ReadPulled(BinaryReader reader, bool tap = false)
         {
             ThreadEnd end = ReadThreadEnd(reader);
             if (tap && (end.To == ThreadTo.LooseEnd || end.To == ThreadTo.CamelHead))
                 return end;
-            return end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Helper ? end : throw new InvalidDataException("That cannot be pulled.");
+            return end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Helper || end.To == ThreadTo.LostThing ? end : throw new InvalidDataException("That cannot be pulled.");
         }
 
         /// <summary>A number that is one.</summary>
@@ -625,7 +626,7 @@ namespace Lantern.Rules
         public static JarState ReadJar(BinaryReader reader)
         {
             HitTarget on = ReadTarget(reader);
-            if (on.On == HitOn.Snare || on.On == HitOn.Roller)
+            if (on.On == HitOn.Snare || on.On == HitOn.Roller || on.On == HitOn.LostThing)
                 throw new InvalidDataException("No jar sits on that.");
             return new JarState(on, reader.ReadInt32(), ReadUpTo(reader, UnderGlass.Rings), ReadTime(reader));
         }
@@ -910,7 +911,7 @@ namespace Lantern.Rules
 
         public static HitTarget ReadTarget(BinaryReader reader)
         {
-            byte on = ReadUpTo(reader, (int)HitOn.Roller);
+            byte on = ReadUpTo(reader, (int)HitOn.LostThing);
             if (on == 0)
                 throw new InvalidDataException("A hit is on something.");
             int number = reader.ReadInt32();
