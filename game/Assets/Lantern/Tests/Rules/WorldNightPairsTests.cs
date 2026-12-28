@@ -405,6 +405,32 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(now + 8, Now(a).WaitingUntil, 0.11);
         }
 
+        // Where the others wander does not reach them there, so nothing else tells them.
+        [Test]
+        public void WhoeverIsFarAwayAlsoHearsOfAHoldAndOfABlow()
+        {
+            Opens(LostThingKind.Boot, players: 2);
+            Pc wick = pcs[0], reed = pcs[1];
+            Goes(wick, 10);
+            Goes(reed, 135);
+            Play(0.5);
+            NightTwin Seen() => reed.Guest.Night.Twins.Single(one => one.Id == a);
+
+            Put(a, 11, true);
+            Holds(wick, a);
+            Play(0.3);
+            Assert.AreEqual(1, Seen().HeldBy);
+            wick.Guest.LetGo(wick.Body);
+            Play(0.3);
+            Assert.IsNull(Seen().HeldBy);
+            Assert.Greater(Seen().WaitingUntil, 0);
+
+            Put(a, 11, true);
+            Strikes(wick, a);
+            Play(0.3);
+            Assert.AreEqual(0, Seen().WaitingUntil, "a blow ends the wait");
+        }
+
         [Test]
         public void OnlyOneHoldsItAndOnlyWhatIsNearAndThere()
         {
