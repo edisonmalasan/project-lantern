@@ -451,6 +451,8 @@ namespace Lantern.Rules
                 TakeChunk(reader);
             else if (kind == MessageKind.Left)
                 HearLeft(reader);
+            else if (kind == MessageKind.HomeAnswer)
+                HearHome(reader);
             else if (kind == MessageKind.FriendHand)
                 HearHand(reader);
             else if (kind == MessageKind.WorldCue)
@@ -505,15 +507,18 @@ namespace Lantern.Rules
                 HearTrap(reader);
             else if (kind == MessageKind.LetterTurned)
                 LetterTurned?.Invoke(Messages.ReadAll(reader, LetterTurn.Read));
+            else if (kind == MessageKind.LostLetter)
+                HearLostLetter(reader);
             else if (kind == MessageKind.Resident)
                 HearResident(reader);
             else if (kind == MessageKind.Quests)
                 HearQuests(reader);
             else if (!HearOfMobs(kind, reader) && !HearOfCushions(kind, reader) && !HearOfGulps(kind, reader) && !HearOfThreads(kind, reader)
-                && !HearOfWeapons(kind, reader) && !HearOfPorchLights(kind, reader) && !HearOfBells(kind, reader) && !HearOfBurning(kind, reader) && !HearOfJars(kind, reader) && !HearOfFinds(kind, reader)
+                && !HearOfWeapons(kind, reader) && !HearOfPorchLights(kind, reader) && !HearOfBells(kind, reader) && !HearOfBurning(kind, reader) && !HearOfJars(kind, reader) && !HearOfFinds(kind, reader) && !HearOfMapLetters(kind, reader)
                 && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader) && !HearOfBalls(kind, reader) && !HearOfIce(kind, reader) && !HearOfRooms(kind, reader)
-                && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader) && !HearOfConkers(kind, reader) && !HearOfBones(kind, reader)
-                && !HearOfAdvice(kind, reader) && !HearOfNight(kind, reader))
+                && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader) && !HearOfLines(kind, reader) && !HearOfConkers(kind, reader) && !HearOfBones(kind, reader) && !HearOfBoots(kind, reader)
+                && !HearOfAdvice(kind, reader) && !HearOfNight(kind, reader)
+                && !HearOfLooseGround(kind, reader))
                 HearOfBosses(kind, reader);
         }
 

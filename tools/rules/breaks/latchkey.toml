@@ -1,0 +1,163 @@
+# The Latchkey (#101, slice 8): docs/sandbox/ticket-going-home.md, sections 3 and 6.
+
+[[break]]
+name = "The key counts for whoever falls"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = "            var newest = new List<Spot>();\n"
+new = "            var newest = new List<Spot>();\n            if (WearsHomeKey(guest) && beds.Of(guest.Who.Id) is Spot own)\n                newest.Add(own);\n"
+
+[[break]]
+name = "The key counts for a Guest who comes in"
+file = "game/Assets/Lantern/Rules/WorldHost.Arrivals.cs"
+old = "Waking.Place(world, objects, lamps.Of(guest.Who.Id), width, height)"
+new = "Waking.Place(world, objects, WearsHomeKey(guest) && beds.Of(guest.Who.Id) is Spot own ? new[] { own } : lamps.Of(guest.Who.Id), width, height)"
+
+[[break]]
+name = "The key counts for the Host who opens the World"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = "Waking.Place(Saved.World, Saved.Objects, Saved.Lamps.Of(Character.Id), width, height)"
+new = "Waking.Place(Saved.World, Saved.Objects, Character.Bag.IsWearing(ItemKind.Latchkey) && Saved.Beds.Of(Character.Id) is Spot own ? new[] { own } : Saved.Lamps.Of(Character.Id), width, height)"
+
+[[break]]
+name = "The lamp takes over on the original press"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (trip != null && !trip.SameWay(route, landing.Lamp))"
+new = "if (trip != null && trip.Route != HomeResult.Bed && !trip.SameWay(route, landing.Lamp))"
+
+[[break]]
+name = "The bed takes over on the original press"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (trip != null && !trip.SameWay(route, landing.Lamp))"
+new = "if (trip != null && route != HomeResult.Bed && !trip.SameWay(route, landing.Lamp))"
+
+[[break]]
+name = "The same bed without the key is the same way"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "Route == route && kind"
+new = "kind"
+
+[[break]]
+name = "The key does nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "WearsHomeKey(Guest guest) => guest.Who.Bag.IsWearing(ItemKind.Latchkey)"
+new = "WearsHomeKey(Guest guest) => false"
+
+[[break]]
+name = "A key in the bag works"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "WearsHomeKey(Guest guest) => guest.Who.Bag.IsWearing(ItemKind.Latchkey)"
+new = "WearsHomeKey(Guest guest) => guest.Who.Bag.IsWearing(ItemKind.Latchkey) || guest.Who.Bag.CountOf(ItemKind.Latchkey) > 0"
+
+[[break]]
+name = "A hidden key does nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "WearsHomeKey(Guest guest) => guest.Who.Bag.IsWearing(ItemKind.Latchkey)"
+new = "WearsHomeKey(Guest guest) => guest.Who.Bag.Gear.Any(one => one.Value.Kind == ItemKind.Latchkey && !guest.Who.Bag.IsHidden(one.Key))"
+
+[[break]]
+name = "Everybody goes to their own bed"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "WearsHomeKey(Guest guest) => guest.Who.Bag.IsWearing(ItemKind.Latchkey)"
+new = "WearsHomeKey(Guest guest) => true"
+
+[[break]]
+name = "The Latchkey cannot be worn"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = "\n                or ItemKind.Latchkey => WearKind.Accessory"
+new = " => WearKind.Accessory"
+
+[[break]]
+name = "They are not told that they cannot use their bed"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "found.HasValue ? HomeResult.Bed : HomeResult.MissedBed"
+new = "found.HasValue ? HomeResult.Bed : HomeResult.Lamp"
+
+[[break]]
+name = "Without their bed they go nowhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "            found ??= Waking"
+new = "            if (!key)\n                found = Waking"
+
+[[break]]
+name = "They are put down where a friend stands at the bed"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "Waking.OwnBed(world, objects, bed, start, body => OccupiedAtHome(guest, body))"
+new = "Waking.OwnBed(world, objects, bed, start, body => false)"
+
+[[break]]
+name = "Friends see a lamp for the bed"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "Route == HomeResult.Bed ? HomeSign.Bed : HomeSign.Lamp"
+new = "HomeSign.Lamp"
+
+[[break]]
+name = "Friends see a bed though it is the lamp"
+file = "game/Assets/Lantern/Rules/HomeHold.cs"
+old = "Route == HomeResult.Bed ? HomeSign.Bed"
+new = "Route != HomeResult.Lamp ? HomeSign.Bed"
+
+[[break]]
+name = "The sign of the press before stays"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (sign == shown)"
+new = "if (sign == shown || sign != HomeSign.Clear && shown != HomeSign.Clear)"
+
+[[break]]
+name = "The sign is said again in every step"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (sign == shown)"
+new = "if (sign == shown && sign == HomeSign.Clear)"
+
+[[break]]
+name = "A Guest reads a sign that there is not"
+file = "game/Assets/Lantern/Rules/HomeMessage.cs"
+old = "(int)HomeSign.Bed)"
+new = "255)"
+
+[[break]]
+name = "The bed's preview ends the press"
+file = "game/Assets/Lantern/Rules/HomeMessage.cs"
+old = "Result is HomeResult.Lamp or HomeResult.Bed or"
+new = "Result is HomeResult.Lamp or"
+
+[[break]]
+name = "The preview of a missed bed ends the press"
+file = "game/Assets/Lantern/Rules/HomeMessage.cs"
+old = " or HomeResult.MissedBed;"
+new = ";"
+
+[[break]]
+name = "Taking the key off is like anything else they do"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "guest.Trip?.WithKey == WearsHomeKey(guest) ? HomeResult.Cancelled : HomeResult.Changed"
+new = "HomeResult.Cancelled"
+
+[[break]]
+name = "Whatever they put on changes their way home"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "guest.Trip?.WithKey == WearsHomeKey(guest) ? HomeResult.Cancelled : HomeResult.Changed"
+new = "HomeResult.Changed"
+
+[[break]]
+name = "They can change what they wear and go home all the same"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            if (wears)\n                StopHomeAfterWearing(guest);\n"
+new = ""
+
+[[break]]
+name = "The right half of another bed is theirs"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = "it.Kind == ObjectKind.Bed && it.Spot == bed"
+new = "it.Kind == ObjectKind.Bed"
+
+[[break]]
+name = "A lamp where the bed stood is their bed"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = "it.Kind == ObjectKind.Bed && it.Spot == bed"
+new = "it.Spot == bed"
+
+[[break]]
+name = "Their PC does not know that they wear the key"
+file = "game/Assets/Lantern/Rules/WorldGuest.Home.cs"
+old = "HomeKey => character.Bag.IsWearing(ItemKind.Latchkey)"
+new = "HomeKey => character.Bag.CountOf(ItemKind.Latchkey) > 0"

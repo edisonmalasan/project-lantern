@@ -39,6 +39,7 @@ namespace Lantern.Rules
                     if (nooses.TryGetValue(id, out var catchNow) && (mob.Act != MobAct.Tight || mob.Since != catchNow.Since))
                         LetOut(id, catchNow.Since);
                     mobs[id] = mob;
+                    SeesHimFollow(id);
                     if (landed)
                         PotLanded?.Invoke(id, mob);
                     return true;
@@ -51,7 +52,7 @@ namespace Lantern.Rules
                     return true;
                 case MessageKind.MobGone:
                 {
-                    (int id, MobEnd how) = Messages.ReadAll(reader, r => (r.ReadInt32(), (MobEnd)Messages.ReadUpTo(r, (int)MobEnd.OutOfReach)));
+                    (int id, MobEnd how) = Messages.ReadAll(reader, r => (r.ReadInt32(), (MobEnd)Messages.ReadUpTo(r, (int)MobEnd.Thanked)));
                     if (how == 0)
                         throw new InvalidDataException("It is gone, and not why.");
                     nooses.Remove(id);

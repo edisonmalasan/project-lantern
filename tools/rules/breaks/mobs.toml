@@ -244,8 +244,8 @@ new = 'ScreenHeight / 2 + spare'
 [[break]]
 name = "one who stands still draws no Mob"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = 'isMet |= !player.HasStoodStill && '
-new = 'isMet |= '
+old = '!player.HasStoodStill && IsWithin('
+new = 'IsWithin('
 
 [[break]]
 name = "a new one comes near somebody"
@@ -480,7 +480,7 @@ new = 'mob.SecondCount, Odds.Always'
 [[break]]
 name = "the special thing is certain at twice the odds"
 file = "game/Assets/Lantern/Rules/MobDrops.cs"
-old = 'Odds.OfSpecial(Item.Of(mob.Special).Rarity)'
+old = 'Odds.OfSpecial(Item.Of(mob.Special).Rarity, rareNight)'
 new = 'new Odds(1, 10)'
 
 [[break]]

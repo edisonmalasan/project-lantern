@@ -34,6 +34,83 @@ namespace Lantern.Tests.Rules
                 world[new Spot(x, y)] = Stone;
         }
 
+        [Test]
+        public void GoingHomeTriesOnlyMyLampsThenFirstThenNearbyGround()
+        {
+            Spot first = Put(ObjectKind.Lamp, 3), old = Put(ObjectKind.Lamp, 12);
+            var newest = new Spot(25, 1);
+            objects.Put(new WorldObject((Thing)ItemKind.Lamp, newest));
+            var lamps = new LastLamps();
+            Guid a = Guid.NewGuid(), b = Guid.NewGuid();
+            lamps.Touch(a, world, objects[old]);
+            lamps.Touch(a, world, objects[newest]);
+            Body Home(Guid id) => Waking.Home(world, objects, lamps.Of(id), Places.Standing(30, 1), _ => false).Value.Body;
+            Assert.AreEqual(Places.Standing(26, 1), Home(a));
+            Assert.AreEqual(Places.Standing(4, 1), Home(b));
+            world[new Spot(25, 0)] = default;
+            objects.LetGo(new Spot(25, 0), new LooseItems());
+            Assert.IsNull(objects[newest]);
+            Assert.AreEqual(Places.Standing(13, 1), Home(a));
+            Build((12, 1));
+            Assert.AreEqual(Places.Standing(4, 1), Home(a));
+            Places.Fill(world, 2, 1, 4, world.Height - 1, Stone);
+            var near = Waking.Home(world, objects, lamps.Of(a), Places.Standing(1, 1), _ => false).Value;
+            Assert.AreEqual(first, near.Lamp.Spot);
+            Assert.AreEqual(Places.Standing(5, 1), near.Body);
+            CollectionAssert.AreEqual(new[] { newest, old }, lamps.Of(a));
+        }
+
+        [Test]
+        public void GoingHomeNeverUsesAnUncheckedSpotOrAnOccupiedOne()
+        {
+            Use(Places.Solid(40, 40));
+            world[new Spot(20, 10)] = default;
+            Put(ObjectKind.Lamp, 20, 10);
+            Places.Fill(world, 8, 5, 8, 6, default);
+            var me = Places.Standing(30, 1);
+            Assert.IsNull(Waking.Home(world, objects, Array.Empty<Spot>(), me, _ => true));
+            Assert.AreEqual(Places.Standing(8, 5), Waking.Home(world, objects, Array.Empty<Spot>(), me, _ => false).Value.Body);
+            Build((8, 5));
+            Assert.IsNull(Waking.Home(world, objects, Array.Empty<Spot>(), me, _ => false));
+        }
+
+        [Test]
+        public void GoingHomeNeedsSupportAndOnlyUsesTheEndsOfABedAtItsOwnLevel()
+        {
+            Spot bed = Put(ObjectKind.Bed, 20), first = Put(ObjectKind.Lamp, 5);
+            Body Home(Body me) => Waking.Home(world, objects, new[] { bed }, me, _ => false).Value.Body;
+            Body away = Places.Standing(30, 1);
+            Assert.AreEqual(Places.Standing(22, 1), Home(away));
+            Assert.AreEqual(Places.Standing(19, 1), Home(Places.Standing(22, 1)));
+            Build((22, 1), (19, 1));
+            Assert.AreEqual(Places.Standing(6, 1), Home(away));
+            Spot high = Put(ObjectKind.PaperLantern, 12, 4);
+            var down = Waking.Home(world, objects, new[] { high }, away, body => body.X == 13.5f).Value;
+            Assert.AreEqual(high, down.Lamp.Spot);
+            Assert.AreEqual(Places.Standing(11, 1), down.Body);
+            Spot highBed = Put(ObjectKind.Bed, 25, 3);
+            Assert.AreEqual(first, Waking.Home(world, objects, new[] { highBed }, away, _ => false).Value.Lamp.Spot);
+        }
+
+        [Test]
+        public void GoingHomeToTheirOwnBedNeedsThatBedAndAFreeEndOfIt()
+        {
+            Spot bed = Put(ObjectKind.Bed, 20);
+            Body away = Places.Standing(30, 1);
+            Body? Home(Spot at, Body me, Func<Body, bool> occupied = null) =>
+                Waking.OwnBed(world, objects, at, me, occupied ?? (_ => false))?.Body;
+            Assert.AreEqual(Places.Standing(22, 1), Home(bed, away));
+            Assert.AreEqual(Places.Standing(19, 1), Home(bed, Places.Standing(22, 1)), "not where they are");
+            Assert.AreEqual(Places.Standing(19, 1), Home(bed, away, body => body.X == 22.5f));
+            Assert.IsNull(Home(bed, away, _ => true));
+            Assert.IsNull(Home(new Spot(21, 1), away), "it begins elsewhere");
+            Assert.IsNull(Home(Put(ObjectKind.Lamp, 10), away));
+            Assert.IsNull(Home(Put(ObjectKind.OldBed, 12), away), "for springs");
+            Assert.IsNull(Home(Put(ObjectKind.Bed, 25, 3), away), "nothing holds them at its ends");
+            Build((22, 1), (19, 1));
+            Assert.IsNull(Home(bed, away));
+        }
+
         private Body Wake(params Spot[] lamps) => Waking.Place(world, objects, lamps, Places.Wide, Places.High);
 
         private void WakesAt(int x, int y, params Spot[] lamps) => Assert.AreEqual(Places.Standing(x, y), Wake(lamps));

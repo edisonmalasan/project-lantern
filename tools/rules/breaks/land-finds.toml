@@ -1,0 +1,299 @@
+# What the lands give (#91, last box). Run with tools/break_rules.py.
+
+[[break]]
+name = "Turnip lamp stacks only to 99"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'new Item(ItemKind.TurnipLamp, "Turnip lamp", ItemGroup.Block, 1, Many, placesObject: true)'
+new = 'new Item(ItemKind.TurnipLamp, "Turnip lamp", ItemGroup.Block, 1, Some, placesObject: true)'
+
+[[break]]
+name = "Turnip lamp casts no light"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.TurnipLamp, 1, 1, Hold.Ground, ItemKind.TurnipLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true }'
+new = 'new ObjectType(ObjectKind.TurnipLamp, 1, 1, Hold.Ground, ItemKind.TurnipLamp) { Head = PondHead.Shining, IsRoomLight = true }'
+
+[[break]]
+name = "Turnip lamp is no room light"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.TurnipLamp, 1, 1, Hold.Ground, ItemKind.TurnipLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true }'
+new = 'new ObjectType(ObjectKind.TurnipLamp, 1, 1, Hold.Ground, ItemKind.TurnipLamp, shines: 12) { Head = PondHead.Shining }'
+
+[[break]]
+name = "Turnip lamp has the wrong Pond head"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.TurnipLamp, 1, 1, Hold.Ground, ItemKind.TurnipLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true }'
+new = 'new ObjectType(ObjectKind.TurnipLamp, 1, 1, Hold.Ground, ItemKind.TurnipLamp, shines: 12) { IsRoomLight = true }'
+
+[[break]]
+name = "Turnip lamp needs no lamp oil"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(Bench, 1, ItemKind.TurnipLamp, 1, (ItemKind.TurnipLantern, 1), (ItemKind.Timber, 2), (ItemKind.LampOil, 1))'
+new = 'Make(Bench, 1, ItemKind.TurnipLamp, 1, (ItemKind.TurnipLantern, 1), (ItemKind.Timber, 2))'
+
+[[break]]
+name = "Hard Head needs no patch cloth"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(Bench, 1, ItemKind.HardHead, 1, (ItemKind.RootHorn, 1), (ItemKind.MossWool, 4), (ItemKind.PatchCloth, 2))'
+new = 'Make(Bench, 1, ItemKind.HardHead, 1, (ItemKind.RootHorn, 1), (ItemKind.MossWool, 4))'
+
+[[break]]
+name = "Crumb pays 1 for a Turnip lamp"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''                ItemKind.HouseBed, ItemKind.HouseChest, ItemKind.HouseLamp, ItemKind.TurnipLamp, ItemKind.ConeLamp }),
+            (2, new[] { ItemKind.FlatStone, ItemKind.CandleWax, ItemKind.BedSpring, ItemKind.LampOil, ItemKind.Scrap,
+                ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
+                ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
+                ItemKind.Lampcap, ItemKind.Glowbud, ItemKind.BrassOre, ItemKind.BrassBar, ItemKind.FirCone, ItemKind.Cactus,
+                ItemKind.Chair, ItemKind.PaperLantern, ItemKind.Chestnut }),
+            (1, new[] { ItemKind.Timber, ItemKind.Lamp }));'''
+new = '''                ItemKind.HouseBed, ItemKind.HouseChest, ItemKind.HouseLamp, ItemKind.ConeLamp }),
+            (2, new[] { ItemKind.FlatStone, ItemKind.CandleWax, ItemKind.BedSpring, ItemKind.LampOil, ItemKind.Scrap,
+                ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
+                ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
+                ItemKind.Lampcap, ItemKind.Glowbud, ItemKind.BrassOre, ItemKind.BrassBar, ItemKind.FirCone, ItemKind.Cactus,
+                ItemKind.Chair, ItemKind.PaperLantern, ItemKind.Chestnut }),
+            (1, new[] { ItemKind.Timber, ItemKind.Lamp, ItemKind.TurnipLamp }));'''
+
+[[break]]
+name = "Hard Head dash sweeps further"
+file = "game/Assets/Lantern/Rules/HardHead.cs"
+old = 'Speed = 22f'
+new = 'Speed = 30f'
+
+[[break]]
+name = "Hard Head push goes only 2 Blocks"
+file = "game/Assets/Lantern/Rules/HardHead.cs"
+old = 'PushFar = 3f'
+new = 'PushFar = 2f'
+
+[[break]]
+name = "Hard Head dash cooldown is 0.2 s"
+file = "game/Assets/Lantern/Rules/HardHead.cs"
+old = 'Cooldown = 0.35'
+new = 'Cooldown = 0.2'
+
+[[break]]
+name = "Hard Head dash ignores cover"
+file = "game/Assets/Lantern/Rules/HardHead.cs"
+old = 'CellCast.First(world, x, y, endX, y, half - Body.Touch, platformsStop: false, objects: objects)'
+new = '(CellHit?)null'
+
+[[break]]
+name = "Hard Head dash works while fallen"
+file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
+old = '            if (asked.IsTooFast)'
+new = '            if (false)'
+
+[[break]]
+name = "Hard Head dash accepts an old dash number"
+file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
+old = '            if (dash <= guest.LastDash)'
+new = '            if (false)'
+
+[[break]]
+name = "Hard Head dash works without wearing Hard Head"
+file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
+old = '            if (!asked.Bag.IsWearing(ItemKind.HardHead))'
+new = '            if (false)'
+
+[[break]]
+name = "Hard Head dash works from anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
+old = '            if (!asked.Seen.IsWithin(WeaponHost.PlaceSlack, x, y))'
+new = '            if (false)'
+
+[[break]]
+name = "Hard Head dash allows a future start time"
+file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
+old = 'Math.Min(clock + WeaponHost.Ahead, start)'
+new = 'start'
+
+[[break]]
+name = "Hard Head dash ignores WallJelly 2 s push limit"
+file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
+old = ' || !jelly.MayPush(mob, clock)'
+new = ''
+
+[[break]]
+name = "Hard Head dash does not tell WallJelly it pushed"
+file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
+old = '                jelly.Pushed(mob, clock);'
+new = ''
+
+[[break]]
+name = "Cone lamp stacks only to 99"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'new Item(ItemKind.ConeLamp, "Cone lamp", ItemGroup.Block, 2, Many, placesObject: true)'
+new = 'new Item(ItemKind.ConeLamp, "Cone lamp", ItemGroup.Block, 2, Some, placesObject: true)'
+
+[[break]]
+name = "Shade lamp stacks only to 99"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'new Item(ItemKind.ShadeLamp, "Shade lamp", ItemGroup.Block, 2, Many, placesObject: true)'
+new = 'new Item(ItemKind.ShadeLamp, "Shade lamp", ItemGroup.Block, 2, Some, placesObject: true)'
+
+[[break]]
+name = "Cone lamp casts no light"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.ConeLamp, 1, 1, Hold.Ground, ItemKind.ConeLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true }'
+new = 'new ObjectType(ObjectKind.ConeLamp, 1, 1, Hold.Ground, ItemKind.ConeLamp) { Head = PondHead.Shining, IsRoomLight = true }'
+
+[[break]]
+name = "Shade lamp casts no light"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.ShadeLamp, 1, 1, Hold.Ground, ItemKind.ShadeLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true }'
+new = 'new ObjectType(ObjectKind.ShadeLamp, 1, 1, Hold.Ground, ItemKind.ShadeLamp) { Head = PondHead.Shining, IsRoomLight = true }'
+
+[[break]]
+name = "Cone lamp is no room light"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.ConeLamp, 1, 1, Hold.Ground, ItemKind.ConeLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true }'
+new = 'new ObjectType(ObjectKind.ConeLamp, 1, 1, Hold.Ground, ItemKind.ConeLamp, shines: 12) { Head = PondHead.Shining }'
+
+[[break]]
+name = "Shade lamp is no room light"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.ShadeLamp, 1, 1, Hold.Ground, ItemKind.ShadeLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true }'
+new = 'new ObjectType(ObjectKind.ShadeLamp, 1, 1, Hold.Ground, ItemKind.ShadeLamp, shines: 12) { Head = PondHead.Shining }'
+
+[[break]]
+name = "Cone lamp has the wrong Pond head"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.ConeLamp, 1, 1, Hold.Ground, ItemKind.ConeLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true }'
+new = 'new ObjectType(ObjectKind.ConeLamp, 1, 1, Hold.Ground, ItemKind.ConeLamp, shines: 12) { IsRoomLight = true }'
+
+[[break]]
+name = "Shade lamp has the wrong Pond head"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.ShadeLamp, 1, 1, Hold.Ground, ItemKind.ShadeLamp, shines: 12) { Head = PondHead.Shining, IsRoomLight = true }'
+new = 'new ObjectType(ObjectKind.ShadeLamp, 1, 1, Hold.Ground, ItemKind.ShadeLamp, shines: 12) { IsRoomLight = true }'
+
+[[break]]
+name = "Cone lamp needs no lamp oil"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(Bench, 2, ItemKind.ConeLamp, 1, (ItemKind.FirCone, 2), (ItemKind.Ice, 3), (ItemKind.LampOil, 1))'
+new = 'Make(Bench, 2, ItemKind.ConeLamp, 1, (ItemKind.FirCone, 2), (ItemKind.Ice, 3))'
+
+[[break]]
+name = "Shade lamp needs no lamp oil"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(Bench, 2, ItemKind.ShadeLamp, 1, (ItemKind.LongBone, 1), (ItemKind.Sacking, 2), (ItemKind.Bandage, 2), (ItemKind.LampOil, 1))'
+new = 'Make(Bench, 2, ItemKind.ShadeLamp, 1, (ItemKind.LongBone, 1), (ItemKind.Sacking, 2), (ItemKind.Bandage, 2))'
+
+[[break]]
+name = "Thumb Skates need no summer gem"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(Bench, 2, ItemKind.ThumbSkates, 1, (ItemKind.Ice, 6), (ItemKind.Fur, 4), (ItemKind.SummerGem, 1))'
+new = 'Make(Bench, 2, ItemKind.ThumbSkates, 1, (ItemKind.Ice, 6), (ItemKind.Fur, 4))'
+
+[[break]]
+name = "Parasol Hat needs no bandage"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(Bench, 2, ItemKind.ParasolHat, 1, (ItemKind.StripedSkin, 4), (ItemKind.Sacking, 2), (ItemKind.Bandage, 2))'
+new = 'Make(Bench, 2, ItemKind.ParasolHat, 1, (ItemKind.StripedSkin, 4), (ItemKind.Sacking, 2))'
+
+[[break]]
+name = "Crumb pays 1 for a Cone lamp"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''                ItemKind.HouseBed, ItemKind.HouseChest, ItemKind.HouseLamp, ItemKind.TurnipLamp, ItemKind.ConeLamp }),
+            (2, new[] { ItemKind.FlatStone, ItemKind.CandleWax, ItemKind.BedSpring, ItemKind.LampOil, ItemKind.Scrap,
+                ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
+                ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
+                ItemKind.Lampcap, ItemKind.Glowbud, ItemKind.BrassOre, ItemKind.BrassBar, ItemKind.FirCone, ItemKind.Cactus,
+                ItemKind.Chair, ItemKind.PaperLantern, ItemKind.Chestnut }),
+            (1, new[] { ItemKind.Timber, ItemKind.Lamp }));'''
+new = '''                ItemKind.HouseBed, ItemKind.HouseChest, ItemKind.HouseLamp, ItemKind.TurnipLamp }),
+            (2, new[] { ItemKind.FlatStone, ItemKind.CandleWax, ItemKind.BedSpring, ItemKind.LampOil, ItemKind.Scrap,
+                ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
+                ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
+                ItemKind.Lampcap, ItemKind.Glowbud, ItemKind.BrassOre, ItemKind.BrassBar, ItemKind.FirCone, ItemKind.Cactus,
+                ItemKind.Chair, ItemKind.PaperLantern, ItemKind.Chestnut }),
+            (1, new[] { ItemKind.Timber, ItemKind.Lamp, ItemKind.ConeLamp }));'''
+
+[[break]]
+name = "Crumb pays 1 for a Shade lamp"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '            (8, new[] { ItemKind.StrayHand, ItemKind.Conker, ItemKind.ShadeLamp }),'
+new = '            (8, new[] { ItemKind.StrayHand, ItemKind.Conker }), (1, new[] { ItemKind.ShadeLamp }),'
+
+[[break]]
+name = "Crumb still pays 12 for Hard Head"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''            (12, new[] { ItemKind.FeltSoles, ItemKind.BouncingBoots, ItemKind.TurnipGrin,
+                ItemKind.DirtyFingernails, ItemKind.RoundEyes, ItemKind.Bed, ItemKind.DinnerBell, ItemKind.ParasolHat }),
+            (11, new[] { ItemKind.Forge2 }),
+            (9, new[] { ItemKind.PocketCandle, ItemKind.NineSkips }),
+            (8, new[] { ItemKind.StrayHand, ItemKind.Conker, ItemKind.ShadeLamp }),
+            (7, new[] { ItemKind.PearlLamp, ItemKind.HardHead, ItemKind.ThumbSkates }),'''
+new = '''            (12, new[] { ItemKind.FeltSoles, ItemKind.BouncingBoots, ItemKind.HardHead, ItemKind.TurnipGrin,
+                ItemKind.DirtyFingernails, ItemKind.RoundEyes, ItemKind.Bed, ItemKind.DinnerBell, ItemKind.ParasolHat }),
+            (11, new[] { ItemKind.Forge2 }),
+            (9, new[] { ItemKind.PocketCandle, ItemKind.NineSkips }),
+            (8, new[] { ItemKind.StrayHand, ItemKind.Conker, ItemKind.ShadeLamp }),
+            (7, new[] { ItemKind.PearlLamp, ItemKind.ThumbSkates }),'''
+
+[[break]]
+name = "Crumb still pays 18 for Thumb Skates"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''            (18, new[] { ItemKind.SecondKnot, ItemKind.SpareFuse, ItemKind.OneMoreCoat, ItemKind.HoldYourBreath,
+                ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.WoodenHead, ItemKind.ColdNose, ItemKind.LongSting }),
+            (17, new[] { ItemKind.WalkingKettle }),
+            (14, new[] { ItemKind.Springbow }),
+            (15, new[] { ItemKind.Forge3 }),
+            (13, new[] { ItemKind.SnipperAxe }),
+            (12, new[] { ItemKind.FeltSoles, ItemKind.BouncingBoots, ItemKind.TurnipGrin,
+                ItemKind.DirtyFingernails, ItemKind.RoundEyes, ItemKind.Bed, ItemKind.DinnerBell, ItemKind.ParasolHat }),
+            (11, new[] { ItemKind.Forge2 }),
+            (9, new[] { ItemKind.PocketCandle, ItemKind.NineSkips }),
+            (8, new[] { ItemKind.StrayHand, ItemKind.Conker, ItemKind.ShadeLamp }),
+            (7, new[] { ItemKind.PearlLamp, ItemKind.HardHead, ItemKind.ThumbSkates }),'''
+new = '''            (18, new[] { ItemKind.SecondKnot, ItemKind.SpareFuse, ItemKind.OneMoreCoat, ItemKind.HoldYourBreath,
+                ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ThumbSkates, ItemKind.WoodenHead, ItemKind.ColdNose, ItemKind.LongSting }),
+            (17, new[] { ItemKind.WalkingKettle }),
+            (14, new[] { ItemKind.Springbow }),
+            (15, new[] { ItemKind.Forge3 }),
+            (13, new[] { ItemKind.SnipperAxe }),
+            (12, new[] { ItemKind.FeltSoles, ItemKind.BouncingBoots, ItemKind.TurnipGrin,
+                ItemKind.DirtyFingernails, ItemKind.RoundEyes, ItemKind.Bed, ItemKind.DinnerBell, ItemKind.ParasolHat }),
+            (11, new[] { ItemKind.Forge2 }),
+            (9, new[] { ItemKind.PocketCandle, ItemKind.NineSkips }),
+            (8, new[] { ItemKind.StrayHand, ItemKind.Conker, ItemKind.ShadeLamp }),
+            (7, new[] { ItemKind.PearlLamp, ItemKind.HardHead }),'''
+
+[[break]]
+name = "Crumb still pays 18 for Parasol Hat"
+file = "game/Assets/Lantern/Rules/Prices.cs"
+old = '''            (18, new[] { ItemKind.SecondKnot, ItemKind.SpareFuse, ItemKind.OneMoreCoat, ItemKind.HoldYourBreath,
+                ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.WoodenHead, ItemKind.ColdNose, ItemKind.LongSting }),
+            (17, new[] { ItemKind.WalkingKettle }),
+            (14, new[] { ItemKind.Springbow }),
+            (15, new[] { ItemKind.Forge3 }),
+            (13, new[] { ItemKind.SnipperAxe }),
+            (12, new[] { ItemKind.FeltSoles, ItemKind.BouncingBoots, ItemKind.TurnipGrin,
+                ItemKind.DirtyFingernails, ItemKind.RoundEyes, ItemKind.Bed, ItemKind.DinnerBell, ItemKind.ParasolHat }),'''
+new = '''            (18, new[] { ItemKind.SecondKnot, ItemKind.SpareFuse, ItemKind.OneMoreCoat, ItemKind.HoldYourBreath,
+                ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ParasolHat, ItemKind.WoodenHead, ItemKind.ColdNose, ItemKind.LongSting }),
+            (17, new[] { ItemKind.WalkingKettle }),
+            (14, new[] { ItemKind.Springbow }),
+            (15, new[] { ItemKind.Forge3 }),
+            (13, new[] { ItemKind.SnipperAxe }),
+            (12, new[] { ItemKind.FeltSoles, ItemKind.BouncingBoots, ItemKind.TurnipGrin,
+                ItemKind.DirtyFingernails, ItemKind.RoundEyes, ItemKind.Bed, ItemKind.DinnerBell }),'''
+
+[[break]]
+name = "Slippery.IsUnder with a Bag ignores Thumb Skates"
+file = "game/Assets/Lantern/Rules/IceStrip.cs"
+old = 'bag?.IsWearing(ItemKind.ThumbSkates) ?? false'
+new = 'false'
+
+[[break]]
+name = "WorldGuest.IsOnIce ignores Thumb Skates"
+file = "game/Assets/Lantern/Rules/WorldGuest.Ice.cs"
+old = 'Slippery.IsUnder(World, Ice, stands, character.Bag)'
+new = 'Slippery.IsUnder(World, Ice, stands)'
+
+[[break]]
+name = "WorldGuest.FallLimit ignores Parasol Hat"
+file = "game/Assets/Lantern/Rules/WorldGuest.Ice.cs"
+old = 'ParasolHat.FallLimit(character.Bag, usual, up, dashing, forced)'
+new = 'usual'

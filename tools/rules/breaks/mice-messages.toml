@@ -21,14 +21,14 @@ new = 'reader.ReadByte()'
 [[break]]
 name = "a Kettle carries nothing"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(!kind.Fetches || Item.Of(carries) == null)'
+old = '(!canFetch || Item.Of(carries) == null)'
 new = 'Item.Of(carries) == null'
 
 [[break]]
 name = "nothing unknown is carried"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(!kind.Fetches || Item.Of(carries) == null)'
-new = '!kind.Fetches'
+old = '(!canFetch || Item.Of(carries) == null)'
+new = '!canFetch'
 
 [[break]]
 name = "what it carries is news of its own"
@@ -190,8 +190,8 @@ new = 'mouse.Target != null ||'
 [[break]]
 name = "so near to their player"
 file = "game/Assets/Lantern/Rules/WorldHost.Mice.cs"
-old = 'Mice.IsNear(seen, Middle(loose.At(id)), Mice.FetchFar) &&'
-new = 'true &&'
+old = 'Mice.IsNear(seen, Middle(spot), Mice.FetchFar)'
+new = 'true'
 
 [[break]]
 name = "only what they may take"

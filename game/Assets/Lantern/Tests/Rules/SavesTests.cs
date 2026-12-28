@@ -146,8 +146,25 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(world.Residents.All.ContainsKey(ResidentKind.Peg));
             Assert.IsNull(world.Quests.Mark);
             saves.Save(world, Evening);
-            Assert.AreEqual(20, disk.Files[name][5]);
+            Assert.AreEqual(22, disk.Files[name][5]);
             Assert.AreEqual(1, saves.OpenWorld(id).It.Residents.All.Count);
+        }
+
+        // Written by version 19, by GitHub run 52313934120, before anybody had a bed of their own. Wren touched a lamp at 5, 1
+        // and then a bed at 3, 1. Never make it again.
+        private const string BeforeOwnBeds = "TE5UTgETBQARERERERERERERERERERERAQAAAAAAAAAAFKuu/GHfCAtPbGQgSGFyYm91cgAAAAAAAAAAKAAjAGEAAAACKAAjAAAAAABiGAWjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKADfkQAACHMKAneQAAAAIoACMAAQAAAGKAAkYcACrNgEOacVQeEgKj4YM9BCChwzCafrAHz6DJP7B4GqVHQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQERkNgNARGQ2A0BAAbuiEAAFFwV4VnAAAAAigAIwAAAAEAYqAxYBwFoyEwGgKDNgRonP1HjR8NgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQAIyOIQAABor9wXIAAAACKAAjAAEAAQBigAJGHAAqzYBDmpGQPC59o+KjITAaAgMfArD8O0qPhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCAA29EMAAGj7/zwAAAAAAAAAAAAOAAAARgEAAAAAAAAAACjEA0wKAAAATAEAAAAAfiGqFCsAAABXAQEAAABbrY8Py9mfRqFlcIZ3KJUOAgMAAAABAAAABQAAAAEAAADValj5AAAAAAAAAAAAAAAIAAAAVgEAAHjwCmQAAAAABwAAAFIBANRFOtcBAAAAAAAAAAAKAAAASAEAAAAAYgECBgwAAAAAAAAAAAAAAAAAAAAJAAAAUQEAAADNUjjcCgAAAFABAAAAACrBsehOAAAATgEA////////////////////////////////AAAAAP////////////////////8AAAAAAAAAAAAAAAABAAAAAQAAAAAAAAAAAADoUdgHPcSSXw==";
+
+        [Test]
+        public void AWorldFromBeforeOwnBedsOpensAndATouchedBedIsNobodysOwn()
+        {
+            var id = new Guid("11111111-1111-1111-1111-111111111111");
+            byte[] file = Convert.FromBase64String(BeforeOwnBeds);
+            Assert.AreEqual(19, file[5]);
+            var disk = new PretendDisk(new Dictionary<string, byte[]> { [id.ToString("N") + ".world"] = file });
+            SavedWorld world = new Saves(disk).OpenWorld(id).It;
+            var wren = new Guid("0f8fad5b-d9cb-469f-a165-70867728950e");
+            Assert.AreEqual(new[] { new Spot(3, 1), new Spot(5, 1) }, world.Lamps.Of(wren));
+            Assert.IsNull(world.Beds.Of(wren));
         }
 
         [Test]
@@ -158,7 +175,7 @@ namespace Lantern.Tests.Rules
             int organ = before.Traps.AddOrgan(new Spot(2, 1), true, thread);
             var disk = new PretendDisk();
             new Saves(disk).Save(before, Evening);
-            Assert.AreEqual(20, disk.Files[Id.ToString("N") + ".world"][5]);
+            Assert.AreEqual(22, disk.Files[Id.ToString("N") + ".world"][5]);
             SavedWorld after = new Saves(disk).OpenWorld(before.Id).It;
             CollectionAssert.AreEqual(new[] { thread, organ }, after.Traps.All.Select(one => one.Number));
             Assert.AreEqual(thread, after.Traps.Find(organ).TiedTo);
@@ -171,11 +188,109 @@ namespace Lantern.Tests.Rules
             var disk = new PretendDisk();
             new Saves(disk).Save(before, Evening);
             string name = Id.ToString("N") + ".world";
-            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Traps.Pack()).Count() + Part(before.Quests.Pack()).Count() + Part(before.Been.Pack()).Count() + Part(before.Night.Pack()).Count()).ToArray();
+            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Traps.Pack()).Count() + Part(before.Quests.Pack()).Count() + Part(before.Been.Pack()).Count() + Part(before.Night.Pack()).Count() + Part(before.Named.Pack()).Count() + Part(before.Beds.Pack()).Count()).ToArray();
             file[5] = 14;
             disk.Files[name] = Closed(file);
 
             Assert.IsEmpty(new Saves(disk).OpenWorld(before.Id).It.Traps.All);
+        }
+
+        private static readonly Spot AChest = new Spot(5, 1), APlayersChest = new Spot(7, 1);
+
+        // Version 21 added this part; only the beds come after it.
+        private static SavedWorld WithNamed(params Spot[] chests)
+        {
+            SavedWorld world = SmallWorld();
+            world.Objects.Put(new WorldObject(ObjectKind.Chest, AChest));
+            world.Objects.Put(new WorldObject(ObjectKind.Pot, new Spot(9, 1)));
+            world.Objects.Put(new WorldObject(ItemKind.Chest, APlayersChest, Other));
+            world.Named.Unpack(NamesOf(chests));
+            return world;
+        }
+
+        private static byte[] NamesOf(params Spot[] chests) => Closed(new byte[] { (byte)'C', 1 }.Concat(BitConverter.GetBytes(chests.Length))
+            .Concat(chests.SelectMany((spot, i) => new Guid(i + 1, 0, 0, new byte[8]).ToByteArray()
+                .Concat(BitConverter.GetBytes(spot.X)).Concat(BitConverter.GetBytes(spot.Y)))).ToArray());
+
+        [Test]
+        public void TheChestsThatMapLettersNamedAreKept()
+        {
+            var disk = new PretendDisk();
+            SavedWorld before = WithNamed(AChest, AChest);
+            new Saves(disk).Save(before, Evening);
+            string name = Id.ToString("N") + ".world";
+            Assert.AreEqual(22, disk.Files[name][5]);
+            CollectionAssert.AreEqual(Part(NamesOf(AChest, AChest)), disk.Files[name].SkipLast(4 + Part(before.Beds.Pack()).Count()).TakeLast(4 + 6 + 2 * 24 + 4));
+            NamedChests after = new Saves(disk).OpenWorld(Id).It.Named;
+            Assert.AreEqual(((Spot?)AChest, (Spot?)AChest, (Spot?)null),
+                (after.Of(new Guid(1, 0, 0, new byte[8])), after.Of(new Guid(2, 0, 0, new byte[8])), after.Of(new Guid(3, 0, 0, new byte[8]))));
+        }
+
+        [TestCase((byte)19)]
+        [TestCase((byte)20)]
+        public void AWorldFromBeforeTheMapLettersNamesNoChest(byte older)
+        {
+            SavedWorld before = WithNamed(AChest);
+            var disk = new PretendDisk();
+            new Saves(disk).Save(before, Evening);
+            string name = Id.ToString("N") + ".world";
+            byte[] file = disk.Files[name].SkipLast(4 + Part(before.Named.Pack()).Count() + Part(before.Beds.Pack()).Count()).ToArray();
+            file[5] = older;
+            disk.Files[name] = Closed(file);
+            SavedWorld after = new Saves(disk).OpenWorld(Id).It;
+            Assert.IsNull(after.Named.Of(new Guid(1, 0, 0, new byte[8])));
+            CollectionAssert.AreEqual(before.Night.Pack(), after.Night.Pack());
+        }
+
+        // Version 22 has both, the names first. Whoever has a chest named may have a bed too, and lamps stand there of kinds that
+        // came later than either.
+        [Test]
+        public void ANamedChestAndABedOfOnesOwnAreKeptTogetherAndVersion21HasTheNameAlone()
+        {
+            var who = new Guid(1, 0, 0, new byte[8]);
+            Spot bed = new Spot(11, 1), lamp = new Spot(14, 1);
+            SavedWorld before = WithNamed(AChest);
+            before.Objects.Put(new WorldObject(new Thing(ItemKind.HouseBed), bed));
+            before.Objects.Put(new WorldObject(new Thing(ItemKind.ShadeLamp), lamp));
+            before.Beds.Unpack(Closed(new byte[] { (byte)'Z', 1 }.Concat(BitConverter.GetBytes(1)).Concat(who.ToByteArray())
+                .Concat(BitConverter.GetBytes(bed.X)).Concat(BitConverter.GetBytes(bed.Y)).ToArray()));
+            var disk = new PretendDisk();
+            new Saves(disk).Save(before, Evening);
+            string name = Id.ToString("N") + ".world";
+            byte[] file = disk.Files[name];
+            SavedWorld after = new Saves(disk).OpenWorld(Id).It;
+            Assert.AreEqual(((Spot?)AChest, (Spot?)bed), (after.Named.Of(who), after.Beds.Of(who)));
+            Assert.AreEqual((ObjectKind.Bed, ObjectKind.ShadeLamp), (after.Objects[bed].Kind, after.Objects[lamp].Kind));
+
+            byte[] older = file.SkipLast(4 + Part(before.Beds.Pack()).Count()).ToArray();
+            older[5] = 21;
+            after = new Saves(new PretendDisk(new Dictionary<string, byte[]> { [name] = Closed(older) })).OpenWorld(Id).It;
+            Assert.AreEqual(((Spot?)AChest, (Spot?)null), (after.Named.Of(who), after.Beds.Of(who)));
+        }
+
+        [Test]
+        public void ANameWithoutAChestOfTheWorldIsDamage()
+        {
+            foreach (Spot wrong in new[] { new Spot(6, 1), APlayersChest, new Spot(9, 1), new Spot(400, 1), new Spot(-1, 1) })
+            {
+                var disk = new PretendDisk();
+                new Saves(disk).Save(WithNamed(AChest, wrong), Evening);
+                Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(Id), wrong.ToString());
+            }
+        }
+
+        [Test]
+        public void ADamagedListOfNamesChangesNothing()
+        {
+            SavedWorld world = WithNamed(AChest);
+            byte[] good = NamesOf(AChest, AChest), twice = good.SkipLast(4).ToArray(), fewer = good.SkipLast(4).ToArray(), other = good.SkipLast(4).ToArray();
+            twice[6 + 24] = 1;
+            fewer[2] = 1;
+            other[0] = (byte)'W';
+            foreach (byte[] bad in new[] { good.SkipLast(1).ToArray(), Closed(twice), Closed(fewer), Closed(other) })
+                Assert.Throws<InvalidDataException>(() => world.Named.Unpack(bad));
+            Assert.AreEqual((Spot?)AChest, world.Named.Of(new Guid(1, 0, 0, new byte[8])));
+            Assert.IsNull(world.Named.Of(new Guid(2, 0, 0, new byte[8])));
         }
 
         // What is in the files
@@ -906,7 +1021,7 @@ namespace Lantern.Tests.Rules
                 + " MossWool:1:999 RootHorn:1:999 HardHead:1:99 PatchCloth:1:999 TurnipLantern:1:999 TurnipGrin:1:99 Velvet:1:999 DirtyFingernails:1:99 Acorn:1:999"
                 + " SoftLanding:2:99 PondOnAStick:2:99 StayThere:2:99 TenDrops:2:99 LittleUncle:2:99 Boat:2:99 AppleTree:2:99 LamplighterCoat:2:99"
                 + " LamplighterBoots:2:99 RestPotion:1:99 SleepyBells:2:99 Reel:2:99 Hammer:1:99 Snow:1:999 FrozenSoil:1:999 Ice:1:999 Sand:1:999 Sandstone:1:999 CutSandstone:1:999"
-                + " FirCone:2:999 Cactus:2:999 FrostMint:3:999 Saltwort:3:999 DandelionDown:1:999 RoundEyes:1:99 Fur:2:999 OneMoreCoat:2:99 SnowRoller:2:99 WhiteHide:2:999 Claw:2:999 HoldYourBreath:2:99 SummerGem:2:999 ThumbSkates:2:99 Icicle:2:99 BucketAndSpade:2:99 Bandage:2:999 ShoppingList:2:99 StoneWall:1:999 TimberWall:1:999 BrickWall:1:999 GlassWall:1:999 Bone:2:999 ThighBone:2:99 StripedSkin:2:999 LongBone:2:999 ParasolHat:2:99 BellPull:2:99 UnderGlass:2:99 Sacking:2:999 WoodenHead:2:99 CamelSpit:2:99 Bun:2:1 ColdBun:2:1 PaintPot:2:99 Brush:2:1 PaintRoller:2:1 Scraper:2:1 Stamp:3:999 MapLetter:3:99 ReturnedPost:3:99 Forge3:3:99 ColdIronBar:3:999 Chestnut:1:999 Conker:2:99 ClaimTicket:3:999 HouseNail:2:999 Latchkey:2:99 HouseDoor:2:99 HouseTable:2:99 HouseChair:2:99 HouseBed:2:99 HouseChest:2:99 HouseLamp:2:99; "
+                + " FirCone:2:999 Cactus:2:999 FrostMint:3:999 Saltwort:3:999 DandelionDown:1:999 RoundEyes:1:99 Fur:2:999 OneMoreCoat:2:99 SnowRoller:2:99 WhiteHide:2:999 Claw:2:999 HoldYourBreath:2:99 SummerGem:2:999 ThumbSkates:2:99 Icicle:2:99 BucketAndSpade:2:99 Bandage:2:999 ShoppingList:2:99 StoneWall:1:999 TimberWall:1:999 BrickWall:1:999 GlassWall:1:999 Bone:2:999 ThighBone:2:99 StripedSkin:2:999 LongBone:2:999 ParasolHat:2:99 BellPull:2:99 UnderGlass:2:99 Sacking:2:999 WoodenHead:2:99 CamelSpit:2:99 Bun:2:1 ColdBun:2:1 PaintPot:2:99 Brush:2:1 PaintRoller:2:1 Scraper:2:1 Stamp:3:999 MapLetter:3:99 ReturnedPost:3:99 OtherBoot:3:99 Forge3:3:99 ColdIronBar:3:999 Chestnut:1:999 Conker:2:99 ColdNose:2:99 LongSting:2:99 ClaimTicket:3:999 HouseNail:2:999 Latchkey:2:99 HouseDoor:2:99 HouseTable:2:99 HouseChair:2:99 HouseBed:2:99 HouseChest:2:99 HouseLamp:2:99 TurnipLamp:1:999 ConeLamp:2:999 ShadeLamp:2:999; "
                 + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding"
                 + " Beaming Muffled Generous; "
                 + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre HouseTimber Brick Glass MeadowSoil Snow"
@@ -922,7 +1037,7 @@ namespace Lantern.Tests.Rules
                 + "World 40000000; "
                 + "ObjectKind None Start Tree ScrapHeap Glowbud OldBed Lampcap FlatStone Pot SpareFlame StreetLamp PipeMouth Chest Lamp"
                 + " Hook Workbench Forge2 Door Table Chair Bed PracticeDummy LampPost PaperLantern PearlLamp DinnerBell Popper Crumb"
-                + " Boat AppleTree EmptyPlot UnlitLamp Signpost Peg Fir Palm Cactus FrostMint Saltwort MemoryLamp Forge3; "
+                + " Boat AppleTree EmptyPlot UnlitLamp Signpost Peg Fir Palm Cactus FrostMint Saltwort MemoryLamp Forge3 TurnipLamp ConeLamp ShadeLamp; "
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb"
                 + " EmptyPlot UnlitLamp Signpost Peg Fir Palm Cactus FrostMint Saltwort; "
                 + "LandKind None Caverns LongMeadow SunkCity OpenSky Whitewood SingingDunes; "
@@ -1210,7 +1325,7 @@ namespace Lantern.Tests.Rules
             }
             saves.Save(character, Evening);
             byte[] file = disk.Files[Main];
-            Assert.AreEqual(20, file[5]);
+            Assert.AreEqual(22, file[5]);
             int first = file.Length - 4 - Part(character.Met.Pack()).Count() - Part(character.PackKnown()).Count() - 3 - 27;
             Assert.AreEqual(57, BitConverter.ToInt32(file, first - 4));
             CollectionAssert.AreEqual(Enumerable.Range(3, 27).Select(i => (byte)i), file.Skip(first).Take(27));
@@ -1245,7 +1360,7 @@ namespace Lantern.Tests.Rules
                 CollectionAssert.IsSubsetOf(new[] { ItemKind.Felt, ItemKind.BedSpring }, it.Known);
                 Assert.IsFalse(it.Known.Contains(ItemKind.Button));
                 saves.Save(it, Evening);
-                Assert.AreEqual(20, disk.Files[Main][5]);
+                Assert.AreEqual(22, disk.Files[Main][5]);
             }
         }
 
@@ -1399,7 +1514,7 @@ namespace Lantern.Tests.Rules
             else
                 saves.Save(world, Evening);
             byte[] file = disk.Files[name];
-            Assert.AreEqual(20, file[5]);
+            Assert.AreEqual(22, file[5]);
             int offset = NameAt + 1 + "Old Harbour".Length + 8 + 4;
             foreach (Chunk chunk in world.World.Chunks)
             {

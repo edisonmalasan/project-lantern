@@ -13,12 +13,12 @@ name = "the others see the use as it was said"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = '''
 Messages.Write(writer, accepted);
-            }));
-            if (accepted.IsBig)'''
+            });
+            TellOthers(asked.Guest, used);'''
 new = '''
 Messages.Write(writer, said);
-            }));
-            if (accepted.IsBig)'''
+            });
+            TellOthers(asked.Guest, used);'''
 
 [[break]]
 name = "a break-off is told though it was none"

@@ -290,7 +290,7 @@ new = 'it.Act != MobAct.Hidden'
 [[break]]
 name = "a Guest is told of a thing"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(MobAct)ReadUpTo(reader, (int)MobAct.Along)'
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.Bows)'
 new = '(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)'
 
 # ---- The Chimney Mole
@@ -580,14 +580,14 @@ new = 'Damage, null, byHelper'
 [[break]]
 name = "a weapon hits what is hidden"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver'
-new = 'mob.Act == MobAct.Thing || SiltDiver'
+old = 'mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || mob.Act == MobAct.Bows'
+new = 'mob.Act == MobAct.Thing || mob.Act == MobAct.Bows'
 
 [[break]]
 name = "a weapon hits a coat on its pole"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver'
-new = 'mob.Act == MobAct.Hidden || SiltDiver'
+old = 'mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || mob.Act == MobAct.Bows'
+new = 'mob.Act == MobAct.Hidden || mob.Act == MobAct.Bows'
 
 [[break]]
 name = "a weapon hits a digger in its ground"

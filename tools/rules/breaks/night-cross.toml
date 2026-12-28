@@ -136,8 +136,8 @@ new = '            it.TimerLeft = 0.01;'
 [[break]]
 name = "a beaten umbrella gives a boot"
 file = "game/Assets/Lantern/Rules/WorldHost.CrossTwins.cs"
-old = 'if (isFirst && gives && it.Kind == MobKind.CrossBoot && players.Count > 0)'
-new = 'if (isFirst && gives && players.Count > 0)'
+old = 'isChance = isFirst && gives && it.Kind == MobKind.CrossBoot;'
+new = 'isChance = isFirst && gives;'
 
 [[break]]
 name = "a cross one finds its mate"

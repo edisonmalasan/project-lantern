@@ -15,8 +15,8 @@ namespace Lantern.Rules
         public static Body Place(World world, WorldObjects objects, IReadOnlyList<Spot> lamps, float width, float height)
         {
             var footing = new Footing(world, objects, width, height);
-            foreach (Spot lamp in lamps)
-                if (objects[lamp] is WorldObject it && it.Spot == lamp && LastLamps.Counts(world, it) && BesideIt(footing, it) is Spot feet)
+            foreach (WorldObject it in Remembered(world, objects, lamps))
+                if (BesideIt(footing, it) is Spot feet)
                     return footing.At(feet);
 
             WorldObject first = FirstLamp(objects);
@@ -25,6 +25,51 @@ namespace Lantern.Rules
             // A World that no World maker made has no first lamp.
             Spot from = first?.Spot ?? new Spot(world.Width / 2, world.Height - 1);
             return footing.At(footing.Nearest(from) ?? from);
+        }
+
+        /// <summary>A living player needs solid footing and an unoccupied landing away from the starting feet.</summary>
+        public static (WorldObject Lamp, Body Body)? Home(World world, WorldObjects objects,
+            IReadOnlyList<Spot> lamps, Body start, Func<Body, bool> occupied)
+        {
+            var footing = new Footing(world, objects, start.Width, start.Height);
+            Func<Spot, bool> free = Free(footing, start, occupied);
+            foreach (WorldObject lamp in Remembered(world, objects, lamps))
+                if (BesideIt(footing, lamp, free) is Spot feet)
+                    return (lamp, footing.At(feet));
+
+            WorldObject first = FirstLamp(objects);
+            if (first == null)
+                return null;
+            Spot? landing = BesideIt(footing, first, free) ?? footing.Nearest(first.Spot, free);
+            if (landing == null)
+                return null;
+            return (first, footing.At(landing.Value));
+        }
+
+        /// <summary>
+        /// The same beside the bed that they rested in last, at either end of it. Null if no bed begins at that Spot now,
+        /// or both ends are blocked.
+        /// </summary>
+        public static (WorldObject Bed, Body Body)? OwnBed(World world, WorldObjects objects, Spot bed, Body start, Func<Body, bool> occupied)
+        {
+            var footing = new Footing(world, objects, start.Width, start.Height);
+            if (objects[bed] is WorldObject it && it.Kind == ObjectKind.Bed && it.Spot == bed
+                && BesideIt(footing, it, Free(footing, start, occupied)) is Spot feet)
+                return (it, footing.At(feet));
+            return null;
+        }
+
+        private static Func<Spot, bool> Free(Footing footing, Body start, Func<Body, bool> occupied)
+        {
+            Spot from = Footing.FeetOf(start);
+            return feet => feet != from && footing.CarriesAt(feet) && !occupied(footing.At(feet));
+        }
+
+        private static IEnumerable<WorldObject> Remembered(World world, WorldObjects objects, IReadOnlyList<Spot> lamps)
+        {
+            foreach (Spot lamp in lamps)
+                if (objects[lamp] is WorldObject it && it.Spot == lamp && LastLamps.Counts(world, it))
+                    yield return it;
         }
 
         /// <summary>The lamp of the World maker's that stands nearest to where everybody starts.</summary>
@@ -38,18 +83,20 @@ namespace Lantern.Rules
         }
 
         // At its right, at its left, or in front of it. One that hangs has its room below.
-        private static Spot? BesideIt(Footing footing, WorldObject it)
+        private static Spot? BesideIt(Footing footing, WorldObject it, Func<Spot, bool> free = null)
         {
             var columns = new List<int> { it.Spot.X + it.Type.Width, it.Spot.X - 1 };
-            columns.AddRange(Enumerable.Range(it.Spot.X, it.Type.Width));
+            bool bed = free != null && it.Kind == ObjectKind.Bed;
+            if (!bed)
+                columns.AddRange(Enumerable.Range(it.Spot.X, it.Type.Width));
             foreach (int x in columns)
-                for (int down = 0; down <= Footing.DeepestDrop; down++)
+                for (int down = 0; down <= Footing.DeepestDrop && (!bed || down == 0); down++)
                 {
                     var feet = new Spot(x, it.Spot.Y - down);
                     // Not through a floor or a wall.
                     if (!footing.IsOpen(feet))
                         break;
-                    if (footing.IsGood(feet))
+                    if (footing.IsGood(feet) && (free == null || free(feet)))
                         return feet;
                 }
             return null;

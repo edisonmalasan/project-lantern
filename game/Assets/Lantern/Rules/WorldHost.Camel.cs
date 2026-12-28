@@ -20,8 +20,10 @@ namespace Lantern.Rules
             var counted = new HashSet<CamelFight>();
             foreach (int id in MobsThere.Ids)
             {
-                // The Night's own things take nobody's place.
+                // The Night's own things take nobody's place, and neither does its Postman.
                 if (IsCrossTwin(id))
+                    continue;
+                if (id == nightPostman)
                     continue;
                 Body body = MobsThere[id].Room;
                 if (MobSpawning.IsNear(player, body) && (!halves.TryGetValue(id, out CamelFight fight) || counted.Add(fight)))
@@ -163,7 +165,7 @@ namespace Lantern.Rules
 
             // Test the leading foot, including when the split left it between columns.
             int row = (int)Math.Round(it.Y - it.Line.Height / 2);
-            float left = (float)elapsed * it.Line.Speed;
+            float left = (float)elapsed * TravelSpeed(id);
             while (left > 0)
             {
                 float step = Math.Min(left, 0.25f);
@@ -206,7 +208,7 @@ namespace Lantern.Rules
             }
             if (!(nearest is Body target) || it.IsStuck(clock))
                 return;
-            turn.Steps += elapsed * it.Line.Speed;
+            turn.Steps += elapsed * TravelSpeed(id);
             while (turn.Steps + CamelEpsilon >= 1)
             {
                 turn.Steps--;
@@ -356,11 +358,14 @@ namespace Lantern.Rules
             if (!body.IsWithin(MobsThere[id].Line.Sight, mouth.X, mouth.Y))
                 return new HitAnswer(HitRefusal.TooFar);
             Body? end = Weapons.EndOf(asked.Player, hit.Use, WhereIs);
+            Blow? blow = Weapons.BlowOf(asked.Player, hit.Use);
             float dx = body.X - mouth.X, dy = body.Y - mouth.Y;
             int count = Math.Max(1, (int)Math.Ceiling(Math.Sqrt(dx * dx + dy * dy) / 0.15));
             for (int i = 0; i <= count; i++)
             {
                 var knot = new Body(mouth.X + dx * i / count, mouth.Y + dy * i / count, 0.3f, 0.3f);
+                if (blow is Blow kick && kick.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, kick, knot))
+                    continue;
                 HitAnswer answer = Weapons.Hit(asked.Player, hit, knot, world, clock, EnemyOf(hit.Target), objects, end);
                 if (answer.Refusal == HitRefusal.TooFar)
                     continue;

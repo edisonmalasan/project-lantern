@@ -33,7 +33,9 @@ namespace Lantern.Rules
         /// <summary>A press sends a ball along the ground, by its own rules (RollerBall); holding repeats.</summary>
         Roll,
         /// <summary>Turn while held and throw on release.</summary>
-        Orbit
+        Orbit,
+        /// <summary>A whip sweeps across the aim. Holding repeats.</summary>
+        Line
     }
 
     /// <summary>What kind of weapon it is: what a thread adds to it (ThreadMoves), and later what makes it stronger.</summary>
@@ -157,15 +159,19 @@ namespace Lantern.Rules
 
         public WeaponClass Class => Style switch
         {
+            HandStyle.Shoot when Kind == ItemKind.CamelSpit => WeaponClass.Spark,
             HandStyle.Throw when Kind == ItemKind.ThighBone => WeaponClass.Steel,
             HandStyle.Wound or HandStyle.Throw or HandStyle.Shoot or HandStyle.Roll => WeaponClass.Shot,
             HandStyle.Candle or HandStyle.Once or HandStyle.Hang or HandStyle.Scatter or HandStyle.Pull => WeaponClass.Spark,
-            HandStyle.Baton => WeaponClass.Flock,
+            HandStyle.Baton or HandStyle.Line => WeaponClass.Flock,
             _ => WeaponClass.Steel
         };
 
         /// <summary>Whether its blow is a Shot. What is thrown, such as the stone, flies by its own rules.</summary>
         public bool Shoots => Style is HandStyle.Wound or HandStyle.Candle or HandStyle.Shoot or HandStyle.Hang;
+
+        /// <summary>Whether its shot turns to whoever has an address of a Returned Post: the straight ones of the class Shot.</summary>
+        public bool Turns => Kind is ItemKind.ReturnedPost or ItemKind.Springbow or ItemKind.StayThere;
 
         /// <summary>How many strengths it has: the beat of the Stray Hand, the clicks of the bow.</summary>
         public int Strengths => powers.Length;
@@ -251,6 +257,12 @@ namespace Lantern.Rules
         public static readonly Weapon ButtonMice = new Weapon(ItemKind.ButtonMice, HandStyle.Baton, 0, 0.10, 0.23,
             new Power(10, 1.4f));
 
+        public static readonly Weapon LongSting = new Weapon(ItemKind.LongSting, HandStyle.Line, 0.12, 0.10, 0.28,
+            new Power(15, 6f));
+
+        public static readonly Weapon ColdNose = new Weapon(ItemKind.ColdNose, HandStyle.Baton,
+            ButtonMice.Start, ButtonMice.Hit, ButtonMice.Rest, ButtonMice.Of(1));
+
         public static readonly Weapon Doorknocker = new Weapon(ItemKind.Doorknocker, HandStyle.Swing, 0.04, 0.08, 0.12,
             new Power(9, 1.2f));
 
@@ -267,6 +279,10 @@ namespace Lantern.Rules
         /// <summary>One jelly at a press; held, one after the other.</summary>
         public static readonly Weapon StayThere = new Weapon(ItemKind.StayThere, HandStyle.Shoot, 0.08, 0, 0.42,
             new Power(12, 12f, 20f, 12f / 20f));
+
+        /// <summary>An ordinary shot. The address that its hit writes is HitMarks', and the way to it ShotWays'.</summary>
+        public static readonly Weapon ReturnedPost = new Weapon(ItemKind.ReturnedPost, HandStyle.Shoot, 0.06, 0, 0.34,
+            new Power(14, 18f, 20f, 18f / 20f));
 
         /// <summary>Each piece is one drop: how they are shared out is TenDrops' to say.</summary>
         public static readonly Weapon TenDrops = new Weapon(ItemKind.TenDrops, HandStyle.Scatter, 0.2, 0, 1.46, OneDrop)
@@ -296,10 +312,17 @@ namespace Lantern.Rules
         public static readonly Weapon SnowRoller = new Weapon(ItemKind.SnowRoller, HandStyle.Roll, 0.12, 0, 0.88,
             new Power(14, 16f, 8f, 2f, 0f, fastest: 30f));
 
+        public static readonly Weapon CamelSpit = new Weapon(ItemKind.CamelSpit, HandStyle.Shoot, 0.04, 0, 0.36,
+            new Power(11, 9f, 15f, 0.6f, 10f, round: 0.2f))
+            .With(new BigSpark(0.30, 0.10, 0.60, new Power(55, 5f)));
         public static readonly Weapon ThighBone = new Weapon(ItemKind.ThighBone, HandStyle.Throw, 0.1, 0, 0.56,
             new Power(23, 9f, 16f, 2f));
         public static readonly Weapon Conker = new Weapon(ItemKind.Conker, HandStyle.Orbit, 0.1, 0.1, 0.3,
             new Power(19, 2.5f));
+
+        /// <summary>One strength, so it has no beat. All else is OtherBoot's.</summary>
+        public static readonly Weapon OtherBoot = new Weapon(ItemKind.OtherBoot, HandStyle.Swing, 0, 0.10, 0.24,
+            new Power(10, Rules.OtherBoot.Reach));
 
         private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
 
@@ -316,9 +339,12 @@ namespace Lantern.Rules
             ItemKind.Doorknocker => Doorknocker,
             ItemKind.WalkingKettle => WalkingKettle,
             ItemKind.ButtonMice => ButtonMice,
+            ItemKind.ColdNose => ColdNose,
+            ItemKind.LongSting => LongSting,
             ItemKind.PorchLight => PorchLight,
             ItemKind.SleepyBells => SleepyBells,
             ItemKind.StayThere => StayThere,
+            ItemKind.ReturnedPost => ReturnedPost,
             ItemKind.TenDrops => TenDrops,
             ItemKind.PondOnAStick => PondOnAStick,
             ItemKind.LittleUncle => LittleUncle,
@@ -327,7 +353,9 @@ namespace Lantern.Rules
             ItemKind.Icicle => Icicle,
             ItemKind.Conker => Conker,
             ItemKind.SnowRoller => SnowRoller,
+            ItemKind.CamelSpit => CamelSpit,
             ItemKind.ThighBone => ThighBone,
+            ItemKind.OtherBoot => OtherBoot,
             _ => null
         };
 

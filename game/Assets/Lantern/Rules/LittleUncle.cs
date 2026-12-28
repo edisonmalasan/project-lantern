@@ -81,6 +81,7 @@ namespace Lantern.Rules
         public bool Bridges(Spot spot) => Shape == LittleShape.Bridge && spot.Y == Hole.Mouth.Y
             && spot.X >= Hole.Mouth.X && spot.X < Hole.Mouth.X + Hole.MouthWide;
 
+        internal void Unmark() => marked = null;
         internal void Mark(int mob) => marked = mob;
 
         /// <summary>
@@ -135,7 +136,7 @@ namespace Lantern.Rules
             return null;
         }
 
-        // The one his player hit last with the baton, else the nearest.
+        // The one his player hit last with the baton or marked with a Line, else the nearest.
         private (int Mob, Body Body)? Choose(World world, IReadOnlyList<(int Mob, Body Body)> mobs)
         {
             (int Mob, Body Body)? nearest = null;

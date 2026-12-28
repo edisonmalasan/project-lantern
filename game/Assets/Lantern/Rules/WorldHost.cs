@@ -74,7 +74,11 @@ namespace Lantern.Rules
             // Where the Host has seen them, and from when on. Oldest first.
             private readonly List<(double From, Body Body)> seen = new List<(double, Body)>();
             public int LastRequest;
+            public int LastDash = int.MinValue;
+            public double LastDashAt = double.NegativeInfinity;
             public double HandChanges = SavedUp * PressesASecond;
+            public HomeHold Trip;
+            public readonly Dictionary<Guest, HomeSign> HomeWatchers = new Dictionary<Guest, HomeSign>();
             public HandMotion Swing;
             public readonly Dictionary<Guest, HandMotion> WatchingHand = new Dictionary<Guest, HandMotion>();
             // The Version of their bag that they were told of.
@@ -83,6 +87,8 @@ namespace Lantern.Rules
             public readonly Dictionary<int, MobState> Mobs = new Dictionary<int, MobState>();
             public double MobsNext;
             public double NightTwinsNext;
+            // When the Lost Postman of the Night came to them last.
+            public double MetPostman;
             // The bees and coins they know.
             public readonly HashSet<int> Bees = new HashSet<int>(), Coins = new HashSet<int>();
             // Null until they were let in. How everybody was told of it last, and which attacks hit them a moment ago.
@@ -166,6 +172,15 @@ namespace Lantern.Rules
                     .DefaultIfEmpty(new Body(float.NaN, float.NaN, 0, 0)).First();
             }
 
+            // A delayed hit can arrive after the striker has moved again.
+            public Body SeenAt(double at)
+            {
+                for (int i = seen.Count - 1; i > 0; i--)
+                    if (seen[i].From <= at)
+                        return seen[i].Body;
+                return seen[0].Body;
+            }
+
             // They were at each place until they were at the next.
             private void ForgetWhereTheyWere(double now)
             {
@@ -233,10 +248,15 @@ namespace Lantern.Rules
             falls = new LooseFalls(world, objects, loose, IsKept, IsLent);
             falls.Trickle += at => TellCue(WorldCue.Trickle, at);
             falls.Lands += at => TellCue(WorldCue.Lands, at);
+            falls.Lands += LiftsLetters;
+            falls.ComesThrough += ComesDownOn;
+            falls.MakesRoom = MakeRoom;
             threadTuning = threads ?? new ThreadTuning();
             threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
             Weapons = new WeaponHost(objects.Lamps, objects.Boxes, weapons);
+            Weapons.Helpers.NoseRemoved += DropNose;
+            Weapons.Stings.Changed += TellLineMarks;
             // The last game may have ended in the middle of a boss fight, by a crash. Before anybody is here, and before the
             // first save.
             GroundGoesBackNow();
@@ -257,6 +277,8 @@ namespace Lantern.Rules
             been = saved.Been;
             advicePlaces = AdvicePlaces.Of(saved.World, saved.Plan);
             night = saved.Night;
+            named = saved.Named;
+            beds = saved.Beds;
             this.stallPlot = ValidatePlot(world, stallPlot) ?? FindStallPlot(world, plan);
             // Before anybody comes in and hears of them.
             if (this.stallPlot != null)
@@ -334,6 +356,7 @@ namespace Lantern.Rules
             TellAllRollers(guest);
             TellAllConkers(guest);
             TellAllIce(guest);
+            TellAllFalls(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
             TellQuests(guest);
@@ -371,13 +394,20 @@ namespace Lantern.Rules
                 return;
             bool carriedBun = bunCarrier == player;
             guests.Remove(player);
+            guest.Trip = null;
+            TellHomeSigns(player, guest);
             foreach (Guest owner in guests.Values)
+            {
+                owner.HomeWatchers.Remove(guest);
                 owner.WatchingHand.Remove(guest);
+            }
             StopWatching(guest);
             LeaveCamels(player);
             blocks.Forget(player);
             things.Forget(player);
             threadsOnBlocks.Forget(player);
+            runningSpits.RemoveAll(one => one.Player == player);
+            ForgetFrost(player);
             Weapons.Forget(player);
             TakingPart.Forget(player);
             foreach ((int Mob, int Player) hit in ownHits.Keys.Where(one => one.Player == player).ToList())
@@ -389,7 +419,9 @@ namespace Lantern.Rules
             helperTrails.Remove(player);
             ForgetLoads(player);
             LetGoOfTakenBy(player);
+            kickers.Remove(player);
             RemoveBonesOf(player);
+            RemoveLinesOf(player);
             RemoveRollersOf(player);
             RemoveConker(player);
             if (guest.Who == null)
@@ -419,11 +451,14 @@ namespace Lantern.Rules
         /// Where the Host sees this player now, and which way they look. Their own movement says it, not these messages.
         /// Whoever was sent to a lamp or beside a friend is there already, until their PC has heard of it.
         /// </summary>
-        public void See(int player, Body body, bool facesLeft = false)
+        public void See(int player, Body body, bool facesLeft = false, bool jumped = false)
         {
             if (!guests.TryGetValue(player, out Guest guest) || guest.SentTo != 0)
                 return;
             guest.See(body, clock);
+            if (guest.Trip != null && !HomeHold.Still(guest.Trip.Start, body))
+                StopHome(guest, HomeResult.Cancelled);
+            Weapons.Helpers.Of(player)?.Nose?.Observe(body, clock, jumped);
             guest.FacesLeft = facesLeft;
         }
 
@@ -449,6 +484,8 @@ namespace Lantern.Rules
             if (now > clock)
                 clock = now;
             LetGoOfTheLost();
+            NightPostmanLeaves();
+            StepBoots();
             foreach (Guest guest in Everybody())
                 if (guest.Seen is Body stands)
                     guest.Still.Passes(passed, stands.X, stands.Y);
@@ -474,6 +511,8 @@ namespace Lantern.Rules
             TendSpins();
             TendTaken();
             StepBones();
+            StepSpits();
+            StepLines();
             TendJars(passed);
             StepHelpers(passed);
             StepQuests();
@@ -481,6 +520,7 @@ namespace Lantern.Rules
             StepBells(passed);
             StepMoths();
             StepLetters(passed);
+            StepLostLetters(passed);
             FlashLamps();
             StepLeaps();
             StepBalls();
@@ -498,10 +538,13 @@ namespace Lantern.Rules
             StepTraps(passed);
             TendAdvice();
             StepNight(passed);
+            StepNightPostman();
+            TellBoots();
             TellBossesHealth();
             TellWorn();
             TellDoors();
             TellHands();
+            StepGoingHome();
             foreach ((int player, Guest guest) in Players())
             {
                 TellBag(guest);
@@ -645,6 +688,7 @@ namespace Lantern.Rules
             TellAllRollers(guest);
             TellAllConkers(guest);
             TellAllIce(guest);
+            TellAllFalls(guest);
             TellAllPersonal(guest);
             ComesToLife(guest);
             TellQuests(guest);
@@ -672,7 +716,7 @@ namespace Lantern.Rules
             // The whole message is read before anything is done, also before its number counts.
             (ushort stay, int number, float x, float y, (Action<Asked> does, bool closes)) = Messages.ReadAll(reader, r =>
                 (r.ReadUInt16(), r.ReadInt32(), r.ReadSingle(), r.ReadSingle(),
-                    kind == MessageKind.Shop ? ReadShop(r) : (ReadWish(kind, r), false)));
+                    kind == MessageKind.Home ? ReadHome(r) : kind == MessageKind.Shop ? ReadShop(r) : (ReadWish(kind, r), false)));
             if (stay != guest.Stay || number <= guest.LastRequest)
                 return;
             guest.LastRequest = number;
@@ -700,11 +744,16 @@ namespace Lantern.Rules
             var asked = new Asked(player, guest, number, seen, x, y, isTooFast);
             // To a Block belongs what is truly there, a new thread ends the old one, and weapons have answers of their own:
             // those say no themselves.
-            if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Paint
+            bool wears = kind is MessageKind.Wear or MessageKind.TakeOff;
+            if (guest.Trip != null && !wears && InterruptsHome(kind))
+                StopHome(guest, HomeResult.Cancelled);
+            if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Home && kind != MessageKind.Paint
                 && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)
                 Finish(asked, Refusal.TooFast);
             else
                 does(asked);
+            if (wears)
+                StopHomeAfterWearing(guest);
             TellWorn();
             TellLoose();
         }
@@ -1078,6 +1127,11 @@ namespace Lantern.Rules
                     double touched = Messages.ReadTime(r);
                     return asked => ReturnLetter(asked, by, use, mask, touched);
                 }
+                case MessageKind.TakeLetter:
+                {
+                    int mob = r.ReadInt32();
+                    return asked => TakeLetter(asked, mob);
+                }
                 case MessageKind.StopShot:
                 {
                     HurtBy by = Messages.ReadHurtBy(r);
@@ -1104,6 +1158,14 @@ namespace Lantern.Rules
                     int use = r.ReadInt32();
                     Spot spot = Messages.ReadSpot(r);
                     return asked => TakeShape(asked, use, spot);
+                }
+                case MessageKind.DashHead:
+                {
+                    int dash = r.ReadInt32();
+                    double start = Messages.ReadTime(r);
+                    float dashX = Messages.ReadNumber(r), dashY = Messages.ReadNumber(r);
+                    bool facesLeft = PackedRecord.ReadYesOrNo(r);
+                    return asked => DashHead(asked, dash, start, dashX, dashY, facesLeft);
                 }
                 default:
                     throw new InvalidDataException("There is no such request.");

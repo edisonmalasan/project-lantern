@@ -59,13 +59,15 @@ namespace Lantern.Rules
         /// <summary>The warning is the full column. A new Block may shorten the strike.</summary>
         public static Body Beak(MobState bird, World world = null)
         {
+            float column = bird.Act == MobAct.Warns && bird.AttackAim(bird.Since).HasValue
+                ? Math.Clamp(bird.AimX, bird.X - 3, bird.X + 3) : bird.X;
             float top = bird.Y + Line.Height / 2, bottom = top - Line.Height;
             if (world != null)
                 for (int y = (int)Math.Ceiling(top) - 1; y >= Math.Floor(bottom); y--)
-                    for (int x = (int)Math.Floor(bird.X - 0.5f); x < bird.X + 0.5f; x++)
+                    for (int x = (int)Math.Floor(column - 0.5f); x < column + 0.5f; x++)
                         if (world[new Spot(x, y)].IsSolid)
                             bottom = Math.Min(top, y + 1);
-            return new Body(bird.X, (top + bottom) / 2, 1, top - bottom);
+            return new Body(column, (top + bottom) / 2, 1, top - bottom);
         }
 
         /// <summary>The head (0), left leg (1) and right leg (2). There is no box for the skin.</summary>

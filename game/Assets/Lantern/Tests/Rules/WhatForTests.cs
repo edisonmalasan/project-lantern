@@ -127,6 +127,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheOtherBootNamesTheStallAndTheCrossBootOnceTheyMetIt()
+        {
+            WhatFor card = Card(ItemKind.OtherBoot, Who(Kinds()));
+            CollectionAssert.AreEqual(new[] { Source.Stall(10) }, card.From);
+            Assert.AreEqual((108, 1, false), (card.CrumbPays, card.Unknown, card.StallTakes));
+            card = Card(ItemKind.OtherBoot, Who(Kinds(), new[] { MobKind.CrossBoot }));
+            CollectionAssert.AreEqual(new[] { Source.Stall(10), Source.MobRare(MobKind.CrossBoot) }, card.From);
+            Assert.AreEqual(0, card.Unknown);
+        }
+
+        [Test]
+        public void OnlyTheStallWantsAClaimTicket()
+        {
+            WhatFor card = Card(ItemKind.ClaimTicket, Who(Kinds()));
+            CollectionAssert.AreEqual(new[] { Source.Pairs }, card.From);
+            Assert.AreEqual((true, 0, 0, false), (card.StallTakes, card.CrumbPays, card.Unknown, card.IsForNothing));
+            foreach (ItemKind kind in ((ItemKind[])Enum.GetValues(typeof(ItemKind))).Where(kind => kind != ItemKind.None && kind != ItemKind.ClaimTicket))
+                Assert.IsFalse(Card(kind, Who(Kinds())).StallTakes, kind.ToString());
+        }
+
+        [Test]
         public void AThingNeverHeldHasItsCardToo()
         {
             WhatFor card = Card(ItemKind.RopeShot, Who(Kinds(ItemKind.Scrap)));
@@ -206,6 +227,80 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(8, Card(new Thing(ItemKind.StrayHand, 1), who).CrumbPays);
             Assert.AreEqual(16, Card(new Thing(ItemKind.StrayHand, 2), who).CrumbPays);
             Assert.AreEqual(8, Card(ItemKind.StrayHand, who).CrumbPays, "by its name: a new one");
+        }
+
+        [Test]
+        public void LongMeadowMaterialsAndTurnipLampSayWhatTheyAreFor()
+        {
+            WhatFor lantern = Card(ItemKind.TurnipLantern, Who(Kinds(ItemKind.TurnipLantern)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.TurnipLamp), lantern.Makes);
+            CollectionAssert.IsEmpty(lantern.From);
+            Assert.AreEqual(1, lantern.Unknown, "Crowcoat");
+
+            WhatFor horn = Card(ItemKind.RootHorn, Who(Kinds(ItemKind.RootHorn)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.HardHead), horn.Makes);
+
+            WhatFor lamp = Card(ItemKind.TurnipLamp, Who(Kinds()));
+            Assert.AreEqual(3, lamp.CrumbPays);
+            CollectionAssert.IsEmpty(lamp.From);
+            Assert.AreEqual(1, lamp.Unknown);
+
+            WhatFor knownLamp = Card(ItemKind.TurnipLamp, Who(Kinds(ItemKind.TurnipLantern)));
+            CollectionAssert.AreEqual(new[] { Source.Made(ItemKind.Workbench) }, knownLamp.From);
+            Assert.AreEqual(0, knownLamp.Unknown);
+        }
+
+        [Test]
+        public void WhitewoodAndDunesMaterialsAndFindsSayWhatTheyAreFor()
+        {
+            WhatFor cone = Card(ItemKind.FirCone, Who(Kinds(ItemKind.FirCone)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ConeLamp), cone.Makes);
+
+            WhatFor ice = Card(ItemKind.Ice, Who(Kinds(ItemKind.Ice)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ConeLamp, ItemKind.ThumbSkates), ice.Makes);
+
+            WhatFor fur = Card(ItemKind.Fur, Who(Kinds(ItemKind.Fur)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ThumbSkates), fur.Makes);
+
+            WhatFor gem = Card(ItemKind.SummerGem, Who(Kinds(ItemKind.SummerGem)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ThumbSkates), gem.Makes);
+
+            WhatFor longBone = Card(ItemKind.LongBone, Who(Kinds(ItemKind.LongBone)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ShadeLamp), longBone.Makes);
+
+            WhatFor skin = Card(ItemKind.StripedSkin, Who(Kinds(ItemKind.StripedSkin)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.LongSting, ItemKind.ParasolHat), skin.Makes);
+
+            WhatFor bandage = Card(ItemKind.Bandage, Who(Kinds(ItemKind.Bandage)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ShadeLamp, ItemKind.ParasolHat), bandage.Makes);
+
+            WhatFor sacking = Card(ItemKind.Sacking, Who(Kinds(ItemKind.Sacking)));
+            CollectionAssert.AreEqual(Kinds(ItemKind.ShadeLamp, ItemKind.ParasolHat), sacking.Makes);
+
+            WhatFor coneLamp = Card(ItemKind.ConeLamp, Who(Kinds()));
+            Assert.AreEqual(3, coneLamp.CrumbPays);
+            CollectionAssert.IsEmpty(coneLamp.From);
+            Assert.AreEqual(1, coneLamp.Unknown);
+
+            WhatFor knownConeLamp = Card(ItemKind.ConeLamp, Who(Kinds(ItemKind.FirCone, ItemKind.Ice, ItemKind.LampOil)));
+            CollectionAssert.AreEqual(new[] { Source.Made(ItemKind.Workbench) }, knownConeLamp.From);
+            Assert.AreEqual(0, knownConeLamp.Unknown);
+
+            WhatFor shadeLamp = Card(ItemKind.ShadeLamp, Who(Kinds()));
+            Assert.AreEqual(8, shadeLamp.CrumbPays);
+            CollectionAssert.IsEmpty(shadeLamp.From);
+            Assert.AreEqual(1, shadeLamp.Unknown);
+
+            WhatFor knownShadeLamp = Card(ItemKind.ShadeLamp,
+                Who(Kinds(ItemKind.LongBone, ItemKind.Sacking, ItemKind.Bandage, ItemKind.LampOil)));
+            CollectionAssert.AreEqual(new[] { Source.Made(ItemKind.Workbench) }, knownShadeLamp.From);
+            Assert.AreEqual(0, knownShadeLamp.Unknown);
+
+            WhatFor knownSkates = Card(ItemKind.ThumbSkates, Who(Kinds(ItemKind.Ice, ItemKind.Fur, ItemKind.SummerGem)));
+            CollectionAssert.Contains(knownSkates.From, Source.Made(ItemKind.Workbench));
+
+            WhatFor knownHat = Card(ItemKind.ParasolHat, Who(Kinds(ItemKind.StripedSkin, ItemKind.Sacking, ItemKind.Bandage)));
+            CollectionAssert.Contains(knownHat.From, Source.Made(ItemKind.Workbench));
         }
 
         [Test]

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Lantern.Rules
 {
@@ -10,6 +11,33 @@ namespace Lantern.Rules
         /// hit of its does.
         /// </summary>
         public Helpers Helpers { get; } = new Helpers();
+
+        /// <summary>What the Lines have marked. The Host says when a target is gone; Forget takes a player's away.</summary>
+        public LineMarks Stings { get; } = new LineMarks();
+
+        // Every Helper of this player goes for that enemy, or for nobody in particular. The box asks when it strikes.
+        private void FollowLine(int player, int? enemy)
+        {
+            if (enemy is int mob)
+            {
+                Helpers.Mark(player, mob);
+                Uncles.Mark(player, mob);
+            }
+            else
+            {
+                foreach (Helper helper in Helpers.AllOf(player))
+                    helper.Unmark();
+                Helpers.Bells.Of(player)?.Unmark();
+                Uncles.Of(player)?.Unmark();
+            }
+        }
+
+        /// <summary>The same with what the marks of its owner's Lines add, before an open target takes more.</summary>
+        public HitAnswer HelperHit(int owner, int enemy, int damage, double now) =>
+            HelperHit(enemy, Stings.Raised(owner, enemy, damage, now), now);
+
+        /// <summary>The same for the fist of a box.</summary>
+        public HitAnswer BoxHit(int owner, int enemy, double now) => HelperHit(owner, enemy, GrumpyBox.Damage, now);
 
         // A player has one helper key: the Kettle brings the box back, the box the Kettle, and the bells either.
         private void CallHelper(Blow blow)
@@ -23,10 +51,12 @@ namespace Lantern.Rules
                 Helpers.CallBells(blow.Player);
             else
                 Helpers.Call(blow.Player, walks);
+            if (Stings.Enemy(blow.Player) is int enemy)
+                FollowLine(blow.Player, enemy);
         }
 
         /// <summary>A player's PC says that the baton of this use was held: their Helper is sent to this Spot.</summary>
-        public HitRefusal Order(int player, int use, World world, Spot spot, Body seen, double now)
+        public HitRefusal Order(int player, int use, World world, Spot spot, Body seen, double now, WorldObjects objects = null)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -41,8 +71,9 @@ namespace Lantern.Rules
             float x = spot.X + 0.5f, y = spot.Y + 0.5f;
             if (!seen.IsWithin(helper.Kind.OrderFar + OrderSlack, x, y))
                 return HitRefusal.TooFar;
-            if (!world.Contains(spot) || CellCast.First(world, seen.X, seen.Y, x, y, 0f, false) != null)
+            if (!world.Contains(spot) || CellCast.First(world, seen.X, seen.Y, x, y, 0f, false, objects: objects) != null)
                 return HitRefusal.NothingThere;
+            Stings.Order(player, now);
             foreach (Helper one in Helpers.AllOf(player))
                 one.Order(spot, now);
             made.Planted = true;
@@ -52,9 +83,10 @@ namespace Lantern.Rules
         /// <summary>
         /// A player's PC says that a use hit the Helper of `owner`, their own or a friend's: it flies where they aimed.
         /// The first kick counts. room is all the room it was in a moment ago, for the kicker sees it late; without one,
-        /// where it is now.
+        /// where it is now. places are its actual bodies in that room, for cover.
         /// </summary>
-        public HitRefusal Kick(int player, int use, int owner, World world, double now, Body? room = null)
+        public HitRefusal Kick(int player, int use, int owner, World world, double now, Body? room = null,
+            WorldObjects objects = null, IEnumerable<Body> places = null)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -70,7 +102,7 @@ namespace Lantern.Rules
             bool shot = weapon.Shoots && !made.Blow.IsBig;
             if (shot && (made.Struck.Count > 0 || made.Stuck))
                 return HitRefusal.AlreadyHit;
-            if (!CanReach(player, made, room ?? helper.Body, world, now))
+            if (!CanReach(player, made, room ?? helper.Body, world, now, objects, places))
                 return HitRefusal.TooFar;
             if (helper.Mood != HelperMood.Whistles)
                 return helper.Mood == HelperMood.Flies || helper.HasJustWhistled(now) ? HitRefusal.TooLate : HitRefusal.NothingThere;
@@ -83,8 +115,11 @@ namespace Lantern.Rules
         }
 
         // Whether this use can have hit something there, by the way its weapon reaches.
-        private bool CanReach(int player, Made made, Body target, World world, double now)
+        private bool CanReach(int player, Made made, Body target, World world, double now, WorldObjects objects,
+            IEnumerable<Body> places = null)
         {
+            if (made.Blow.Weapon == ItemKind.OtherBoot)
+                return OtherBoot.IsInView(world, objects, made.Blow, target, places);
             Weapon weapon = Weapon.Find(made.Blow.Weapon);
             // Moths that seek a target kick nobody, nor does what runs along a thread.
             if (made.Blow.IsBig && weapon.Style == HandStyle.Hang || ThreadSpark.Runs(made.Blow))

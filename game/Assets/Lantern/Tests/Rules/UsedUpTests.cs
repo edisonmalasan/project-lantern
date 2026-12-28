@@ -16,10 +16,11 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void OnlyTheRestPotionIsUsedUpSoFar()
+        public void OnlyTheRestPotionAndTheMapLetterAreUsedUpSoFar()
         {
             ItemKind[] used = Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Where(UsedUp.Is).ToArray();
-            CollectionAssert.AreEqual(new[] { ItemKind.RestPotion }, used);
+            CollectionAssert.AreEqual(new[] { ItemKind.RestPotion, ItemKind.MapLetter }, used);
+            Assert.AreEqual(0, UsedUp.HealsPercent(ItemKind.MapLetter));
             Assert.AreEqual(30, UsedUp.HealsPercent(ItemKind.RestPotion));
             Item item = Item.Of(ItemKind.RestPotion);
             Assert.AreEqual((ItemGroup.Potion, 1, 99), (item.Group, item.Stage, item.Largest));
@@ -116,6 +117,7 @@ namespace Lantern.Tests.Rules
         {
             var bag = new Bag();
             bag.Put(3, new Stack(ItemKind.Brick, 5));
+            bag.Put(4, new Stack(ItemKind.MapLetter, 2));
             Assert.IsNull(UsedUp.BestHealing(bag));
             bag.Put(40, new Stack(ItemKind.RestPotion, 2));
             bag.Put(44, new Stack(ItemKind.RestPotion, 1));

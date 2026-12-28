@@ -245,6 +245,27 @@ namespace Lantern.Tests.Rules
 
         // ---- A blow
 
+        [Test]
+        public void IcicleShovesOnlyARealBodySeenPastCover([Values] bool seen, [Values] bool guest)
+        {
+            Opens(LostThingKind.Boot, players: guest ? 2 : 1);
+            Pc wick = pcs.Last();
+            Goes(wick, 8.5f);
+            saved.World[new Spot(Plot.X + 9, Ground + 1)] = new Block(BlockKind.Stone);
+            Set(a, "BowLeft", 10.0);
+            Play(0.7, () =>
+            {
+                Put(a, 10.5f, false);
+                Set(a, "Y", Ground + (seen ? 3f : 2.45f));
+            });
+            Put(a, 11, false);
+            Set(a, "Y", Ground + 3f);
+            Strikes(wick, a, ItemKind.Icicle);
+            if (guest)
+                Play(0.35);
+            Assert.AreEqual(seen ? HitRefusal.None : HitRefusal.NothingThere, wick.Answers.Single().Refusal);
+        }
+
         [TestCase(ItemKind.StrayHand)]
         [TestCase(ItemKind.Icicle)]
         public void ABlowShovesThreeBlocksAndDoesNothingElse(ItemKind weapon)

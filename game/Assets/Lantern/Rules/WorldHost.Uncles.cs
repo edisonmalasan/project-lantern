@@ -27,7 +27,7 @@ namespace Lantern.Rules
                     continue;
                 HitTarget target = near.Find(one => one.Enemy == enemy).Target;
                 if (!Stopped(target, uncle.Body))
-                    Hurt(target, uncle.Owner, Weapons.HelperHit(enemy, LittleUncle.Damage, clock).Damage, uncle.Body.X, byHelper: true,
+                    Hurt(target, uncle.Owner, Weapons.HelperHit(uncle.Owner, enemy, LittleUncle.Damage, clock).Damage, uncle.Body.X, byHelper: true,
                         origin: uncle.Body);
             }
         }

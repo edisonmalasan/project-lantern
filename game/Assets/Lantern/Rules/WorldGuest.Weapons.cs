@@ -43,11 +43,21 @@ namespace Lantern.Rules
         /// <summary>Another player used a weapon: show it, and let what flies fly.</summary>
         public event Action<Blow> WeaponUsed;
 
+        /// <summary>
+        /// The Host took the address off this use of the player's own: its shot follows nobody. Give a new Shot of it to
+        /// ShotsInTheAir.Add, which flies it from the throw on. Put a shot into the air before Use, for the Host's own player
+        /// hears this at once.
+        /// </summary>
+        public event Action<Blow> ShotFliesStraight;
+
         /// <summary>That use of that player was broken off before its blow.</summary>
         public event Action<int, int> UseBrokenOff;
 
         /// <summary>Another player batted the stone of this thrower and this use: give it to SkipStone.Bat.</summary>
         public event Action<int, int, StoneBat> Turned;
+
+        /// <summary>Our own bat began elsewhere. For this thrower and use, give the flight and bat to SkipStone.CorrectBat.</summary>
+        public event Action<int, int, int, StoneBat> BatCorrected;
 
         /// <summary>
         /// What the Host says to a hit of this player: the damage it did, or why it does not count. Its Light comes by itself.
@@ -72,6 +82,9 @@ namespace Lantern.Rules
         /// </summary>
         public event Action<int, bool, int> BoxPunches;
 
+        /// <summary>For the Light display while waiting. The Host sets the actual price.</summary>
+        public int SparkDiscount { get; set; }
+
         /// <summary>
         /// This player used a weapon. For what is wound or held, say it with the shot, and a Big Spark when it leaves the
         /// hand. Its Player is not looked at.
@@ -82,7 +95,8 @@ namespace Lantern.Rules
                 return;
             // First, for the Host's own player has the answer before Ask is over.
             if (blow.IsBig)
-                casts.Add((blow.Use, BigSpark.Price()));
+                casts.Add((blow.Use, BigSpark.Price(SparkDiscount)));
+            GuessBoot(blow);
             Ask(MessageKind.Use, player, writer => Messages.Write(writer, blow));
         }
 
@@ -122,7 +136,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// This use of this player batted the stone of that thrower, which was in that flight. The bat's Player is not
-        /// looked at.
+        /// looked at. Predict with SkipStone.Bat first, since the Host's own player can hear BatCorrected at once.
         /// </summary>
         public void Bat(int use, int thrower, int throwUse, int flight, StoneBat bat, Body player)
         {
@@ -230,7 +244,7 @@ namespace Lantern.Rules
             {
                 case MessageKind.Used:
                     Blow blow = Messages.ReadAll(reader, r => Messages.ReadBlow(r, r.ReadInt32()));
-                    WeaponUsed?.Invoke(blow);
+                    (blow.Player == Player ? ShotFliesStraight : WeaponUsed)?.Invoke(blow);
                     return true;
                 case MessageKind.BrokenOff:
                 {
@@ -240,9 +254,19 @@ namespace Lantern.Rules
                 }
                 case MessageKind.Turned:
                 {
-                    (int thrower, int use, StoneBat bat) = Messages.ReadAll(reader, r =>
-                        (r.ReadInt32(), r.ReadInt32(), Messages.ReadBat(r, r.ReadInt32())));
-                    Turned?.Invoke(thrower, use, bat);
+                    var (thrower, use, bat, flight) = Messages.ReadAll(reader, r =>
+                    {
+                        int owner = r.ReadInt32(), thrown = r.ReadInt32();
+                        StoneBat accepted = Messages.ReadBat(r, r.ReadInt32());
+                        int corrected = accepted.Player == Player ? r.ReadInt32() : 0;
+                        if (accepted.Player == Player && corrected <= 0)
+                            throw new InvalidDataException("A bat cannot correct the original throw.");
+                        return (owner, thrown, accepted, corrected);
+                    });
+                    if (flight == 0)
+                        Turned?.Invoke(thrower, use, bat);
+                    else
+                        BatCorrected?.Invoke(thrower, use, flight, bat);
                     return true;
                 }
                 case MessageKind.HitAnswers:
@@ -259,7 +283,10 @@ namespace Lantern.Rules
                     if (what == WeaponAsk.Tune && Ground != null)
                         Objects.Boxes.Of(number)?.Silence();
                     if (what == WeaponAsk.Use)
+                    {
                         casts.RemoveAll(one => one.Use == number);
+                        bootGuesses.RemoveAll(kick => kick.Use == number);
+                    }
                     WeaponRefused?.Invoke(what, number, why);
                     return true;
                 }

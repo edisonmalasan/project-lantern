@@ -25,6 +25,13 @@ namespace Lantern.Rules
             Since = since;
         }
 
+        /// <summary>Whether it gets anywhere: there may be a wall beside it.</summary>
+        internal bool Moves => Right ? ToX > FromX : ToX < FromX;
+
+        /// <summary>The same, and no further than this.</summary>
+        internal MobPush AtMost(float far) =>
+            new MobPush(FromX, Right ? Math.Min(ToX, FromX + far) : Math.Max(ToX, FromX - far), Right, Since);
+
         public bool IsOver(double now) => now >= Since + Lasts;
 
         /// <summary>Where its middle is then.</summary>
@@ -74,27 +81,42 @@ namespace Lantern.Rules
             return true;
         }
 
-        /// <summary>The push of that hit, if there is one. Ask it after TryHang: one that hangs is not pushed.</summary>
+        /// <summary>The push of that hit; null if nothing moves it, and then a later one may at once. Ask it after TryHang: one that hangs is not pushed.</summary>
         public MobPush? Push(World world, WorldObjects objects, int mob, MobState it, float dirX, float dirY, double now)
         {
             Jelly jelly = all[mob];
             // Its warning shows where the attack will be.
             if (jelly.Hanging != null || it.Act == MobAct.Warns || it.Act == MobAct.Strikes || it.Act == MobAct.Slides
-                || Camel.IsAttack(it.Act) || now < jelly.PushedAt + PushEvery
+                || Camel.IsAttack(it.Act) || !MayPush(mob, now)
                 || Math.Abs(dirY) > Math.Abs(dirX) * Math.Tan(Steepest * Math.PI / 180))
                 return null;
+            var push = new MobPush(it.X, FarthestX(world, objects, it, dirX > 0), dirX > 0, now);
+            if (!push.Moves)
+                return null;
+            Pushed(mob, now);
+            return push;
+        }
+
+        /// <summary>Whether its last push is long enough ago, whoever's that was and with whichever weapon.</summary>
+        public bool MayPush(int mob, double now) => !all.TryGetValue(mob, out Jelly jelly) || now >= jelly.PushedAt + PushEvery;
+
+        /// <summary>It is pushed. No wall holds it for that: only Hit puts jelly on.</summary>
+        public void Pushed(int mob, double now)
+        {
+            if (!all.TryGetValue(mob, out Jelly jelly))
+                all.Add(mob, jelly = new Jelly());
             jelly.PushedAt = now;
-            return new MobPush(it.X, FarthestX(world, objects, it, dirX > 0), dirX > 0, now);
         }
 
         /// <summary>
         /// A push by something else than the jelly: as far, and as little for a large one, one on a wall or in its attack. Null if
         /// it is not pushed.
         /// </summary>
-        public static MobPush? OrdinaryPush(World world, WorldObjects objects, MobState it, bool right, double now) =>
+        public static MobPush? OrdinaryPush(World world, WorldObjects objects, MobState it, bool right, double now,
+            float far = PushFar) =>
             !CanBeMoved(world, it) || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes or MobAct.Slides or MobAct.Along || Camel.IsAttack(it.Act)
                 ? (MobPush?)null
-                : new MobPush(it.X, FarthestX(world, objects, it, right), right, now);
+                : new MobPush(it.X, FarthestX(world, objects, it, right, far), right, now);
 
         /// <summary>Whether a wall takes hold of it now. Then it hangs as it is, until LetGo.</summary>
         public bool TryHang(World world, WorldObjects objects, int mob, MobState it, MobStops stops, double now)
@@ -159,11 +181,11 @@ namespace Lantern.Rules
         private static bool IsWall(World world, WorldObjects objects, Spot spot) =>
             world[spot].IsSolid && world[spot].Shape == BlockShape.Full || objects.IsShutDoor(spot);
 
-        private static float FarthestX(World world, WorldObjects objects, MobState it, bool right)
+        private static float FarthestX(World world, WorldObjects objects, MobState it, bool right, float far = PushFar)
         {
             Mob mob = it.Line;
             int way = right ? 1 : -1;
-            float nose = it.X + way * mob.Width / 2, end = nose + way * PushFar;
+            float nose = it.X + way * mob.Width / 2, end = nose + way * far;
             int low = (int)Math.Floor(it.Y - mob.Height / 2 + Body.Touch), high = (int)Math.Ceiling(it.Y + mob.Height / 2 - Body.Touch) - 1;
             // The columns that its nose comes into, one after the other.
             int first = right ? (int)Math.Ceiling(nose - Body.Touch) : (int)Math.Floor(nose + Body.Touch) - 1;
@@ -171,7 +193,7 @@ namespace Lantern.Rules
                 for (int y = low; y <= high; y++)
                     if (world[new Spot(x, y)].IsSolid || objects.IsShutDoor(new Spot(x, y)))
                         return (right ? x : x + 1) - way * mob.Width / 2;
-            return it.X + way * PushFar;
+            return it.X + way * far;
         }
     }
 }

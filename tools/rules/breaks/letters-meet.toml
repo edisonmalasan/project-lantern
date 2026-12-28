@@ -1,0 +1,163 @@
+# Where the letters (#96) meet going home, loose ground, Cold Nose, Long Sting, shut doors and The Other Boot.
+
+[[break]]
+name = "a letter goes home with its carrier"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "            if (CarriesLetter(player))\n                return HomeResult.Letter;\n"
+new = ""
+
+[[break]]
+name = "a thread is named before the letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesLetter(player))"
+new = "if (ThreadOf(player).IsNothing && HoldersOf(ThreadEnd.OnPlayer(player)).Count == 0 && CarriesLetter(player))"
+
+[[break]]
+name = "a fight is named before the letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesLetter(player))"
+new = "if (!IsAnyFight && CarriesLetter(player))"
+
+[[break]]
+name = "no PC can read the answer about a letter"
+file = "game/Assets/Lantern/Rules/HomeMessage.cs"
+old = "(int)HomeResult.Letter)"
+new = "(int)HomeResult.Bun)"
+
+[[break]]
+name = "a letter is lost under what comes down"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            falls.Lands += LiftsLetters;\n"
+new = ""
+
+[[break]]
+name = "a letter goes up wherever something lands"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "at.X != foot.X || at.Y < foot.Y"
+new = "at.Y < foot.Y"
+
+[[break]]
+name = "a letter goes up into what landed"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "while (world.Contains(at) && world[at].IsSolid)"
+new = "if (world.Contains(at) && world[at].IsSolid)"
+
+[[break]]
+name = "a bowing Postman stays in the mouth of the Nose"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "                LetGoOfTaken(it.Mob);\n"
+new = ""
+
+[[break]]
+name = "a bowing Postman stays on the wall"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "                LetGoOfWall(it.Mob);\n"
+new = ""
+
+[[break]]
+name = "the falling boot ends the peace"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = "\n            && !(target.On == HitOn.Mob && IsAtPeace(target.Number));"
+new = ";"
+
+[[break]]
+name = "a sting jumps to a Postman at peace"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "IsLeftAlone(id) || "
+new = "mob.Line.IsLeftAlone || "
+
+[[break]]
+name = "the way goes through a shut door"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = " || objects?.IsShutDoor(spot) == true"
+new = ""
+
+[[break]]
+name = "a door that shuts makes no new search"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = " + (objects?.VersionOf(chunk) ?? 0)"
+new = ""
+
+[[break]]
+name = "whoever aims sees through a shut door"
+file = "game/Assets/Lantern/Rules/ShotWays.cs"
+old = "Shot.Radius, false, objects: objects)"
+new = "Shot.Radius, false)"
+
+[[break]]
+name = "what follows flies through a shut door"
+file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
+old = " Radius, false, objects: objects);"
+new = " Radius, false);"
+
+[[break]]
+name = "what follows sees a way through a shut door"
+file = "game/Assets/Lantern/Rules/Shot.Follow.cs"
+old = "x, y, radius, false, objects: objects)"
+new = "x, y, radius, false)"
+
+[[break]]
+name = "the shots in the air pass no doors on"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = "seen, Ways, objects)"
+new = "seen, Ways)"
+
+[[break]]
+name = "the Night is named before the letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesLetter(player))"
+new = "if (!IsNightRunning && CarriesLetter(player))"
+
+[[break]]
+name = "a bowing Postman stays in his jar"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "                if (jars.On(HitTarget.Mob(it.Mob)) is GlassJar jar)\n                    Breaks(jar);\n"
+new = ""
+
+[[break]]
+name = "the peace goes by his act"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "lostLetters.TryGetValue(mob, out Lost lost) && lost.Letter.Is == LetterPlace.Carried;"
+new = "MobsThere[mob].Act == MobAct.Follows;"
+
+[[break]]
+name = "the falling boot asks for his act"
+file = "game/Assets/Lantern/Rules/WorldHost.BootFall.cs"
+old = "IsAtPeace(target.Number)"
+new = "MobsThere[target.Number].Act == MobAct.Follows"
+
+[[break]]
+name = "a sting's mark asks for his act"
+file = "game/Assets/Lantern/Rules/WorldHost.Lines.cs"
+old = "IsLeftAlone(id) || "
+new = "mob.Line.IsLeftAlone || mob.Act == MobAct.Follows || "
+
+[[break]]
+name = "Helpers ask for his act"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "!IsLeftAlone(mob)"
+new = "!(MobsThere[mob].Line.IsLeftAlone || MobsThere[mob].Act == MobAct.Follows)"
+
+[[break]]
+name = "whoever has a letter lying there is at peace"
+file = "game/Assets/Lantern/Rules/WorldHost.LostLetter.cs"
+old = "lostLetters.TryGetValue(mob, out Lost lost) && lost.Letter.Is == LetterPlace.Carried;"
+new = "lostLetters.ContainsKey(mob);"
+
+[[break]]
+name = "his letters fly through a shut door"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "clock - thrown.AdvancedTo, objects)"
+new = "clock - thrown.AdvancedTo)"
+
+[[break]]
+name = "a letter flies back through a shut door"
+file = "game/Assets/Lantern/Rules/WorldHost.Postman.cs"
+old = "platformsStop: false, objects: objects)"
+new = "platformsStop: false)"
+
+[[break]]
+name = "a wall takes a bowing Postman"
+file = "game/Assets/Lantern/Rules/WorldHost.Jelly.cs"
+old = "!bows.ContainsKey(mob) && "
+new = ""

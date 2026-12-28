@@ -53,7 +53,7 @@ namespace Lantern.Rules
         /// on; skips: how many their PC counted.
         /// </summary>
         public HitRefusal Bat(int player, int use, int thrower, int throwUse, int flight, float x, float y, float dirX,
-            float dirY, bool facesLeft, double leaves, int skips, World world, double now, out StoneBat accepted)
+            float dirY, bool facesLeft, double leaves, int skips, World world, double now, out StoneBat accepted, WorldObjects objects = null)
         {
             accepted = default;
             if (!stones.TryGetValue((thrower, throwUse), out InAir one))
@@ -100,6 +100,13 @@ namespace Lantern.Rules
             float across = x - state.X, upwards = y - state.Y;
             if (!(distance <= most && across * across + upwards * upwards <= BatSlack * BatSlack))
                 return HitRefusal.TooFar;
+
+            if (made.Blow.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, made.Blow, there))
+                return HitRefusal.TooFar;
+
+            // Allow for lag along a clear path. A bat cannot move the hold across cover.
+            if (CellCast.First(world, state.X, state.Y, x, y, 0f, platformsStop: false, objects: objects) != null)
+                (x, y) = (state.X, state.Y);
 
             // A count of skips that is nearly the Host's own stands.
             int counted = skips >= 0 && Math.Abs((long)skips - state.Skips) <= 1 ? skips : state.Skips;
@@ -161,7 +168,8 @@ namespace Lantern.Rules
         /// A player's PC says that a note of theirs struck. The strength is the Host's own, from its Blocks. way: by which of
         /// the four lines of a Big Spark, LowNote.Ways.
         /// </summary>
-        public HitAnswer HitNote(int player, int use, int enemy, Body target, bool boss, World world, double now, int way = 0)
+        public HitAnswer HitNote(int player, int use, int enemy, Body target, bool boss, World world, double now, int way = 0,
+            IEnumerable<Body> places = null)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -183,7 +191,8 @@ namespace Lantern.Rules
 
             int light = NoEnemyIn(made.Struck) && !made.Blow.IsBig ? 1 : 0;
             made.Struck.Add((0, enemy));
-            return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, line.DamageOn(world, target, boss), now), light);
+            int noteDamage = boss ? BodiesForCover(target, places).Max(body => line.DamageOn(world, body, boss)) : line.Damage;
+            return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, noteDamage, now), light);
         }
 
         // From the target to the line: where it runs in the Host's World, and straight on as far as a note ever gets,
@@ -227,6 +236,7 @@ namespace Lantern.Rules
         public WeaponHost(PlantedLamps lamps = null, GrumpyBoxes boxes = null, Func<ItemKind, Weapon> weapons = null)
         {
             find = weapons ?? Weapon.Find;
+            Stings.Aim += FollowLine;
             Lamps = lamps ?? new PlantedLamps();
             Boxes = boxes ?? new GrumpyBoxes();
         }

@@ -117,9 +117,14 @@ namespace Lantern.Rules
             guest.Fight = guest.Seen is Body there ? FightAt(there) : null;
             guest.Life.Falls(guest.Seen is Body fallen && Falling.BecomesGhost(fallen, StandingFriendsOf(player, fallen)), clock);
             Weapons.Marks.Falls(player);
+            if (Weapons.Helpers.Of(player)?.Nose != null)
+                Weapons.Helpers.Remove(player);
             RemoveConker(player);
+            EndBoots(player);
             LetGoOfTakenBy(player);
             RemoveBonesOf(player);
+            RemoveLinesOf(player);
+            Weapons.Stings.Forget(player);
             LeaveCamels(player);
             EndThreads(player);
             EndSnaresOn(player, SnareEnd.Over);
@@ -224,7 +229,7 @@ namespace Lantern.Rules
                 HurtBy by = HurtBy.Mob(mob, it);
                 dangers[by] = (it.Line, null, clock, 0);
                 if (it.Kind == MobKind.LostPostman && it.Act == MobAct.Strikes && !letters.ContainsKey(by))
-                    letters.Add(by, new LetterThrow(it));
+                    letters.Add(by, new LetterThrow(it, IsNightRunning));
             }
         }
 

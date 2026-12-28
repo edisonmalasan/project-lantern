@@ -69,11 +69,16 @@ namespace Lantern.Rules
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
                 Weapons.Doors.Gone(HitTarget.Boss(now.Boss).Enemy);
+                EndLineMarks(HitTarget.Boss(now.Boss), now.Phase == BossPhase.Beaten && bossBodies.TryGetValue(now.Boss, out var lastBody)
+                    ? lastBody.Body : null);
                 Weapons.Marks.Gone(HitTarget.Boss(now.Boss));
                 ForgetStop(HitTarget.Boss(now.Boss));
                 fires.Out(HitTarget.Boss(now.Boss));
                 ForgetParts(there);
             }
+            // The part that belongs to him: an address stands on it alone.
+            if (now.Phase != BossPhase.Fighting || now.PartHealth == 0)
+                Weapons.Marks.Gone(HitTarget.BossPart(now.Boss));
             if (!now.IsOnlyHurtSince(there.Told))
                 TellBoss(there, newlyOwed);
             if (wakes)
@@ -187,6 +192,7 @@ namespace Lantern.Rules
             BossThere there = Fighting(boss);
             if (there.Snare != null || !guests.TryGetValue(player, out Guest guest) || !guest.Stands)
                 return false;
+            StopHome(guest, HomeResult.Cancelled);
             there.Snare = new BossSnare(player, clock);
             there.SnareHits = 0;
             TellEverybody(AboutSnare(boss, there.Snare.Value));

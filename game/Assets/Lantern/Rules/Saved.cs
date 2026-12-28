@@ -150,6 +150,9 @@ namespace Lantern.Rules
         /// <summary>Where each character wakes: Waking.Place.</summary>
         public readonly LastLamps Lamps = new LastLamps();
 
+        /// <summary>In which bed each character rested last (#101).</summary>
+        public readonly OwnBeds Beds = new OwnBeds();
+
         /// <summary>What hour it is there. The Host lets it pass while the World is open.</summary>
         public readonly WorldClock Clock = new WorldClock();
 
@@ -170,6 +173,9 @@ namespace Lantern.Rules
 
         /// <summary>Schedule, phase and progress of the Night of Lost Things.</summary>
         public readonly WorldNight Night = new WorldNight();
+
+        /// <summary>The chest that a map letter has named to each character.</summary>
+        public readonly NamedChests Named = new NamedChests();
 
         public WorldResidents Residents { get; internal set; } = new WorldResidents();
 
