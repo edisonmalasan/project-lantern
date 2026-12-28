@@ -12,14 +12,14 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-28, 22:02, Asia/Manila)
 
-Working now: Producer, Gameplay Programmer, Lead Programmer, Level Designer, Writer Designer and Artist. That is six, the most at one time.
+Working now: Producer, Game Designer, Lead Programmer, Level Designer, Writer Designer and Artist. That is six, the most at one time.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | Counts (`going-home`, `paint-tools`, `camel-spit`, `cold-nose`; next `falling-news`, `cold-nose-fetch`, `long-sting`), merges (`merge/paint`, `merge/sand`, `merge/home`), reviews | Counts finishing |
-| **Gameplay Programmer** | Working | Mends The Other Boot (`feat/boot-mend`) after the Game Designer's review. Going home (`feat/going-home-2`) and your own bed (`feat/own-bed` `9e929be0`) passed, and the *Latchkey* by a helper (`feat/latchkey` `a912954e`) | Review & count |
+| **Gameplay Programmer** | Free | The Boot's mend is done, rules green | Mends from that review; then joins The Boot onto the weapons |
 | **Level Designer** | Working | `#91`, the finds of the lands: lamps, Hard Head, recipes (`feat/land-finds`). The painter's tools (`feat/paint-tools` `f872cb6b`) and the door in Peg's room (`feat/peg-door` `6e1b3dac`) passed their reviews and wait for their counts | Producer review & count |
-| **Game Designer** | Free | Reviewed The Other Boot: mend. Next: a second look at the mend | A free place |
+| **Game Designer** | Working | Second look at The Boot's mend, `feat/boot-mend` (`aa3ed8dc`) | The next review in line |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | [Verdict](../design-system/verdict-house-and-lamps.md) on the House furniture, lamps and icon sheets is merged. Next: look at the Artist's mends | The mends |
 | **Writer Designer** | Working | `#96` slice 6, the Lost Postman comes in the Night (`feat/postman-night`). Slices 3 to 5 passed their reviews (`feat/returned-post` `0cb23b13`) | Producer review & count |
