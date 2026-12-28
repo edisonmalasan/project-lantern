@@ -410,15 +410,20 @@ namespace Lantern.Tests.Rules
 
             // 2. Built back wall inside air is fine; Block / Lamp / PlantedLamp / Box in air -> WaitAir (beats WaitBuilt & WaitBoss).
             SetupWorld();
-            reed = JoinedHere(1);
+            reed = JoinedHere(1, plot.X + 10.5f);
             saved.Bosses.IsBeaten(Hush.Number);
             world[new Spot(plot.X + 5, plot.Y + 5)] = world[new Spot(plot.X + 5, plot.Y + 5)].Walled(WallKind.BuiltStone);
             world[new Spot(StallRect.X, StallRect.Top + 10)] = new Block(BlockKind.Stone).Placed(BlockKind.Stone);
             host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));
-            saved.Objects.Put(new WorldObject(ItemKind.Lamp, new Spot(plot.X + 10, plot.Y + 1))); // WaitAir!
+            Spot lampSpot = new Spot(plot.X + 10, plot.Y + 1);
+            Assert.AreEqual(Refusal.None, reed.Guest.PutObject(5, lampSpot, reed.Body, Array.Empty<Body>()));
+            Step(0.05);
+            Assert.IsNotNull(saved.Objects[lampSpot]);
             JumpTo(1, WorldClock.BrightLasts - WorldNight.WarningSeconds);
             Assert.AreEqual(new NightNotice(NightNoticeKind.BlockedAtWarning, NightWaitReason.WaitAir), reed.Notices.Last());
-            saved.Objects.Remove(new Spot(plot.X + 10, plot.Y + 1));
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeObject(lampSpot, reed.Body));
+            Step(0.05);
+            Assert.IsNull(saved.Objects[lampSpot]);
 
             // 3. WaitBuilt beats WaitBoss; check exact 10 vs 11 up & down, east/west outside plot, and World-maker tree.
             JumpTo(1, WorldClock.BrightLasts);
