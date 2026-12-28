@@ -20,12 +20,12 @@ Written 2026-12-29 by the Writer Designer (AI), for the Producer, the Level Desi
 | The Whitewood and the Dunes: ground, drawn pieces, plants, the two ways at row 386, the ice hall and the tomb | **3A.2:** the 23 nooks and what lies in them |
 | The Great Cave, the Old Mine, the Mother Lode | **3c, 3d, 3g, 3h, 3i, 3C:** their rooms, ground and traps |
 | The shaft and landing in the Big Green (1600–1603) | The nook at the end of it |
-| Ordinary chambers with their kinds, ledges, hooks and side passages; the finds of today | More finds than today's World has (question 4) |
+| Ordinary chambers with their kinds, ledges, hooks and side passages; the finds of today | More finds than today's World has |
 | Turning the finished World round | |
 
 **What is reserved for a later slice stays whole natural stone,** with one exception: a road runs through it where the Plan says so. The street crosses the Wheelhouse, the Dark Square, the Ballroom and the steam valve; the upper Caverns road the first shrine, the Webs, the Glass Cave, the Great Pipe and the spring plate; the lower one the Great Pipe, the second shrine, the Hanging Rain and the popper mine (and the Great Cave and the Old Mine, which are built here). Without the road through them nobody could walk. Each later slice puts its room round that road.
 
-**Nobody is offered a Small World yet.** `Larger` stays what a new World is, until the Producer says otherwise (question 3).
+**Nobody is offered a Small World yet.** `Larger` stays what a new World is, until the lands that are plain stone here have their ground.
 
 ---
 
@@ -83,8 +83,10 @@ Numbers in brackets are the steps' rows of random numbers.
 5. **The four roads,** from the Plan: floor at 350, 250, 140 and 56, six clear above. The upper Caverns road dips to 228 between 152 and 247.
 6. **The shafts:** the eight from road to road, the one at 900 on down to floor 2, the two of the dip, the Big Green's with its landing at 399, and the seed's seven with their drifts. All 4 wide with `CutShaft`, a Platform every third row counted from the lower floor, beginning anew at each road.
 7. The ways at 386 under the side lands, then the great places at their fixed columns: ice hall 520, tomb 1302, Great Cave 530, Old Mine 710 with its lift to 250, Mother Lode 1010 with its shaft to 140 (54, 55 only for what they draw besides their place).
-8. A lamp stand at each stair foot (question 5).
-9. **Ordinary chambers** (57): for each floor, slot by slot from the west: 20 to 40 wide, 8 to 14 high, centred in 48 columns beginning at 16 + 48 s. Passage to the nearest shaft along its floor, three high; if a chamber of the same floor lies on the way, the passage ends there, for that one goes on. **Skipped,** without a new draw, if chamber or passage would cut anything reserved that is no road, or leaves less than one column to it. Two that a shaft runs through need no passage. Then kinds (51), ledges (4), what is in them (52).
+8. An unlit lamp stand (`FindKind.UnlitLamp`) at each stair foot outside the four named rooms.
+9. **Ordinary chambers** (57): for each of the floors 190 and 304, slot by slot from the west: 20 to 40 wide, 8 to 14 high, centred in 48 columns beginning at 16 + 48 s. Passage to the nearest shaft along its floor, three high; if a chamber of the same floor lies on the way, the passage ends there, for that one goes on. **Skipped,** without a new draw, if chamber or passage would cut anything reserved that is no road, or leaves less than one column to it. Two that a shaft runs through need no passage. One free slot at 190 is the Lamplighter's Room (46).
+   **The City's row at 386** comes after them: slots 14 to 22, sizes from the same step 57, skipped by the same rule, but each joined to its neighbour along the floor, as today, and the first and last to the ways at 386 of the side lands. Wherever a Meadow shaft goes through the row, it meets it. Peg's slot is 14 or 15 (13), and 15 if 14 was skipped; three of the others are Lampcap Cellars (46). Fewer than 6 of the 9 is `NoRoom`. Peg's cellar is cut at 373–380 as `DigPegsCellar` does it.
+   Then kinds (51), ledges (4), what is in them (52). A chamber has the kinds of the land that its middle is in.
 10. Rough walls (6), loose ground (8). None over a road, a shaft or a way of the Plan: nothing may fall into the way home.
 11. The side lands' ground (48, 49), their pieces, niches (53) and plants (50).
 12. Finds (10), slopes, `SkyFrom` as today, `LowestGround` **420** (the sheet's; today's maker takes the lowest dry ground, which a pond moves), the fixed places City and Belfry.
@@ -116,7 +118,7 @@ It swaps in place, a row at a time, so that there is never a second World in mem
 
 - Six fixed numbers hold them already: three seeds of 400 × 120 (`TheSameSeedGivesTheSameWorldForEver`), three of 800 × 240 (`TheSameSeedGivesTheSameLargerWorldForEver`). They are made from every Block and the whole Plan. **No slice of this ticket may change one of the six.** If one changes, the slice is wrong, not the number.
 - Three seeds do not go through every branch. Slice 1 and slice 2, which touch shared code, therefore also compare **100 seeds of `Larger` once:** `tools/world.py` prints one number out of the numbers of seeds 1 to 100, on `feat/small-plan` before and on the slice after. The report names both. It is no test that stays: it would cost 30 seconds in every run.
-- Small gets fixed numbers of its own at the end of slice 7, not before: until then each slice changes it on purpose. Nobody has a Small World until then.
+- Small gets fixed numbers of its own at the end of slice 8, not before: until then each slice changes it on purpose. Nobody has a Small World until then.
 
 ---
 
@@ -143,7 +145,7 @@ So making one takes well under 200 MB on top of the game. The limit is [1 GB for
 | Blocks | 0.25 to 0.3 MB | 1,197 Chunks at 211 bytes |
 | Plan and objects | 0.05 to 0.1 MB | |
 | Saving while one plays | 10 pictures of 128 Chunks, 0.6 ms each on this PC without Unity | writing goes on another thread already |
-| Opening | not known | slice 7 measures it |
+| Opening | not known | slice 8 measures it |
 
 ### 5.4 Time to make one
 
@@ -168,7 +170,7 @@ If it takes longer than 5 s, the walk that digs is the first to change: Chunk by
 `WorldCheck` as today, plus `WorldCheck.Small.cs`.
 
 - **As they are, with this recipe's numbers:** C01, C02, C04, C05, C08, C09, C10 to C13, C16, C17, C18, C20, C21, C25, C62, C63, C66, C67.
-- **Not asked of Small until 3b:** C07 and C14 (ores). **Until its question is answered:** C64 (Peg). C06 and C19 ask for the Street Lamp and the near entrance; they stay, if the answer to question 4 is yes.
+- **Not asked of Small until 3b:** C07 and C14 (ores). C06, C19 and C64 (the Street Lamp, the near entrance, Peg) begin with slice 7.
 - C03 and C15 count what this recipe says; C65 counts brass and is asked without that line until 3b.
 
 New:
@@ -176,7 +178,7 @@ New:
 | | What it asks |
 |---|---|
 | **S1 The way home on foot** | With a walker that **only walks and jumps** (3 up, 5 across; no dash, no thread, no digging), from the start: down one of the Meadow's shafts to the street, along each of the four roads to both ends, up and down each of the eight shafts, to the bottom at 900, to the landing of Rare 2 by the street. And back. Whoever has just begun can do all of it |
-| **S2 Every place** | With the walker of today (dash and thread, no digging), there and back: the surface from column 2 to 1997, each of the seven shafts, both ways at 386, each door of the five great places, each ordinary chamber. By digging: Crumb |
+| **S2 Every place** | With the walker of today (dash and thread, no digging), there and back: the surface from column 2 to 1997, each of the seven shafts, both ways at 386, each door of the five great places, each ordinary chamber, Peg's door. By digging: Crumb and Peg |
 | **S3 Nothing was cut** | Every reserved place that is not built yet is whole natural ground, but for the roads that the Plan lets through |
 | **S4 The ways are clear** | Each road is six clear above its floor from end to end, but for Platforms of a shaft; nothing loose lies over a way |
 
@@ -194,7 +196,7 @@ The `rules` run has about 2 of its 10 minutes left (7 min 55 s in the run above)
 
 ## 7. Slices
 
-Each is merged alone. Lists of mistakes go to `tools/rules/breaks/small-ground-N.toml`. From slice 7 on, the fixed numbers of Small go into `does_not_count`.
+Each is merged alone. Lists of mistakes go to `tools/rules/breaks/small-ground-N.toml`. From slice 8 on, the fixed numbers of Small go into `does_not_count`.
 
 ### Slice 1: the same Worlds, faster, and the measuring
 
@@ -258,22 +260,36 @@ Steps 7 (the ways at 386, ice hall, tomb) and 11. C66.
 
 *Planted mistakes:* the land's ground ends at 340; snow lies under a drawn piece; the way at 386 stops at the hall's wall; plants ignore the reserved places; the sand is laid west.
 
-### Slice 6: the great places and the ordinary chambers
+### Slice 6: the great places and the chambers at 190 and 304
 
-Steps 7 (the rest), 9, 10 and 12. C15, C67, S2.
+Steps 7 (the rest), 8, 9 without the City's row, and 10. C67, S2.
 
 1. **Which slots are free** (counted in section 8): *given* the Plan with the largest and with the smallest chambers, *then* those slots, written out.
 2. *Given* a drawn Plan with one place that a chamber would touch, one that its passage would touch, and one beside it with a column between: skipped, skipped, built. And the next slot is not drawn anew.
 3. A chamber whose passage meets another one ends there, and S2 passes for both.
 4. The Mine's lift is climbed from 141 to 251, the Lode's shaft from its floor to 141, and the lower road goes through the Great Cave by its low way.
-5. No two neighbours of the same kind, as today; City kinds only in 682–1107 and 270–410.
+5. No two neighbours of the same kind, as today; City kinds only where the middle is in 682–1107 and 270–410.
 6. Rubble and silt over no way, on 10 seeds.
+7. A lamp stand at each stair foot, none of them lit.
 
-*Planted mistakes:* a place may be touched; only the chamber is asked and not its passage; the passage goes to the farther shaft; a skipped slot takes no numbers, so that all others change; the chamber is not centred; the lift ends at 250; rubble is laid over a shaft.
+*Planted mistakes:* a place may be touched; only the chamber is asked and not its passage; the passage goes to the farther shaft; a skipped slot takes no numbers, so that all others change; the chamber is not centred; the lift ends at 250; rubble is laid over a shaft; the stands are lit.
 
 *(A skipped slot takes its two numbers all the same: then a place that moves by a slice of its own does not change every chamber after it.)*
 
-### Slice 7: who reads the old columns, and the fixed numbers
+### Slice 7: the City's third row, Peg and the finds
+
+The rest of steps 9 and 12: the row at 386, Peg's cellar, the Lampcap Cellars, the Lamplighter's Room, the finds in today's numbers. C03, C05, C06, C15, C19, C64 and C65 (without its brass) begin to count.
+
+1. *Given* 10 seeds, *then* 6 to 9 of the slots 14 to 22 are built at 386, and one walks from the Whitewood's way at 386 through each run of them to a Meadow shaft and home again.
+2. *Given* a drift to a flame at 399, *then* a chamber 14 high under it is skipped and one 8 high is built.
+3. *Given* slot 14 cut, *then* Peg is under 15; with both free, 20 seeds give both. Peg's feet are 100 columns or more from the start, and C64 passes: to the door without digging, to Peg only by digging.
+4. *Given* a drawn row in which only 5 can stand, *then* the attempt is over with its reason; with 6 it is not.
+5. Three Lampcap Cellars, none over Peg; one Lamplighter's Room, at 190, with its chest and its lit lamp.
+6. The counts of finds are those of `Larger`; no find lies in a reserved place or on a road.
+
+*Planted mistakes:* the row begins at slot 15; its chambers are not joined to each other; Peg stays under 14 though it was skipped; a Cellar may be Peg's slot; 5 are enough; the Room is drawn at 304; finds ignore the reserved places.
+
+### Slice 8: who reads the old columns, and the fixed numbers
 
 Four places outside the maker know only a World 800 wide. In a Small one they find nothing today, without an error:
 
@@ -299,16 +315,16 @@ Then a few lines in CLAUDE.md beside `WorldMaker`: that Small is made west to ea
 
 With a small script over the 151 places, outside the repository.
 
-- **Ordinary chambers:** at floor 190, 21 of 41 slots are free if every chamber is the largest, 25 if the smallest. At floor 304, 29 either way. **So 50 to 54 in all;** the World of 800 has 60, on a sixth of the Spots.
+- **Ordinary chambers:** at floor 190, 21 of 41 slots are free if every chamber is the largest, 25 if the smallest. At floor 304, 29 either way. **So 50 to 54,** and 56 to 63 with the City's row at 386, small rooms counted; the World of 800 has 64 places, on a sixth of the Spots.
 
   | Floor | Free with the largest chambers | Free only with smaller ones |
   |---|---|---|
   | 190 | 0–5, 8, 9, 13, 17–23, 26, 29, 30, 33, 34 | 6, 10, 14, 28 |
   | 304 | 5–13, 21–40 | none |
 
-- **The Sunk City loses nearly all of its chambers.** Its columns are slots 14 to 22. At 304, slots 14 to 20 fall to the pin organ's two ways and the Stitch hall; two are left, 21 and 22, and 22 reaches into the Dunes. Today the City has 24. See question 1.
-- **Peg's cellar is in none of the sheets of step 3:** not in `places.toml`, not in `places-step-3.md`. [places-two](places-two.md) says that it hangs under a chamber that the seed picks, as today, and there are hardly any left. See question 2.
-- **A row at 386 in the City,** where today's highest row would be (156 + 230) and where the ways of the side lands run: slots 15 to 21 are free with the largest chambers, 14 and 22 with smaller ones, less what the drifts to Flames 1 and 2 cut in some seeds. Peg's cellar would hang under it at 373–380. It must be 100 columns or more from the start ([Peg](ticket-peg.md)) and clear of the Wheelhouse and the Ballroom: that leaves slots **14 and 15.**
+- **Without a row of its own the Sunk City would lose nearly all of its chambers.** Its columns are slots 14 to 22. At 304, slots 14 to 20 fall to the pin organ's two ways and the Stitch hall; two are left, 21 and 22, and 22 reaches into the Dunes. Today the City has 24.
+- **Peg's cellar is in none of the sheets of step 3:** not in `places.toml`, not in `places-step-3.md`. [places-two](places-two.md) says that it hangs under a chamber that the seed picks, as today, and at 304 there are hardly any left.
+- **The row at 386 in the City,** where today's highest row would be (156 + 230) and where the ways of the side lands run: slots 15 to 21 are free with the largest chambers, 14 and 22 with smaller ones, less what the drifts to Flames 1 and 2 cut in some seeds. Peg's cellar would hang under it at 373–380. It must be 100 columns or more from the start ([Peg](ticket-peg.md)) and clear of the Wheelhouse and the Ballroom: that leaves slots **14 and 15.**
 
 **Where the sheets differ from each other or from the Plan as built:**
 
@@ -320,15 +336,15 @@ With a small script over the 151 places, outside the repository.
 
 ---
 
-## 9. Questions for the Producer
+## 9. Answered by the Producer, 2026-12-29
 
-Each changes what a player sees. My advice is what the slices above assume, but for 1 and 2, which add to slice 6.
+1. **The Sunk City gets a third row of ordinary chambers, at 386:** today's top row, carried across. The Level Designer may look at it later.
+2. **Peg's cellar hangs under that row,** the three Lampcap Cellars are in it, the Lamplighter's Room is at 190.
+3. **The lands not built yet stay level stone.** The rules call that surface the Long Meadow. No Small World is offered to players until those lands have their ground.
+4. **As many finds as in the World of 800 × 240** for now.
+5. **The lamp stands at the stair feet are unlit.** Players light their own way home.
+6. **No ore before 3b.**
 
-1. **May the City have a third row of chambers, at 386?** Without it the Sunk City under the start is a street, seven drawn or reserved rooms and one or two chambers: the part of the World that everybody sees first is emptier than today. **Advice: yes,** City slots 14 to 22 only, today's size and kinds, joined to each other and to the Meadow's shafts as today. It is no new idea but the old top row, carried across like the ice hall. The Level Designer should look at it.
-2. **Where is Peg?** **Advice:** as today, under a City chamber of that row, 100 columns or more from the start, cellar at 373–380, in slot 14 or 15 by the seed (15 if 14 is cut). If question 1 is no: under one of the chambers at 304 next to the City, and the Level Designer says which. The three Lampcap Cellars and the Lamplighter's Room likewise: Cellars in the row at 386, the Room at 190.
-3. **What does a player see in the lands that are not built?** Level stone at 420, 900 columns of it. The rules call such a surface the **Long Meadow** (it is what is there when nothing else is), so its music plays and its Mobs come. **Advice:** leave it so, and offer no Small World to players before the Orchard, the Big Green and Leaf Deep have their ground. Until then new Worlds stay 800 × 240.
-4. **How many finds?** No sheet says how many pots, heaps, flat stones, beds, silt and stream beds or pipe mouths a Small World has. The one number is about 120 chests ([World](world.md)). **Advice:** in this slice as many as in the World of 800, in the lands that came across; more with each land that is built. The Street Lamp and the near way down as today.
-5. **The lamp stands at the stair feet: lit or not?** The sheet says "a lit stand marks a way home". Eight shafts at four roads are about 32 lamps, each keeps Mobs away and each is a place to wake up. **Advice:** they stand there unlit, as the one at the Meadow's crossroads, and players light their own way home.
-6. **No ore before 3b?** Then nobody can make tools in a Small World between 3a.2 and 3b. **Advice:** yes, because nobody plays in one before then (question 3), and laying them twice would change every fixed number.
+Also agreed: maker step 57, the Belfry is not turned, shafts turn at 402, the border signs stand just inside the House Oaks.
 
-**For the Lead Programmer:** the limits in 5.4 (5 s, 300 MB on GitHub) are mine. Slice 1 gives the first real numbers; please set them then.
+**For the Lead Programmer:** the limits in 5.4 (5 s, 300 MB on GitHub) are the Writer Designer's. Slice 1 gives the first real numbers; please set them then.
