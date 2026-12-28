@@ -268,6 +268,7 @@ namespace Lantern.Tests.Rules
             var shut = Paint(look: look).Objects;
             Assert.AreEqual(8, shut.Count);
             Assert.AreEqual(3.86f, shut[4].Corner(2).X, 0.001);
+            Assert.AreEqual(4f, shut[4].Corner(0).Y, 0.001, "a shut door reaches the floor");
             var body = new Body(1.5f, 5, 0.8f, 0.8f);
             var host = new ObjectHost(objects, new LooseItems());
             Assert.AreEqual(Refusal.None, host.Decide(1, ObjectRequest.UseDoor(1, door.Spot, body.X, body.Y, open: true),
