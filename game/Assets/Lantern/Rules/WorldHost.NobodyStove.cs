@@ -30,7 +30,9 @@ namespace Lantern.Rules
             setLeft = 0;
             isSetGoingRight = true;
             setPart = 0;
+            ClearFurniture();
             setPart = NextPart();
+            BeginFurniture();
             TellHomeParts();
         }
 
@@ -75,6 +77,7 @@ namespace Lantern.Rules
             float open = homeStrike is NobodyCough ? NobodyHome.OpenAfterCough : NobodyHome.OpenAfterSlam;
             if (homeStrike is NobodyGust gust)
             {
+                StandFurnitureUp(homeStrikeBegan + gust.Length);
                 // It rests at the other end, and goes back from there.
                 setLeft = gust.ToTheRight ? NobodyHouse.SetFurthest : 0;
                 isSetGoingRight = !gust.ToTheRight;
@@ -107,8 +110,14 @@ namespace Lantern.Rules
             SeeBossPart(NobodyHome.Number, openStove, home.Stove, holdsThread: true);
         }
 
-        // A number for each new part, and never the one that the set has.
-        private byte NextPart() => lastStove = NobodyHouse.NextPart(lastStove, setPart);
+        // Keep all live numbers distinct, also after wrapping past 255.
+        private byte NextPart()
+        {
+            do
+                lastStove = NobodyHouse.NextPart(lastStove, setPart);
+            while (lastStove == openStove || furnitureSigns.Any(part => part.Number == lastStove));
+            return lastStove;
+        }
 
         // The set, where it rests, and the stove while it is open. Nothing ever hits the set: the Host has no body for it.
         private void TellHomeParts()
@@ -117,6 +126,9 @@ namespace Lantern.Rules
             var parts = new List<BossPart> { new BossPart((byte)NobodyPart.Set, setPart, 0, set.X, set.Y) };
             if (openStove != 0)
                 parts.Add(new BossPart((byte)NobodyPart.Door, openStove, 0, door.X, door.Y));
+            foreach (BossPart sign in furnitureSigns)
+                if (sign.Number != 0)
+                    parts.Add(sign);
             SetBossParts(NobodyHome.Number, parts);
         }
 
