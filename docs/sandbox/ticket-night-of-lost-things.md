@@ -233,7 +233,7 @@ Follow [night-stall.md](night-stall.md#one-plot-five-pairs), [mob-numbers.md](mo
 
 1. **`NightState` (Host → Guests, reliable ordered):**
    - Sent on: Night open, any pair spawn/score/calm/cross/carry/release, dawn end, and on **join** (full snapshot replacing any prior local state). Between discrete changes, send compact twin positions at the same cadence as Mobs (at most 10 twins, only to Guests within `100` Blocks or on state change — **decided here**).
-   - Fields: `Phase` (`None`/`Warning`/`Open`), `Plot` (`X`, `FloorRow`, `Width`, `Height`), `PairsScored` (ushort), `Goal` (ushort), `CrossSeen` (bool), `OpenedAt` (double, Host clock — so a late joiner >10 s after opening suppresses the 10 s start line), list of live twins (`<= 10`: `TwinId`, `PairId`, `Kind`, `Stitch`, `X`, `Y`, `Facing`, `Mood` [Calm/Calmed/Cross], `MobId` if Cross, `HeldBy` [0 if none], `WaitingUntil`, `CalmedUntil`).
+   - Fields: `Phase` (`None`/`Warning`/`Open`), `Plot` (`X`, `FloorRow`, `Width`, `Height`), `PairsScored` (ushort), `Goal` (ushort), `CrossSeen` (bool), `OpenedAt` (double, Host clock — a late joiner still sees the start line for 10 s from then on, as the sheets say), list of live twins (`<= 10`: `TwinId`, `PairId`, `Kind`, `Stitch`, `X`, `Y`, `Facing`, `Mood` [Calm/Calmed/Cross], `MobId` if Cross, `HeldBy` [0 if none], `WaitingUntil`, `CalmedUntil`).
    - Bound reader strictly: reject `> 10` twins, invalid `Stitch > 4`, invalid `Kind`, or non-finite coordinates before mutating Guest state.
 2. **`NightNotice` (Host → Guests, reliable ordered):**
    - One-shot events (never replayed to late joiners): `Warning`, `BlockedAtWarning(WaitReason)`, `BlockedAtDim(WaitReason)`, `Opened`, `FirstCross`, `Dawn(PairsScored)`.
@@ -298,4 +298,10 @@ Appended at the end of `SaveFile.RestOf(SavedWorld)` (older files `< 16` open cl
 | 1 | The numbers | As in the table above. `BuyStall` is a request of its own (202): the coin shop keeps `Shop` (57) |
 | 2 | Claim tickets at Crumb's shop | Cannot be sold (`NotForSale`) |
 | 3 | Who gets the tickets of a pair | Every connected player in the World |
-| 4 | Too few tickets | A refusal of its own, `TooFewTickets`: the general line for refusals would otherwise speak of coins. The Writer gives it its words |
+| 4 | Too few tickets | A refusal of its own, `TooFewTickets` (`refuse.tickets`): the general line for refusals would otherwise speak of coins |
+| 5 | A built back wall inside the plot | Does not hold the Night back: it harms nothing. This ticket wins over `night-stall.md` |
+| 6 | `WaitBuilt` | Only what lies under the plot or over its air can be 10 Blocks or less from the stall. Measure the test of 10 against 11 up or down |
+| 7 | A twin that a friend holds | The Host answers `NotYet`; the player's own PC shows `refuse.twin_held` from `HeldBy` |
+| 8 | Selling a Claim ticket | `Prices` gets a `NoSale` reason of its own, for `refuse.sell_ticket` |
+| 9 | A boss holds the Night back | A fourth reason, `WaitBoss`, checked last, in the same notices (`night.wait_boss`). Without it the promised Night would just not come |
+| 10 | "Here" in the texts | `night.start_here` within 3 Blocks of the counter, `night.no_stall_here` inside the plot |

@@ -598,6 +598,7 @@ For [ticket 2R](ticket-night-of-lost-things.md). Checked against it on 2026-12-2
 | `night.wait_floor` | Its ground has holes, or is not firm. | Use firm, whole Blocks, flat as before. | A floor cell is missing, loose or not full |
 | `night.wait_air` | Something is standing in its place. | Clear the place, up to 14 Blocks high. | A Block or an object is in the way |
 | `night.wait_built` | Something is built too near, above or below. | Take it away: 10 deep below, 16 high above. | 10 Blocks from the stall or less |
+| `night.wait_boss` | A boss is awake. | The Night waits for another Dim. | A boss fights at the warning or when the Dim begins |
 
 **Why "above or below":** the place itself reaches 12 Blocks to each side of the stall, so what is built beside it is never too near. Only what lies under its ground, or over its 14 Blocks of air, can be.
 
