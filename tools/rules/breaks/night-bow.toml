@@ -1,0 +1,8 @@
+# The other mistake of night-pairs that no test noticed, counted by itself.
+
+[[break]]
+name = "a slide uses up the bow"
+file = "game/Assets/Lantern/Rules/WorldNight.Pairs.cs"
+old = '                anyMoved |= Goes(it, end, ShoveSpeed, passed, turns: false);'
+new = '''                it.BowLeft = Math.Max(0, it.BowLeft - passed);
+                anyMoved |= Goes(it, end, ShoveSpeed, passed, turns: false);'''
