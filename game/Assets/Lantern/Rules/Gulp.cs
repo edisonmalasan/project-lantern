@@ -97,6 +97,9 @@ namespace Lantern.Rules
 
         public bool GuardsRight { get; private set; }
 
+        /// <summary>How long it has been turning, in seconds; 0 while it stands still.</summary>
+        internal double Turning => turning;
+
         public GardenGate(bool guardsRight) => GuardsRight = guardsRight;
 
         /// <summary>nearest: where the nearest player it is cross with is; null while it is calm.</summary>

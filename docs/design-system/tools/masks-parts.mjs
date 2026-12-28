@@ -16,7 +16,7 @@ import { write } from '../../sandbox/look/words.mjs';
 import { BLOCK, SIZE, land, mix, noise, real } from './heads-grounds.mjs';
 
 const home = join(dirname(fileURLToPath(import.meta.url)), '..'), load = createRequire(import.meta.url), art = n => load(join(home, 'art', n + '.js'));
-const Mask = art('mask-art'), Rig = art('mask-rig'), Moves = art('mask-motion'), Motion = art('lantern-motion'), { FOUR } = Rig;
+const Mask = art('mask-art'), Rig = art('mask-rig'), Moves = art('mask-motion'), Motion = art('lantern-motion'), Dig = art('dig-motion'), { FOUR } = Rig;
 
 /** All parts of one player: name → { where it lies, its sheet }. gamma: colours are mixed as in a web page and not as real light. */
 const sheets = {};
@@ -65,7 +65,7 @@ function check() {
   for (const who of FOUR) console.log(who.padEnd(7), rows.filter(r => r.who === who).map(r => `${r.clip} ${r.mean.toFixed(1)}${r.far ? '/' + r.far : ''}`).join('  ')); console.log('Mean difference of a figure\'s pixels, of 255; after the stroke: pixels in the middle of a spot of 3 x 3 that differs by more than 60.');
   // The moves out of the file, read as Unity will, against the ones here.
   const file = JSON.parse(readFileSync(join(FIGURES, 'mask-motion.json'), 'utf8')); let far = 0, many = 0, where = '';
-  for (const who of FOUR) { const clips = Moves.clipsFor(who), here = Motion.sampler(clips, Moves.POSES, Moves.blend);
+  for (const who of FOUR) { const clips = { ...Moves.clipsFor(who), ...Dig.CLIPS }, here = Motion.sampler(clips, Moves.POSES, Moves.blend);
     for (const move of [...file.moves, file.gaps.find(g => g.mask === who).move]) {
       const back = { ...clips[move.name], keys: move.keys.map(k => ({ t: k.time, lean: k.lean, head: k.head, lift: k.lift, crouch: k.crouch, legs: [k.legs.slice(0, 3), k.legs.slice(3)], arms: [k.arms.slice(0, 2), k.arms.slice(2)], weapon: k.armed ? k.weapon : null, hands: k.hands.map(h => file.hands[h]), turn: k.turned.map((v, i) => v ? k.turn[i] : null), eyes: file.eyes[k.eyes], flame: { h: k.fire } })) }, there = Motion.sampler({ [move.name]: back }, Moves.POSES, Moves.blend);
       for (let i = 0; i <= 40; i++) { const a = here(move.name, move.seconds * i / 40), b = there(move.name, move.seconds * i / 40); many++; const n = q => [q.lean, q.head, q.lift, q.crouch, ...q.legs.flat(), ...q.arms.flat(), q.weapon ?? 999, q.flame.h, Rig.EYES.indexOf(q.eyes ?? 'open'), ...q.hands.map(h => Rig.HANDS.indexOf(h)), ...[0, 1].map(j => q.turn?.[j] ?? 999)]; n(a).forEach((v, j) => { const d = Math.abs(v - n(b)[j]); if (d > far) { far = d; where = `${who} ${move.name} ${i}/40, number ${j}: ${v} and ${n(b)[j]}`; } }); }

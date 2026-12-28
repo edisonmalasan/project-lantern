@@ -269,7 +269,8 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - Say a hop with `Doing(MobAct.Hops, now, landing)`. `Hop.Of(world, mob)` is that hop on every PC. If anything ends it early (`HopStep.Stopped`, a push, a pull), say a new act at once, or the others go on drawing the old one.
 - A `Leap` is an attack for any Mob whose line has a `LeapShape`: `MayBegin` before the warning, `Target` at its end, `TryHit` after each `Passes`, then `MobAttack.Over`.
 - `Temper` is for every Mob that is calm until it is hit.
-- `GulpInside` says what a Gulp ate and what that changes. Its number (`Swallowed`) is sent: never change one, and add new ones at the end. A Gulp is never empty: `new MobState(..., GulpInside.Draw(rolls))`. Beehive: `WorldHost.LetBeesOut` at each hit that does not beat it, `BeesPass` in every step. Gate: one `GardenGate` for each.
+- `GulpInside` says what a Gulp ate and what that changes. Its number (`Swallowed`) is sent: never change one, and add new ones at the end. A Gulp is never empty: `new MobState(..., GulpInside.Draw(rolls))`. Beehive: `WorldHost.LetBeesOut` at each hit that does not beat it, `BeesPass` in every step. The Host runs the gate by itself (`WorldHost.Gates.cs`): set `WorldHost.IsCross` from the Mob's `Temper`, or a hurt one is cross. It guards the side that the Gulp faces when it comes. For the picture, `MobState.GateGuardsRight` and `GateTurnsSince` (Host time, 0: still; back to 0 on the same side: the turn was called off).
+- `WorldGuest.MobHit` tells everybody who knows a Mob of each blow at it, anybody's: the side, and whether the gate stopped it. Draw sparks and clank from it, not from `HitAnswered`; burning sends none. A new way to hurt a Mob asks `Stopped` before and gives `Hurt` its `origin`.
 - Lucky Gulp: one `LuckyRun` for each. When `Hopped` says yes, call `WorldHost.DropCoin`; give `CoinsLeft` to `MobBeaten` as its trail. Call `TouchCoins` for every player who stands, never for a Ghost.
 - What a Mob drops comes from `MobDrops.Roll`, not from `LinesOf` alone.
 
@@ -370,12 +371,12 @@ The rules of [falling](docs/sandbox/modes-and-together.md#2-falling) in `Lantern
 
 ### The thread on Blocks
 
-Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.md`, Which Block it takes). The game does not use it yet: the swing, the messages and the look are still to be written. Hooks, friends and Boss Parts are as above.
+Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.md`, Which Block it takes). The World rules and messages are there. Wiring them into Unity is still ahead (S2).
 
-- On the owner's PC ask `ThreadAim.Choose` in every picture, and give it what is chosen or tied now so that the choice does not flicker. It gives a hold (cell, side, the point to hang from, a score) or why none. Its numbers are `ThreadTuning`; a test holds them to `Tether.asset` and the sheet.
-- Against a hook or lamp post, compare the two scores with `ThreadAim.HookWins`. A friend the player points at beats both, which is the caller's to see to.
-- The Host answers a `ThreadRequest` with `ThreadHost.Decide`, for its own player too.
-- A tied thread is known by cell and side. When that cell changes, ask `ThreadAim.Holds` and let go on null.
+- Keep one `ThreadHand` for the local player, including the Host's. Before each movement step (50 a second), call `Step` with the buttons, body and friends as seen here. `AimX` and `AimY` are a direction from the player. Set `Pointed` for mouse or right stick. `Controlled` means another move has control, never the swing itself.
+- Show `Aimed` before a press and `Refusal` at `RefusedAt` on `Refused`. The hand calls `WorldGuest` itself. It uses `ThreadAim` for Blocks and the hook preference. `WorldHost` asks `ThreadHost.Decide` for every Block hold.
+- On `TookHold`, swing only if `Swings`, using `Length` and the point (`X`, `Y`). For a friend feed that point through the existing moving tie point. A Ghost gives no swing. Draw other players' threads from `WorldGuest.Threads`.
+- On an ending, `Swung` says whether movement had the thread's control. Keep the speed on release or loss, use the existing jump and dash exits, and call `Drop` on takeover or teleport. A wall across a tied thread leaves it tied. Losing the anchor releases it without a tap.
 - `CellCast.First` is what a circle meets on its way through the cells: the thread's clear view, and the way of a shot.
 
 ### The Reel
@@ -436,14 +437,25 @@ Arrows to friends, pings, and the lists of characters and Worlds, so far without
 - A ping's ring in the picture is half as big in the place of a boss that is awake; that is the drawing's.
 - `Chooser.Rows` makes the rows of either list from what `Saves` lists. It gives numbers and reasons, never words. Make it once when the screen opens; pressing Play looks again.
 
+### A whole game (WorldSession)
+
+`WorldSession` (`Lantern/Rules`, U3 of `docs/sandbox/unity-side.md`) is one game of one PC, as Host or Guest. The game does not use it yet; `GameSession` stays the one that makes the lines. Who decides what is in its class comment.
+
+- Carry its bytes (`IPost`; a Guest sends to `WorldSession.TheHost`) and call `Step` in every picture, also between games. `Heard` takes what arrives at both ends.
+- Host: `Open`, or `OpenNew` for a World just made; for each line `Connected` (false: end it) and `Disconnected`. Say where each player is with `Host.See`.
+- Guest: `Join`, `LineIsUp` when the line is there, `Lost(hostSaidGoodbye)` when it ends. Hold the player still until `Playing`, then put them at `StartsAt`; later `Me.Moved` says where.
+- `Leave` returns false when the Host could not save: show `SaveWrong`, then call it again, with `anyway` to lose what is not saved.
+- It saves every 5 minutes (not mid-fight), when somebody comes or goes, and at `Save()`.
+
 ### What the World looks like
 
-U4 of `docs/sandbox/unity-side.md`, in `Lantern/Rules`. The game does not use it yet.
+U4 and U7 of `docs/sandbox/unity-side.md`, in `Lantern/Rules`. The game does not use them yet.
 
 - Each PC keeps one `ChunkViews` for its World (a Guest's with `ArrivedChunks.Has`). In every picture call `Look` and do as it says in the same one: draw each Chunk of `draw` with `ChunkPainter.Paint`, in a view made now if there is none, and destroy the views of `free`.
 - A painted Chunk is four lists of shapes, back to front: walls, trees, other objects, Blocks: the ground lies over the feet of what stands on it. Draw a list of all Chunks before the next list. Each list of one Chunk fits a mesh with 16-bit indices.
 - Colours and shapes are data: `Resources/PlainBlocks.json`, a copy of `docs/design-system/plain-blocks.json` that a test holds to it. Change the sheet, then copy it. `PlainLook.Read` reads it.
-- How dark anything is, and how deep ground sinks into the dark, is not painted here: that is the light picture's.
+- For U7 (#43), keep a `LightPicture` for the World, with `ArrivedChunks.Has` on a Guest. In each picture call `Update` with the view, all `ShiningPlayer`s (yourself and friends, by player number), `LightPicture.Lamps(world, objects, flames, hung)` and `WorldClock.Daylight`. Include sources outside the view. The first evening uses `Light.DaylightInTheBright`.
+- Upload only the rectangle it returns, in World coordinates relative to the texture's `Corner`. Width zero means nothing changed. Rows run upwards. `Darkness` is one byte per cell (255 dark). For the colour picture use `Cells` instead, three bytes per cell in order of day, lamp and depth. Smooth day and lamp before applying `Brightness.Of` with the clock's dimness. Use depth only to blend ground towards ink afterwards. See `docs/sandbox/look.md`, "How bright a picture is shown". The shader and texture belong to S3.
 
 ### Check without Unity
 

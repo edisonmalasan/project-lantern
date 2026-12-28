@@ -13,9 +13,9 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 | (b) What stands in the World | 48 | 82 |
 | (c) Icons | 59 | 59 |
 | (d) Six Mobs | 30 | 54 |
-| (f) Weapons and tools in the hand | 32 | 49 |
+| (f) Weapons and tools in the hand | 33 | 50 |
 | (g) Small signs | 6 | 14 |
-| **All** | **223** | **803** |
+| **All** | **224** | **804** |
 <!-- /count -->
 
 An edge sheet counts as one name and 52 small pictures, because one script makes all of them. So the four groups are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
@@ -403,6 +403,7 @@ For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-gro
 | `kettle` | Walking Kettle: usual, whistling | 1 x 1 | 160 x 160 | middle | 2 | lit | #56 |  |
 | `kettle-leg` | One leg | 0.3 x 0.45 | 48 x 72 | top | 1 | lit | #56 | 0,0 is the hip, 0.05 from the top |
 | `kettle-eyes` | Its two eyes, pale and round, so that you find your Helper in the dark | 0.5 x 0.4 | 80 x 64 | middle | 1 | own light | #56 | On the kettle, with the same 0,0 and the same turn |
+| `hand-hammer` | Hammer | 1.1 x 0.8 | 176 x 128 | hand | 1 | lit | #95 | 0,0 is 0.24 from the left, 0.4 from the top |
 <!-- /hand -->
 
 ## (g) Small signs

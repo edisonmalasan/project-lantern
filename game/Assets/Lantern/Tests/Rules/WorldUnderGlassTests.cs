@@ -552,8 +552,10 @@ namespace Lantern.Tests.Rules
             ThrowsAt(reed, mob);
             host.IsGuarded = (one, from) => one == gate && from.X < 165;
             Assert.IsTrue(host.Weapons.Doors.TryOpen(open, false, now));
+            var seen = MobHitsOf(reed);
             Strikes(reed, mob);
             Assert.AreEqual((0, 5), (Lost(gate), Lost(open)));
+            CollectionAssert.AreEquivalent(new[] { (mob, false), (gate, true), (open, false) }, seen.Select(one => (one.Mob, one.Blocked)));
         }
 
         [Test]
@@ -744,8 +746,10 @@ namespace Lantern.Tests.Rules
             StandsAt(wick, 156, Ground + 0.4f);
             var struck = new List<(int, int, int)>();
             host.MobStruck += (mob, player, damage) => struck.Add((mob, player, damage));
+            var seen = MobHitsOf(reed);
             Assert.AreEqual(Refusal.None, wick.Guest.Hold(ThreadEnd.OnMob(jar), wick.Body));
             Ticks(60);
+            CollectionAssert.AreEquivalent(new[] { (friend, false), (warns, false), (gate, true) }, seen.Select(one => (one.Mob, one.Blocked)));
             Assert.AreEqual(158, Mobs[jar].X, 0.01f);
             CollectionAssert.AreEqual(new[] { (friend, 2, 10), (warns, 2, 10) }, struck);
             (int whom, MobPush push) = pushes.Single();

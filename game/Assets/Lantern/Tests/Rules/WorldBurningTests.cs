@@ -434,9 +434,11 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((60_000, 1), (Mobs[behind].Health, host.Weapons.Flames.All.Count));
             int mob = Dummy(158);
             host.IsGuarded = (which, from) => which == mob && from.X > 158;
+            var seen = MobHitsOf(reed);
             HitsTheFlame(reed);
             Fight(5);
             Assert.AreEqual((60_000, 0), (Mobs[mob].Health, host.Weapons.Flames.All.Count));
+            Assert.AreEqual((mob, true), seen.Select(one => (one.Mob, one.Blocked)).Single());
         }
 
         [Test]

@@ -102,12 +102,13 @@ namespace Lantern.Rules
         private void Arrives(MothRush rush, HitTarget target, int enemy, float x, float y)
         {
             // What its gate stops is lost. And what came of the moth before may have sent its player away.
-            if (!guests.TryGetValue(rush.Owner, out Guest owner) || target.On == HitOn.Mob && IsGuarded(target.Number, new Body(x, y, 0, 0)))
+            var mothAt = new Body(x, y, 0, 0);
+            if (!guests.TryGetValue(rush.Owner, out Guest owner) || Stopped(target, mothAt))
                 return;
             HitAnswer answer = Weapons.MothHit(rush, enemy, clock);
             owner.HitLast = (enemy, clock);
             // A weak back asks where the moth came from, not where its player is.
-            Hurt(target, rush.Owner, answer.Damage, x);
+            Hurt(target, rush.Owner, answer.Damage, x, origin: mothAt);
             if (answer.Light == 0)
                 return;
             GiveLight(rush.Owner, answer.Light);

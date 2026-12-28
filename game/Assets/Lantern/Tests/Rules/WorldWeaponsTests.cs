@@ -481,6 +481,7 @@ namespace Lantern.Tests.Rules
             int mob = Dummy(162);
             Fight(1);
             var answers = AnswersOf(reed);
+            var seen = MobHitsOf(reed);
             bool isShut = true;
             host.IsGuarded = (which, from) => isShut && which == mob && from.Equals(reed.Body);
             Blow blow = Swing(reed);
@@ -491,6 +492,7 @@ namespace Lantern.Tests.Rules
             Fight(0.3);
             CollectionAssert.AreEqual(new[] { HitRefusal.Guarded, HitRefusal.None }, Whys(answers));
             Assert.AreEqual(60_000 - 10, Mobs[mob].Health);
+            CollectionAssert.AreEqual(new[] { (mob, MobSide.Left, true), (mob, MobSide.Left, false) }, seen);
         }
 
         [Test]
@@ -1202,9 +1204,11 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(Enumerable.Repeat((mob, 1, 38), 4), struck);
             Assert.AreEqual(60_000 - 4 * 38, Mobs[mob].Health);
 
+            var seen = MobHitsOf(wick);
             host.IsGuarded = (which, from) => from.X == 162.5f;
             Fight(3);
             Assert.AreEqual(4, struck.Count, "a gate is in the way");
+            Assert.AreEqual((mob, true), seen.Select(one => (one.Mob, one.Blocked)).Single());
             Assert.IsNull(reed.Guest.Objects.Boxes.Of(1).TuneFrom, "it sulks there too");
         }
 

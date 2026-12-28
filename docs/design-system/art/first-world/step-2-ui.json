@@ -1,0 +1,332 @@
+{
+ "name": "step-2-ui",
+ "pixelsPerUnit": 112,
+ "width": 896,
+ "height": 576,
+ "parts": [
+  {
+   "name": "room-door",
+   "x": 8,
+   "y": 8,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-light",
+   "x": 112,
+   "y": 8,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-table",
+   "x": 216,
+   "y": 8,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-chair",
+   "x": 320,
+   "y": 8,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-walls",
+   "x": 424,
+   "y": 8,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-back",
+   "x": 528,
+   "y": 8,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-size",
+   "x": 632,
+   "y": 8,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-safe",
+   "x": 736,
+   "y": 8,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-door-missing",
+   "x": 8,
+   "y": 112,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-light-missing",
+   "x": 112,
+   "y": 112,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-table-missing",
+   "x": 216,
+   "y": 112,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-chair-missing",
+   "x": 320,
+   "y": 112,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-walls-missing",
+   "x": 424,
+   "y": 112,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-back-missing",
+   "x": 528,
+   "y": 112,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-size-missing",
+   "x": 632,
+   "y": 112,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "room-safe-missing",
+   "x": 736,
+   "y": 112,
+   "width": 96,
+   "height": 96,
+   "hingeX": 48,
+   "hingeY": 48
+  },
+  {
+   "name": "paint-1",
+   "x": 8,
+   "y": 216,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-2",
+   "x": 128,
+   "y": 216,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-3",
+   "x": 248,
+   "y": 216,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-4",
+   "x": 368,
+   "y": 216,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-5",
+   "x": 488,
+   "y": 216,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-6",
+   "x": 608,
+   "y": 216,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-7",
+   "x": 8,
+   "y": 336,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-8",
+   "x": 128,
+   "y": 336,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-9",
+   "x": 248,
+   "y": 336,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-10",
+   "x": 368,
+   "y": 336,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-11",
+   "x": 488,
+   "y": 336,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-12",
+   "x": 608,
+   "y": 336,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-25",
+   "x": 8,
+   "y": 456,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-26",
+   "x": 128,
+   "y": 456,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "paint-27",
+   "x": 248,
+   "y": 456,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "wall-stone",
+   "x": 368,
+   "y": 456,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "wall-timber",
+   "x": 488,
+   "y": 456,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "wall-brick",
+   "x": 608,
+   "y": 456,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "wall-glass",
+   "x": 728,
+   "y": 456,
+   "width": 112,
+   "height": 112,
+   "hingeX": 56,
+   "hingeY": 56
+  },
+  {
+   "name": "event-umbrella",
+   "x": 728,
+   "y": 216,
+   "width": 156,
+   "height": 156,
+   "hingeX": 78,
+   "hingeY": 78
+  }
+ ]
+}

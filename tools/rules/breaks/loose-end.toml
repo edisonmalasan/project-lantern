@@ -333,8 +333,8 @@ new = "!ranApart"
 [[break]]
 name = "the flame leaps into the next body"
 file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
-old = "leap.FromX).NewBody)"
-new = "leap.FromX).NewBody && false)"
+old = 'leap.FromX, origin: leapsFrom).NewBody)'
+new = 'leap.FromX, origin: leapsFrom).NewBody && false)'
 
 [[break]]
 name = "the thread pulls a spinning mummy"

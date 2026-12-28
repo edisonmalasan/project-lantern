@@ -1,0 +1,15 @@
+Hand-drawn 2D side-view game sprite sheet on a flat pure magenta (#ff00ff) background, 1536 x 1024 pixels, five completely separated pieces with at least 60 pixels of empty solid #ff00ff magenta between every piece and around all edges, no text, no labels, no ground, no cast shadow on the magenta background, no character or baker.
+
+Subject: a small rustic wooden countryside bakery stall seen straight-on from the side, split into cleanly separated layered parts so a small baker can stand behind an empty counter:
+- Top left (about 640 x 460 px): the BACK WALL AND SHELVES ONLY — two sturdy vertical weathered dark-umber timber corner posts framing a muted dusty sage-grey back cloth hanging in soft shade, with two short horizontal wooden shelves on the left and right holding five uneven crusted oat-brown loaves (three on the left shelf, two on the right shelf). Leave the centre space completely empty and uncluttered where the baker will stand. No roof, no front counter.
+- Top right (about 660 x 260 px): the FRONT COUNTER ONLY — a straight flat worn-timber counter board overhanging a simple planked wooden front base (about 3.5 times wider than tall, empty flat top ready for a bun to sit on), with one decisive dark shadow tucked right under the counter lip and two or three quiet vertical plank lines. No shelves, no posts, no roof.
+- Bottom left (about 700 x 320 px): the CLOTH AWNING ROOF ONLY — seven alternating muted oat-cream and dusty sage-teal cloth stripes tapering slightly toward a thin dark wooden top ridge bar and draping down to a gentle scalloped valance hem, softly shadowed underneath. No posts, no counter.
+- Bottom right, left piece (about 160 x 260 px): a compact hanging dark-brass-and-pale-blue-grey-glass bakery lantern (COLD UNLIT FRAME ONLY, empty glass with one quiet cool glint, hanging ring on top).
+- Bottom right, right piece (about 90 x 140 px, well separated from the lantern by >= 60 px of magenta): a single tiny pale cream-yellow teardrop lantern flame by itself.
+
+Visual style (strict — calm flat 2D hand-drawn art that needs no later flattening):
+- Crisp dark blue-black (#0b111b) hand-inked outlines that gain weight under overhangs and at the base and taper gently on inner seams.
+- Broad, quiet, flat matte local fills: at least two-thirds of every wooden board and every cloth stripe must stay completely smooth and unmarked.
+- At most one clean flat shadow shape and one restrained light plane from the upper left on each form.
+- STRICTLY NO glossy bevels, NO shiny specular dots, NO wood-grain clutter, NO chipped paint, NO painterly brush noise, NO heavy airbrush gradients, NO thick outlines around individual loaves.
+- Muted earthy colour restraint: weathered dark umber and cool brown wood, dull dusty oat-ochre crusts, muted oat-cream and dusty sage-teal cloth, dull dark weathered brass, pale cream flame. STRICTLY NO bright red, bright orange, bright pink, bright violet, or neon hues anywhere (apart from the pure #ff00ff magenta background).

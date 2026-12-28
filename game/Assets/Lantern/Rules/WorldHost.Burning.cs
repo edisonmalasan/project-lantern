@@ -140,10 +140,11 @@ namespace Lantern.Rules
         private void Lands(FlameLeap leap, HitTarget target, int enemy)
         {
             // What its gate stops is lost.
-            if (target.On == HitOn.Mob && IsGuarded(target.Number, new Body(leap.X, leap.Y, 0, 0)))
+            var leapsFrom = new Body(leap.X, leap.Y, 0, 0);
+            if (Stopped(target, leapsFrom))
                 return;
             HitTarget burns = WhatBurns(target);
-            if (Hurt(target, leap.Player, Weapons.Doors.Raised(enemy, FlameLeap.Damage, clock), leap.FromX).NewBody)
+            if (Hurt(target, leap.Player, Weapons.Doors.Raised(enemy, FlameLeap.Damage, clock), leap.FromX, origin: leapsFrom).NewBody)
                 return;
             SetAlight(burns, leap.Player, Burn.Candle);
         }

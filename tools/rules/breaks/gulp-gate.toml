@@ -1,0 +1,287 @@
+# The gate in a Gulp as the Host runs it, and MobHit, which tells everybody near of each blow. See tools/break_rules.py.
+
+[[break]]
+name = "the gate guards"
+file = "game/Assets/Lantern/Rules/WorldHost.Gates.cs"
+old = 'isGuarded ?? GateStops;'
+new = 'isGuarded ?? ((mob, from) => false);'
+
+[[break]]
+name = "a hurt Gulp is cross"
+file = "game/Assets/Lantern/Rules/WorldHost.Gates.cs"
+old = 'isCross ?? IsHurt;'
+new = 'isCross ?? (mob => false);'
+
+[[break]]
+name = "a Gulp that nobody hurt is calm"
+file = "game/Assets/Lantern/Rules/WorldHost.Gates.cs"
+old = 'private bool IsHurt(int mob) => '
+new = 'private bool IsHurt(int mob) => true || '
+
+[[break]]
+name = "a calm one does not turn"
+file = "game/Assets/Lantern/Rules/WorldHost.Gates.cs"
+old = 'IsCross(mob) ? NearestStanding(it) : null'
+new = 'NearestStanding(it)'
+
+[[break]]
+name = "it goes by the nearest"
+file = "game/Assets/Lantern/Rules/WorldHost.Gates.cs"
+old = '.OrderBy(one =>'
+new = '.OrderByDescending(one =>'
+
+[[break]]
+name = "a Ghost is nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.Gates.cs"
+old = '.Where(one => one.Guest.Stands && one.Guest.Seen.HasValue)'
+new = '.Where(one => one.Guest.Seen.HasValue)'
+
+[[break]]
+name = "the beginning of a turn is said once"
+file = "game/Assets/Lantern/Rules/WorldHost.Gates.cs"
+old = 'it.GateTurnsSince > 0 ? it.GateTurnsSince : clock - gate.Turning'
+new = 'clock - gate.Turning'
+
+[[break]]
+name = "a turn is told as it begins"
+file = "game/Assets/Lantern/Rules/WorldHost.Gates.cs"
+old = ' || since != it.GateTurnsSince'
+new = ''
+
+[[break]]
+name = "when it began to turn is said"
+file = "game/Assets/Lantern/Rules/WorldHost.Gates.cs"
+old = 'double since = gate.Turning > 0 ?'
+new = 'double since = gate.Turning < 0 ?'
+
+[[break]]
+name = "the Host runs the gate"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            StepGates(passed);
+'''
+new = ''
+
+[[break]]
+name = "it guards the side that it faces when it comes"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'inside == Swallowed.GardenGate && facesRight, 0)'
+new = 'inside == Swallowed.GardenGate, 0)'
+
+[[break]]
+name = "the gate stays as it was when the mover says where the Mob is"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '.Gated(all[id].GateGuardsRight, all[id].GateTurnsSince)'
+new = ''
+
+[[break]]
+name = "a change of the side is told"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'GateGuardsRight == before.GateGuardsRight && '
+new = ''
+
+[[break]]
+name = "the guarded side is sent"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'writer.Write(mob.GateGuardsRight);'
+new = 'writer.Write(false);'
+
+[[break]]
+name = "since when it turns is sent"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'writer.Write(mob.GateTurnsSince);'
+new = 'writer.Write(0d);'
+
+[[break]]
+name = "a pin from the guarded side is stopped"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = '!Stopped(HitTarget.Mob(mob), pinFrom)'
+new = 'true'
+
+[[break]]
+name = "a ball that a gate stopped does not ask again"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = '''
+if (Stopped(target, rollsFrom))
+                    continue;'''
+new = '''
+if (Stopped(target, rollsFrom))
+                {
+                    one.Struck.Remove(enemy);
+                    continue;
+                }'''
+
+[[break]]
+name = "a jar that a gate stopped does not ask again"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = '''
+if (Stopped(target, runsFrom))
+                    continue;'''
+new = '''
+if (Stopped(target, runsFrom))
+                {
+                    jar.Bumped.Remove(target.Number);
+                    continue;
+                }'''
+
+[[break]]
+name = "a stopped blow is told"
+file = "game/Assets/Lantern/Rules/WorldHost.MobHits.cs"
+old = 'TellMobHit(target.Number, from, blocked: true);'
+new = ''
+
+[[break]]
+name = "only those who know the Mob are told"
+file = "game/Assets/Lantern/Rules/WorldHost.MobHits.cs"
+old = '''
+if (guest.Mobs.ContainsKey(mob))
+                    guest.Send(message);'''
+new = 'guest.Send(message);'
+
+[[break]]
+name = "left is not right"
+file = "game/Assets/Lantern/Rules/WorldHost.MobHits.cs"
+old = 'from.X < mob.X ? MobSide.Left : MobSide.Right'
+new = 'from.X < mob.X ? MobSide.Right : MobSide.Left'
+
+[[break]]
+name = "a blow from above"
+file = "game/Assets/Lantern/Rules/WorldHost.MobHits.cs"
+old = '''
+? MobSide.Above
+'''
+new = '''
+? MobSide.Left
+'''
+
+[[break]]
+name = "a blow from below"
+file = "game/Assets/Lantern/Rules/WorldHost.MobHits.cs"
+old = '''
+? MobSide.Below
+'''
+new = '''
+? MobSide.Left
+'''
+
+[[break]]
+name = "what has no place came from above"
+file = "game/Assets/Lantern/Rules/WorldHost.MobHits.cs"
+old = ': MobSide.Above;'
+new = ': MobSide.Left;'
+
+[[break]]
+name = "a blow that counts is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'TellMobHit(mob, origin, blocked: false);'
+new = ''
+
+[[break]]
+name = "a blow at Four-Hump is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'TellMobHit(target.Number, origin, blocked: false);'
+new = ''
+
+[[break]]
+name = "a swing comes from where its player was"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ': 0, origin: origin);'
+new = ': 0);'
+
+[[break]]
+name = "a stopped swing is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Stopped(target, blowFrom))'
+new = 'IsGuarded(target.Number, blowFrom))'
+
+[[break]]
+name = "a stopped fist is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '!Stopped(target, from)'
+new = '!IsGuarded(target.Number, from)'
+
+[[break]]
+name = "a stopped Helper is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = '|| Stopped(target, from))'
+new = '|| IsGuarded(target.Number, from))'
+
+[[break]]
+name = "a stopped Little Uncle is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
+old = 'if (!Stopped(target, uncle.Body))'
+new = 'if (!IsGuarded(target.Number, uncle.Body))'
+
+[[break]]
+name = "a stopped moth is told"
+file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
+old = '|| Stopped(target, mothAt))'
+new = '|| IsGuarded(target.Number, mothAt))'
+
+[[break]]
+name = "a stopped flame is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Burning.cs"
+old = 'if (Stopped(target, leapsFrom))'
+new = 'if (IsGuarded(target.Number, leapsFrom))'
+
+[[break]]
+name = "a stopped ball is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = 'if (Stopped(target, rollsFrom))'
+new = 'if (IsGuarded(target.Number, rollsFrom))'
+
+[[break]]
+name = "a stopped ring is told"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = '!isWearer && Stopped(target, jarAt)'
+new = '!isWearer && IsGuarded(target.Number, jarAt)'
+
+[[break]]
+name = "a stopped jar is told"
+file = "game/Assets/Lantern/Rules/WorldHost.UnderGlass.cs"
+old = 'if (Stopped(target, runsFrom))'
+new = 'if (IsGuarded(target.Number, runsFrom))'
+
+[[break]]
+name = "a stopped pin is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Traps.cs"
+old = '!Stopped(HitTarget.Mob(mob), pinFrom)'
+new = '!IsGuarded(mob, pinFrom)'
+
+[[break]]
+name = "a stopped flash is told"
+file = "game/Assets/Lantern/Rules/WorldHost.BellPull.cs"
+old = 'TellMobHit(one.Value.Mob, one.Value.From, blocked: true);'
+new = ';'
+
+[[break]]
+name = "a Helper comes from where it is"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = 'origin: fromAbove ? (Body?)null : from);'
+new = 'origin: null);'
+
+[[break]]
+name = "a blow from nowhere is refused"
+file = "game/Assets/Lantern/Rules/WorldGuest.MobHits.cs"
+old = 'if (side == 0)'
+new = 'if ((int)side == 99)'
+
+[[break]]
+name = "a side that there is not is refused"
+file = "game/Assets/Lantern/Rules/WorldGuest.MobHits.cs"
+old = '(int)MobSide.Below)'
+new = '255)'
+
+[[break]]
+name = "yes or no is one of the two"
+file = "game/Assets/Lantern/Rules/WorldGuest.MobHits.cs"
+old = 'PackedRecord.ReadYesOrNo(r)));'
+new = 'r.ReadBoolean()));'
+
+[[break]]
+name = "a blow at a Mob that they do not know is passed over"
+file = "game/Assets/Lantern/Rules/WorldGuest.MobHits.cs"
+old = '''
+if (mobs.ContainsKey(mob))
+                MobHit'''
+new = 'MobHit'

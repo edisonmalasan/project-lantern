@@ -38,6 +38,9 @@ function snipperAxe(p) { // One half of the Wick Snipper: its blade is the axe, 
   put(p, [[0.71, -0.12], [0.735, 0.08], [0.845, 0.29], [0.67, 0.4], [0.44, 0.415], [0.22, 0.33], [0.43, 0.25], [0.56, 0.09], [0.6, -0.12]], SHEARS, { rim: 1, deep: 0.5 }); edge(p, curve([[0.835, 0.3], [0.67, 0.392], [0.44, 0.408], [0.24, 0.335]], 6), 0.036); seam(p, curve([[0.65, 0.12], [0.6, 0.24], [0.48, 0.31]], 5), INK, 0.022, 0.55);
   p.lay(p.dot(0.66, 0, 0.062), INK, 0.7); knob(p, 0.66, 0, 0.05, BRASS); p.lay(p.line([[0.632, 0.02], [0.688, -0.02]], 0.014), INK, 0.8);
 }
+function hammer(p) { // The plain one of the icon: a square face below, a wedge above.
+  handle(p, -0.2, 0.74); put(p, [[0.56, -0.06], [0.55, -0.2], [0.6, -0.37], [0.64, -0.36], [0.655, -0.2], [0.74, -0.06]], IRON, { rim: 0.8 }); put(p, soft(0.55, -0.1, 0.75, 0.2, 0.025), IRON, { rim: 0.8, deep: 0.55 }); put(p, soft(0.525, 0.18, 0.775, 0.31, 0.03), SHEARS, { rim: 0.9 }); edge(p, [[0.55, 0.3], [0.75, 0.3]], 0.03); knob(p, 0.65, 0, 0.022, STEEL);
+}
 function snipperHammer(p) { // The handle rings and the thick rivet end of the same shears.
   const ring = closed(oval(0.67, 0.0, 0.1, 0.1, 20).map(([x, y]) => [x, y - 0.255])); p.lay(p.line(ring, 0.078), INK, 0.7).lay(p.line(ring, 0.055), times(SHEARS, 0.8)).lay(p.line(arc(0.67, -0.255, 0.108, 0.108, 0.5, 0.82), 0.014), PALE, 0.7); handle(p, -0.2, 0.74);
   put(p, soft(0.565, -0.17, 0.775, 0.26, 0.03), SHEARS, { rim: 0.95, deep: 0.6, skin: rough(5) }); put(p, soft(0.535, 0.215, 0.805, 0.335, 0.025), STEEL, { rim: 0.9 }); edge(p, [[0.55, 0.328], [0.79, 0.328]], 0.022); seam(p, [[0.59, 0.15], [0.76, 0.15]], INK, 0.024, 0.6);
@@ -171,7 +174,7 @@ function lightDoor(p) { // It stands ajar: a finger's width of light, and the ed
 // ---------------------------------------------------------------- How each is carried
 /** carry, run: which way it points, as `weapon` in lantern-motion.js: 0 down, 90 ahead, 180 up. The blow itself is that of the figures' moves. null: it stays upright. parts: what else belongs to it, where, from the hand. */
 export const HOLDS = {
-  'hand-scrap-pick': { carry: 120, run: 120 }, 'hand-bell-pick': { carry: 120, run: 120 }, 'hand-axe': { carry: 150, run: 150 }, 'hand-snipper-axe': { carry: 150, run: 150 }, 'hand-snipper-hammer': { carry: 150, run: 150 },
+  'hand-scrap-pick': { carry: 120, run: 120 }, 'hand-bell-pick': { carry: 120, run: 120 }, 'hand-axe': { carry: 150, run: 150 }, 'hand-snipper-axe': { carry: 150, run: 150 }, 'hand-snipper-hammer': { carry: 150, run: 150 }, 'hand-hammer': { carry: 150, run: 150 },
   'hand-stray-hand': { carry: 128, run: -112 }, 'hand-springbow': { carry: 104, run: 104 }, 'hand-pocket-candle': { carry: null, parts: [['candle-flame-edge', 0.24, -0.25], ['candle-flame', 0.24, -0.25]] },
   'hand-street-lamp': { carry: 226, run: 250, parts: [['hand-street-lamp-head', 2.19, 0.42, 'hangs'], ['hand-street-lamp-light', 2.19, 0.42, 'hangs']] }, 'nine-skips-stone': { carry: 90 }, 'hand-low-note': { carry: 140, run: -112 }, 'hand-baton': { carry: 115, run: 115 },
   'hand-doorknocker': { carry: null, parts: [['hand-doorknocker-ring', 0.13, 0.05, 'hangs']] }
@@ -180,7 +183,7 @@ export const HOLDS = {
 // ---------------------------------------------------------------- To the sheet
 const TONE = 0.85, HANGS = { 'hand-street-lamp-head': 0.06, 'hand-street-lamp-light': 0.06, 'hand-doorknocker-ring': 0.07, 'kettle-leg': 0.05 };
 const draw = {
-  'hand-scrap-pick': scrapPick, 'hand-bell-pick': bellPick, 'hand-axe': axe, 'hand-snipper-axe': snipperAxe, 'hand-snipper-hammer': snipperHammer, 'hand-stray-hand': strayHand, 'stray-hand-outline': strayOutline, 'hand-springbow': springbow, bolt, 'bolt-rope': ropeBolt,
+  'hand-scrap-pick': scrapPick, 'hand-bell-pick': bellPick, 'hand-axe': axe, 'hand-snipper-axe': snipperAxe, 'hand-snipper-hammer': snipperHammer, 'hand-hammer': hammer, 'hand-stray-hand': strayHand, 'stray-hand-outline': strayOutline, 'hand-springbow': springbow, bolt, 'bolt-rope': ropeBolt,
   'hand-pocket-candle': candle, 'candle-flame': candleFlame, 'candle-flame-edge': candleFlameEdge, 'candle-big': candleBig, 'candle-big-edge': candleBigEdge, 'hand-street-lamp': lampPost, 'hand-street-lamp-head': lampHead, 'hand-street-lamp-light': lampLight,
   'nine-skips-stone': stone, 'hand-low-note': fork, 'low-note-dust': dust, 'hand-baton': baton, 'grumpy-box-stand': grumpyBox, 'grumpy-box-crank': crank, 'grumpy-box-fist': fist, 'grumpy-box-spring': spring, 'hand-doorknocker': knocker, 'hand-doorknocker-ring': knockerRing, 'door-of-light': lightDoor, kettle, 'kettle-leg': kettleLeg, 'kettle-eyes': kettleEyes
 };

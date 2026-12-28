@@ -11,15 +11,14 @@ By the Artist, 2026-12-26, for [the feel World](../sandbox/first-playtest-world.
 | Pass | What | Files to copy |
 |---|---|---|
 | 0 | The first evening: plain Blocks, from [plain-blocks.json](plain-blocks.json) | none |
-| **1** | **The first pictures: all drawn.** Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain | 32 |
-| 2 | The painted Meadow, all of it at once: oak, moss stone, flowers, hazel, hills, Gulp, Crumb | 14 more |
-| 3 | Painted lamp, Workbench and Scrap heap. They wait for the flattening by script that [style.md](style.md) asks for | 1 more |
+| **1** | **The first pictures: all drawn.** Only Meadow soil is painted, for it has no drawn one, and its drawn edges and turf were made for it. The oak stays plain | 34 |
+| 2 | The painted Meadow with oak, moss stone, flowers, hazel, hills, Gulp, Hill Ram, Crowcoat, Dandelion Owlet, Crumb and Crumb's stall, lamp, Workbench, Scrap heap and 14 bag icons | 20 more |
 
 ![Every thing at true size, taken from its file](pictures/first-world-sheets.png)
 
 ![What was drawn last, at true size](pictures/first-world-new.png)
 
-**For the programmer:** [first-world.json](art/first-world/first-world.json) is the whole list. [How to read it](#the-list-for-the-programmer) is below.
+**For the programmer:** [first-world.json](art/first-world/first-world.json) is the whole list. [How to read it](#the-list-for-the-programmer) is below. [unity-pictures.md](unity-pictures.md) has the settings of each file: pixels a unit, wrap, compression, sorting order.
 
 *Drawn* means made by our scripts, *painted* means cut out of a painting. Sizes are the picture's own, in Blocks. A picture may be a little larger than the Spots it stands on.
 
@@ -42,6 +41,7 @@ All drawn ones are in [look/step-1](../sandbox/look/step-1/README.md) at 80 pixe
 | – | Back wall, built timber | Drawn | `ground-wall-built.png` | 1280 × 1280 |
 | – | Back wall, natural | Drawn, with a torn edge. One for all grounds | `ground-wall.png`, `edge-wall.png` | 1280 × 1280 |
 | – | Dug cracks, aim frame, crumbs | Drawn | `crack-…` in `ground.png`, `aim-…` and `crumb-…` in `marks.png` | 80 × 80, 192 × 192, 40 × 40 |
+| – | Pick, axe and hammer in the hand | Drawn. [How they are swung](dig-and-place.md) | `hand-…` in `hand.png` in look/step-1 | 160 a Block |
 
 **Every edge sheet is 1024 × 452** and has its mask beside it (`edge-stone-mask.png`). Without edges, a large drawing simply stops at the Block's straight side. That is good enough for the first evening.
 
@@ -55,12 +55,12 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 | – | Oak of a made World: its hook counts | the hook's Spot | **Painted**, pass 2: `swing-1`, `swing-2` in [oak-swing-wood.png](art/meadow-cuts/oak-swing-wood.png). [Placed by the hook](painted-meadow.md), [picture](pictures/oaks-with-hooks.png) | foot of the trunk 3.7 and 3.8 aside |
 | `o` | Hook alone | 1 × 1 | Drawn, **already in the game**: `hook` in `Drawn/signs` | 0.9 × 1.2 |
 | `S` | Start | 1 × 2 | None needed: it is never seen | – |
-| `L` | Lamp, and the lamp at the start | 1 × 1 | Drawn: `lamp`, `lamp-light`. Painted for pass 3, in [objects.png](art/first-world/objects.png) | 0.7 × 1.1 |
+| `L` | Lamp, and the lamp at the start | 1 × 1 | Drawn: `lamp`, `lamp-light`. Painted for pass 2, in [objects.png](art/first-world/objects.png) | 0.7 × 1.1 |
 | `D` | Door | 1 × 2 | Drawn: `door-shut`, `door-open` | 0.6 × 2, 1.1 × 2 |
 | `A` | Table | 2 × 1 | Drawn: `table` | 2 × 0.9 |
 | `C` | Chair | 1 × 1 | Drawn: `chair` | 0.8 × 1.2 |
 | `c` | Chest | 1 × 1 | Drawn: `chest-1` shut, `-2` open, `-3` open and empty | 1.1 × 1.1 |
-| `K` | Workbench | 2 × 1 | Drawn: `workbench`. Painted for pass 3 | 2 × 1.1 |
+| `K` | Workbench | 2 × 1 | Drawn: `workbench`. Painted for pass 2 | 2 × 1.1 |
 | `B` | Bed | 2 × 1 | Drawn: `bed` | 2.1 × 1.1 |
 | `P` | Pin organ and its pins | see [the numbers](../sandbox/step-3-numbers.md) | Drawn, with its warning: [traps.png](art/first-world/traps.png), [how the parts go together](traps.md) | 1.4 × 1.5, muzzles and air for the lid with it |
 | `t` `:` | Trip thread | see the numbers | Drawn: stake, nail and line in traps.png, level and upright | the line 1 to 16 long |
@@ -71,12 +71,76 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 |---|---|---|
 | Sky, clouds, hills, hedges, mill | **Painted** parts. The sky is only a run of colours | [meadow-cuts](art/meadow-cuts) |
 | Flowers, high grass, hazel, things in the earth | **Painted** parts | [meadow-cuts](art/meadow-cuts) |
-| Scrap heap, whole and taken | Drawn: whole `-1`, taken `-2`. Painted for pass 3 | `scrap-heap-1`, `-2` in `stands.png` |
+| Scrap heap, whole and taken | Drawn: whole `-1`, taken `-2`. Painted for pass 2 | `scrap-heap-1`, `-2` in `stands.png` |
 | Forge 2 and Forge 3 | Drawn. **Forge 3 is drawn, to be painted** | `forge-2`, `forge-3` and their `-light-1` to `-3` in `stands.png`, 2 × 2 Spots |
 | Gulp and Crumb | **Painted**, cut and moving, passed | [gulp-crumb](art/gulp-crumb), [their moves](gulp-crumb-moves.md) |
+| Hill Ram | **Painted**, pass 2, 24 parts and ten moves | [sheet](art/hill-ram/hill-ram.png), [how it moves](hill-ram-parts.md) |
+| Crowcoat | **Painted**, pass 2, nine parts and nine moves | [sheet](art/crowcoat/crowcoat.png), [how it moves](meadow-mob-moves.md#crowcoat) |
+| Dandelion Owlet | **Painted**, pass 2, ten parts and thirteen moves including the day bud | [sheet](art/dandelion-owlet/dandelion-owlet.png), [how it moves](meadow-mob-moves.md#dandelion-owlet) |
+| Crumb's stall | **Painted**, pass 2: back, front, roof, lamp and flame. [Put together by the list](pictures/first-world-stall.png) | [stall.png](art/first-world/stall.png), 2.9 wide, 3.3 with its roof |
 | Players | Drawn, **already in the game** | `Resources/Figures` |
 | Old Hush, the first boss | Drawn, **already in the game** | `Resources/Drawn/bell` |
 | Icons for the quick bar | Drawn, 59 of them. **Meadow soil, Hammer, Forge 3 and the cold iron bar are drawn, to be painted** | `icons.png` in look/step-1, 72 × 72 each |
+| Bag and quick bar in pass 2 | 14 painted icons. [Full health and the last flame](pictures/audition-icons.png) | [icons-painted.png](art/first-world/icons-painted.png) and [its list](art/first-world/icons-painted.json), 56 × 56 each |
+| Step 2 screens | Drawn, pass 1. Eight door checks in two states, the umbrella face, 15 paint patches and four back walls | [step-2-ui.png](art/first-world/step-2-ui.png) and [its list](art/first-world/step-2-ui.json) |
+
+### Step 2 screens
+
+[Contact proof at both sizes](pictures/step-2-ui.png) · [Door card](../sandbox/screens-two.md#what-the-door-tells-you-step-2) · [Text keys](../sandbox/words-step-2.md) · [Import settings](unity-pictures.md#pass-1)
+
+Use the `picture` field in `Drawn/step-2-ui`. Only the World list prefixes these names with `ui-`. Use the whole centred cut. The sheet stores twice the width and height shown at 1920 × 1080. Keep the numbers, words, counts and selection corners on the screen so each PC can update them independently.
+
+| Picture | At 1080p | At 720p | How to choose it |
+|---|---|---|---|
+| `room-…` | 48 | 32 | Use the two rows below. Append `-missing` for a broken outline when that check fails. Keep the word or measurement below the picture. |
+| `event-umbrella` | 78 | 52 | The [Night of Lost Things](../sandbox/screens-two.md#the-plain-event-bar-the-night-of-lost-things-step-2). Use the face alone during the warning. |
+| `paint-1` through `paint-12`, then `paint-25`, `paint-26`, `paint-27` | 56 | 37 | Read by saved number. Each pattern sits on the [listed paint colour](../sandbox/machines-and-building.md#the-27-colours). Chalk keeps a clear centre, Ash has two short marks and Soot has a diagonal between two dots. |
+| `wall-stone`, `wall-timber`, `wall-brick`, `wall-glass` | 56 | 37 | Built back walls in Z order, [WallKind](../../game/Assets/Lantern/Rules/Block.cs) 4 to 7. |
+
+Follow [RoomReport.PassedCount](../../game/Assets/Lantern/Rules/RoomReport.cs) from left to right. The four columns fit the 632 × 470 card with 138 pixels reserved below for the two hints.
+
+| Row | First | Second | Third | Fourth |
+|---|---|---|---|---|
+| Top | `door` · HasDoor | `light` · HasLight | `table` · HasTable | `chair` · HasChair |
+| Bottom | `walls` · WallsClosed | `back` · BackWallsComplete | `size` · HasGoodSize | `safe` · SafeFromSickness && !InBossPlace |
+
+The roof surrounds a hole. The back wall is solid staggered masonry. The diagonal rule has two arrowheads. The shield keeps its pointed base even when the check mark disappears. The proof shows all sixteen at 32 px on sky, in grey and as one-colour silhouettes.
+
+Rebuild from the repository root. The proof uses Windows for its labels.
+
+```text
+node docs/design-system/tools/step-2-ui.mjs
+node docs/design-system/tools/step-2-ui-proof.mjs
+node docs/design-system/tools/first-world.mjs list
+node docs/design-system/tools/first-world.mjs check
+```
+
+The check reads the saved PNG and tests the sheet and both screen sizes over `deep` and the top and horizon of the daylight Meadow sky. The closest colour is brick to Snare at 11.32 in OKLab × 100, above the minimum of 8. At 32 px, thresholding alpha at half gives sixteen distinct silhouettes. The closest pair differs across 34.2% of the pixels either covers. This catches duplicate shapes. Judge recognition from the proof and check again after BC7 import.
+
+### The 14 bag icons
+
+The two digits under each icon in the [proof](pictures/audition-icons.png) identify its [original](art/audition-icons/) in `Workshop-icons.zip` at `ab0d492b`. Use the saved `ItemKind` to find the picture. In the Meadow, switch the picture and the displayed name together for 01, 05 and 09. Keep every saved name and number.
+
+| Original | Saved number | ItemKind | Picture in `Drawn/icons-painted` | Meadow name |
+|---|---|---|---|---|
+| 01 | 7 | StrayHand | `stray-hand` | Hedge Blade |
+| 02 | 118 | Icicle | `icicle` | Icicle |
+| 05 | 26 | Springbow | `springbow` | Hazel Bow |
+| 07 | 112 | SnowRoller | `snow-roller` | Snow Roller |
+| 09 | 27 | PocketCandle | `pocket-candle` | Dandelion Clock |
+| 13 | 28 | WalkingKettle | `walking-kettle` | Walking Kettle |
+| 40 | 48 | Popper | `popper` | Popper |
+| 45 | 46 | RopeShot | `rope-shot` | Rope shot |
+| 49 | 47 | BellPick | `bell-pick` | Bell pick |
+| 57 | 66 | Glowbud | `glowbud` | Glowbud |
+| 58 | 14 | Lampcap | `lampcap` | Lampcap |
+| 59 | 98 | FrostMint | `frost-mint` | Frost mint |
+| 61 | 24 | Workbench | `workbench` | Workbench |
+| 62 | 36 | Forge2 | `forge-2` | Forge 2 |
+
+`node docs/design-system/tools/audition-icons.mjs` rebuilds the sheet, list and proof on Windows. It shrinks each whole 384 × 384 square to 44 × 44, applies the [approved mix](audition-verdict.md#1-usable-now) in linear RGB and keeps the resized alpha. Run `node docs/design-system/tools/first-world.mjs list` and then `node docs/design-system/tools/first-world.mjs check`.
+
+The check compares every pixel on `deep` with Slam, Sweep, Toll and Snare. It checks the audition first, then reads back the transparent PNG, which rounds colour and alpha once more. The closest is Forge 2 to Snare in both cases, 10.54 and 10.55 in OKLab × 100. The minimum allowed is 8. Check again after BC7 import or a change of scale or backing.
 
 ## The gap that is left
 
@@ -84,7 +148,9 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 
 ## The list for the programmer
 
-[first-world.json](art/first-world/first-world.json) has 48 files, 244 parts and 5 oaks. [first-world.mjs](tools/first-world.mjs) writes it from the sheets, so nobody edits it by hand.
+[first-world.json](art/first-world/first-world.json) has 55 pictures, 348 parts and 5 oaks. [first-world.mjs](tools/first-world.mjs) writes it from the sheets, so nobody edits it by hand.
+
+When a sheet has a `motion` file the copy command includes it beside the sheet as `<sheet>-motion.json`, with its own `.meta`. The counts above cover PNGs only.
 
 - **A part:** `name`, `file`, its box (`x`, `y`, `width`, `height`), the point it is placed by (`hingeX`, `hingeY`), `blocksWide` and `blocksHigh`, `layer`, `ownLight`, `compressed`, and `key`, its letter in the World's text. Box and point have the form that `PictureSheet` reads today: from the upper left, the point counted inside the box.
 - **`pass`** says when a part or file is taken, `passes` what each means.
@@ -92,8 +158,9 @@ Drawn ones are in `stands.png` (1600 × 2520, 160 pixels a Block). 0,0 is the mi
 - **A file:** its size, `pixelsPerUnit`, `repeats` for the large drawings, `inTheGame` for what is in `Resources` already, and `list`, the sheet's own list beside it.
 - **Edges:** their 52 pieces are not repeated here. All edge sheets have the same places, so any one of their lists serves all eight and their masks.
 - **An oak:** `hook` is the place of its hook, from the foot, in Blocks. Its wood is one picture, then each leaf with its place from the foot in Blocks, its scale, and whether it hangs behind the wood.
-- **Layers** go from back to front by number. `ownLight` means that darkness does not dim it: flames, aim frames, icons.
-- **Compressed** is BC7, in Unity *High Quality*. Every side divides by 4. Calculated, not measured: 38 MB for pass 1 and 20 MB more for pass 2. Uncompressed it would be four times that.
+- **A thing of several parts** is in `sets`: so far Crumb's stall. Its pieces are in the order of drawing, each with its place from the foot of the thing, in Blocks. `who` is not a part: there stands Crumb, with that move.
+- **Layers** go from back to front by number, and `orders` has the sorting order of each. `ownLight` means that darkness does not dim it: flames, aim frames, icons.
+- **Compressed** is BC7, in Unity *High Quality*. Every side divides by 4. The estimate is 40.0 MB for pass 1 and 21.8 MB more for pass 2. Uncompressed it would be four times that.
 - **Not on the list:** the players. `Resources/Figures` stays uncompressed, as decided.
 
 **Into the game.** The Lead Programmer decided the folders: `Resources/Drawn` for sheets with a list, `Resources/World` for what repeats. One command puts them there, but only when the Lead says so. Nothing is in `game/Assets` yet:

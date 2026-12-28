@@ -82,8 +82,11 @@ namespace Lantern.Tests.Rules
             Pour(reed, UnclesPlace);
             int dummy = Dummy(164);
             host.IsGuarded = (mob, from) => mob == dummy && from.X < 164;
+            var seen = MobHitsOf(reed);
             Fight(2);
             Assert.AreEqual(60_000, Mobs[dummy].Health);
+            Assert.IsNotEmpty(seen);
+            Assert.IsTrue(seen.All(one => one.Mob == dummy && one.Blocked), string.Join(" ", seen));
         }
 
         [Test]

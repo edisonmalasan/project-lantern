@@ -30,14 +30,14 @@ What it means day to day:
 
 ## Where we are
 
-As of **2026-12-26, 14:40** on `next-playtest` (code as in `913ec819`, documents and pictures newer). **The Unity half of the World is not begun** (no World scene, menu entry, Block renderer or FishNet bridge — [first-unity-playtest.md](sandbox/first-unity-playtest.md)).
+As of **2026-12-28, 09:36** on `next-playtest` (`29003345`; `rules` `52203234651` running). **Merged since 09:02:** U7 `feat/light-picture` (`29003345`, count clean), `art/step-2-ui-icons` (`8b5a7f59`, `#90`/`#95`, 34+20 sheets), `docs/words-shelf` (`925b946f`), `docs/state-1228-2` (`8da440ba`), and Producer's report-only-to-Producer rule (`595a8442`).
 
-**After the tickets now in work, building the Unity half comes before more rules:** [the plan](sandbox/unity-side.md) is approved ([decision 77](decisions.md)); wave 1 is given out: U1 the fixed World (Item Programmer), U2 the grid mover (Lead), U3 the session (Gameplay Programmer). Every Terraria line is mapped in [coverage-user-list.md](sandbox/coverage-user-list.md); open issues `#61`–`#97` are audited in [tickets.md](agents/tickets.md).
+**`feat/unity-world` (`bde28584`) joins U1–U10, U4b, U2 fix `e0354af0`, U5 fix `371f1fe7`, S1–S5, `feat/shell-fixes` (`a80b831a`), `feat/world-cues` (`77c198f3`), the 3 `WorldCue` sounds (`7b4b0e99`) & `next-playtest` through `19b8a2c1`** (full `rules` `52200064750` green at `7b4b0e99`; **uncompiled in Unity**). See [unity-side.md](sandbox/unity-side.md) & [tickets.md](agents/tickets.md).
 
 - **Step 0 (The fight):** built (`StartScreen`, `Playable`, Old Hush); last Unity run cut off by crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)); 48 mask sheets + C# merged, never compiled.
-- **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** all engine-free rules and 213 pictures merged; **nothing has run in Unity yet**.
-- **Step 2 (First lands & home):** nearly all rules merged (`Messages.Version` 51, World file 15), plus painted Meadow, Gulp/Crumb motion, wireframes with masks and sounds 1–6.
-- **Step 3 (Small World, 2000 × 600):** spec, places, numbers, screens and trap sounds (file 7) merged ([decision 75](decisions.md)); `3C.1–2` (Pin organ, Trip thread) and `3F.1` (Forge 3) merged; `3S.1–2` in flight.
+- **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** rules, U1, U3, U4, U7, 54 BC7 sheets to copy (34+20), plain colours, dig/place & step-2 UI art, shell UI & words merged; **U2 fix, U4b, U5–U6, U8, U10, `world-cues`, `shell-fixes` & shell uncompiled**.
+- **Step 2 (First lands & home):** rules (`Messages` 53, World file 15; `#92` `feat/crumb-return` & `#94` slice 3 ready for count, `#94` slice 4 in work), step-2 words & UI art, painted Meadow, Crumb's stall, Hill Ram/Crowcoat/Owlet/Gulp/Crumb moves & sounds 1–6 merged.
+- **Step 3 (Small World, 2000 × 600):** spec, places, numbers, redrawn map/delivery screens, reviewed `words-step-3.md` + shelf keys, trap sounds, `3C.1–2`, `3F.1`/`3F.3` & `3S.1`+`3S.2` slice 1 merged ([decision 75](decisions.md)).
 - **Step 4 (4a Water, 4b Other evil):** 15 open questions settled ([decision 76](decisions.md)); **no tickets before step 3 is played in Unity**.
 - **Step 5 (5a Our city, 5b Wild nights):** designed on paper ([roadmap.md](sandbox/roadmap.md)); not built.
 - **Step 6 (The Turning Point):** designed on paper; World-changing boss question open for the user.
@@ -48,29 +48,31 @@ As of **2026-12-26, 14:40** on `next-playtest` (code as in `913ec819`, documents
 
 | Branch | What | Versions | Tests and QA | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` (`913ec819`) | Merged today: Four-Hump, Postman 1–2, Nobody Home 1–4, paint 1–2, Crumb 2G-4, shop 2, masks, wireframes, Gulp/Crumb motion, playtest plan, first World and its screens, Pin organ, Trip thread, Forge 3 | **51**, World **15** | QA PASS, every planted mistake noticed (traps 75 and 57, Forge 3 29) | Nothing: the full rules run of `913ec819`, `51906664575`, is green |
-| `merge/live-chunks` (`ae47f317`) | `3S.1` + `3S.2` slice 1: a player holds only the Chunks near them | **52**, World **15** | Full run `51906926090` green, QA PASS | Count `51906930221` (10) |
-| `feat/forge-3-recipes` (`28c976cc`) | `3F.3`: the crafting page as plain data for every station | no change | Full run `51906873702` green, QA PASS | Count `51908055443` (15) |
-| `merge/gulp-gate` (`a2a35161`) | The Gulp's garden gate guards on the Host + `MobHit` (`#69`), joined with `merge/live-chunks` | **53**, World **15** | Full run `51908796082` green, QA PASS | Count `51908799437` (44), and `merge/live-chunks` first; then close `#69` |
+| `next-playtest` (`29003345`) | Merged: U7 light, step-2 UI art (`#90`/`#95`), shelf words, `state-1228-2` | **53**, World **15** | `rules` `52203234651` running | Art Director check (14 bag + 36 step-2 UI icons); next merges |
+| `feat/thread-on-blocks` (`900cd8ab`) & `feat/grid-mover` (`e0354af0`) | U6 thread (30, count clean); U2 missing-Chunk edge fix | no change | Green (`e0354af0` `52194161931`), QA/Lead PASS | Merge `grid-mover` first, then `thread-on-blocks` |
+| `feat/world-hand` (`371f1fe7`) & `feat/plain-looks` (`78067842`) | U5 hand + weak-pick test; U4b plain looks (31) | no change | Green (`52201528241`, `52197220896`), Lead/Item PASS | Recounts queued: `52203115470` (`world-hand`), `52201764323` (`plain-looks`) |
+| `feat/world-bar` (`b93fc63d`), `feat/friend-digs` (`952de02e`), `feat/world-cues` (`77c198f3`), `feat/shell-fixes` (`a80b831a`) | U8 bar, U10 friend digs (`201`/`149`), S5 cues (`150`), 13 shell UI fixes | **54** (U10), **55** (cues) | All green, QA/Lead PASS (+ UI/UX on shell) | Counts in order: `world-bar`, `friend-digs`, `world-cues`, `shell-fixes` |
+| `feat/shop-swap` (`4a301cb9`) & `feat/crumb-return` (`eb22d47d`) | `#94` slice 3 shop swap (`62` in `shop.toml`); `#92` `2G-5` return (`50`, closes `#92`) | **53** (swap), **56** (crumb) | Green (`52201277086`, `52202512863`), Lead PASS | Counts after `shell-fixes`: `shop`, then `crumb-return` (merge 54→55→56) |
+| `feat/unity-world` (`bde28584`) | Full evening-1 shell (U1–U10, U4b, U2/U5 fixes, S1–S5, `shell-fixes`, `world-cues`, 3 sounds) | **55** | `52200064750` green (`7b4b0e99`) | Real Unity compile (never merge uncompiled) |
 
 ## 4. Working now, and next when a place is free
 
-Accounts and idle timestamps live in [roster.md](agents/roster.md); ready briefs in [briefs.md](agents/briefs.md).
+Accounts, idle times, takeover-vs-wait rules and ranked next jobs live in [roster.md](agents/roster.md); ready briefs in [briefs.md](agents/briefs.md).
 
-- **Working now:** Producer; Lead Programmer (U2, `feat/grid-mover`); Gameplay Programmer (U3, `feat/world-session`); Item Programmer (U1, `feat/feel-world`, then U5, `feat/world-hand`); Artist (`art/first-world-sheets-2`); Game Director (pacing of the first World, `docs/first-world-pacing`). The mask thread and slices 2 to 5 of `3S.2` wait until wave 1 is in.
-- **Ready for the Unity half:** plain colours ([plain-blocks.json](design-system/plain-blocks.json)) and the list of cut pictures ([first-world-sheets.md](design-system/first-world-sheets.md)).
-- **Next when a place and > 1 GB memory are free:** QA (whatever finishes next); Sound Composer (the first evening's sounds as single clips with a list, like the pictures); Assistant Producer (roster and briefs true for the Unity half).
-- **First evening's gaps** ([first-world-ui.md §3](sandbox/first-world-ui.md)), settled: a loader for the small World and a public "the Host refused" event come first; friends' names are "Player 2" until a message carries them; Crumb's advice, sleeping in bed and the progress bar of waking come later.
-- **Waiting / later:** Rule briefs `b`–`e` wait until after the Unity half unless a place would stay empty. Writer returns **2026-12-27, 13:00** ([Brief h](agents/briefs.md#h-writer-designer-remaining-words-113-step-3-lines-and-four-traps)).
+- **Working now (5 of 6; 4 once Assistant Producer ends):** Producer (`claudeAgent_2`); Lead Programmer (`feat/shop-take-back` `93f0029a`, `#94` slice 4); Artist (`docs/screens-three-final-words` `a6f3f622`); Level Designer (`docs/first-evening-plan`, rewriting `first-unity-playtest.md`); Assistant Producer (`docs/state-1228-3`).
+- **Top idle-role briefs (1–2, 0 helpers each):** Gameplay Programmer ([Brief 1](agents/briefs.md#1-gameplay-programmer-93-slice-5-nobody-home-furnishing-clocks)), Art Director ([Brief 2](agents/briefs.md#2-art-director-visual-review-of-merged-bag-and-step-2-ui-icons), review only while painting is paused).
+- **Top idle-role briefs (3–4, 0 helpers each):** Game Designer ([Brief 3](agents/briefs.md#3-game-designer-reconcile-outdated-biome-and-hem-design-pages)), Game Director ([Brief 4](agents/briefs.md#4-game-director-reconcile-playtest-pacing-and-sound-status-pages)).
+- **Stopped / paused:** Item Programmer, UI/UX Designer & painter (`codex` out of credits since 09:32, §5 #6); QA Tester & Marketing (`antigravity_4` off, §5 #6); Sound Composer (`claudeAgent` out until `2026-12-30, 03:00`). Writer (`claudeAgent_2`, shared with Producer) has a small word-cleanup note in [roster.md](agents/roster.md).
 
 ## 5. What only the user can do
 
 1. **Give Unity a place to run:** either the Windows memory test ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)) + 24 hours crash-free (say before starting so all work is pushed), or Unity's free cloud (`cloud.unity.com` Build Automation — free plan is on, create project *"Project Lantern"*; stop if asked for a card).
    **The thirteenth blue screen** came on 2026-12-26 at about 12:22 (code 0x0A, like the twelfth), with no Unity and no tests running. Nothing was lost. There is still no memory test.
 2. **Listen to the sounds:** answer the 5 short questions at the top of [docs/sounds/README.md](sounds/README.md) (files 1–7 merged; none in `Resources/Audio` yet).
-3. **Refill painting credits:** all three `codex` accounts are empty since 2026-12-26 09:28; only `codex` can paint new raster sheets ([painter's queue](agents/later-slices.md#painters-queue--artist-follow-ups)).
+3. **Painting credits:** paused again since 2026-12-28, 09:32 — see #6 below ([painter's queue](agents/later-slices.md#painters-queue--artist-follow-ups)).
 4. **Approve deleting ~310 old branches:** merged and finished `count/*`/`check/*` branches on GitHub await your yes; nothing is deleted before then.
 5. **Story answers before step 5:** which boss changes the World (*Long Patience* in `design.md` vs recommended *Long Herd* in newer sheets), and great wave only far out at the Shores ([story-lands.md](sandbox/story-lands.md)).
+6. **Stopped accounts:** `antigravity_4` (QA Tester, Marketing) is switched off for this project, and `codex` (Item Programmer, UI/UX Designer, painter) is out of credits since 09:32; turn on / refill or choose another account ([goal.md](goal.md), rule 7).
 
 ## 6. Rules for working and merging
 

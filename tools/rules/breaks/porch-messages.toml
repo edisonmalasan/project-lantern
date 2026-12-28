@@ -116,14 +116,14 @@ new = 'clock >= 0 ? guest.Seen : null'
 [[break]]
 name = "a gate stops moths"
 file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
-old = '|| target.On == HitOn.Mob && IsGuarded(target.Number, new Body(x, y, 0, 0))'
+old = ' || Stopped(target, mothAt)'
 new = ''
 
 [[break]]
 name = "moths hurt"
 file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
 old = '''
-            Hurt(target, rush.Owner, answer.Damage, x);
+            Hurt(target, rush.Owner, answer.Damage, x, origin: mothAt);
 '''
 new = ''
 

@@ -16,7 +16,7 @@ Written 2026-12-23 by the Game Designer for ticket #32 (map #17). Paper only: no
 
 | Stage | Metal | Where it is | You need the pick from | What melts it | What the forge step costs |
 |---|---|---|---|---|---|
-| 1 First evening | Scrap | Heaps in the Lamp Streets, Trundlers | – | Nothing | – |
+| 1 First evening | Scrap | Heaps in the Sunk City, Trundlers | – | Nothing | – |
 | 2 First metal | Brass | Firm ground, Roofline and Under-streets | 1 | Forge 2 | 20 stone, 8 Scrap, 3 lamp oil |
 | 3 Cold ground | Cold iron | Hard ground deep in the Caverns; most of it in the ice of the Whitewood | 3 (Old Hush) | Forge 3 | 10 bell bronze, 10 brass bars |
 | 4 Black water | Blue copper | Hard ground of the Caverns and under the Big Green | 3 | Forge 4 | 10 bitten iron (the evil's boss), 10 cold iron bars |
@@ -202,7 +202,7 @@ Names, jobs and what each was in the middle of are the Writer's. Finishing that 
 
 | # | Who | You find them | Sells or does | Likes the Biome | Likes to live near |
 |---|---|---|---|---|---|
-| **1** | **Crumb**, baker | Under the place where you wake | Shows what a thing can become. Buys everything, and swaps materials. Sells oil, seeds, bait, Rope shots, Rest potions and one fresh dish a day | Lamp Streets | Dab |
+| **1** | **Crumb**, baker | Under the place where you wake | Shows what a thing can become. Buys everything, and swaps materials. Sells oil, seeds, bait, Rope shots, Rest potions and one fresh dish a day | Sunk City | Dab |
 | **2** | **Peg**, carpenter | Under-streets, behind a door that fell | Doors, furniture, paint, the Washing Line. Keeps the list of great works. **Quest** for the Tiny Builders after the Turning Point | Windy Roofs | Click |
 | **3** | **Dot**, post | Roofline, under a heap of letters | **Quests**, first "light five street lamps", later the Night Watchman. The notice board | Sunk Streets | Crumb |
 | 4 | **Pling**, tuner | In the Belfry, once Old Hush is quiet | Shows three Tunings. Sells Chime shots and the tuning bell. Swaps the two buttons | Wheelhouse | Nobody: likes to be alone |
@@ -438,8 +438,8 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. [Which sta
 
 | Quest | Goal | M | Step |
 |---|---|---|---|
-| Light the street, always the first | 5 dead street lamps lit in the Lamp Streets | 20 | 3 |
-| Right address | 3 letters of the Lost Postman brought to their doors | 25 | 3 |
+| Light the street, always the first | 5 dead street lamps lit in the Sunk City | 20 | 3 |
+| Three letters, three doors | 3 letters of the Lost Postman brought to their doors | 25 | 3 |
 | Somebody complains | 15 of one Mob that lives where you have been | 20 | 3 |
 | For the window box | 10 of one plant | 15 | 3 |
 | What does it say? | Read 2 signposts you have not read | 20 | 3 |
@@ -747,11 +747,11 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Candle wax | 1 | pots; in plenty in the Candle Works | Pocket Candle, House of Candles, Candle and 5 more |
 | Felt | 1 | Trundler | Bed, Practice dummy, Outfit piece and 16 more |
 | Flat stone | 1 | Sunk Streets, in old stream beds; any shore | Nine Skips |
-| Glowbud | 1 | Lamp Streets, near lit lamps | Rest potion, Glow potion, Calm potion and 22 more |
+| Glowbud | 1 | Sunk City, near lit lamps | Rest potion, Glow potion, Calm potion and 22 more |
 | Lamp oil | 1 | pots, street lamps; Moth Lamp | Lamp, Walking Kettle, Forge 2 and 16 more |
 | Lampcap | 1 | Lampcap Cellar | Candle wax, Pocket Candle, Singing Tower and 16 more |
 | Rubble | 1 | everywhere | Brick, Planter, Ash dye |
-| Scrap | 1 | Trundler; heaps in the Lamp Streets | Lamp, Stray Hand, Springbow and 10 more |
+| Scrap | 1 | Trundler; heaps in the Sunk City | Lamp, Stray Hand, Springbow and 10 more |
 | Seed | 1 | any ripe plant; Angry Gardener | Planter, Pear dye, Egg in a Cup and 3 more |
 | Silt | 1 | Sunk Streets | Glass, Handful of silt, Pot of paint and 1 more |
 | Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 9 more |
@@ -883,7 +883,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Machines | – | None, as the events sheet says | All |
 | Beating many of one Mob | Count from the first day | Signs and the visitor, without tasks | Tasks |
 
-**It needs only four Biomes:** Lamp Streets, Sunk Streets, Wheelhouse and Cisterns, with the Hush and a few small Biomes. Checked with `tools/recipe_check.py`: every metal, forge step, station, Armour piece and weapon recipe of stages 1 to 4 works there. It needs the Glass Cave (gems) for the House of Candles and the Sunk Ballroom (music box) for the Singing Tower. What waits for a later place is small: the Steady, Bite and Heat potions, Salt fish, Mint ice, Root pie, Frost shots, rails, the drop magnet, the Clock-hand statue, an upgrade without bars, one lamp and some furniture.
+**It needs only four Biomes:** Sunk City, Sunk Streets, Wheelhouse and Cisterns, with the Hush and a few small Biomes. Checked with `tools/recipe_check.py`: every metal, forge step, station, Armour piece and weapon recipe of stages 1 to 4 works there. It needs the Glass Cave (gems) for the House of Candles and the Sunk Ballroom (music box) for the Singing Tower. What waits for a later place is small: the Steady, Bite and Heat potions, Salt fish, Mint ice, Root pie, Frost shots, rails, the drop magnet, the Clock-hand statue, an upgrade without bars, one lamp and some furniture.
 
 **If it is too much, cut in this order:** cooking (dishes drop from chests instead), then brewing (Crumb sells potions), then the second great work. **Keep fishing:** it is cheap, it uses the thread, and it is the way out of bad luck.
 

@@ -303,5 +303,5 @@ new = 'IsLit(it)'
 [[break]]
 name = "moths that find it by themselves never count double"
 file = "game/Assets/Lantern/Rules/WorldHost.PorchLight.cs"
-old = 'Hurt(target, rush.Owner, answer.Damage, x);'
-new = 'Hurt(target, rush.Owner, answer.Damage, x, fromY: float.PositiveInfinity);'
+old = 'Hurt(target, rush.Owner, answer.Damage, x, origin: mothAt);'
+new = 'Hurt(target, rush.Owner, answer.Damage, x, fromY: float.PositiveInfinity, origin: mothAt);'

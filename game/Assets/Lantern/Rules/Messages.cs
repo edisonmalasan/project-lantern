@@ -148,7 +148,8 @@ namespace Lantern.Rules
         Personal = 138,
         LetterTurned = 142,
         Trap = 146,
-        Left = 147
+        Left = 147,
+        MobHit = 148
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -180,7 +181,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 52;
+        public const ushort Version = 53;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -507,6 +508,10 @@ namespace Lantern.Rules
             writer.Write(mob.FromY);
             Write(writer, mob.Lasting);
             writer.Write((byte)mob.Form);
+            if (mob.Inside != Swallowed.GardenGate)
+                return;
+            writer.Write(mob.GateGuardsRight);
+            writer.Write(mob.GateTurnsSince);
         }
 
         public static MobState ReadMob(BinaryReader reader)
@@ -527,7 +532,10 @@ namespace Lantern.Rules
             Lasting lasting = ReadLasting(reader);
             MobForm form = (MobForm)reader.ReadByte();
             Mob.Of(kind).InForm(form);
-            return new MobState(kind, x, y, facesRight, act, since, aimX, aimY, health, carries, inside, form, fromX, fromY, lasting);
+            bool hasGate = inside == Swallowed.GardenGate;
+            bool gateRight = hasGate && PackedRecord.ReadYesOrNo(reader);
+            return new MobState(kind, x, y, facesRight, act, since, aimX, aimY, health, carries, inside, form, fromX, fromY, lasting,
+                gateRight, hasGate ? ReadTime(reader) : 0);
         }
 
         public static void Write(BinaryWriter writer, Lasting lasting)

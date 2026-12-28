@@ -346,14 +346,14 @@ new = ''
 [[break]]
 name = "a gate does not stop him"
 file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
-old = 'if (!(target.On == HitOn.Mob && IsGuarded(target.Number, uncle.Body)))'
+old = 'if (!Stopped(target, uncle.Body))'
 new = ''
 
 [[break]]
 name = "his hits are his player's own"
 file = "game/Assets/Lantern/Rules/WorldHost.Uncles.cs"
-old = 'uncle.Body.X, byHelper: true)'
-new = 'uncle.Body.X)'
+old = 'uncle.Body.X, byHelper: true,'
+new = 'uncle.Body.X,'
 
 [[break]]
 name = "a thief goes for him"

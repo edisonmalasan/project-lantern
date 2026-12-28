@@ -1,5 +1,7 @@
 # What the player sees in step 3
 
+Where a drawing still shows a draft, use the final wording in [the step 3 sheet](words-step-3.md) or [the step 2 sheet](words-step-2.md) for shared lines.
+
 For [The long way down](roadmap.md), from the Game Designer's `step-3.md` and `step-3-numbers.md` at `2df3d268`, especially section 2. These are wireframes. The geography, figures and numbers in a particular picture stand in for a game in progress. Nothing here has been played.
 
 Keep the [display and safe areas](screens-two.md#1-the-display), [one button table](screens-two.md#7-every-button-in-one-table) and [drawing rules](../design-system/style.md#light-movement-and-screens). The measurements below are at 1920 × 1080. Scale the whole picture by ⅔ at 1280 × 720, including the 27 px minimum (18 there). The drawings use Georgia and Segoe UI until the game's type is in place. At 125% and 150% grow the letters first, wrap and give rows more height. Never shrink a line to fit. A thin frame at all four corners always says what a press will do.
@@ -10,11 +12,13 @@ Each PC has its own selection. Only the front screen takes presses. Opening, cha
 
 3B, 3O and Q3. [The first sketch](screens-and-controls.md#map) showed a later game. Only the full map opens now. The small map, Long Thread and permission to travel to friends wait for step 4.
 
-[![Four friends, far-away seen land, pins in the dark and full pin limits, controller, 1920 × 1080](look/step-3/map-1920.png)](look/step-3/map-1920.png)
+[![Reed’s pin over unseen ground, controller, 1920 × 1080](look/step-3/map-1920.png)](look/step-3/map-1920.png)
 
-[![Wick has opened the map again two seconds after a hit, keyboard, 1280 × 720](look/step-3/lamp-1280.png)](look/step-3/lamp-1280.png)
+[![Wick chooses a pin to remove when both limits are full, controller, 1280 × 720](look/step-3/pins-1280.png)](look/step-3/pins-1280.png)
 
-[![Live waiting cue at the origin Great Lamp while destination ground loads, controller, 1280 × 720](look/step-3/travel-1280.png)](look/step-3/travel-1280.png)
+[![Wick chooses the Long Meadow from the Sunk City two seconds after a hit, keyboard, 1280 × 720](look/step-3/lamp-1280.png)](look/step-3/lamp-1280.png)
+
+[![Waiting at the Sunk City lamp for the Long Meadow, controller, 1280 × 720](look/step-3/travel-1280.png)](look/step-3/travel-1280.png)
 
 ### Finding a place
 
@@ -31,11 +35,17 @@ Each PC has its own selection. Only the front screen takes presses. Opening, cha
 
 - A tap on a heading or name never falls through to the ground. A drag pans only, even if released on a lamp. For a still pointer use the quarter-second tap rule. Moving by a Spot with an arrow or a nudge can reach both outermost cells. No wrap at the edge.
 - When choosing headings, move the four corners there and show the switch and restore prompts. Strike through a hidden sign. Return to the same Spot after a switch, on moving the stick or on pointing back into the World. Your white arrow and the row of people stay. Selecting a hidden friend shows that kind again. Hide the cycling hint when alone. With long names show faces alone above and the whole selected name below.
-- Use 2, 1 (default), ½ or ¼ Blocks per reference pixel. At the widest view centre the 2000 × 600 World in the 1800 × 540 viewport as a 1000 × 300 rectangle starting at (460,350). Scale all coordinates by ⅔ at 720p. Keep the chosen Spot under the pointer where edges permit. At large type reduce the viewport and allow panning. The map pictures illustrate layout only.
-- At the widest view centre (x,y) at (460 + (x + ½)/2, 650 − (y + ½)/2). Undo display scaling, pan, zoom and inverted height. Ignore margins. Choose the nearest visible mark within 12 reference pixels inclusive, tie by stable id. Otherwise floor each World coordinate. A nudge reaches individual Spots. Aggregate only seen cells in each 2 × 2. Never reveal a hidden icon.
+- Use 2, 1 (default), ½ or ¼ Blocks per reference pixel. The legend sits below the terrain. The 1800 × 540 viewport starts at (60,152). At the widest view centre the 2000 × 600 World in it as a 1000 × 300 rectangle starting at (460,272). Scale all coordinates by ⅔ at 720p. Keep the chosen Spot under the pointer where edges permit. At large type reduce the viewport and allow panning. The map pictures illustrate layout only.
+- At the widest view centre (x,y) at (460 + (x + ½)/2, 572 − (y + ½)/2). Undo display scaling, pan, zoom and inverted height. Ignore margins. Choose the nearest visible mark within 12 reference pixels inclusive, tie by stable id. Otherwise floor each World coordinate. A nudge reaches individual Spots. Aggregate only seen cells in each 2 × 2. Never reveal a hidden icon.
 - Marks keep their size. At an edge move a mark inward and join it to its Spot with a hairline. Where marks touch, fan them apart the same way. If there is no room, show the first with a count. Space or stick press steps through **all** under the frame, then the ground. Show that hint in place of the friend hint while stacked. Keep the chosen identity through movement and new arrivals. If it goes, return to the ground and require a fresh press.
 
 ### What to draw
+
+Use round portraits for people, an arch for a landmark and a pennant for a pin. Keep the four bright corners on the selection. Read down from the terrain to the filters, the chosen mark and the buttons. The clock tower, mill and trees in these drawings illustrate known land. Never add an object to the map from the World seed or suggest a path through unseen ground.
+
+The map shows [Small, west first](places-step-3.md#1-where-the-walk-begins--3a-3b-3c). Snow marks Whitewood to the west and sand marks the Singing Dunes to the east. Between them the mill stands in the Long Meadow. Its burning Great Lamp at (1024, 421) is the destination in both the lock and the live wait. The clock and the arched street are **underground** in the Sunk City (x 682–1107, y 270–410). Wick stands at (792, 351), two Blocks from its burning lamp at (790, 351). Only the signs fan apart. The separate chest pocket on the right was seen on an earlier Visit.
+
+The open-air bridge in the [travel](look/step-3/travel-1280.png) and [delivery](look/postman/carried-1920.png) drawings is a stand-in for testing the display. In play the City has a roof and the [Lost Postman’s stall](ticket-postman.md) stands on the Meadow surface.
 
 The hatch is unseen. Plain air, solid ground and the open cuts through it come only from Spots this character has seen lit in this World. From the start of a Visit, each lit Spot whose centre is within 12 Blocks of **any** standing player’s centre appears at once for everybody then present, even with the map shut or far away. Add it to each present character's record. Draw held Chunks directly, and draw unheld land seen earlier from the character's bounded seen-picture plus its changes (one byte per Spot, up to 1.2 MB before run packing). A discovered bit alone never draws unheld land. On rejoining, keep your own record and get all current pins, then share new light. Never copy another player's earlier exploration or fill in the route to a friend.
 
@@ -48,9 +58,21 @@ The hatch is unseen. Plain air, solid ground and the open cuts through it come o
 | Pennant | The owner's name and distance. Show their current face if here. Keep the name when they leave |
 | Tied bundle | Only when that rule is in play. Keep the day with each of yours |
 
-Use the same distance and singular as the [edge arrow](screens-two.md#arrows-to-friends-and-pings-at-the-edge-step-1). In plain sight or on hatch, press to put down a pin. Each owner may keep at most **8 pins** in a World, and **32 in all** across all owners including absent ones. Re-pinning your own `(owner, Spot)` updates that pin in place even at either limit without changing either count. Trying to place a 9th personal or 33rd World pin on a new Spot is refused (`map.pins_full`, `map.world_full`) without replacing anything. On **your** pin press again to explicitly take it out (`map.remove`), freeing a place in both counts. On another person's the line explains whose it is. You can place your own there too. Your pin takes priority on that Spot next time. On a lamp use the ground in the stack to pin it. A successful pin shows its pennant to everyone, even if the owner goes, the World closes or the next player has never been here. The Host checks the owner by character, never by name, player number or colour. No deletion from a double click or from holding A. Wait for the answer before another change.
+Use the same distance and singular as the [edge arrow](screens-two.md#arrows-to-friends-and-pings-at-the-edge-step-1). Pin on seen ground or hatch. The Host checks the owner by character, even after a rename. Count absent owners too. Check the existing `(owner, Spot)` **first**. Updating it changes neither count and works even at both limits.
+
+| New Spot, checked in order | What appears below the counts |
+|---|---|
+| 8 of 8 personal, including 32 of 32 World | `map.pins_full`. This player owns a pin they can remove. The drawing shows Wick choosing one after the refusal. |
+| 0–7 of 8 personal and 32 of 32 World | [`map.world_full`](words-step-3.md#1-the-world-map). At **0 of 8**, never suggest taking one out or offer Remove on a friend's pin. |
+| Otherwise | Add the pin. Everyone sees the pennant, including late arrivals who have never seen the ground. |
+
+A refusal replaces nothing. On **your** pin, explicitly choose `map.remove` to free one place in both counts. A friend's pin shows its owner. You may put yours there too, subject to the limits above. Yours takes priority next time. On a lamp, choose ground in the stack to pin it. Wait for the answer and a fresh press. Holding A or double-clicking never deletes a pin.
 
 ### Travelling
+
+Keep the two waits distinct. The lock on the map counts down until the player may ask to travel. After they ask, the line on the street shrinks from 10 seconds to zero. It shows how long the Host will keep trying. The player can arrive at any time before it runs out. Put the actual binding beside **Cancel** (`menu.cancel`) and keep the range visible.
+
+**Where the reason goes.** While the map is open, keep the reason beside the lock. If travel stops in live play, clear the lower-right cue and show the reason alone in the [bottom-centre help line](screens-two.md#1-the-display). Its box is x 610–1310, y 1014–1070. Leave 12 px each side for **676 px of text**. Wrap upwards and let the build strip make room. Show the reason that ended the trip, including `map.hit`, `map.ghost`, `refuse.boss_awake` or `map.out` when those apply. Only a press of Cancel gives `map.travel_cancelled`.
 
 Choose another burning [Great Lamp](crafting-and-home.md#great-lamps) from a burning one within 3 Blocks inclusive of your standing body centre. The line offers Travel, free. Use the same press as pinning. If locked, show the lock, the action and one reason. A press there **never** sets a pin. A Ghost can read the map but cannot travel.
 
@@ -182,14 +204,14 @@ A hold or hand use may start or refresh effects without displacing one. For a re
 
 1. Ask Dot for a job or read a notice board with E or tap D-pad up. Same offer on every board, including one you bought early. Read the goal, place or target, shared count and reward. Click, Enter or A on Take the job accepts for everyone. Escape or B leaves the offer alone. Hold never accepts again. At large type scroll the body with wheel or right stick. Keep the action and the reason at the foot.
 2. If two accept, the Host starts it once. Everyone looking sees the **same** progress. If a second request loses the race, show `dot.active` and the active card, never a second offer. Move the frame to Close. A click, Enter or A there, Escape or B closes. Coming late shows the live job on inspection, with no old acceptance or reward.
-3. At the next Bright after the last letter, try **Light the street** first if at least five distinct dead street lamps remain in the Lamp Streets. Every Bright the Host draws and saves the coming Dim once, including whether the Night of Lost Things will come. Reopening, saving, sleeping and joining do not reroll it. A [Blank moon](world.md#the-moon-dial) alone promises nothing. A job taken yesterday stays through Bright with its progress. No expiry, countdown, discard or second job. A completed job waits for the next Bright. No consecutive repeat.
-4. Show only a feasible offer. Recheck when taken. With no eligible job, show `dot.none` and Close. If too few remain at offer or acceptance, try Right address then each possible job in table order. Never create lamps. Give a changed target or newly impossible offer a fresh read before acceptance. No player loses a spent ingredient on refusal.
+3. At the next Bright after the last letter, try **Light the street** first if at least five distinct dead street lamps remain in the Sunk City. Every Bright the Host draws and saves the coming Dim once, including whether the Night of Lost Things will come. Reopening, saving, sleeping and joining do not reroll it. A [Blank moon](world.md#the-moon-dial) alone promises nothing. A job taken yesterday stays through Bright with its progress. No expiry, countdown, discard or second job. A completed job waits for the next Bright. No consecutive repeat.
+4. Show only a feasible offer. Recheck when taken. With no eligible job, show `dot.none` and Close. If too few remain at offer or acceptance, try *Three letters, three doors* then each possible job in table order. Never create lamps. Give a changed target or newly impossible offer a fresh read before acceptance. No player loses a spent ingredient on refusal.
 5. A progress change puts the title and count among picked-up things for 3 s. Replace the previous count in place. Never move health, the help line, a delivery timer or the Event bar. If busy, keep only the newest count. In a boss fight hide the reminder. The card stays available at the board and Dot. At 150% or with a long title use the job's sign and count in the corner, full words on the card.
 
 | Job | The card tracks |
 |---|---|
-| Light the street | Five different dead street lamps lit in the Lamp Streets. Each filled lamp has a flame and the number advances |
-| Right address | Three accepted Postman deliveries. No credit for a bat, Dot's own letter or opening a named chest |
+| Light the street | Five different dead street lamps lit in the Sunk City. Each filled lamp has a flame and the number advances |
+| Three letters, three doors | Three accepted Postman deliveries. No credit for a bat, Dot's own letter or opening a named chest |
 | Somebody complains | Name the Mob from a visited place and count to 15. A shared defeat adds one |
 | For the window box | Name the plant and count 10 handed in. Use the hand-in line at Dot. Show only what the Host took |
 | What does it say? | Two distinct signposts nobody in this World has read. Omit the offer if fewer remain |
@@ -207,7 +229,13 @@ Use [Peg's reward panel](screens-two.md#peg-and-the-two-first-quests-step-2-tick
 
 ## Checking the drawings
 
-Run `node docs/sandbox/look/step-3/map.mjs` from the root. Use the same command with `gear.mjs`, `potions.mjs`, `dot.mjs` and `jobs.mjs` in turn. Each measures the labels it draws, checks for type under 27 and closes the renderer between pictures. [The common drawing code](look/step-3/screen.mjs) uses greyscale edges for type. Subpixel text put orange on gold letters. After that change the nearest pixel across all 15 pictures was 11.34 from a danger in OKLab × 100, above the required 8.
+Run `node docs/sandbox/look/step-3/map.mjs` from the root. Use the same command with `gear.mjs`, `potions.mjs`, `dot.mjs` and `jobs.mjs` in turn. Each measures the labels it draws, checks for type under 27 and closes the renderer between pictures. [The common drawing code](look/step-3/screen.mjs) uses greyscale edges for type. Subpixel text put orange on gold letters.
+
+The [delivery](look/postman/carried-1920.png) and travel studies use [one street display](look/street-hud.mjs). Run `node docs/sandbox/look/postman/make.mjs` for delivery. The four redrawn pictures stayed at least 10.62 from a danger in OKLab × 100. Including delivery the minimum stayed above 9.09. The required distance is 8.
+
+For the two pin refusals, use the [current map words](words-step-3.md#1-the-world-map). The longer line needed 1147 of 1490 reference pixels across Segoe UI, Arial and Verdana at 150% type with a third added to its width. Check both 8 of 8 and 0 of 8 with the World full.
+
+All eight travel reasons fit the 676 px help line at 27 px in those three fonts. With a third added to the width, `map.travel_timeout` needs two lines in Verdana. Two lines also cover the full set at 125% and 150% type with that allowance.
 
 The separate `python tools/screens_check.py` checks the buttons, display rectangles and text sketches in [the second sheet](screens-two.md). It does not see these pictures. On 26 December the longest of the drafts below was measured across Segoe UI, Arial and Verdana with a third more room needed, up to 150% type, a 16-letter name and a 22-letter item.
 
@@ -230,142 +258,13 @@ The separate `python tools/screens_check.py` checks the buttons, display rectang
 | 3M | Hand 10 plants to Dot. First chest fixes the land. Count two signs unread in the World. Track each crossing separately per player. Floor contact or leaving resets only that attempt. Keep an unfinished job through a missed Night, clearing only that Night’s pairs. |
 | Writer | Check the drafts below, especially the healing wait now that other potions exist and the names shared with Firsts. Remeasure in the final type |
 
+**Rule review of `b61500a4` (`3f0a0d96`, five redrawn PNGs and `screens-three.md` diff) — 2026-12-28 (Game Designer): MEND (2 rule/geography mends + 3 text-key notes for the Writer).**
+
+- **Passes:** (1) **Fog-of-war & hatch secrecy** (`map-1920.png`, `pins-1280.png`, `lamp-1280.png`): every boss, shrine, chest and landmark sits inside the revealed terrain mask with no hidden contents leaked, and pins over unseen hatch (including Reed's selected pin under its glow) reveal zero terrain; widest-view projection math (`(460, 272)`, `572 − (y + ½)/2`) matches the `1800 × 540` viewport at `(60, 152)`. (2) **Great Lamp 5 s hit lock & 10 s live waiting cue** (`lamp-1280.png`, `travel-1280.png`): `lamp-1280.png` shows the 3 s remaining lock (`2 s` after a hit), dimmed `Enter Travel` with no queued request or pin fallback, and Wick within 3 Blocks of the origin burning Great Lamp; `travel-1280.png` closes the map back to live vulnerable play at the origin lamp with party HUD/quick bar clear, shrinking 10 s bar (`7 s left`), `Stay within 3 Blocks`, and `DP up` `Cancel`. (3) **Owner pins** (`map-1920.png`, `pins-1280.png`): Reed's pin shows `Only Reed can take this pin out.` while keeping `A Pin here` open for your own pin; Wick's own pin at `8 of 8 · World 32 of 32` offers explicit `A Take out pin`. Absent-owner rules in the prose match `3B.2` (neither wireframe depicts an absent owner). (4) **Postman delivery HUD** (`carried-1920.png` vs `ticket-postman.md` & `screens-two.md`): Event bar (`12 of 30 pairs` for 2 players, `Tickets 14`), Postman following without throwing, sealed letter with no danger colour, right-edge door mark (`16 Blocks` within 12–20), lower-right 45 s ring (`43 s`), and buttonless `help.letter_door` (valid during the first 5 s) all pass.
+- **Mend 1 — Great Lamp & Small World land geography (`map-1920.png`, `lamp-1280.png`, `travel-1280.png`, `carried-1920.png`):** `map-1920.png` and `lamp-1280.png` place both burning Great Lamps side by side on one continuous green surface (clock tower beside windmill), while the destination says `The Long Meadow`. Under `3O.1` only **one Great Lamp per land** is allowed, and under [places-step-3.md](places-step-3.md#1-where-the-walk-begins--3a-3b-3c) the **Sunk City lies underground below the Long Meadow (`682–1107, 270–410`)** while the Meadow's surface neighbours are snowy **Whitewood** and sandy **Singing Dunes**. On the next redraw of `atlas.mjs`/`map.mjs`, put the two Great Lamps clearly in **two different lands** (e.g. origin underground in the Sunk City, or across a visible snow/sand border). Also note that the open-air clock-tower bridge in `travel-1280.png` and `carried-1920.png` is an illustrative street placeholder only: in play the Sunk City is underground and the Night of Lost Things stall stands on the Long Meadow surface (`ticket-postman.md` §6). *(Minor non-blocking note on `map-1920.png` / `pins-1280.png`: the far-right revealed cave pocket with a chest is disconnected from all tunnels — legal only as an earlier Visit's saved seen-picture.)*
+- **Mend 2 — `map.pins_full` vs `map.world_full` / `map.pin_full_world` at the 32-World limit (`screens-three.md:52, 267–269`):** line 52 references `map.world_full`, which is missing from the key table (lines 268–269 use `map.pin_full_personal` and `map.pin_full_world`). In addition, `map.pins_full` (`Take out a pin to mark a new spot.`) is only true when this player owns a pin they can remove (as in `pins-1280.png` at `8 of 8`): if the World is `32 of 32` while this player holds `0 of 8`, they cannot remove another owner's pin, so a refusal on a new Spot must show the World-full line (`map.pin_full_world`), never `map.pins_full`.
+- **Text-key notes sent directly to the Writer (do not edit `Lines for the Writer` here):** (1) add `map.owner_you` (`Pinned by you`) used in `pins-1280.png` (missing from the table, which only has `map.owner`); (2) align `map.world_full` (line 52) with `map.pin_full_world` (line 269) and distinguish the `32 of 32` / `0 of 8` refusal from `map.pins_full`; (3) `travel-1280.png` splits `Finding a safe spot` (left) and `7 s left` (right) into two labels above the bar, whereas line 276 joins them into one `map.wait_lamp` key (`Finding a safe spot · {number} s left`) — split into `map.wait_lamp` + `{number} s left` (or reuse `shelf.left`) and check `To the Long Meadow` vs `The Long Meadow` capitalization on `map.wait_dest`.
+
 ## Lines for the Writer
 
-Drafts only. Buttons come from bindings. Keep the [step 1](words-step-1.md), [step 2](words-step-2.md) and [later](words-later.md) keys wherever possible. For the map reuse `help.close`, `friend.arrow`, both forms of `friend.arrow.far`, `item.lamp`, `refuse.boss_awake`, `object.unlit_lamp`, `chest.title` and existing land and place names.
-
-| Proposed key | Text |
-|---|---|
-| `map.title` | World map |
-| `map.friends` | Friends |
-| `map.lamps` | Lamps |
-| `map.bosses` | Bosses |
-| `map.shrines` | Shrines |
-| `map.chests` | Chests |
-| `map.pins` | Pins |
-| `map.unseen` | Unseen |
-| `map.move` | Move |
-| `map.zoom` | Zoom |
-| `map.marks` | Marks |
-| `map.friend` | Friend |
-| `map.next` | Next mark |
-| `map.switch` | Show or hide |
-| `map.all` | Show all |
-| `map.pin` | Pin here |
-| `map.remove` | Take out pin |
-| `map.owner` | Pinned by {name} |
-| `map.other` | Only {name} can take this pin out. |
-| `map.pin_count` | Your pins {have} of {max} · World {world} of {world_max} |
-| `map.pins_full` | Places full: new spot refused. Re-pin here updates in place. |
-| `map.pin_full_personal` | 8 of 8 pins used. Take one out first. |
-| `map.pin_full_world` | All 32 World pins used. |
-| `map.great` | Great Lamp |
-| `map.go` | Travel |
-| `map.here` | Stand by a burning Great Lamp. |
-| `map.another` | Choose another Great Lamp. |
-| `map.out` | This Great Lamp is out. |
-| `map.wait_dest` | To {place} |
-| `map.wait_lamp` | Waiting for ground · {number} s |
-| `map.wait_range` | Cancel · stay in 3 Blocks |
-| `map.travel_cancelled` | Travel cancelled. |
-| `map.travel_timeout` | Travel timed out. |
-| `map.travel_far` | Stepped too far from the lamp. |
-| `map.travel_unsafe` | No safe ground there. |
-| `map.hit` | Travel in {number} s. |
-| `map.ghost` | Get up first. |
-| `map.land_full` | This land has a Great Lamp already. |
-
-For Gear reuse [the bag and Gear keys](words-later.md#6-the-bag-and-the-gear-page-steps-1-to-5a), `item.felt_soles`, `item.thumb_skates` and its card, `shop.swap`, `menu.back`, `refuse.bag_full` and `refuse.favourite`. The number in `gear.accessories` is 4 here.
-
-| Proposed key | Text |
-|---|---|
-| `gear.press_taken` | Two moves need the same button. Take one off first. |
-| `item.lead_soles` | Lead Soles |
-| `item.lead_soles.card` | Hold down and dash in the air to drop fast. |
-| `item.lead_soles.jump` | Jump within 0.3 s to gain a quarter of the drop. |
-| `item.lead_soles.limit` | Up to 4 Blocks higher. Small Mobs nearby fall over. |
-| `gear.more_room` | Another Accessory and eight more places in your bag. |
-| `wick.full` | You already have 15 Light. |
-
-For potions reuse `bag.potions`, `item.rest_potion`, `refuse.potion_none`, `refuse.health_full`, `gear.armour_hit`, `card.set`, `set.lamplighter`, `set.lamplighter.rule`, `menu.cancel` and `help.choose`. The old `refuse.potion_wait` now sounds as if it blocks timed potions too, and `shelf.full` in [later words](words-later.md) ended with *"Drink it?"* for the retired confirmation prompt. The `drink.wait*` and `drink.preview` lines below replace them in step 3.
-
-| Proposed key | Text |
-|---|---|
-| `drink.wait` | Healing potion in {number} s. |
-| `drink.wait.one` | Healing potion in 1 s. |
-| `drink.mark` | Mark for drinking |
-| `drink.unmark` | Stop drinking this on hold |
-| `drink.limit` | Two marked already. Take one mark off first. |
-| `drink.none` | No marked potions. |
-| `drink.empty` | No potion is working now. |
-| `drink.use` | Drink |
-| `drink.preview` | This ends {item}, {time} left. |
-| `drink.bag` | Replace in Bag |
-| `drink.end` | End effect |
-| `drink.confirm` | End {item} with {time} left? |
-| `shelf.title` | Brewing Shelf |
-| `shelf.left` | {number} s left |
-| `shelf.waiting` | {have} of {max} waiting |
-| `shelf.finish` | Finish now (1 Light) |
-| `shelf.take` | Take |
-| `shelf.busy` | Shelf busy until done. |
-| `shelf.take_first` | Take the last potion first. |
-| `shelf.wrong` | Wrong mixture |
-| `shelf.break_brew` | Saved with the World. Break drops ingredients. |
-| `shelf.break_done` | Occupied until empty. Break drops {number} potions. |
-| `shelf.break_done.one` | Occupied until empty. Break drops 1 potion. |
-| `item.miners_potion` | Miner’s potion |
-| `item.miners_potion.card` | Dig a quarter faster. |
-| `item.glow_potion` | Glow potion |
-| `item.steady_potion` | Steady potion |
-
-For Dot reuse `help.talk`, `ask.shop`, `help.choose`, `help.close`, `shop.buy`, `shop.coins`, `shop.price` and the singular forms, `item.map_letter` and its card, `refuse.coins`, `refuse.coins.one`, `refuse.bag_full`, `room.lives`, `room.since`, `room.count`, `place.sunk_streets`, `place.long_meadow` and the distance keys. Keep the name Dot.
-
-| Proposed key | Text |
-|---|---|
-| `ask.job` | A job for us? |
-| `dot.letter` | Deliver the last letter |
-| `dot.door` | Take it to the marked door in another land. |
-| `dot.changed` | The letter has a new address. |
-| `dot.no_door` | We need a door in another land, 150 Blocks away or more. |
-| `dot.each` | For each of us |
-| `dot.shared` | Anyone here can finish it. Take your time. |
-| `dot.take` | Take the job |
-| `item.notice_board` | Notice board |
-| `shop.dot_only_sells` | Dot only sells. Crumb takes everything. |
-| `shop.changed` | The price changed. Check it before you buy. |
-| `wish.count` | {number} of 4 wishes |
-| `wish.happy` | Happy |
-| `wish.near` | {resident} nearby |
-| `wish.extra` | 3 extra furnishings |
-| `wish.outside` | Lamp outside |
-| `wish.off` | {number}% off |
-| `wish.lit` | Great Lamp lit |
-| `wish.absent` | No Great Lamp here yet. |
-| `wish.needs` | Within 60 Blocks, house one happy Resident or any two. |
-
-For jobs use `who.of` for counts, `quest.reward`, `pickup.line`, `quest.reward_coins`, `quest.reward_owed`, `help.choose`, `help.close` and `menu.back`. Use the named Mob, plant or land on its own line, so the goal fits with long names.
-
-| Proposed key | Text |
-|---|---|
-| `dot.active` | We have a job already. |
-| `dot.none` | No job today. Try again next Bright. |
-| `dot.done` | Job done. Come back next Bright. |
-| `dot.fifth` | An Outfit piece for each of us, too. |
-| `dot.lamps` | Light the street |
-| `dot.lamps.do` | Light 5 dead street lamps in the Lamp Streets. |
-| `dot.post` | Right address |
-| `dot.post.do` | Bring 3 of the Lost Postman's letters to their doors. |
-| `dot.mob` | Somebody complains |
-| `dot.mob.do` | Defeat 15 of these. |
-| `dot.plant` | For the window box |
-| `dot.plant.do` | Bring Dot 10 of these plants. |
-| `dot.give` | Hand over the plants |
-| `dot.signs` | What does it say? |
-| `dot.signs.do` | Read 2 signs nobody here has read. |
-| `dot.pairs` | Lost and found |
-| `dot.pairs.do` | Find 5 pairs in one Night of Lost Things. |
-| `dot.lids` | Three lids |
-| `dot.lids.do` | Open 3 different chests in one land. |
-| `dot.floor` | Mind the floor |
-| `dot.floor.do` | Cross the Sunk Ballroom on the chandeliers. |
+**Written on 2026-12-28: [the words of step 3](words-step-3.md).** All 113 drafts that stood here are looked through there, with the keys that are reused. The text stands only in that sheet, and the drawings still show the drafts. Four keys are gone: `map.pin_full_personal`, `map.pin_full_world`, `drink.wait.one` and `shelf.wrong`.

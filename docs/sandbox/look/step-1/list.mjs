@@ -158,7 +158,8 @@ export const hand = [
   h('hand-baton', 'The baton of Flock', 0.95, 0.2, [0.16, 0.1], '54'), p('grumpy-box-stand', 'Grumpy Box: waits, open, sulks', 1.1, 1.5, FOOT, '54', { frames: 3, note: 'Its lid is 1 high: that is where you stand' }), l('grumpy-box-crank', 'Its crank: it turns while the tune plays', 0.4, 0.4, '54', { note: 'On its right side, 0.45 high' }), p('grumpy-box-fist', 'Its fist, to the right', 0.6, 0.6, 'wrist', '54', { note: '0,0 is the wrist, 0.08 from the left. Fist and spring lie behind the box' }), l('grumpy-box-spring', 'One piece of its spring', 0.3, 0.3, '54', { note: 'Repeated; pressed together or pulled apart by its length' }),
   h('hand-doorknocker', 'Doorknocker: the face, on the fist', 0.45, 0.6, [0.12, 0.32], '54', { note: UP }), p('hand-doorknocker-ring', 'Its ring: hangs, and flies forward with each knock', 0.5, 0.55, HANG, '54', { note: '0,0 is its joint in the mouth, 0.07 from the top' }), l('door-of-light', 'The door it opens in its target', 0.5, 1, '54', { own }),
   l('kettle', 'Walking Kettle: usual, whistling', 1, 1, '56', { frames: 2 }), p('kettle-leg', 'One leg', 0.3, 0.45, HANG, '56', { note: '0,0 is the hip, 0.05 from the top' }),
-  l('kettle-eyes', 'Its two eyes, pale and round, so that you find your Helper in the dark', 0.5, 0.4, '56', { own, note: 'On the kettle, with the same 0,0 and the same turn' })
+  l('kettle-eyes', 'Its two eyes, pale and round, so that you find your Helper in the dark', 0.5, 0.4, '56', { own, note: 'On the kettle, with the same 0,0 and the same turn' }),
+  h('hand-hammer', 'Hammer', 1.1, 0.8, [0.24, 0.4], '95')
 ];
 const DISC = 'White on a dark disc, shown 36 wide in the health display. The ring that runs out is the game\'s, in the free rim';
 export const signs = [

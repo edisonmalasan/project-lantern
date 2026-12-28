@@ -64,12 +64,13 @@ WHAT TO WATCH (tick or tally; record minute of each First)
   Longest dull stretch (min): ___ (worry >12)   First "what now?" (min): ___
   Connection / Steam: Invite worked? [ ] Y [ ] N   Visible lag / wrong Block? _______________
 
-FIVE QUESTIONS AFTERWARDS (ask one, wait; never ask "did you like it?" or "was X fun?")
+SIX QUESTIONS AFTERWARDS (ask one, wait; never ask "did you like it?" or "was X fun?")
   1. Tell me what happened in your Visit from start to finish.
   2. Which moment stands out most right now?
   3. Was there any point where you were unsure what to do or why something happened?
   4. If you could change one thing about how moving, digging or swinging felt, what would it be?
   5. If we opened this same World again tomorrow, what would you go do first?
+  6. When did you need your friend—or wait for them—while digging, lighting the dark, or crossing a gap?
 
 VERDICT FOR THIS EVENING
   [ ] CONTINUE: unprompted pull to keep playing or come back tomorrow.
