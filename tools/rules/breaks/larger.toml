@@ -1,7 +1,7 @@
 # The larger World so far, and meadow soil: slice 2b-1 of #73.
 
 # It compares whole made Worlds of the first recipe with fixed numbers.
-does_not_count = ["TheSameSeedGivesTheSameWorldForEver"]
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver"]
 
 [[break]]
 name = "the larger World is 800 wide"

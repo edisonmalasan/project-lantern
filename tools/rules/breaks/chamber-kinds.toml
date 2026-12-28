@@ -1,5 +1,8 @@
 # The kinds of chambers (#73): docs/sandbox/ticket-chamber-kinds.md.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "beside it one alike"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"

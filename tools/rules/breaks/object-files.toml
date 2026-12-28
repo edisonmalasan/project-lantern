@@ -2,6 +2,9 @@
 
 # The objects of one Chunk as bytes
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "their order is left to chance"
 file = "game/Assets/Lantern/Rules/PackedObjects.cs"

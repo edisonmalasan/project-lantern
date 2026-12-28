@@ -2,7 +2,7 @@
 # both can run at the same time. How this works: tools/break_rules.py
 
 # Any change to the maker changes these numbers, so that they show nothing about a single rule.
-does_not_count = ["TheSameSeedGivesTheSameWorldForEver"]
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver"]
 
 [[break]]
 name = "step not in the start"

@@ -1,6 +1,9 @@
 # The view behind the World (#60): where its pictures stand, and city or cave.
 # How this works: tools/break_rules.py
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "the wave goes along by 0.97"
 file = "game/Assets/Lantern/Rules/ViewLayer.cs"

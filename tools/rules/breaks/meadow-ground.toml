@@ -1,5 +1,8 @@
 # The ground of the Long Meadow: slice 2 of #72.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "rolling hills go up 4 to 6"
 file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
