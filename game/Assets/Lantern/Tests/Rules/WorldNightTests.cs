@@ -849,7 +849,7 @@ namespace Lantern.Tests.Rules
                 double intoDim = beforeThreeMinutes ? 179.9 : 180.1;
                 saved.Clock.Passes(3 * WorldClock.DayLasts + WorldClock.BrightLasts + intoDim - saved.Clock.Time);
                 byte[] v19 = SaveBytes(saved);
-                byte[] stripped = v19.SkipLast(4 + 4 + saved.Night.Pack().Length).ToArray();
+                byte[] stripped = v19.SkipLast(4 + 4 + saved.Night.Pack().Length + 4 + saved.Been.Pack().Length + 4 + saved.Quests.Pack().Length).ToArray();
                 stripped[5] = 15;
                 SavedWorld fromV15 = new Saves(new PretendDisk(new Dictionary<string, byte[]>
                 {
