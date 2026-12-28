@@ -515,20 +515,20 @@ new = 'if (false)'
 [[break]]
 name = "what a chest gives leaves it"
 file = "game/Assets/Lantern/Rules/Crafting.cs"
-old = 'chest.Use(rest.Kind, used);'
+old = 'chest.Use(rest.Kind, used, paid);'
 new = ''
 
 [[break]]
 name = "the next chest gives only the rest"
 file = "game/Assets/Lantern/Rules/Crafting.cs"
-old = '''chest.Use(rest.Kind, used);
+old = '''chest.Use(rest.Kind, used, paid);
                     left -= used;'''
-new = 'chest.Use(rest.Kind, used);'
+new = 'chest.Use(rest.Kind, used, paid);'
 
 [[break]]
 name = "the bag is used first"
 file = "game/Assets/Lantern/Rules/Crafting.cs"
-old = 'need.Count - UseFromBag(after, need.Kind, need.Count)'
+old = 'need.Count - UseFromBag(after, need.Kind, need.Count, paid)'
 new = 'need.Count'
 
 [[break]]

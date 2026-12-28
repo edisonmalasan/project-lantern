@@ -107,8 +107,17 @@ namespace Lantern.Rules
             IEnumerable<ItemKind> stations) =>
             Try(recipe, (place, seen), bag, chests, stations, true);
 
+        /// <summary>
+        /// For ShelfHost: takes what a batch costs, as Make does, and gives nothing for it. So a full bag is no hindrance.
+        /// If the answer is yes, the very things that were taken are in paid.
+        /// </summary>
+        internal static CraftAnswer PayForBatch(int recipe, Bag bag, IEnumerable<Chest> chests, IEnumerable<ItemKind> stations,
+            List<Stack> paid) =>
+            Try(recipe, null, bag, chests, stations, true, paid);
+
+        // paid is only there for a batch.
         private static CraftAnswer Try(int number, (int Place, Thing Seen)? weapon, Bag bag, IEnumerable<Chest> chests,
-            IEnumerable<ItemKind> stations, bool forGood)
+            IEnumerable<ItemKind> stations, bool forGood, List<Stack> paid = null)
         {
             if (bag == null)
                 throw new ArgumentNullException(nameof(bag));
@@ -117,7 +126,7 @@ namespace Lantern.Rules
             if (stations == null)
                 throw new ArgumentNullException(nameof(stations));
             // A batch is started on its Shelf, and never made here: or its bottles would be there at once.
-            if (number < 0 || number >= Recipe.All.Count || Recipe.All[number].IsBatch)
+            if (number < 0 || number >= Recipe.All.Count || Recipe.All[number].IsBatch != (paid != null))
                 return CraftAnswer.Wrong;
 
             Recipe recipe = Recipe.All[number];
@@ -153,10 +162,10 @@ namespace Lantern.Rules
             Bag after = bag.Copy();
             var fromChests = new List<ItemCount>();
             foreach (ItemCount need in recipe.Needs)
-                fromChests.Add(new ItemCount(need.Kind, need.Count - UseFromBag(after, need.Kind, need.Count)));
+                fromChests.Add(new ItemCount(need.Kind, need.Count - UseFromBag(after, need.Kind, need.Count, paid)));
             // Check asks about an upgrade without a weapon first: then nothing is added, and it fits.
             bool fits = weapon is { } chosen ? Strengthen(after, chosen.Place, recipe.UpgradesTo)
-                : grows || AddResults(after, recipe);
+                : grows || paid != null || AddResults(after, recipe);
             if (!fits)
                 return new CraftAnswer(station, missing, Often(false), noRoom: true);
             if (!forGood)
@@ -168,7 +177,7 @@ namespace Lantern.Rules
                 foreach (Chest chest in near)
                 {
                     int used = Math.Min(left, chest.CountOf(rest.Kind));
-                    chest.Use(rest.Kind, used);
+                    chest.Use(rest.Kind, used, paid);
                     left -= used;
                 }
             }
@@ -231,9 +240,9 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Uses up as many as are there, at most so many, from the last place backwards: the rows before the quick
-        /// bar. Gives how many.
+        /// bar. Gives how many. The very things go into spent, if there is one.
         /// </summary>
-        private static int UseFromBag(Bag bag, ItemKind kind, int count)
+        private static int UseFromBag(Bag bag, ItemKind kind, int count, List<Stack> spent)
         {
             int left = count;
             for (int place = Bag.Places - 1; place > Bag.ToolPlace && left > 0; place--)
@@ -241,10 +250,21 @@ namespace Lantern.Rules
                 if (bag[place].Kind != kind || bag.IsFavourite(place))
                     continue;
                 int used = Math.Min(left, bag[place].Count);
+                Note(spent, bag[place].With(used));
                 bag.Put(place, bag[place].With(bag[place].Count - used));
                 left -= used;
             }
             return count - left;
+        }
+
+        /// <summary>Things that are the same in every way are one stack.</summary>
+        internal static void Note(List<Stack> spent, Stack used)
+        {
+            int same = spent?.FindIndex(one => one.Thing == used.Thing) ?? -1;
+            if (same >= 0)
+                spent[same] = used.With(spent[same].Count + used.Count);
+            else
+                spent?.Add(used);
         }
     }
 }

@@ -36,7 +36,9 @@ namespace Lantern.Tests.Rules
             objects.Put(new WorldObject(ItemKind.BrewingShelf, ShelfAt));
             Pc reed = AtTheShelf(isTheHosts, new Stack(ItemKind.Glass, 9), new Stack(ItemKind.Lampcap, 9), new Stack(ItemKind.Glowbud, 9));
             int rest = RecipeFor(ItemKind.RestPotion);
-            CollectionAssert.DoesNotContain(MadeOn(reed.Guest.CraftingPage(reed.Body)), ItemKind.RestPotion);
+            ItemKind[] rows = MadeOn(reed.Guest.CraftingPage(reed.Body));
+            CollectionAssert.Contains(rows, ItemKind.BrewingShelf);
+            CollectionAssert.DoesNotContain(rows, ItemKind.RestPotion, "the Shelf has a page of its own");
 
             reed.Guest.Make(rest, reed.Body);
             Play(1);

@@ -249,7 +249,7 @@ namespace Lantern.Tests.Rules
             Chest chest = ChestAt(36, false, AllOfIt);
             var friends = new Bag();
             Dictionary<Thing, int> before = Everything(bag, friends);
-            bool Withdraws() => chest.Send(friends, Lantern.Rules.Place.InChest(2), Glowbud);
+            bool Withdraws() => chest.Send(friends, Place.InChest(2), Glowbud);
 
             if (friendIsFirst)
             {

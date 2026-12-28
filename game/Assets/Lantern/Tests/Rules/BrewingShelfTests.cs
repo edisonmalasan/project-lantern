@@ -94,17 +94,6 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(before, bag.Pack());
         }
 
-        [Test]
-        public void TheCraftingPageHasTheShelfAndNotTheBatch()
-        {
-            var who = new SavedCharacter(Guid.NewGuid(), "Wren", Holding((ItemKind.Glass, 9), (ItemKind.Lampcap, 9), (ItemKind.Glowbud, 9)));
-
-            ItemKind[] rows = CraftPage.Of(who, new Chest[0], AtTheShelf).Rows.SelectMany(row => row.Recipe.Makes).Select(made => made.Kind).ToArray();
-
-            CollectionAssert.Contains(rows, ItemKind.BrewingShelf);
-            CollectionAssert.DoesNotContain(rows, ItemKind.RestPotion);
-        }
-
         // ---- The one recipe whose bottles bring more than what they are made of: so nobody may buy it all for less.
 
         private static int Proceeds => For(ItemKind.RestPotion).Makes.Sum(made => made.Count * Prices.Pays(made.Kind).Coins);

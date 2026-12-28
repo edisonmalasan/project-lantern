@@ -255,6 +255,16 @@ namespace Lantern.Rules
         public IEnumerable<Chest> PlacedChestsNear(Body player) =>
             All.Where(it => it.Chest != null && !it.IsOfTheWorld && Reaches(player, it, Near)).Select(it => it.Chest);
 
+        /// <summary>
+        /// The chests that pay for a batch on a Brewing Shelf, in the order in which they are used: those near that a
+        /// player put down. The Host and the Shelf's page both ask here.
+        /// </summary>
+        public IEnumerable<Chest> ChestsForBrewing(Body player)
+        {
+            var placed = new HashSet<Chest>(PlacedChestsNear(player));
+            return ChestsNear(player).Where(placed.Contains);
+        }
+
         // From the middle of a chest or a station. Squared.
         private static float Distance(Body player, WorldObject it)
         {

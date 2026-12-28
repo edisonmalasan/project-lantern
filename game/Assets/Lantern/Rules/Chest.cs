@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Lantern.Rules
@@ -163,14 +164,18 @@ namespace Lantern.Rules
 
         internal int CountOf(ItemKind kind) => stacks.Where(stack => stack.Kind == kind).Sum(stack => stack.Count);
 
-        /// <summary>For Crafting: uses up so many of a kind, from the last place backwards. They are there.</summary>
-        internal void Use(ItemKind kind, int count)
+        /// <summary>
+        /// For Crafting: uses up so many of a kind, from the last place backwards. They are there. The very things go into
+        /// spent, if there is one.
+        /// </summary>
+        internal void Use(ItemKind kind, int count, List<Stack> spent = null)
         {
             for (int place = Places - 1; place >= 0 && count > 0; place--)
             {
                 if (stacks[place].Kind != kind)
                     continue;
                 int used = Math.Min(count, stacks[place].Count);
+                Crafting.Note(spent, stacks[place].With(used));
                 Put(place, stacks[place].With(stacks[place].Count - used));
                 count -= used;
             }

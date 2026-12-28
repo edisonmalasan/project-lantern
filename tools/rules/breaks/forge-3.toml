@@ -57,8 +57,8 @@ new = '(false ? stations.Contains(recipe.Station) : '
 [[break]]
 name = "nothing of a grown station goes into the bag"
 file = "game/Assets/Lantern/Rules/Crafting.cs"
-old = ': grows || AddResults(after, recipe);'
-new = ': AddResults(after, recipe);'
+old = ': grows || paid != null || AddResults(after, recipe);'
+new = ': paid != null || AddResults(after, recipe);'
 
 [[break]]
 name = "one press grows one station"

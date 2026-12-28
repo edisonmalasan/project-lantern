@@ -26,8 +26,8 @@ new = 'Make(ItemKind.BrewingShelf, 2, ItemKind.RestPotion, 3,'
 [[break]]
 name = "ordinary crafting gives the bottles at once"
 file = "game/Assets/Lantern/Rules/Crafting.cs"
-old = 'number >= Recipe.All.Count || Recipe.All[number].IsBatch)'
-new = 'number >= Recipe.All.Count)'
+old = 'Recipe.All[number].IsBatch != (paid != null))'
+new = 'paid != null && !Recipe.All[number].IsBatch)'
 
 [[break]]
 name = "a batch stands on the ordinary crafting page"
@@ -114,3 +114,97 @@ name = "a number between two objects counts as known"
 file = "game/Assets/Lantern/Rules/ObjectType.cs"
 old = '(int)kind < all.Length && all[(int)kind] != null;'
 new = 'kind != ObjectKind.None && (int)kind < all.Length;'
+
+# ---- 3. The payment
+
+[[break]]
+name = "a batch spends the favourite"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'if (bag[place].Kind != kind || bag.IsFavourite(place))'
+new = 'if (bag[place].Kind != kind || spent == null && bag.IsFavourite(place))'
+
+[[break]]
+name = "a batch takes the glass before it looks for the glowbud"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '''
+            if (!answer.Yes)
+                return answer;'''
+new = '''
+            if (!answer.Yes && paid == null)
+                return answer;'''
+
+[[break]]
+name = "a full bag starts no batch"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = ': grows || paid != null || AddResults(after, recipe);'
+new = ': grows || AddResults(after, recipe);'
+
+[[break]]
+name = "a Shelf brews what the Workbench makes"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'Recipe.All[number].IsBatch != (paid != null))'
+new = 'Recipe.All[number].IsBatch && paid == null)'
+
+[[break]]
+name = "what came out of a chest is not on the Shelf"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'chest.Use(rest.Kind, used, paid);'
+new = 'chest.Use(rest.Kind, used);'
+
+[[break]]
+name = "what came out of the bag is not on the Shelf"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'UseFromBag(after, need.Kind, need.Count, paid)'
+new = 'UseFromBag(after, need.Kind, need.Count, null)'
+
+[[break]]
+name = "things of two colours become one stack on the Shelf"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'one => one.Thing == used.Thing)'
+new = 'one => one.Kind == used.Kind)'
+
+[[break]]
+name = "a found chest pays for a batch"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'return ChestsNear(player).Where(placed.Contains);'
+new = 'return ChestsNear(player);'
+
+[[break]]
+name = "a chest of any distance pays for a batch"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''
+            var placed = new HashSet<Chest>(PlacedChestsNear(player));
+            return ChestsNear(player).Where(placed.Contains);'''
+new = '''
+            return All.Where(it => it.Chest != null && !it.IsOfTheWorld)
+                .OrderBy(it => Distance(player, it)).ThenBy(it => it.Spot.Y).ThenBy(it => it.Spot.X).Select(it => it.Chest);'''
+
+[[break]]
+name = "the chests pay for a batch in no order"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'return ChestsNear(player).Where(placed.Contains);'
+new = 'return ChestsNear(player).Where(placed.Contains).Reverse();'
+
+[[break]]
+name = "a second batch takes the place of the first"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = 'if (!it.Shelf.IsEmpty)'
+new = 'if (false)'
+
+[[break]]
+name = "nobody draws the Shelf again when a batch begins"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = 'objects.Changed(it);'
+new = ''
+
+[[break]]
+name = "what is on the Shelf lies there in the order in which it was found"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = 'Array.AsReadOnly(batch.Needs.SelectMany(need => paid.Where(stack => stack.Kind == need.Kind)).ToArray())'
+new = 'paid'
+
+[[break]]
+name = "a batch begins with no time left"
+file = "game/Assets/Lantern/Rules/Shelf.cs"
+old = 'Left = Brewing.Seconds;'
+new = 'Left = 0;'
