@@ -501,5 +501,5 @@ new = "ItemKind.ParasolHat"
 [[break]]
 name = "the List has no rarity"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = " or ItemKind.ShoppingList"
-new = ""
+old = " or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.DirtyFingernails"
+new = " or ItemKind.ParasolHat or ItemKind.DirtyFingernails"

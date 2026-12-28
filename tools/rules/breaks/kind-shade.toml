@@ -51,8 +51,8 @@ new = "ItemKind.StripedSkin, materialFrom: 1"
 [[break]]
 name = "the hat is common"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = " or ItemKind.ParasolHat"
-new = ""
+old = " or ItemKind.ParasolHat or ItemKind.DirtyFingernails"
+new = " or ItemKind.DirtyFingernails"
 
 [[break]]
 name = "no striped skin in the Dunes"

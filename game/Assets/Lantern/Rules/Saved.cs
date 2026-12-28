@@ -349,7 +349,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>Whether such a thing is theirs, in the bag or owed. For BossGifts.Offer.</summary>
-        public bool Has(ItemKind kind) => Bag.CountOf(kind) > 0 || Owed.Things.Any(stack => stack.Kind == kind);
+        public bool Has(ItemKind kind) => Bag.CountOf(kind) > 0 || Bag.IsWearing(kind) || Owed.Things.Any(stack => stack.Kind == kind);
 
         /// <summary>This is theirs from now on: into the bag, and what has no room there is owed to them.</summary>
         internal void Receives(Stack stack)

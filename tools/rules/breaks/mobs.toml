@@ -489,7 +489,7 @@ new = ')'
 [[break]]
 name = "the special things are Ticking"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = 'ItemKind.FeltSoles or '
+old = ' or ItemKind.FeltSoles'
 new = ''
 
 [[break]]

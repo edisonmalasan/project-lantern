@@ -926,7 +926,7 @@ namespace Lantern.Tests.Rules
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth Crumb"
                 + " EmptyPlot UnlitLamp Signpost Peg Fir Palm Cactus FrostMint Saltwort; "
                 + "LandKind None Caverns LongMeadow SunkCity OpenSky Whitewood SingingDunes; "
-                + "WearKind None Cage Coat Boots Pick Axe Hammer; "
+                + "WearKind None Cage Coat Boots Pick Axe Hammer Accessory; "
                 + "MaskShape Wick Reed Tallow Glim; "
                 + "FlameShape Wick Reed Tallow Glim; "
                 + "FlameColour Gold Green CandleWhite Blue; "

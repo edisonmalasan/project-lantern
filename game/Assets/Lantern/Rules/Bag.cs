@@ -26,6 +26,44 @@ namespace Lantern.Rules
         /// <summary>Another number after every change. Whoever draws or sends the bag remembers the last one.</summary>
         public int Version { get; private set; } = 1;
 
+        public const int DefaultAccessoryPlaces = 3, MostAccessoryPlaces = 7;
+        public int AccessoryPlaces { get; private set; } = DefaultAccessoryPlaces;
+
+        public bool IsOpen(WearPlace where) => where.IsOpen
+            && (where.Kind != WearKind.Accessory || where.Number < AccessoryPlaces);
+
+        internal void OpenAccessoryPlaces(int upTo)
+        {
+            int count = Math.Min(upTo, MostAccessoryPlaces);
+            if (count <= AccessoryPlaces)
+                return;
+            AccessoryPlaces = count;
+            Version++;
+        }
+
+        public WearPlace? FirstFreeAccessory()
+        {
+            for (int i = 0; i < AccessoryPlaces; i++)
+            {
+                var where = new WearPlace(WearKind.Accessory, i);
+                if (Worn(where) == null)
+                    return where;
+            }
+            return null;
+        }
+
+        internal WearPlace? WhereToWear(Thing thing, WearPlace? wanted)
+        {
+            WearKind kind = Item.Of(thing.Kind).Worn;
+            return wanted ?? (kind == WearKind.Accessory ? FirstFreeAccessory() : new WearPlace(kind));
+        }
+
+        public bool IsWearing(ItemKind kind)
+        {
+            bool Includes(Thing thing) => thing.Kind == kind || thing.Parts.Any(Includes);
+            return gear.Values.Any(Includes);
+        }
+
         public Stack this[int place] => stacks[place];
 
         /// <summary>A favourite is not sorted and not thrown away. It can be moved and used up.</summary>
@@ -77,8 +115,7 @@ namespace Lantern.Rules
         {
             if (seen == null)
                 return false;
-            WearPlace where = wanted ?? new WearPlace(Item.Of(seen.Kind).Worn);
-            if (!MayWear(place, seen, where))
+            if (WhereToWear(seen, wanted) is not WearPlace where || !MayWear(place, seen, where))
                 return false;
             Thing old = Worn(where);
             Stack rest = stacks[place].With(stacks[place].Count - 1);
@@ -94,12 +131,13 @@ namespace Lantern.Rules
         }
 
         /// <summary>Whether it is there, belongs there and is not worn there yet. Then only a full bag can be in the way.</summary>
-        internal bool MayWear(int place, Thing seen, WearPlace where) => Holds(place, seen) && where.Fits(seen) && Worn(where) != seen;
+        internal bool MayWear(int place, Thing seen, WearPlace where) =>
+            Holds(place, seen) && IsOpen(where) && where.Fits(seen) && Worn(where) != seen;
 
         /// <summary>Takes off what they saw there, into the bag. False if it is another by now, or there is no room.</summary>
         public bool TakeOff(WearPlace where, Thing seen)
         {
-            if (seen == null || Worn(where) != seen || !Lay(new Stack(seen, 1)).IsNothing)
+            if (!IsOpen(where) || seen == null || Worn(where) != seen || !Lay(new Stack(seen, 1)).IsNothing)
                 return false;
             gear.Remove(where);
             Version++;
@@ -109,7 +147,7 @@ namespace Lantern.Rules
         /// <summary>For a bag that is being opened. Throws if it cannot be worn there.</summary>
         internal void PutOn(WearPlace where, Thing thing)
         {
-            if (!where.Fits(thing))
+            if (!IsOpen(where) || !where.Fits(thing))
                 throw new ArgumentException($"{thing} is not worn in {where}.", nameof(where));
             gear[where] = thing;
             Version++;
@@ -133,7 +171,7 @@ namespace Lantern.Rules
         internal Bag Copy() => new Bag
         {
             stacks = (Stack[])stacks.Clone(), favourites = (bool[])favourites.Clone(),
-            gear = new SortedDictionary<WearPlace, Thing>(gear)
+            AccessoryPlaces = AccessoryPlaces, gear = new SortedDictionary<WearPlace, Thing>(gear)
         };
 
         /// <summary>How many of a kind lie in it, whatever their stage, Tuning, colour and parts. A worn tool does not.</summary>
