@@ -69,7 +69,7 @@ All swatches below were measured against `tokens.json` dangers both unlit (`raw`
 | `BlockKind.Sand` (`a`, Loose, falls) | `#c4ab72` | 75.0 | 13.03 (Snare) | 10.89 (Snare) | **Never more orange than this:** warm ochre-buff, broken grainy top `#e6dba9` (L 88.8, lit 13.18), lee shadow `#947c4f` (L 59.8) |
 | `BlockKind.PackedSand` (`A`, Loose, holds) | `#a88e5d` | 65.9 | 14.47 (Snare) | 10.04 (Snare) | **−9.1 L** darker than falling `Sand` with subtle horizontal wind-packed bands; broken top `#cab382` (L 77.5, lit 11.16) |
 | `BlockKind.Sandstone` (`u`, Firm) | `#80664a` | 52.9 | 20.96 (Slam) | 16.88 (Slam) | **−13.0 L** darker than `PackedSand` and **−22.1 L** darker than `Sand`; solid top `#a38968` (L 64.6, lit 10.61), flat sedimentary courses, sinks to `#32241c` |
-| `BlockKind.CutSandstone` (`U`, Firm, carved) | `#947b5c` | 59.9 | 18.39 (Slam) | 12.96 (Snare) | Dressed flat blocks with low-contrast carved animal jokes in the stone; solid top `#b89f7d` (L 71.6, lit 11.30) |
+| `BlockKind.CutSandstone` (`U`, Firm, dressed) | `#947b5c` | 59.9 | 18.39 (Slam) | 12.96 (Snare) | Plain weathered stone with a solid top `#b89f7d` (L 71.6, lit 11.30). A ruin wall can carry a separate carving. |
 | `WallKind.Sandstone` | `#3b2c22` | 30.7 | 38.44 (Slam) | 38.50 (Slam) | **−22.2 L** behind `Sandstone`; cool-umber underground vaults, no ink outline, `Full = 0.90` |
 | `ObjectKind.Cactus` & `Palm` fronds (base / lit) | `#4a7854` / `#87b07b` | 52.9 / 71.3 | 20.15 (Snare) | 19.01 (Snare) | Calm sage-desert green; cactus gets one tiny pale-cream flower (`#dfd7c0`, never red/orange) |
 | `ObjectKind.Palm` trunk | `#6e543d` | 46.7 | 24.78 (Slam) | 20.37 (Slam) | Segmented ringed bark with broad underside shadow |
@@ -88,7 +88,8 @@ All swatches below were measured against `tokens.json` dangers both unlit (`raw`
 | D1 | `Sand` (`a`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` (`16 × 16` Blocks) | 72.5 | Seamless 4-way wrap; subtle wind ripples; code draws broken grainy top & falling trickle |
 | D2 | `PackedSand` (`A`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; deeper warm-ochre horizontal compacted layers (holds overhead, Big Spoon digs 3-wide) |
 | D3 | `Sandstone` (`u`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; flat stratified sedimentary beds; darker pass serves `WallKind.Sandstone` |
-| D4 | `CutSandstone` (`U`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Seamless 4-way wrap; dressed stone blocks with quiet carved animal vignettes (no real-world hieroglyphs or pyramids) |
+| D4 | `CutSandstone` (`U`) filling | Paint `1254 × 1254` square → tile `1160 × 1160` | 72.5 | Four-way wrap. Plain courses 1–1.3 Blocks high, matte bevels up to L 78. |
+| D4 | Carved stones | Cut three stones from the first D4 into [one sheet](art/dunes-cuts/carvings-cuts.png) `512 × 512` | 160 | Place an occasional animal on a ruin wall. Each stone fits within one course. |
 | D5 | `Palm`, `Cactus` (1 × 3) & `Saltwort` | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 1024` | 160 | `Palm` (6–9 tall: curved ringed trunk pieces + swaying frond crown), `Cactus` (base, mid, top segments for Spot-by-Spot 1 × 3 regrowth + one pale cream blossom), `Saltwort` (1 × 1 salt-crusted succulent clump), dry thorn bush (prop only) |
 | D6 | Far dunes & giant ribs | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet | 80 | Plane 1–2 sweeping sharp-crested dunes, giant curved bone ribs against sky (far silhouette + near rib arches carrying hooks) |
 | D7 | **`SandGulp`** (Mob, day) | Paint `1536 × 1024` on `#ff00ff` → BC7 cut sheet `<= 1024 × 512` | 160 | Multi-part cut sheet using the `gulp-crumb` / `hill-ram` motion pipeline (parts listed with prompt below) |
@@ -135,7 +136,7 @@ All prompts below follow [style.md](style.md#what-stays-our-own): **no outside g
   > Hand-drawn 2D side-view tileable natural desert sandstone texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Stratified sedimentary desert rock seen straight from the side in quiet warm umber-sandstone `#80664a` with broad flat horizontal rock beds, crisp dark umber-ink bedding cracks `#32241c` and subdued sunlit upper ledges `#a38968` (never bright orange). Even overall brightness across the whole square (no gradient, no dark corners, no conspicuous landmark). Soft neutral light from above-left. Broad quiet stone faces with sharp cracks clustered along the horizontal beds, no gloss, no red, pink, violet or bright orange.
 
 - **D4 · `CutSandstone` (`U`):**
-  > Hand-drawn 2D side-view tileable carved sandstone masonry texture filling the entire 1254 x 1254 square from edge to edge, no borders, no sky, no magenta, no text. Weathered dressed desert stone blocks in quiet warm buff-umber `#947b5c` laid in neat flat horizontal courses with crisp dark ink mortar joints `#32241c`, quiet pale upper bevels `#b89f7d`, and occasional subtle low-contrast sunken stone reliefs of whimsical tiny desert animals (a sleepy lizard, a bird wearing a bucket, a mouse carrying a pot — no real-world hieroglyphs, glyphs or pyramids). Even overall brightness across the whole square. Soft neutral light from above-left. Broad matte faces, no gloss, no red, pink, violet or bright orange.
+  > Make one seamless, tileable 1254 x 1254 square painting of plain weathered dressed sandstone masonry for a side-view 2D game. A flat wall filling the entire square edge to edge, orthographic and viewed square on. Exactly fourteen horizontal courses of stone from top to bottom, each course about 89 pixels high, roughly six to eight stones across each row. The stones are low, long rectangles of varying width with softly chipped edges. Keep the courses straight and level, stagger the vertical joints irregularly. Opposite edges of the square continue into each other exactly, in both directions. Thin recessed dark umber mortar lines. Muted buff-umber sandstone faces #947b5c with subtle flat brush planes, quiet cool shadows and very narrow worn matte upper bevels #ad9678 below OKLab lightness 78. Restrained hand-painted detail, occasional small pits. Diffuse neutral light from above left, overall brightness even at centre and edges. No highlights, gloss, white ridges, deep shadows or heavy embossing. No animals, carvings, symbols, inscriptions, cracks spanning multiple stones, scenery, moss, border, text or magenta. No red, pink, violet or bright orange. Plain stone throughout.
 
 ### W7. `FrostGulp` (Whitewood day Mob — `1536 × 1024` on flat `#ff00ff`)
 
@@ -169,7 +170,7 @@ Parts separated by `>= 50 px`, facing right, at 160 px/Block final export (`crea
 
 ## 6. The ground at game size
 
-The pictures compare the fillings with the finished Meadow earth and turf, all four Lantern Spirits, a lamp, a hook and a Tether. They show Bright, Dim with a lamp, one third light in greyscale and the walking edge alone. The edge, depth shade and gleam belong to the scene. Each cut is only a repeating surface, 1160 × 1160 px across 16 × 16 Blocks, 72.5 px per unit, fixed to the World. The Gulp comparison waits for the Mob paintings.
+The pictures compare the fillings with the finished Meadow earth and turf, all four Lantern Spirits, a lamp, a hook and a Tether. They show Bright, Dim with a lamp, one third light in greyscale and the walking edge alone. The edge, depth shade and gleam belong to the scene. Each ground tile repeats at 1160 × 1160 px across 16 × 16 Blocks, 72.5 px per unit, fixed to the World. The Gulp comparison waits for the Mob paintings.
 
 ### Whitewood
 
@@ -191,20 +192,33 @@ Snow and frozen soil keep their first paintings. Snow tops out at L 87.61. Its h
 
 [![Each Dunes cut repeated three times across and down](pictures/dunes-repeat.png)](pictures/dunes-repeat.png)
 
-All four used the [first painting](dunes-words.txt). The wind lifts long ripples on loose sand. Packed sand has flatter, darker bands. The bedrock splits along sharp ledges. On the dressed stone, look for a sleeping lizard, a bird wearing a bucket and a mouse carrying a pot. The bird is on the step beneath Tallow.
+The two sands and bedrock keep their first paintings. The wind lifts long ripples on loose sand. Packed sand has flatter, darker bands. The bedrock splits along sharp ledges. The [second D4 painting](dunes-words.txt) gives Tallow a step of plain dressed stone. The 14 courses measure 1.13–1.19 Blocks between mortar joints. The brightest bevel reaches L 75.30.
 
 | Painting | Cut | Mean L | Full | ⅓ | Lamp | 66 | 132 | Wrap x / y |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | [D1 Sand](dunes-sand.png) | [Sand](art/dunes-cuts/sand-cuts.png) | 75.29 | 12.77 | 18.82 | 10.31 | 10.02 | 9.98 | 0.120 / 0.142 |
 | [D2 Packed sand](dunes-packed-sand.png) | [Packed sand](art/dunes-cuts/packed-sand-cuts.png) | 65.89 | 12.77 | 23.12 | 10.31 | 10.04 | 9.57 | 0.152 / 0.259 |
 | [D3 Sandstone](dunes-sandstone.png) | [Sandstone](art/dunes-cuts/sandstone-cuts.png) | 52.68 | 12.99 | 21.94 | 10.55 | 10.16 | 9.97 | 0.253 / 0.412 |
-| [D4 Cut sandstone](dunes-cut-sandstone.png) | [Cut sandstone](art/dunes-cuts/cut-sandstone-cuts.png) | 59.85 | 12.81 | 18.18 | 10.45 | 10.06 | 10.03 | 0.361 / 0.372 |
+| [D4 Cut sandstone](dunes-cut-sandstone-2.png) | [Cut sandstone](art/dunes-cuts/cut-sandstone-cuts.png) | 59.85 | 13.36 | 22.69 | 10.82 | 10.54 | 10.29 | 0.221 / 0.141 |
+| [D4 First painting](dunes-cut-sandstone.png) | [Carved stones](art/dunes-cuts/carvings-cuts.png) | — | 12.92 | 21.65 | 10.51 | 10.02 | 9.86 | — |
 
 At one third of linear light, mean L falls to 52.20 for falling sand, 45.69 for packed sand and 36.53 for rock. The cuts limit red in the warm planes and keep C at or below 7.71. Packed sand came closest to Snare under World lighting, at 9.57.
 
+#### Three stones for ruin walls
+
+[The cutter](tools/dunes-carvings.mjs) follows the mortar around the sleeping lizard, the bird wearing a bucket and the mouse carrying a pot in the first D4. It gives them the same sandstone colour and matte finish as the new wall. The bottom of the [game-size picture](pictures/dunes-ground.png) shows the three cuts at full size and on a wall. The sheet peaks at L 77.52. The closest colour to a danger under the 132 back-wall lights (Full 0.9) is 10.45 from Snare.
+
+Use the [boxes and pivots](art/dunes-cuts/carvings-cuts.json) at 160 px per Block. Both count pixels from the top left of the sheet, with right and bottom edges excluded. Centre a carving on the face of an occasional wide stone and give it the light of the wall behind it. Leave the repeating material plain.
+
+| Part | Size in pixels | Size in Blocks |
+|---|---:|---:|
+| `lizard` | 494 × 157 | 3.09 × 0.98 |
+| `bucket-bird` | 433 × 156 | 2.71 × 0.98 |
+| `pot-mouse` | 329 × 157 | 2.06 × 0.98 |
+
 ### Reading the measurements
 
-Run `node docs/design-system/tools/side-ground.mjs whitewood` and `node docs/design-system/tools/side-ground.mjs dunes` to check the exported files. Append `make` to recut the original paintings and rebuild the pictures, or `view` for the pictures alone. [The cutter](tools/side-ground.mjs) keeps the full painted period, distributes the colour difference over eight samples at each end and centres the field on its swatch. [The comparison](tools/side-ground-view.mjs) uses unmirrored repeats reduced fivefold for the contact sheet.
+Run `node docs/design-system/tools/side-ground.mjs whitewood` and `node docs/design-system/tools/side-ground.mjs dunes` to check the exported files. Append `make` to recut the original paintings and rebuild the pictures, or `view` for the pictures alone. [The cutter](tools/side-ground.mjs) distributes the colour difference over eight samples at each end and centres the field on its swatch. On D4 it drops two duplicate rows of mortar and moves the join to the middle of a course. [The comparison](tools/side-ground-view.mjs) uses unmirrored repeats reduced fivefold for the contact sheet.
 
 The five light columns give the closest pixel to any of the four dangers in OKLab × 100. The minimum allowed is 8. Full is the exported colour. The next two use a third of linear light and the warm lamp. The last two test the 66 daylight and lamp combinations and the 132 Bright and Dim combinations from [the World lighting rule](../sandbox/look.md) with the land colours above.
 

@@ -169,10 +169,27 @@ function scene(view, tiles, light, night, profile) {
   return page;
 }
 
-export function proofs(land, tiles, light) {
+// Keep the repeat plain. Show the three loose carvings once, on separate courses.
+function ruin(page, y, labels, tile, {sheet: cuts, parts}, light) {
+  const wall = new Picture(16*S, cuts.h), left = 60, right = W - wall.w - left;
+  labels.push([left,y+15,'Loose stones    /    160 px per Block',19,'#eae6d8']);
+  labels.push([right,y+15,'On a ruin wall    /    77 px per Block',19,'#eae6d8']);
+  lay(page, cuts, move(left,y+52));
+  lay(wall, tile, sized(wall.w/tile.w));
+  for (const [name,x,v] of [['lizard',234,90],['bucket-bird',930,178],['pot-mouse',614,442]]) {
+    const {box:[l,t,r,b],pivot:[px,py]} = parts[name];
+    const q = new Picture(r-l,b-t);
+    lay(q, cuts, move(-l,-t));
+    lay(wall, q, chain(move(x,v),chain(sized(S/160),move(l-px,t-py))));
+  }
+  lay(page, wall, move(right,y+52), {dark:light(false,1,0,.9)});
+}
+
+export function proofs(land, tiles, light, carvings) {
   repeats(land, tiles);
   tiles.earth = {q: Picture.open(path('art/meadow-cuts/earth-cuts.png'))};
-  const view = views[land], strip = (H+50)*3, page = sheet(W,strip+240), labels = [];
+  const view = views[land], strip = (H+50)*3, labels = [];
+  const page = sheet(W,strip+240+(carvings ? carvings.sheet.h+80 : 0));
   const profile = new Picture(W,H);
   const day = scene(view,tiles,light,false,profile), night = scene(view,tiles,light,true);
   for (let i = 0; i < 3; i++) {
@@ -190,5 +207,6 @@ export function proofs(land, tiles, light) {
     const v = .83*(1-profile.p[(i+W*161)*4+3]), j = (i+W*(strip+50))*4;
     page.p[j] = page.p[j+1] = page.p[j+2] = v;
   }
+  if (carvings) ruin(page,strip+240,labels,tiles['cut-sandstone'].q,carvings,light);
   save(page, land+'-ground', labels);
 }
