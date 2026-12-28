@@ -14,7 +14,10 @@ namespace Lantern.Tests.Rules
             FreshBothByTheLamp();
             House(220);
             House(190, toTheRight: false);
-            host.Tick(now + 20);
+            now += 1;
+            host.Tick(now);
+            now += 10;
+            host.Tick(now);
             Assert.AreEqual(ResidentAct.Housed, host.Crumb.Value.Act);
             Assert.AreEqual(ResidentAct.Housed, Peg.Act);
             Assert.AreEqual(OnGround(190), harbour.Quests.Mark);
@@ -37,23 +40,27 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(a.Guest.Quests.Mark);
 
             // 2. Walking ToRoom -> still Changed.
+            PutPlayerAt(a, 150f);
             House(220);
             House(190, toTheRight: false);
-            host.Tick(now + 11);
+            now += 1;
+            host.Tick(now);
             Assert.AreEqual(ResidentAct.ToRoom, Peg.Act);
             (float px, float py) = Peg.FeetAt(now);
             PutPlayerAt(a, px, py + 1f);
             Assert.AreEqual(Refusal.Changed, AskQuestSync(a, QuestWish.Door));
 
             // 3. Housed in 190 -> all PCs see mark at (190, Ground); nobody asks for an hour -> door stays, no help.
-            host.Tick(now + 20);
+            now += 10;
+            host.Tick(now);
             Assert.AreEqual(ResidentAct.Housed, Peg.Act);
             Spot mark = OnGround(190);
             Pc b = Joined(2, 188.5f, Customer(0));
             Assert.AreEqual(mark, a.Guest.Quests.Mark);
             Assert.AreEqual(mark, b.Guest.Quests.Mark);
             harbour.Clock.Passes(WorldClock.DayLasts / 2);
-            host.Tick(now + 1);
+            now += 1;
+            host.Tick(now);
             Assert.AreEqual(ObjectKind.Door, objects[mark]?.Kind);
             Assert.IsFalse(harbour.Quests.DoorDone);
             Assert.IsFalse(NeedsDoorFrameHelp(b));
@@ -113,10 +120,10 @@ namespace Lantern.Tests.Rules
             //    without ever asking Peg, take 220 down, reopen, fail while top block missing, mend & hang -> done!
             PegWorld(crumb: true);
             House(220, isDoorAtBothEnds: true);
-            Pc free = FreePeg();
+            FreePeg();
             host.Tick(35);
+            ClearPcs();
             now = 35;
-            Leave(free);
             Assert.AreEqual(ResidentAct.Housed, Peg.Act);
             Spot mark = OnGround(220), otherDoor = OnGround(231);
             Assert.AreEqual(mark, harbour.Quests.Mark);
@@ -162,7 +169,8 @@ namespace Lantern.Tests.Rules
             // Mend block over frame, then A hangs their door (Wait: mark stays even after fall!) -> Peg falls & wakes first.
             Assert.IsTrue(host.ResidentFalls(Carpenter));
             harbour.Clock.Passes(WorldClock.DayLasts);
-            host.Tick(now + 1);
+            now += 1;
+            host.Tick(now);
             Assert.AreEqual(mark, harbour.Quests.Mark);
             Assert.AreEqual(Refusal.None, Asked(a2, a2.Guest.Place(11, overFrame, BlockShape.Full, a2.Body, Nobody)));
             int dSlot = FindPlace(a2, ItemKind.Door);
@@ -195,12 +203,14 @@ namespace Lantern.Tests.Rules
             House(220);
             Pc mover = FreePeg();
             host.Tick(35);
-            now = 35;
             Assert.AreEqual(OnGround(220), harbour.Quests.Mark);
             House(190, toTheRight: false);
+            truth[new Spot(225, Ground + 1)] = default;
+            host.Changed(new Spot(225, Ground + 1));
             Assert.IsTrue(harbour.Rooms.Vacate(Carpenter));
-            host.Tick(60);
-            now = 60;
+            host.Tick(36);
+            host.Tick(50);
+            now = 50;
             Assert.AreEqual(ResidentAct.Housed, Peg.Act);
             Assert.AreEqual(OnGround(190), harbour.Quests.Mark);
             Assert.AreEqual(OnGround(190), mover.Guest.Quests.Mark);
@@ -336,7 +346,7 @@ namespace Lantern.Tests.Rules
         public void LongRandomWalkOverSlicesThreeToFiveKeepsInvariants()
         {
             // Two players, slow PretendLine connection, 2,000 random requests across slices 3..5 + throwing, leaving & rejoining.
-            TwoCounters();
+            FreshTwoCounters();
             var rng = new Random(12345);
             SavedCharacter StartChar(string name) =>
                 Customer(600, new Stack(ItemKind.Button, 30), new Stack(ItemKind.Door, 2), new Stack(ItemKind.Felt, 5));
