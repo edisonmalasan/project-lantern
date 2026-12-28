@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
+using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
 
@@ -37,7 +37,7 @@ namespace Lantern.Tests.Rules
             List<(HurtOf, int)> hurts = HurtsOf(reed);
             Play(1);
 
-            Assert.AreEqual(57, Messages.Version);
+            Assert.AreEqual(57, BitConverter.ToUInt16(friend.ToHost.Sent.First(), 1));
             Assert.AreEqual(7, (int)HurtOf.Cactus);
 
             // Touching continuously over 3 seconds gives 3 pricks -> 15 damage.
@@ -84,13 +84,32 @@ namespace Lantern.Tests.Rules
             reed.Guest.BeHit(HurtBy.Cactus(cactus), now, new Body(162.5f, Ground + 3.9f, 0.8f, 0.8f));
             reed.Guest.BeHit(HurtBy.Cactus(cactus), now, new Body(162.5f, Ground + 0.4f, 0.8f, 0.8f));
 
-            // Forged wire fields.
-            reed.Guest.BeHit(new HurtBy(HurtOf.Cactus, cactus.X, cactus.Y, 1), now, new Body(162.5f, Ground + 0.4f, 0.8f, 0.8f));
-            reed.Guest.BeHit(new HurtBy(HurtOf.Cactus, cactus.X, -1, 0), now, new Body(162.5f, Ground + 0.4f, 0.8f, 0.8f));
-            reed.Guest.BeHit(new HurtBy(HurtOf.Cactus, cactus.X, cactus.Y + 0.5, 0), now, new Body(162.5f, Ground + 0.4f, 0.8f, 0.8f));
+            // Forged Spot out of bounds, and forged wire fields (Part != 0, negative or fractional Which, unknown HurtOf).
             reed.Guest.BeHit(HurtBy.Cactus(new Spot(-1, Ground)), now, new Body(162.5f, Ground + 0.4f, 0.8f, 0.8f));
-
             Play(0.5);
+            if (!isTheHosts)
+            {
+                Pc forger = Joined(3, 162.5f);
+                List<(HurtOf, int)> forgedHurts = HurtsOf(forger);
+                Play(0.5);
+                forger.Guest.BeHit(HurtBy.Cactus(new Spot(-1, Ground)), now, forger.Body);
+                byte[] sample = forger.ToHost.Sent.Last();
+                int req = BitConverter.ToInt32(sample, 3);
+                void SendForged(Action<byte[]> mutate)
+                {
+                    byte[] copy = (byte[])sample.Clone();
+                    Buffer.BlockCopy(BitConverter.GetBytes(++req), 0, copy, 3, 4);
+                    mutate(copy);
+                    host.Hear(forger.Player, copy);
+                }
+                SendForged(b => { Buffer.BlockCopy(BitConverter.GetBytes(cactus.X), 0, b, 16, 4); b[28] = 1; });
+                SendForged(b => { Buffer.BlockCopy(BitConverter.GetBytes(cactus.X), 0, b, 16, 4); Buffer.BlockCopy(BitConverter.GetBytes(-1.0), 0, b, 20, 8); });
+                SendForged(b => { Buffer.BlockCopy(BitConverter.GetBytes(cactus.X), 0, b, 16, 4); Buffer.BlockCopy(BitConverter.GetBytes(cactus.Y + 0.5), 0, b, 20, 8); });
+                SendForged(b => { Buffer.BlockCopy(BitConverter.GetBytes(cactus.X), 0, b, 16, 4); b[15] = (byte)(HurtOf.Cactus + 1); });
+                Play(0.5);
+                Assert.AreEqual(100, Life(forger.Player).Health, "forged wire BeHit leaves full health");
+                Assert.IsTrue(forgedHurts.All(one => one.Item2 == 0));
+            }
             Assert.AreEqual(100, Life(1).Health, "forged and non-existent hits do no damage");
 
             // 3. Too soon: two pricks inside the 1 s pause.
@@ -149,19 +168,18 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(mobHealth, Mobs[mob].Health);
         }
 
+        // Send a BeHit on a cactus and confirm Host and Guest agree on it over the line.
         [Test]
-        public void ReadHurtByAcceptsCactusAndRejectsBeyondIt()
+        public void BeHitWithCactusTravelsOverTheLineAndSavesNothingOutOfBounds()
         {
-            using var bytes = new MemoryStream();
-            using (var writer = new BinaryWriter(bytes))
-                Messages.Write(writer, HurtBy.Cactus(new Spot(162, Ground)));
-            bytes.Position = 0;
-            using (var reader = new BinaryReader(bytes))
-                Assert.AreEqual(HurtBy.Cactus(new Spot(162, Ground)), Messages.ReadHurtBy(reader));
-
-            using var bad = new MemoryStream(new byte[] { (byte)(HurtOf.Cactus + 1), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 });
-            using var badReader = new BinaryReader(bad);
-            Assert.Throws<InvalidDataException>(() => Messages.ReadHurtBy(badReader));
+            Spot cactus = Stands(ObjectKind.Cactus, 162, 3);
+            Pc reed = Joined(1, 162.5f);
+            List<(HurtOf, int)> hurts = HurtsOf(reed);
+            Play(1);
+            reed.Guest.BeHit(HurtBy.Cactus(cactus), now, reed.Body);
+            Play(0.5);
+            CollectionAssert.AreEqual(new[] { (HurtOf.Cactus, Cactus.Damage) }, hurts);
+            Assert.AreEqual(95, Life(1).Health);
         }
     }
 }
