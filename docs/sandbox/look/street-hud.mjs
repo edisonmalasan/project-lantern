@@ -1,5 +1,5 @@
-// The two full-screen play studies use the same display and the same mask art.
-import { badge, figure } from './wire.mjs';
+// The street studies share one display and the same mask art.
+import { badge, figure, hudPart } from './wire.mjs';
 import { box, dot, flame, focus, gold, group, ink, label, line, p, paper, rule, thread } from './step-3/screen.mjs';
 import { city, glow, halo, repeat, star } from './city.mjs';
 import { pick } from './step-3/play.mjs';
@@ -9,17 +9,20 @@ const arrow = p('M-12 -9H12L0 5Z','#fff',ink,2.5);
 const mirror = shape => shape+`<g transform="scale(-1 1)">${shape}</g>`;
 const gild = '#b2a379';
 
-function party(players) {
+function party(players, { hurt = false, type = 1 } = {}) {
+  const extra = (type-1)*140;
   const self = dot(103,107,50,'#0a1722',gild,2)+dot(103,107,44,'none','#465659',1)
     +badge(0,103,105,86)+star(103,157,1,gold)
-    +label(172,77,'Wick',140,31,paper,'start',true)+label(411,77,'100 / 100',145,27,paper,'end')
-    +repeat(5,i=>group(188+i*51,111,glow(0,0,32,.18)+flame(0,0,gold,.93)))
-    +repeat(9,i=>dot(185+i*27,151,7,paper,ink,1));
+    +label(172,77,'Wick',110,31*type,paper,'start',true)
+    +label(411+extra,77,hurt?'60 / 100':'100 / 100',129+extra,27*type,paper,'end')
+    +repeat(5,i=>group(188+i*(51+extra/4),111,hurt && i>=3 ? hudPart('flame-out-wick') : glow(0,0,32,.18)+flame(0,0,gold,.93)))
+    +repeat(9,i=>dot(185+i*(27+extra/8),151,7,hurt && i ? ink : paper,hurt && i ? '#94aeb6' : ink,hurt && i ? 2 : 1));
   const friends = repeat(players-1,i=>group(84,271+i*68,
     dot(0,0,29,'#0d1a26','#688684',1.5)+badge(i+1,0,0,56)
-    +label(44,10,names[i+1],102,27,paper,'start',true)
-    +repeat(5,j=>flame(163+j*29,0,gold,.55))));
+    +label(44,10*type,names[i+1],102+extra/2,27*type,paper,'start',true)
+    +repeat(5,j=>flame(163+extra/2+j*29,0,gold,.55))));
   return glow(75,112,525,.97,'shade') + glow(195,176,384,.81,'shade')
+    +(extra?glow(382,49,300,.88,'shade')+glow(261,310,290,.91,'shade'):'')
     +(players===4?glow(119,374,342,.9,'shade')+glow(263,357,222,.8,'shade'):'')
     + self+friends;
 }
@@ -28,11 +31,11 @@ const sword = p('M-9 6L9 -17L19 -21L17 -10L-5 10Z',paper)+p('M-6 8L18 -20L17 -10
   +line('M-18 18L-7 7M-17 2L-3 16',gold,4);
 const vial = p('M-7 -17H7V-8Q21 2 12 16Q0 22 -12 16Q-21 2 -7 -8Z',paper)+box(-10,-20,20,6,gold,1)
   +line('M0 -4V12M-8 4H8',ink,4);
-function belt() {
+function belt(type=1) {
   return group(49,1015,repeat(8,i=>group(i*54,0,
     box(0,0,50,53,i===1?'#193544':'#132634',5)
     + (i===1?focus(0,0,50,53)+group(25,26,sword):i===0?group(25,26,pick,1.4):dot(25,27,2,'#51717b'))))
-    + group(471,25,vial)+label(503,36,'2',38,31,paper,'start',true));
+    + group(471,25,vial)+label(503,26+10*type,'2',38,31*type,paper,'start',true));
 }
 
 function lamp() {
@@ -63,8 +66,8 @@ export function travelWait(great,place) {
     +group(948,585,arrow)+glow(1590,1005,442,.92,'shade')+cue;
 }
 
-function scene(players,night) {
-  return `<defs>${halo('shade','#06121e')}</defs>`+city(night)+party(players)+belt();
+export function scene(players,night,state) {
+  return `<defs>${halo('shade','#06121e')}</defs>`+city(night)+party(players,state)+belt(state?.type);
 }
 
 // The postman's peaked cap tilts with his head. His bag and letters trail his stride.

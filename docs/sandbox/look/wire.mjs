@@ -10,6 +10,7 @@ const load = createRequire(import.meta.url);
 const artDir = join(dirname(fileURLToPath(import.meta.url)), '../../design-system/art');
 const Mask = load(join(artDir, 'mask-art.js'));
 const Hud = load(join(artDir, 'hud.js'))();
+export const hudPart = name => Hud.find(part => part.name === name).art;
 const WHO = ['wick', 'reed', 'tallow', 'glim'];
 const BY_COLOUR = {
   '#ffcf5c': 'wick', '#ffda72': 'wick',
@@ -22,7 +23,7 @@ export const whoOf = v => {
   const k = String(v).toLowerCase();
   return WHO.includes(k) ? k : (BY_COLOUR[k] ?? 'wick');
 };
-const SIGNS = Object.fromEntries(WHO.map(who => [who, Hud.find(q => q.name === 'sign-' + who).art]));
+const SIGNS = Object.fromEntries(WHO.map(who => [who, hudPart('sign-' + who)]));
 export const LIGHT = Object.fromEntries(WHO.map(who => [who, Mask.TONE[who].flame[1]]));
 
 const EDGE = process.env.EDGE || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
