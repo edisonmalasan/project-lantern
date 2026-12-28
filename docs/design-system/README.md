@@ -155,6 +155,8 @@ Anything you can stand on has a lit top edge in `edge`. If it has none, you cann
 
 [Peg the carpenter](peg.md): knocking in the cellar, on the way home, at work, with the bun and sitting, and the chalk mark on the door.
 
+[Things that stand in the World](world-things.md): the boat, the apple tree, the empty plot, the signposts and the memory lamp.
+
 - **Display** (`display`, Texturina): names, titles and menu lines. **Body** (`body`, Alegreya Sans): everything that is read. Both are free under the SIL Open Font License.
 - Sizes are for a 1080p screen and grow with it. Nothing is smaller than 20 pixels.
 - No boxes round menu lines. A small flame lights beside the chosen one.
