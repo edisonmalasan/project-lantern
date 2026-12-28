@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
 
@@ -166,6 +168,72 @@ namespace Lantern.Tests.Rules
             Mobs.Add(new MobState(MobKind.MothLamp, 165.5f, a.Body.Y, false).Doing(MobAct.Warns, now, a.Body.X, a.Body.Y));
             Assert.AreEqual(answer, HomeAnswers(a));
             Assert.AreEqual(HomeResult.Lamp, HomeAnswers(b), "it is too far from this one");
+        }
+
+        // Peg's bun (#99). The load is named before a thread or a fight.
+        [Test]
+        public void AWarmBunStopsGoingHomeEvenAtTheLastMomentAndAColdOneTravels()
+        {
+            SetupPegAndCrumb();
+            float crumb = host.Counters(BakerKind).Value.X;
+            Pc a = JoinedHere(1, crumb, With()), b = JoinedHere(2, crumb + 1, With());
+            Assert.AreEqual(HomeResult.Lamp, HomeAnswers(b));
+            HomeKey(b, false);
+            Assert.AreEqual(Refusal.None, AskQuestSync(b, QuestWish.TakeBun));
+            double taken = now;
+            Assert.AreEqual(HomeResult.Bun, HomeAnswers(b));
+            HomeKey(b, false);
+
+            Assert.AreEqual(HomeResult.Lamp, HomeAnswers(a), "only its carrier stays");
+            b.Guest.Throw(FindPlace(b, ItemKind.Bun), 1, a.Body.X, a.Body.Y, b.Body);
+            int bun = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
+            loose.MoveTo(bun, OnGround((int)a.Body.X));
+            SendHeld(a);
+            Play(2.9);
+            Assert.AreEqual((HomeResult.Lamp, true), (a.Guest.HomeAnswer, a.Guest.HomeRing));
+            Assert.AreEqual(Refusal.None, a.Guest.PickUp(bun, a.Body));
+            Play(0.2);
+            Assert.AreEqual(HomeResult.Bun, a.Guest.HomeAnswer);
+            AssertAt(crumb, a.Body);
+            Assert.AreEqual(1, HostsBag(a).CountOf(ItemKind.Bun));
+            Assert.AreEqual(HomeResult.Lamp, HomeAnswers(b), "it is no longer theirs");
+            HomeKey(b, false);
+
+            Assert.AreEqual(Refusal.None, b.Guest.Hold(ThreadEnd.OnPlayer(1), b.Body));
+            Assert.AreEqual(HomeResult.Bun, HomeAnswers(a));
+            b.Guest.LetGo(b.Body);
+            host.SetBoss(new BossState(Hush.Number, new Area(1, Ground, 20, 20), BossPhase.Waiting, now, 2, 100, 10));
+            host.SetBoss(Now.In(BossPhase.Fighting, now));
+            Assert.AreEqual(HomeResult.Bun, HomeAnswers(a));
+            host.SetBoss(Now.In(BossPhase.Lost, now));
+
+            HostTime(taken + 300);
+            Assert.AreEqual(HomeResult.Bun, HomeAnswers(a), "still warm, and no trip gave it more time");
+            HostTime(taken + 300.1);
+            Assert.AreEqual(HomeResult.Lamp, HomeAnswers(a));
+            SendHeld(a);
+            Play(3.2);
+            Assert.AreEqual(HomeResult.Arrived, a.Guest.HomeAnswer);
+            Assert.AreEqual(1, HostsBag(a).CountOf(ItemKind.ColdBun));
+        }
+
+        [Test]
+        public void AWarmBunOnTheirButtonMouseStopsGoingHomeToo()
+        {
+            SetupPegAndCrumb();
+            float crumb = host.Counters(BakerKind).Value.X;
+            Pc thrower = JoinedHere(2, crumb, With()), keeper = MouseKeeper(x: crumb + 9);
+            IReadOnlyList<Helper> mice = CallMice(keeper);
+            Assert.AreEqual(Refusal.None, AskQuestSync(thrower, QuestWish.TakeBun));
+            thrower.Guest.Throw(FindPlace(thrower, ItemKind.Bun), 1, crumb + 2, Ground + 0.4f, thrower.Body);
+            int bun = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
+            loose.MoveTo(bun, OnGround((int)crumb + 2));
+            PlayUntil(() => mice.Any(mouse => mouse.Carries == ItemKind.Bun), 2.5);
+            // Far enough that it is still on its way when the answer comes.
+            PutPlayerAt(keeper, mice.Single(mouse => mouse.Carries == ItemKind.Bun).X + 13);
+            Assert.AreEqual(HomeResult.Bun, HomeAnswers(keeper));
+            Assert.AreEqual((1, 0), (mice.Count(mouse => mouse.Carries == ItemKind.Bun), HostsBag(keeper).CountOf(ItemKind.Bun)));
+            Assert.AreEqual(HomeResult.Lamp, HomeAnswers(thrower));
         }
     }
 }
