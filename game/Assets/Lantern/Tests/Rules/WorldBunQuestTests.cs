@@ -244,7 +244,7 @@ namespace Lantern.Tests.Rules
             double taken2 = now;
             Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.TakeBun));
             int bunPlace = FindPlace(a, ItemKind.Bun);
-            a.Guest.Throw(bunPlace, a.Character.Bag[bunPlace].Thing, 1, crumbX + 1f, Ground + 0.4f, a.Body);
+            a.Guest.Throw(bunPlace, 1, crumbX + 1f, Ground + 0.4f, a.Body);
             Play(0.5);
             int looseId = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
             Spot groundSpot = loose.At(looseId);
@@ -267,7 +267,7 @@ namespace Lantern.Tests.Rules
             double taken3 = now;
             Assert.AreEqual(Refusal.None, AskQuestSync(thrower, QuestWish.TakeBun));
             int tSlot = FindPlace(thrower, ItemKind.Bun);
-            thrower.Guest.Throw(tSlot, thrower.Character.Bag[tSlot].Thing, 1, crumbX + 10f, Ground + 0.4f, thrower.Body);
+            thrower.Guest.Throw(tSlot, 1, crumbX + 10f, Ground + 0.4f, thrower.Body);
             Play(0.5);
             int mLooseId = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
             loose.MoveTo(mLooseId, OnGround((int)crumbX + 10));
@@ -323,7 +323,7 @@ namespace Lantern.Tests.Rules
 
             // 3. Warm bun lies on ground with ~200 s left: full-bag A gets NoRoom and old bun stays; freeing a slot replaces it!
             int bPlace = FindPlace(b, ItemKind.Bun);
-            b.Guest.Throw(bPlace, b.Character.Bag[bPlace].Thing, 1, crumbX + 2f, Ground + 0.4f, b.Body);
+            b.Guest.Throw(bPlace, 1, crumbX + 2f, Ground + 0.4f, b.Body);
             Play(0.5);
             int looseBun = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
             HostsBag(a).Put(3, new Stack(ItemKind.Brick, 1)); // A's bag is now 100% full
@@ -372,7 +372,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(bQuests, b.ToGuest.Sent.Count(bytes => bytes[0] == 139));
 
             // A throws it -> all PCs see Carrier = null; B picks up -> B's place 2 & Carrier = 2!
-            a.Guest.Throw(aSlot, a.Character.Bag[aSlot].Thing, 1, crumbX + 1f, Ground + 0.4f, a.Body);
+            a.Guest.Throw(aSlot, 1, crumbX + 1f, Ground + 0.4f, a.Body);
             Play(0.5);
             Assert.AreEqual((BunStage.Warm, (int?)null), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
             Assert.AreEqual((BunStage.Warm, (int?)null), (b.Guest.Quests.Bun, b.Guest.Quests.Carrier));
@@ -389,7 +389,7 @@ namespace Lantern.Tests.Rules
             Assert.That(d.Guest.Quests.Seconds, Is.InRange(230f, 240f));
 
             // Throw onto ground, C's mouse fetches it -> all PCs see C (player 3) carries it; A asking gets Changed!
-            b.Guest.Throw(2, b.Character.Bag[2].Thing, 1, crumbX + 10f, Ground + 0.4f, b.Body);
+            b.Guest.Throw(2, 1, crumbX + 10f, Ground + 0.4f, b.Body);
             Play(0.5);
             int thrownId = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
             loose.MoveTo(thrownId, OnGround((int)crumbX + 10));
@@ -404,7 +404,7 @@ namespace Lantern.Tests.Rules
             // C throws directly to friend A via mouse -> Carrier = C while mouse flies, then A once delivered!
             int cSlot = FindPlace(c, ItemKind.Bun);
             PutPlayerAt(a, crumbX + 8f);
-            c.Guest.Throw(cSlot, c.Character.Bag[cSlot].Thing, 1, a.Body.X, a.Body.Y, c.Body, a.Player);
+            c.Guest.Throw(cSlot, 1, a.Body.X, a.Body.Y, c.Body, a.Player);
             Play(0.2);
             Assert.AreEqual((BunStage.Warm, (int?)c.Player), (a.Guest.Quests.Bun, a.Guest.Quests.Carrier));
             PlayUntil(() => HostsBag(a).CountOf(ItemKind.Bun) == 1, 10);
@@ -424,7 +424,7 @@ namespace Lantern.Tests.Rules
             Pc b = JoinedHere(2, crumbX, With());
             Assert.AreEqual(Refusal.None, AskQuestSync(a, QuestWish.TakeBun));
             int aSlot = FindPlace(a, ItemKind.Bun);
-            a.Guest.Throw(aSlot, a.Character.Bag[aSlot].Thing, 1, crumbX, Ground + 0.4f, a.Body);
+            a.Guest.Throw(aSlot, 1, crumbX, Ground + 0.4f, a.Body);
             int looseBun = loose.Ids.Single(id => loose[id].Kind == ItemKind.Bun);
             Play(2.0); // ThrowerWaits elapsed so A may pick up
 
@@ -442,7 +442,7 @@ namespace Lantern.Tests.Rules
                 b.Guest.AskQuest(QuestWish.TakeBun, b.Body);
                 Assert.AreEqual(Refusal.None, bRefusal);
                 // Loose bun is gone -> A's PickUp is NothingThere!
-                Assert.AreEqual(Refusal.None, a.Guest.PickUp(looseBun, a.Body));
+                Assert.AreEqual(Refusal.NothingThere, a.Guest.PickUp(looseBun, a.Body));
                 Assert.AreEqual((0, 1), (HostsBag(a).CountOf(ItemKind.Bun), HostsBag(b).CountOf(ItemKind.Bun)));
             }
 
@@ -462,7 +462,7 @@ namespace Lantern.Tests.Rules
 
             // Save & reopen while bun on ground -> nowhere; Crumb ready!
             int fSlot = FindPlace(friend, ItemKind.Bun);
-            friend.Guest.Throw(fSlot, friend.Character.Bag[fSlot].Thing, 1, crumbX, Ground + 0.4f, friend.Body);
+            friend.Guest.Throw(fSlot, 1, crumbX, Ground + 0.4f, friend.Body);
             Play(0.2);
             SavedCharacter staleCarry = With();
             staleCarry.Bag.Put(1, new Stack(ItemKind.Bun, 1));

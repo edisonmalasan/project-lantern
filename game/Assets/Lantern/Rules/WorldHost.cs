@@ -355,6 +355,7 @@ namespace Lantern.Rules
         {
             if (!guests.TryGetValue(player, out Guest guest))
                 return;
+            bool carriedBun = bunCarrier == player;
             guests.Remove(player);
             foreach (Guest owner in guests.Values)
                 owner.WatchingHand.Remove(guest);
@@ -386,6 +387,8 @@ namespace Lantern.Rules
             visits.Leave(guest.Who.Id);
             EmptyHanded(thief);
             TellWhatStands();
+            if (carriedBun)
+                DropBunOnDisconnect();
         }
 
         /// <summary>Whether they were let in.</summary>
@@ -1230,6 +1233,8 @@ namespace Lantern.Rules
             Helper mouse = id != 0 && friend is int to ? MouseTo(asked, to) : null;
             if (mouse != null)
                 Takes(mouse, id, friend);
+            else if (id != 0 && Item.IsBun(loose[id].Kind))
+                SetBunCarrier(null);
             Finish(asked, id == 0 ? Refusal.Changed : Refusal.None);
             if (id != 0 && mouse == null)
                 Thrown?.Invoke(asked.Player, id, toX, toY);
@@ -1239,6 +1244,7 @@ namespace Lantern.Rules
         private void PickUp(Asked asked, int id)
         {
             Refusal refusal = Refusal.None;
+            ItemKind kind = loose[id].Kind;
             if (!loose.IsThereFor(id, asked.Player))
                 refusal = Refusal.NothingThere;
             else if (asked.IsFarFromThere || !asked.There.Reaches(loose.At(id)))
@@ -1247,6 +1253,8 @@ namespace Lantern.Rules
                 refusal = Refusal.NotYet;
             else if (loose.PickUp(id, asked.Bag, asked.Player, clock) == 0)
                 refusal = Refusal.NoRoom;
+            else if (Item.IsBun(kind))
+                SetBunCarrier(asked.Player);
             Finish(asked, refusal);
         }
 

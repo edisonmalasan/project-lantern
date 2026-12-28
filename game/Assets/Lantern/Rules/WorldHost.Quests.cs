@@ -23,6 +23,24 @@ namespace Lantern.Rules
             TellQuests();
         }
 
+        private void SetBunCarrier(int? carrier)
+        {
+            if (bunCarrier == carrier)
+                return;
+            bunCarrier = carrier;
+            TellQuests();
+        }
+
+        private void DropBunOnDisconnect()
+        {
+            if (quests.BunDone || !bunUntil.HasValue)
+                return;
+            bunUntil = null;
+            bunCarrier = null;
+            bunConvertedCold = false;
+            TellQuests();
+        }
+
         private QuestState QuestsNow()
         {
             bool hasPeg = residents.All.TryGetValue(ResidentKind.Peg, out ResidentState peg);
@@ -35,7 +53,9 @@ namespace Lantern.Rules
                 depth = Math.Max(0, lamp.Y - peg.Feet.Y + 5) / 10 * 10;
             }
             bool warmNow = bunUntil.HasValue && clock <= bunUntil.Value;
-            float seconds = warmNow ? (float)Math.Max(1e-4, bunUntil.Value - clock) : 0f;
+            float seconds = (float)Math.Max(0, (bunUntil ?? clock) - clock);
+            if (warmNow && seconds == 0)
+                seconds = 1e-4f;
             BunStage bun = quests.BunDone ? BunStage.Done
                 : bunUntil.HasValue ? warmNow ? BunStage.Warm : BunStage.Cold
                 : hasPeg && Crumb is ResidentState baker && IsAwake(baker) ? BunStage.Ready : BunStage.NotYet;
@@ -115,6 +135,12 @@ namespace Lantern.Rules
             TellQuests();
         }
 
+        private Refusal ChangedQuest(Asked asked)
+        {
+            TellQuests(asked.Guest);
+            return Refusal.Changed;
+        }
+
         private Action<Asked> ReadQuest(BinaryReader reader)
         {
             var wish = (QuestWish)reader.ReadByte();
@@ -131,30 +157,21 @@ namespace Lantern.Rules
                 else if (wish == QuestWish.TakeBun)
                     Finish(asked, TakeBun(asked));
                 else
-                {
-                    TellQuests(asked.Guest);
-                    Finish(asked, Refusal.Changed);
-                }
+                    Finish(asked, ChangedQuest(asked));
             };
         }
 
         private Refusal TakeBun(Asked asked)
         {
             if (!residents.All.ContainsKey(ResidentKind.Peg) || quests.BunDone)
-            {
-                TellQuests(asked.Guest);
-                return Refusal.Changed;
-            }
+                return ChangedQuest(asked);
             if (bunUntil is double until)
             {
                 bool warm = clock <= until;
                 if (!warm && !bunConvertedCold)
                     TurnBunCold();
                 if (warm && bunCarrier.HasValue)
-                {
-                    TellQuests(asked.Guest);
-                    return Refusal.Changed;
-                }
+                    return ChangedQuest(asked);
                 bool replacesOwn = !warm && FindBunPlace(asked.Bag) > 0;
                 if (!replacesOwn && !asked.Bag.HasRoomFor(new Stack(ItemKind.Bun, 1)))
                     return Refusal.NoRoom;
