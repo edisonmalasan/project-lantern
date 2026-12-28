@@ -196,13 +196,19 @@ namespace Lantern.Rules
                 said.X, said.Y, said.DirX, said.DirY, said.FacesLeft, said.Leaves, said.Skips, world, clock, out accepted, objects);
             if (IsRefused(asked, WeaponAsk.Turn, use, refusal))
                 return;
-            TellOthers(asked.Guest, Messages.Write(MessageKind.Turned, writer =>
+            byte[] Turned(bool correction) => Messages.Write(MessageKind.Turned, writer =>
             {
                 writer.Write(thrower);
                 writer.Write(throwUse);
                 writer.Write(asked.Player);
                 Messages.Write(writer, accepted);
-            }));
+                if (correction)
+                    writer.Write(flight + 1);
+            });
+            TellOthers(asked.Guest, Turned(false));
+            // Only the batter has already started this flight.
+            if (said.X != accepted.X || said.Y != accepted.Y)
+                asked.Guest.Send(Turned(true));
         }
 
         private void Leave(Asked asked, LeftThing what, int use, Spot spot, CellSide side)

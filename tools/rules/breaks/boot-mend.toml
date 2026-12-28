@@ -141,3 +141,15 @@ name = "a kick cannot reach the Kettle where it was visible"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
 old = "trail?.Room(), objects, trail?.Bodies"
 new = "trail?.Room(), objects, trail?.Bodies.Take(1)"
+
+[[break]]
+name = "only the others hear of a corrected bat"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "asked.Guest.Send(Turned(true));"
+new = "return;"
+
+[[break]]
+name = "the batter hears a second message even in the clear"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (said.X != accepted.X || said.Y != accepted.Y)"
+new = "if (true)"

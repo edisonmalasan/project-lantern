@@ -49,6 +49,9 @@ namespace Lantern.Rules
         /// <summary>Another player batted the stone of this thrower and this use: give it to SkipStone.Bat.</summary>
         public event Action<int, int, StoneBat> Turned;
 
+        /// <summary>Our own bat began elsewhere. For this thrower and use, give the flight and bat to SkipStone.CorrectBat.</summary>
+        public event Action<int, int, int, StoneBat> BatCorrected;
+
         /// <summary>
         /// What the Host says to a hit of this player: the damage it did, or why it does not count. Its Light comes by itself.
         /// </summary>
@@ -123,7 +126,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// This use of this player batted the stone of that thrower, which was in that flight. The bat's Player is not
-        /// looked at.
+        /// looked at. Predict with SkipStone.Bat first, since the Host's own player can hear BatCorrected at once.
         /// </summary>
         public void Bat(int use, int thrower, int throwUse, int flight, StoneBat bat, Body player)
         {
@@ -241,9 +244,19 @@ namespace Lantern.Rules
                 }
                 case MessageKind.Turned:
                 {
-                    (int thrower, int use, StoneBat bat) = Messages.ReadAll(reader, r =>
-                        (r.ReadInt32(), r.ReadInt32(), Messages.ReadBat(r, r.ReadInt32())));
-                    Turned?.Invoke(thrower, use, bat);
+                    var (thrower, use, bat, flight) = Messages.ReadAll(reader, r =>
+                    {
+                        int owner = r.ReadInt32(), thrown = r.ReadInt32();
+                        StoneBat accepted = Messages.ReadBat(r, r.ReadInt32());
+                        int corrected = accepted.Player == Player ? r.ReadInt32() : 0;
+                        if (accepted.Player == Player && corrected <= 0)
+                            throw new InvalidDataException("A bat cannot correct the original throw.");
+                        return (owner, thrown, accepted, corrected);
+                    });
+                    if (flight == 0)
+                        Turned?.Invoke(thrower, use, bat);
+                    else
+                        BatCorrected?.Invoke(thrower, use, flight, bat);
                     return true;
                 }
                 case MessageKind.HitAnswers:

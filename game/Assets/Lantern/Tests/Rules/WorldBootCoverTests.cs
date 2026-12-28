@@ -203,18 +203,43 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheBootBatterHearsOnlyOfACorrectedPlace([Values] bool wall)
         {
-            Pc wick = Kicker(false), reed = JoinedHere(2, 160.5f, Armed(ItemKind.NineSkips));
             if (wall)
                 Wall(161);
+            Pc wick = Kicker(false), reed = JoinedHere(2, 160.5f, Armed(ItemKind.NineSkips));
             var heard = new List<StoneBat>();
             reed.Guest.Turned += (_, _, bat) => heard.Add(bat);
             Blow thrown = Swing(reed, ItemKind.NineSkips);
             Blow kick = Kicks(wick, -1f, 0, true);
             var said = new StoneBat(wick.Player, 162.5f, thrown.Y, -1, 0, true, now + SkipStone.Held, 0);
+            var mine = new SkipStone(thrown);
+            mine.Bat(wick.Guest.World, wick.Player, said.X, said.Y, -1, 0, true, said.Leaves, 0);
+            float speed = mine.Speed;
+            int turns = 0, corrections = 0;
+            wick.Guest.Turned += (_, _, _) => turns++;
+            wick.Guest.BatCorrected += (thrower, use, flight, bat) =>
+            {
+                Assert.AreEqual((reed.Player, thrown.Use, 1), (thrower, use, flight));
+                if (mine.CorrectBat(flight, bat))
+                    corrections++;
+            };
             wick.Guest.Bat(kick.Use, reed.Player, thrown.Use, 0, said, wick.Body);
-            Fight(0.3);
+            Fight(0.3, () => mine.FlyTo(wick.Guest.World, now));
             Assert.AreEqual(wall ? thrown.X : said.X, heard.Single().X);
-            Assert.AreEqual(wall ? 1 : 0, wick.ToGuest.Sent.Count(message => message[0] == 95));
+            byte[][] replies = wick.ToGuest.Sent.Where(message => message[0] == 95).ToArray();
+            Assert.AreEqual(wall ? 1 : 0, replies.Length);
+            if (wall)
+                wick.Guest.Hear(replies.Single());
+            Assert.AreEqual((0, wall ? 1 : 0, 1, speed), (turns, corrections, mine.Flight, mine.Speed));
+            SkipStone actual = host.Weapons.StoneOf(reed.Player, thrown.Use);
+            Assert.AreEqual(actual.At(truth, now), mine.At(wick.Guest.World, now));
+            Assert.AreEqual(heard.Single().X, mine.At(wick.Guest.World, said.Leaves - 0.05).X);
+
+            int mob = Dummy(mine.At(wick.Guest.World, now).X);
+            var answers = AnswersOf(wick);
+            wick.Guest.Hit(new WeaponHit(reed.Player, thrown.Use, HitTarget.Mob(mob), now, flight: mine.Flight), now, wick.Body);
+            Fight(0.35);
+            Assert.AreEqual(HitRefusal.None, answers.Single().Answer.Refusal);
+            Assert.Less(Mobs[mob].Health, 60_000);
         }
     }
 }
