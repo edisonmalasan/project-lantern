@@ -252,6 +252,7 @@ namespace Lantern.Tests.Rules
                 Fight(0.5);
             }
             Assert.AreEqual((BossPhase.Fighting, 700), (Home.Phase, Home.Health));
+            Assert.AreEqual(2, Parts.Count, "only the set and the new glow");
             Sign(NobodyPart.GlowLight);
             Fight(9);
             Assert.AreEqual(700, Home.Health);
@@ -294,9 +295,25 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void NobodyFurnishWrappingNumbersSkipTheSetAndTheOpenStove()
+        public void NobodyFurnishALongStepCanFinishTheFreshTurnAfterAGust()
+        {
+            Pc reed = Furnish(all: false);
+            Furniture(ItemKind.Chair, 11);
+            Stand(reed, 14);
+            BossAttack gust = NextGust(reed);
+            now = gust.Begins + 2.4 + 10.01;
+            host.Tick(now);
+            Sign(NobodyPart.CountedChair);
+            Assert.AreEqual(466, Home.Health);
+        }
+
+        [Test]
+        public void NobodyFurnishWrappingNumbersSkipTheSetTheOpenStoveAndTheCountedChair()
         {
             Furnish(all: false);
+            Furniture(ItemKind.Chair, 11);
+            Fight(10.1);
+            byte chair = Sign(NobodyPart.CountedChair).Number;
             WaitForTheOpenStove();
             byte door = Door.Number;
             Spot floor = At(8, -1);
@@ -305,7 +322,8 @@ namespace Lantern.Tests.Rules
             {
                 Furniture(ItemKind.Lamp, 8);
                 Assert.AreEqual(door, Door.Number);
-                Assert.AreEqual(3, Parts.Select(one => one.Number).Distinct().Count());
+                Assert.AreEqual(chair, Sign(NobodyPart.CountedChair).Number);
+                Assert.AreEqual(4, Parts.Select(one => one.Number).Distinct().Count());
                 truth[floor] = default;
                 objects.LetGo(floor, loose);
                 truth[floor] = before;
@@ -333,6 +351,20 @@ namespace Lantern.Tests.Rules
             var signs = new NobodySigns();
             signs.Read(Parts, now);
             Assert.IsNull(signs.Glowing);
+            Assert.IsFalse(signs.Visible);
+        }
+
+        [TestCase(NobodyPart.CountedLight, true, false, false)]
+        [TestCase(NobodyPart.CountedTable, false, true, false)]
+        [TestCase(NobodyPart.CountedChair, false, false, true)]
+        public void NobodyFurnishEachSignCanBeFirstAndGoesAwayWithTheParts(NobodyPart first,
+            bool light, bool table, bool chair)
+        {
+            var signs = new NobodySigns();
+            signs.Read(new[] { new BossPart((byte)first, 1, 0, 8, 0) }, 1);
+            Assert.IsTrue(signs.Visible);
+            Assert.AreEqual((light, table, chair), (signs.Light, signs.Table, signs.Chair));
+            signs.Read(System.Array.Empty<BossPart>(), 2);
             Assert.IsFalse(signs.Visible);
         }
 
