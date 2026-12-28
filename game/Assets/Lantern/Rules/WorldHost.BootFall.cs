@@ -49,7 +49,7 @@ namespace Lantern.Rules
                 return;
             // What was built under it since. What was dug away changes nothing.
             float cover = OtherBoot.Cover(world, objects, sole.Is, sole.ToeY, sole.High);
-            bool stops = false;
+            bool stops = cover > sole.Ground && cover >= low;
             SoleMeets(player, sole, stops ? cover : low, OtherBoot.DamageOf(sole.Is.Count), () => one.Sole == sole);
             if (stops && one.Sole == sole)
                 one.Boots = new Boots(one.Boots.LastUse, one.Boots.Waiting, null);
@@ -62,8 +62,6 @@ namespace Lantern.Rules
             sole.High = low;
             sole.HasBegun = true;
             var from = new Body((sole.Is.Left + sole.Is.Right) / 2, sole.Is.Top, 0, 0);
-            if (high >= low)
-                return;
             foreach ((HitTarget target, int enemy) in UnderTheSole(sole.Is, high, low))
             {
                 if (!goesOn() || !guests.TryGetValue(player, out Guest guest))
