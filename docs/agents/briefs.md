@@ -26,16 +26,6 @@ Every paused role is listed below with its exact branch, head commit, and unfini
 - **Branch & head:** `origin/feat/camel-spit` at `751ee148` (`#91` Camel Spit, `Messages 65`; `rules` `52240458417` red). *(Earlier branch `origin/feat/thigh-bone` `d2af2ea0` is already finished, Producer PASS, and queued in count `52244521437`.)*
 - **Left unfinished:** 4 code commits + 1 test commit (`a2aa6ba3`..`751ee148`) are pushed, but `rules` `52240458417` failed; fix the failure, merge `origin/next-playtest` (`9103a643`), finish remaining Camel Spit slices/planted mistakes per `ticket-land-weapons.md`, pass Linux & Windows `rules`, and hand off. See [Brief P1](#p1-next-free-programmer-finish-camel-spit-91-featcamel-spit). **Report to the Producer only.**
 
-### In work: Writer Designer, two mends of the Lost Postman's Night (#96, slice 6)
-
-Branch `feat/postman-night` from `ba651cbe`. The Lead Programmer's review, failing test first for each:
-
-1. **Someone fallen or idle takes a turn through somebody else.** `WorldHost.NightPostman.cs:35-49` asks of the chosen player only `Seen` and `MayMeet`; `NightPostman.cs:41-49` takes the columns round that player, but `MobSpawning.cs:141-148` accepts any active player within 24 by 14. Repro: `WorldNightPostmanTests.cs:367-375` with `Opens(165, 205)` and the lethal hit still at 59.5: the first player is down, the second 87 Blocks from the stall, and he appears near the second on the first one's turn. Every screen stays a veto, but the chosen player must stand, be active and be near enough to that Spot themself. Test that nobody comes, then bring the second player into range and check the look one second later.
-2. **A burn that kills him on the first Bright step pays the Night's odds and destroys a carried letter.** The clock moves before `Tick` (`WorldSession.Host.cs:111-115`), and letters and fires run before `StepNight` (`WorldHost.cs:488-507`, `WorldHost.Burning.cs:71-98`, `WorldHost.Mobs.cs:59-71,191-192`, `WorldHost.LostLetter.cs:151-157`). He must go before any damage of that step. Test: 1 health and a burn due then, 24 misses and the highest roll, a friend carrying: `TakenAway`, no roll for a win, the delivery still alive. `WorldPostmanCarryTests.cs:834-845` has a burning follower ready.
-3. **The missing test for `KeepsMobsOut`:** move the filter of candidates out of the spawn path into a method of its own that the path uses, and give it two Spots as in `WorldNobodyHomeTests.cs:380-388`, 12 inside and -3 outside. Both pass before `Comes(1, 9)`, only the outer one during the fight.
-
-One planted mistake for each, in `postman-night.toml`.
-
 ### Artist and Animator
 
 - **In work:** `art/lost-things`: the five lost things, their stitch marks, the cross boot and umbrella ([plan](../design-system/painted-step-2-npcs.md), #98). Then the Lost Postman (#96) and Peg (#99) from the same plan.
