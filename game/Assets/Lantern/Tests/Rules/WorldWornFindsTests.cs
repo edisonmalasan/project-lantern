@@ -98,5 +98,109 @@ namespace Lantern.Tests.Rules
             wick.Guest.Hear(state);
             Assert.IsFalse(wick.Guest.SilentFeet(1));
         }
+
+        private Pc ReadyToHeal(bool local, params ItemKind[] worn)
+        {
+            Pc reed = WearingFinds(local, worn);
+            Assert.IsTrue(host.Hurt(1, 50, HurtFrom.Boss));
+            host.GiveLight(1, 9);
+            Play(0.4);
+            return reed;
+        }
+
+        private float ReachOf(Pc listener, Pc who, double when) =>
+            listener.Guest.Shining(who.Player, who.Body, when).Value.Reach;
+
+        [Test]
+        public void SpareFuseDoublesThePaidLightForFiveSecondsAndRefreshes()
+        {
+            Pc reed = ReadyToHeal(true, ItemKind.SpareFuse, ItemKind.RoundEyes);
+            var thief = new Body(170.5f, reed.Body.Y, 1, 1);
+            TickAt(9.2);
+            reed.Guest.Heal(reed.Body);
+            TickAt(9.99);
+            Assert.AreEqual(8, ReachOf(reed, reed, now));
+            Assert.IsFalse(host.ThiefIsLit(thief));
+            TickAt(10);
+            Assert.AreEqual(13.2f, ReachOf(reed, reed, now));
+            Assert.IsTrue(host.ThiefIsLit(thief));
+            Assert.IsFalse(host.ThiefIsLit(new Body(150.5f, reed.Body.Y, 1, 1)));
+            Wall(166);
+            Assert.IsFalse(host.ThiefIsLit(thief));
+            truth[new Spot(166, Ground)] = default;
+
+            TickAt(13.2);
+            reed.Guest.Heal(reed.Body);
+            TickAt(14);
+            Assert.AreEqual(3, Life(1).Light);
+            Assert.AreEqual(10.6f, ReachOf(reed, reed, now));
+            var picture = new LightPicture(truth);
+            var view = new Picture(165, Ground + 1);
+            byte LampAtTen()
+            {
+                picture.Update(view, new[] { reed.Guest.Shining(1, reed.Body, now).Value }, Array.Empty<LightSource>(), 0);
+                return picture[new Spot(170, Ground)].Lamp;
+            }
+            TickAt(18.5);
+            Assert.IsTrue(host.ThiefIsLit(thief));
+            Assert.AreEqual(10.6f, ReachOf(reed, reed, now));
+            Assert.Greater(LampAtTen(), 0);
+            TickAt(19);
+            Assert.AreEqual(5.3f, ReachOf(reed, reed, now));
+            Assert.IsFalse(host.ThiefIsLit(thief));
+            Assert.AreEqual(0, LampAtTen());
+        }
+
+        [Test]
+        public void SpareFuseIsOneClockForBothPCsAndLateFriends([Values] bool local)
+        {
+            Pc reed = ReadyToHeal(local, ItemKind.SpareFuse, ItemKind.SpareFuse);
+            reed.Guest.Heal(reed.Body);
+            Play(0.4);
+            double at = Life(1).HealsAt.Value;
+            TickAt(at);
+            Play(0.3);
+            Assert.AreEqual(13.2f, ReachOf(reed, reed, now));
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+            Play(0.4);
+            TickAt(at + 4);
+            Pc late = Connect(2);
+            late.Guest.Join();
+            Play(0.5);
+            Assert.AreEqual(13.2f, ReachOf(late, reed, now));
+            byte[] copy = late.ToGuest.Sent.Last(b => b[0] == 161 && BitConverter.ToInt32(b, 1) == 1);
+            Assert.AreEqual(at + 5, BitConverter.ToDouble(copy, 6));
+            late.Guest.Hear(copy);
+            Assert.AreEqual(6.6f, ReachOf(late, reed, at + 5));
+            Play(0.8);
+            Assert.AreEqual(6.6f, ReachOf(reed, reed, now));
+            Assert.AreEqual(0, BitConverter.ToDouble(late.ToGuest.Sent.Last(b => b[0] == 161 && BitConverter.ToInt32(b, 1) == 1), 6));
+        }
+
+        [Test]
+        public void SpareFuseNeedsPaymentAndWearAtTheFinish()
+        {
+            Pc reed = ReadyToHeal(true, ItemKind.SpareFuse);
+            reed.Guest.Heal(reed.Body);
+            Play(0.3);
+            reed.Guest.StopHeal(reed.Body);
+            host.GiveHealth(1, 3);
+            Play(1);
+            Assert.AreEqual(8, ReachOf(reed, reed, now));
+            reed.Guest.Heal(reed.Body);
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+            Play(1);
+            Assert.AreEqual(6.6f, ReachOf(reed, reed, now));
+            Bag bag = HostsBag(reed);
+            int slot = Enumerable.Range(0, Bag.Places).First(i => bag[i].Kind == ItemKind.SpareFuse);
+            reed.Guest.Heal(reed.Body);
+            Assert.AreEqual(Refusal.None, reed.Guest.Wear(slot, reed.Body));
+            Play(1);
+            Assert.AreEqual(10.6f, ReachOf(reed, reed, now));
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeOff(Accessory(0), reed.Body));
+            Assert.AreEqual(5.3f, ReachOf(reed, reed, now));
+            Assert.AreEqual(Refusal.None, reed.Guest.Wear(slot, reed.Body));
+            Assert.AreEqual(5.3f, ReachOf(reed, reed, now));
+        }
     }
 }
