@@ -93,7 +93,7 @@ Each is a day or less. Within a wave the three run side by side. L: Lead, G: Gam
 
 **U3, settled on 2026-12-26** (Producer): whoever comes in stands by their last lamp, else by the World's first, and the Host tells a Guest so with the existing `Moved` message. What `WorldSession` decides and what `GameSession` keeps is in the class comment of `WorldSession`.
 
-**U4, as built** (2026-12-26): grass lies on Meadow soil only under an empty Spot with no back wall ([turf](../design-system/turf.md)). The sheet has no look yet for slopes, half Blocks and an open door, and no colour for the pale line of bare soil: they are drawn as their fill, shut, and without that line. Switched-off Blocks, paint and sickness are not drawn. Deep ground sinking into the dark is left to U7.
+**U4 and U4b, as built** (2026-12-26). Grass lies on Meadow soil only under an empty Spot with no back wall ([turf](../design-system/turf.md)). Bare soil takes the sheet's pale line. Open doors, half Blocks and slopes use the [plain drawings](../design-system/plain-blocks.md#for-the-programmer). Where two Blocks meet, only the exposed part of a face gets an outline. Different kinds get one crack along the shared part. Switched-off Blocks, paint and sickness are not drawn. Deep ground sinking into the dark is left to U7.
 
 **U7, as built** (2026-12-26). `LightPicture` gives one byte of darkness per cell. The [colour blend](look.md#how-bright-a-picture-is-shown) also needs day, lamp and ground depth separately, so `Cells` gives those three bytes to S3. The shell smooths them. The light follows a player's middle a quarter of a Block past a cell boundary on each axis independently.
 
