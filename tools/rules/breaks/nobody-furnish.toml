@@ -1,0 +1,319 @@
+# Nobody Home, section 5. The turn, its signs and a Gust passing over the room.
+
+[[break]]
+name = "a resumed guard measures from the original end"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = "middle - start - NobodyHouse.SetWide : start - middle"
+new = "middle - house.Whole.X - NobodyHouse.SetWide : house.Whole.X + NobodyHouse.SetFurthest - middle"
+
+[[break]]
+name = "guard the same lamp twice on a resumed slide"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = "far == NobodyHouse.SetFurthest && from <= Warning"
+new = "from <= Warning"
+
+[[break]]
+name = "a lamp at the stopped edge is met on resuming"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = "distance <= 0"
+new = "distance < 0"
+
+[[break]]
+name = "the guard misses the instant of stopping"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = "at <= through"
+new = "at < through"
+
+[[break]]
+name = "a stop exactly at departure tips the lamp"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = "through > Warning"
+new = "through >= Warning"
+
+[[break]]
+name = "a centre met on the last step is met again"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = "from < at"
+new = "from <= at"
+
+[[break]]
+name = "the left edge rather than the front tips a lamp going right"
+file = "game/Assets/Lantern/Rules/NobodyGust.cs"
+old = "middle - start - NobodyHouse.SetWide"
+new = "middle - start"
+
+[[break]]
+name = "three clocks run together"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "BeginTurn(turnBegan + NobodySigns.Seconds);"
+new = "BeginTurn(turnBegan);"
+
+[[break]]
+name = "first turn begins before the fight"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "BeginTurn(clock);\n        }\n\n        private bool Counted"
+new = "BeginTurn(0);\n        }\n\n        private bool Counted"
+
+[[break]]
+name = "all share damage comes from current health"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "(Boss.HealthFor(NobodyHome.Health, now.Players) + 2) / 3"
+new = "(now.Health + 2) / 3"
+
+[[break]]
+name = "the share rounds down"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "now.Players) + 2) / 3"
+new = "now.Players)) / 3"
+
+[[break]]
+name = "after a friend joins all three count but leave health"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "Counted(0) && Counted(1) && Counted(2) ? now.Health : share"
+new = "share"
+
+[[break]]
+name = "a second lamp can earn the share again"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "furniture.RemoveAll(piece => piece.Slot == won.Slot);"
+new = "furniture.RemoveAt(0);"
+
+[[break]]
+name = "a replacement earns an already counted share"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = " || Counted(piece.Slot)"
+new = ""
+
+[[break]]
+name = "only plain lamps count"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "type.IsRoomLight ? 0"
+new = "it.Kind == ObjectKind.Lamp ? 0"
+
+[[break]]
+name = "a bed can take the chair's turn"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "type.IsRoomChair ? 2"
+new = "(type.IsRoomChair || it.Kind == ObjectKind.Bed) ? 2"
+
+[[break]]
+name = "a table hangs through the wall"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "it.Spot.X + type.Width - 1"
+new = "it.Spot.X"
+
+[[break]]
+name = "the top of a tall lamp may stand outside"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "it.Spot.Y + it.Height - 1"
+new = "it.Spot.Y"
+
+[[break]]
+name = "the rightmost old lamp comes first"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "ThenBy(piece => piece.Middle)"
+new = "ThenByDescending(piece => piece.Middle)"
+
+[[break]]
+name = "old chairs go before old lamps"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "OrderBy(piece => piece.Slot)"
+new = "OrderByDescending(piece => piece.Slot)"
+
+[[break]]
+name = "new furniture jumps to the head of the line"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "furniture.Add(piece);"
+new = "furniture.Insert(0, piece);"
+
+[[break]]
+name = "the next turn inherits the time on a vanished chair"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "if (index == 0)\n                BeginTurn(clock);"
+new = "if (index == 0)\n                BeginTurn(turnBegan);"
+
+[[break]]
+name = "a tipped thing loses its turn"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "piece.Tipped = true;"
+new = "piece.Tipped = true; furniture.Remove(piece); furniture.Add(piece);"
+
+[[break]]
+name = "a clock keeps going while the lamp lies"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = " && !furniture[0].Tipped"
+new = ""
+
+[[break]]
+name = "the tipped piece keeps the nine seconds it earned"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "BeginTurn(when);"
+new = "BeginTurn(turnBegan);"
+
+[[break]]
+name = "the spare lamp tips too"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "watched |= bit;"
+new = "watched &= bit;"
+
+[[break]]
+name = "a Ghost cannot guard"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = " || guest.Life?.State == LifeState.Ghost"
+new = ""
+
+[[break]]
+name = "it is the middle of the player that guards"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "body.Y - body.Height / 2 - piece.Floor"
+new = "body.Y - piece.Floor"
+
+[[break]]
+name = "only distance along the floor counts"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "dx * dx + dy * dy"
+new = "dx * dx"
+
+[[break]]
+name = "two blocks exactly do not guard"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "dy * dy <= NobodySigns.GuardReach"
+new = "dy * dy < NobodySigns.GuardReach"
+
+[[break]]
+name = "each coordinate has its own two blocks"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "dx * dx + dy * dy"
+new = "Math.Max(dx * dx, dy * dy)"
+
+[[break]]
+name = "a table is judged by its left corner"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "Thing.Type.Width / 2f"
+new = "0"
+
+[[break]]
+name = "nothing stands up again"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "piece.Tipped = false;"
+new = "piece.Tipped = true;"
+
+[[break]]
+name = "a new fight retains counted signs"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "Array.Clear(furnitureSigns, 0, furnitureSigns.Length);"
+new = ""
+
+[[break]]
+name = "all tilted things claim the turn"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "piece == furniture[0] ? NobodyPart.TippedTurnLight : NobodyPart.TippedLight"
+new = "NobodyPart.TippedTurnLight"
+
+[[break]]
+name = "a furnishing takes only nine seconds"
+file = "game/Assets/Lantern/Rules/NobodySigns.cs"
+old = "Seconds = 10;"
+new = "Seconds = 9;"
+
+[[break]]
+name = "the floor light reaches two and a half blocks"
+file = "game/Assets/Lantern/Rules/NobodySigns.cs"
+old = "GuardReach = 2;"
+new = "GuardReach = 2.5f;"
+
+[[break]]
+name = "signs appear before the first has counted"
+file = "game/Assets/Lantern/Rules/NobodySigns.cs"
+old = "Visible => Light || Table || Chair"
+new = "Visible => Glowing.HasValue || Light || Table || Chair"
+
+[[break]]
+name = "the glow starts again on every update"
+file = "game/Assets/Lantern/Rules/NobodySigns.cs"
+old = "if (next?.Number != Glowing?.Number)"
+new = "if (next.HasValue)"
+
+[[break]]
+name = "a lamp put back at the same spot keeps the old glow"
+file = "game/Assets/Lantern/Rules/NobodySigns.cs"
+old = "next?.Number != Glowing?.Number"
+new = "next?.Kind != Glowing?.Kind"
+
+[[break]]
+name = "the light is drawn too far to the right"
+file = "game/Assets/Lantern/Rules/NobodySigns.cs"
+old = "Glowing.Value.X - GuardReach"
+new = "Glowing.Value.X - 1.5f"
+
+[[break]]
+name = "the floor light ends too early"
+file = "game/Assets/Lantern/Rules/NobodySigns.cs"
+old = "Glowing.Value.X + GuardReach"
+new = "Glowing.Value.X + 1.5f"
+
+[[break]]
+name = "all glows use the floor of the house"
+file = "game/Assets/Lantern/Rules/NobodySigns.cs"
+old = "Floor => Glowing.Value.Y"
+new = "Floor => 0"
+
+[[break]]
+name = "a tipped lamp also glows"
+file = "game/Assets/Lantern/Rules/NobodySigns.cs"
+old = "case NobodyPart.GlowLight:"
+new = "case NobodyPart.GlowLight: case NobodyPart.TippedTurnLight:"
+
+[[break]]
+name = "the first sign never fills"
+file = "game/Assets/Lantern/Rules/NobodySigns.cs"
+old = "case NobodyPart.CountedLight: Light = true;"
+new = "case NobodyPart.CountedLight: Light = false;"
+
+[[break]]
+name = "the table fills the chair sign"
+file = "game/Assets/Lantern/Rules/NobodySigns.cs"
+old = "case NobodyPart.CountedTable: Table = true;"
+new = "case NobodyPart.CountedTable: Chair = true;"
+
+[[break]]
+name = "the chair alone cannot show the signs"
+file = "game/Assets/Lantern/Rules/NobodySigns.cs"
+old = "Visible => Light || Table || Chair"
+new = "Visible => Light || Table"
+
+[[break]]
+name = "a wrapped number can be that of the open stove"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "lastStove == openStove || "
+new = ""
+
+[[break]]
+name = "a wrapped number can be that of a counted sign"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = " || furnitureSigns.Any(part => part.Number == lastStove)"
+new = ""
+
+[[break]]
+name = "a Gust leaves the furniture lying"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "StandFurnitureUp(end);"
+new = ""
+
+[[break]]
+name = "a turn starts at the next step instead of the end of the Gust"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFurnish.cs"
+old = "StandFurnitureUp(end);"
+new = "StandFurnitureUp(clock);"
+
+[[break]]
+name = "taking something away leaves it in the queue"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = "objects.Removed += (it, kept) => FurnitureRemoved(it);"
+new = ""
+
+[[break]]
+name = "only furniture there before the fight can count"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = "objects.Added += FurnitureAdded;"
+new = ""
