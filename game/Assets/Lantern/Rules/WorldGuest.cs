@@ -451,6 +451,8 @@ namespace Lantern.Rules
                 TakeChunk(reader);
             else if (kind == MessageKind.Left)
                 HearLeft(reader);
+            else if (kind == MessageKind.HomeAnswer)
+                HearHome(reader);
             else if (kind == MessageKind.FriendHand)
                 HearHand(reader);
             else if (kind == MessageKind.WorldCue)

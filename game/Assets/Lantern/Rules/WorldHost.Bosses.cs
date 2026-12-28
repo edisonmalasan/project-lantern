@@ -185,6 +185,7 @@ namespace Lantern.Rules
             BossThere there = Fighting(boss);
             if (there.Snare != null || !guests.TryGetValue(player, out Guest guest) || !guest.Stands)
                 return false;
+            StopHome(guest, HomeResult.Cancelled);
             there.Snare = new BossSnare(player, clock);
             there.SnareHits = 0;
             TellEverybody(AboutSnare(boss, there.Snare.Value));

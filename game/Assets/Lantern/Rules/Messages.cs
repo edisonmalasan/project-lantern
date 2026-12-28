@@ -77,6 +77,7 @@ namespace Lantern.Rules
         CrossLine = 200,
         SwingHand = 201,
         CastConker = 203,
+        Home = 205,
 
         // From the Host.
         Welcome = 64,
@@ -164,7 +165,8 @@ namespace Lantern.Rules
         NightState = 151,
         NightNotice = 152,
         Conker = 153,
-        ThighBone = 154
+        ThighBone = 154,
+        HomeAnswer = 155
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>

@@ -153,3 +153,111 @@ name = "A thread permits travel"
 file = "game/Assets/Lantern/Rules/HomeHold.cs"
 old = "if (tied)"
 new = "if (false)"
+
+[[break]]
+name = "Home skips the lamp identity check"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (trip != null && !trip.SameLamp(landing.Lamp))"
+new = "if (false)"
+
+[[break]]
+name = "Count a friend who has just left as if still here"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = ".Select(g => g.Seen.Value)"
+new = ".Select(g => g.SentTo != 0 ? here : g.Seen.Value)"
+
+[[break]]
+name = "The last request wins the landing"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "guests.OrderBy(one => one.Key)"
+new = "guests.OrderByDescending(one => one.Key)"
+
+[[break]]
+name = "A player can arrive inside a friend"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "other != guest && other.Stands && other.Seen"
+new = "other != guest && !other.Stands && other.Seen"
+
+[[break]]
+name = "A player can arrive inside a Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "MobsThere[id].Health > 0 && Overlaps"
+new = "MobsThere[id].Health < 0 && Overlaps"
+
+[[break]]
+name = "A second Begin replaces the first"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = " && guest.Trip == null"
+new = ""
+
+[[break]]
+name = "Silence lasts forever"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "trip != null && trip.Expired(clock)"
+new = "false"
+
+[[break]]
+name = "An incoming thread is missed"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = " || HoldersOf(ThreadEnd.OnPlayer(player)).Count != 0"
+new = ""
+
+[[break]]
+name = "Distant players see signs"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "owner.Trip != null && SeesHand(watcher, owner)"
+new = "owner.Trip != null && watcher != owner"
+
+[[break]]
+name = "Home is reported as waking"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "MovedWhy.Home"
+new = "MovedWhy.Woke"
+
+[[break]]
+name = "A late Held can never finish a trip"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "guest.Trip?.Held(number);"
+new = "guest.Trip?.Held(number + 1);"
+
+[[break]]
+name = "Begin is never rate limited"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "(BeginHome, false)"
+new = "(BeginHome, true)"
+
+[[break]]
+name = "Tiny steps are measured from the previous sight"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "HomeHold.Still(guest.Trip.Start, body)"
+new = "HomeHold.Still(guest.Seen.Value, body)"
+
+[[break]]
+name = "An exhausted player gets an ordinary answer"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = " && kind != MessageKind.Home && kind != MessageKind.Paint"
+new = " && kind != MessageKind.Paint"
+
+[[break]]
+name = "A delayed answer belongs to the next press"
+file = "game/Assets/Lantern/Rules/WorldGuest.Home.cs"
+old = " || message.Number != homeNumber"
+new = ""
+
+[[break]]
+name = "Replies from a past stay are believed"
+file = "game/Assets/Lantern/Rules/WorldGuest.Home.cs"
+old = "message.Stay != stay || "
+new = ""
+
+[[break]]
+name = "Ignore missing ground at arrival"
+file = "game/Assets/Lantern/Rules/WorldGuest.Home.cs"
+old = "if (homeArrival is Body body && Ground != null && !Ground.Has(body))"
+new = "if (false)"
+
+[[break]]
+name = "A client spends the whole quoted Light instead of what remains"
+file = "game/Assets/Lantern/Rules/WorldGuest.Home.cs"
+old = "life, LightLeft, HealCosts(player)"
+new = "life, life.Light, HealCosts(player)"
