@@ -46,7 +46,7 @@ namespace Lantern.Rules
         private const byte PaintVersion = 13;
         private const byte ShopVersion = 14;
         private const byte TrapVersion = 15;
-        private const byte NightVersion = 16;
+        private const byte NightVersion = 19;
         private const byte Version = NightVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 

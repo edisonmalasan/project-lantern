@@ -654,7 +654,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void SaveAndReopenInWarningAndInOpenAndOldVersion15File()
         {
-            // 1. Save in Warning -> Version 16 -> reopen in Warning -> Dim opens!
+            // 1. Save in Warning -> Version 19 -> reopen in Warning -> Dim opens!
             SetupWorld();
             JoinedHere(1);
             saved.Bosses.IsBeaten(Hush.Number);
@@ -662,7 +662,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(NightPhase.Warning, host.Night.Phase);
 
             SavedWorld reopenedWarn = Reopen(saved, out byte[] warnFile);
-            Assert.AreEqual(16, warnFile[5]);
+            Assert.AreEqual(19, warnFile[5]);
             Assert.AreEqual(NightPhase.Warning, reopenedWarn.Night.Phase);
             AttachHostFrom(reopenedWarn);
             Pc p1 = JoinedHere(1);
@@ -694,17 +694,19 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(host.Night.FirstNightDone);
             Assert.AreEqual(NightNoticeKind.Dawn, p1.Notices.Single().Kind);
 
-            // 3. Version 15 file (before NightVersion 16) opens cleanly with default empty Night.
-            SavedWorld fresh = Reopen(reopenedOpen, out byte[] v16File);
-            byte[] stripped = v16File.SkipLast(4 + 4 + fresh.Night.Pack().Length).ToArray();
-            stripped[5] = 15;
-            byte[] v15File = Closed(stripped);
-            SavedWorld fromV15 = new Saves(new PretendDisk(new Dictionary<string, byte[]>
+            // 3. Version 15 to 18 files (before NightVersion 19) open cleanly with default empty Night.
+            SavedWorld fresh = Reopen(reopenedOpen, out byte[] v19File);
+            for (byte oldVersion = 15; oldVersion <= 18; oldVersion++)
             {
-                [fresh.Id.ToString("N") + ".world"] = v15File
-            })).OpenWorld(fresh.Id).It;
-            Assert.AreEqual((NightPhase.None, false, false),
-                (fromV15.Night.Phase, fromV15.Night.FirstNightDone, fromV15.Night.NightPending));
+                byte[] stripped = v19File.SkipLast(4 + 4 + fresh.Night.Pack().Length).ToArray();
+                stripped[5] = oldVersion;
+                SavedWorld fromOld = new Saves(new PretendDisk(new Dictionary<string, byte[]>
+                {
+                    [fresh.Id.ToString("N") + ".world"] = Closed(stripped)
+                })).OpenWorld(fresh.Id).It;
+                Assert.AreEqual((NightPhase.None, false, false),
+                    (fromOld.Night.Phase, fromOld.Night.FirstNightDone, fromOld.Night.NightPending));
+            }
 
             // 4. Corrupted/forged NightState (151) and NightNotice (152) packets are ignored without mutating Guest state.
             NightState beforeState = p1.Guest.Night;
@@ -805,7 +807,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(NightPhase.None, host.Night.Phase);
 
             SavedWorld midWait = Reopen(saved, out byte[] waitFile);
-            Assert.AreEqual(16, waitFile[5]);
+            Assert.AreEqual(19, waitFile[5]);
             AttachHostFrom(midWait);
             // Boss still fights after reopen -> keeps waiting; falls before 3:00 -> opens!
             host.SetBoss(new BossState(Uncle.Number, new Area(1, 1, 10, 10), BossPhase.Fighting, 0, 1, 100, 0));
@@ -845,8 +847,8 @@ namespace Lantern.Tests.Rules
                 saved.Bosses.IsBeaten(Hush.Number);
                 double intoDim = beforeThreeMinutes ? 179.9 : 180.1;
                 saved.Clock.Passes(3 * WorldClock.DayLasts + WorldClock.BrightLasts + intoDim - saved.Clock.Time);
-                byte[] v16 = SaveBytes(saved);
-                byte[] stripped = v16.SkipLast(4 + 4 + saved.Night.Pack().Length).ToArray();
+                byte[] v19 = SaveBytes(saved);
+                byte[] stripped = v19.SkipLast(4 + 4 + saved.Night.Pack().Length).ToArray();
                 stripped[5] = 15;
                 SavedWorld fromV15 = new Saves(new PretendDisk(new Dictionary<string, byte[]>
                 {

@@ -97,7 +97,7 @@ old = "else if (BossWaitSeconds < dimSeconds)"
 new = "else if (false)"
 
 [[break]]
-name = "night: skips reading saved Night state from Version 16 files"
+name = "night: skips reading saved Night state from Version 19 files"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
 old = "if (version >= NightVersion)"
 new = "if (version > NightVersion)"
