@@ -19,9 +19,9 @@ Three roles work right now: Producer, Writer Designer and Level Designer. The ot
 | **Producer** | Working | Counts (`ask-card` `52270534132`, `ask-advice` `52271957454`, `peg-bun` `52269987933`; next `ask-places`, `ask-talk`, `night-schedule`), merges, reviews | Counts finishing |
 | **Gameplay Programmer** | Back; waits for a free place | `3H.1`, the Accessory places (`feat/accessory-places`) | Next free place |
 | **Level Designer** | Working | `#99` slice 4, second half (`feat/peg-bun-quest`, on `5f882488`) | Producer review & count |
-| **Game Designer** | Paused until 2026-12-31, 19:00 | `#100` slice 2 is merged; carried on by the Writer Designer | — |
+| **Game Designer** | Back; waits for a free place | `#100` slice 2 is merged; no unfinished branch | Next brief |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Paused until 2026-12-31, 19:00 | Look at the fir and Dunes plants, which the Producer cut (merged); then frost mint (W5) | Producer |
+| **Art Director** | Back; waits for a free place | The 77 px comparison of the side lands' plants (`docs/verdict-side-plants`), then the verdict on the frost mint (W5) | The Artist's frost mint |
 | **Writer Designer** | Working | `#98` `2R-4`: cross twins (`feat/night-cross` on `feat/night-pairs`) | Producer review & count |
 | **Lead Programmer** | Working | `#93` `2L-7`, then `2L-8` (`feat/nobody-house-won`); later the `feat/unity-world` sync | Producer review & count |
 | **Item Programmer** | Working | `#91` Camel Spit (`feat/camel-spit`) | Producer review & count |
