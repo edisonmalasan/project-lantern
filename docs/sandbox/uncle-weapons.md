@@ -145,3 +145,7 @@ Choose Ten Drops in the quick bar to start lighting drops on a held thread. The 
 Changing away, a successful hit on the player (the knockback signal here) or a fall puts the lights out. A throw spends them all and starts a fresh interval if still hanging. The thrower uses the last confirmed count, so a light still on its way over a slow connection can miss that throw. Friends fly exactly the fan the Host accepted. A refused throw spends nothing.
 
 For the merge, Messages stays at 76 here. DropHand (206) says whether Ten Drops is in hand. LitDrops (159) gives its owner the last request number and the extra count. Use and Used take up to 15 aims.
+
+### The Big Spark of Ten Drops
+
+Use the same press, Heal and Light rules as the other Big Sparks. The extra lights go with the cast when it leaves the hand. A dry puff keeps them. Each drop follows its own aim as in the plain throw, including the six-hit limit per target. The cast gives no Light.

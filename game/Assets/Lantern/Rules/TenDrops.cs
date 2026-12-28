@@ -76,7 +76,7 @@ namespace Lantern.Rules
             if (weapon == null || weapon.Style != HandStyle.Scatter)
                 throw new ArgumentException($"{blow.Weapon} throws no drops.");
             Blow = blow;
-            power = weapon.Of(blow.Strength);
+            power = weapon.Of(blow);
             drops = new FlyingDrop[TenDrops.Many(blow)];
             for (int i = 0; i < drops.Length; i++)
             {

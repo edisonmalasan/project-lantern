@@ -87,6 +87,8 @@ namespace Lantern.Tests.Rules
         [Test]
         public void BigDropsRememberHealOnlyAtThePressAndNeverRepeat()
         {
+            Power drop = Weapon.TenDrops.Big.Power;
+            Assert.AreEqual((11, 8f, 14f, 0.9f), (drop.Damage, drop.Reach, drop.Speed, drop.Life));
             Take(Weapon.TenDrops);
             Press(0, false);
             Release(0.1);

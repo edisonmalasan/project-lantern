@@ -279,7 +279,8 @@ namespace Lantern.Rules
 
         /// <summary>Each piece is one drop: how they are shared out is TenDrops' to say.</summary>
         public static readonly Weapon TenDrops = new Weapon(ItemKind.TenDrops, HandStyle.Scatter, 0.2, 0, 1.46, OneDrop)
-            .And(Enumerable.Repeat(new AttackPiece(AttackKind.Follows, OneDrop), Rules.TenDrops.Count - 1).ToArray());
+            .And(Enumerable.Repeat(new AttackPiece(AttackKind.Follows, OneDrop), Rules.TenDrops.Count - 1).ToArray())
+            .With(new BigSpark(0.30, 0, 1.46, Drop(11)));
 
         /// <summary>Its strengths are the heads of PondHead, in that order.</summary>
         public static readonly Weapon PondOnAStick = new Weapon(ItemKind.PondOnAStick, HandStyle.Chop, 0.3, 0.16, 0.54,
@@ -313,7 +314,8 @@ namespace Lantern.Rules
         public static readonly Weapon Conker = new Weapon(ItemKind.Conker, HandStyle.Orbit, 0.1, 0.1, 0.3,
             new Power(19, 2.5f));
 
-        private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
+        private static Power OneDrop => Drop(5);
+        private static Power Drop(int damage) => new Power(damage, 8f, 14f, 0.9f);
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
         public static Weapon Find(ItemKind kind) => kind switch
