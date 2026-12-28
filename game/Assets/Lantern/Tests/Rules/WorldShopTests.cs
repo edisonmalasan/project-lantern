@@ -687,7 +687,7 @@ namespace Lantern.Tests.Rules
             SoldRow row = reed.Guest.Counter.Rows.Single();
             host.Counters = _ => new Body(CrumbAt, Ground + 0.4f, 1, 2);
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Peg, reed.Body)));
-            Assert.AreEqual(Refusal.Changed, TakesBack(reed, row));
+            Assert.AreEqual(Refusal.NotForSale, TakesBack(reed, row));
             Assert.AreEqual((36, 0), (Coins(reed), HostsBag(reed).CountOf(ItemKind.Button)));
             Assert.AreEqual(Refusal.None, Asked(reed, reed.Guest.OpenShop(ResidentKind.Crumb, reed.Body)));
             Assert.AreEqual(Refusal.None, TakesBack(reed, row));
