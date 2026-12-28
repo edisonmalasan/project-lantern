@@ -61,30 +61,32 @@ Written 2026-12-25 by the Writer (AI) for [step 2](step-2.md). It goes on from [
 
 ### Things to wear
 
-In step 2 there are no places for Accessories yet, and those that already work do so [from the bag](step-2.md#2-open-questions). Then `card.from_bag` stands below the card.
+A find works [only while it is worn](ticket-accessory-places.md), hidden or not. While it lies in the bag, `card.wear_it` stands below the card. `.more` is a second line, always shown under the first. For the twelve finds of ticket 3H.2 the lines were written anew on 2026-12-29: **the game puts its own number into `{number}`,** so a card stays true when a number changes.
 
-| Key | Name | `.card` |
-|---|---|---|
-| `item.lamplighter_brow` | Lamplighter brow plate | A lamplighter's badge, bent to fit your brow. |
-| `item.lamplighter_coat` | Lamplighter coat | It smells of oil and early mornings. |
-| `item.lamplighter_boots` | Lamplighter boots | They know every street in the city. |
-| `item.felt_soles` | Felt Soles | Your steps make no sound. Who sleeps, stays asleep. |
-| `item.second_knot` | Second Knot | When a hook lets you go, you hold on half a second more. |
-| `item.spare_fuse` | Spare Fuse | After a heal your light reaches twice as far for 5 s. |
-| `item.bouncing_boots` | Bouncing Boots | Made by nobody. A Gulp just had them in it. |
-| `item.hard_head` | Hard Head | Your dash pushes small Mobs away. |
-| `item.turnip_grin` | Turnip Grin | Only for looks. It grins, so you need not. |
-| `item.dirty_fingernails` | Dirty Fingernails | You dig soil and loose ground a quarter faster. |
-| `item.round_eyes` | Round Eyes | You see Mobs in the dark from further away. |
-| `item.one_more_coat` | One More Coat | Not hit for 20 seconds? The next hit takes half. |
-| `item.hold_your_breath` | Hold Your Breath | Stand still, and Mobs beyond 6 Blocks do not see you. |
-| `item.bucket_and_spade` | Bucket and Spade | Loose ground gives you twice as much. |
-| `item.soft_landing` | Soft Landing | Fall far, and you land on jelly. Jump high from it. |
-| `item.reel` | Reel | Tap a hook with your thread, and you fly to it. |
+| Key | Name | `.card` | `.more` |
+|---|---|---|---|
+| `item.lamplighter_brow` | Lamplighter brow plate | A lamplighter's badge, bent to fit your brow. | |
+| `item.lamplighter_coat` | Lamplighter coat | It smells of oil and early mornings. | |
+| `item.lamplighter_boots` | Lamplighter boots | They know every street in the city. | |
+| `item.felt_soles` | Felt Soles | No sound when you walk or land. Who sleeps, stays asleep. | |
+| `item.second_knot` | Second Knot | When an Umbrella Bat opens, you swing on for a moment. | Stuck in the ground, it is a hook. Hold your thread on it. |
+| `item.spare_fuse` | Spare Fuse | After a heal your light reaches twice as far for {number} s. | |
+| `item.bouncing_boots` | Bouncing Boots | Jump just before you land from high up: you jump higher. | One jump, one bounce. Holding on does nothing. |
+| `item.hard_head` | Hard Head | Your dash pushes small Mobs away. | |
+| `item.turnip_grin` | Turnip Grin | Only for looks. It grins, so you need not. | |
+| `item.dirty_fingernails` | Dirty Fingernails | You dig soil and loose ground faster. | |
+| `item.round_eyes` | Round Eyes | In the dark you see the outline of Mobs from further away. | Only you see it. Tell your friends. |
+| `item.one_more_coat` | One More Coat | Go {number} seconds without a hit, and the next takes half. | After every hit it counts from the start. |
+| `item.hold_your_breath` | Hold Your Breath | Stand still, and Mobs that are not near do not see you. | Nine Breaths does not feel you either. Moving ends it. |
+| `item.bucket_and_spade` | Bucket and Spade | Loose ground that you dig gives twice as much. | What somebody put there gives no more than before. |
+| `item.soft_landing` | Soft Landing | Fall far, and you land on jelly. Jump high from it. | |
+| `item.reel` | Reel | Tap a hook with your thread, and you fly to it. | |
+
+*Turnip Grin* and *Wooden Head* change nothing but the picture, so their cards say so. *Shopping List* and *Wooden Head* stand [in section 5](#things-to-wear-and-to-use).
 
 | Key | Text | When |
 |---|---|---|
-| `card.from_bag` | Works from your bag. | An Accessory in step 2 |
+| `card.wear_it` | Works only while you wear it. | An Accessory in the bag. It takes the place of `card.from_bag`, *Works from your bag*, which is no longer true |
 | `card.set` | {set} {have} of {need} | On the card of each piece. `{set}` is `set.lamplighter`, 11 letters |
 | `set.lamplighter` | Lamplighter | |
 | `set.lamplighter.rule` | All three: near a lamp you placed, a heal costs 2 Light. | Under it |
@@ -111,13 +113,13 @@ The seven of the lands are [in section 5](#5-the-weapons-of-the-lands-and-what-i
 |---|---|---|---|---|
 | `item.pond_on_a_stick` | Pond on a Stick | A lump of pond. It hits like the last thing it hit. | Hit a stone, then a Mob. Try a bed. Try a tree. | On your thread: it hits all around you. |
 | `item.stay_there` | Stay There | Spits jelly. Say its name to a Mob beside a wall. | It pushes small Mobs. Against a wall they stick. | On your thread: your speed makes the shot faster. |
-| `item.ten_drops` | Ten Drops | Ten drops in one throw. Best against a crowd. | Each Mob gets one. Spare drops share: six on one at most. | On your thread: more drops gather round your hand. (2) |
+| `item.ten_drops` | Ten Drops | Ten drops in one throw. Best against a crowd. | Each Mob gets one. Spare drops share: six on one at most. | On your thread: more drops gather round your hand. |
 | `item.little_uncle` | Little Uncle | Great-Uncle Gulp's nephew. He takes after him. | Hold to pour him into a hole. Its shape becomes his. | Tap your thread on him, and he flies to you. (2) |
 | `item.bell_pull` | Bell Pull | A cord hangs down wherever you point. Pull it. | Big Spark: up to eight lit lamps near you strike too. | `.more`: Both use Big Spark at once: lamps you share flash again. |
 | `item.sleepy_bells` | Sleepy Bells | Three bells sleep above you. They fall on Mobs. | They hang where there is a ceiling. In the open they sulk. | Swing into one, and all three drop at once. |
-| `item.under_glass` | Under Glass | Puts a jar over a small Mob. | Hit the jar. It rings, and enemies close to it are hurt. | Pull the jar along with your thread. (2) |
+| `item.under_glass` | Under Glass | Puts a jar over a small Mob. | Hit the jar. It rings, and enemies close to it are hurt. | Pull the jar along with your thread. |
 | `item.porch_light` | Porch Light | Sends moths. They mean well. | Hold to hang the lamp up. Moths gather. Hold again. | Thread on a friend: the moths look after them. |
-| `item.button_mice` | Button Mice | Three mice. They bite, and they bring you things. | Eight bites on one Mob find something in its pocket, once. | `.more`: Point at a friend and throw: a mouse carries it there. (2) |
+| `item.button_mice` | Button Mice | Three mice. They bite, and they bring you things. | Eight bites on one Mob find something in its pocket, once. | `.more`: Point at a friend and throw: a mouse carries it there. |
 
 ### Things you place
 
@@ -125,6 +127,11 @@ The seven of the lands are [in section 5](#5-the-weapons-of-the-lands-and-what-i
 |---|---|---|
 | `item.boat` | Boat | Great-Uncle Gulp had it in him. Stand on it. |
 | `item.apple_tree` | Apple tree | Your thread holds at its top. The apples are gone. |
+| `item.turnip_lamp` | Turnip lamp | It was a head once. Now it has a bright idea. |
+| `item.cone_lamp` | Cone lamp | Two fir cones on ice. The ice does not mind the flame. |
+| `item.shade_lamp` | Shade lamp | A torn shade on one long bone. The light is as good as new. |
+
+The three lamps shine as far as any lamp, and count as the light of a room. The turnip is drawn without a face, so its card does not speak of one.
 
 ### Great-Uncle Gulp and what he gives
 
@@ -252,6 +259,7 @@ As in step 1: two seconds when you come in, never in a fight.
 | `place.singing_dunes` | The Singing Dunes |
 | `place.sunk_city` | The Sunk City |
 | `place.caverns` | The Caverns |
+| `place.open_sky` | The Open Sky |
 
 **The Bright and the Dim** need no words: you see them. Only this, once for each character:
 
@@ -695,7 +703,7 @@ For [ticket 2L](ticket-nobody-home.md). What you see has no words: the glow, wha
 | `home.wait` | Make room. The house wants to sit down. | Won, and you stand where a wall or a door will be |
 | `home.yours` | The house is yours. Its door says if anything is missing. | It has sat down |
 | `help.home_in` | Walk on, the door lets you in | Help line without a button: you stand outside, within 3 Blocks of a shutter, and the house fights |
-| `refuse.home` | Not while the house fights. | A solid Block inside; and going home, once that exists |
+| `refuse.home` | Not while the house fights. | A solid Block inside. Going home says `refuse.boss_awake` |
 
 - **After a loss there is no line with "hits"** as for the other bosses: whoever furnished has hit nothing. Less than a quarter: only `home.again`.
 - To sit down is `help.sit`, a shutter is `refuse.protected.wall`: both are there.
@@ -703,7 +711,7 @@ For [ticket 2L](ticket-nobody-home.md). What you see has no words: the glow, wha
 | Key | Name | `.card` |
 |---|---|---|
 | `item.house_nail` | House nail | Holds whatever would like to stay. |
-| `item.latchkey` | Latchkey | Warm, as if somebody had just come home. |
+| `item.latchkey` | Latchkey | Going home takes you to your bed. |
 | `item.house_door` | House door | It has a sign: EMPTY. |
 | `item.house_table` | House table | It has a sign: EMPTY. |
 | `item.house_chair` | House chair | It has a sign: EMPTY. |
@@ -712,7 +720,45 @@ For [ticket 2L](ticket-nobody-home.md). What you see has no words: the glow, wha
 | `item.house_lamp` | House lamp | It has a sign: EMPTY. |
 | `mob.nobody_home` | Nobody Home | An empty house that wants somebody to live in it. |
 
-**The *Latchkey* promises nothing yet,** because it does nothing yet. When going home is built, its card becomes *Hold heal for 3 seconds, and you are at your own bed.*
+**The *Latchkey*** has a second line, `item.latchkey.more`, below. Both come with [slice 8](ticket-going-home.md); until then the card is *Warm, as if somebody had just come home.*
+
+### Going home
+
+For [the ticket](ticket-going-home.md) (#101); how it looks is in [its own sheet](screens-going-home.md). Only the traveller reads these, but for the sign over them, which has no words.
+
+| Key | Text | When (`HomeResult`) |
+|---|---|---|
+| `controls.home` | Hold Heal for 3 seconds to go home when you cannot heal. | In the list of the controls |
+| `help.home_key` | Hold to go home | In place of `help.last_lamp`, with a Latchkey on |
+| `home.full` | Hold 3 seconds to return to your last lamp. | The ring begins, at full health |
+| `home.low` | Too little Light to heal. Hold 3 s for your last lamp. | The ring begins, hurt and short of Light |
+| `home.key_full` | Hold 3 seconds to go home. | The same two with a Latchkey on, until the Host says where to |
+| `home.key_low` | Too little Light to heal. Hold 3 seconds to go home. | |
+| `help.bed_filling` | Going to your bed... | Bed. Without a key it is `help.last_lamp_filling`: Lamp |
+| `bed.missed` | You cannot use your bed. Going to your last lamp... | MissedBed |
+| `home.heal` | Release and press again to heal. | Heal: the Host found enough Light |
+| `home.thread` | A thread is holding you here. | Thread |
+| `home.ghost` | Help your friend's Ghost first. | Ghost |
+| `home.changed` | Your way home changed. Try again. | Changed |
+| `home.blocked` | No room to stand by a lamp. | Blocked |
+| `home.night` | Wait until the Night of Lost Things ends. | Night |
+| `home.fight` | Get clear of the fight first. | Fight |
+| `home.bun` | Give Peg the bun first. | Bun |
+| `home.retry` | Stand still and try again. | Retry |
+| `help.rest_here` | Rest here to set your bed | At a bed |
+| `bed.mine` | This is your bed now. | Rested |
+| `bed.missing` | You cannot rest here. | NoBed |
+| `item.latchkey.more` | If you cannot use it, you return to your last lamp. | Under the Latchkey's card |
+
+- **Already there:** Boss is `refuse.boss_awake`, Hit is `map.hit`, ground that has not come is `refuse.not_arrived`. Lamp, Arrived and Cancelled need nothing more.
+- **Shorter than in the ticket:** `home.low` had 70 characters. The key's card is two lines with two keys, as it is drawn.
+- **Three have no number in the rules:** with the Postman's letter in your hands `home.night` comes, and with a thread on a twin `home.thread`. Both are true too. The Paper Man is not built.
+
+| Key | Text | When |
+|---|---|---|
+| `home.letter` | Deliver the letter first. | You carry the Postman's letter |
+| `home.twin` | Let go of the lost thing first. | Your thread is on a twin |
+| `home.paper` | Put the Paper Man down first. | You carry him |
 
 If the House furniture becomes a skin on the Timber pieces, the names stay and only the keys may change. *House nail* and *Latchkey* are plain words; nobody has searched them.
 
@@ -785,7 +831,6 @@ For [ticket 2j](ticket-land-weapons.md). They need no change when a slice is bui
 | Key | Name | `.card` |
 |---|---|---|
 | `item.chestnut` | Chestnut | From a round tree of the Long Meadow. Mind your head. |
-| `item.ice` | Piece of ice | From a Frost Gulp or an Umbrella Bat. It does not melt. |
 | `item.bone` | Bone | From Nobody's Tracks. So there was somebody after all. |
 | `item.long_bone` | Long bone | From a Kind Shade. It held up the shade. |
 | `item.striped_skin` | Striped skin | From a Kind Shade. It looks like a good umbrella. |
@@ -796,22 +841,31 @@ For [ticket 2j](ticket-land-weapons.md). They need no change when a slice is bui
 | `item.crystal` | Crystal | From a Geode Crab. It rings when you tap it. |
 | `item.gem` | Gem | From a Geode Crab, with luck. It catches every light. |
 
-*Piece of ice,* because the Block is already called *Ice*, and both can lie in one bag.
+**There is no *Piece of ice*:** what a Frost Gulp or an Umbrella Bat drops, and what a recipe takes, is the Block, `block.ice`.
 
 ### Things to wear and to use
 
-| Key | Name | `.card` |
+| Key | Name | `.card` | `.more` |
+|---|---|---|---|
+| `item.thumb_skates` | Thumb Skates | On ice you turn as easily as on grass. | |
+| `item.parasol_hat` | Parasol Hat | Hold up while you fall, and you fall slower. | |
+| `item.shopping_list` | Shopping List | Names up to three Mobs of this land you have not met yet. | |
+| `item.wooden_head` | Wooden Head | Only for looks: half of a camel. The front half. | It fits over a Turnip Grin. |
+| `item.miners_bird` | Miner's Bird | A small light that flies to ore within 8 Blocks. | |
+| `item.patience` | Wait For It | Stand still for 5 seconds: your next hit counts double. | |
+| `item.good_pick_hand` | Good Pick Hand | Every tenth Block you dig falls at one stroke. | |
+| `item.one_real_pebble` | One Real Pebble | Throw it, and it comes back. The others were not real. | |
+| `item.bookends` | Bookends | A lamp in two halves. Put something between them. | |
+| `item.big_spoon` | Big Spoon | Digs loose ground, three Blocks at a time. | |
+
+**The *Parasol Hat* does not speak of heat yet,** because no heat hurts anybody yet. When it does, `item.parasol_hat.more` is *Heat does not hurt you.*
+
+**On the card of the *Shopping List*,** for whoever wears it alone:
+
+| Key | Text | When |
 |---|---|---|
-| `item.thumb_skates` | Thumb Skates | On ice you turn as easily as on grass. |
-| `item.parasol_hat` | Parasol Hat | Heat does not hurt you. Hold up, and you fall slower. |
-| `item.shopping_list` | Shopping List | Shows three things of this land that you have not met. |
-| `item.wooden_head` | Wooden Head | Half of a camel, and now a hat. The front half. |
-| `item.miners_bird` | Miner's Bird | A small light that flies to ore within 8 Blocks. |
-| `item.patience` | Wait For It | Stand still for 5 seconds: your next hit counts double. |
-| `item.good_pick_hand` | Good Pick Hand | Every tenth Block you dig falls at one stroke. |
-| `item.one_real_pebble` | One Real Pebble | Throw it, and it comes back. The others were not real. |
-| `item.bookends` | Bookends | A lamp in two halves. Put something between them. |
-| `item.big_spoon` | Big Spoon | Digs loose ground, three Blocks at a time. |
+| `shopping.here` | Still to meet in this land: | Over one to three names, each the Mob's own `mob.` name, one to a line |
+| `shopping.none` | You have met everybody here. They remember you. | Nobody is left. Before the first land there is no line |
 
 ## 6. Which names nobody has searched
 
@@ -834,7 +888,7 @@ The Mobs, the bosses and the weapons were searched before: [the names that were 
 
 **Nobody has searched these.** I would leave most of them so: they are plain words for plain things.
 
-- **Plain words:** all Blocks and back walls; the materials that are not named above (jelly, honey, fur, claw, bone, sacking and so on); tree, pot, scrap heap, signpost and the other things of the World; the things of the *Lamplighter* set.
+- **Plain words:** *Turnip lamp*, *Cone lamp* and *Shade lamp*; all Blocks and back walls; the materials that are not named above (jelly, honey, fur, claw, bone, sacking and so on); tree, pot, scrap heap, signpost and the other things of the World; the things of the *Lamplighter* set.
 - ***Midair Pause*** (step 7b) is searched, and free. **If Marketing uses them:** *Dirty Fingernails* together with its picture, and the names of the lands in other languages.
 
 **Marketing has searched since:** *Wait For It*, *Brow Plate*, *Reel*, *Crumb*, *Peg*, *Boat* and *Apple Tree*. [All may stay](names-checked.md#step-2-names-marketing-2026-12-25).
