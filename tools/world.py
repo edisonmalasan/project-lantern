@@ -4,9 +4,15 @@
   python tools/world.py SEED --text         the same as letters, on the screen
   python tools/world.py --check 1 100       makes the World of each of these seeds, and says how many failed a check
 
+  python tools/world.py --small 1 100       measure walking and digging in plain Small Worlds on both sides
+  python tools/world.py --larger 1 100      one number from all these Larger Worlds in seed order
+
 SEED is a number or any text, as a player would type it. The letters are those of docs/sandbox/first-world-maker.md.
 """
+import concurrent.futures
+import json
 import os
+import tempfile
 import re
 import struct
 import subprocess
@@ -31,11 +37,50 @@ COLOURS = {
 }
 
 
+def small(first, last, env):
+    """Run one warmed process for each plain World. Recheck over-budget seeds alone."""
+    if first < 1 or last < first:
+        sys.exit("Give a first and last seed, starting at 1.")
+    with tempfile.TemporaryDirectory() as out:
+        dotnet = rules.dotnet()
+        subprocess.run([dotnet, "build", str(PROJECT), "-c", "Release", "-o", out], env=env, check=True)
+        assembly = os.path.join(out, "DrawWorld.dll")
+
+        def measure(pair):
+            seed, mirrored = pair
+            text = subprocess.check_output([dotnet, assembly, "small", str(seed), str(mirrored)], env=env, text=True)
+            row = json.loads(text)
+            print(text.strip(), flush=True)
+            return row
+
+        def over(row):
+            return row["total_ms"] > 5000 or row["extra"] > 300_000_000
+
+        pairs = [(seed, side) for seed in range(first, last + 1) for side in (False, True)]
+        workers = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            rows = list(pool.map(measure, pairs))
+        print("Plain 2000 x 600, both sides, one worker per processor. Maxima before rechecks:")
+        for field in ("baseline", "peak", "extra", "bytes", "build_ms", "walk_ms", "dig_ms", "total_ms"):
+            worst = max(rows, key=lambda row: row[field])
+            print(f'{field} {worst[field]} (seed {worst["seed"]}, mirrored {worst["mirrored"]})')
+        # Until slice 3 each successful Plan has exactly one plain build. No Plan or failed walks abort above.
+        print(f'{len(rows)} checked from {len(rows)} Plans, {sum(r["attempts"] for r in rows)} attempts including retries.')
+        failures = 0
+        for pair, row in zip(pairs, rows):
+            if over(row):
+                print("Recheck alone", pair, flush=True)
+                failures += over(measure(pair))
+        return subprocess.CompletedProcess(["small"], int(failures > 0), "", "")
+
+
 def make(*arguments):
     settings = {"DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "DOTNET_CLI_UI_LANGUAGE": "en",
                 "MSBUILDDISABLENODEREUSE": "1", "UseSharedCompilation": "false"}
     command = [rules.dotnet(), "run", "--project", str(PROJECT), "-c", "Release", "--", *arguments]
     with turns.mine("making Worlds"):
+        if arguments[0] == "small":
+            return small(int(arguments[1]), int(arguments[2]), {**os.environ, **settings})
         return subprocess.run(command, env={**os.environ, **settings}, capture_output=True, text=True, encoding="utf-8")
 
 
@@ -64,8 +109,8 @@ def write_png(path, rows):
 
 
 def main():
-    if len(sys.argv) == 4 and sys.argv[1] == "--check":
-        made = make("check", *sys.argv[2:])
+    if len(sys.argv) == 4 and sys.argv[1] in ("--check", "--larger", "--small"):
+        made = make(sys.argv[1][2:], *sys.argv[2:])
         print(made.stdout + made.stderr, end="")
         sys.exit(made.returncode)
     if len(sys.argv) not in (2, 3) or sys.argv[1].startswith("-") or sys.argv[2:] not in ([], ["--text"]):

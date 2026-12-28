@@ -7,6 +7,10 @@ internal static class Program
 {
     private static int Main(string[] args)
     {
+        if (args[0] == "small")
+            return MeasureGround.Small(int.Parse(args[1]), bool.Parse(args[2]));
+        if (args[0] == "larger")
+            return MeasureGround.Larger(int.Parse(args[1]), int.Parse(args[2]));
         if (args[0] == "draw")
         {
             ulong seed = Seed.FromText(args[1]).Value;
