@@ -1,0 +1,152 @@
+{
+ "name": "bag-icons-4",
+ "pixelsPerUnit": 56,
+ "width": 448,
+ "height": 112,
+ "parts": [
+  {
+   "name": "rest-potion",
+   "x": 0,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "porch-light",
+   "x": 56,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "button-mice",
+   "x": 112,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "bell-pull",
+   "x": 168,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "sleepy-bells",
+   "x": 224,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "under-glass",
+   "x": 280,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "soft-landing",
+   "x": 336,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "reel",
+   "x": 392,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "boat",
+   "x": 0,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "apple-tree",
+   "x": 56,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "jelly",
+   "x": 112,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "flower-seed",
+   "x": 168,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "honey",
+   "x": 224,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "moss-wool",
+   "x": 280,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "root-horn",
+   "x": 336,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "acorn",
+   "x": 392,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  }
+ ]
+}

@@ -151,7 +151,7 @@ Anything you can stand on has a lit top edge in `edge`. If it has none, you cann
 
 [Wick's workshop, all 64 pictures](audition-verdict.md) lists the 14 icons the Artist can use now, how to keep them clear of danger colours and what to paint next for the Long Meadow.
 
-[Bag icons, third sheet](bag-icons-3.md): 16 icons for the first things of step 2, and the list of what still has none.
+[Bag icons, third sheet](bag-icons-3.md): 16 icons for the first things of step 2. [Fourth sheet](bag-icons-4.md): the Rest potion, five weapons, the bosses' gifts and the Meadow's first materials, and the list of what still has none.
 
 - **Display** (`display`, Texturina): names, titles and menu lines. **Body** (`body`, Alegreya Sans): everything that is read. Both are free under the SIL Open Font License.
 - Sizes are for a 1080p screen and grow with it. Nothing is smaller than 20 pixels.
