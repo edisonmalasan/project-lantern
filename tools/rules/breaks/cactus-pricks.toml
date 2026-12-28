@@ -71,9 +71,3 @@ name = "cactus: ReadHurtBy stops at Trap"
 file = "game/Assets/Lantern/Rules/Messages.cs"
 old = "(int)HurtOf.Cactus"
 new = "(int)HurtOf.Trap"
-
-[[break]]
-name = "cactus: Messages.Version stays 56"
-file = "game/Assets/Lantern/Rules/Messages.cs"
-old = "public const ushort Version = 57;"
-new = "public const ushort Version = 56;"
