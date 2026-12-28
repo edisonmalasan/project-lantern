@@ -101,7 +101,7 @@ namespace Lantern.Rules
             HashSet<Spot> walks = MobWalking.PlacesFrom(world, Rules.Mob.Of(MobKind.LostPostman), letter);
             var doors = new List<Spot>();
             foreach (Spot at in walks)
-                if (walks.Contains(new Spot(at.X + 1, at.Y)) && IsFarEnough(letter, at) && DoorStands(world, objects, at)
+                if (IsFarEnough(letter, at) && DoorStands(world, objects, at)
                     && !(keptFree is Area plot && IsIn(plot, at)))
                     doors.Add(at);
             // A set has no order that is the same everywhere.

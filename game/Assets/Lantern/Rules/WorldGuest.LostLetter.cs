@@ -8,7 +8,7 @@ namespace Lantern.Rules
     public sealed partial class WorldGuest
     {
         private readonly Dictionary<int, LostLetter> lostLetters = new Dictionary<int, LostLetter>();
-        // Whom this player has seen follow a friend, until he stops.
+        // Whom this player has seen follow a friend, until that letter is over.
         private readonly HashSet<int> followed = new HashSet<int>();
 
         /// <summary>
@@ -23,7 +23,7 @@ namespace Lantern.Rules
         /// </summary>
         public event Action<LostLetter> LetterEnded;
 
-        /// <summary>This Lost Postman follows a friend: show letter.friend for 5 seconds, and take it away as soon as he stops.</summary>
+        /// <summary>This Lost Postman follows a friend, told once for each letter: show letter.friend for 5 seconds, and take it away as soon as he stops.</summary>
         public event Action<int> PostmanFollows;
 
         /// <summary>The letter that E would take now: the Mob who lost it. Null if none is in reach, or they may not.</summary>
@@ -72,10 +72,9 @@ namespace Lantern.Rules
         // He and his letter are told apart, in either order.
         private void SeesHimFollow(int mob)
         {
-            if (!mobs.TryGetValue(mob, out MobState it) || it.Act != MobAct.Follows
-                || !lostLetters.TryGetValue(mob, out LostLetter letter) || letter.Is != LetterPlace.Carried)
+            if (!lostLetters.TryGetValue(mob, out LostLetter letter) || letter.Is != LetterPlace.Carried)
                 followed.Remove(mob);
-            else if (letter.Carrier != Player && followed.Add(mob))
+            else if (letter.Carrier != Player && mobs.TryGetValue(mob, out MobState it) && it.Act == MobAct.Follows && followed.Add(mob))
                 PostmanFollows?.Invoke(mob);
         }
     }

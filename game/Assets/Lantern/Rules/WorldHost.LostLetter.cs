@@ -261,7 +261,7 @@ namespace Lantern.Rules
 
         private static byte[] About(LostLetter letter) => Messages.Write(MessageKind.LostLetter, letter.Write);
 
-        // Whoever knows him, carries it, is near its door, or has heard of it before.
+        // Whoever knows him, is near its door, or has heard of it before, as whoever carries it has.
         private void Tell(Lost lost)
         {
             LostLetter it = lost.Letter;
@@ -269,7 +269,7 @@ namespace Lantern.Rules
             foreach (Guest guest in Everybody())
             {
                 bool knows = lost.Told.TryGetValue(guest, out LostLetter told);
-                if (knows && told.Equals(it) || !knows && guest != lost.Carrier && !guest.Mobs.ContainsKey(it.Mob)
+                if (knows && told.Equals(it) || !knows && !guest.Mobs.ContainsKey(it.Mob)
                     && !(guest.Seen is Body seen && IsNear(seen, door.X, door.Y, 0)))
                     continue;
                 lost.Told[guest] = it;

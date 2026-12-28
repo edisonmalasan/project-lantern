@@ -58,7 +58,6 @@ namespace Lantern.Rules
                     nooses.Remove(id);
                     escaped.Remove(id);
                     rolled.Remove(id);
-                    followed.Remove(id);
                     if (mobs.Remove(id, out MobState last))
                         MobGone?.Invoke(id, last, how);
                     return true;

@@ -337,14 +337,14 @@ new = "version >= ResidentVersion"
 [[break]]
 name = "a Mob that is left alone stops Four-Hump"
 file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
-old = "mob.Line.IsLeftAlone || mob.Line.Hit == 0"
+old = "mob.IsLeftAlone || mob.Line.Hit == 0"
 new = "mob.Line.Hit == 0 && !mob.Line.IsLeftAlone"
 
 [[break]]
 name = "a wound pot stops Four-Hump"
 file = "game/Assets/Lantern/Rules/WorldHost.FourHump.cs"
-old = "mob.Line.IsLeftAlone || mob.Line.Hit == 0"
-new = "mob.Line.IsLeftAlone || mob.Line.Hit == 0 && mob.Act != MobAct.WoundPot"
+old = "mob.IsLeftAlone || mob.Line.Hit == 0"
+new = "mob.IsLeftAlone || mob.Line.Hit == 0 && mob.Act != MobAct.WoundPot"
 
 [[break]]
 name = "a thing stops Four-Hump"

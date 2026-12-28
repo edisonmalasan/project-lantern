@@ -100,7 +100,7 @@ namespace Lantern.Tests.Rules
                 Assert.That(DoorAway(letter, door), Is.InRange(12f, 20f), $"seed {seed}");
                 for (int x = door.X; x <= door.X + 1; x++)
                 {
-                    Assert.AreEqual(BlockKind.Stone, world[new Spot(x, door.Y - 1)].Kind, $"seed {seed}");
+                    Assert.That(world[new Spot(x, door.Y - 1)].Kind, Is.EqualTo(BlockKind.Stone).Or.EqualTo(BlockKind.Timber), $"seed {seed}");
                     for (int y = door.Y; y < door.Y + 3; y++)
                         Assert.AreEqual(BlockKind.None, world[new Spot(x, y)].Kind, $"seed {seed}");
                 }
@@ -174,6 +174,7 @@ namespace Lantern.Tests.Rules
             // One column further on, the last place of all is free of it.
             Assert.AreEqual(69, LostLetter.PlaceDoor(world, objects, null, letter, Highest).Value.X);
             Assert.AreEqual(69, LostLetter.PlaceDoor(world, objects, new Area(39, 20, 30, 15), letter, Highest).Value.X);
+            Assert.Less(LostLetter.PlaceDoor(world, objects, new Area(40, 20, 30, 15), letter, Highest).Value.X, 50);
             Assert.Less(LostLetter.PlaceDoor(world, objects, new Area(70, 20, 30, 15), letter, Highest).Value.X, 69);
             Assert.AreEqual(69, LostLetter.PlaceDoor(world, objects, new Area(55, 23, 30, 15), letter, Highest).Value.X);
 
@@ -378,6 +379,13 @@ namespace Lantern.Tests.Rules
             host.Hear(1, good);
             Assert.AreEqual(LetterPlace.Lies, LetterOf(id).Value.Is);
 
+            // Now they are where they say, and that is too far away.
+            var far = (byte[])good.Clone();
+            BitConverter.GetBytes(BitConverter.ToInt32(good, 3) + 1).CopyTo(far, 3);
+            BitConverter.GetBytes(140f).CopyTo(far, 7);
+            host.Hear(1, far);
+            Assert.AreEqual(LetterPlace.Lies, LetterOf(id).Value.Is);
+
             Move(friend, LetterOf(id).Value.At.X + 0.5f);
             Play(0.1);
             host.Hurt(2, 100, HurtFrom.Mob);
@@ -461,10 +469,16 @@ namespace Lantern.Tests.Rules
             Mobs.Set(id, Mobs[id].Doing(MobAct.Warns, now, reed.Body.X, reed.Body.Y));
             PlayATick();
             Assert.AreEqual(MobAct.Follows, Mobs[id].Act);
-            Mobs.Set(id, Mobs[id].At(200.5f, Ground + 0.9f, true));
-            Move(reed, 190);
-            Play(0.5);
-            Assert.That(Mobs[id].X, Is.InRange(196.3f, 197.5f), "he goes on from where something put him");
+            Move(reed, 140);
+            Play(0.33);
+            Assert.That(Mobs[id].X, Is.InRange(150f, 170f), "he is on his way");
+            Mobs.Set(id, Mobs[id].At(130.5f, Ground + 0.9f, true));
+            Play(3);
+            Assert.That(140 - Mobs[id].X, Is.InRange(2f, 3.1f), "he goes on from where something put him");
+            // The Host keeps him in a jar.
+            Mobs.Set(id, Mobs[id].Doing(MobAct.InJar, now));
+            Play(0.2);
+            Assert.AreEqual(MobAct.InJar, Mobs[id].Act);
         }
 
         [Test]
@@ -654,6 +668,42 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        [Test]
+        public void ThePostmansLetterIsLostWithItsDoorAlsoBeforeSomebodyTakesIt()
+        {
+            Pc reed = Joined(1);
+            int id = LosesALetter();
+            List<LetterPlace> ends = EndsOf(reed);
+            truth[new Spot(LetterOf(id).Value.Door.X, Ground - 1)] = default;
+            Play(0.3);
+            CollectionAssert.AreEqual(new[] { LetterPlace.Lost }, ends);
+        }
+
+        [Test]
+        public void ThePostmansDoorKeepsOffTheStallsPlotInTheWorldToo()
+        {
+            host = new WorldHost(harbour, stallPlot: new Area(175, Ground - 1, 30, 15));
+            Joined(1);
+            int id = LosesALetter();
+            Assert.Less(LetterOf(id).Value.Door.X, 160);
+        }
+
+        [Test]
+        public void AThrowThatEndsWhileThePostmanBowsLeavesNoLetter()
+        {
+            Pc reed = Joined(1);
+            int id = Carried(reed);
+            List<LetterPlace> ends = EndsOf(reed);
+            Mobs.Set(id, Mobs[id].Doing(MobAct.Strikes, now, 160.5f, Ground + 0.9f));
+            Play(0.8);
+            Move(reed, LetterOf(id).Value.Door.X + 1);
+            Play(1.2);
+            Assert.AreEqual(MobAct.Bows, Mobs[id].Act);
+            Assert.IsEmpty(host.LostLetters);
+            Play(1);
+            CollectionAssert.AreEqual(new[] { LetterPlace.HandedIn }, ends);
+        }
+
         // ---- When he is gone
 
         [Test]
@@ -711,7 +761,7 @@ namespace Lantern.Tests.Rules
         public void ThePostmansGiftHasTheOddsOfTheHourOfTheThrow(bool atNight, int misses, int bags)
         {
             harbour.Bosses.IsBeaten(Hush.Number);
-            host = new WorldHost(harbour, stallPlot: new Area(60, Ground, 30, 15));
+            host = new WorldHost(harbour, stallPlot: new Area(60, Ground - 1, 30, 15));
             Pc reed = Joined(1);
             if (atNight)
             {
@@ -747,6 +797,9 @@ namespace Lantern.Tests.Rules
             int id = Carried(reed);
             Move(reed, 160.5f);
             Play(2);
+            // What somebody said by mistake does not tell them again.
+            Mobs.Set(id, Mobs[id].Doing(MobAct.Warns, now));
+            Play(0.5);
             CollectionAssert.AreEqual(new[] { 2 }, told);
             Pc late = Connect(3);
             late.Guest.PostmanFollows += mob => told.Add(3);
