@@ -4,7 +4,6 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** so `STATE.md` stays sho
 
 ## Notes for later code slices
 
-- **Nobody Home (`#93`, slice 5):** fix QA's two Cough test notes — `WorldNobodyCoughTests.cs:97` (let a moment pass before the repeated stop so it reaches the Host) and `:34` (wait until every PC has the Cough).
 - **Nobody Home (`#93`, slice 7):** whoever lets the house sit down calls `rooms.AllChanged` and sets `checkWay`.
 - **Lost Postman (`#96`, slice 3):** add a test and planted mistake for a batter who leaves while the letter flies back and whose player number somebody else gets.
 - **Traps (`3C.2b` — left for later):** disarming with the hammer, thrown things or thread ends that set off an untied organ, and quarter damage against bosses.
@@ -25,10 +24,10 @@ Split out from [STATE.md](../STATE.md) on **2026-12-26** so `STATE.md` stays sho
 
 ## Painter's queue & Artist follow-ups
 
-- **Raster painting is paused again since 2026-12-28, 09:32** (`codex` out of credits — user decides refill or another account, `STATE.md` §5 #6). Done and merged earlier: Crumb's bakery stall (`art/crumbs-stall`), Hill Ram body/head & 24-cut motion (`art/hill-ram-repaint`, `art/hill-ram-parts`), Crowcoat & Dandelion Owlet painted cuts and pass-2 motion (`art/crowcoat`, `art/dandelion-owlet`, `art/meadow-mob-moves`).
-- **Next for the painter, in order once `codex` is back** (prompts in [painted-meadow.md](../design-system/painted-meadow.md#paintings-to-order-next-in-order-of-use-once-image-generation-resumes)):
+- **Raster painting is paused since 2026-12-28, 09:32.** Done and merged earlier: Crumb's bakery stall (`art/crumbs-stall`), Hill Ram body/head & 24-cut motion (`art/hill-ram-repaint`, `art/hill-ram-parts`), Crowcoat & Dandelion Owlet painted cuts and pass-2 motion (`art/crowcoat`, `art/dandelion-owlet`, `art/meadow-mob-moves`).
+- **Next for the painter, in order once painting resumes** (prompts in [painted-meadow.md](../design-system/painted-meadow.md#paintings-to-order-next-in-order-of-use-once-image-generation-resumes), with Whitewood/Dunes & boss briefs queued in [Brief 2a](briefs.md#2a-art-director-next-1-step-2-whitewood-and-dunes-art-brief) and [Brief 2b](briefs.md#2b-art-director-next-2-step-2-bosses-and-step-3-traps-art-brief)):
   1. Field stone in moss (Meadow sheet 3 repaint — seen under every foot from minute 0)
   2. Standing Forge 3 (`2 × 2` Blocks), its bag icon, and cold iron bar icon
   3. Later: Lucky Gulp and the three bees
-- **Workshop audition (`art/audition-inventory` `ab0d492b`, [audition-verdict.md](../design-system/audition-verdict.md)):** 14 usable bag icons merged (`3b711ef4`, waiting on Art Director check in [Brief 2](briefs.md#2-art-director-visual-review-of-merged-bag-and-step-2-ui-icons)); 25 are models only, 25 are left.
-- **Artist follow-ups:** Step-2 UI icons/swatches merged (`8b5a7f59`, waiting on Art Director check in [Brief 2](briefs.md#2-art-director-visual-review-of-merged-bag-and-step-2-ui-icons)); badges for freely mixed mask/flame looks; `docs/design-system/pictures/game-*` still show lamp heads until Unity runs. (`SwingOwn` was fixed and merged in `art/first-world-sheets`.)
+- **Workshop audition (`art/audition-inventory` `ab0d492b`, [audition-verdict.md](../design-system/audition-verdict.md)):** 14 usable bag icons merged (`3b711ef4`, Art Director verdict `7c337c09`: **keep as interim Pass 2**, rebuild in code as flat two-fill dark-ink icons before final Step-2 ship, no new raster painting needed); 25 are models only, 25 are left.
+- **Artist follow-ups:** Step-2 UI icons/swatches (`8b5a7f59`, Art Director **Keep** `7c337c09`); plain-Blocks stand-in fixes (seal shut-door sky sliver, match 45° slope grass band, optional oak-crown seam per `first-world-sheets.md` `7c337c09`); unfinished step-3 wireframe sync saved on `wip/screens-three-final-words` (`b83a0569`); badges for freely mixed mask/flame looks; `docs/design-system/pictures/game-*` still show lamp heads until Unity runs. (`art/warning-tint-rule` `8a1edfd7` closed without merge per Art Director `7c337c09`.)
