@@ -1258,6 +1258,12 @@ namespace Lantern.Tests.Rules
             // Record header, coins, number of piles, pile size, then the kind.
             const int where = 2 + 4 + 4 + 2;
             Assert.AreEqual((ushort)ItemKind.RestPotion, BitConverter.ToUInt16(bytes, where));
+            // Of the same stage as the bun, or its stage would be refused and not the bun.
+            bytes[where + 2] = 2;
+            BitConverter.GetBytes((ushort)ItemKind.Fur).CopyTo(bytes, where);
+            var other = new Owed();
+            other.Unpack(Closed(bytes));
+            Assert.AreEqual(ItemKind.Fur, other.Things.Single().Kind, "This is how it is forged.");
             BitConverter.GetBytes((ushort)kind).CopyTo(bytes, where);
             Assert.Throws<InvalidDataException>(() => owed.Unpack(Closed(bytes)));
             Assert.AreEqual(ItemKind.RestPotion, owed.Things.Single().Kind);
