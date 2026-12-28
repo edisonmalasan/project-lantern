@@ -177,5 +177,34 @@ namespace Lantern.Tests.Rules
             shot.FlyTo(truth, 0.6);
             Assert.AreEqual(160.8f, shot.X, 0.001);
         }
+
+        private void SpitOnTheClock(Pc pc, int mob, double impact, Body? moved = null)
+        {
+            host.Tick(now = impact - 0.2);
+            Blow shot = Swing(pc, ItemKind.CamelSpit);
+            if (moved.HasValue)
+                host.See(pc.Player, pc.Body = moved.Value);
+            host.Tick(now = impact);
+            Hit(pc, shot, HitTarget.Mob(mob));
+        }
+
+        [Test]
+        public void CamelSpitCountsByPlayerAndByBodyAndSpendsTheThird()
+        {
+            Pc reed = Spitter(9), wick = Spitter(2);
+            int mob = Dummy(164);
+            int Count(int id, int player) => host.Weapons.Marks.CountOf(HitTarget.Mob(id), player, ItemKind.CamelSpit);
+            SpitOnTheClock(reed, mob, 1);
+            SpitOnTheClock(wick, mob, 1.5);
+            SpitOnTheClock(reed, mob, 2);
+            Assert.AreEqual((2, 1), (Count(mob, 9), Count(mob, 2)));
+            int nearer = Dummy(163);
+            SpitOnTheClock(reed, nearer, 2.5);
+            Assert.AreEqual((2, 1), (Count(mob, 9), Count(nearer, 9)));
+            SpitOnTheClock(reed, nearer, 3);
+            SpitOnTheClock(reed, nearer, 3.5);
+            Assert.AreEqual((2, 0), (Count(mob, 9), Count(nearer, 9)));
+            Assert.AreEqual(60000 - 33, Mobs[nearer].Health);
+        }
     }
 }
