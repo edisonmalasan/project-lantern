@@ -29,6 +29,12 @@ class Worlds(unittest.TestCase):
             self.assertEqual("That is no seed: type a number or any text.", end)
             self.assertIsNone(asked)
 
+    def test_seed_ranges_reach_the_requested_measurement(self):
+        for mode in ("check", "small", "larger"):
+            end, asked = self.say("--" + mode, "1", "100")
+            self.assertEqual(0, end)
+            self.assertEqual((mode, "1", "100"), asked.args)
+
     def test_any_other_text_is_a_seed(self):
         for seed in ("7", " 7", "two words"):
             end, asked = self.say(seed, "--text")
