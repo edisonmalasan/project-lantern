@@ -1,0 +1,163 @@
+# One-off lamp and loose ground events, S5 (#41).
+
+[[break]]
+name = "a lamp tells nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'TellCue(WorldCue.Lamp, touches.Spot, player);'
+new = '{ }'
+
+[[break]]
+name = "the Host gets credit for every lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'TellCue(WorldCue.Lamp, touches.Spot, player);'
+new = 'TellCue(WorldCue.Lamp, touches.Spot, 0);'
+
+[[break]]
+name = "a bed sounds like a lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'if (touches.Kind != ObjectKind.Bed)'
+new = ''
+
+[[break]]
+name = "each Block of a column gives a warning"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = 'Trickle?.Invoke(new Spot(spot.X, spot.Y + 1));'
+new = 'foreach (Block block in Over(spot).Blocks) Trickle?.Invoke(new Spot(spot.X, spot.Y + 1));'
+
+[[break]]
+name = "the warning is under the piece"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = 'Trickle?.Invoke(new Spot(spot.X, spot.Y + 1));'
+new = 'Trickle?.Invoke(spot);'
+
+[[break]]
+name = "there is no dust"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = 'Trickle?.Invoke(new Spot(spot.X, spot.Y + 1));'
+new = ''
+
+[[break]]
+name = "only the top of a pile is heard landing"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = 'Lands?.Invoke(new Spot(piece.From.X, piece.Row));'
+new = 'Lands?.Invoke(new Spot(piece.From.X, piece.Row + piece.Blocks.Count - 1));'
+
+[[break]]
+name = "the landing stays at the start"
+file = "game/Assets/Lantern/Rules/LooseFalls.cs"
+old = 'Lands?.Invoke(new Spot(piece.From.X, piece.Row));'
+new = 'Lands?.Invoke(piece.From);'
+
+[[break]]
+name = "no news of a landing"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'falls.Lands += at => TellCue(WorldCue.Lands, at);'
+new = ''
+
+[[break]]
+name = "dust sounds like an impact"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'falls.Trickle += at => TellCue(WorldCue.Trickle, at);'
+new = 'falls.Trickle += at => TellCue(WorldCue.Lands, at);'
+
+[[break]]
+name = "near the wrong side of the Spot"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'listener.X - (at.X + 0.5f)'
+new = 'listener.X - at.X'
+
+[[break]]
+name = "near the wrong height of the Spot"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'listener.Y - (at.Y + 0.5f)'
+new = 'listener.Y - at.Y'
+
+[[break]]
+name = "left of a sound is always near"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'Math.Abs(listener.X - (at.X + 0.5f))'
+new = 'listener.X - (at.X + 0.5f)'
+
+[[break]]
+name = "below a sound is always near"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'Math.Abs(listener.Y - (at.Y + 0.5f))'
+new = 'listener.Y - (at.Y + 0.5f)'
+
+[[break]]
+name = "the fade reaches as high as it does across"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'dy * across / up'
+new = 'dy'
+
+[[break]]
+name = "only the middle of the fade is heard"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = '< across + fade;'
+new = '< across;'
+
+[[break]]
+name = "the silent edge is told too"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = '< across + fade;'
+new = '<= across + fade;'
+
+[[break]]
+name = "only the nearer axis decides"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'Math.Max(dx, dy * across / up)'
+new = 'Math.Min(dx, dy * across / up)'
+
+[[break]]
+name = "the local Host misses the sound"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'if (guest.Seen is Body listener'
+new = 'if (!guest.IsOfTheHost && guest.Seen is Body listener'
+
+[[break]]
+name = "a Guest hears nothing"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'if (guest.Seen is Body listener'
+new = 'if (guest.IsOfTheHost && guest.Seen is Body listener'
+
+[[break]]
+name = "a lamp loses its player"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'writer.Write(player);'
+new = 'writer.Write(0);'
+
+[[break]]
+name = "somebody outside the World can still hear a landing"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'if (!World.Contains(cue.At))'
+new = 'if (cue.At.X < 0)'
+
+[[break]]
+name = "a stranger can touch a lamp"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'if (lives.TryGetValue(cue.Player, out LifeNow life) && life.State == LifeState.Stands)'
+new = ''
+
+[[break]]
+name = "a fallen player can touch a lamp"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = ' && life.State == LifeState.Stands'
+new = ''
+
+[[break]]
+name = "an unknown kind sounds like a landing"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'case WorldCue.Lands:'
+new = 'default:'
+
+[[break]]
+name = "a warning is heard twice"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'LooseTrickle?.Invoke(cue.At);'
+new = 'LooseTrickle?.Invoke(cue.At); LooseTrickle?.Invoke(cue.At);'
+
+[[break]]
+name = "a landing is heard twice"
+file = "game/Assets/Lantern/Rules/WorldCues.cs"
+old = 'LooseLands?.Invoke(cue.At);'
+new = 'LooseLands?.Invoke(cue.At); LooseLands?.Invoke(cue.At);'
