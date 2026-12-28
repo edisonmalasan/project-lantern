@@ -15,7 +15,7 @@ Checked on `origin/next-playtest` (`b378e887`):
 | For | Start with | Watch for |
 |---|---|---|
 | Day, Bright, Dim, beds | `WorldClock` (`BrightLasts = 900`, `DimLasts = 540`, `DayLasts = 1440`, `Speed(players, lying, eventOrBoss)`) | Pass `eventOrBoss = true` from the 60 s warning through dawn so beds cannot skip or rush the Night |
-| Old Hush beaten | `WorldBosses.WasBeaten(Hush.Number)` and `BeatenOn(Hush.Number)` | Needs to know whether Old Hush fell in Bright or Dim so the day after the win is exact; see §1 |
+| Old Hush beaten | `WorldBosses.WasBeaten(Hush.Number)` and `BeatenOn(Hush.Number)` | Only the day of the win counts, not whether it was Bright or Dim; see §1 |
 | Stall plot | `WorldMaker.StallPlotIn(part, recipe.FlatRow)` (30 wide × 15 tall: floor row `190`, air `191..204`) | Must also accept an injected `Area?` from outside for tests and Worlds without a `Plan`. Step-1 Worlds with no plot never start a Night |
 | Plot protection | `BlockHost` (`isProtected`), `WorldObjects.IsProtected`, `WallPlacing` / `WallDigging`, `ObjectHost` | Protect the entire `30 × 15` plot (`X..X+29`, `floorRow..floorRow+14`) only while the Night is open, never during the 60 s warning |
 | Threads on targets | `WorldHost.Threads.cs`, `ThreadHand.cs`, `ThreadAim.cs`, `ThreadEnd.cs` | Calm twins are not Mobs; add a dedicated `ThreadTo` kind so holding carries and tapping pulls without Mob fight cooldowns |
