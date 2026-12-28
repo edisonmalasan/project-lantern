@@ -109,9 +109,14 @@ namespace Lantern.Tests.Rules
 
         private int DownTheShaft(int depth = 20, int x = 166)
         {
+            Hole(depth, x);
+            return loose.Add(new Stack(ItemKind.Brick, 7), new Spot(x, Ground - depth));
+        }
+
+        private void Hole(int depth, int x)
+        {
             for (int y = Ground - depth; y < Ground; y++)
                 truth[new Spot(x, y)] = default;
-            return loose.Add(new Stack(ItemKind.Brick, 7), new Spot(x, Ground - depth));
         }
 
         [Test]
@@ -186,6 +191,124 @@ namespace Lantern.Tests.Rules
             Assert.AreNotEqual(HelperMood.Climbs, Nose.Mood);
             Fight(2);
             Assert.GreaterOrEqual(Nose.Y, Ground);
+            Assert.AreEqual(was, loose.At(id));
+            Assert.IsFalse(loose.IsCarried(id));
+        }
+
+        // The Mice show what the ordinary way does there.
+        [Test]
+        public void ColdNoseFetchesOutOfAWideDipAsTheMiceDo([Values(1, 3)] int depth, [Values] bool mice)
+        {
+            Pc reed = KeeperOfNose();
+            Fight(0.4);
+            if (mice)
+                Swing(reed, ItemKind.ButtonMice);
+            for (int x = 163; x <= 173; x++)
+                Hole(depth, x);
+            Fight(0.1);
+            byte steams = Nose.Steams;
+            int id = loose.Add(new Stack(ItemKind.Brick, 7), new Spot(168, Ground - depth));
+            PlayUntil(() => loose.IsCarried(id), 2);
+            Assert.AreEqual(HelperMood.Walks, Nose.Mood);
+            PlayUntil(() => HostsBag(reed).CountOf(ItemKind.Brick) == 7, 4);
+            Assert.IsTrue(loose[id].IsNothing);
+            if (!mice)
+                Assert.AreEqual(steams, Nose.Steams);
+        }
+
+        [Test]
+        public void ColdNoseClimbsAlongAWallWhereTheOtherSideIsOpen()
+        {
+            Pc reed = KeeperOfNose();
+            Hole(15, 167);
+            int id = DownTheShaft(15);
+            byte steams = Nose.Steams;
+            PlayUntil(() => loose.IsCarried(id), 4);
+            Assert.AreEqual(HelperMood.Climbs, Nose.Mood);
+            PlayUntil(() => HostsBag(reed).CountOf(ItemKind.Brick) == 7, 4);
+            Assert.AreEqual(steams, Nose.Steams);
+        }
+
+        private void SendNose(Pc reed, int x)
+        {
+            reed.Guest.Order(Swing(reed, ItemKind.ColdNose).Use, OnGround(x), reed.Body);
+            Assert.AreEqual((Spot?)OnGround(x), Nose.SentTo);
+        }
+
+        [TestCase("walks")]
+        [TestCase("climbs")]
+        [TestCase("somebody else takes it")]
+        public void ColdNoseObeysAnOrderAtOnceWhileItsMouthIsEmpty(string how)
+        {
+            Pc reed = KeeperOfNose();
+            int id = DownTheShaft();
+            byte steams = Nose.Steams;
+            bool climbs = how != "walks";
+            PlayUntil(() => climbs ? Nose.Y < Ground - 5 : Nose.X > 162, 3);
+            Assert.AreEqual(climbs ? HelperMood.Climbs : HelperMood.Walks, Nose.Mood);
+            SendNose(reed, 154);
+            if (how == "somebody else takes it")
+                Assert.AreEqual(7, loose.PickUp(id, Bag.ToStartWith(), 2, now));
+            (float x, float y) = (Nose.X, Nose.Y);
+            host.Tick(now += 0.1);
+            if (climbs)
+                Assert.AreEqual(y + 0.9, Nose.Y, 0.001);
+            else
+                Assert.Less(Nose.X, x);
+            PlayUntil(() => Math.Abs(Nose.X - 154.5f) < 0.1f, 2.5);
+            Assert.AreEqual(steams, Nose.Steams);
+            Assert.AreEqual(ItemKind.None, Nose.Carries);
+            Assert.AreEqual(0, HostsBag(reed).CountOf(ItemKind.Brick));
+            if (how != "somebody else takes it")
+                Assert.AreEqual(new Spot(166, Ground - 20), loose.At(id));
+        }
+
+        [Test]
+        public void ColdNoseBringsItsStackHomeBeforeItObeysAnOrder()
+        {
+            Pc reed = KeeperOfNose();
+            int id = DownTheShaft();
+            byte steams = Nose.Steams;
+            PlayUntil(() => loose.IsCarried(id), 5);
+            Fight(0.3);
+            SendNose(reed, 154);
+            PlayUntil(() => HostsBag(reed).CountOf(ItemKind.Brick) == 7, 4);
+            Assert.Greater(Nose.X, reed.Body.X);
+            Assert.AreEqual((Spot?)OnGround(154), Nose.SentTo);
+            PlayUntil(() => Math.Abs(Nose.X - 154.5f) < 0.1f, 2);
+            Assert.AreEqual(steams, Nose.Steams);
+        }
+
+        // Each forged list differs by one thing from one that is believed.
+        [TestCase(ItemKind.ColdNose, HelperMood.Hauls, 0, HelperMood.Hauls, 1)]
+        [TestCase(ItemKind.WalkingKettle, HelperMood.Climbs, 0, HelperMood.Walks, 0)]
+        public void ColdNoseAloneClimbsAndNoneHaulsNothing(ItemKind weapon, HelperMood bad, int badMob, HelperMood good, int goodMob)
+        {
+            KeeperOfNose();
+            host.Tick(now = 2);
+            Pc late = Joined(2);
+            byte[] list = late.ToGuest.Sent.Last(message => message[0] == HelpersMessage);
+            Assert.AreEqual(39, list.Length);
+            HelperState[] before = late.Guest.HelpersOut.ToArray();
+            double at = late.Guest.HelpersAt;
+
+            late.Guest.Hear(Forged(bad, badMob));
+            Assert.AreEqual(at, late.Guest.HelpersAt);
+            CollectionAssert.AreEqual(before, late.Guest.HelpersOut);
+
+            late.Guest.Hear(Forged(good, goodMob));
+            Assert.AreNotEqual(at, late.Guest.HelpersAt);
+            HelperState seen = late.Guest.HelpersOut.Single();
+            Assert.AreEqual((weapon, good, goodMob), (seen.Weapon, seen.Mood, seen.TakenMob));
+
+            byte[] Forged(HelperMood mood, int mob)
+            {
+                byte[] forged = mood == HelperMood.Hauls ? list.Concat(BitConverter.GetBytes(mob)).ToArray() : (byte[])list.Clone();
+                forged[1] ^= 1;
+                BitConverter.GetBytes((ushort)weapon).CopyTo(forged, 14);
+                forged[25] = (byte)mood;
+                return forged;
+            }
         }
 
         [TestCase("full")]
