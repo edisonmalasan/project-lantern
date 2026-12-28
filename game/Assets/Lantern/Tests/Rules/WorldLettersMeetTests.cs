@@ -119,6 +119,181 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(host.CarriesLetter(1));
         }
 
+        [Test]
+        public void LettersMeetABlockPutOnThemWhileSandLandsSomewhereElseAndAreLost()
+        {
+            Pc reed = Joined(1);
+            int id = LosesALetter();
+            Spot at = LetterOf(id).Value.At;
+            List<LetterPlace> ends = EndsOf(reed);
+            int x = at.X + 4;
+            truth[new Spot(x, Ground + 6)] = new Block(BlockKind.Stone);
+            Pile(x, Ground + 7, 2);
+            Undercut(x, Ground + 6);
+            truth[at] = new Block(BlockKind.Stone);
+            host.Changed(at);
+            host.LooseGroundLandsNow();
+            Assert.AreEqual($"{Ground} {Ground + 1}", RubbleIn(truth, x));
+            Play(0.3);
+            Assert.IsNull(LetterOf(id));
+            CollectionAssert.AreEqual(new[] { LetterPlace.Lost }, ends);
+        }
+
+        // ---- A shut door
+
+        [Test]
+        public void LettersMeetAShutDoorAsTheyFlyAndStopThere([Values] bool isOpen)
+        {
+            Joined(1);
+            DoorAt(168, isOpen);
+            var laid = new List<float>();
+            host.LetterLaid += (by, shot, x, y) => laid.Add(x);
+            ThrowLetters(0.67);
+            if (isOpen)
+                Assert.IsEmpty(laid);
+            else
+                Assert.AreEqual(169.2f, laid.Single(), 0.002f);
+        }
+
+        [Test]
+        public void LettersMeetAShutDoorOnTheirWayBackAndStopThere([Values] bool isOpen)
+        {
+            Pc reed = Joined(1, 160.5f, Armed());
+            int id = ThrowLetters();
+            BatLetter(reed, id);
+            Play(0.2);
+            DoorAt(167, isOpen);
+            Play(0.8);
+            Assert.AreEqual(isOpen ? 35 : 70, Mobs[id].Health);
+        }
+
+        private void DoorAt(int x, bool isOpen)
+        {
+            var spot = new Spot(x, Ground);
+            objects.Put(new WorldObject(ObjectKind.Door, spot));
+            var beside = new Body(x - 0.5f, Ground + 0.9f, 0.8f, 1.8f);
+            if (isOpen)
+                new ObjectHost(objects, new LooseItems()).Decide(1, ObjectRequest.UseDoor(1, spot, beside.X, beside.Y, true), beside,
+                    new Body[0], Bag.ToStartWith(), System.Guid.Empty);
+            Assert.AreEqual(!isOpen, objects.IsShutDoor(spot));
+        }
+
+        // ---- While something holds him
+
+        // He is caught first. Then player 2 takes his letter, and he is held for 1.5 seconds more at least.
+        private int HeldAtPeace(MobAct how)
+        {
+            Pc wick = Attacker(true, 161.5f, ItemKind.UnderGlass, ItemKind.StayThere, ItemKind.ColdNose), reed = JoinedHere(2, 158.5f, With());
+            int id = LosesALetter();
+            Move(reed, LetterOf(id).Value.At.X + 0.5f);
+            Mobs.Set(id, Mobs[id].At(163.5f, Ground + 0.9f, false).With(how == MobAct.Along ? 22 : 70));
+            if (how == MobAct.OnWall)
+                Wall(164, Ground, Ground);
+            Fight(0.2);
+            if (how == MobAct.Along)
+            {
+                Swing(wick, ItemKind.ColdNose);
+                PlayUntil(() => Nose.Mood == HelperMood.Holds, 5);
+            }
+            else
+                Shoot(wick, id, weapon: how == MobAct.OnWall ? ItemKind.StayThere : ItemKind.UnderGlass);
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeLetter(id, reed.Body));
+            Ticks(2);
+            AssertHeldAtPeace(id, how, Mobs[id].Health);
+            return id;
+        }
+
+        private void AssertHeldAtPeace(int id, MobAct how, int health)
+        {
+            Assert.IsTrue(Mobs.Has(id));
+            Assert.AreEqual((health, how, true), (Mobs[id].Health, Mobs[id].Act, host.CarriesLetter(2)));
+        }
+
+        [Test]
+        public void LettersMeetAHeldPostmanWhomTheFallingBootPasses([Values(MobAct.InJar, MobAct.OnWall, MobAct.Along)] MobAct how)
+        {
+            int id = HeldAtPeace(how), health = Mobs[id].Health, other = Dummy(Mobs[id].X - 0.3f);
+            host.DropsBoot(9, Mobs[id].X, Ground + 0.4f, 16);
+            Assert.AreEqual(60_000 - 16, Mobs[other].Health, "it came down there");
+            Ticks(2);
+            AssertHeldAtPeace(id, how, health);
+        }
+
+        [Test]
+        public void LettersMeetAHeldPostmanToWhomNoStingJumps([Values(MobAct.InJar, MobAct.OnWall, MobAct.Along)] MobAct how)
+        {
+            Pc friend = JoinedHere(3, 150.5f, Armed(ItemKind.LongSting));
+            int id = HeldAtPeace(how), health = Mobs[id].Health;
+            float at = Mobs[id].X;
+            int first = Dummy(at - 1, 30), other = Dummy(at - 4);
+            Move(friend, at - 6.5f);
+            Fight(0.1);
+            StingAt(friend, first);
+            Assert.AreEqual(HitTarget.Mob(first), host.Weapons.Stings.All.Single().Target);
+            host.MobBeaten(first, new int[0], host.Rolls, host.Luck);
+            Assert.AreEqual(HitTarget.Mob(other), host.Weapons.Stings.All.Single().Target);
+            AssertHeldAtPeace(id, how, health);
+        }
+
+        [Test]
+        public void LettersMeetAHeldPostmanWhomAKettleLeavesAlone([Values(MobAct.InJar, MobAct.OnWall, MobAct.Along)] MobAct how)
+        {
+            Pc friend = JoinedHere(3, 159.5f, Armed(ItemKind.WalkingKettle));
+            int id = HeldAtPeace(how), health = Mobs[id].Health;
+            Move(friend, Mobs[id].X - 1.5f);
+            Swing(friend, ItemKind.WalkingKettle);
+            Fight(1.2);
+            Assert.IsNotNull(host.Weapons.Helpers.Of(3));
+            AssertHeldAtPeace(id, how, health);
+        }
+
+        [Test]
+        public void LettersMeetAHeldPostmanWhosePeaceABlowStillEnds([Values(MobAct.InJar, MobAct.OnWall, MobAct.Along)] MobAct how)
+        {
+            Pc friend = JoinedHere(3, 159.5f, Armed());
+            int id = HeldAtPeace(how), health = Mobs[id].Health;
+            Move(friend, Mobs[id].X - 1.5f);
+            Shoot(friend, id, weapon: ItemKind.StrayHand);
+            Assert.AreEqual((health - 10, false), (Mobs[id].Health, host.CarriesLetter(2)));
+            Assert.IsNull(LetterOf(id));
+        }
+
+        [Test]
+        public void LettersMeetAPostmanInAJarAndHisThanksBreakIt()
+        {
+            Pc wick = Glazier(161.5f), reed = JoinedHere(2, 158.5f, With());
+            int id = LosesALetter();
+            LostLetter letter = LetterOf(id).Value;
+            Move(reed, letter.At.X + 0.5f);
+            Mobs.Set(id, Mobs[id].At(163.5f, Ground + 0.9f, false));
+            Fight(0.2);
+            ThrowsAt(wick, id);
+            Assert.AreEqual((1, MobAct.InJar), (caught.Count, Mobs[id].Act));
+            Assert.AreEqual(Refusal.None, reed.Guest.TakeLetter(id, reed.Body));
+            Mobs.Set(id, Mobs[id].With(1));
+            Fight(0.7);
+            Swing(wick, ItemKind.WalkingKettle);
+            Fight(1.5);
+            Assert.IsNotNull(host.Weapons.Helpers.Of(1));
+            Assert.AreEqual((1, MobAct.InJar, 0), (Mobs[id].Health, Mobs[id].Act, fell.Count));
+
+            var ends = new List<MobEnd>();
+            reed.Guest.MobGone += (mob, last, how) => ends.Add(how);
+            Move(reed, letter.Door.X + 1);
+            Ticks(2);
+            Assert.IsFalse(host.CarriesLetter(2));
+            Assert.IsEmpty(host.Jars);
+            double since = Mobs[id].Since;
+            for (int i = 0; i < 20; i++)
+            {
+                Assert.AreEqual((1, MobAct.Bows, since, 163.5f), (Mobs[id].Health, Mobs[id].Act, Mobs[id].Since, Mobs[id].X));
+                PlayATick();
+            }
+            Play(2);
+            CollectionAssert.AreEqual(new[] { MobEnd.Thanked }, ends);
+            Assert.AreEqual(1, fell.Count, "let go once");
+        }
+
         // ---- Cold Nose
 
         [Test]
