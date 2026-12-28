@@ -202,5 +202,56 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, reed.Guest.Wear(slot, reed.Body));
             Assert.AreEqual(5.3f, ReachOf(reed, reed, now));
         }
+
+        [TestCase(2, 8f, 8.01f)]
+        [TestCase(1, 6.66f, 6.68f)]
+        public void RoundEyesTakeOneThirdMoreWithoutRounding(int light, float edge, float beyond)
+        {
+            var spirit = new ShiningPlayer(1, new Body(0, 0, 1, 1), light, 4);
+            Assert.IsTrue(spirit.InOutlineRange(new Body(edge, 0, 1, 1)));
+            Assert.IsFalse(spirit.InOutlineRange(new Body(beyond, 0, 3, 3)));
+        }
+
+        [Test]
+        public void RoundEyesReadTheDarkCentreForTheOwnerAlone([Values] bool local)
+        {
+            Pc reed = WearingFinds(local, ItemKind.RoundEyes);
+            Pc wick = Joined(2);
+            int mob = Dummy(167, up: 0.4f);
+            Play(0.4);
+            var view = new Picture(164, Ground + 1);
+            var picture = new LightPicture(reed.Guest.World);
+            picture.Update(view, Array.Empty<ShiningPlayer>(), Array.Empty<LightSource>(), 0);
+            int cell = (Ground - picture.Corner.Y) * picture.Width + 167 - picture.Corner.X;
+            bool Outlined(Pc pc, Picture screen) => pc.Guest.Outlines(mob, pc.Body, screen, picture, now);
+            picture.Darkness[cell] = 127;
+            Assert.IsFalse(Outlined(reed, view));
+            picture.Darkness[cell] = 128;
+            Assert.IsTrue(Outlined(reed, view));
+            Assert.IsFalse(Outlined(wick, view));
+            Assert.IsFalse(Outlined(reed, new Picture(160, Ground + 1, 10, 8)));
+            Assert.AreEqual(128, picture.Darkness[cell]);
+            reed.Guest.World[new Spot(163, Ground)] = new Block(BlockKind.Stone);
+            Assert.IsFalse(Outlined(reed, view));
+        }
+
+        [Test]
+        public void RoundEyesUseTheFuseFirstAndLoseItsReachAtExpiry()
+        {
+            Pc reed = ReadyToHeal(true, ItemKind.SpareFuse, ItemKind.RoundEyes);
+            int near = Dummy(174.63f, up: 0.4f), far = Dummy(174.65f, up: 0.4f);
+            TickAt(9.2);
+            reed.Guest.Heal(reed.Body);
+            TickAt(10);
+            TickAt(13.2);
+            reed.Guest.Heal(reed.Body);
+            TickAt(14);
+            var view = new Picture(168, Ground + 1);
+            var picture = new LightPicture(truth);
+            picture.Update(view, Array.Empty<ShiningPlayer>(), Array.Empty<LightSource>(), 0);
+            Assert.IsTrue(reed.Guest.Outlines(near, reed.Body, view, picture, 18.5));
+            Assert.IsFalse(reed.Guest.Outlines(far, reed.Body, view, picture, 18.5));
+            Assert.IsFalse(reed.Guest.Outlines(near, reed.Body, view, picture, 19));
+        }
     }
 }
