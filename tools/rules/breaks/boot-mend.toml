@@ -75,3 +75,39 @@ name = "the Boot looks for cover at the reported place instead of the stone"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
 old = "!OtherBoot.IsInView(world, objects, made.Blow, there)"
 new = "!OtherBoot.IsInView(world, objects, made.Blow, new Body(x, y, there.Width, there.Height))"
+
+[[break]]
+name = "only the height of a blocked bat is corrected"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "(x, y) = (state.X, state.Y);"
+new = "y = state.Y;"
+
+[[break]]
+name = "a closed door lets a batted stone jump through"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "x, y, 0f, platformsStop: false, objects: objects)"
+new = "x, y, 0f, platformsStop: false)"
+
+[[break]]
+name = "the batter's place is ignored even in the clear"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "if (CellCast.First(world, state.X, state.Y, x, y, 0f, platformsStop: false, objects: objects) != null)"
+new = "if (true)"
+
+[[break]]
+name = "the Host corrects the bat but tells the old place"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "accepted = new StoneBat(player, x, y, wayX, wayY, facesLeft, touched + SkipStone.Held, counted);"
+new = "accepted = new StoneBat(player, state.X + across, state.Y + upwards, wayX, wayY, facesLeft, touched + SkipStone.Held, counted);"
+
+[[break]]
+name = "a second kick sends a blocked ball on at the same instant"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "one.Ball.Run > 0 && one.Ball.At == clock"
+new = "one.Ball.Run > 0 && one.Ball.At > clock"
+
+[[break]]
+name = "a blocked ball has to wait a tenth of a second"
+file = "game/Assets/Lantern/Rules/WorldHost.Roller.cs"
+old = "one.Ball.Run > 0 && one.Ball.At == clock"
+new = "one.Ball.Run > 0 && clock - one.Ball.At < 0.1"

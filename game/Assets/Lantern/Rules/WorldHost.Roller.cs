@@ -51,6 +51,9 @@ namespace Lantern.Rules
             // Of two at once the second finds it rolling.
             if (!rollers.TryGetValue(hit.Target.Number, out Rolling one) || clock < one.Ball.Lies || clock >= one.Ball.Until)
                 return new HitAnswer(HitRefusal.NothingThere);
+            // Against a wall a new run can end the instant it begins.
+            if (one.Ball.Run > 0 && one.Ball.At == clock)
+                return new HitAnswer(HitRefusal.NothingThere);
             // Nor does a ball send itself on.
             if (one.Ball.Maker == asked.Player && one.Ball.Use == hit.Use)
                 return new HitAnswer(HitRefusal.UnknownUse);

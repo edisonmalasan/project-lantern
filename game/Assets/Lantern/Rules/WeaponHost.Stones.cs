@@ -104,6 +104,10 @@ namespace Lantern.Rules
             if (made.Blow.Weapon == ItemKind.OtherBoot && !OtherBoot.IsInView(world, objects, made.Blow, there))
                 return HitRefusal.TooFar;
 
+            // Allow for lag along a clear path. A bat cannot move the hold across cover.
+            if (CellCast.First(world, state.X, state.Y, x, y, 0f, platformsStop: false, objects: objects) != null)
+                (x, y) = (state.X, state.Y);
+
             // A count of skips that is nearly the Host's own stands.
             int counted = skips >= 0 && Math.Abs((long)skips - state.Skips) <= 1 ? skips : state.Skips;
             stone.Bat(world, player, x, y, dirX, dirY, facesLeft, touched + SkipStone.Held, counted);
