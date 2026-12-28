@@ -35,13 +35,14 @@ namespace Lantern.Rules
             Meets(world, swing, room, Weapon.Icicle.Of(swing.Strength).Reach * swing.Size + WeaponHost.Beyond, (0f, 0f));
 
         // Whether anything of the box is within reach, on that side of the player, and in view. No way: all round.
-        private static bool Meets(World world, Blow swing, Body target, float reach, (float X, float Y) way)
+        // objects: whose shut doors hide it too.
+        internal static bool Meets(World world, Blow swing, Body target, float reach, (float X, float Y) way, WorldObjects objects = null)
         {
             // All from the player's middle.
             float left = target.X - target.Width / 2 - swing.X, right = left + target.Width;
             float bottom = target.Y - target.Height / 2 - swing.Y, top = bottom + target.Height;
             bool Sees(float x, float y) => x * x + y * y <= reach * reach + 1e-4f && x * way.X + y * way.Y >= -1e-4f
-                && CellCast.First(world, swing.X, swing.Y, swing.X + x, swing.Y + y, 0f, platformsStop: false) == null;
+                && CellCast.First(world, swing.X, swing.Y, swing.X + x, swing.Y + y, 0f, platformsStop: false, objects: objects) == null;
 
             // The nearest of it. If that is behind them, the nearest may be on the line between before and behind.
             if (Sees(Within(0, left, right), Within(0, bottom, top)))

@@ -93,7 +93,7 @@ name = "it goes through walls"
 file = "game/Assets/Lantern/Rules/Icicle.cs"
 old = '''
 
-                && CellCast.First(world, swing.X, swing.Y, swing.X + x, swing.Y + y, 0f, platformsStop: false) == null'''
+                && CellCast.First(world, swing.X, swing.Y, swing.X + x, swing.Y + y, 0f, platformsStop: false, objects: objects) == null'''
 new = '''
 '''
 

@@ -313,6 +313,10 @@ namespace Lantern.Rules
         public static readonly Weapon Conker = new Weapon(ItemKind.Conker, HandStyle.Orbit, 0.1, 0.1, 0.3,
             new Power(19, 2.5f));
 
+        /// <summary>One strength, so it has no beat. All else is OtherBoot's.</summary>
+        public static readonly Weapon OtherBoot = new Weapon(ItemKind.OtherBoot, HandStyle.Swing, 0, 0.10, 0.24,
+            new Power(10, Rules.OtherBoot.Reach));
+
         private static Power OneDrop => new Power(5, 8f, 14f, 0.9f);
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
@@ -343,6 +347,7 @@ namespace Lantern.Rules
             ItemKind.SnowRoller => SnowRoller,
             ItemKind.CamelSpit => CamelSpit,
             ItemKind.ThighBone => ThighBone,
+            ItemKind.OtherBoot => OtherBoot,
             _ => null
         };
 

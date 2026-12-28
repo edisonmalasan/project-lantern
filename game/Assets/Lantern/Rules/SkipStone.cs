@@ -78,6 +78,7 @@ namespace Lantern.Rules
         private bool facesLeft;
         private double ends = double.PositiveInfinity, touched;
         private int pieces, atOnce;
+        private int predictedHold;
 
         public SkipStone(Blow thrown)
         {
@@ -182,9 +183,27 @@ namespace Lantern.Rules
             FlyTo(world, touch);
             // What this PC made of it after the touch never happened: the arcs from here on hide it.
             Speed = Math.Min(Speed * Faster, Fastest);
-            this.facesLeft = facesLeft;
             flights.Add((player, leaves));
-            arcs.Add(new Arc { Time = touch, X = x, Y = y, Skips = skips });
+            predictedHold = arcs.Count;
+            StartBat(x, y, wayX, wayY, facesLeft, leaves, skips);
+        }
+
+        /// <summary>Replace the predicted hold and flight once, including any skips since. Ignore stale answers.</summary>
+        public bool CorrectBat(int flight, StoneBat bat)
+        {
+            if (predictedHold == 0 || flight != Flight || bat.Player != Owner || !double.IsPositiveInfinity(ends))
+                return false;
+            arcs.RemoveRange(predictedHold, arcs.Count - predictedHold);
+            predictedHold = 0;
+            flights[flight] = (bat.Player, bat.Leaves);
+            StartBat(bat.X, bat.Y, bat.DirX, bat.DirY, bat.FacesLeft, bat.Leaves, bat.Skips);
+            return true;
+        }
+
+        private void StartBat(float x, float y, float wayX, float wayY, bool facesLeft, double leaves, int skips)
+        {
+            this.facesLeft = facesLeft;
+            arcs.Add(new Arc { Time = leaves - Held, X = x, Y = y, Skips = skips });
             arcs.Add(new Arc { Time = leaves, X = x, Y = y, SpeedX = wayX * Speed, SpeedY = wayY * Speed, Falls = falls,
                 Skips = skips });
             ends = double.PositiveInfinity;

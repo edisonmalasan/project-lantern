@@ -127,6 +127,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheOtherBootNamesTheStallAndTheCrossBootOnceTheyMetIt()
+        {
+            WhatFor card = Card(ItemKind.OtherBoot, Who(Kinds()));
+            CollectionAssert.AreEqual(new[] { Source.Stall(10) }, card.From);
+            Assert.AreEqual((108, 1, false), (card.CrumbPays, card.Unknown, card.StallTakes));
+            card = Card(ItemKind.OtherBoot, Who(Kinds(), new[] { MobKind.CrossBoot }));
+            CollectionAssert.AreEqual(new[] { Source.Stall(10), Source.MobRare(MobKind.CrossBoot) }, card.From);
+            Assert.AreEqual(0, card.Unknown);
+        }
+
+        [Test]
+        public void OnlyTheStallWantsAClaimTicket()
+        {
+            WhatFor card = Card(ItemKind.ClaimTicket, Who(Kinds()));
+            CollectionAssert.AreEqual(new[] { Source.Pairs }, card.From);
+            Assert.AreEqual((true, 0, 0, false), (card.StallTakes, card.CrumbPays, card.Unknown, card.IsForNothing));
+            foreach (ItemKind kind in ((ItemKind[])Enum.GetValues(typeof(ItemKind))).Where(kind => kind != ItemKind.None && kind != ItemKind.ClaimTicket))
+                Assert.IsFalse(Card(kind, Who(Kinds())).StallTakes, kind.ToString());
+        }
+
+        [Test]
         public void AThingNeverHeldHasItsCardToo()
         {
             WhatFor card = Card(ItemKind.RopeShot, Who(Kinds(ItemKind.Scrap)));

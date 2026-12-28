@@ -73,13 +73,6 @@ namespace Lantern.Rules
         Paint = 60,
         ReturnLetter = 61,
         Sit = 63,
-        // With 63 the row is full: 64 is the Host's Welcome.
-        CrossLine = 200,
-        SwingHand = 201,
-        BuyStall = 202,
-        CastConker = 203,
-        HideWear = 204,
-        Home = 205,
 
         // From the Host.
         Welcome = 64,
@@ -159,6 +152,7 @@ namespace Lantern.Rules
         PaintAnswer = 140,
         Painted = 141,
         LetterTurned = 142,
+        Boot = 145,
         Trap = 146,
         Left = 147,
         MobHit = 148,
@@ -171,7 +165,15 @@ namespace Lantern.Rules
         HomeAnswer = 155,
         Line = 156,
         LineMarks = 157,
-        LooseFall = 158
+        LooseFall = 158,
+
+        // More requests from a Guest, now that 63 is taken.
+        CrossLine = 200,
+        SwingHand = 201,
+        BuyStall = 202,
+        CastConker = 203,
+        HideWear = 204,
+        Home = 205
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -203,7 +205,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 76;
+        public const ushort Version = 77;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -454,6 +456,43 @@ namespace Lantern.Rules
             if (size == BallSize.None)
                 throw new InvalidDataException("That is no ball.");
             return new SnowBall(size, ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadTime(reader));
+        }
+
+        /// <summary>Behind whose they are. All of it, each time.</summary>
+        public static void Write(BinaryWriter writer, Boots boots)
+        {
+            writer.Write(boots.LastUse);
+            writer.Write((byte)((boots.Waiting != null ? 1 : 0) + (boots.Falling != null ? 2 : 0)));
+            foreach (BootShadow? there in new[] { boots.Waiting, boots.Falling })
+                if (there is BootShadow one)
+                {
+                    writer.Write(one.Use);
+                    writer.Write((byte)one.Count);
+                    writer.Write(one.Left);
+                    writer.Write(one.Right);
+                    writer.Write(one.Top);
+                    writer.Write(one.Landing);
+                    writer.Write(one.Leaves);
+                }
+        }
+
+        public static Boots ReadBoots(BinaryReader reader)
+        {
+            int last = reader.ReadInt32();
+            byte there = ReadUpTo(reader, 3);
+            BootShadow? waiting = (there & 1) != 0 ? ReadBoot(reader) : (BootShadow?)null;
+            return new Boots(last, waiting, (there & 2) != 0 ? ReadBoot(reader) : (BootShadow?)null);
+        }
+
+        private static BootShadow ReadBoot(BinaryReader reader)
+        {
+            // A little for the rounding.
+            const float More = 0.01f;
+            int use = reader.ReadInt32(), count = ReadUpTo(reader, OtherBoot.Most);
+            float left = ReadNumber(reader), right = ReadNumber(reader), top = ReadNumber(reader), landing = ReadNumber(reader);
+            if (count == 0 || !(left <= right && right - left <= OtherBoot.WidthOf(count) + More) || !(landing <= top && top - landing <= OtherBoot.High + More))
+                throw new InvalidDataException("No boot is like that.");
+            return new BootShadow(use, count, left, right, top, landing, ReadTime(reader));
         }
 
         public static void Write(BinaryWriter writer, RollerBall ball)

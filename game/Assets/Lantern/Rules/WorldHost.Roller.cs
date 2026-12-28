@@ -51,12 +51,17 @@ namespace Lantern.Rules
             // Of two at once the second finds it rolling.
             if (!rollers.TryGetValue(hit.Target.Number, out Rolling one) || clock < one.Ball.Lies || clock >= one.Ball.Until)
                 return new HitAnswer(HitRefusal.NothingThere);
+            // Against a wall a new run can end the instant it begins.
+            if (one.Ball.Run > 0 && one.Ball.At == clock)
+                return new HitAnswer(HitRefusal.NothingThere);
             // Nor does a ball send itself on.
             if (one.Ball.Maker == asked.Player && one.Ball.Use == hit.Use)
                 return new HitAnswer(HitRefusal.UnknownUse);
             (float x, float feet, _) = one.Ball.PlaceAt(clock);
             float wide = one.Ball.WideAt(clock);
             Blow? blow = Weapons.BlowOf(asked.Player, hit.Use);
+            if (blow?.Weapon == ItemKind.OtherBoot && (hit.Piece != 0 || hit.Flight != 0))
+                return new HitAnswer(HitRefusal.UnknownUse);
             // The cord of a Bell Pull sends it on, its lamps do not.
             if (hit.Piece != 0 && blow?.Weapon == ItemKind.BellPull)
                 return new HitAnswer(HitRefusal.UnknownUse);
@@ -65,7 +70,8 @@ namespace Lantern.Rules
             // Somebody has built in it.
             if (next == null)
                 return new HitAnswer(HitRefusal.NothingThere);
-            HitRefusal refusal = Weapons.SendsOn(asked.Player, hit.Use, hit.Target.Number, new Body(x, feet + wide / 2, wide, wide), world, clock);
+            var room = new Body(x, feet + wide / 2, wide, wide);
+            HitRefusal refusal = Weapons.SendsOn(asked.Player, hit.Use, hit.Target.Number, room, world, clock, objects);
             if (refusal != HitRefusal.None)
                 return new HitAnswer(refusal);
             // As whoever kicks a friend's Kettle.
