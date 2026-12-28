@@ -51,6 +51,7 @@ As in 2G: to the first lamp, one step in 0.25 s, with nobody beside them if need
 
 - It is one move on the Host, told like any other step, with no line of text and no flight across the screen. Nobody sees Peg go. Somebody at the lamp sees Peg arrive.
 - The 10 seconds are not saved. A World with nobody in it does not count them.
+- **So that nobody searches the cellar with a warm bun:** while Peg waits by the first lamp or lives in a room, Crumb says so with the bun (`quest.bun.lamp`, `quest.bun.home`; slice 4) in the place where Crumb names the side while Peg sleeps. On the way there is no such line. From the Game Designer's review.
 - The bun can be handed over before and after it, and its time runs on. While Peg thanks somebody they do not go.
 
 **Two at one lamp.** 2G gives two waiting places: one column from the lamp towards the start, then one on the other side. **A place where another Resident waits is taken.** With the lamp at 396 and the start at 400 the first to come stands at 397, the second at 395.
