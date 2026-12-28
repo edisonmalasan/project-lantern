@@ -56,6 +56,7 @@ These are the settings of `Drawn/signs.png`, which the game has already. The pla
 |---|---|---|---|---|---|---|---|---|
 | `World/stone-cuts` | 1160 × 1160 | 72.5 | not cut: repeats every 16 Blocks | Repeat | sRGB | 2048 | ground -60 | lit |
 | `Drawn/objects` | 1088 × 216 | 160 | by its list, 5 pictures | Clamp | sRGB | 2048 | objects -70 | both, see `ownLight` |
+| `Drawn/icons-painted` | 392 × 112 | 56 | by its list, 14 pictures | Clamp | sRGB | 2048 | signs 6 | own light |
 | `Drawn/stall` | 1136 × 352 | 160 | by its list, 5 pictures | Clamp | sRGB | 2048 | objects -70 | both, see `ownLight` |
 | `Drawn/oak-wood` | 2696 × 760 | 77 | by its list, 3 pictures | Clamp | sRGB | 4096 | plants and trees -80 | lit |
 | `Drawn/oak-swing-wood` | 1596 × 772 | 77 | by its list, 2 pictures | Clamp | sRGB | 2048 | plants and trees -80 | lit |
