@@ -30,13 +30,13 @@ Reserved in [numbers.md](../agents/numbers.md). Each slice that changes a messag
 
 | Kind | File | Needed | Number | Purpose |
 |---|---|---|---|---|
-| `ItemKind` | `Item.cs` | 1 | `149` (`ClaimTicket`) | Stackable event currency (max stack 999, stage 3, `ItemGroup.Material`, `Rarity.Ticking`). *(`OtherBoot` is already reserved at `146` for `2S`.)* |
+| `ItemKind` | `Item.cs` | 1 | `153` (`ClaimTicket`) | Stackable event currency (max stack 999, stage 3, `ItemGroup.Material`, `Rarity.Ticking`). *(`OtherBoot` is already reserved at `146` for `2S`.)* |
 | `MobKind` | `Mob.cs` | 2 | `45` (`CrossBoot`), `46` (`CrossUmbrella`) | The two cross-twin Mob kinds |
 | `ThreadTo` | `ThreadEnd.cs` | 1 | `10` (`LostThing`) | Holding (carry) or tapping (pull) a calm twin by its twin id |
 | `Refusal` | `Refusal.cs` | 2 | `27` (`StallProtected`), `28` (`TooFewTickets`) | Digging or building inside the plot while the Night runs (`refuse.protected.stall`); too few Claim tickets at the stall |
 | Request (`MessageKind`) | `Messages.cs` | 1 | `202` (`BuyStall`) | Buy one stocked item at the stall counter with Claim tickets |
 | Host message (`MessageKind`) | `Messages.cs` | 2 | `151` (`NightState`), `152` (`NightNotice`) | `NightState`: full/delta Night & calm-twin state (plus cross-twin pair/stitch map). `NightNotice`: warning, blocked reason, first cross, dawn end |
-| `Messages.Version` | `Messages.cs` | +1 at each merge that changes a message | next free then (`57` and `58` are taken) | Wire format bump |
+| `Messages.Version` | `Messages.cs` | +1 at each merge that changes a message | next free then (`57` to `59` are taken) | Wire format bump |
 | `SaveFile.Version` | `SaveFile.cs` | +1 at each merge that changes the file | `16` (`NightVersion`) for 2R-1 | Appends World Night schedule & mid-Night snapshot to `SavedWorld` |
 | `Saves.KnownKinds` | `Saves.cs` | 0 | Stays `5` | Shared across active branches until next game with players |
 | `ObjectKind` / `MobAct` / `MobEnd` / `HurtOf` | — | 0 | — | Stall is not a `WorldObject` ([night-stall.md](night-stall.md)); cross twins reuse existing Mob acts and `HurtOf.Mob` |

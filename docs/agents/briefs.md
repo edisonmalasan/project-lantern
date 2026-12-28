@@ -8,7 +8,7 @@ Kept by the **Assistant Producer** with [roster.md](roster.md). Finished briefs 
 - **Branch & base:** `feat/shop-live-crumb` from `origin/next-playtest` (`503415a4`).
 - **Sources:** [ticket-shop.md](../sandbox/ticket-shop.md) (§7 "Who decides", "Slice 5: live Crumb"), [night-stall.md](../sandbox/night-stall.md), `game/Assets/Lantern/Rules/Shops.cs`, `Residents.cs`, [numbers.md](numbers.md).
 - **Build:** connect `Shop` to live Crumb (`Resident` room or night-stall position and presence; `TooFar`/`ShopShut` when Crumb walks away, is sent home, or night stall closes; close open counters cleanly when Crumb moves out of reach). Cover Host, Guest, reload and simultaneous move/trade. Add planted mistakes to `shop.toml`.
-- **Numbers:** reuse `Shop = 57`, `Counter = 135`, `Resident = 136`, `Messages.Version` 56; for any new number **ask the Producer** (next free `Messages.Version` is **59**).
+- **Numbers:** reuse `Shop = 57`, `Counter = 135`, `Resident = 136`, `Messages.Version` 56; for any new number **ask the Producer** (next free `Messages.Version` is **60**).
 - **Do not do:** no dish of the day (slice 6, step 4), no Unity/screen code, no changes to `feat/unity-world`.
 - **Standing rules:** no Unity, no `dotnet` on this PC; run tests on GitHub with `-f only=<Filter>`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, run id and open items), then end your turn.
 
