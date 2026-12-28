@@ -3,7 +3,7 @@
   "pixelsPerUnit": 200,
   "ghost": 0.75,
   "width": 788,
-  "height": 364,
+  "height": 440,
   "parts": [
     {
       "name": "turnip-grin-wick",
@@ -76,6 +76,133 @@
       "height": 176,
       "hingeX": 96,
       "hingeY": 136
+    },
+    {
+      "name": "parasol-folded",
+      "x": 4,
+      "y": 364,
+      "width": 64,
+      "height": 72,
+      "hingeX": 32,
+      "hingeY": 48
+    },
+    {
+      "name": "parasol-1",
+      "x": 72,
+      "y": 364,
+      "width": 84,
+      "height": 72,
+      "hingeX": 42,
+      "hingeY": 56
+    },
+    {
+      "name": "parasol-2",
+      "x": 160,
+      "y": 364,
+      "width": 128,
+      "height": 72,
+      "hingeX": 64,
+      "hingeY": 60
+    },
+    {
+      "name": "parasol-3",
+      "x": 292,
+      "y": 364,
+      "width": 176,
+      "height": 72,
+      "hingeX": 88,
+      "hingeY": 60
+    },
+    {
+      "name": "parasol-open",
+      "x": 472,
+      "y": 364,
+      "width": 196,
+      "height": 72,
+      "hingeX": 98,
+      "hingeY": 60
+    },
+    {
+      "name": "parasol-back",
+      "x": 672,
+      "y": 364,
+      "width": 48,
+      "height": 72,
+      "hingeX": 24,
+      "hingeY": 56
+    },
+    {
+      "name": "bucket-and-spade",
+      "x": 724,
+      "y": 364,
+      "width": 60,
+      "height": 72,
+      "hingeX": 30,
+      "hingeY": 8
     }
-  ]
+  ],
+  "finds": {
+    "brow": {
+      "wick": [
+        2.5,
+        -31
+      ],
+      "reed": [
+        2.9,
+        -35
+      ],
+      "tallow": [
+        2.5,
+        -30
+      ],
+      "glim": [
+        3,
+        -30
+      ]
+    },
+    "opening": [
+      {
+        "seconds": 0,
+        "name": "parasol-folded"
+      },
+      {
+        "seconds": 0.025,
+        "name": "parasol-1"
+      },
+      {
+        "seconds": 0.05,
+        "name": "parasol-2"
+      },
+      {
+        "seconds": 0.075,
+        "name": "parasol-3"
+      },
+      {
+        "seconds": 0.1,
+        "name": "parasol-open"
+      }
+    ],
+    "back": "parasol-back",
+    "hip": {
+      "wick": [
+        -33,
+        -10
+      ],
+      "reed": [
+        -28,
+        -10
+      ],
+      "tallow": [
+        -37,
+        -11
+      ],
+      "glim": [
+        -32,
+        -10
+      ]
+    },
+    "ghostX": -17,
+    "bucket": "bucket-and-spade",
+    "swingDegrees": 12
+  }
 }

@@ -107,8 +107,10 @@ function stage(page, floor, dark, flat, glow) {
   };
   const both = (name, edge, x, y, who, o = {}) => { put(edge, x, y, { ...o, who }); put(name, x, y, o); };
   /** A player with one of these in hand instead of the blade. turn: of what is held, on the page. Gives the fist, in Blocks. */
-  const who = (name, x, { up = 0, pose = 'idle', hold, turn, left = false, after } = {}) => {
+  const who = (name, x, { up = 0, pose = 'idle', hold, turn, left = false, after = hold === 'hand-returned-post', kick, sting } = {}) => {
     const k = .8 * B / 100, b = Mask.POSE[pose], h = Mask.handAt(name, b, 1), fist = [x + h[0] * k / B * (left ? -1 : 1), up - h[1] * k / B];
+    if (kick !== undefined) put('other-boot-kick', x, up + .8, { turn: kick, left });
+    if (sting) whip(fist, x, up + .95, sting.angle, sting.swept, sting.far, left);
     if (hold && after) put(hold, ...fist, { turn: turn ?? 90 - b.weapon, left });
     lay(page, drawn(Mask.spirit({ who: name, pose, scale: k, x: 130, y: 212, glow: flat ? 0 : glow, time: .3, weapon: null, flip: left }), 260, 260), move(Math.round(X(x)) - 130, Math.round(Y(up)) - 212));
     if (hold && !after) put(hold, ...fist, { turn: turn ?? 90 - b.weapon, left });
@@ -119,13 +121,32 @@ function stage(page, floor, dark, flat, glow) {
   const sole = (x, n, y) => { const w = 2 + 3 * (n - 1) / 7, big = n > 4; put(big ? 'other-boot-large' : 'other-boot-small', x, y, { k: w / (big ? 5 : 2 + 9 / 7) }); };
   const ice = (l, r) => { const n = Math.round((r - l - 1) / .5); for (let i = 0; i < n; i++) put('spit-ice-middle-' + (1 + i % 2), l + .47 + i * .5, -.03); put('spit-ice-end', l, -.03); put('spit-ice-end', r, -.03, { left: true }); };
   /** The whip at one moment. Its tip is on the ray, its belly hangs behind, where the ray has just been. far: where a wall stops it. */
-  const whip = (x, y, angle, swept, far = 6, left = false) => {
+  const whip = (fist, x, y, angle, swept, far = 6, left = false) => {
     const lag = 24 * Math.min(1, swept / 40), at = d => { const a = rad(angle + lag * Math.sin(Math.PI * Math.min(1, d / far))); return [x + Math.cos(a) * d * (left ? -1 : 1), y + Math.sin(a) * d]; };
-    const spots = [at(.45)]; for (let d = .45; d < far; d += .01) { const p = at(d), o = spots.at(-1), want = spots.length === 1 ? .64 : .5; if (d > far - (far >= 6 ? 1 : 0)) break; if (Math.hypot(p[0] - o[0], p[1] - o[1]) >= want) spots.push(p); }
+    // Ease the first links from the fist onto the sweep. Keep the last Block on the original ray.
+    const spots = [fist], stop = far >= 6 ? far - 1 : far, distance = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
+    const curve = d => {
+      const p = at(d), blend = Math.min(1, d / Math.min(2, stop));
+      return [p[0] + (fist[0]-x)*(1-blend), p[1] + (fist[1]-y)*(1-blend)];
+    };
+    for (let d = 0; d < stop; d += .01) {
+      const o = spots.at(-1), want = spots.length === 1 ? .64 : .5;
+      if (distance(curve(d), o) < want) continue;
+      let lo = d - .01, hi = d;
+      for (let j = 0; j < 12; j++) {
+        const mid = (lo + hi) / 2;
+        if (distance(curve(mid), o) < want) lo = mid; else hi = mid;
+      }
+      spots.push(curve(hi));
+    }
     const way = (a, b) => Math.atan2(-(b[1] - a[1]), (b[0] - a[0]) * (left ? -1 : 1)) * 180 / Math.PI;
-    const end = at(far), last = far >= 6 ? at(far - 1) : end; if (far >= 6) spots[spots.length - 1] = last; else spots.push(end);
+    const end = at(far), last = at(stop);
+    if (spots.length > 2 && distance(last, spots.at(-1)) < .22) spots.pop();
+    spots.push(last);
+    if (spots.length > 2) assert(Math.abs(distance(fist, spots[1]) - .64) < .00001, 'Haft separated from first joint');
     for (let i = 1; i < spots.length - 1; i++) put('sting-link', ...spots[i], { turn: way(spots[i], spots[i + 1]), left, kx: Math.hypot(spots[i + 1][0] - spots[i][0], spots[i + 1][1] - spots[i][1]) / .5, k: 1 });
-    put('hand-long-sting', ...spots[0], { turn: way(spots[0], spots[1]), left }); if (far >= 6) put('sting-tip', ...last, { turn: way(last, end), left, k: 1, kx: Math.hypot(end[0] - last[0], end[1] - last[1]) });
+    put('hand-long-sting', ...fist, { turn: way(fist, spots[1]), left, kx: Math.min(1,distance(fist, spots[1])/.64) });
+    if (far >= 6) put('sting-tip', ...last, { turn: way(last, end), left, kx: distance(end,last) });
   };
   const pond = (head, x, y, turn = 0) => { const a = rad(-turn), go = d => [x + Math.cos(a) * d, y + Math.sin(a) * d]; put('hand-pond-stick', x, y, { turn }); put('pond-' + head, ...go(head === 'round' ? WHEEL : HEAD), { turn }); };
   const ring = (x, y, n, name, start = 0) => { for (let i = 0; i < n; i++) both('drop', 'drop-edge', x + .5 * Math.cos(rad(start + i * 72)), y + .5 * Math.sin(rad(start + i * 72)), name, { k: .5, turn: -(start + i * 72) - 90 }); };
@@ -144,17 +165,20 @@ const scenes = [
     n('nose-sit', 23.1); say(23.1, 'Sits'); n('nose-hide', 24.3); say(24.4, 'Hides');
     s.thread('reed', 27, 0, [25.2, 3]); s.put('nose-come', 25.1, 2.9, { turn: -8 }); say(26.6, 'Comes on the thread');
     s.who('reed', 28.7, { hold: 'hand-boot' }); say(28.8, 'The Other Boot');
-    s.shadow(31.5, 1, 'wick'); s.who('wick', 30.1, { pose: 'attack' }); s.put('other-boot-kick', 30.1, .8); say(30.8, 'A kick, its first shadow');
+    s.shadow(31.5, 1, 'wick'); s.who('wick', 30.1, { pose: 'attack', kick: 0 }); say(30.8, 'A kick, its first shadow');
     s.shadow(35, 4, 'reed'); n('boot-cross', 34.8); s.sole(35, 4, 1.35); say(35, 'Four kicks');
     s.shadow(39.8, 8, 'wick'); s.sole(39.8, 8, 0); say(39.8, 'Eight: the most');
   } },
-  { name: 'weapons-in-use-2', title: 'New weapons in use  /  Camel Spit and Long Sting', wide: 38, floor: 490, lamps: [2, 9, 16, 23, 30, 36], paint(s, say) {
+  { name: 'weapons-in-use-2', title: 'New weapons in use  /  Camel Spit and Long Sting', wide: 40, floor: 510, lamps: [2, 9, 16, 23, 30, 37], paint(s, say) {
     s.who('tallow', .8, { hold: 'hand-camel-spit-1', turn: 0 }); say(1.1, 'Camel Spit');
     s.who('wick', 3, { pose: 'attack', hold: 'hand-camel-spit-2', turn: 0 }); s.put('spit-1', 4.8, 1.3); s.put('spit-2', 5.7, 1.12, { turn: 12 }); s.put('spit-splat', 6.7, .9); say(4.8, 'Spits   /   hits a wall');
     s.put('hat-walk', 8, 0); s.put('spit-stuck', 8, .74); say(8, 'Slowed'); s.put('boot-cross', 9.5, 0); s.put('spit-eyes', 9.5, .5); say(9.6, 'In the eyes');
     s.who('glim', 11.6, { pose: 'attack', hold: 'hand-camel-spit-2', turn: -30 }); for (const i of [-3, -2, -1, 0, 1, 2, 3]) s.put('spit-ray', 11.6, .95, { turn: -30 + i * 8.57, kx: 1, k: i % 2 ? 1 : -1 }); say(13.4, 'Big Spark   /   five Blocks'); s.ice(16.9, 19.7); say(18.3, 'Its ice');
-    s.who('reed', 21.2, { pose: 'attack' }); s.whip(21.2, .95, 60, 0); s.whip(21.2, .95, 0, 60); s.put('boot-cross', 26.8, 0); s.put('sting-crack', 27.2, .95); say(22.4, 'Long Sting   /   begins, and in the middle of its sweep'); s.put('hat-walk', 29, 0); s.put('sting-mark', 29, 1); say(29, 'Your mark'); s.put('hat-walk', 30.7, 0); s.put('sting-mark-friend', 30.7, 1); say(30.7, 'A friend\'s');
-    s.who('tallow', 32.6, { pose: 'attack' }); s.whip(32.6, .95, 8, 52, 3.6); s.put('sting-crack', 36.15, 1.45, { k: .6 }); say(34.4, 'Stopped by a wall');
+    s.who('reed', 21, { pose: 'attack', sting: { angle: 60, swept: 0 } }); say(21.5, 'Long Sting   /   start');
+    s.who('reed', 24.5, { pose: 'attack', sting: { angle: 0, swept: 60 } });
+    s.put('boot-cross', 30.1, 0); s.put('sting-crack', 30.5, .95); say(26.6, 'Middle of the sweep');
+    s.put('hat-walk', 31.8, 0); s.put('sting-mark', 31.8, 1); say(31.8, 'Your mark'); s.put('hat-walk', 33.3, 0); s.put('sting-mark-friend', 33.3, 1); say(33.3, 'A friend\'s');
+    s.who('tallow', 34.8, { pose: 'attack', sting: { angle: 8, swept: 52, far: 3.6 } }); s.put('sting-crack', 38.36, 1.45, { k: .6 }); say(36.6, 'Stopped by a wall');
   } },
   { name: 'weapons-in-use-3', title: 'New weapons in use  /  Ten Drops, Pond on a Stick, Returned Post', wide: 44, floor: 430, lamps: [2, 9, 16, 23, 30, 37, 43], paint(s, say) {
     s.who('glim', .7, { hold: 'hand-ten-drops', turn: -20 }); say(.9, 'Ten Drops'); s.who('tallow', 2.8, { pose: 'attack', hold: 'hand-ten-drops-bare', turn: -6 });
@@ -170,8 +194,8 @@ const scenes = [
   { name: 'weapons-in-use-busy', title: 'Four players at once', wide: 25, floor: 470, lamps: [4, 13, 21], rows: ['Bright', 'Dim, by lamplight', 'Grey at one-third light'], paint(s) {
     s.shadow(12.6, 5, 'tallow'); s.shadow(18.2, 3, 'glim');
     s.put('boot-kick', 11.6, 0); s.put('hat-walk', 13.6, 0); s.put('sting-mark', 13.6, .95); s.put('spit-stuck', 11.6, .72);
-    s.who('tallow', 9.6, { pose: 'attack' }); s.put('other-boot-kick', 9.6, .8);
-    s.who('reed', 7.6, { pose: 'attack' }); s.whip(7.6, .95, 14, 46); s.put('nose-bite', 14.9, 0, { left: true });
+    s.who('tallow', 9.6, { pose: 'attack', kick: 0 });
+    s.who('reed', 7.6, { pose: 'attack', sting: { angle: 14, swept: 46 } }); s.put('nose-bite', 14.9, 0, { left: true });
     s.who('wick', 3, { pose: 'attack', hold: 'hand-ten-drops-bare', turn: -8 }); for (let i = 0; i < 10; i++) { const a = 40 - i * 60 / 9, r = 4.2, q = a * Math.PI / 180; if (1 + Math.sin(q) * r > .3) s.both('drop', 'drop-edge', 3 + Math.cos(q) * r, 1 + Math.sin(q) * r, 'wick', { turn: -a }); }
     s.sole(18.2, 3, 2); s.put('hat-walk', 18.2, 0); { const f = s.who('glim', 22.4, { pose: 'attack', left: true }); s.put('hand-pond-stick', ...f, { left: true }); s.put('pond-sticky', f[0] - HEAD, f[1], { left: true }); }
     s.both('post-card-1', 'post-card-edge-1', 16.6, 3.6, 'glim', { left: true }); s.both('post-card-2', 'post-card-edge-2', 15.2, 3.1, 'glim', { left: true }); s.put('spit-1', 15.6, 1.7, { left: true });
@@ -200,10 +224,32 @@ function proof() {
   }
 }
 
+// Compare every opaque pixel of the empty-handed mask, including both eyes.
+function faces() {
+  for (const name of Object.keys(BODY)) for (const left of [true, false]) for (const pose of ['idle', 'attack']) {
+    const draw = opts => {
+      const page = new Picture(260, 260);
+      stage(page, 212, () => [1,1,1], false, .3).who(name, 130 / B, { pose, left, ...opts });
+      return page.p;
+    };
+    const bare = draw({}), mask = drawn(Mask.spirit({who:name, pose, scale:.8*B/100, x:130, y:212, flip:left, only:'mask'}), 260, 260);
+    const pixels = [];
+    for (let i=0; i<bare.length; i+=4) if (mask.p[i+3] === 1) pixels.push(i);
+    assert(pixels.length > 100, 'Missing face on ' + name);
+    const cases = pose === 'idle' ? [{hold:'hand-returned-post', turn:0}] :
+      [0, -90, 90, 180, -45].map(kick=>({kick})).concat([{sting:{angle:60,swept:0}}, {sting:{angle:0,swept:60}}, {sting:{angle:8,swept:52,far:3.6}}]);
+    for (const opts of cases) {
+      const other = draw(opts);
+      need(pixels.every(i=>bare[i]===other[i] && bare[i+1]===other[i+1] && bare[i+2]===other[i+2]), name+' mask covered by '+JSON.stringify(opts));
+    }
+  }
+  console.log('Compared four masks facing both ways with the same pose empty-handed.');
+}
+
 if (only) proof();
 else {
   // The pictures take the longest: two at a time, each in its own process.
   const left = scenes.map(v => v.name), run = async () => { while (left.length) { const name = left.shift(), code = await new Promise(done => spawn(process.execPath, [fileURLToPath(import.meta.url), action, name], { stdio: 'inherit' }).on('exit', done)); need(code === 0, 'Picture ' + name); } };
-  const pictures = Promise.all([run(), run()]); check(); outlines(); await pictures;
+  const pictures = Promise.all([run(), run()]); check(); outlines(); faces(); await pictures;
 }
 assert(!wrong.length, '\n' + [...new Set(wrong)].join('\n'));

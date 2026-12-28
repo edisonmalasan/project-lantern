@@ -40,10 +40,19 @@ function turnip(who) {
   const back = (y, k) => `C${f(m + c * .74)} ${f(up + (y - up) * .72 * k)} ${f(m + c * .4)} ${f(y)} ${m} ${f(y)}C${f(m - c * .4)} ${f(y)} ${f(m - c * .74)} ${f(up + (y - up) * .72 * k)} ${f(m - c)} ${up}Z`;
   const grin = `M${f(m - c)} ${up}${lip(low, 1)}${back(low - thick, .96)}`;
   let art = P(skin, SKIN[0]) + P(half ? 'M8 -14C9 -4 4 4 -6 6L2 14L24 8L22 -14Z' : `M${m + c * .74} -13C${m + c * .6} -5 ${m + 2} ${low - 1} ${m - 12} ${low + 2}L${m} 20L44 20L44 -20Z`, SKIN[1]) + (half ? '' : L(skin, INK, 1.7));
-  art += L(grin, INK, 3) + P(grin, FLESH[0]) + P(`M${m} ${f(low - thick * .4)}C${f(m + c * .4)} ${f(low - thick * .4)} ${f(m + c * .8)} ${f(up + (low - up) * .6)} ${f(m + c)} ${up}${back(low + 1, 1).replace(/C[^C]*Z$/, '')}L${m} ${f(low + 1)}Z`, FLESH[1], 'fill-opacity=".55"');
-  // Cut with a knife, like a lantern's: one tooth left standing above, one below, and the rest is an open grin.
-  const s = c / 13.4, tooth = (u, up2) => { const x = m + u * s, y = low - thick / 2 - u * u * .045 * (half ? 1 : 1.3) / s, w = 2.1 * Math.max(1, s * .9), a = up2 ? y - thick * .72 : y + thick * .72, b = y + (up2 ? .5 : -.5); return `M${f(x - w)} ${f(a)}L${f(x + w)} ${f(a)}L${f(x + w * .8)} ${f(b)}L${f(x - w * .9)} ${f(b)}Z`; };
-  for (const [u, up2] of [[-4.6, true], [4.2, false]]) art += P(tooth(u, up2), INK);
+  if (who === 'wick' || who === 'reed') {
+    // Allow the pale band two pixels at its bend. Measure from the middle
+    // of that band to the tips, keeping the single nick away from the bend.
+    const unit = 1 / (.008 * 77), w = (who === 'wick' ? 4.5 : 4) * unit, y = who === 'wick' ? -2.7 : .4;
+    const arc = T('M-1 -2C-.64 -1 -.38 -1 0 -1C.38 -1 .64 -1 1 -2C.84 .05 .46 1 0 1C-.46 1 -.84 .05 -1 -2Z', m, y, w, unit);
+    const nick = T('M-2.2 -1.6L-1.1 -1.6L-1.25 -.08L-2 -.08Z', m, y, unit);
+    art += L(arc, INK, 2.3) + P(arc, FLESH[0]) + P(nick, INK);
+  } else {
+    art += L(grin, INK, 3) + P(grin, FLESH[0]) + P(`M${m} ${f(low - thick * .4)}C${f(m + c * .4)} ${f(low - thick * .4)} ${f(m + c * .8)} ${f(up + (low - up) * .6)} ${f(m + c)} ${up}${back(low + 1, 1).replace(/C[^C]*Z$/, '')}L${m} ${f(low + 1)}Z`, FLESH[1], 'fill-opacity=".55"');
+    // Cut with a knife, like a lantern's: one tooth left standing above, one below, and the rest is an open grin.
+    const s = c / 13.4, tooth = (u, up2) => { const x = m + u * s, y = low - thick / 2 - u * u * .045 * (half ? 1 : 1.3) / s, w = 2.1 * Math.max(1, s * .9), a = up2 ? y - thick * .72 : y + thick * .72, b = y + (up2 ? .5 : -.5); return `M${f(x - w)} ${f(a)}L${f(x + w)} ${f(a)}L${f(x + w * .8)} ${f(b)}L${f(x - w * .9)} ${f(b)}Z`; };
+    for (const [u, up2] of [[-4.6, true], [4.2, false]]) art += P(tooth(u, up2), INK);
+  }
   let q = paint(art); const rim = half ? null : insetOf(who);
   if (half) q = over(paint(L(slice, INK, 4.4)), within(q, slice)), q = within(q, 'M-40 -60L44 -60L44 30L-40 30Z', own);
   else q = within(q, rim);

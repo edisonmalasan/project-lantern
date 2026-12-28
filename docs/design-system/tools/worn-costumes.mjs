@@ -1,4 +1,4 @@
-// Turnip Grin and Wooden Head on the Lantern Spirit: their sheet, its list and the pictures that show them.
+// Worn finds on the Lantern Spirit. Make the sheet, its list and the pictures that show them.
 //   node docs/design-system/tools/worn-costumes.mjs          make all
 //   node docs/design-system/tools/worn-costumes.mjs check    are they up to date; do they keep the rule for what is worn on the head; are players still told apart
 import assert from 'node:assert/strict';
@@ -14,6 +14,9 @@ import { save } from './side-ground-view.mjs';
 import { light } from './night-twin-view.mjs';
 import { drawn, real } from './drawn.mjs';
 import { CELL, FOUR, SCALE, pieces } from './worn-costume-parts.mjs';
+import { findCuts, findHeight, finds } from './worn-finds.mjs';
+import { wearing, findScenes } from './worn-finds-view.mjs';
+import { checkFinds } from './worn-finds-check.mjs';
 
 const Mask = createRequire(import.meta.url)('../art/mask-art.js');
 const path = name => fileURLToPath(new URL('../' + name, import.meta.url));
@@ -23,9 +26,19 @@ const wrong = [], need = (ok, words) => ok || wrong.push(words);
 
 // ---------------------------------------------------------------- The sheet
 function build() {
-  const w = CELL.w * SCALE, h = CELL.h * SCALE, width = 4 + 4 * (w + 4), height = 4 + 2 * (h + 4), data = Buffer.alloc(width * height * 4);
-  const parts = pieces.map(p => { const x = 4 + FOUR.indexOf(p.who) * (w + 4), y = 4 + (p.hat ? 1 : 0) * (h + 4), q = p.draw().bytes(); for (let v = 0; v < h; v++) q.data.copy(data, ((y + v) * width + x) * 4, v * w * 4, (v + 1) * w * 4); return { name: p.name, x, y, width: w, height: h, hingeX: CELL.x * SCALE, hingeY: CELL.y * SCALE }; });
-  return { png: { width, height, data }, list: { name: 'worn-costumes', pixelsPerUnit: SCALE * 100, ghost: GHOST, width, height, parts } };
+  const w = CELL.w * SCALE, h = CELL.h * SCALE, width = 4 + 4 * (w + 4), y = 4 + 2 * (h + 4);
+  const height = y + findHeight + 4, data = Buffer.alloc(width * height * 4), parts = [];
+  function add({ name, draw, width: cw, height: ch, hingeX, hingeY }, x, y) {
+    const q = draw().bytes();
+    assert(x + cw + 4 <= width && y + ch + 4 <= height && !((x | y | cw | ch) % 4));
+    for (let v = 0; v < ch; v++) q.data.copy(data, ((y + v) * width + x) * 4, v * cw * 4, (v + 1) * cw * 4);
+    parts.push({ name, x, y, width: cw, height: ch, hingeX, hingeY });
+  }
+  for (const p of pieces) add({ ...p, width: w, height: h, hingeX: CELL.x * SCALE, hingeY: CELL.y * SCALE },
+    4 + FOUR.indexOf(p.who) * (w + 4), 4 + (p.hat ? 1 : 0) * (h + 4));
+  let x = 4;
+  for (const p of findCuts()) { add(p, x, y); x += p.width + 4; }
+  return { png: { width, height, data }, list: { name: 'worn-costumes', pixelsPerUnit: SCALE * 100, ghost: GHOST, width, height, parts, finds } };
 }
 const made = only ? { list: JSON.parse(readFileSync(file + '.json')) } : build();
 if (!only && action === 'make') { writePng(file + '.png', made.png); writeFileSync(file + '.json', JSON.stringify(made.list, null, 2) + '\n'); }
@@ -73,6 +86,15 @@ function check() {
   const bare = FOUR.map(w => whole(w, [])), worn = FOUR.map(w => whole(w, ['grin', 'hat'])); let least = [1e9], own = 0;
   FOUR.forEach((a, i) => { own = Math.max(own, apart(worn[i], bare[i])); FOUR.forEach((b, j) => { if (i === j) return; for (const [q, words] of [[worn[j], 'both in costume'], [bare[j], 'one in costume']]) { const d = apart(worn[i], q); if (d < least[0]) least = [d, a, b, words]; } }); });
   need(least[0] >= 25, `Outlines too alike: ${least[1]} and ${least[2]}`); need(own < least[0] / 2, 'A costume changes an outline too much'); console.log(`A costume changes a player's outline by ${own.toFixed(1)}% at most. The nearest two players: ${least[1]} and ${least[2]}, ${least[0].toFixed(1)}% (${least[3]})`);
+  for (const pose of ['idle', 'run', 'fall']) {
+    const outlines = FOUR.map(who => {
+      const q = wearing(who, { pose, slow: true, up: true, seconds: .1, step: .5 }, { cuts, glow: 0, light: {}, unit: UNIT });
+      return Uint8Array.from({ length: q.w * q.h }, (_, i) => q.p[i * 4 + 3] >= .5);
+    });
+    const near = Math.min(...outlines.flatMap((a, i) => outlines.slice(0, i).map(b => apart(a, b))));
+    need(near >= 25, 'Outlines too alike with both finds in ' + pose);
+    console.log(`Both finds, ${pose}: nearest outlines ${near.toFixed(1)}% apart`);
+  }
 }
 
 // ---------------------------------------------------------------- The pictures
@@ -84,7 +106,16 @@ function figure(who, pose, worn, glow, { k = UNIT, dark = [1, 1, 1], left = fals
 function ghost(who, worn, glow, dark) { const page = new Picture(200, 260); lay(page, drawn(Mask.floating({ who, x: 100, y: 130, scale: UNIT }), 200, 260), move(0, 0)); dress(page, who, worn, [100, 130], 0, UNIT, { dark: dark.map(v => v * .85), much: GHOST }); return page; }
 const both = ['grin', 'hat'], crow = (() => { const png = readPng(path('art/crowcoat/crowcoat-cuts.png')), list = JSON.parse(readFileSync(path('art/crowcoat/crowcoat-cuts.json'))); return Object.fromEntries(['coat', 'basket', 'boot'].map(n => { const [l, t, r, b] = list[n].box; return [n, { q: cutOf(png, [l, t, r - l, b - t]), x: list[n].pivot[0] - l, y: list[n].pivot[1] - t }]; })); })();
 function crowcoat(page, x, floor, dark) { for (const [n, dx, up, k] of [['boot', -.18, 0, .18], ['boot', .14, 0, .18], ['coat', 0, .25, .182], ['basket', .024, 1.32, .164]]) { const c = crow[n]; lay(page, c.q, chain([k, 0, 0, k, x + dx * B, floor - up * B], move(-c.x, -c.y)), { dark }); } }
+const props = new Map();
+function prop(sheet, name) {
+  if (!props.has(name)) {
+    const list = JSON.parse(readFileSync(path(sheet + '.json'))), p = list.parts.find(p => p.name === name);
+    props.set(name, { ...p, ppu: list.pixelsPerUnit, q: cutOf(readPng(path(sheet + '.png')), [p.x, p.y, p.width, p.height]) });
+  }
+  return props.get(name);
+}
 const scenes = [
+  ...findScenes(FOUR),
   { name: 'worn-costumes', title: 'Turnip Grin and Wooden Head  /  standing', wide: 32, floor: 250, lamps: [3.5, 10.5, 17.5, 24.5], paint(s) {
     [['Nothing worn', []], ['Turnip Grin', ['grin']], ['Wooden Head', ['hat']], ['Both', both]].forEach(([words, worn], i) => { FOUR.forEach((who, j) => s.who(who, 1.2 + i * 7.2 + j * 1.6, worn)); s.say(3.6 + i * 7.2, words); });
     s.crow(30.4); s.say(30.4, 'Crowcoat, a Mob');
@@ -101,6 +132,13 @@ function render(scene, dim, warm, flat, grey, land, labels, top) {
   const w = Math.round(scene.wide * B), h = scene.floor + 50, lamps = warm ? scene.lamps : [scene.wide + 40], page = flat ? new Picture(w, h) : background(w, h, scene.floor, dim, lamps), glow = flat ? 0 : dim ? .3 : .075;
   const dark = x => flat ? [1, 1, 1] : light(land, dim, warm ? .36 : 1, dim ? Math.max(0, 1 - Math.min(...lamps.map(l => Math.abs(x - l))) / 7) : 0);
   scene.paint({
+    find: (who, x, state, up = 0) => {
+      const light = state.ghost ? { dark: dark(x).map(v => v * .85), much: GHOST } : { dark: lit(dark(x)) };
+      const pick = state.pose === 'dig' && prop('../sandbox/look/step-1/hand', 'hand-bell-pick');
+      const hook = state.pose === 'swing' && prop('../../game/Assets/Lantern/Resources/Drawn/signs', 'hook');
+      const q = wearing(who, state, { cuts, pick, hook, glow, light, unit: UNIT });
+      lay(page, q, move(Math.round(x * B) - q.w / 2, Math.round(scene.floor - up * B) - 184 * (state.zoom ?? 1)));
+    },
     who: (who, x, worn, pose = 'idle', up = 0, left = false) => lay(page, figure(who, pose, worn, glow, { dark: dark(x), left }), move(Math.round(x * B) - 100, Math.round(scene.floor - up * B) - 190)),
     ghost: (who, x, worn) => lay(page, ghost(who, worn, glow, dark(x)), move(Math.round(x * B) - 100, scene.floor - 190)), crow: x => crowcoat(page, x * B, scene.floor, dark(x)),
     close: (who, x, worn, eyes) => lay(page, figure(who, 'idle', worn, glow, { k: UNIT * 3, w: 620, h: 560, x: 310, y: 510, dark: dark(x), eyes }), move(Math.round(x * B) - 310, scene.floor - 510)),
@@ -123,5 +161,6 @@ if (only) proof(scenes.find(v => v.name === only));
 else {
   const pictures = Promise.all(scenes.map(async v => need(await new Promise(done => spawn(process.execPath, [fileURLToPath(import.meta.url), action, v.name], { stdio: 'inherit' }).on('exit', done)) === 0, 'Picture ' + v.name)));
   check(); await pictures;
+  checkFinds(cuts, UNIT);
 }
 assert(!wrong.length, '\n' + [...new Set(wrong)].join('\n'));
