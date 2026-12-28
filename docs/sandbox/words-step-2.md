@@ -703,7 +703,7 @@ For [ticket 2L](ticket-nobody-home.md). What you see has no words: the glow, wha
 | Key | Name | `.card` |
 |---|---|---|
 | `item.house_nail` | House nail | Holds whatever would like to stay. |
-| `item.latchkey` | Latchkey | Warm, as if somebody had just come home. |
+| `item.latchkey` | Latchkey | Going home takes you to your bed. If you cannot use it, you return to your last lamp. |
 | `item.house_door` | House door | It has a sign: EMPTY. |
 | `item.house_table` | House table | It has a sign: EMPTY. |
 | `item.house_chair` | House chair | It has a sign: EMPTY. |
@@ -712,7 +712,7 @@ For [ticket 2L](ticket-nobody-home.md). What you see has no words: the glow, wha
 | `item.house_lamp` | House lamp | It has a sign: EMPTY. |
 | `mob.nobody_home` | Nobody Home | An empty house that wants somebody to live in it. |
 
-**The *Latchkey* promises nothing yet,** because it does nothing yet. When going home is built, its card becomes *Hold heal for 3 seconds, and you are at your own bed.*
+**The *Latchkey*** has its card from [going home](ticket-going-home.md#5-every-line-of-text), slice 8. It works while it is worn.
 
 If the House furniture becomes a skin on the Timber pieces, the names stay and only the keys may change. *House nail* and *Latchkey* are plain words; nobody has searched them.
 

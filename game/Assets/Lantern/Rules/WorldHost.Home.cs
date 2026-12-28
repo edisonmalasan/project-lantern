@@ -130,7 +130,7 @@ namespace Lantern.Rules
         }
 
         // The Latchkey counts while it is worn, hidden too. It changes nothing for whoever falls or comes in.
-        private static bool WearsHomeKey(Guest guest) => false;
+        private static bool WearsHomeKey(Guest guest) => guest.Who.Bag.IsWearing(ItemKind.Latchkey);
 
         // They changed what they wear, which ends the hold. If that was the key, their way home is another one.
         private void StopHomeAfterWearing(Guest guest) =>

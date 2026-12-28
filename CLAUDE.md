@@ -241,7 +241,9 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 
 Rules only (#101, `docs/sandbox/ticket-going-home.md`, slices 7a and 7b). While `WorldGuest.BedAt(body)` gives a bed and they stand still outside build mode, show `help.rest_here`; Interact calls `Rest(body)`. On `RestAnswered` show `bed.mine` for `Rested`, `bed.missing` for `NoBed` and `home.retry` for `Retry`. No night passes and nobody lies down.
 
-`SavedWorld.Beds` keeps, for each character, the bed they rested in last in this World. Touching a bed changes only `Lamps`. The bed may be gone: ask when somebody goes home. Nothing goes there yet, that is the *Latchkey* (slice 8).
+`SavedWorld.Beds` keeps, for each character, the bed they rested in last in this World. Touching a bed changes only `Lamps`. The bed may be gone: the Host asks when somebody goes home.
+
+**The *Latchkey*** (slice 8) is an Accessory: whoever wears it, hidden too, goes home to that bed. While `WorldGuest.HomeKey` is true, show `home.key_full` or `home.key_low` until the preview comes. `HomeAnswer` is then `Bed` (`help.bed_filling`) or `MissedBed` (`bed.missed`: no bed there, or no room at either end, so to the last lamp); without the key it is `Lamp`. The hold goes on after each of the three. If the bed, the lamp or the key changes meanwhile, it ends with `Changed`, and only a fresh press leads elsewhere. `HomeSigns` says for each friend whether to draw a small bed or a lamp over them. Falling and coming in always go by `Lamps`.
 
 ### Crumb the baker
 
@@ -485,7 +487,7 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 - Keep one `NobodySigns` per PC. Each picture call `Read` with `WorldGuest.PartsOf(NobodyHome.Number)` and the time in seconds. Once `Visible`, show all three bar signs and fill the ones named by `Light`, `Table` and `Chair`. While `Glowing` has a value, use `Glow` for its fill and light `Left` to `Right` at `Floor`. A furnishing part gives the middle of the lower edge. A tipped thing with the turn has its own kind until the Gust ends. The Host alone counts the ten seconds and awards the share.
 - On a win the shutters go back and the Host reserves the whole house until the ground, doors and lintels are clear. Draw `NobodyHouse.Outline(state)` while it has a value. Show `home.wait` only when `house.ShowsWait(state, own)`. Each PC hears `WorldGuest.HomeIsYours` once on completion for `home.yours`. Joining a finished house is silent.
 - `WorldSession` queues saves on `WorldHost.HouseChanged` for the win and the completed room. A pending win resumes on opening. A finished one keeps later edits.
-- Every connected participant gets 12 House nails. Their first win also gives the Latchkey. It has no travel action yet. A prize without weapons keeps earlier cards open. Use `WorldGuest.HomePrizeOwed` for `quest.reward_owed` on the winning step only. Each PC hears it only if its own share could not all fit.
+- Every connected participant gets 12 House nails. Their first win also gives the Latchkey (see A bed of one's own). A prize without weapons keeps earlier cards open. Use `WorldGuest.HomePrizeOwed` for `quest.reward_owed` on the winning step only. Each PC hears it only if its own share could not all fit.
 - At the workbench one House nail and six Timber make any one of the six House pieces. They use the same `ObjectKind` as their plain counterparts. Use the placed `WorldObject.Thing` for the picture and for what comes back.
 
 ### Find each other
