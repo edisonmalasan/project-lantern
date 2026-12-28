@@ -16,7 +16,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | 10 (`LostThing`, 2R) | **11** |
 | `HurtOf` | `Life.cs` | **7** (`Cactus`, #81) | — | **8** |
-| `Messages.Version` | `Messages.cs` | **59** (`feat/conker` merged `9103a643`) | 58 (#93 slice 6 — bumps past live at merge), 60 (paint strokes, #95), 61 (2R-1, #98), 62 (#93 slice 8), 63 (Thigh Bone, #91), 64 (Peg 2J-1, #99), 65 (Camel Spit, #91) | **66** |
+| `Messages.Version` | `Messages.cs` | **61** (#93 slice 6, merged after paint strokes 60) | each of these takes the next number above the live one at its merge: 61 (2R-1, #98), 62 (#93 slice 8), 63 (Thigh Bone, #91), 64 (Peg 2J-1, #99), 65 (Camel Spit, #91) | **66** |
 | `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | 17 Peg 2J-1 (`#99`), 18 Ask Crumb slice 2 (`#100`), 19 the Night 2R-1 (`#98`), 20 3H.1. **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used | **21** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
@@ -27,7 +27,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 
 | Format | Current (`next-playtest`) | Open branches / history |
 |---|---|---|
-| `Messages.Version` | **59** (`feat/conker` merged `9103a643`) | 56 `feat/crumb-return`, 57 `feat/cactus-pricks` (#81), 59 `feat/conker` (#91); queued/open: 58 (#93 s6 — bumps past live at merge), 60 (#95 s3), 61 (`2R-1`), 62 (#93 s8), 63 (Thigh Bone), 64 (Peg `2J-1`), 65 (Camel Spit). Next free **66** |
+| `Messages.Version` | **61** (#93 slice 6) | 56 `feat/crumb-return`, 57 `feat/cactus-pricks` (#81), 59 `feat/conker` (#91); 60 paint strokes (#95), 61 #93 slice 6; open, each to be raised above the live one: 61 (`2R-1`), 62 (#93 s8), 63 (Thigh Bone), 64 (Peg `2J-1`), 65 (Camel Spit). Next free **66** |
 | `SaveFile.Version` (World & character) | **15** (`TrapVersion`) | 9 face, 10 rooms, 11 Crumb (`ResidentVersion`), 12 personal chests (`PersonalVersion`), 13 paint (`PaintVersion`), 14 shop (`ShopVersion`), 15 traps (`TrapVersion`); reserved: 16 (`2R-1`), 17 (Peg), 18 (Ask Crumb s2). Next free **19** |
 | `PackedChunk.Version` | **2** | 1 base 6-row Chunk, 2 adds Block & wall paint, **3** reserved for liquids |
 | `Saves.KnownKinds` | **5** | Shared across all new kinds since the last game with players (`WithHammers = 5` in `SaveFile.cs`) |

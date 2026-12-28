@@ -1,0 +1,367 @@
+# Nobody Home, #93 slice 6. Each change must be noticed on its own.
+
+[[break]]
+name = "draw calm and tilt as ordinary attacks"
+file = "game/Assets/Lantern/Rules/NobodyAttacks.cs"
+old = "built.Where(move => (int)move <= (int)NobodyMove.Fetch).ToArray()"
+new = "built"
+
+[[break]]
+name = "accept move six"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "attack.Move > (int)NobodyMove.Tilt"
+new = "attack.Move > 6"
+
+[[break]]
+name = "leave the Ghost standing"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = " || kind == MessageKind.Sit;"
+new = ";"
+
+[[break]]
+name = "let the Ghost use the door"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = " || kind == MessageKind.Sit;"
+new = " || kind == MessageKind.Sit || kind == MessageKind.UseDoor;"
+
+[[break]]
+name = "accept a previous fight"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = " || bosses[NobodyHome.Number].Now.Since != since"
+new = ""
+
+[[break]]
+name = "trust a position the Host never saw"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = "asked.IsFarFromThere || "
+new = ""
+
+[[break]]
+name = "let an outsider sit before joining"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = "if (!homeFight.IsIn(asked.Player))"
+new = "if (homeFight.IsIn(asked.Player) && !IsHomeFighting)"
+
+[[break]]
+name = "let somebody waiting to wake spend a chair"
+file = "game/Assets/Lantern/Rules/NobodySeats.cs"
+old = "state != LifeState.Stands && state != LifeState.Ghost"
+new = "state != LifeState.Stands && state != LifeState.Ghost && state != LifeState.Waits"
+
+[[break]]
+name = "keep the old stove open during calm"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = "openStove = 0;"
+new = "stoveShuts = clock;"
+
+[[break]]
+name = "accept a door as a chair"
+file = "game/Assets/Lantern/Rules/NobodySeats.cs"
+old = " || !chair.Type.IsRoomChair"
+new = ""
+
+[[break]]
+name = "use the whole room as the reach"
+file = "game/Assets/Lantern/Rules/NobodySeats.cs"
+old = "if (body.Reaches(new Spot(seat.X + x, seat.Y + y)))"
+new = "if (width > 0)"
+
+[[break]]
+name = "take a stool at the wrong end of a bench"
+file = "game/Assets/Lantern/Rules/NobodySeats.cs"
+old = " && p.X == seat.X && p.Y == seat.Y"
+new = ""
+
+[[break]]
+name = "accept an old bench where a chair now stands"
+file = "game/Assets/Lantern/Rules/NobodySeats.cs"
+old = "if (bench == 0)"
+new = "if (bench == 0 || objects[seat]?.Type.IsRoomChair == true)"
+
+[[break]]
+name = "let a player sit again"
+file = "game/Assets/Lantern/Rules/NobodySeats.cs"
+old = " || part.Sitter == player"
+new = ""
+
+[[break]]
+name = "refund the seat when the chair is replaced"
+file = "game/Assets/Lantern/Rules/NobodySeats.cs"
+old = "|| part.X == seat.X && part.Y == seat.Y"
+new = ""
+
+[[break]]
+name = "allow a second sitter during calm"
+file = "game/Assets/Lantern/Rules/NobodySeats.cs"
+old = " || part.Kind == (byte)NobodyPart.Calm"
+new = ""
+
+[[break]]
+name = "sit on a tipped chair with the turn"
+file = "game/Assets/Lantern/Rules/NobodySeats.cs"
+old = " || part.Kind == (byte)NobodyPart.TippedTurnChair"
+new = ""
+
+[[break]]
+name = "only three players get a turn"
+file = "game/Assets/Lantern/Rules/NobodySeats.cs"
+old = "++spent >= 4"
+new = "++spent >= 3"
+
+[[break]]
+name = "offer a spent seat to a late arrival"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "NobodySeats.Check(new NobodyHouse(boss.Place), Objects, PartsOf(boss.Boss)"
+new = "NobodySeats.Check(new NobodyHouse(boss.Place), Objects, Array.Empty<BossPart>()"
+
+[[break]]
+name = "send the part number in place of the sitter"
+file = "game/Assets/Lantern/Rules/WorldHost.BossParts.cs"
+old = "writer.Write(part.Sitter.Value);"
+new = "writer.Write((int)part.Number);"
+
+[[break]]
+name = "forget the live bench number"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = "seat.X, seat.Y, bench);"
+new = "seat.X, seat.Y, 0);"
+
+[[break]]
+name = "calm lasts only a second"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = "clock + NobodyHome.CalmSeconds;"
+new = "clock + 1;"
+
+[[break]]
+name = "restart the moving set at an end"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = "gust.LeftAt((float)(clock - homeStrikeBegan)) - home.Whole.X"
+new = "0"
+
+[[break]]
+name = "leave a tipped lamp down"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = "StandFurnitureUp(clock);"
+new = "isSetGoingRight = gust.ToTheRight;"
+
+[[break]]
+name = "forget who sat when the calm ends"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = "seat.Number, 0, seat.X, seat.Y, seat.Sitter"
+new = "seat.Number, 0, seat.X, seat.Y, 0"
+
+[[break]]
+name = "allow late soot or a cancelled Slam to hurt"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = "dangers.Remove(HurtBy.Boss(NobodyHome.Number, order.Number));"
+new = ""
+
+[[break]]
+name = "a tilt keeps the calm active"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = "if (IsCalm)\n                EndCalm();"
+new = "if (IsCalm && !IsHomeFighting)\n                EndCalm();"
+
+[[break]]
+name = "leave the unlanded Fetch in flight"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodySit.cs"
+old = "homeStrike = null;"
+new = "homeStrikeBegan = clock;"
+
+[[break]]
+name = "keep the soot after an interruption"
+file = "game/Assets/Lantern/Rules/WorldGuest.NobodyHome.cs"
+old = "cough = null;"
+new = ""
+
+[[break]]
+name = "keep the ride after an interruption"
+file = "game/Assets/Lantern/Rules/WorldGuest.NobodyHome.cs"
+old = "ride = null;"
+new = ""
+
+[[break]]
+name = "stay seated on jumping"
+file = "game/Assets/Lantern/Rules/WorldGuest.NobodyHome.cs"
+old = "moves || jumps"
+new = "moves"
+
+[[break]]
+name = "stay seated on moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.NobodyHome.cs"
+old = "moves || jumps"
+new = "jumps"
+
+[[break]]
+name = "the hit leaves the player seated"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = "if (damage > 0)\n                        StandUp();"
+new = "if (damage < 0)\n                        StandUp();"
+
+[[break]]
+name = "the house draws players twice as fast"
+file = "game/Assets/Lantern/Rules/WorldGuest.NobodyHome.cs"
+old = "3 * seconds"
+new = "6 * seconds"
+
+[[break]]
+name = "a Ghost slides in a tilt"
+file = "game/Assets/Lantern/Rules/WorldGuest.NobodyHome.cs"
+old = "seconds <= 0 || !stands ||"
+new = "seconds <= 0 ||"
+
+[[break]]
+name = "let the tilt go on past three seconds"
+file = "game/Assets/Lantern/Rules/WorldGuest.NobodyHome.cs"
+old = "Math.Min(to, NobodyHome.TiltSeconds) - from"
+new = "to - from"
+
+[[break]]
+name = "reach column seven"
+file = "game/Assets/Lantern/Rules/NobodyFetch.cs"
+old = "float left = house.Whole.X + column"
+new = "float left = house.Whole.X + column - 1"
+
+[[break]]
+name = "the shadow goes beyond the right edge"
+file = "game/Assets/Lantern/Rules/NobodyFetch.cs"
+old = "left, left + 2, floor"
+new = "left, left + 3, floor"
+
+[[break]]
+name = "make the way between shadows narrower"
+file = "game/Assets/Lantern/Rules/NobodyFetch.cs"
+old = "Math.Abs(x - left) >= 4"
+new = "Math.Abs(x - left) >= 3"
+
+[[break]]
+name = "the tie at eleven goes right"
+file = "game/Assets/Lantern/Rules/NobodyFetch.cs"
+old = "first <= 11 ? 10 : 12"
+new = "first < 11 ? 10 : 12"
+
+[[break]]
+name = "the warning ends too late"
+file = "game/Assets/Lantern/Rules/NobodyFetch.cs"
+old = "Warning = 0.8f;"
+new = "Warning = 0.9f;"
+
+[[break]]
+name = "the Fetch lands immediately"
+file = "game/Assets/Lantern/Rules/NobodyFetch.cs"
+old = "Length = Warning + Uncle.PipFalls;"
+new = "Length = Warning;"
+
+[[break]]
+name = "the shadow hurts"
+file = "game/Assets/Lantern/Rules/NobodyFetch.cs"
+old = "time < Warning || time > Length"
+new = "time < 0 || time > Length"
+
+[[break]]
+name = "the shadow is harmless even at impact"
+file = "game/Assets/Lantern/Rules/NobodyFetch.cs"
+old = "time > Length"
+new = "time >= Length"
+
+[[break]]
+name = "aim through the table"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFetch.cs"
+old = "objects[at] != null || "
+new = ""
+
+[[break]]
+name = "bring a bench first"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFetch.cs"
+old = "return NobodyPart.HenHouse;"
+new = "return NobodyPart.Bench;"
+
+[[break]]
+name = "a barrel does not help to win"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFetch.cs"
+old = "kind == NobodyPart.Barrel ? 1 : -1"
+new = "-1"
+
+[[break]]
+name = "the letter box counts as a table"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFetch.cs"
+old = "kind == NobodyPart.Barrel ? 1 : -1"
+new = "kind == NobodyPart.Barrel || kind == NobodyPart.LetterBox ? 1 : -1"
+
+[[break]]
+name = "throw the glowing bench out first"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFetch.cs"
+old = "fetched.First(piece => !HasTurn(piece))"
+new = "fetched.Last()"
+
+[[break]]
+name = "keep an extra prop"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFetch.cs"
+old = "if (fetched.Count == 2)"
+new = "if (fetched.Count == 3)"
+
+[[break]]
+name = "put a prop one row high"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFetch.cs"
+old = "home.Whole.X + column, home.Inside.Y)"
+new = "home.Whole.X + column, home.Inside.Y + 1)"
+
+[[break]]
+name = "a blow leaves the hen house inside"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFetch.cs"
+old = "RemoveFetched(piece);"
+new = ""
+
+[[break]]
+name = "a hit opens the stove only briefly"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyFetch.cs"
+old = "OpensTheStove(NobodyHome.TiltSeconds);"
+new = "OpensTheStove(NobodyHome.OpenAfterFetch);"
+
+[[break]]
+name = "throw two for two players"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "now.Players >= 3"
+new = "now.Players >= 2"
+
+[[break]]
+name = "throw just one for three players"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "now.Players >= 3"
+new = "now.Players >= 4"
+
+[[break]]
+name = "allow a hit through the glow"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "bool safe = HasTurn(piece) || piece.Tipped;"
+new = "bool safe = piece.Tipped;"
+
+[[break]]
+name = "open after Fetch as for a Cough"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "open = NobodyHome.OpenAfterFetch;"
+new = "open = NobodyHome.OpenAfterCough;"
+
+[[break]]
+name = "a Fetch takes the same as a Slam"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "NobodyMove.Fetch => NobodyHome.FetchDamage"
+new = "NobodyMove.Fetch => NobodyHome.SlamDamage"
+
+[[break]]
+name = "a tilt hurts"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "NobodyMove.Calm or NobodyMove.Tilt => 0"
+new = "NobodyMove.Calm => 0"
+
+[[break]]
+name = "a second look makes a second hit"
+file = "game/Assets/Lantern/Rules/WorldGuest.NobodyHome.cs"
+old = "houseHit = true;"
+new = "houseHit = false;"
+
+[[break]]
+name = "let the old seats stay spent into the next fight"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "seats.Clear();"
+new = ""

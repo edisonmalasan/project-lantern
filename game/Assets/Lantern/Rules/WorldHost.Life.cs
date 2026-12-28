@@ -240,6 +240,8 @@ namespace Lantern.Rules
                     {
                         NobodyMove.Gust => NobodyHome.GustDamage,
                         NobodyMove.Cough => NobodyHome.CoughDamage,
+                        NobodyMove.Fetch => NobodyHome.FetchDamage,
+                        NobodyMove.Calm or NobodyMove.Tilt => 0,
                         _ => NobodyHome.SlamDamage
                     });
             foreach (KeyValuePair<int, Bee> one in beesOut)

@@ -29,7 +29,7 @@ namespace Lantern.Rules
             homeFight = new BossFight(home.Holds, NobodyHome.HealsAfter);
             objects.Added += FurnitureAdded;
             objects.Removed += (it, kept) => FurnitureRemoved(it);
-            homeChooser = new NobodyChooser(n => Rolls.Pick(n), NobodyMove.Slam, NobodyMove.Gust, NobodyMove.Cough);
+            homeChooser = new NobodyChooser(n => Rolls.Pick(n), NobodyMove.Slam, NobodyMove.Gust, NobodyMove.Cough, NobodyMove.Fetch);
             SetBoss(isWon ? new BossState(NobodyHome.Number, home.Whole, BossPhase.Beaten, clock, 1, 0, 0) : Whole(BossPhase.Waiting, 1));
         }
 

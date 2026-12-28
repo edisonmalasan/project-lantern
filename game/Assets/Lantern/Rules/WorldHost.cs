@@ -691,7 +691,7 @@ namespace Lantern.Rules
         private static bool MayBeAskedFallen(MessageKind kind) => IsFree(kind) || kind == MessageKind.ToLamp || kind == MessageKind.Shove
             || kind == MessageKind.BeHit || kind == MessageKind.Hits || kind == MessageKind.ChooseCard || kind == MessageKind.MoveInBag
             || kind == MessageKind.Mark || kind == MessageKind.Wear || kind == MessageKind.TakeOff
-            || kind == MessageKind.SortBag;
+            || kind == MessageKind.SortBag || kind == MessageKind.Sit;
 
         /// <summary>Who asks, under which number, and from where.</summary>
         private readonly struct Asked
@@ -799,6 +799,13 @@ namespace Lantern.Rules
                     Spot spot = Messages.ReadSpot(r);
                     var saw = (ObjectKind)r.ReadByte();
                     return asked => UseObject(asked, ObjectRequest.Take(asked.Number, spot, asked.There.X, asked.There.Y, saw));
+                }
+                case MessageKind.Sit:
+                {
+                    double since = Messages.ReadTime(r);
+                    Spot seat = Messages.ReadSpot(r);
+                    byte bench = r.ReadByte();
+                    return asked => Finish(asked, Sit(asked, since, seat, bench));
                 }
                 case MessageKind.UseDoor:
                 {

@@ -611,8 +611,8 @@ new = 'setLeft = 0;'
 [[break]]
 name = "he never Gusts"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
-old = 'NobodyMove.Slam, NobodyMove.Gust, NobodyMove.Cough);'
-new = 'NobodyMove.Slam, NobodyMove.Cough);'
+old = 'NobodyMove.Slam, NobodyMove.Gust, NobodyMove.Cough, NobodyMove.Fetch);'
+new = 'NobodyMove.Slam, NobodyMove.Cough, NobodyMove.Fetch);'
 
 [[break]]
 name = "the Gust takes as much as the Slam"
@@ -906,8 +906,8 @@ new = 'Warned = new[] { ways[0] };'
 [[break]]
 name = "he never Coughs"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
-old = 'NobodyMove.Gust, NobodyMove.Cough);'
-new = 'NobodyMove.Gust);'
+old = 'NobodyMove.Gust, NobodyMove.Cough, NobodyMove.Fetch);'
+new = 'NobodyMove.Gust, NobodyMove.Fetch);'
 
 [[break]]
 name = "a Cough takes as much as a Slam"

@@ -30,13 +30,13 @@ What it means day to day:
 
 ## Where we are
 
-As of **2026-12-28, 16:00** on `next-playtest` (`e3231f43`, `rules` `52245918830` green). **Merged since 14:18:** `#94` live Crumb (`5adb0730`, closed), `#81` cactus (`42ccffca`, closed), `#91` Conker (`Messages 59`), `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures & Hammer/Peg words.
+As of **2026-12-28, 16:20** on `next-playtest` (`Messages 61`; `rules` `52254173334` green before the last merge). **Merged since 14:18:** `#94` live Crumb (`5adb0730`, closed), `#81` cactus (`42ccffca`, closed), `#91` Conker (`Messages 59`), `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures & Hammer/Peg words.
 
 **`feat/unity-world` (`3aed95f6`, `Messages 55`) adds wall/Block help, device checks and 36 shell mistakes** (`rules` `52224604763` green; **still never compiled in Unity**; needs merge-in of `9103a643`). See [unity-side.md](sandbox/unity-side.md) & [tickets.md](agents/tickets.md).
 
 - **Step 0 (The fight):** built (`StartScreen`, `Playable`, Old Hush); last Unity run cut off by crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)); 48 mask sheets + C# merged, never compiled.
 - **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** all rules-only Unity-half pieces, `feel-world-3`, `slope-grass`, 54+ BC7 sheets & both flat bag-icon sheets (`bag-icons-2.md` Art Director PASS) merged; **shell (`3aed95f6`) uncompiled in Unity**.
-- **Step 2 (First lands & home):** rules (`Messages` **60**, World file **15**; `#81`, `#92` & `#94` closed; `#91` Conker merged, Thigh Bone in count; `#93` s5 merged, s6 in count; `#95` s3 merged; `#98` `2R`, `#99` `2J` & `#100` `2I` in work), words, screens, painted Meadow & side-land ground, NPC/boss/trap art briefs & sounds 1–6 merged.
+- **Step 2 (First lands & home):** rules (`Messages` **61**, World file **15**; `#81`, `#92` & `#94` closed; `#91` Conker merged, Thigh Bone in count; `#93` s6 merged; `#95` s3 merged; `#98` `2R`, `#99` `2J` & `#100` `2I` in work), words, screens, painted Meadow & side-land ground, NPC/boss/trap art briefs & sounds 1–6 merged.
 - **Step 3 (Small World, 2000 × 600):** spec, places, numbers, final-word screens (`a339562a`), `3H.1` spec (`546f9c0f`), trap names & sounds, `3C.1–2`, `3F.1`/`3F.3`, `3S.1`+`3S.2` s1 & `3f.1` (`517fdefe`, commits say `#86` by mistake) merged ([decision 75](decisions.md)).
 - **Step 4 (4a Water, 4b Other evil):** 15 open questions settled ([decision 76](decisions.md)); **no tickets before step 3 is played in Unity**.
 - **Step 5 (5a Our city, 5b Wild nights):** designed on paper ([roadmap.md](sandbox/roadmap.md)); not built.
@@ -49,7 +49,7 @@ As of **2026-12-28, 16:00** on `next-playtest` (`e3231f43`, `rules` `52245918830
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
 | `next-playtest` (`9103a643`) | Merged: `#94` live Crumb (closed), `#81` cactus (closed), `#91` Conker, `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures, Hammer & Peg words | **59**, World **15** | `rules` `52245918830` green | Counts below |
-| `feat/nobody-fetch-sit` (`93fbc0ae`), `feat/peg-knocks` (`2b26ec2c`) | `#93` s6 Fetch & Sit; `#99` s1 Peg knocks | **58**, **64** (each merge takes a number above the live one); Peg `Save 17` | Green, Producer PASS | Counts running: `52241335532`, `52251552961` |
+| `feat/peg-knocks` (`2b26ec2c`) | `#99` s1 Peg knocks | **64** (each merge takes a number above the live one); Peg `Save 17` | Green, Producer PASS | Count running: `52251552961` |
 | `feat/thigh-bone` (`b620db8b`) | `#91` Thigh Bone, with a new test for its throw | **63** | `rules` `52251532110` running | Somebody else reads the Producer's test, then a new count |
 | `feat/ask-sources` (`76d19006`) → `feat/ask-met` (`81926566`) → `feat/ask-card` (`06d385e4`) | `#100` slices 1, 2 and 3, each on top of the one before | `Save 18` | Green, Producer PASS | Count of slice 1 running (`52253968022`) |
 | `feat/residents-wait` (`c1c7e6a2`) → `feat/peg-shop` (`2a90c737`) | `#99` slices 2 and 3, on top of `feat/peg-knocks` | `Save 17` | Green, Producer PASS | Counts |
