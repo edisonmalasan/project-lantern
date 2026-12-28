@@ -703,7 +703,7 @@ For [ticket 2L](ticket-nobody-home.md). What you see has no words: the glow, wha
 | Key | Name | `.card` |
 |---|---|---|
 | `item.house_nail` | House nail | Holds whatever would like to stay. |
-| `item.latchkey` | Latchkey | Warm, as if somebody had just come home. |
+| `item.latchkey` | Latchkey | Going home takes you to your bed. |
 | `item.house_door` | House door | It has a sign: EMPTY. |
 | `item.house_table` | House table | It has a sign: EMPTY. |
 | `item.house_chair` | House chair | It has a sign: EMPTY. |
@@ -712,7 +712,45 @@ For [ticket 2L](ticket-nobody-home.md). What you see has no words: the glow, wha
 | `item.house_lamp` | House lamp | It has a sign: EMPTY. |
 | `mob.nobody_home` | Nobody Home | An empty house that wants somebody to live in it. |
 
-**The *Latchkey* promises nothing yet,** because it does nothing yet. When going home is built, its card becomes *Hold heal for 3 seconds, and you are at your own bed.*
+**The *Latchkey*** has a second line, `item.latchkey.more`, below. Both come with [slice 8](ticket-going-home.md); until then the card is *Warm, as if somebody had just come home.*
+
+### Going home
+
+For [the ticket](ticket-going-home.md) (#101); how it looks is in [its own sheet](screens-going-home.md). Only the traveller reads these, but for the sign over them, which has no words.
+
+| Key | Text | When (`HomeResult`) |
+|---|---|---|
+| `controls.home` | Hold Heal for 3 seconds to go home when you cannot heal. | In the list of the controls |
+| `help.home_key` | Hold to go home | In place of `help.last_lamp`, with a Latchkey on |
+| `home.full` | Hold 3 seconds to return to your last lamp. | The ring begins, at full health |
+| `home.low` | Too little Light to heal. Hold 3 s for your last lamp. | The ring begins, hurt and short of Light |
+| `home.key_full` | Hold 3 seconds to go home. | The same two with a Latchkey on, until the Host says where to |
+| `home.key_low` | Too little Light to heal. Hold 3 seconds to go home. | |
+| `help.bed_filling` | Going to your bed... | Bed. Without a key it is `help.last_lamp_filling`: Lamp |
+| `bed.missed` | You cannot use your bed. Going to your last lamp... | MissedBed |
+| `home.heal` | Release and press again to heal. | Heal: the Host found enough Light |
+| `home.thread` | A thread is holding you here. | Thread |
+| `home.ghost` | Help your friend's Ghost first. | Ghost |
+| `home.changed` | Your way home changed. Try again. | Changed |
+| `home.blocked` | No room to stand by a lamp. | Blocked |
+| `home.night` | Wait until the Night of Lost Things ends. | Night |
+| `home.fight` | Get clear of the fight first. | Fight |
+| `home.bun` | Give Peg the bun first. | Bun |
+| `home.retry` | Stand still and try again. | Retry |
+| `help.rest_here` | Rest here to set your bed | At a bed |
+| `bed.mine` | This is your bed now. | Rested |
+| `bed.missing` | You cannot rest here. | NoBed |
+| `item.latchkey.more` | If you cannot use it, you return to your last lamp. | Under the Latchkey's card |
+
+- **Already there:** Boss is `refuse.boss_awake`, Hit is `map.hit`, ground that has not come is `refuse.not_arrived`. Lamp, Arrived and Cancelled need nothing more.
+- **Shorter than in the ticket:** `home.low` had 70 characters. The key's card is two lines with two keys, as it is drawn.
+- **Three have no number in the rules:** with the Postman's letter in your hands `home.night` comes, and with a thread on a twin `home.thread`. Both are true too. The Paper Man is not built.
+
+| Key | Text | When |
+|---|---|---|
+| `home.letter` | Deliver the letter first. | You carry the Postman's letter |
+| `home.twin` | Let go of the lost thing first. | Your thread is on a twin |
+| `home.paper` | Put the Paper Man down first. | You carry him |
 
 If the House furniture becomes a skin on the Timber pieces, the names stay and only the keys may change. *House nail* and *Latchkey* are plain words; nobody has searched them.
 

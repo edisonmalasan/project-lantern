@@ -16,6 +16,8 @@ namespace Lantern.Rules
         public HomeResult HomeAnswer { get; private set; }
         public int HomeSecondsLeft { get; private set; }
         public bool HomeRing => homeNumber != 0;
+        /// <summary>They wear the Latchkey: until the preview comes, say that they go home and not where to.</summary>
+        public bool HomeKey => character.Bag.IsWearing(ItemKind.Latchkey);
         public bool HomeLowLight => healPress.LowLight;
         public double HomeProgress(double now) => !HomeRing ? 0 : sentHeld ? 1 : healPress.Progress(now);
         public event Action<HomeResult> HomeChanged;
@@ -134,7 +136,7 @@ namespace Lantern.Rules
             }
             if (message.Stay != stay || message.Number != homeNumber || HomeAnswer == message.Result)
                 return;
-            if (message.Result != HomeResult.Lamp)
+            if (!message.IsPreview)
             {
                 homeNumber = 0;
                 healPress.Refused();

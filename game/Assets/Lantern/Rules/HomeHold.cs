@@ -11,7 +11,12 @@ namespace Lantern.Rules
         Ghost = 7, Changed = 8, Blocked = 9, Boss = 10, Night = 11, Hit = 12, Fight = 13, Bun = 14,
         /// <summary>To a Rest: this is their bed now, or they cannot rest there.</summary>
         Rested = 15, NoBed = 16,
-        // 17 and 18 belong to the Latchkey: docs/agents/numbers.md.
+        /// <summary>
+        /// Previews of whoever wears the Latchkey, as Lamp is of everybody else: to their own bed, or to their last lamp,
+        /// for they have no bed here or it has no room beside it.
+        /// </summary>
+        Bed = 17, MissedBed = 18,
+        /// <summary>They carry a letter with a door.</summary>
         Letter = 19
     }
 
@@ -23,21 +28,29 @@ namespace Lantern.Rules
         private const float ThreatWithin = 8;
         public readonly int Number;
         public readonly Body Start;
+        /// <summary>The preview that they were shown: Lamp, Bed or MissedBed.</summary>
+        public readonly HomeResult Route;
         private readonly ObjectKind kind;
         private readonly Spot origin;
         private readonly double began;
         private bool held;
 
-        public HomeHold(int number, double now, Body start, WorldObject lamp)
+        public HomeHold(int number, double now, Body start, HomeResult route, WorldObject lamp)
         {
             Number = number;
             Start = start;
+            Route = route;
             began = now;
             kind = lamp.Kind;
             origin = lamp.Spot;
         }
 
-        public bool SameLamp(WorldObject lamp) => kind == lamp.Kind && origin == lamp.Spot;
+        /// <summary>For friends to see.</summary>
+        public HomeSign Sign => Route == HomeResult.Bed ? HomeSign.Bed : HomeSign.Lamp;
+        public bool WithKey => Route != HomeResult.Lamp;
+
+        /// <summary>Whether this is what they were shown. Another free place beside it is fine.</summary>
+        public bool SameWay(HomeResult route, WorldObject lamp) => Route == route && kind == lamp.Kind && origin == lamp.Spot;
         public bool Expired(double now) => now >= began + Timeout;
         public bool Ready(double now) => held && now >= began + Seconds;
 

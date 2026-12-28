@@ -341,6 +341,39 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(bed, host.Session.Saved.Beds.Of(host.Character));
         }
 
+        [Test]
+        public void LatchkeyChangesNothingForWhoeverComesIn([Values] bool isTheHost)
+        {
+            Pc who = isTheHost ? host : NewGuest();
+            var saves = new Saves(who.Disk);
+            SavedCharacter character = saves.OpenCharacter(who.Character).It;
+            character.Bag.Put(20, new Stack(ItemKind.Latchkey, 1));
+            Assert.IsTrue(character.Bag.Wear(20, ItemKind.Latchkey));
+            saves.Save(character, Utc);
+            saves.Close(character);
+            (Spot bed, Body body) = OpensAtABed();
+            if (!isTheHost)
+                Joins(who);
+            host.Session.Host.See(who.Number, body);
+            Assert.IsTrue(who.Session.Me.Rest(body));
+            Play(0.5);
+            host.Session.Host.See(who.Number, new Body(FirstLampAt + 0.5f, Ground + 0.4f, 0.8f, 0.8f));
+            Play(0.5);
+            Assert.AreEqual(bed, host.Session.Saved.Beds.Of(who.Character));
+            if (isTheHost)
+            {
+                HostCloses();
+                OpensTheWorld();
+            }
+            else
+            {
+                Leaves(who);
+                Joins(who);
+            }
+            Assert.IsTrue(host.Session.Host.WhoIs(who.Number).Bag.IsWearing(ItemKind.Latchkey));
+            Assert.AreEqual(FirstLampAt + 1.5f, who.Session.StartsAt.Value.X);
+        }
+
         private BossState WakesBesideCrumb() =>
             new BossState(7, new Area(FirstLampAt, Ground, 6, 3), BossPhase.Fighting, now, 1, 500, 0);
 

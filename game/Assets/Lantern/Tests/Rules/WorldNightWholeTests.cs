@@ -102,7 +102,7 @@ namespace Lantern.Tests.Rules
             Hosts();
         }
 
-        // A file from before the Night (#98): without its part, closed as every file is.
+        // A file from before the Night (#98): without its part and the beds after it, closed as every file is.
         private byte[] FromBeforeTheNight(byte[] file)
         {
             byte[] old = file.SkipLast(4 + 4 + saved.Beds.Pack().Length + 4 + saved.Named.Pack().Length + 4 + saved.Night.Pack().Length).ToArray();
