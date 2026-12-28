@@ -1,0 +1,179 @@
+{
+ "name": "bag-icons-6",
+ "pixelsPerUnit": 56,
+ "width": 448,
+ "height": 168,
+ "parts": [
+  {
+   "name": "cactus",
+   "x": 0,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "saltwort",
+   "x": 56,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "one-more-coat",
+   "x": 112,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "hold-your-breath",
+   "x": 168,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "thumb-skates",
+   "x": 224,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "bucket-and-spade",
+   "x": 280,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "shopping-list",
+   "x": 336,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "parasol-hat",
+   "x": 392,
+   "y": 0,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "wooden-head",
+   "x": 0,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "snow",
+   "x": 56,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "frozen-soil",
+   "x": 112,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "ice",
+   "x": 168,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "sand",
+   "x": 224,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "sandstone",
+   "x": 280,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "cut-sandstone",
+   "x": 336,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "stone-wall",
+   "x": 392,
+   "y": 56,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "timber-wall",
+   "x": 0,
+   "y": 112,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "brick-wall",
+   "x": 56,
+   "y": 112,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  },
+  {
+   "name": "glass-wall",
+   "x": 112,
+   "y": 112,
+   "width": 56,
+   "height": 56,
+   "hingeX": 28,
+   "hingeY": 28
+  }
+ ]
+}
