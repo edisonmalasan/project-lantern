@@ -7,7 +7,7 @@ const restFeet = () => [step(0), step(0), step(0), step(0)];
 const round = v => +v.toFixed(4);
 
 // An offset in the parent's own coordinates. Both horns and the eye turn about the neck.
-function on(parent, name, right, down, turn = 0, sx = 1, sy = 1, light = 1) {
+export function on(parent, name, right, down, turn = 0, sx = 1, sy = 1, light = 1) {
   const a = parent.turn * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
   return { name, x: parent.x + c * right - s * down, y: parent.y + s * right + c * down,
     turn: parent.turn + turn, sx, sy, light };
@@ -52,20 +52,21 @@ function pose(p) {
   return out;
 }
 
-function clip(name, seconds, loop, times, sample) {
+export function clip(name, seconds, loop, times, sample) {
   let layers;
   const keys = times.map(time => {
-    const p = sample(loop && time === seconds ? 0 : time), parts = pose(p);
-    layers ??= parts.map(({ name, sx = 1, sy = 1, light = 1 }) => ({ name, sx, sy, light }));
+    const p = sample(loop && time === seconds ? 0 : time), parts = p.parts ?? pose(p);
+    layers ??= parts.map(({ name, sx = 1, sy = 1, light = 1, minHealth, grows }) =>
+      ({ name, sx, sy, light, minHealth, grows }));
     if (parts.length !== layers.length || parts.some((q, i) => q.name !== layers[i].name))
       throw Error('A part changed order in ' + name);
-    return { time: round(time), warning: p.glow ? 1 : 0,
+    return { time: round(time), warning: p.glow ? 1 : 0, growth: p.growth && round(p.growth),
       wings: p.flight === undefined ? 0 : 1 + Math.floor(time * 12) % 2,
       pose: parts.flatMap(q => [round(q.x), round(q.y), round(q.turn)]) };
   });
   return { name, loop, seconds: round(seconds), layers, keys };
 }
-const times = (seconds, n) => Array.from({ length: n + 1 }, (_, i) => seconds * (i / n));
+export const times = (seconds, n) => Array.from({ length: n + 1 }, (_, i) => seconds * (i / n));
 
 function breathe(t) {
   const a = sine(t / 2.4);

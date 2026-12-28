@@ -1,0 +1,89 @@
+{
+ "name": "crowcoat",
+ "pixelsPerUnit": 160,
+ "width": 1024,
+ "height": 312,
+ "parts": [
+  {
+   "name": "coat",
+   "x": 8,
+   "y": 8,
+   "width": 159,
+   "height": 220,
+   "hingeX": 81.3,
+   "hingeY": 203.8
+  },
+  {
+   "name": "basket",
+   "x": 175,
+   "y": 8,
+   "width": 103,
+   "height": 96,
+   "hingeX": 51.5,
+   "hingeY": 83.69
+  },
+  {
+   "name": "hayfork",
+   "x": 286,
+   "y": 8,
+   "width": 388,
+   "height": 92,
+   "hingeX": 24.82,
+   "hingeY": 42.39
+  },
+  {
+   "name": "crow-fly",
+   "x": 682,
+   "y": 8,
+   "width": 98,
+   "height": 79,
+   "hingeX": 48.79,
+   "hingeY": 46.03
+  },
+  {
+   "name": "crow-walk",
+   "x": 788,
+   "y": 8,
+   "width": 98,
+   "height": 67,
+   "hingeX": 50.11,
+   "hingeY": 60.71
+  },
+  {
+   "name": "rake",
+   "x": 8,
+   "y": 236,
+   "width": 206,
+   "height": 66,
+   "hingeX": 14.94,
+   "hingeY": 27.94
+  },
+  {
+   "name": "boot",
+   "x": 222,
+   "y": 236,
+   "width": 63,
+   "height": 63,
+   "hingeX": 26.65,
+   "hingeY": 55.76
+  },
+  {
+   "name": "crow-peek",
+   "x": 293,
+   "y": 236,
+   "width": 69,
+   "height": 55,
+   "hingeX": 24.4,
+   "hingeY": 44.17
+  },
+  {
+   "name": "pole",
+   "x": 370,
+   "y": 236,
+   "width": 256,
+   "height": 38,
+   "hingeX": 6.52,
+   "hingeY": 18.51
+  }
+ ]
+}

@@ -109,9 +109,11 @@ function list() {
   boxes(CUTS + 'oak-wood', 'oak-wood-', 77, 'plants and trees', { key: 'T' }); boxes(CUTS + 'oak-swing-wood', 'oak-wood-', 77, 'plants and trees', { key: 'T' }); boxes(AGAIN + 'oak-cuts', 'oak-leaves-', 77, 'plants and trees', { key: 'T' });
   for (const [sheet, layer] of [['clouds', 'clouds'], ['far', 'far hills'], ['middle', 'middle hills'], ['mill', 'middle hills'], ['hedges', 'hedges'], ['flowers', 'plants and trees'], ['hazel', 'plants and trees'], ['buried', 'ground']]) boxes(CUTS + sheet + '-cuts', sheet + '-', 77, layer);
   for (const who of ['gulp', 'crumb']) from(MOVING, who, 'painted', [[every(MOVING, who), 'mobs']], who + '-');
-  const ram = 'docs/design-system/art/hill-ram/';
-  from(ram, 'hill-ram', 'painted', [[every(ram, 'hill-ram'), 'mobs']], 'hill-ram-',
-    { motion: ram + 'hill-ram-motion.json' });
+  for (const mob of ['hill-ram', 'crowcoat', 'dandelion-owlet']) {
+    const dir = 'docs/design-system/art/' + mob + '/';
+    from(dir, mob, 'painted', [[every(dir, mob), 'mobs']], mob + '-',
+      { motion: dir + mob + '-motion.json' });
+  }
   // Which leaves hang on which oak, and where. Places are from the foot of the tree, right and up, in Blocks.
   // hook: the middle of its hook, from the foot too. The low oak carries it in its crown. All others under the lowest bend of the long bough: the hook's drawing reaches 0.7 up, and 0.1 of that lies behind the wood.
   const { points: { hook: bend }, pivot: thick } = json(join(base, 'art/meadow-cuts/wood-cuts.json')).hook, hangs = o => { const b = o.boughs.find(q => q.piece === 'hook'); return b ? { right: round(b.at[0] + (bend[0] - thick[0]) * b.scale / 77), up: round(b.at[1] - (bend[1] - thick[1]) * b.scale / 77 - .6) } : { right: 0, up: 5.5 }; };
