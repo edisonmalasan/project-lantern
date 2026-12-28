@@ -10,13 +10,13 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `MobKind` | `Mob.cs` | 44 (`FourHump`) | — | **45** |
 | `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | — | **41** |
 | Request (`MessageKind`) | `Messages.cs` | 201 (`SwingHand`) | 59 (2J), 60 (2K), 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome` | **202** |
-| Host message (`MessageKind`) | `Messages.cs` | **149** (`FriendHand`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S); **150** (`WorldCue`, in code on `feat/world-cues` `77c198f3` & `feat/unity-world` `bde28584`) | **151** |
+| Host message (`MessageKind`) | `Messages.cs` | **150** (`WorldCue`) | 137 (2I), 139 (2J), 140–141 (2K), 143–144 (2T), 145 (2S) | **151** |
 | `Refusal` | `Refusal.cs` | 26 (`NotForSale`) | — | **27** |
 | `MobAct` | `MobsThere.cs` | 25 (`Along`) | 26–27 (reserved for Postman 2T) | **28** |
 | `MobEnd` | `MobsThere.cs` | 3 (`OutOfReach`) | 4 (reserved for Postman 2T) | **5** |
 | `ThreadTo` | `ThreadEnd.cs` | 9 (`Helper`) | — | **10** |
 | `HurtOf` | `Life.cs` | 6 (`Trap`) | — | **7** |
-| `Messages.Version` | `Messages.cs` | **54** (`feat/friend-digs` merged) | **55** (`feat/world-cues` `77c198f3` & `feat/unity-world` `bde28584`), **56** (in code on `feat/crumb-return` `eb22d47d`, `#92` sent-home flag in `Resident`, no new message) | **57** |
+| `Messages.Version` | `Messages.cs` | **55** (`feat/world-cues` merged) | **56** (in code on `feat/crumb-return` `eb22d47d`, `#92` sent-home flag in `Resident`, no new message) | **57** |
 | `SaveFile.Version` | `SaveFile.cs` | **15** (`TrapVersion`) | — | **16** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
@@ -25,7 +25,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 
 | Format | Current (`next-playtest`) | Open branches / history |
 |---|---|---|
-| `Messages.Version` | **54** (`feat/friend-digs` merged) | Merge order: **55** `feat/world-cues` (`77c198f3`) → **56** `feat/crumb-return` (`eb22d47d`, sent-home flag in `Resident` 136, no new message). Bump by 1 on every merge that changes a message |
+| `Messages.Version` | **55** (`feat/world-cues` merged) | Merge order: **56** `feat/crumb-return` (`eb22d47d`, sent-home flag in `Resident` 136, no new message). Bump by 1 on every merge that changes a message |
 | `SaveFile.Version` (World & character) | **15** (`TrapVersion`) | 9 face, 10 rooms, 11 Crumb (`ResidentVersion`), 12 personal chests (`PersonalVersion`), 13 paint (`PaintVersion`), 14 shop (`ShopVersion`), 15 traps (`TrapVersion`) |
 | `PackedChunk.Version` | **2** | 1 base 6-row Chunk, 2 adds Block & wall paint, **3** reserved for liquids |
 | `Saves.KnownKinds` | **5** | Shared across all new kinds since the last game with players (`WithHammers = 5` in `SaveFile.cs`) |
@@ -108,7 +108,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | 143–145 | Reserved (not in code) | 143–144 Postman (2T slice 3+), 145 `Boot` (2S) |
 | 146–148 | Merged | `Trap` (146, 3C.2), `Left` (147, 3S.2 slice 1), `MobHit` (148, `#69` merged `f309c523`) |
 | 149 | Merged | `FriendHand` (149, U10) |
-| 150 | On `feat/world-cues`+ | `WorldCue` (150, S5 `#41`; in code on `77c198f3` & `bde28584`) |
+| 150 | Merged | `WorldCue` (150, S5 `#41`) |
 
 ## `Refusal`, `ThreadTo`, `HurtOf`, `SpiritMove`
 

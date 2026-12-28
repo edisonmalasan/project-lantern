@@ -225,6 +225,8 @@ namespace Lantern.Rules
             blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
             falls = new LooseFalls(world, objects, loose, IsKept, IsLent);
+            falls.Trickle += at => TellCue(WorldCue.Trickle, at);
+            falls.Lands += at => TellCue(WorldCue.Lands, at);
             threadTuning = threads ?? new ThreadTuning();
             threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
