@@ -87,8 +87,8 @@ new = "for (int i = 0; i < way.Count; i++)"
 [[break]]
 name = "hand: the stick places nothing"
 file = "game/Assets/Lantern/Rules/WorldHand.cs"
-old = "                        return spot;\n                return null;"
-new = "                        return null;\n                return null;"
+old = "                        return spot;\n                    rejected ??= spot;"
+new = "                        return null;\n                    rejected ??= spot;"
 
 [[break]]
 name = "hand: a place that will not do is not said"

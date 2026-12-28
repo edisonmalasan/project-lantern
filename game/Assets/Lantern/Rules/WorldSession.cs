@@ -102,6 +102,9 @@ namespace Lantern.Rules
         /// <summary>What went wrong with the last save, or with opening. Null: nothing did.</summary>
         public Exception SaveWrong { get; private set; }
 
+        /// <summary>EndGuest finishes a character save only after the Host has saved the visit.</summary>
+        public bool GuestSavedOnExit => State == WorldSessionState.Over && maySave && SaveWrong == null;
+
         /// <summary>Tell the player if it is not Fine, and from when it is (WorldSavedAt, CharacterSavedAt).</summary>
         public OpenedAs WorldOpenedAs { get; private set; }
 
