@@ -1,54 +1,177 @@
-# First Unity playtest: steps 1 to 3
+# First evening in the World
 
-Written 2026-12-26 by the Game Designer (AI) for the first time our World rules run inside Unity. Plain English, usable by a developer new to Unity. [The approved design](../design.md), [the Step 0 playtest guide](../playtest.md) and [STATE.md](../STATE.md) stand untouched.
+**Never run in Unity yet — this guide is for two players holding it on the first night once the build starts.** You need **two PCs on one home network** (or two copies on one PC). Steam invitations do not open this World yet.
 
-**What this first evening answers.** Does it feel good to dig through soft earth, swing between oaks and Firm Blocks with the Tether, build a small lit Base before the Dim falls, and come home to it with a friend? We are testing whether digging, building, swinging and coming home make two players lean forward and name what they want to try tomorrow — not whether every bug is gone. Every rule of steps 1 and 2 has passed automated tests without Unity, so this evening is our first honest look at how those rules feel in our hands.
+**Before you start.** On Windows, open Command Prompt, type `ipconfig`, and read the IPv4 Address line under your Wi-Fi or Ethernet adapter. Your friend types that address into **`Host address`** (or `127.0.0.1` if both copies run on one PC).
 
-## 1. Before anybody plays
+### Buttons (the only time you need this list)
 
-**The most important finding (checked in code, not guessed): no World can be seen in Unity yet.** Today's Unity project runs only Step 0 (the Bell boss room):
+| What | Keyboard and mouse | Controller |
+|---|---|---|
+| Walk | A, D, or Left and Right arrows | Left stick |
+| Jump | Space | A |
+| Drop down through a Platform | Hold S or Down arrow | Hold Left stick down |
+| Dash | Left Shift or K | RB or B |
+| Aim | Mouse | Right stick |
+| Use (dig, cut, place, pick back up) | Left mouse or H | RT |
+| Tether (swing, or pull a friend) | Right mouse or L | LT |
+| Give Light (while holding a friend) | F | Y |
+| Choose a bar slot | 1 to 8, or Mouse wheel | D-pad Left or Right |
+| Swap to or from Stray Hand | Q | Tap LB |
+| Pause menu | Escape | Start |
+| Fullscreen window | Alt + Enter | — |
 
-- **Scenes (`game/ProjectSettings/EditorBuildSettings.asset`, `game/Assets/Lantern/Scenes/`):** only `StartScreen.unity` and `Playable.unity` exist. There is no World scene.
-- **Menu and connection (`game/Assets/Lantern/Runtime/StartScreen.cs`, `GameSession.cs`, `GameSceneStart.cs`):** `StartScreen` offers only Play, Address, Join, Settings and Quit — no New World, Load World or Character picker. `GameSession` always opens `Playable` with `MaxPlayers = 2`, and `GameSceneStart` adds only `PauseMenu`, `RoomBoss` and `GameSound`.
-- **Runtime and drawing (`game/Assets/Lantern/Runtime/`):** zero Runtime scripts reference `WorldHost`, `WorldGuest`, `WorldMaker`, `SavedWorld`, `Block`, `Chunk`, `Bag`, `Recipe`, `WorldRooms`, `WorldResidents` or `WorldTraps`. The only four Runtime files importing `Lantern.Rules` are `Figure/SpiritFigure.cs`, `Figure/SpiritPictures.cs`, `Hud/PlayerDisplay.cs` and `Hud/SpiritIdentity.cs` (for player masks). Missing before a World appears on screen: a World scene, a FishNet bridge sending `WorldHost`/`WorldGuest` bytes, a Chunk/Block/back-wall/light/turf renderer with 2D colliders, World input (dig, place, quick bar, Bag, craft, Use) and Runtime views for Mobs, Residents, chests, lamps, stations and traps. All 54 PlayMode tests (`game/Assets/Lantern/Tests/PlayMode/`) test Step 0 only.
-- **Resources (`game/Assets/Lantern/Resources/`):** holds only Step 0 prefabs (`BellBoss`, `BossArena`, `TestRoom`, `LanternSpirit`, `LanternNetwork*`), Step 0 audio, Step 0 drawn sheets and the 48 new `Figures/` mask sheets (never compiled or imported in Unity yet). None of the painted Meadow sheets (`docs/design-system/pictures/meadow-*`, `docs/design-system/art/meadow-repaint-1`), first-World pictures or World/trap sounds (`docs/sounds/`) are in `Resources/` yet.
+### 1. Start, walk, and pull each other
+1. First player: press **`Play your World`** to wake beside a lit Lamp.
+2. Second player: type the IP address in **`Host address`** and press **`Join a friend`**.
+3. Walk left and right on the flat grass.
+4. Try short hops, full jumps, and dashes.
+5. Switch through slots 1 to 3 (tools, Stray Hand, two Lamps).
+6. Aim at your friend and tap Tether to pull them.
+7. Hold Tether on your friend to swing, or hold Give Light to pass Light.
+8. Have the pulled friend jump or dash to break free.
 
-### Ordered checklist before the evening (from [STATE.md](../STATE.md) and [unity.md](../design-system/unity.md))
+- *Look for:* Crisp stops, no Bell music, and both players moving smoothly.
+- *How did it feel?* How did moving, jumping and pulling your friend feel — anything sluggish, slippery or surprising?
+- *Write down if this happens:* _______________________________________________________________________
 
-1. **User (5 min, no Unity):** listen to the 5 short questions in [docs/sounds/README.md](../sounds/README.md) with headphones; free the PC (or confirm Unity Cloud) and push/pull before opening Unity.
-2. **Programmer + QA:** **Unity may not run on this PC before the Windows memory test ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)), or it runs in Unity's cloud. Those are the user's; everything else waits for one of them.** Once Unity can run, run `python tools/unity.py` once to compile the 48 `Figures/` mask sheets and the never-compiled `feat/mask-figures` PlayMode tests (`SpiritFigureTests.cs`, `SpiritLookTests.cs`), fix any compile or import error, and finish Step 0's clean run and zip (`#13`).
-3. **QA + Artist (User watching):** run the 8 mask checks from [STATE.md](../STATE.md) in `StartScreen` and `Playable`: (a) flame flicker while standing, running and turning; (b) player names legible over bright sky and snow; (c) tall flames behind hooks, the Bell and walls, with a friend's mask in front of your fire; (d) fire ducks and figure crouches under low ledges with nothing poking through; (e) own marker sits just above the fire and the thread leaves the hand, never inside a wall; (f) hit flash lights body and fire; (g) draw calls and texture memory with 2 players (28.5 MB for four is calculated).
-4. **Programmer (development build, 1920 × 1080, not the Editor):** measure painted-Meadow turf rebuild after digging ([unity.md](../design-system/unity.md#to-measure-on-the-first-day-unity-may-run) — 100 single digs, then 20 nine-Block digs; **fail if worst > 2 ms for 1 Block or > 4 ms for 9**), plus `#26`'s 2D collider and Chunk-load check.
-5. **Programmer + Artist:** wire the **minimum World slice in Unity** (from `#38` on): a World scene and StartScreen entry (New/Load World), FishNet byte bridge for `WorldHost`/`WorldGuest`, Chunk/Block/back-wall/light drawing and 2D colliders, dig/place/Tether-on-Blocks/quick-bar/Bag/craft/Use input, and readable views for Meadow Mobs, Crumb, chests, lamps, stations and Nobody Home.
-6. **QA + User (two PCs):** run the 5-minute `RealSteamTests` check and the two-PC invitation test in [Testing Steam invitations](../steam-testing.md) (no real Steam connection has ever run). If Steam blocks the evening, fall back to home-network IP `Join`.
+### 2. Steps, low stone roof, Platforms, and the high ledge
+1. Walk up and down the grass steps without jumping.
+2. Walk under the low stone overhang and watch your fire duck.
+3. Jump up the three Platforms.
+4. Hold Down to drop back through the Platforms one floor at a time.
+5. Jump left from the top Platform onto the lit ledge above the rock.
+6. Have your friend wait on the lowest Platform right below that ledge.
+7. Aim down at your friend and tap Tether to pull them up beside you.
+8. Try swinging from the Hook above the ledge too.
 
-## 2. The evening in short parts (about 50 to 60 minutes)
+- *Look for:* Steps climb smoothly, fire clears the rock, and nobody jumps up from below.
+- *How did it feel?* How did dropping through Platforms and pulling your friend up feel?
+- *Write down if this happens:* _______________________________________________________________________
 
-Pace follows [the first two hours](first-two-hours.md). Watch without helping; step in only if the game breaks. Keep a prepared mid-World save (Forge 2 and a room built) ready for Part D so the evening never stalls on brass digging.
+### 3. Three tall trees and the wide chasm
+1. Aim overhead and hold Tether to swing from tree Hook to tree Hook.
+2. Keep swinging across the wide chasm ahead using the two Hooks above it.
+3. Drop to the bottom once and climb the three left-wall Platforms out.
 
-### Part A — Alone: Dig, swing and set up camp (12–15 min; Bright 1)
-- **Do:** Start a new Small World alone. Break Scrap heaps, fell a tree, make a Workbench, dig down when Crumb knocks (minute 4), swing across oaks and Firm Blocks with the Tether, and build a lit room before Dim 1 (minute 15).
-- **Good answer:** Digging feels crisp yet slower than running; the Tether catches overhead oaks and Firm Blocks without snagging the floor; the player hears Crumb's knock and starts a Base without asking "what now?".
-- **Bad answer → change:** Digging feels sluggish or outruns walking → `Digging.LooseSpeeds` / `FirmSpeeds` (`game/Assets/Lantern/Rules/Digging.cs`). Tether snags the floor or flickers between Blocks → `ThreadAim.RoughlyAbove` / `Choose` (`game/Assets/Lantern/Rules/ThreadAim.cs`) or `TetherSettings` (`game/Assets/Lantern/Runtime/Tether/TetherSettings.cs`). 1-Block tunnels feel like stairs → `docs/sandbox/world.md` §1 (1-unit Block feel). Bright 1 drags → `WorldClock.BrightLasts` (`game/Assets/Lantern/Rules/WorldClock.cs`, shorten first Bright from 15 to 12 min). A normal shelter fails room rules → `RoomCheck.Least` / `LeastHigh` (`game/Assets/Lantern/Rules/RoomCheck.cs`).
+- *Look for:* A ring highlights the Hook ahead cleanly, and you can climb out.
+- *How did it feel?* How did chaining swings across the trees and chasm feel — where did speed carry or drop?
+- *Write down if this happens:* _______________________________________________________________________
 
-### Part B — Alone: First Dim, coming home and going down (12–15 min; Dim 1 → Bright 2)
-- **Do:** Survive Dim 1 (Crowcoats, Owlets, Moles), watch Crumb walk home, visit the crooked house's lit window (Nobody Home), then dig into the Sunk City for brass and lampcaps.
-- **Good answer:** Dim feels tense and makes the lit Base feel welcoming; attacks are legible in the dark; dropping into the Sunk City feels like a clear shift in light and mood.
-- **Bad answer → change:** The Dim feels too empty or overwhelming → `SpawnClock.LitEvery` / `DimEvery` / `DeepEvery` (`game/Assets/Lantern/Rules/SpawnClock.cs`). Caves unreadable or lamps too weak → `Light.DaylightInTheBright` / `DaylightInTheDim` / `Full` (`game/Assets/Lantern/Rules/Light.cs`). Crumb feels sluggish or lost → `ResidentState.StepSeconds` (`game/Assets/Lantern/Rules/ResidentState.cs`). Player falls > 4 times in Dim 1 → stage 1 Mob damage (`docs/sandbox/first-two-hours.md`, `game/Assets/Lantern/Rules/Mob.cs`).
+### 4. Digging, loose ground, and building back out
+1. Aim Tether at pale Silt and Rubble to see your thread slip off.
+2. Choose slot 1 and hold Use to dig Silt and Rubble.
+3. Chop down the lone tree with slot 1.
+4. Climb the grassy hill and dig down to flecks of Brass ore.
+5. Pick up the drops and choose Meadow soil or Timber in your bar.
+6. Hold Use below you to stack Blocks and climb back out.
 
-### Part C — With a friend (two PCs): Connect, roam, dig and swing together (12–15 min)
-- **Do:** Host invites Guest over Steam ([steam-testing.md](../steam-testing.md); fallback: home-network IP `Join`). Dig side by side, split toward the Whitewood or Dunes edge (21 s run), Tether to each other, pass Light, and — if traps are wired — walk one short Pin organ + Trip thread test World.
-- **Good answer:** Joining takes one accept; dug Blocks, placed lamps and moving figures agree on both screens; one player shouts when they hit snow or a trap; both use the Tether on each other without being reminded.
-- **Bad answer → change:** Steam invite fails or times out → `GameSession.SteamGiveUpSeconds` / `SteamLobby` (`game/Assets/Lantern/Runtime/GameSession.cs`, `Runtime/Steam/SteamLobby.cs`). Guest digging or pin dodges feel laggy or unfair → `BlockHost.Behind` (`game/Assets/Lantern/Rules/BlockHost.cs`) or `WorldTraps.SlackAlong` / `SlackAcross` (`game/Assets/Lantern/Rules/WorldTraps.cs`). Split-up friend is hard to find → off-screen friend arrow (`game/Assets/Lantern/Runtime/Hud/`, `docs/sandbox/first-two-hours.md`).
+- *Look for:* Soft earth breaks fast, loose Rubble falls, and pickups land in your bar.
+- *How did it feel?* How did digging soft ground versus stone feel, and what stood out when placing Blocks?
+- *Write down if this happens:* _______________________________________________________________________
 
-### Part D — With a friend: One real fight and coming home (12–15 min)
-- **Do:** Craft a stage 2 weapon (or load the prepared mid-World save), wake and fight Great-Uncle Gulp or Old Hush together, revive a Ghost at least once, bring drops home to the Base, and save and reopen the World once.
-- **Good answer:** Losing makes them ask for another try; Ghost revive creates real co-op tension; returning to the Base with drops makes them talk about what to build or explore next.
-- **Bad answer → change:** Brass digging stalls the evening → Forge 2 bar cost from 8 to 6 (`game/Assets/Lantern/Rules/Recipe.cs`, `docs/sandbox/first-two-hours.md`). Boss feels unfair or too spongy → `UncleHealth.cs`, `BossFight.cs` (`game/Assets/Lantern/Rules/`) or `BellSettings.asset` (`game/Assets/Lantern/Resources/BellSettings.asset`). Ghost revive feels clumsy → `LanternTether.Friend.cs` / `GhostView.cs` (`game/Assets/Lantern/Runtime/`).
+### 5. Dark cave, houses, deep room, and swinging home
+1. Drop down the Platform shaft into the dark cave.
+2. Choose slot 3 and Use to set a Lamp in the middle.
+3. Jump to grab the cave Hook and swing, then dig the Brass ore.
+4. Take your Lamp back with slot 1, then climb back out.
+5. Walk past the first timber house and fill the second roof gap.
+6. Cross the patio and climb down the far right shaft.
+7. Follow the warm glow down into the deep room below.
+8. Mine its Brass ore, then climb the Platforms back to the grass.
+9. From the patio, swing west along all the high sky Hooks home.
+10. Finish with **`Leave`** and **`Save and leave`**, then reopen **`Play your World`**.
 
-## 3. One-page observation sheet (one per evening)
+- *Look for:* Warm light pulls you below the cellar, sky Hooks reach home, and edits save.
+- *How did it feel?* What drew you into the cave and lower room, and how did the trip back home feel?
+- *Write down if this happens:* _______________________________________________________________________
 
-Use beside [the Step 0 sheet](../playtest-sheet.md). Write what players do and say, not interpretations.
+**Not in tonight's build yet (do not hunt for these):** Steam invitations for Worlds, the full Bag screen, crafting, opening chests or doors, sleeping in beds, naming characters or worlds, random Worlds, enemies, bosses, Stray Hand combat, townsfolk, day and night, falling hurt, Ghost revives, active cellar traps, music, and painted Meadow art.
+
+---
+
+## Fault checklist (for whoever looks for the cause)
+
+Updated 2026-12-28 by the Level Designer (AI) for [the fixed 200 × 100 World](first-playtest-world.md) (`FeelWorld`, with the sky hooks, Station 2 pull ledge, deep pocket, and Cellar 10 lamp) and `origin/feat/unity-world` (`bde28584`), merged with `origin/next-playtest` (`U2`, `U4b`, `U5`, `U6`, `U8`). **No Unity code here has compiled or run yet.** [The approved design](../design.md), [the Step 0 playtest guide](../playtest.md) and [STATE.md](../STATE.md) stand untouched.
+
+### 1. Before anybody compiles or runs (`waiting-for-unity.md`)
+
+See [Waiting for a running Unity](../agents/waiting-for-unity.md) for the full compile, PlayMode, and asset checklist on `feat/unity-world`. Briefly, before two people sit down:
+
+1. **Unity builds cleanly on a PC or in Unity Cloud** (`#15`): `./game` on `feat/unity-world` compiles with zero errors, `Assets/Lantern/Scenes/World.unity` exists in Build Settings alongside `StartScreen` and `Playable`, and the PlayMode suites (`TetherTests`, `WorldSessionViewTests`, `WorldViewTests`, `WorldControlsTests`, `WorldSoundTests`, `SpiritFigureTests`) pass.
+2. **Budgets hold in a built game** (not just in the Editor): development build stays **under 1 GB** memory, 1 dug Block updates mesh + light in **under 2 ms**, no frame exceeds **16 ms**, and the 51/52 BC7 cut art sheets import cleanly (`PlainLook` includes open doors, floor/ceiling slopes, half Blocks, and bare soil's broken pale line).
+3. **Two PCs on the same network** (or two windows on `127.0.0.1` for a quick solo check): **Steam invitations are disabled for `Play your World`** (`overSteam = !world` in `GameSession.cs`). Write down the Host PC's local IPv4 address for `Host address`.
+
+#### Real controls and screen (`Controls.txt` `# World:`, `DeviceInput.cs`, `WorldControls.cs`, `LanternTether.World.cs`)
+
+| Action | Keyboard and mouse | Controller | Notes |
+|---|---|---|---|
+| Move / Climb slope | `A` / `D` or Left / Right arrows | Left stick | `1`-Block steps stop; 45° floor slopes walk cleanly (`GridMover`) |
+| Drop through `-` Platform | Hold `S` or Down arrow | Left stick down | `LanternMovement.dropThrough` drops on Down alone (no Jump needed) |
+| Jump | `Space` | `A` (South) | Tap for a low hop; hold for full `3.5` |
+| Dash | `Left Shift` or `K` | `RB` or `B` (East) | `RT` removed from Dash in World; refreshes on ground or Tether swing |
+| Use (dig, cut, place, take back) | Hold or press `Left mouse` or `H` | `RT` | Aim with Mouse or Right stick (`WorldAimView` frame) |
+| Tether (hold to swing, tap to pull friend) | `Right mouse` or `L` | `LT` | `LB` removed from Tether in World; aim shows cyan `hook-ring`; Jump/Dash breaks pull |
+| Give Light (while Tether holds a friend) | Hold `F` | `Y` (North) | Active via `DeviceInput.heal` + `LanternTether.ReadWorldLight` (listed under `# World:` in `Controls.txt`) |
+| Quick bar (`8` slots) | Keys `1`..`8` or Mouse wheel | D-pad Left / Right | `D-pad` removed from Move in World; `1` = auto tool, `2` = Stray Hand, `3` = `2` Lamps, `4..8` = empty (`Q` / tap `LB` swaps weapon) |
+| Menu | `Escape` | `Start` | `Resume`, `Controls`, `Settings`, Host: `Save and leave` / Guest: `Leave` (`Alt + Enter` full screen) |
+
+*Note on the quick bar:* `WorldBarView.cs` draws two letters per slot until item art lands (e.g. `La` for `Lamp`, `SH` for `Stray Hand`) and shows the full name + count (`Lamp × 2`) above the bar.
+
+#### Page-vs-code contradictions checked against `origin/feat/unity-world` (`cd558e8a`)
+
+- `docs/sandbox/first-world-ui.md:13` lists `Invite (Steam Host)` in `PauseMenu.cs` and Stage 1–2 bindings (`B`, `X`, `Z`, `Tab`, `R`, `G`), whereas `GameSession.cs` + `PauseMenu.cs` hide `Invite` in `Play your World` (home network / `127.0.0.1` only) and `WorldControls.cs` only binds `1`–`8`, wheel, D-pad, `Q`/`LB`, and `Use`.
+
+---
+
+### 2. Station fault table in `FeelWorld` (`30–40` minutes for two)
+
+Start on **Host PC** with **`Play your World`** (`"Opening your World..."` — opens `"First evening"`, character `"Wick"`). On **Guest PC**, enter Host IP in **`Host address`** (`127.0.0.1` on the same PC) and press **`Join a friend`** (`"Going to your friend..."` → `"The World is coming. One moment."`). Expected landing spot: `(11.5, 51.4)` beside First Lamp `(10, 51)`.
+
+| Order | Station & Place (`x`, `y`) | What to test together | Expected behaviour | Fault to log |
+|---:|---|---|---|---|
+| **1** | **Start & flat run** (`2..25, 51`) | Run left/right, tap vs hold jump, dash, switch quick bar `1..8`, try digging First Lamp `(10, 51)`, and Tether each other (`F`/`Y` while tied to share Light). | Crisp start/stop (`9` Blocks/s); `(10, 51)` refuses (`"The first lamp always stays."`, `dig-refused`); `bar-choose` pip stays local; friend moves smoothly without `Bell` music. | Friend missing or wrong size (`0.8 × 0.8`), Bell fight music plays, or you hear the friend's quick-bar clicks. |
+| **2a** | **Steps & ceiling slope** (`26..43, 51..57`) | Walk `d` steps (`26..35`) without jumping; walk/crouch under `#` ceiling slope (`37..42, 56..57`) over stone mound (`51..52`); try jumping onto lit perch `(37..42, 57)` (`L` at `(39, 58)`, `o` at `(39, 62)`). | Smooth walk over 1-high steps; flame/body duck under `56`; **neither player can jump up to `y = 58`** from Station 2 or `(46, 54)`. Leave Player B at `(46, 54)`. | Spirit snags on 1-high steps or ceiling slopes, fire pokes through stone, or jumping from below reaches `58`. |
+| **3 & 2b** | **3-tier `-` tower, drop-through & friend pull** (`45..56, 48..59`) | Player A climbs `-` (`53 → 56 → 59`), drops through `-` one tier at a time into pit `48..51` (floor `47`), jumps `3` out, climbs back to `(48, 59)`, jumps left onto `(42, 58)`, tests `(39, 62)`, and **taps Tether (`<= 0.18 s`) to pull Player B from `(46, 54)`** (`5.66 <= 6`). | Down drops one `-` at a time; pit jump clears `y = 50`; Player A pulls Player B smoothly onto `(42, 58)` without clipping stone (`tether-friend`). | Head clips `-` from below, holding Down drops past multiple `-`, pit traps you, or Tether pull fails/clips Player B. |
+| **4** | **Three oaks & `14`-wide chasm** (`57..95, 41..56`) | Swing oak-to-oak (`59, 67, 75` at `56`), then cross `14`-Block gap (`78..91`) via `(81, 55)` & `(88, 55)`. Fall to pit floor (`y = 41`), climb west `-` (`78..80`, `43/46/49`) back to `(77, 51)`, and try digging `Frame` `E`. | `hook-ring` locks ahead without flickering; pit shows daylight sky; west `-` climbs safely out; `14` gap is impossible by jump + dash alone. | Hook aim flickers between hooks and dirt, falling traps you, or jump + dash clears `78..91` without swinging. |
+| **5** | **Soft vs Firm vs Hard ground** (`96..107, 46..51`) | (1) Tether Silt `s` (`97..99`) & Rubble `r` (`100..102`). (2) Hold Use with `1` on `s` & `r` (`3.0/s`). (3) Undercut `r` (`loose-trickle` → `loose-lands`), and support one block before fall. (4) Strike ColdIron `i` `(104..105, 51)` & HardStone `h` (`103..106`). Watch pickups & U10 swings. | Tether refuses (`"Too loose. Your thread slips off."`); `r` trickles and falls (or stays silent if supported); `i`/`h` refuse (`"Too hard. This needs a pick with power 3."`); pickups land in bar. | Tether holds `s`/`r`, undercut `r` floats in air, digging outruns walking, `i`/`h` break, or friend misses swing animations. |
+| **6** | **Tree, brass shaft & building out** (`109..125, 48..56`) | Chop **Tree `T` (`110, 51..55`)** (`o (110, 56)` stays), climb `d` hill (`112..125`), dig shaft (`Reach = 5`) to BrassOre `v` (`117..120, 48..49`), pick up ore, switch quick bar (`4..8`) to dug `MeadowSoil`/`Timber`, hold `Use` (`0.16 s`) to stair-build out, and re-dig placed Blocks. | `dig-timber-hit` → `tree-falls` drops Timber; digging feels instant and shows tool angles; placed Blocks push smoothly (`0.16 s`) and open cleanly when dug back up. | `tree-falls` silent, shaft cuts off-target Spot, `0.16 s` placing skips cells, or placed Blocks cannot be re-dug. |
+| **7** | **Dark cave & First Lamp** (`126..150, 35..43`) | Drop down `127..130` (`-` `50..37`) into Cave 7 (`135..148`). Note darkness past own glow. Place `Lamp` (`3`) at `(130, 35)` (far wall `148` stays dark), press `1` to pick up (`lamp-off`), place at `(141, 35)` (`lamp-on`), swing on `(142, 42)`, mine `v` (`149..150, 36..38`), take Lamp back, climb up `127..130`. | Cave `0` ambient light; `(141, 35)` lights `(135, 35)` and `(148, 35)`; only player touching new lamp hears `lamp-touched`; `WorldGround` keeps flames bright. | Daylight or Cellar 10 light leaks in, dark overlay dims UI/flames, Lamp won't come back on press, or `(142, 42)` sight breaks. |
+| **8a, 8b & 9** | **Two houses, roof gap & Patio** (`150..187, 50..56`) | Pass `#8a` (`150..161`), plug 1-Block missing roof `(169, 56)` on `#8b` (`164..175`) with dug `d`/`#`/`Timber`, cross Patio `176..187` (`c`, `KK`, `BB`, `L` `(185, 51)`). *(Doors/Chests/Beds stay inert.)* | `(169, 56)` plugs cleanly under roof hooks `(167, 60)` & `(175, 60)`; plain objects render behind player flames. | Cannot reach or fill `(169, 56)`, or built walls/objects draw over player flames. |
+| **10** | **Trap cellar & lit deep pocket** (`168..195, 22..44`) | Drop down `192..195` (`-` `50..37`) past entry **`L` `(189, 35)`** (`30` at `(179, 35)`), pass un-wired `P`/`t`/`:`, see **`48` warm light spilling up** from `(169..170, 34)`, drop `-` (`34..26`) into **Deep Pocket (`169..180 × 22..31`)**: `L` `(173, 28)` (`86` at `174, 24`), hook `(175, 29)`, `v` (`178..180, 25..26`), `i` `(174..175, 23)` & `h` (`172..177, 22..23`), climb `-` back to `193, 51`. | Entry light shows cellar; pocket spill draws you down; `(175, 29)` grabs from floor `(175, 24)` (`5.1 <= 6`); `i`/`h` refuse (power `3`); `-` exits cleanly without tools. | Cellar entrance stays dark, pocket light fails to spill up, `(175, 29)` out of reach, or pocket traps you. |
+| **Return & Save** | **Sky hooks (`183 → 88 → 6`) & 2-PC leave/reload** | From `(183, 51)`, swing west along all **12 sky hooks** (`183, 56 → 175, 60 → 167, 60 → 160, 60 → 152, 60 → 144, 56 → 136, 56 → 128, 56 → 119, 60 → 110, 56 → 102, 56 → 95, 56 → 88, 55`) to Base. Test sound fade `> 16` apart, Guest `Leave` & rejoin (`< 5 s`), then `Leave`, Host `Save and leave`, and reopen `Play your World`. | Smooth `7..9` Block hops (`<= 5.1` overhead if dropped); far sounds fade cleanly; late rejoin `< 5 s` with no doubled audio; edits and bar persist. | Sky gaps drop you between hooks, far sounds stay full volume, rejoining doubles audio, or saved edits/bags vanish. |
+
+---
+
+### 3. Eight questions about feel (tied to place & number)
+
+| # | Question | Where in `FeelWorld` | Number we change from the answer |
+|---:|---|---|---|
+| **1** | Does starting to run feel sluggish or stopping feel slippery (`runSpeed`, start/stop)? | Station 1 (`2..25, 51`) | `runSpeed` (`9`), `groundAcceleration` (`90`), `groundDeceleration` (`110`) in `game/Assets/Lantern/Settings/Movement.asset` |
+| **2** | Do tap vs held jumps (`Space`/`A`) give clean height control, and does holding Down drop one `-` cleanly without dropping past two? | Station 3 (`45..56, 48..59`) | `jumpHeight` (`3.5`), `timeToApex` (`0.36`), `jumpReleaseMultiplier` (`0.45`), `fallGravityMultiplier` (`1.7`), `stickThreshold` (`0.25`) in `Movement.asset` |
+| **3** | When chaining swings, does `hook-ring` pick the hook ahead without flickering, and does letting go carry the right speed? | Station 4 (`59..95`) & sky return (`183 → 88`) | `reach` (`6`), `aimHelpDegrees` (`40`), `looseAimDegrees` (`80`), `nearnessWeight` (`0.5`), `swingPush` (`22`), `releaseJumpSpeed` (`13`), `releaseAirDrag` (`6`) in `Tether.asset` |
+| **4** | When pulling your friend onto the perch (or snapping free with jump/dash), does the `0.18 s` tap window vs hold feel clear? | Station 2 ledge (`(42, 58)` ↔ `(46, 54)`) | `tapTime` (`0.18`), `pullSpeed` (`18`), `pullTime` (`0.5`), `pullEndSpeed` (`8`) in `game/Assets/Lantern/Settings/Tether.asset` |
+| **5** | Does digging feel instant, with soft earth (`s`/`r`) clearly snappier than stone (`d`/`#`) without outrunning a walk? | Station 5 (`96..107`) & Station 6 (`112..125`) | `LooseSpeeds` (`3f`), `FirmSpeeds` (`1.5f`) in `game/Assets/Lantern/Rules/Digging.cs`, and `Body.Reach` (`5f`) in `Body.cs` |
+| **6** | While placing Blocks to climb out of your shaft (`0.16 s` hold) and swapping with `1..8` / `Q` / wheel, do controls stay out of each other's way? | Station 6 shaft (`112..125`) & `#8b` gap `(169, 56)` | `PushSeconds` (`0.16`) in `game/Assets/Lantern/Rules/WorldHand.cs` |
+| **7** | Does Cave 7 feel dark enough to need a Lamp, and does the pocket glow (`48` at `(170, 35)`) pull your eye downward? | Cave 7 (`135..148 × 35..43`) & Pocket (`169..180 × 22..34`) | `Full` (`60`), `DaylightInTheBright` (`10`), `Air` (`10`) in `game/Assets/Lantern/Rules/Light.cs` and `Lamp` shine (`12`) in `ObjectType.cs` |
+| **8** | When rubble falls, picks bounce, pickups fly in, and two players work apart, do the sounds and short bottom lines read clearly without clutter? | Station 5 (`100..105`) & 2-PC separation (`> 16` Blocks) | Volumes/ranges in `docs/sounds/first-world.json` and `2 s` / `5 s` toast timers in `game/Assets/Lantern/Runtime/Hud/WorldBarView.cs` |
+
+*(Plus the co-op pacing question in [first-world-pacing.md](first-world-pacing.md): **"When did you need your friend—or wait for them—while digging, lighting the dark, or crossing a gap?"**)*
+
+---
+
+## Part 2 — Later evenings (Steps 2 and 3, after the shell & Boss slices land)
+
+Keep this second part for **later evenings** once Mobs, crafting, Bag/Chest/Door UI, Crumb, Bright/Dim, and Old Hush / Great-Uncle Gulp are wired in Unity (`#45`–`#60`, [the first two hours](first-two-hours.md)). Nothing below runs in `feat/unity-world` yet.
+
+### Later Parts A–D (`50–60` minutes in a new Small World)
+
+- **Part A — Alone: Dig, swing and set up camp (`12–15` min; Bright 1):** Start a new Small World (`400 × 120` or `800 × 240`), break Scrap heaps, fell a tree, craft a Workbench, dig down when Crumb knocks (minute 4), swing across oaks and Firm Blocks, and build a valid `RoomCheck` shelter before Dim 1 (minute 15).
+- **Part B — Alone: First Dim, coming home and going down (`12–15` min; Dim 1 → Bright 2):** Survive Dim 1 (Crowcoats, Owlets, Moles), watch Crumb walk home, visit the crooked house (`Nobody Home`), then dig into the Sunk City for brass and lampcaps.
+- **Part C — With a friend: Connect, roam, dig and swing together (`12–15` min):** Invite over Steam ([steam-testing.md](../steam-testing.md)), dig side by side toward Whitewood or Dunes, Tether/pass Light, and test the active `3C.2` Pin organ + Trip thread cellar once wired.
+- **Part D — With a friend: One real fight and coming home (`12–15` min):** Keep a prepared mid-World save ready (`Forge 2`, `Bright 3`); upgrade a stage-2 weapon, wake and fight **Old Hush** (`Bell` at `490`, `90` Blocks east) or **Great-Uncle Gulp** (`284`, `116` Blocks west), revive a Ghost, bring drops home, and reload.
+
+### Later observation sheet (for Steps 2–3 Worlds)
 
 ```text
 Players: ____________  Date: ________  Build zip: __________________  Steam / LAN: ______
@@ -77,19 +200,3 @@ VERDICT FOR THIS EVENING
   [ ] CHANGE:   ran cleanly, but flat. Fix first: ______________________________________
   [ ] STOP:     game, save or connection broke. Fix and rerun; do not count this sheet.
 ```
-
-## 4. What we deliberately do not judge yet
-
-- **Unpainted or placeholder art:** plain or cut World Blocks, Mobs, chests, bag icons and old lamp-head small faces in menus (Lands are being repainted one at a time in the Silksong style; painting accounts are paused).
-- **Missing or unmixed World sounds:** only Step 0 Bell-room audio is in `Resources/Audio/`; the new digging, Mob and trap sounds in [docs/sounds/README.md](../sounds/README.md) wait for the user's ear check.
-- **Step 4 and unbuilt step 3 slices:** water, swimming, fishing, cooking, crops, the Throat, Locked Library, Tunings, Saved sets, Gentle, `3C.2b` (hammer disarming, thrown things on untied organs, Mob stage-scaled trap damage, boss traps), the full 2000 × 600 maker (`3a`) and 4-player bandwidth (`3S.2`).
-- **Late economy or 4-player scaling:** brass/iron curves past minute 60 and 3–4 player balance wait until `GameSession.MaxPlayers` is raised past `2`.
-
-## 5. Decisions settled (2026-12-26)
-
-Settled by the Producer on **2026-12-26** (**A, A, A, A**). Small choices settled by the Game Designer: four 10–15 min parts with a prepared mid-World save for Part D; keep `docs/playtest-sheet.md` for Step 0 and use section 3 above for the World; track only the six fastest Firsts on the one-page sheet so the observer can watch instead of clocking ten rows.
-
-1. **First Unity milestone — settled (A, 2026-12-26):** run Step 0 (`Playable.unity`) with the new masks, the real Steam 2-PC test and the 1-screen turf benchmark on day 1, then run Parts A–D as soon as the thin Meadow + Sunk City World slice (`#38+`) lands.
-2. **Art bar for the first World slice — settled (A, 2026-12-26):** wire plain or cut Meadow Blocks first to test digging, light and Tether feel while running the painted-turf benchmark in parallel.
-3. **Player count for this first evening — settled (A, 2026-12-26):** keep `GameSession.MaxPlayers = 2` for this two-PC evening, and raise to `4` afterwards for the `#26` / `3S` load pass.
-4. **Steam fallback on the evening — settled (A, 2026-12-26):** if real Steam invitations fail on day 1, keep the Steam logs and run Parts C–D over home-network IP `Join` so feel feedback is not lost.
