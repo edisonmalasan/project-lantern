@@ -458,5 +458,32 @@ namespace Lantern.Tests.Rules
             if (big)
                 Assert.AreEqual(167.5f, host.Ice.Single().Left, 0.001);
         }
+
+        [Test]
+        public void CamelSpitConeChecksTheThirtyDegreeEdgeWithNoWall()
+        {
+            Pc reed = Spitter(9);
+            host.See(9, reed.Body = new Body(160, Ground + 3, 1, 1));
+            Blow cast = CastSpit(reed);
+            bool In(float x, float y) => CamelSpit.InCone(truth, objects, cast,
+                new Body(reed.Body.X + x, reed.Body.Y + y, 2, 2));
+            Assert.IsTrue(In(3, 1.73f));
+            Assert.IsFalse(In(3, 1.74f));
+            Assert.IsTrue(In(3, -1.73f));
+            Assert.IsFalse(In(3, -1.74f));
+            Assert.IsFalse(In(-1, 0));
+        }
+
+        [Test]
+        public void CamelSpitDiscountAndReplayTakeOnlyTwoOfThreeLight()
+        {
+            Pc reed = Spitter(9);
+            host.SparkDiscount = player => 1;
+            Blow cast = CastSpit(reed);
+            Assert.AreEqual(1, Life(9).Light);
+            reed.Guest.Use(cast, reed.Body);
+            Assert.AreEqual(1, Life(9).Light);
+            Assert.AreEqual(1, host.Ice.Count());
+        }
     }
 }
