@@ -4,6 +4,8 @@ Only what is still open. Checked against the code on **2026-12-29**. Settled not
 
 ## Notes for later code slices
 
+- **Joining the Brewing Shelf with the saved plan of the Small World** (`feat/brewing-shelf` `59d57aea`, `feat/small-saved` `ab4644e3`). In `SaveFile.cs`: `SmallPlanVersion = 23` in place of the placeholder, `ShelfVersion = 24` stays the newest, the Plan's writer and reader come in beside the Shelf's (way 3 only from 23, the Shelf only from 24). Tests of the newest file ask for 24; on the Small World's side also `SavesTests.cs` 317 and `SmallPlanSavedTests.cs` 92 (`(24, 3)`). Old fixtures keep their numbers. The planted mistakes in `object-files.toml` and `visits.toml` aim at `Version = ShelfVersion`.
+
 - **Sand Gulp and the spring (`WorldHost.Sand.cs`, `RunsApart`):** add `|| IsSprung(mob)` beside `taken.ContainsKey(mob)`, with a test on a Gulp of 60,000 health. Today no second blow is weak enough to reach it.
 - **Traps (`3C.2b`):** disarming with the hammer, thrown things or thread ends that set off an untied organ, damage to Mobs that grows with the World, and quarter damage against bosses.
 - **A beaten Gulp, for its picture ([gulp-crumb-moves.md](../design-system/gulp-crumb-moves.md)):** its garden lies for 6 s and then sinks for 2 s. All that the page asked of the rules is merged.
