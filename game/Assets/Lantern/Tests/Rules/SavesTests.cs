@@ -165,6 +165,11 @@ namespace Lantern.Tests.Rules
             var wren = new Guid("0f8fad5b-d9cb-469f-a165-70867728950e");
             Assert.AreEqual(new[] { new Spot(3, 1), new Spot(5, 1) }, world.Lamps.Of(wren));
             Assert.IsNull(world.Beds.Of(wren));
+            new Saves(disk).Save(world, Evening);
+            Assert.AreEqual(24, disk.Files[id.ToString("N") + ".world"][5]);
+            SavedWorld again = new Saves(disk).OpenWorld(id).It;
+            Assert.AreEqual(world.Lamps.Of(wren), again.Lamps.Of(wren));
+            Assert.IsNull(again.Beds.Of(wren));
         }
 
         [Test]

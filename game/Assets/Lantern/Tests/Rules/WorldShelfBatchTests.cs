@@ -86,7 +86,16 @@ namespace Lantern.Tests.Rules
             TickAt(start + 20);
             pcs.Clear();
             host.Disconnect(1);
+            var disk = new PretendDisk();
+            var saves = new Saves(disk);
+            saves.Save(harbour, new System.DateTime(2026, 12, 29, 12, 0, 0, System.DateTimeKind.Utc));
+            harbour = new Saves(disk).OpenWorld(harbour.Id).It;
+            truth = harbour.World;
+            objects = harbour.Objects;
+            visits = harbour.Visits;
+            loose = harbour.Loose;
             host = new WorldHost(harbour);
+            Assert.AreEqual(40, ShelfThere.Left, 1e-6);
             TickAt(1000);
             JoinedHere(2, 160.5f, With());
             TickAt(1000);
