@@ -126,8 +126,8 @@ namespace Lantern.Tests.Rules
             saves.Save(before, Evening);
             saves.Save(world, Evening);
 
-            Assert.AreEqual(22, disk.Files[CharacterName][5]);
-            Assert.AreEqual(22, disk.Files[WorldName][5]);
+            Assert.AreEqual(25, disk.Files[CharacterName][5]);
+            Assert.AreEqual(25, disk.Files[WorldName][5]);
 
             SavedCharacter reopened = new Saves(disk).OpenCharacter(CharacterId).It;
             CollectionAssert.AreEqual(new[] { MobKind.Trundler, MobKind.Gulp }, reopened.Met.Mobs);
@@ -271,7 +271,31 @@ namespace Lantern.Tests.Rules
 
             var disk = new PretendDisk();
             new Saves(disk).Save(opened, Evening);
-            Assert.AreEqual(22, disk.Files[WorldName][5]);
+            Assert.AreEqual(25, disk.Files[WorldName][5]);
+        }
+
+        [TestCase(22)]
+        [TestCase(23)]
+        [TestCase(24)]
+        public void TheCaveFollowsBedsAndLeavesTheTwoInterveningFormatsAlone(int version)
+        {
+            SavedWorld world = SmallWorld();
+            var disk = new PretendDisk();
+            world.Been.Visit(AdviceLine.RingingWood);
+            world.Been.Visit(AdviceLine.Sandglass);
+            new Saves(disk).Save(world, Evening);
+            byte[] file = disk.Files[WorldName];
+            file[5] = (byte)version;
+            disk.Files[WorldName] = Closed(file.SkipLast(4));
+            var saves = new Saves(disk);
+            if (version != 22)
+            {
+                Assert.AreEqual(SaveRefusal.NewerGame, Assert.Throws<SaveRefusedException>(() => saves.OpenWorld(HarbourId)).Why);
+                return;
+            }
+            saves.Save(saves.OpenWorld(HarbourId).It, Evening);
+            Assert.AreEqual(25, disk.Files[WorldName][5]);
+            CollectionAssert.AreEqual(world.Been.Places, new Saves(disk).OpenWorld(HarbourId).It.Been.Places);
         }
 
         // ---- Numbers of a later game
@@ -379,7 +403,7 @@ namespace Lantern.Tests.Rules
             SavedWorld world = SmallWorld();
             var disk = new PretendDisk();
             new Saves(disk).Save(world, Evening);
-            byte[] badBeen = BeenRecord(99);
+            byte[] badBeen = BeenRecord(9);
             byte[] stripped = disk.Files[WorldName].SkipLast(4 + 4 + world.Been.Pack().Length + 4 + world.Night.Pack().Length + 4 + world.Named.Pack().Length + 4 + world.Beds.Pack().Length).ToArray();
             disk.Files[WorldName] = Closed(stripped.Concat(BitConverter.GetBytes(badBeen.Length)).Concat(badBeen)
                 .Concat(BitConverter.GetBytes(world.Night.Pack().Length)).Concat(world.Night.Pack())

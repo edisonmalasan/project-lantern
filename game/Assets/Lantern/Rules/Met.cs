@@ -16,7 +16,9 @@ namespace Lantern.Rules
         OldHush = 3,
         RingingWood = 4,
         Sandglass = 5,
-        AllTold = 6
+        AllTold = 6,
+        CaveUnderSnow = 7,
+        CaveUnderSand = 8
     }
 
     /// <summary>

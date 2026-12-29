@@ -63,6 +63,8 @@ namespace Lantern.Tests.Rules
         [TestCase(AdviceLine.OldHush, false, 4, "Nothing 0/3, Hint 1/3, Plain 2/3, Help 3/3, Hint 1/3, Plain 2/3")]
         [TestCase(AdviceLine.RingingWood, false, 3, "Nothing 0/2, Hint 1/2, Plain 2/2, Hint 1/2, Plain 2/2, Hint 1/2")]
         [TestCase(AdviceLine.AllTold, true, 0, "Nothing 0/3, Hint 1/3, Plain 2/3, Rumour 3/3, Hint 1/3, Plain 2/3")]
+        [TestCase(AdviceLine.CaveUnderSnow, true, 0, "Nothing 0/3, Hint 1/3, Plain 2/3, Rumour 3/3, Hint 1/3, Plain 2/3")]
+        [TestCase(AdviceLine.CaveUnderSand, true, 0, "Nothing 0/3, Hint 1/3, Plain 2/3, Rumour 3/3, Hint 1/3, Plain 2/3")]
         public void TalkGivesTheAnswersInTheirOrder(AdviceLine line, bool isRumoured, int lost, string answers)
         {
             Pc wick = BesideCrumb();

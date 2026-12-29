@@ -22,16 +22,19 @@ namespace Lantern.Rules
     {
         public readonly bool HasBelfry, HasUncleGreen, HasCrookedHouse;
         /// <summary>The ground to stand in once, or null: beside the frozen fall, and Old Sandglass's in the Dunes.</summary>
-        public readonly Area? RingingWood, Sandglass;
+        public readonly Area? RingingWood, Sandglass, GreatCave;
+        public readonly bool CaveUnderSand;
 
         public AdvicePlaces(bool hasBelfry = false, bool hasUncleGreen = false, Area? ringingWood = null, Area? sandglass = null,
-            bool hasCrookedHouse = false)
+            bool hasCrookedHouse = false, Area? greatCave = null, bool caveUnderSand = false)
         {
             HasBelfry = hasBelfry;
             HasUncleGreen = hasUncleGreen;
             RingingWood = ringingWood;
             Sandglass = sandglass;
             HasCrookedHouse = hasCrookedHouse;
+            GreatCave = greatCave;
+            CaveUnderSand = caveUnderSand;
         }
 
         /// <summary>

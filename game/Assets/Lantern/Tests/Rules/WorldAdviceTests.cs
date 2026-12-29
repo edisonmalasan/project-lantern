@@ -294,6 +294,68 @@ namespace Lantern.Tests.Rules
             Tells(HostsOwn(), AdviceLine.Sandglass, OfUncle);
         }
 
+        [TestCase(false, AdviceLine.CaveUnderSnow, 7)]
+        [TestCase(true, AdviceLine.CaveUnderSand, 8)]
+        public void TheCaveComesAfterTheHillAndBeforeBothRumours(bool sand, AdviceLine line, int number)
+        {
+            Assert.AreEqual(number, (int)line);
+            AtTheLamp();
+            host.AdvicePlaces = new AdvicePlaces(true, true, null, Hill, true, Wood, sand);
+            OldHushIsBeaten();
+            harbour.Clock.Passes(WorldClock.DayLasts);
+            Pc wick = JoinedHere(9, CrumbAt, With()), reed = Joined(1);
+            Tells(wick, AdviceLine.Sandglass, Rumour.GreatUncleGulp, Rumour.NobodyHome);
+            Goes(reed, 270.5f);
+            Play(2);
+            Pc late = Joined(2, 158.5f, NewCharacter("Fern"), seed: 2);
+            foreach (Pc pc in new[] { wick, reed, late })
+                Tells(pc, line, Rumour.GreatUncleGulp, Rumour.NobodyHome);
+
+            CrumbTalk talk = OpensTalk(wick);
+            Assert.AreEqual("Hint 1/4", Asks(talk));
+            Assert.AreEqual("Plain 2/4", Asks(talk));
+            Assert.AreEqual(line, talk.Heard.Line);
+            Assert.AreEqual("Rumour 3/4", Asks(talk));
+            Assert.AreEqual(Rumour.GreatUncleGulp, talk.Heard.Rumour);
+            Assert.AreEqual("Rumour 4/4", Asks(talk));
+            Assert.AreEqual(Rumour.NobodyHome, talk.Heard.Rumour);
+            Asks(talk);
+            Asks(talk);
+            Goes(reed, 240.1f, 165.9f);
+            Play(0.1);
+            Assert.IsFalse(harbour.Been.Has(line));
+            Goes(reed, 239.9f, 165.9f);
+            Play(2);
+            foreach (Pc pc in new[] { wick, reed, late })
+                Tells(pc, AdviceLine.AllTold, Rumour.GreatUncleGulp, Rumour.NobodyHome);
+            Assert.AreEqual("Hint 1/4", Asks(talk));
+            Assert.AreEqual(AdviceLine.AllTold, talk.Heard.Line);
+        }
+
+        [Test]
+        public void OnlyTheLivingFindTheCaveEvenBeforeCrumbSpeaksOfIt([Values] bool sand)
+        {
+            var places = new AdvicePlaces(greatCave: Wood, caveUnderSand: sand);
+            host.AdvicePlaces = places;
+            Pc reed = Joined(1), wick = HostsOwn();
+            host.Hurt(1, 100, HurtFrom.Mob);
+            Play(0.5);
+            Goes(reed, 220.5f);
+            Play(1.1);
+            Assert.IsEmpty(harbour.Been.Places);
+            Goes(wick, 220.5f);
+            Play(0.1);
+            Tells(wick, AdviceLine.Room);
+            host.Disconnect(reed.Player);
+            host.Disconnect(wick.Player);
+            pcs.Clear();
+            Reopen();
+            host.AdvicePlaces = places;
+            CollectionAssert.AreEqual(new[] { sand ? AdviceLine.CaveUnderSand : AdviceLine.CaveUnderSnow }, harbour.Been.Places);
+            OldHushIsBeaten();
+            Tells(HostsOwn(), AdviceLine.AllTold);
+        }
+
         // ---- Saying it
 
         [Test]
@@ -361,7 +423,7 @@ namespace Lantern.Tests.Rules
             foreach (byte[] wrong in new[]
             {
                 new byte[] { TellsAdvice }, new byte[] { TellsAdvice, 1 }, new byte[] { TellsAdvice, 1, 1 }, new byte[] { TellsAdvice, 0, 0 },
-                new byte[] { TellsAdvice, 7, 0 }, new byte[] { TellsAdvice, 1, 1, 0 }, new byte[] { TellsAdvice, 1, 1, 3 },
+                new byte[] { TellsAdvice, 9, 0 }, new byte[] { TellsAdvice, 1, 1, 0 }, new byte[] { TellsAdvice, 1, 1, 3 },
                 new byte[] { TellsAdvice, 1, 2, 1, 1 }, new byte[] { TellsAdvice, 1, 0, 1 }
             })
             {

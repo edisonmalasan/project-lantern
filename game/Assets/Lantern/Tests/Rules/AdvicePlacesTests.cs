@@ -51,6 +51,33 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void CrumbSendsUsToTheFourStandsOnEitherSideOfTheWorld()
+        {
+            var sides = new System.Collections.Generic.HashSet<(bool, bool)>();
+            for (int seed = 1; seed <= 40; seed++)
+            {
+                MadeWorld made = MeadowGroundTests.Make(seed);
+                AdvicePlaces places = AdvicePlaces.Of(made.World, made.Plan);
+                Area cave = places.GreatCave.Value;
+                Area[] parts = made.Plan.Chambers.Where(c => c.Kind == ChamberKind.GreatCave).Select(c => c.Inside).ToArray();
+                Assert.AreEqual(4, parts.Length);
+                Assert.AreEqual((parts.Min(p => p.X), 48, 90, parts.Max(p => p.Top)), (cave.X, cave.Y, cave.Width, cave.Top));
+                // Two shelves of two cut stones and two plinths of three by two, as on the drawing.
+                int stones = 0;
+                for (int x = cave.X; x <= cave.Right; x++)
+                    for (int y = cave.Y; y <= cave.Top; y++)
+                        if (made.World[new Spot(x, y)].Kind == BlockKind.CutSandstone)
+                            stones++;
+                Assert.AreEqual(16, stones, $"seed {seed}");
+                bool woodWest = PartOf(made, SideKind.FrozenFall).X < made.World.Width / 2;
+                bool caveWest = cave.X < made.World.Width / 2;
+                sides.Add((woodWest, caveWest));
+                Assert.AreEqual(woodWest != caveWest, places.CaveUnderSand, $"seed {seed}");
+            }
+            Assert.AreEqual(4, sides.Count);
+        }
+
+        [Test]
         public void WhatAWorldLacksIsNotGiven()
         {
             MadeWorld first = WorldMaker.Make(1, WorldRecipe.First);
@@ -59,6 +86,10 @@ namespace Lantern.Tests.Rules
 
             Assert.IsFalse(places.HasCrookedHouse);
 
+            Assert.IsNull(places.GreatCave);
+            World larger = MeadowGroundTests.Make(1).World;
+            Assert.IsNull(AdvicePlaces.Of(larger, new WorldPlan()).GreatCave);
+            Assert.IsNull(AdvicePlaces.Of(larger, null).GreatCave);
             places = AdvicePlaces.Of(first.World, null);
             Assert.IsFalse(places.HasCrookedHouse);
             Assert.AreEqual((false, false, (Area?)null, (Area?)null), (places.HasBelfry, places.HasUncleGreen, places.RingingWood, places.Sandglass));
