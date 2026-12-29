@@ -45,7 +45,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ShelfLosesItsFloorToIceOrRubble([Values] bool melts, [Values] bool ready)
+        public void ShelfLosesMeltingIceButHoldsRubbleUntilTaken([Values] bool melts, [Values] bool ready)
         {
             truth[UnderItsRight] = new Block(melts ? BlockKind.ClearIce : BlockKind.Rubble);
             Pc reed = ByShelf();
@@ -55,8 +55,18 @@ namespace Lantern.Tests.Rules
             if (melts)
                 host.Melt(new[] { UnderItsRight });
             else
+            {
                 Undercut(UnderItsRight.X, Ground - 2);
+                Play(3);
+                Assert.AreEqual(BlockKind.Rubble, truth[UnderItsRight].Kind);
+                Assert.AreEqual(ready, ShelfThere.Waiting.Count == 2);
+                Assert.IsEmpty(loose.Ids);
+                Assert.AreEqual(Refusal.None, reed.Guest.TakeObject(ShelfAt, reed.Body));
+            }
             Play(3);
+            Assert.AreEqual(BlockKind.None, truth[UnderItsRight].Kind);
+            if (!melts)
+                Assert.AreEqual(BlockKind.Rubble, truth[new Spot(UnderItsRight.X, Ground - 2)].Kind);
             Assert.IsNull(objects[ShelfAt]);
             Assert.AreEqual(FromAShelf(ready), Spilt);
             AssertTheSame(reed);
@@ -78,10 +88,12 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(Refusal.None, host.FinishesBatch(1, foot));
             }
             WaitFor(() => reed.Guest.Attacks.ContainsKey(NobodyHome.Number));
+            int before = reed.ToGuest.Sent.Count(b => b[0] == 70);
             WaitForTheOpenStove();
             Fight(0.3);
             Assert.IsNull(objects[foot]);
             Assert.IsNull(reed.Guest.Objects[foot]);
+            Assert.AreEqual(before + 1, reed.ToGuest.Sent.Count(b => b[0] == 70));
             Assert.AreEqual(FromAShelf(ready), Spilt);
         }
 

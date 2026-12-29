@@ -249,6 +249,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(Reopen().Objects[Foot].Shelf.IsEmpty);
             Refused(b => b, 22);
             Refused(b => Set(b, 1, 1).Take(State)); // version 1, no state
+            Refused(b => Set(b, 1, 1)); // a Shelf record disguised as old data
             Refused(b => Set(b, 8, 0).Take(9).Concat(b.Skip(State))); // made by the World
             Refused(b => world.Objects.Pack(Chunk.Of(Foot)).SkipLast(4));
             Shelf before = Shelf;

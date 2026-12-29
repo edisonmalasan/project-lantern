@@ -46,7 +46,11 @@ namespace Lantern.Rules
             if (!(seconds > 0))
                 return;
             clock += seconds;
+            if (brewing.Count == 0)
+                return;
             WorldObject[] done = brewing.Where(it => it.Shelf.Passes(seconds)).ToArray();
+            if (done.Length == 0)
+                return;
             foreach (WorldObject it in done)
                 IsDone(it);
             foreach (Chunk chunk in done.Select(it => Chunk.Of(it.Spot)).Distinct())

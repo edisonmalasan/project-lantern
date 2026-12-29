@@ -584,3 +584,139 @@ name = "the old World reads new Shelf records"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
 old = "saved.Objects.ReadAll(reader, version >= ShelfVersion);"
 new = "saved.Objects.ReadAll(reader, true);"
+
+# Proof 9.
+
+[[break]]
+name = "a delayed request pays for the next batch"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = "it.Shelf?.Number != number"
+new = "it.Shelf == null"
+
+[[break]]
+name = "the other end is a second foot"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = " || action != null && it.Spot != spot"
+new = ""
+
+[[break]]
+name = "a press may come from somewhere the player never stood"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = "asked.IsFarFromThere || "
+new = ""
+
+[[break]]
+name = "the reported hand reaches one cell farther"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = "!objects.Reaches(asked.There, it, Body.Reach)"
+new = "!objects.Reaches(asked.There, it, Body.Reach + 1)"
+
+[[break]]
+name = "the tool remembers an old position"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = "!objects.Reaches(latest, it, Body.Reach)"
+new = "!objects.Reaches(asked.Seen, it, Body.Reach)"
+
+[[break]]
+name = "an old tool request takes a replacement Shelf"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "return asked => UseShelf(asked, spot, number, null);"
+new = "return asked => UseObject(asked, ObjectRequest.Take(asked.Number, spot, asked.There.X, asked.There.Y, saw));"
+
+[[break]]
+name = "the last Take gets a new number"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = "it.Shelf.Waiting = left;"
+new = "it.Shelf.Waiting = left; it.Shelf.Number = objects.NextShelf();"
+
+[[break]]
+name = "a new batch keeps the number of the empty Shelf"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = "it.Shelf.Number = objects.NextShelf();"
+new = ""
+
+[[break]]
+name = "a Shelf press needs no pause"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "bool isFree = IsFree(kind) || closes;"
+new = "bool isFree = IsFree(kind) || closes || kind == MessageKind.Shelf;"
+
+[[break]]
+name = "a press can have a nonfinite centre"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "(kind == MessageKind.Shelf || kind == MessageKind.TakeObject) && (!float.IsFinite(x) || !float.IsFinite(y))"
+new = "kind == MessageKind.Shelf && !float.IsFinite(x) && !float.IsFinite(y)"
+
+[[break]]
+name = "the local answer comes before the press is recorded"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "if (moves != null)\n                moving.Add(number, moves);\n            Send(kind, number, player, holds);"
+new = "Send(kind, number, player, holds);\n            if (moves != null)\n                moving.Add(number, moves);"
+
+[[break]]
+name = "an old answer clears the next Shelf press"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "moving.Remove(number);"
+new = "moving.Clear();"
+
+[[break]]
+name = "a lost connection leaves a Shelf press pending"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = "Me?.ConnectionEnded();"
+new = ""
+
+# Proof 10.
+
+[[break]]
+name = "the waiting player never hears that time ran out"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = "Ready?.Invoke(chunk);"
+new = "if (brewing.Contains(done[0])) Ready?.Invoke(chunk);"
+
+[[break]]
+name = "only the owner sees the new batch"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = "TellObjects(Chunk.Of(it.Spot));"
+new = ""
+
+[[break]]
+name = "a chest in the next Chunk stays full"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = "if (chunk != shelf)"
+new = "if (chunk == shelf)"
+
+[[break]]
+name = "a chest beside its Shelf sends the same Chunk twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = "if (chunk != shelf)"
+new = "if (changed.Count > 0)"
+
+[[break]]
+name = "the last fraction looks done"
+file = "game/Assets/Lantern/Rules/Shelf.cs"
+old = "Math.Ceiling("
+new = "Math.Floor("
+
+[[break]]
+name = "the wire gives the minute left instead of the deadline"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "writer.Write(live ? Until : Left);"
+new = "writer.Write(Left);"
+
+[[break]]
+name = "the deadline may be NaN"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "Until = Messages.ReadTime(reader);"
+new = "Until = reader.ReadDouble();"
+
+[[break]]
+name = "a nonpositive Shelf number is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "return number > 0 ? number : throw new InvalidDataException(\"Invalid Shelf number.\");"
+new = "return number;"
+
+[[break]]
+name = "a Guest keeps the page after walking away"
+file = "game/Assets/Lantern/Rules/WorldGuest.Brewing.cs"
+old = " || !Objects.Reaches(player, it, Body.Reach)"
+new = ""
