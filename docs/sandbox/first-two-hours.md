@@ -67,7 +67,72 @@ Written 2026-12-25 by the Game Designer (AI) for the World of [step 2](step-2.md
 | The same, weapon of stage 2 | 3 | 3: one heal | 26: short by 6 |
 | The Lost Postman, stage 2 | 5 | 5: one heal | 34: short by 14, and the third hit fells you |
 
-So from minute 24 on, whoever is hit once for each Mob gets weaker, and must rest, drink or learn to dodge. That is meant. **Two friends share the Light of a Mob,** but only one of them is hit, and one can pass 3 to the other.
+Three hits earn one heal. Taking 26 in return leaves a loss of 6 health. Four hits earn a spare Light, so over three such fights you can heal 80 against 78 taken if you spend before the cap. **Each player earns Light on their own hits.** If A lands two blows and B one, neither earned a whole heal. Record who took the damage and who could pass Light.
+
+## Two players and one, minute by minute
+
+**Observer's example for the Producer's 29 December trials** (`feat/first-evening`, `70443577`). Use the build's rules when scoring a run. Here Crumb needs a room before giving the bun, has a rumour from the first smoke, and the first Night comes on the day after the Bell win. The Postman waits three minutes in that first Night. The stall sells each player one Boot that Night. No long sleep, no blocked stall or fight delaying it here.
+
+Try a slower start with few kills. A and B stay connected. Either can host. Use a fresh World for the solo run. **Each dot starts another minute**, so the last entry in 00–04 is minute 4. These are guesses to check afterwards. Never give them to players.
+
+| Start of minute | Alone | Two friends | Watch |
+|---|---|---|---|
+| 00–04 | Lamp and jump · hit a Gulp · cut Timber · Workbench · hear a knock | Find one another · A hits a Gulp · B cuts Timber · bench · listen together | Does the player with no hits know where Light comes from? |
+| 05–09 | Dig · uncover Crumb · hold the thread · follow them · ask about a room | A digs · B lights the way · A wakes Crumb · B tries the thread · compare what Crumb said | Can they explain the thread before Crumb asks for a room? |
+| 10–14 | Break a heap · swing to a cottage · see smoke · ask Crumb · make a lamp | B hits a Gulp · swing · A sees smoke · B tries on a find if lucky · meet outside the house | **0–15 crowded.** First trade-off between following a clue and finishing a weapon. |
+| 15–19 | Window lights · step in · find the stove opening · try a lamp · guard it | Window lights · enter together · A draws the Gust · B guards · win and look at the key | Who was shut out or trapped inside at 15? |
+| 20–24 | Win · step clear · see Crumb's room · fend off a Crowcoat · make a House bed | Clear the doors · each takes on a Crowcoat · A makes a House bed · A rests · B starts a second room | Keep the first win, the conversion and the move-in separate. |
+| 25–29 | Rest · enter the City · fight a Trundler · open a chest · touch a lit lamp | A finds a shaft · B joins in the City · Trundler apiece · each opens the chest · compare finds | **15–30 full.** Which lamp or bed would each wake beside? |
+| 30–34 | Try home · take more lamps · follow the shaft back · hear Peg · open the fallen door | A scouts for Peg · B goes home · B asks for the bun · A wakes Peg · B hands it over | A can keep digging while B runs. Does a solo player who took the bun at 26 know to replace it once cold? |
+| 35–39 | Wake Peg · go home · get the bun · give it to Peg on the way or at home · ask about the door | Go back · B buys a bed · B rests · finish Peg's room · ask about the door | Dim 2 at 39. Watch for a runner following Peg's old knock. |
+| 40–44 | Finish a second room · ask Peg there · rehang the door · check Forge supplies · take on a Wick Snipper | Rehang the door · A digs ore · B finds a Snipper · fight one apiece · set Forge 2 down | **30–45 crowded.** A room, two deliveries and a forge compete. Can the runner afford a bed without waiting? |
+| 45–49 | Fight a second Snipper · dig ore · set Forge 2 down · smelt · improve a weapon | Second Snippers · share ore · smelt · improve both weapons · hear the pond rumour | Bright 3 at 48 wipes an unfinished feeding. |
+| 50–54 | Ask Crumb · see the pond · try a repeat offering · find a third kind · feed it | Throw three kinds · watch the Pour · dig a hole · dodge a Bite · beat Great-Uncle Gulp | Did the second eye make the third offering obvious? |
+| 55–59 | Watch the Pour · dig · get swallowed · try the pond again · fight | Wear Soft Landing · test the bounce · reach the Belfry · hit the Clapper · break a Snare | **45–60 thin if short of ore.** Time each player's wait, including whoever is ready first. |
+| 60–64 | Beat Great-Uncle Gulp · try the cushion · bring gifts home · Dim 3 · find the Belfry | Read the Toll · beat Old Hush · try the Reel · ordinary Dim · follow the ringing clue | Under the trial, a second try at 64 still leaves the Night at 87. |
+| 65–69 | Look up · hit the Clapper · learn the Toll · fall · go back | Reach the Whitewood · slide · try a worn find · follow the frozen fall · climb back | A player can strike the Clapper much earlier with poor gear. |
+| 70–74 | Try again · read the opening · Bright 4 · heal · try another approach | Find the Ringing Wood · look for a way in · return to Crumb · ask about sand · take a different road | **60–75 splits.** Repeated solo losses or an unfinished landmark can leave no lead. |
+| 75–79 | Strike the Clapper again · use the opening · beat Old Hush · try the Reel · ask Crumb | Enter the Dunes · test falling sand · see the tower · climb · look for the flash | See who thinks a landmark promises a fight. |
+| 80–84 | Reach snow · slide · try a worn find · look for the fall · climb it | Find Old Sandglass · go home · compare finds · try a swap · set out again | Keep the ordinary journey home apart from dying. |
+| 85–89 | Find the Ringing Wood · try the Reel there · ordinary Dim · look for a way back · go home | Pass the plot · warning · match stitching · pull two mates · count tickets | **75–90 full for the pair.** Can they match a pair before the first letters? |
+| 90–94 | Ask about sand · cross the Meadow · reach sand · loosen a roof · climb | First Postman chance · try a delivery · buy the Boot if able · kick and wait · try for the bell | Can they distinguish the price from the goal? |
+| 95–99 | Find the tower · Bright 5 · see the flash · turn home · try a swap | Last pair · dawn · read a Map letter if found · follow the arrow · dig to the chest | One arrow may leave the friend without a lead. |
+| 100–104 | Try the Bell pick · return below · break harder ground · try a deeper path · make a way up | Compare chest contents or resume digging · try the Bell pick · go deeper · build a crossing · return by thread | **90–105 at risk alone.** Without a second lead, time spent crossing familiar ground can fill this quarter. |
+| 105–109 | Bring ore back · compare gear · prepare lamps · explore beyond the pond · find the flat plot | Return with ore · improve the house · compare beds · go out again · swap who leads | What did they choose without a hint? |
+| 110–114 | Warning · try a pair · check the stitches · try the counter · first Postman chance | Revisit a missed path · ordinary Dim · try a harder room · rescue or retreat · get home | A delivery and an angry twin can demand attention together. |
+| 115–119 | Carry or bat · buy if able · kick and wait · last pair · mark tomorrow's chest if able | Try a different weapon · follow a saved lead · swap a find · choose a destination · point it out to each other | **105–120 weakest for the pair** if the map never dropped. Record a natural stop, even at 96. |
+
+At **120** dawn closes the solo stall. A chest still to find is a good stopping place. Count a pair who stopped at 96 as 96 minutes played. Without the optional finds, letter and second border, the friends have **24 minutes** after the stall with no scheduled first. At ordinary speed a first Bell win in minutes 48–71 gives a Night at 87, one in 72–95 at 111. From 96 on the first Night falls outside the test.
+
+### What the slower start buys
+
+One worked route, **Light / coins per character** just after each action. The steps in the first column explain every change. No sales, pots, lucky drops, coin bonuses or purchases beyond B's bed. Count only the fights listed. Each player gets their own qualifying kills and chest roll. Use [Mob numbers](mob-numbers.md), [actual drops](../../game/Assets/Lantern/Rules/Mob.cs), [finds](finds.md), [prices](../../game/Assets/Lantern/Rules/Prices.cs) and [Vitals](../../game/Assets/Lantern/Rules/Vitals.cs). The gaps between this and the estimate above tell us why QA needs the kill count as well as the purse.
+
+| Last action counted | Alone | A | B |
+|---|---:|---:|---:|
+| Start, 100 health | 3 / 0 | 3 / 0 | 3 / 0 |
+| 07 · three ordinary hits on one Gulp (+4 coins), wake Crumb (−1 Light). B gathered | 5 / 4 | 5 / 4 | 3 / 0 |
+| 15 · B has now beaten a Gulp too | 5 / 4 | 5 / 4 | 6 / 4 |
+| 24 · open stove hits and one Crowcoat each (+4) fill Light to 9, then one heal (−3) | 6 / 8 | 6 / 8 | 6 / 8 |
+| 30 · three hits on a Trundler (+4), one Roofline chest (+16 of 12–20) | 9 / 28 | 9 / 28 | 9 / 28 |
+| 36 · solo and A each wake Peg in their World (−1). Both friends get the bun reward (+60), B buys a bed (−60) | 8 / 28 | 8 / 88 | 9 / 28 |
+| 42 · solo bun at 38 (+60), friends' door at 40 and solo door at 42 (+60 each) | 8 / 148 | 8 / 148 | 9 / 88 |
+| 49 · two Wick Snippers apiece (+12), refill on hits then heal once | 6 / 160 | 6 / 160 | 6 / 100 |
+| Uncle 60/54, Hush 77/61 · refill on each fight, heal once after the last hits of each. No coins for these wins | 6 / 160 | 6 / 160 | 6 / 100 |
+| Night opens 111/87 · no further paid kills or Light spent on the side trips | 6 / 160 | 6 / 160 | 6 / 100 |
+| Dawn 120/96 · one delivery, both friends at the door (+9 each), no combat. A Boot bought with tickets leaves coins alone | 6 / 169 | 6 / 169 | 6 / 109 |
+
+- **Light is earned by the hitter.** Count +1 on the first enemy struck by each ordinary qualifying use, stop at 9. A heal takes 0.8 s for 20 of the starting 100 health. The [balance](balance.md) allowance of three heals per minute spends 9. At 5 Light they can heal and still wake Peg. At 3 they cannot do both unaided. A standing friend can pass up to 3 in 0.8 s, drawn from their own stock. A quiet furniture win can earn zero. Lamp wake restores at least 3, travel restores none.
+- **Coins follow participation.** Hitters earn a full share. So does someone who helped a hitter in a qualifying way in the last 10 s. Just watching earns none. Falling keeps coins. Every player present gets each Quest once, even a Ghost, plus two Rest potions with the bun and three paints with the door. A late join misses completed rewards. Delivery pays the carrier and those within 20 of the door. Subtract 9 if it fails and nobody beats him.
+- **The tight purchase is before Peg.** In this example the chest roll puts each at 24–32. Crumb's Rest costs 30. A single missed Gulp puts even the best chest here below 30. Peg's 60-coin bed costs the whole bun reward, or ten usual 6-coin Mobs without it. If players already made a bed, look for what they spend the surplus on.
+
+### How much of the wait is travel?
+
+At [the first World's speeds](first-world-pacing.md), 100 clear Blocks to Peg's side take about 11 s. Even cutting straight through 50 Firm Blocks would take about 33 s. The missing minutes of a five-minute bun run are finding a door, fighting and getting back on the right path. Record those separately. A warm bun blocks the free 3 s journey home. After waking Peg you can hand it over on the way, at the lamp or in the room. On a broken route Peg needs 10 s with nobody, even a Ghost, within 40 of their waiting place.
+
+The [balance estimates](balance.md) give one successful try at Nobody Home about 2.1 minutes alone or 1.4 together and either big fight about 2.3 or 1.5. A solo learner may need 3.8 just for the successful Bell fight. Time spent finding three different offerings before the next Bright, or looking for an open stove, tells us something different from time spent dying.
+
+Watch the first return after touching a newer lamp. Did they rest with Interact and wear the key? Hiding its picture keeps it working. A bed blocked at both ends sends them back to the ordinary list. Watch the first private Map letter too. Its nearest unopened chest can differ between friends. A shared pin on the step 3 map can bring them together again. A missed 1-in-3 roll gives us no evidence about the arrow.
 
 ## With three friends, and alone
 
