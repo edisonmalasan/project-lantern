@@ -92,7 +92,7 @@ namespace Lantern.Tests.Rules
         public void HomeRequiresBothClocksAndTheLiveHoldNumber()
         {
             var lamp = new WorldObject(ObjectKind.Lamp, new Spot(1, 1));
-            var hold = new HomeHold(9, 3, here, lamp);
+            var hold = new HomeHold(9, 3, here, HomeResult.Bed, lamp);
             hold.Held(8);
             Assert.IsFalse(hold.Ready(6));
             hold.Held(9);
@@ -100,9 +100,12 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(hold.Ready(6));
             Assert.IsFalse(hold.Expired(12.99));
             Assert.IsTrue(hold.Expired(13));
-            Assert.IsTrue(hold.SameLamp(new WorldObject(ObjectKind.Lamp, lamp.Spot)));
-            Assert.IsFalse(hold.SameLamp(new WorldObject(ObjectKind.Bed, lamp.Spot)));
-            Assert.IsFalse(hold.SameLamp(new WorldObject(ObjectKind.Lamp, new Spot(2, 1))));
+            bool Same(HomeResult route, ObjectKind kind, Spot spot) => hold.SameWay(route, new WorldObject(kind, spot));
+            Assert.IsTrue(Same(HomeResult.Bed, ObjectKind.Lamp, lamp.Spot));
+            Assert.IsFalse(Same(HomeResult.Bed, ObjectKind.Bed, lamp.Spot));
+            Assert.IsFalse(Same(HomeResult.Lamp, ObjectKind.Lamp, lamp.Spot));
+            Assert.IsFalse(Same(HomeResult.MissedBed, ObjectKind.Lamp, lamp.Spot));
+            Assert.IsFalse(Same(HomeResult.Bed, ObjectKind.Lamp, new Spot(2, 1)));
         }
 
         [Test]

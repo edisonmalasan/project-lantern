@@ -74,9 +74,11 @@ namespace Lantern.Rules
             // Where the Host has seen them, and from when on. Oldest first.
             private readonly List<(double From, Body Body)> seen = new List<(double, Body)>();
             public int LastRequest;
+            public int LastDash = int.MinValue;
+            public double LastDashAt = double.NegativeInfinity;
             public double HandChanges = SavedUp * PressesASecond;
             public HomeHold Trip;
-            public readonly HashSet<Guest> HomeWatchers = new HashSet<Guest>();
+            public readonly Dictionary<Guest, HomeSign> HomeWatchers = new Dictionary<Guest, HomeSign>();
             public HandMotion Swing;
             public readonly Dictionary<Guest, HandMotion> WatchingHand = new Dictionary<Guest, HandMotion>();
             // The Version of their bag that they were told of.
@@ -276,6 +278,7 @@ namespace Lantern.Rules
             advicePlaces = AdvicePlaces.Of(saved.World, saved.Plan);
             night = saved.Night;
             named = saved.Named;
+            beds = saved.Beds;
             this.stallPlot = ValidatePlot(world, stallPlot) ?? FindStallPlot(world, plan);
             // Before anybody comes in and hears of them.
             if (this.stallPlot != null)
@@ -741,13 +744,16 @@ namespace Lantern.Rules
             var asked = new Asked(player, guest, number, seen, x, y, isTooFast);
             // To a Block belongs what is truly there, a new thread ends the old one, and weapons have answers of their own:
             // those say no themselves.
-            if (guest.Trip != null && InterruptsHome(kind))
+            bool wears = kind is MessageKind.Wear or MessageKind.TakeOff;
+            if (guest.Trip != null && !wears && InterruptsHome(kind))
                 StopHome(guest, HomeResult.Cancelled);
             if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Home && kind != MessageKind.Paint
                 && kind != MessageKind.Shop && kind != MessageKind.Hold && kind != MessageKind.Pull)
                 Finish(asked, Refusal.TooFast);
             else
                 does(asked);
+            if (wears)
+                StopHomeAfterWearing(guest);
             TellWorn();
             TellLoose();
         }
@@ -1152,6 +1158,14 @@ namespace Lantern.Rules
                     int use = r.ReadInt32();
                     Spot spot = Messages.ReadSpot(r);
                     return asked => TakeShape(asked, use, spot);
+                }
+                case MessageKind.DashHead:
+                {
+                    int dash = r.ReadInt32();
+                    double start = Messages.ReadTime(r);
+                    float dashX = Messages.ReadNumber(r), dashY = Messages.ReadNumber(r);
+                    bool facesLeft = PackedRecord.ReadYesOrNo(r);
+                    return asked => DashHead(asked, dash, start, dashX, dashY, facesLeft);
                 }
                 default:
                     throw new InvalidDataException("There is no such request.");

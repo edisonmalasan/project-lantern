@@ -157,7 +157,7 @@ new = "if (false)"
 [[break]]
 name = "Home skips the lamp identity check"
 file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
-old = "if (trip != null && !trip.SameLamp(landing.Lamp))"
+old = "if (trip != null && !trip.SameWay(route, landing.Lamp))"
 new = "if (false)"
 
 [[break]]

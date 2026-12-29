@@ -64,7 +64,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | **14** | Springbow |
 | **15** | Forge3 (half of its Forge 2 and ten brass bars) |
 | **13** | SnipperAxe |
-| **12** | FeltSoles, BouncingBoots, HardHead, TurnipGrin, DirtyFingernails, RoundEyes, Bed, DinnerBell |
+| **12** | FeltSoles, BouncingBoots, TurnipGrin, DirtyFingernails, RoundEyes, Bed, DinnerBell |
 | **11** | Forge2 |
 | **9** | PocketCandle, NineSkips |
 | **8** | StrayHand |
@@ -76,13 +76,15 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 | **2** | FlatStone, CandleWax, BedSpring, LampOil, Scrap, Felt, Jelly, FlowerSeed, Honey, MossWool, RootHorn, PatchCloth, TurnipLantern, Velvet, Acorn, DandelionDown, Lampcap, Glowbud, BrassOre, BrassBar, FirCone, Cactus, Chair, PaperLantern |
 | **1** | Timber, Lamp |
 
-**On branches that are not merged yet,** by the same rules. Whoever merges second adds the lines:
+**On branches that are not merged yet,** by the same rules. Whoever merges second adds the lines (`HardHead`, `ThumbSkates` and `ParasolHat` went out of "Something worn, without a recipe" to the recipe rule with #91):
 
 | Coins | Items |
 |---:|---|
 | **72** | Icicle, ThighBone |
-| **18** | ThumbSkates, ParasolHat |
-| **3** | Bone, LongBone, StripedSkin |
+| **12** | ParasolHat |
+| **8** | ShadeLamp |
+| **7** | HardHead, ThumbSkates |
+| **3** | Bone, LongBone, StripedSkin, ConeLamp |
 | `Boss` | BellPull, UnderGlass |
 
 **What Crumb does not take,** in this order: the first that is true is the reason.

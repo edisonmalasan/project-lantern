@@ -11,6 +11,13 @@ namespace Lantern.Rules
         /// <summary>The strips of ice, for their pictures and for Slippery.IsUnder.</summary>
         public IReadOnlyCollection<IceStrip> Ice => ice.Values;
 
+        /// <summary>Whether the ground or strip under stands is slippery, taking this player's Thumb Skates into account.</summary>
+        public bool IsOnIce(Body stands) => IsIn && Slippery.IsUnder(World, Ice, stands, character.Bag);
+
+        /// <summary>The fastest downward fall speed, halved while holding up in free fall with Parasol Hat worn.</summary>
+        public float FallLimit(float usual, bool up, bool dashing, bool forced) =>
+            ParasolHat.FallLimit(character.Bag, usual, up, dashing, forced);
+
         // Whether it was about these.
         private bool HearOfIce(MessageKind kind, BinaryReader reader)
         {

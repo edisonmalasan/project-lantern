@@ -112,10 +112,11 @@ namespace Lantern.Rules
         /// A push by something else than the jelly: as far, and as little for a large one, one on a wall or in its attack. Null if
         /// it is not pushed.
         /// </summary>
-        public static MobPush? OrdinaryPush(World world, WorldObjects objects, MobState it, bool right, double now) =>
+        public static MobPush? OrdinaryPush(World world, WorldObjects objects, MobState it, bool right, double now,
+            float far = PushFar) =>
             !CanBeMoved(world, it) || it.Act is MobAct.OnWall or MobAct.Warns or MobAct.Strikes or MobAct.Slides or MobAct.Along || Camel.IsAttack(it.Act)
                 ? (MobPush?)null
-                : new MobPush(it.X, FarthestX(world, objects, it, right), right, now);
+                : new MobPush(it.X, FarthestX(world, objects, it, right, far), right, now);
 
         /// <summary>Whether a wall takes hold of it now. Then it hangs as it is, until LetGo.</summary>
         public bool TryHang(World world, WorldObjects objects, int mob, MobState it, MobStops stops, double now)
@@ -180,11 +181,11 @@ namespace Lantern.Rules
         private static bool IsWall(World world, WorldObjects objects, Spot spot) =>
             world[spot].IsSolid && world[spot].Shape == BlockShape.Full || objects.IsShutDoor(spot);
 
-        private static float FarthestX(World world, WorldObjects objects, MobState it, bool right)
+        private static float FarthestX(World world, WorldObjects objects, MobState it, bool right, float far = PushFar)
         {
             Mob mob = it.Line;
             int way = right ? 1 : -1;
-            float nose = it.X + way * mob.Width / 2, end = nose + way * PushFar;
+            float nose = it.X + way * mob.Width / 2, end = nose + way * far;
             int low = (int)Math.Floor(it.Y - mob.Height / 2 + Body.Touch), high = (int)Math.Ceiling(it.Y + mob.Height / 2 - Body.Touch) - 1;
             // The columns that its nose comes into, one after the other.
             int first = right ? (int)Math.Ceiling(nose - Body.Touch) : (int)Math.Floor(nose + Body.Touch) - 1;
@@ -192,7 +193,7 @@ namespace Lantern.Rules
                 for (int y = low; y <= high; y++)
                     if (world[new Spot(x, y)].IsSolid || objects.IsShutDoor(new Spot(x, y)))
                         return (right ? x : x + 1) - way * mob.Width / 2;
-            return it.X + way * PushFar;
+            return it.X + way * far;
         }
     }
 }

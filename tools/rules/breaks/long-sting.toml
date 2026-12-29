@@ -15,8 +15,8 @@ new = "(ItemKind.Bone, 7)"
 [[break]]
 name = "spend one fewer skin"
 file = "game/Assets/Lantern/Rules/Recipe.cs"
-old = "(ItemKind.StripedSkin, 4)"
-new = "(ItemKind.StripedSkin, 3)"
+old = "(ItemKind.Bone, 8), (ItemKind.StripedSkin, 4)"
+new = "(ItemKind.Bone, 8), (ItemKind.StripedSkin, 3)"
 
 [[break]]
 name = "start at the wrong time"
