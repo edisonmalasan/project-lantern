@@ -58,7 +58,7 @@ new = '''
 name = "C67: ways may go in"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
 old = '''
-                if (plan.Ways.Exists(way => way.Space.Contains(spot)))
+                if (!recipe.IsSmall && plan.Ways.Exists(way => way.Space.Contains(spot)))
                     continue;
                 bool isPlatform'''
 new = '''

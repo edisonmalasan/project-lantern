@@ -58,8 +58,8 @@ new = "return walk.Reaches("
 [[break]]
 name = "forget the basins"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
-old = "if (opened[At(x, y)])"
-new = "if (place.Kind == SmallKind.Basin || opened[At(x, y)])"
+old = "if (opened[At(x, y)] || Array.Exists(drawn"
+new = "if (place.Kind == SmallKind.Basin || opened[At(x, y)] || Array.Exists(drawn"
 
 [[break]]
 name = "allocate a World even before drawing the Plan"

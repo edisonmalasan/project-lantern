@@ -12,13 +12,13 @@ new = ';'
 [[break]]
 name = "the ends of the World are not asked"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
-old = 'isMeadow || isEast ? area.Columns.Least + recipe.LandHoldsFrom : area.Columns.Least'
+old = 'area.Columns.Least > recipe.Edge ? area.Columns.Least + recipe.LandHoldsFrom : area.Columns.Least'
 new = 'area.Columns.Least + recipe.LandHoldsFrom'
 
 [[break]]
 name = "nor the other end"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
-old = 'isMeadow || !isEast ? area.Columns.Most - recipe.LandHoldsFrom : area.Columns.Most'
+old = 'area.Columns.Most < world.Width - recipe.Edge - 1 ? area.Columns.Most - recipe.LandHoldsFrom : area.Columns.Most'
 new = 'area.Columns.Most - recipe.LandHoldsFrom'
 
 [[break]]
@@ -42,8 +42,8 @@ new = 'recipe.BurrowRows.Least'
 [[break]]
 name = "the lands change sides"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
-old = 'sides.Single(side => side.IsEast == isEast).Land == SideLand.Whitewood'
-new = 'sides.Single(side => side.IsEast != isEast).Land == SideLand.Whitewood'
+old = 'there.Land == SideLand.Whitewood'
+new = 'there.Land != SideLand.Whitewood'
 
 [[break]]
 name = "the Belfry is asked too"

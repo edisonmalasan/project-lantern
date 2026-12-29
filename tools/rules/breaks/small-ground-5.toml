@@ -1,0 +1,182 @@
+# Small ground, 3a.2 slice 5: snow and sand, the ways at 386, the ice hall and the tomb.
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver", "TheSameSeedGivesTheSamePlanForEver"]
+
+[[break]]
+name = "the ground of the side lands ends at 340"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'recipe.LayerBorderRows = recipe.SideLandsUnder = new Amount(293, 300);'
+new = 'recipe.LayerBorderRows = new Amount(293, 300); recipe.SideLandsUnder = new Amount(340, 347);'
+
+[[break]]
+name = "the ground of the side lands goes on to the bottom of their band"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'if (y < under[x])'
+new = 'if (recipe.IsSmall ? y < area.Down : y < under[x])'
+
+[[break]]
+name = "snow lies under a drawn piece"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'bool isTop = drawnFrom[x] == 0 && y >'
+new = 'bool isTop = (recipe.IsSmall || drawnFrom[x] == 0) && y >'
+
+[[break]]
+name = "a kept place stays stone"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
+old = 'IsReserved(spot) && plan.Reserved.Exists(area => area.Contains(spot))'
+new = 'IsReserved(spot)'
+
+[[break]]
+name = "the ice way stops at the hall"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = 'CutTunnel(road.X, road.Right, road.Y + 1, road.Height - 1);'
+new = 'CutTunnel(road.X, place.Name == "upper_ice_way" ? 518 : road.Right, road.Y + 1, road.Height - 1);'
+
+[[break]]
+name = "the dunes way stops at the tomb"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = 'CutTunnel(road.X, road.Right, road.Y + 1, road.Height - 1);'
+new = 'CutTunnel(road.X, place.Name == "upper_dunes_way" ? 1300 : road.Right, road.Y + 1, road.Height - 1);'
+
+[[break]]
+name = "no ways at 386"
+file = "game/Assets/Lantern/Rules/Making/SmallPlan.cs"
+old = '|| place.Name == "upper_ice_way" || place.Name == "upper_dunes_way"'
+new = ''
+
+[[break]]
+name = "trees ignore the kept places"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs"
+old = '!HasWayDown(x) && !IsReserved(OnTheGround(x)) && TreeOf'
+new = '!HasWayDown(x) && TreeOf'
+
+[[break]]
+name = "plants ignore the kept places"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.SidePlants.cs"
+old = 'used.Contains(spot) || IsReserved(spot) || letter'
+new = 'used.Contains(spot) || letter'
+
+[[break]]
+name = "the sand lies west"
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
+old = 'bool east = side.Land == SideLand.SingingDunes;'
+new = 'bool east = side.Land == SideLand.Whitewood;'
+
+[[break]]
+name = "the hall stands one row too low"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = 'box.Y + 1 - DrawingOf(kind).Low'
+new = 'box.Y - DrawingOf(kind).Low'
+
+[[break]]
+name = "the hall is always the same way round"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = 'ChamberKind.IceHall, chance.OneIn(2))'
+new = 'ChamberKind.IceHall, false)'
+
+[[break]]
+name = "the tomb is turned"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = 'ChamberKind.Tomb, false)'
+new = 'ChamberKind.Tomb, true)'
+
+[[break]]
+name = "the check does not turn the hall and the tomb"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = 'isFlipped != small.Mirrored)'
+new = 'isFlipped)'
+
+[[break]]
+name = "nothing of the hall and the tomb is stamped"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '            StampGreatPlaces();'
+new = ''
+
+[[break]]
+name = "nothing of the pieces is stamped"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '            StampSidePieces();'
+new = ''
+
+[[break]]
+name = "the pieces have no ground line of their own"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '            LaySideSurface();'
+new = '            LaySideSurface(); Array.Fill(plan.Surface, recipe.FlatRow, 462, 220);'
+
+[[break]]
+name = "nothing grows"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '            PlantSideLands(ChanceOf(50));'
+new = ''
+
+[[break]]
+name = "no room for Mobs is looked for"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '            FindMobStretches();'
+new = ''
+
+[[break]]
+name = "sand is the wall of a way"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '            FindWaysides();'
+new = ''
+
+[[break]]
+name = "a chamber stands in the slot of its left end"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = 'SlotOf(place.Whole.X + place.Whole.Width / 2)'
+new = 'SlotOf(place.Whole.X)'
+
+[[break]]
+name = "C66 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C66", LandsHold());'
+new = ''
+
+[[break]]
+name = "C67 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'Ask("C67", GreatPlacesAsDrawn());'
+new = ''
+
+[[break]]
+name = "a road excuses what is wrong in the hall"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = 'if (!recipe.IsSmall && plan.Ways.Exists'
+new = 'if (plan.Ways.Exists'
+
+[[break]]
+name = "C66 asks from the row of the World of 800"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'recipe.RoadRow = SmallShaft.Street + 1;'
+new = 'recipe.RoadRow = 415;'
+
+[[break]]
+name = "snow may lie at any depth"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '|| y > plan.Surface[x] - deep && kind =='
+new = '|| kind =='
+
+[[break]]
+name = "snow is good in the Dunes"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'kind == (isSnow ? BlockKind.Snow : BlockKind.Sand)'
+new = '(kind == BlockKind.Snow || kind == BlockKind.Sand)'
+
+[[break]]
+name = "sandstone is good in the Whitewood"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'kind == (isSnow ? BlockKind.FrozenSoil : BlockKind.Sandstone)'
+new = '(kind == BlockKind.FrozenSoil || kind == BlockKind.Sandstone)'
+
+[[break]]
+name = "the wall behind does not matter"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'if (block == new Block(kind, wall: isSnow ? WallKind.FrozenSoil : WallKind.Sandstone) &&'
+new = 'if (block == new Block(kind, wall: block.Wall) &&'
+
+[[break]]
+name = "stone alone is good in a side land"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = 'if (!isAtTheMeadow && y > recipe.SideLandsUnder.Most)'
+new = 'if (false)'

@@ -280,8 +280,10 @@ Steps 7 (the ways at 386, ice hall, tomb) and 11. C66.
 1. *Given* both sides, *then* C66 holds in both lands from the street up, with 330 Blocks, and in the Meadow's burrows with 220.
 2. The drawn pieces stand as drawn, turned or not, in every order that ten seeds give.
 3. From each side shaft one walks along 386 through the hall or past the tomb to the Meadow's side and back.
-4. Clear ice: 4 to 6 niches, none in a hall kept for later.
+4. *(Moved to slice 6, test 8: all niches but the one under the frozen fall are in the floors of ordinary chambers.)*
 5. In 462–495 and 1294–1347 the ground is that of the land and level, and no plant stands in a place of the Plan.
+
+As built: what a later slice keeps for itself has the ground of its land, not stone, and S3 knows that ground: its kinds, its wall, snow and sand only as deep as they lie, and either land within eight columns of a border. The ways at 386 are roads for S1 and S4. C67 asks for every Block of the hall and the tomb, also where the way goes through. The seed says which way round the hall stands (54); the tomb is always as drawn. How many patches of stone and ice a side land has is as in the World of 800, though it is half as large again. The shaft and the steps of the tomb's pillow door are for a later slice.
 
 *Planted mistakes:* the land's ground ends at 340; snow lies under a drawn piece; the way at 386 stops at the hall's wall; plants ignore the reserved places; the sand is laid west.
 
@@ -296,8 +298,10 @@ Steps 7 (the rest), 8, 9 without the City's row, and 10. C67, S2.
 5. No two neighbours of the same kind, as today; City kinds only where the middle is in 682–1107 and 270–410.
 6. Rubble and silt over no way, on 10 seeds.
 7. A lamp stand at each stair foot, none of them lit.
+8. Clear ice (53): 4 to 6 niches with the one under the frozen fall, none in a hall kept for later.
+9. At 304, *given* a passage to the nearest shaft that is blocked and one to the other side that is free, *then* the chamber is built with that one; with both blocked it is skipped.
 
-*Planted mistakes:* a place may be touched; only the chamber is asked and not its passage; the passage goes to the farther shaft; a skipped slot takes no numbers, so that all others change; the chamber is not centred; the lift ends at 250; rubble is laid over a shaft; the stands are lit.
+*Planted mistakes:* a place may be touched; only the chamber is asked and not its passage; the passage goes to the farther shaft; a skipped slot takes no numbers, so that all others change; the chamber is not centred; the lift ends at 250; rubble is laid over a shaft; the stands are lit; a niche lies in a kept hall; at 304 only the nearest shaft is tried.
 
 *(A skipped slot takes its two numbers all the same: then a place that moves by a slice of its own does not change every chamber after it.)*
 

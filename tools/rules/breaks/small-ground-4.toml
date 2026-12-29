@@ -106,8 +106,8 @@ new = 'roads.Append(landing)'
 [[break]]
 name = "S3 takes the soil of the Meadow for stone"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
-old = 'isMeadow && y >= meadow.Down ? meadow.Ground : BlockKind.Stone'
-new = 'BlockKind.Stone'
+old = 'isSoil ? meadow.Ground : y <= hardBand[x]'
+new = 'y <= hardBand[x]'
 
 [[break]]
 name = "C02 does not ask where the start is"

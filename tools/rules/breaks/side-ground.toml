@@ -51,7 +51,7 @@ new = '''                if (!isWhitewood)
 [[break]]
 name = "reserved places stay"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
-old = 'if (y > plan.Surface[x] || IsReserved(spot))'
+old = 'if (y > plan.Surface[x] || IsReserved(spot) && plan.Reserved.Exists(area => area.Contains(spot)))'
 new = 'if (y > plan.Surface[x])'
 
 [[break]]
