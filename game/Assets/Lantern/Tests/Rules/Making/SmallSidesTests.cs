@@ -250,7 +250,8 @@ namespace Lantern.Tests.Rules
                     {
                         Assert.IsTrue(MeadowBurrowsTests.IsWhole(made.World, made.SpotOf(end, WayFloor)), $"{made.Of}: under {end}");
                         Assert.IsTrue(MeadowBurrowsTests.IsWhole(made.World, made.SpotOf(end, WayFloor + 4)), $"{made.Of}: over {end}");
-                        Assert.IsTrue(MeadowBurrowsTests.IsWhole(made.World, made.SpotOf(end == from ? end - 1 : end + 1, WayFloor + 1)), $"{made.Of}: beside {end}");
+                        // Towards the Meadow it goes on into the City.
+                        Assert.AreEqual(end == 480 || end == 1343, MeadowBurrowsTests.IsWhole(made.World, made.SpotOf(end == from ? end - 1 : end + 1, WayFloor + 1)), $"{made.Of}: beside {end}");
                     }
                 }
         }

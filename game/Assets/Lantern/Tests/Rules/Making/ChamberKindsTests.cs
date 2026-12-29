@@ -67,6 +67,27 @@ namespace Lantern.Tests.Rules
                 .First(room => (room.Right < middle - 1 || room.X > middle + 2) && !ledges.Any(ledge => ledge.Y <= room.Top && ledge.ColumnsFrom(room) < 0));
         }
 
+        // In a chamber 40 wide the left dip goes from column 0 to 18. Each: where the ledge begins, and the rims then.
+        [TestCase(5, 0, 18)]
+        [TestCase(6, 1, 18)]
+        [TestCase(7, 2, 18)]
+        [TestCase(8, 0, 17)]
+        [TestCase(9, 0, 18)]
+        public void ADipLeavesTheLowestLedgeWithinAJumpOfItsRim(int column, int left, int right)
+        {
+            var inside = new Area(100, 100, 40, 12);
+            foreach (ChamberKind kind in new[] { ChamberKind.DryLake, ChamberKind.SandFunnel })
+            {
+                int[] Dug(bool keeps, int row) => new ChamberThings(kind, inside, new List<Area> { new Area(100 + column, row, 5, 1) }) { KeepsLedgesInReach = keeps }
+                    .All().Where(thing => thing.Letter == '.' && thing.Spot.X < 120).Select(thing => thing.Spot.X - 100).Distinct().OrderBy(x => x).ToArray();
+                // The rims themselves are whole.
+                CollectionAssert.AreEqual(Enumerable.Range(left + 1, right - left - 1), Dug(true, 102), $"{kind}");
+                // A higher ledge has one below it. And the World of 800 keeps its ground.
+                CollectionAssert.AreEqual(Enumerable.Range(1, 17), Dug(true, 105), $"{kind}");
+                CollectionAssert.AreEqual(Enumerable.Range(1, 17), Dug(false, 102), $"{kind}");
+            }
+        }
+
         // Its rim too: sand there would hide an ore, or fall into a way.
         [TestCase(ChamberKind.SandFunnel)]
         [TestCase(ChamberKind.DryLake)]

@@ -57,6 +57,8 @@ namespace Lantern.Rules
         private const int NicheFrom = 3, NicheWidth = 3, NicheDepth = 2;
         /// <summary>So many rows over the higher ledge a head comes when a player jumps across to it.</summary>
         private const int JumpHeight = 4;
+        /// <summary>The row of the lowest ledges, and how many columns one jumps up to them.</summary>
+        private const int LowestLedge = 3, JumpAcross = 5;
 
         private readonly ChamberKind kind;
         private readonly Area inside;
@@ -74,6 +76,11 @@ namespace Lantern.Rules
         public Predicate<Area> MustStay = _ => false;
         /// <summary>Whether a way runs somewhere under this column.</summary>
         public Predicate<int> HasWayUnder = _ => false;
+        /// <summary>
+        /// Whether a dip is cut short so that one still jumps from its rim to the lowest ledges. Without it a rare World of 800
+        /// is thrown away, and those Worlds stay as they are.
+        /// </summary>
+        public bool KeepsLedgesInReach;
         /// <summary>A crevasse's: how thick its walls of ice are.</summary>
         public int LeftWall = 2, RightWall = 2;
         /// <summary>A rubble slope's: on which side the heap lies.</summary>
@@ -269,8 +276,9 @@ namespace Lantern.Rules
         // One deeper in each column, on each side of the middle that is wide enough.
         private void Dip(int least, int deepest, bool isSand)
         {
-            foreach ((int from, int to) in new[] { (0, middle - 2), (middle + 3, inside.Width - 1) })
+            foreach ((int first, int last) in new[] { (0, middle - 2), (middle + 3, inside.Width - 1) })
             {
+                (int from, int to) = KeepsLedgesInReach ? WithLedgesInReach(first, last) : (first, last);
                 int under = deepest + (isSand ? 1 : 0);
                 if (to - from + 1 < least || MustStay(new Area(inside.X + from, inside.Y - 1 - under, to - from + 1, under + 1)))
                     continue;
@@ -283,6 +291,22 @@ namespace Lantern.Rules
                         Add(column, row, 'a');
                 }
             }
+        }
+
+        // The rim that is nearer to a ledge out of reach comes up to it.
+        private (int From, int To) WithLedgesInReach(int from, int to)
+        {
+            foreach (Area ledge in ledges)
+            {
+                int left = ledge.X - inside.X - JumpAcross, right = ledge.Right - inside.X + JumpAcross;
+                if (ledge.Y != At(0, LowestLedge).Y || left <= from || right >= to)
+                    continue;
+                if (left - from <= to - right)
+                    from = left;
+                else
+                    to = right;
+            }
+            return (from, to);
         }
 
         private void AddNiche(int from)

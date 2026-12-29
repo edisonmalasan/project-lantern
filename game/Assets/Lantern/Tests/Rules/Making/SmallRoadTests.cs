@@ -82,8 +82,13 @@ namespace Lantern.Tests.Rules
                 turned.Plan.Small.Places.Select(place => place.ToString()));
             for (int y = 0; y < 600; y++)
                 for (int x = 0; x < 2000; x++)
-                    if (!made.World[new Spot(x, y)].Equals(turned.World[new Spot(1999 - x, y)]))
+                {
+                    Block block = made.World[new Spot(x, y)];
+                    BlockShape shape = block.Shape == BlockShape.CeilingRisesLeft ? BlockShape.CeilingRisesRight
+                        : block.Shape == BlockShape.CeilingRisesRight ? BlockShape.CeilingRisesLeft : block.Shape;
+                    if (!block.Shaped(shape).Equals(turned.World[new Spot(1999 - x, y)]))
                         Assert.Fail($"The Block at {x}, {y} did not turn.");
+                }
         }
 
         [Test]

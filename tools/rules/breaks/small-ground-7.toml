@@ -1,0 +1,392 @@
+# Small ground, 3a.2 slice 7: the City's row, Peg, the Lampcap Cellars, the Lamplighter's Room, the finds and the slopes.
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver", "TheSameSeedGivesTheSamePlanForEver"]
+
+[[break]]
+name = "the row begins at slot 15"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''
+int slot = FirstOfTheCity; slot'''
+new = '''
+int slot = FirstOfTheCity + 1; slot'''
+
+[[break]]
+name = "a chamber is lowered to 7"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''
+height <= lowest'''
+new = '''
+height < lowest'''
+
+[[break]]
+name = "it is skipped at once"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''
+inTheWay == null || height <= lowest'''
+new = '''
+true'''
+
+[[break]]
+name = "it is lowered where nothing is in the way"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''
+for (; ; height--)'''
+new = '''
+for (height = Math.Min(height, 11); ; height--)'''
+
+[[break]]
+name = "a drift may touch its roof"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''
+string inTheWay = InTheWay(places, inside.Around(1));'''
+new = '''
+string inTheWay = InTheWay(places, inside);'''
+
+[[break]]
+name = "a road over it counts too"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''
+place.Kind != SmallKind.Road && SmallPlan.Share(place.Bounds, area)'''
+new = '''
+SmallPlan.Share(place.Bounds, area)'''
+
+[[break]]
+name = "chamber 22 reaches into the Dunes"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''
+width = Math.Min(width, WidestOfTheLast);'''
+new = '''
+width = Math.Max(width, 1);'''
+
+[[break]]
+name = "the City has numbers of its own"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+SmallChambers.DrawCity(small.Places, sizes,'''
+new = '''
+SmallChambers.DrawCity(small.Places, ChanceOf(58),'''
+
+[[break]]
+name = "its chambers are not joined to each other"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+            JoinTheCity(small, city);
+        }'''
+new = '''
+        }'''
+
+[[break]]
+name = "it is not joined to the Dunes' way"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+.Append(recipe.SunkCity.Right)'''
+new = '''
+'''
+
+[[break]]
+name = "its way begins a chamber too late"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+int from = recipe.SunkCity.X;'''
+new = '''
+int from = city[0].Inside.Right + 1;'''
+
+[[break]]
+name = "5 are enough"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+LeastOfTheCity = 6;'''
+new = '''
+LeastOfTheCity = 5;'''
+
+[[break]]
+name = "7 are needed"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+LeastOfTheCity = 6;'''
+new = '''
+LeastOfTheCity = 7;'''
+
+[[break]]
+name = "Peg stays under 14 though it was skipped"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+pegSlot = slots[chance.Range(0, slots.Count - 1)];'''
+new = '''
+pegSlot = 14;'''
+
+[[break]]
+name = "Peg's cellar is not asked about the ways down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+!small.Places.Any(place => SmallPlan.Share(place.Bounds, cellar'''
+new = '''
+!small.Places.Any(place => place.Kind != SmallKind.Road && SmallPlan.Share(place.Bounds, cellar'''
+
+[[break]]
+name = "Peg's cellar may touch a place"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+cellar.Around(1)) ||'''
+new = '''
+cellar) ||'''
+
+[[break]]
+name = "the shaft to Peg is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+ || SmallPlan.Share(place.Bounds, down.Around(1, 0))'''
+new = '''
+'''
+
+[[break]]
+name = "without a place for Peg there is an error"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+            if (slots.Count == 0)
+                throw new NoRoom("Peg's cellar");
+'''
+new = '''
+'''
+
+[[break]]
+name = "a Cellar may be Peg's slot"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+chamber.Slot != pegSlot && HasNoWayDown'''
+new = '''
+HasNoWayDown'''
+
+[[break]]
+name = "a Cellar may have a way down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+chamber.Slot != pegSlot && HasNoWayDown(small, chamber) &&'''
+new = '''
+chamber.Slot != pegSlot &&'''
+
+[[break]]
+name = "the Room may have a way down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+                && HasNoWayDown(small, chamber) && RoomIn(chamber)'''
+new = '''
+                && RoomIn(chamber)'''
+
+[[break]]
+name = "the Room is drawn at 304"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+chamber.Inside.Y == SmallChambers.LowerFloor + 1'''
+new = '''
+chamber.Inside.Y == SmallChambers.UpperFloor + 1'''
+
+[[break]]
+name = "the Room is always the first free one"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+free[chance.Range(0, free.Count - 1)]'''
+new = '''
+free[0]'''
+
+[[break]]
+name = "finds ignore the reserved places"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = '''
+IsFree(spot) && !IsInThePlan(spot)'''
+new = '''
+IsFree(spot)'''
+
+[[break]]
+name = "pipe mouths ignore them"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = '''
+!used.Contains(spot) && !IsInThePlan(spot) &&'''
+new = '''
+!used.Contains(spot) &&'''
+
+[[break]]
+name = "no finds"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+            StrewFinds(ChanceOf(10));
+            CutSlopes();'''
+new = '''
+            CutSlopes();'''
+
+[[break]]
+name = "no corners are cut"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+            StrewFinds(ChanceOf(10));
+            CutSlopes();'''
+new = '''
+            StrewFinds(ChanceOf(10));'''
+
+[[break]]
+name = "Peg's cellar lies a row higher"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = '''
+recipe.PegRow = 373;'''
+new = '''
+recipe.PegRow = 374;'''
+
+[[break]]
+name = "a land's snow and sand go on over its border"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = '''
+return recipe.IsSmall && OfALand'''
+new = '''
+return false && OfALand'''
+
+[[break]]
+name = "C03 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+            Ask("C03", Counts());
+'''
+new = '''
+'''
+
+[[break]]
+name = "C06 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+            Ask("C06", WayToTheStreetLamp());
+'''
+new = '''
+'''
+
+[[break]]
+name = "C15 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+            Ask("C15", SizesOfSmallChambers());
+'''
+new = '''
+'''
+
+[[break]]
+name = "C15 forgets the City"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+city >= LeastOfTheCity && '''
+new = '''
+'''
+
+[[break]]
+name = "C15 forgets the Cellars"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+cellars == recipe.Cellars && '''
+new = '''
+'''
+
+[[break]]
+name = "C15 forgets the Room"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+ && rooms == 1'''
+new = '''
+'''
+
+[[break]]
+name = "C18 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+            Ask("C18", FirstThingsNear());
+'''
+new = '''
+'''
+
+[[break]]
+name = "C19 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+            Ask("C19", EntranceNear());
+'''
+new = '''
+'''
+
+[[break]]
+name = "C20 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+            Ask("C20", RoomForMobs());
+'''
+new = '''
+'''
+
+[[break]]
+name = "C21 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+            Ask("C21", CutCorners());
+'''
+new = '''
+'''
+
+[[break]]
+name = "C64 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+            Ask("C64", WayToPeg());
+'''
+new = '''
+'''
+
+[[break]]
+name = "C65 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+            Ask("C65", EnoughForFour());
+'''
+new = '''
+'''
+
+[[break]]
+name = "S2 forgets the City"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''
+goals.Add(("the City", new Spot(door, chamber.Floor)));'''
+new = '''
+_ = door;'''
+
+[[break]]
+name = "a dip leaves a ledge out of reach"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = '''
+KeepsLedgesInReach = recipe.IsSmall,'''
+new = '''
+KeepsLedgesInReach = false,'''
+
+[[break]]
+name = "a dip is cut short for a ledge one column too near"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = '''
+LowestLedge = 3, JumpAcross = 5;'''
+new = '''
+LowestLedge = 3, JumpAcross = 4;'''
+
+[[break]]
+name = "a dip leaves a ledge six columns off"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = '''
+LowestLedge = 3, JumpAcross = 5;'''
+new = '''
+LowestLedge = 3, JumpAcross = 6;'''
+
+[[break]]
+name = "the farther rim comes up to the ledge"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = '''
+if (left - from <= to - right)'''
+new = '''
+if (left - from > to - right)'''
+
+[[break]]
+name = "a dip is cut short for a high ledge too"
+file = "game/Assets/Lantern/Rules/Making/ChamberThings.cs"
+old = '''
+ledge.Y != At(0, LowestLedge).Y || '''
+new = '''
+'''

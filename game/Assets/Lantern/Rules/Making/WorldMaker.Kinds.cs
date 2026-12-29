@@ -151,6 +151,7 @@ namespace Lantern.Rules
                 MustStay = area => MustStay(area, inside) || IsUnderAWayDown(area, inside),
                 // Far below every column of a Small World runs a road. That one is safe.
                 HasWayUnder = x => plan.Ways.Exists(way => way.Space.Y <= inside.Top && (!recipe.IsSmall || way.Space.Top >= inside.Y - FarBelow) && x >= way.Space.X - 1 && x <= way.Space.Right + 1),
+                KeepsLedgesInReach = recipe.IsSmall,
                 LeftWall = ice.Left, RightWall = ice.Right, IsRight = isRight,
                 HasLeftNiche = niches.Contains((chamber, false)), HasRightNiche = niches.Contains((chamber, true))
             };
