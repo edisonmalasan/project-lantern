@@ -118,6 +118,10 @@ namespace Lantern.Rules
             new[] { InTheWhitewood, InTheMeadow, InTheDunes }.Any(land => place.Name.StartsWith(land + ShaftName, StringComparison.Ordinal));
         internal static bool IsDrift(SmallPlace place) => IsShaftOfTheSeed(place) && place.Name.EndsWith(DriftName, StringComparison.Ordinal);
 
+        /// <summary>One of the four roads, or a way under a side land.</summary>
+        internal static bool IsRoad(SmallPlace place) => place.Name.StartsWith("road_", StringComparison.Ordinal)
+            || place.Name == "upper_ice_way" || place.Name == "upper_dunes_way";
+
         internal static bool ShouldMirror(ulong seed, int attempt) => new Chance(seed, attempt, Step).Range(0, 1) == 0;
 
         /// <summary>The same with the side as asked for, for tests.</summary>

@@ -78,6 +78,8 @@ namespace Lantern.Rules
             recipe.SurfaceRows = new Amount(416, 426);
             recipe.LayerBorderRows = recipe.SideLandsUnder = new Amount(293, 300);
             recipe.BurrowRows = new Amount(411, 413);
+            // Where one stands on the street.
+            recipe.RoadRow = SmallShaft.Street + 1;
             recipe.StartColumn = plan.Start.X;
             // Of the 40 level columns the start is the 21st, or the 20th when turned round.
             int first = plan.Start.X - (plan.Mirrored ? 19 : 20);

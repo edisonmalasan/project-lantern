@@ -30,7 +30,9 @@ namespace Lantern.Rules
             var opened = new BitArray(world.Width * world.Height);
             var platforms = new BitArray(opened.Length);
             int At(int x, int y) => y * world.Width + x;
-            SmallPlace[] roads = small.Places.Where(p => p.Name.StartsWith("road_", StringComparison.Ordinal)).ToArray();
+            SmallPlace[] roads = small.Places.Where(SmallPlan.IsRoad).ToArray();
+            // C67 asks for every Block of these.
+            Area[] drawn = GreatPlace.Of(small, plan.Seed, plan.Attempt).Select(place => place.Whole).ToArray();
             SmallPlace green = small.Places.Single(p => p.Name == "big_green_rare_2_shaft");
             SmallPlace landing = small.Places.Single(p => p.Name == "big_green_rare_2_landing");
 
@@ -125,7 +127,8 @@ namespace Lantern.Rules
                     {
                         var spot = new Spot(x, y);
                         Block block = world[spot];
-                        if (block.Kind == BlockKind.None || platforms[At(x, y)] && block.Shape == BlockShape.Platform)
+                        if (block.Kind == BlockKind.None || platforms[At(x, y)] && block.Shape == BlockShape.Platform
+                            || Array.Exists(drawn, place => place.Contains(spot)))
                             continue;
                         if (!blocked && y <= a.Y + 2)
                         {
@@ -146,6 +149,33 @@ namespace Lantern.Rules
             var (_, hardBand) = WorldMaker.GroundLines(new Chance(plan.Seed, plan.Attempt, 2), recipe);
             if (small.Mirrored)
                 Array.Reverse(hardBand);
+            IReadOnlyList<SideLayout> sides = SmallLayouts.Of(plan.Seed, plan.Attempt, small).Sides;
+            LandArea[] sideLands = sides.Select(side => Array.Find(recipe.Areas, land => land.Columns.Contains(side.Parts[0].X))).ToArray();
+            bool IsNatural(int x, int y, Block block)
+            {
+                bool isMeadow = meadow.Columns.Contains(x);
+                int side = Array.FindIndex(sideLands, land => land.Columns.Contains(x));
+                // Only these three have hills so far.
+                if (y > (isMeadow || side >= 0 ? plan.Surface[x] : SmallPlaces.FlatRow))
+                    return block == default;
+                // A border wanders, on both of its sides.
+                int near = Array.FindIndex(sideLands, land => x >= land.Columns.Least - recipe.BorderStrays && x <= land.Columns.Most + recipe.BorderStrays);
+                bool isAtTheMeadow = near >= 0 && x >= meadow.Columns.Least - recipe.BorderStrays && x <= meadow.Columns.Most + recipe.BorderStrays;
+                if ((side >= 0 || isAtTheMeadow) && y >= sideLands[near].Down)
+                {
+                    bool isSnow = sides[near].Land == SideLand.Whitewood;
+                    int deep = isSnow ? recipe.SnowDeep.Most : recipe.SandDeep.Most;
+                    BlockKind kind = block.Kind;
+                    if (block == new Block(kind, wall: isSnow ? WallKind.FrozenSoil : WallKind.Sandstone) && (kind == BlockKind.Stone
+                        || kind == (isSnow ? BlockKind.FrozenSoil : BlockKind.Sandstone) || isSnow && kind == BlockKind.Ice
+                        || y > plan.Surface[x] - deep && kind == (isSnow ? BlockKind.Snow : BlockKind.Sand)))
+                        return true;
+                    if (!isAtTheMeadow && y > recipe.SideLandsUnder.Most)
+                        return false;
+                }
+                bool isSoil = y >= meadow.Down && (isMeadow || isAtTheMeadow && block.Kind == meadow.Ground);
+                return block == new Block(isSoil ? meadow.Ground : y <= hardBand[x] ? BlockKind.HardStone : BlockKind.Stone, wall: WallKind.Stone);
+            }
             foreach (SmallPlace place in small.Places)
             {
                 Area a = place.Bounds;
@@ -153,16 +183,10 @@ namespace Lantern.Rules
                 for (int y = a.Y; !cut && y <= a.Top; y++)
                     for (int x = a.X; x <= a.Right; x++)
                     {
-                        if (opened[At(x, y)])
-                            continue;
                         var spot = new Spot(x, y);
-                        Block block = world[spot];
-                        // Only the Meadow has hills so far.
-                        bool isMeadow = meadow.Columns.Contains(x);
-                        Block natural = y > (isMeadow ? plan.Surface[x] : SmallPlaces.FlatRow) ? default
-                            : new Block(y <= hardBand[x] ? BlockKind.HardStone : isMeadow && y >= meadow.Down ? meadow.Ground : BlockKind.Stone,
-                                wall: WallKind.Stone);
-                        if (block != natural)
+                        if (opened[At(x, y)] || Array.Exists(drawn, one => one.Contains(spot)))
+                            continue;
+                        if (!IsNatural(x, y, world[spot]))
                         {
                             Report("S3", place.Name, spot);
                             cut = true;
@@ -195,6 +219,8 @@ namespace Lantern.Rules
             Ask("C25", StallPlot());
             Ask("C62", CrookedHouse());
             Ask("C63", WayToCrumb());
+            Ask("C66", LandsHold());
+            Ask("C67", GreatPlacesAsDrawn());
             Ask("S5", RoofsOfBurrows());
         }
 

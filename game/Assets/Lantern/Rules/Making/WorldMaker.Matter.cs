@@ -95,9 +95,8 @@ namespace Lantern.Rules
             if (!isLarger)
                 LayStreamBeds(chance, lower);
 
-            foreach (Way way in plan.Ways)
-                if (recipe.Areas.Length > 0)
-                    waysides.UnionWith(SpotsOf(way.Space.Around(1)));
+            if (isLarger)
+                FindWaysides();
             for (int i = Pick(chance, recipe.RubblePatches); i > 0; i--)
                 foreach (Spot spot in Patch(chance, "a patch of rubble", Pick(chance, recipe.RubbleSize), () => NextToAir(chance), CanBeRubble))
                     Change(spot, BlockKind.Rubble);
@@ -215,6 +214,12 @@ namespace Lantern.Rules
 
         // Beside the ways of the larger World nothing may fall, so that no fall ever shuts one.
         private readonly HashSet<Spot> waysides = new HashSet<Spot>();
+
+        private void FindWaysides()
+        {
+            foreach (Way way in plan.Ways)
+                waysides.UnionWith(SpotsOf(way.Space.Around(1)));
+        }
 
         // The upper rows at the sides are not the City's.
         private bool IsInASideLand(Chamber chamber) => recipe.Areas.Length > 0 && chamber.IsUpper && !recipe.CitySlots.Contains(chamber.Slot);

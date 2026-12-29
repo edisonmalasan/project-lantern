@@ -47,7 +47,7 @@ namespace Lantern.Rules
                 trees.Add(x);
             }
             foreach (int x in columns)
-                if (drawn[x] != null && !HasWayDown(x) && TreeOf(drawn[x].Drawing.FootOver(drawn[x].I)) is FindKind tree)
+                if (drawn[x] != null && !HasWayDown(x) && !IsReserved(OnTheGround(x)) && TreeOf(drawn[x].Drawing.FootOver(drawn[x].I)) is FindKind tree)
                     Plant(tree, x);
 
             int least = kind == FindKind.Fir ? recipe.FirHeight.Least : recipe.CactusHeight;
@@ -98,7 +98,7 @@ namespace Lantern.Rules
                 var spot = new Spot(x, plan.Surface[x] + 1 + free);
                 int rise = spot.Y - recipe.FlatRow;
                 char letter = drawn == null || rise > drawn.Drawing.High ? '.' : drawn.Drawing.At(drawn.I, rise);
-                if (world[spot].Kind != BlockKind.None || used.Contains(spot) || letter != '.' && TreeOf(letter) == null)
+                if (world[spot].Kind != BlockKind.None || used.Contains(spot) || IsReserved(spot) || letter != '.' && TreeOf(letter) == null)
                     break;
             }
             return free;

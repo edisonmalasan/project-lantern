@@ -25,6 +25,9 @@ namespace Lantern.Rules
             return layout;
         }
 
+        private IReadOnlyList<SideLayout> SidesThere() =>
+            recipe.IsSmall ? SmallLayouts.Of(plan.Seed, plan.Attempt, plan.Small).Sides : SideLayout.Draw(plan.Seed, plan.Attempt);
+
         private void AskOfALargerWorld()
         {
             Ask("C25", StallPlot());
@@ -38,6 +41,9 @@ namespace Lantern.Rules
 
         private string GreatPlacesAsDrawn()
         {
+            if (recipe.IsSmall)
+                return Array.Find(GreatPlace.Of(plan.Small, plan.Seed, plan.Attempt), place => !IsAsDrawn(place)) is GreatPlace wrong
+                    ? $"{wrong.Kind} at {wrong.Whole} is not as drawn" : null;
             foreach ((ChamberKind kind, int parts) in GreatPlace.All)
             {
                 List<Chamber> found = plan.Chambers.FindAll(chamber => chamber.Kind == kind);
@@ -49,14 +55,14 @@ namespace Lantern.Rules
             return null;
         }
 
-        // But for the ways that lead into it.
+        // But for the ways that lead into it. In a Small World they fit the drawing, or a whole road would excuse everything.
         private bool IsAsDrawn(GreatPlace place)
         {
             foreach ((Spot spot, char letter) in place.Cells())
             {
                 if (WorldMaker.FindOf(letter) is FindKind find && !plan.Finds.Exists(one => one.Kind == find && one.Spot == spot))
                     return false;
-                if (plan.Ways.Exists(way => way.Space.Contains(spot)))
+                if (!recipe.IsSmall && plan.Ways.Exists(way => way.Space.Contains(spot)))
                     continue;
                 bool isPlatform = letter == '-';
                 if (isPlatform != (world[spot].Shape == BlockShape.Platform) || !isPlatform && world[spot].Kind != WorldMaker.KindOf(letter))
@@ -66,19 +72,22 @@ namespace Lantern.Rules
         }
 
         // Wherever somebody stands in a land, and not close to the next one, it is that land. In the sides from the road's row
-        // up, in the Meadow from its burrows up.
+        // up, in the Meadow from its burrows up. The lands of a Small World that have no ground of their own yet are not asked.
         private string LandsHold()
         {
             // What the maker puts in counts for no land, only its Blocks do.
             var objects = new WorldObjects(world);
-            SideLayout[] sides = SideLayout.Draw(plan.Seed, plan.Attempt).ToArray();
+            IReadOnlyList<SideLayout> sides = SidesThere();
             foreach (LandArea area in recipe.Areas)
             {
-                bool isMeadow = area.Columns.Contains(plan.Start.X), isEast = area.Columns.Least > plan.Start.X;
-                LandKind land = isMeadow ? LandKind.LongMeadow
-                    : sides.Single(side => side.IsEast == isEast).Land == SideLand.Whitewood ? LandKind.Whitewood : LandKind.SingingDunes;
-                int from = isMeadow || isEast ? area.Columns.Least + recipe.LandHoldsFrom : area.Columns.Least;
-                int to = isMeadow || !isEast ? area.Columns.Most - recipe.LandHoldsFrom : area.Columns.Most;
+                bool isMeadow = area.Columns.Contains(plan.Start.X);
+                SideLayout there = sides.FirstOrDefault(side => area.Columns.Contains(side.Parts[0].X));
+                if (!isMeadow && there == null)
+                    continue;
+                LandKind land = isMeadow ? LandKind.LongMeadow : there.Land == SideLand.Whitewood ? LandKind.Whitewood : LandKind.SingingDunes;
+                // At the ends of the World no other land is near.
+                int from = area.Columns.Least > recipe.Edge ? area.Columns.Least + recipe.LandHoldsFrom : area.Columns.Least;
+                int to = area.Columns.Most < world.Width - recipe.Edge - 1 ? area.Columns.Most - recipe.LandHoldsFrom : area.Columns.Most;
                 int lowest = isMeadow ? recipe.BurrowRows.Least : recipe.RoadRow;
                 foreach (Spot spot in SpotsOf(new Area(from, lowest, to - from + 1, world.Height - lowest)))
                     if (Walker.IsStanding(world, spot) && LandTable.WithoutCounting(world, spot) == null && !LandTable.Real.Holds(world, objects, spot, land, out int count))

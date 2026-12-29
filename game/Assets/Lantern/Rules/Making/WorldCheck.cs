@@ -46,9 +46,9 @@ namespace Lantern.Rules
                 stallPlot = WorldMaker.StallPlotIn(PartOf(MeadowKind.StallPlot), recipe.FlatRow);
                 crookedHouse = WorldMaker.CrookedHouseIn(PartOf(MeadowKind.CrookedHouse), recipe.FlatRow);
             }
-            if (IsLarger && !recipe.IsSmall)
+            if (IsLarger)
             {
-                foreach ((_, SidePart part, SideDrawing drawing, int x, int i) in WorldMaker.DrawnColumns(SideLayout.Draw(plan.Seed, plan.Attempt)))
+                foreach ((_, SidePart part, SideDrawing drawing, int x, int i) in WorldMaker.DrawnColumns(SidesThere()))
                 {
                     drawnSurface.Add(x, recipe.FlatRow + drawing.SurfaceAt(i));
                     for (int rise = drawing.Low; rise <= drawing.High; rise++)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -72,6 +73,21 @@ namespace Lantern.Rules
             int column = new GreatPlace(first.Kind, 0, first.Floor, isFlipped).Insides[0].X;
             return new GreatPlace(first.Kind, first.Inside.X - column, first.Floor, isFlipped,
                 isCave && first.Slot > 0 ? parts[2].Floor : (int?)null, isCave && parts[1].Slot < slotColumns - 1 ? parts[3].Floor : (int?)null);
+        }
+
+        /// <summary>
+        /// Those that stand in a Small World so far, where its Plan says. The tomb is drawn for the springs beside it. Which way
+        /// round the hall is, the seed says.
+        /// </summary>
+        public static GreatPlace[] Of(SmallPlan small, ulong seed, int attempt)
+        {
+            GreatPlace At(string name, ChamberKind kind, bool isFlipped)
+            {
+                Area box = small.Places.Single(place => place.Name == name).Bounds;
+                return new GreatPlace(kind, box.X, box.Y + 1 - DrawingOf(kind).Low, isFlipped != small.Mirrored);
+            }
+            var chance = new Chance(seed, attempt, 54);
+            return new[] { At("ice_hall", ChamberKind.IceHall, chance.OneIn(2)), At("tucked_in_tomb_stamp", ChamberKind.Tomb, false) };
         }
 
         public static SideDrawing DrawingOf(ChamberKind kind) => kind switch

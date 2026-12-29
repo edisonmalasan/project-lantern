@@ -23,15 +23,17 @@ namespace Lantern.Rules
 
             plan.Surface = new int[recipe.Width];
             Array.Fill(plan.Surface, recipe.FlatRow);
-            SmallLayouts layouts = SmallLayouts.Draw(seed, attempt);
             LayMeadowSurface(ChanceOf(42));
+            sides = SmallLayouts.Draw(seed, attempt).Sides;
+            LaySideSurface();
             FillGround(ChanceOf(2));
             StampBelfry();
             StampMeadow();
             StampMeadowPlaces(ChanceOf(43));
             StrewStonePatches(ChanceOf(41));
             DigBurrows(ChanceOf(45));
-            foreach (SideLayout side in layouts.Sides)
+            FindMobStretches();
+            foreach (SideLayout side in sides)
                 foreach (int shaft in side.Shafts)
                     plan.Entrances.Add(new Area(shaft, recipe.FlatRow, recipe.ShaftWidth, 1));
             SetCrumb();
@@ -41,6 +43,13 @@ namespace Lantern.Rules
             CutSmallWays(small);
             CutShaftsOfTheSeed(small);
             LayBurrowFloors();
+            foreach (GreatPlace place in GreatPlace.Of(small, seed, attempt))
+                AddGreatPlace(place, SlotOf(place.Whole.X + place.Whole.Width / 2));
+            FindWaysides();
+            LaySideLands(ChanceOf(48), ChanceOf(49));
+            StampSidePieces();
+            StampGreatPlaces();
+            PlantSideLands(ChanceOf(50));
 
             if (mirror)
                 TurnRound(world, plan);
@@ -67,7 +76,7 @@ namespace Lantern.Rules
         private void CutSmallWays(SmallPlan small)
         {
             // The first row of each named box is the floor. CutTunnel and CutShaft take feet.
-            var roads = small.Places.Where(place => place.Name.StartsWith("road_", StringComparison.Ordinal)).ToArray();
+            var roads = small.Places.Where(SmallPlan.IsRoad).ToArray();
             foreach (SmallPlace place in roads)
             {
                 Area road = place.Bounds;

@@ -40,7 +40,8 @@ namespace Lantern.Rules
                 for (int x = least; x <= most; x++)
                 {
                     var spot = new Spot(x, y);
-                    if (y > plan.Surface[x] || IsReserved(spot))
+                    // What a Small World keeps for later has the ground of its land. Only what stands already is left alone.
+                    if (y > plan.Surface[x] || IsReserved(spot) && plan.Reserved.Exists(area => area.Contains(spot)))
                         continue;
                     BlockKind kind = world[spot].Kind;
                     if ((x - border) * inwards > reach)
