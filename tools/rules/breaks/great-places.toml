@@ -32,15 +32,15 @@ new = '''
 name = "C67: every Platform"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
 old = '''
-isPlatform != (world[spot].Shape == BlockShape.Platform) || !isPlatform'''
+block.Shape != (isPlatform ? BlockShape.Platform : BlockShape.Full) || block.Kind != (isPlatform ? BlockKind.Timber : WorldMaker.KindOf(letter))'''
 new = '''
-!isPlatform'''
+!isPlatform && block.Kind != WorldMaker.KindOf(letter)'''
 
 [[break]]
 name = "C67: every Block"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
 old = '''
-!isPlatform && world[spot].Kind != WorldMaker.KindOf(letter)'''
+block.Kind != (isPlatform ? BlockKind.Timber : WorldMaker.KindOf(letter))'''
 new = '''
 false'''
 
@@ -60,9 +60,9 @@ file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
 old = '''
                 if (recipe.IsSmall ? place.WayIn?.Contains(spot) == true : plan.Ways.Exists(way => way.Space.Contains(spot)))
                     continue;
-                bool isPlatform'''
+'''
 new = '''
-                bool isPlatform'''
+'''
 
 [[break]]
 name = "C15 asks a great place for its size"

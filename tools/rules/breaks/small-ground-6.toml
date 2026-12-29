@@ -1,5 +1,5 @@
 # Small ground, 3a.2 slice 6: the great places, the chambers at 190 and 304, the lamp stands.
-does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver", "TheSameSeedGivesTheSamePlanForEver"]
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver", "TheSameSeedGivesTheSamePlanForEver", "TheSameSeedGivesTheSameSmallWorldForEver"]
 
 [[break]]
 name = "a place may be touched"
@@ -227,3 +227,15 @@ name = "the lift is not asked for"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
 old = '''small.Places.Concat(intoGreat)'''
 new = '''small.Places'''
+
+[[break]]
+name = "C67: a Platform of any material"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = "block.Kind != (isPlatform ? BlockKind.Timber : WorldMaker.KindOf(letter))"
+new = "!isPlatform && block.Kind != WorldMaker.KindOf(letter)"
+
+[[break]]
+name = "C67: a Block of any shape but a Platform"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = "block.Shape != (isPlatform ? BlockShape.Platform : BlockShape.Full)"
+new = "isPlatform != (block.Shape == BlockShape.Platform)"

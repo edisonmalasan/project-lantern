@@ -64,8 +64,10 @@ namespace Lantern.Rules
                     return false;
                 if (recipe.IsSmall ? place.WayIn?.Contains(spot) == true : plan.Ways.Exists(way => way.Space.Contains(spot)))
                     continue;
+                // In a place its Platforms are laid like ledges, of plain Timber.
+                Block block = world[spot];
                 bool isPlatform = letter == '-';
-                if (isPlatform != (world[spot].Shape == BlockShape.Platform) || !isPlatform && world[spot].Kind != WorldMaker.KindOf(letter))
+                if (block.Shape != (isPlatform ? BlockShape.Platform : BlockShape.Full) || block.Kind != (isPlatform ? BlockKind.Timber : WorldMaker.KindOf(letter)))
                     return false;
             }
             return true;

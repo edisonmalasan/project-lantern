@@ -415,5 +415,62 @@ namespace Lantern.Tests.Rules
                 Assert.IsTrue(errors.Any(error => error.StartsWith(wanted)), $"{wanted} is missing in: {string.Join("; ", errors)}");
             }
         }
+
+        [TestCase('-', BlockKind.HouseTimber, BlockShape.Platform)]
+        [TestCase('-', BlockKind.Timber, BlockShape.Full)]
+        [TestCase('#', BlockKind.Stone, BlockShape.Half)]
+        [TestCase('#', BlockKind.Stone, BlockShape.Platform)]
+        [TestCase('#', BlockKind.HardStone, BlockShape.Full)]
+        public void AGreatPlaceOfAnotherMaterialOrShapeIsNotAsDrawn(char letter, BlockKind kind, BlockShape shape)
+        {
+            foreach (SmallSidesTests.Ground made in whole)
+            {
+                // One such cell of the cave, not in its outermost columns and over the road.
+                Area cave = made.Place("great_cave");
+                Block drawn = letter == '-' ? new Block(BlockKind.Timber, BlockShape.Platform, WallKind.Stone) : Stone;
+                Spot spot = (from y in Enumerable.Range(cave.Y + 12, cave.Height - 12)
+                             from x in Enumerable.Range(cave.X + 2, cave.Width - 4)
+                             select new Spot(x, y)).First(at => made.World[at] == drawn);
+                string[] errors = With(made, new Area(spot.X, spot.Y, 1, 1), new Block(kind, shape, WallKind.Stone));
+                Assert.IsTrue(errors.Any(error => error.StartsWith("C67")), $"{made.Of}, {spot}: C67 is missing in: {string.Join("; ", errors)}");
+            }
+        }
+
+        [Test]
+        public void ALedgeGoesOnBehindAShaftOnBothSides()
+        {
+            var turns = new Dictionary<bool, int> { [false] = 0, [true] = 0 };
+            foreach (SmallSidesTests.Ground made in All)
+                foreach (Chamber chamber in Ordinary(made))
+                    foreach (Way way in made.Plan.Ways.Where(way => way.IsShaft && SmallPlan.Share(way.Space, chamber.Inside)))
+                    {
+                        Area shaft = way.Space;
+                        foreach (Area left in chamber.Ledges.Where(ledge => ledge.Right == shaft.X - 1))
+                        {
+                            if (!chamber.Ledges.Any(ledge => ledge.Y == left.Y && ledge.X == shaft.Right + 1))
+                                continue;
+                            turns[made.IsTurned]++;
+                            string of = $"{made.Of}: {left} at {shaft}";
+                            Assert.IsTrue(IsPlatform(made.World, shaft.X - 1, left.Y) && IsPlatform(made.World, shaft.Right + 1, left.Y), of);
+                            // Only its own, each third row from its foot.
+                            for (int y = Math.Max(shaft.Y, chamber.Inside.Y); y <= chamber.Inside.Top && y < shaft.Top; y++)
+                                for (int x = shaft.X; x <= shaft.Right; x++)
+                                    Assert.AreEqual((y - shaft.Y) % 3 == 2, IsPlatform(made.World, x, y), $"{of}: {x}, {y}");
+                        }
+                    }
+            Assert.IsTrue(turns[false] > 0 && turns[true] > 0, $"{turns[false]}, {turns[true]}");
+        }
+
+        private static bool IsPlatform(World world, int x, int y) => world[new Spot(x, y)].Shape == BlockShape.Platform;
+
+        // The only one of the first 600 seeds in which the niches run out without it. Otherwise the next attempt would do.
+        [Test]
+        public void AnyChamberOfTheWhitewoodMayHaveASecondNiche()
+        {
+            SmallSidesTests.Ground made = SmallSidesTests.Run(456, false);
+            Assert.AreEqual(0, made.Plan.Attempt);
+            Chamber hall = Ordinary(made).Single(chamber => chamber.Kind == ChamberKind.IcicleHall && chamber.Slot == 9);
+            Assert.AreEqual(6, Enumerable.Range(hall.Inside.X, hall.Inside.Width).Count(x => made.World[new Spot(x, High)].Kind == BlockKind.ClearIce));
+        }
     }
 }

@@ -358,9 +358,13 @@ namespace Lantern.Tests.Rules
             }
         }
 
-        [Test]
-        public void AWallOfAnotherLandBehindAReservedPlaceIsWrong() =>
-            AssertFails(whole[0], new[] { (new Spot(591, 401), new Block(BlockKind.FrozenSoil, wall: WallKind.Stone)) }, "S3 rare_1");
+        [TestCase(BlockKind.FrozenSoil)]
+        [TestCase(BlockKind.Stone)]
+        public void AWallOfAnotherLandBehindAReservedPlaceIsWrong(BlockKind kind)
+        {
+            foreach (Ground made in whole)
+                AssertFails(made, new[] { (made.SpotOf(591, 401), new Block(kind, wall: WallKind.Stone)) }, "S3 rare_1");
+        }
 
         [Test]
         public void AChestThatIsMissingInTheTombFailsC67()
@@ -392,6 +396,23 @@ namespace Lantern.Tests.Rules
                         changes.Add((new Spot(x, y), new Block(BlockKind.Stone, made.At(x, y).Shape, made.At(x, y).Wall)));
             Assert.Greater(changes.Count, 330);
             AssertFails(made, changes, "C66");
+        }
+
+        // What is seen from the street, 16 rows up and down. From row 415 up nobody sees it.
+        [TestCase(520, 620)]
+        [TestCase(1180, 1280)]
+        public void AStreetWithoutTheGroundOfItsLandFailsC66(int from, int to)
+        {
+            foreach (Ground made in whole)
+            {
+                var changes = new List<(Spot, Block)>();
+                for (int x = from; x <= to; x++)
+                    for (int y = 335; y <= 367; y++)
+                        if (Lands.Any(side => side.Counts(made.At(x, y).Kind)))
+                            changes.Add((made.SpotOf(x, y), new Block(BlockKind.Stone, made.At(x, y).Shape, made.At(x, y).Wall)));
+                Assert.Greater(changes.Count, 330, made.Of);
+                AssertFails(made, changes, "C66");
+            }
         }
 
         private static void AssertFails(Ground made, IReadOnlyList<(Spot Spot, Block Block)> changes, string check)
