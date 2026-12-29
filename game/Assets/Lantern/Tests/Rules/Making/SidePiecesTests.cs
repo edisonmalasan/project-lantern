@@ -16,7 +16,7 @@ namespace Lantern.Tests.Rules
         private const int Seeds = 40, Flat = 190;
 
         // One drawing of the sheet, its highest row first.
-        private sealed class Drawing
+        internal sealed class Drawing
         {
             public string[] Rows;
             public int Low;
@@ -25,21 +25,21 @@ namespace Lantern.Tests.Rules
             public char At(int i, int rise) => Rows[High - rise][i];
         }
 
-        private static readonly Dictionary<char, BlockKind> Letters = new Dictionary<char, BlockKind>
+        internal static readonly Dictionary<char, BlockKind> Letters = new Dictionary<char, BlockKind>
         {
             ['n'] = BlockKind.Snow, ['z'] = BlockKind.FrozenSoil, ['I'] = BlockKind.Ice, ['j'] = BlockKind.ClearIce, ['a'] = BlockKind.Sand,
             ['A'] = BlockKind.PackedSand, ['u'] = BlockKind.Sandstone, ['U'] = BlockKind.CutSandstone, ['#'] = BlockKind.Stone,
             ['w'] = BlockKind.HouseTimber, ['-'] = BlockKind.HouseTimber, ['t'] = BlockKind.Timber, ['E'] = BlockKind.Frame
         };
 
-        private static readonly Dictionary<char, FindKind> Things = new Dictionary<char, FindKind>
+        internal static readonly Dictionary<char, FindKind> Things = new Dictionary<char, FindKind>
         {
             ['o'] = FindKind.Hook, ['p'] = FindKind.Pot, ['c'] = FindKind.Chest, ['H'] = FindKind.ScrapHeap
         };
 
         private static Dictionary<string, Drawing> drawings;
 
-        private static Dictionary<string, Drawing> Drawings
+        internal static Dictionary<string, Drawing> Drawings
         {
             get
             {
@@ -58,7 +58,7 @@ namespace Lantern.Tests.Rules
             }
         }
 
-        private static string NameOf(SidePart part) => part.Kind switch
+        internal static string NameOf(SidePart part) => part.Kind switch
         {
             SideKind.WhiteStair => "stair",
             SideKind.FrozenFall => "fall",
