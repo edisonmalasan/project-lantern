@@ -206,3 +206,33 @@ name = "the price of the next Forge"
 file = "game/Assets/Lantern/Rules/Crafting.cs"
 old = "int bars = upgrade.Needs"
 new = "int bars = Recipe.All.Single(recipe => recipe.GrowsItsStation).Needs"
+
+[[break]]
+name = "the mirrored stair is missed"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = "Climbs(2) || Climbs(-2)"
+new = "Climbs(2)"
+
+[[break]]
+name = "two hooks are enough"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = "step <= 4; step++"
+new = "step <= 1; step++"
+
+[[break]]
+name = "the next hook counts too"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = "ground?.IsUnknown(below) == true || FixedHook(below)"
+new = "ground?.IsUnknown(below) == true"
+
+[[break]]
+name = "unseen ground below is empty"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = "ground?.IsUnknown(below) == true || FixedHook(below)"
+new = "FixedHook(below)"
+
+[[break]]
+name = "players can build a White Stair"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = "it.Kind == ObjectKind.Hook && it.IsOfTheWorld"
+new = "it.Kind == ObjectKind.Hook"

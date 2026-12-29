@@ -27,7 +27,25 @@ namespace Lantern.Rules
         /// <summary>Whether a door there is shut: nobody gets through.</summary>
         public bool IsShutDoor(Spot spot) => this[spot] is WorldObject there && there.Kind == ObjectKind.Door && !there.IsOpen;
 
-        public bool IsBottomOfWhiteStair(Spot hook, ArrivedChunks ground = null) => false;
+        /// <summary>The lowest hook of the White Stair, from the objects alone. Pass the Guest's Ground
+        /// so a missing Chunk below cannot make the next hook look like the first.</summary>
+        public bool IsBottomOfWhiteStair(Spot hook, ArrivedChunks ground = null)
+        {
+            bool FixedHook(Spot at) => this[at] is WorldObject it && it.Kind == ObjectKind.Hook && it.IsOfTheWorld;
+
+            bool Climbs(int across)
+            {
+                var below = new Spot(hook.X - across, hook.Y - 5);
+                if (ground?.IsUnknown(below) == true || FixedHook(below))
+                    return false;
+                for (int step = 1; step <= 4; step++)
+                    if (!FixedHook(new Spot(hook.X + step * across, hook.Y + step * 5)))
+                        return false;
+                return true;
+            }
+
+            return FixedHook(hook) && (Climbs(2) || Climbs(-2));
+        }
 
         public WorldObjects(World world) => this.world = world ?? throw new ArgumentNullException(nameof(world));
 
