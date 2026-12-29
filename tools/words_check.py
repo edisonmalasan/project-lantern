@@ -97,7 +97,7 @@ SAYS = {
         "OldHush": "now.old_hush now.old_hush.plain now.old_hush.help",
         "RingingWood": "now.ringing_wood now.ringing_wood.plain", "Sandglass": "now.sandglass now.sandglass.plain",
         "AllTold": "now.all_told now.all_told.plain"},
-    "Rumour": {"GreatUncleGulp": "rumour.great_uncle_gulp"},
+    "Rumour": {"GreatUncleGulp": "rumour.great_uncle_gulp", "NobodyHome": "rumour.nobody_home"},
     "SourceKind": {
         "Sold": "for.crumb_sells for.peg_sells", "Stall": "for.stall", "Pairs": "for.pairs", "Quest": "for.quest_bun",
         "Made": "for.made", "Gather": "- the thing it is taken from, by name", "Wild": "for.wild", "Ground": "for.dig",
