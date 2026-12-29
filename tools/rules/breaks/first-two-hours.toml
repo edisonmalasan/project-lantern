@@ -164,3 +164,45 @@ name = "the Lost state forgets the try too soon"
 file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
 old = "if (state.Boss != Hush.Number || state.Phase != BossPhase.Fighting)"
 new = "if (state.Phase == BossPhase.Lost) hurtByHush = false;\n            if (state.Boss != Hush.Number || state.Phase != BossPhase.Fighting)"
+
+[[break]]
+name = "as much ore as brass"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = "((bars + batch - 1) / batch) * ore"
+new = "bars"
+
+[[break]]
+name = "only full batches"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = "((bars + batch - 1) / batch) * ore"
+new = "(bars / batch) * ore"
+
+[[break]]
+name = "only the first weapon"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = "if (CanUpgrade(upgrade, bag, place, bag[place].Thing))"
+new = "if (CanUpgrade(upgrade, bag, place, bag[place].Thing) && !Enumerable.Range(1, place - 1).Any(i => !bag[i].IsNothing && Item.Of(bag[i].Kind).Group == ItemGroup.Weapon))"
+
+[[break]]
+name = "stage two counts too"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = "seen.Stage < recipe.UpgradesTo"
+new = "seen.Stage <= recipe.UpgradesTo"
+
+[[break]]
+name = "even a lamp can be made better"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = "Item.Of(seen.Kind).Group == ItemGroup.Weapon && seen.Stage"
+new = "seen.Stage"
+
+[[break]]
+name = "no price for a favourite"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = "if (CanUpgrade(upgrade, bag, place, bag[place].Thing))"
+new = "if (!bag.IsFavourite(place) && CanUpgrade(upgrade, bag, place, bag[place].Thing))"
+
+[[break]]
+name = "the price of the next Forge"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = "int bars = upgrade.Needs"
+new = "int bars = Recipe.All.Single(recipe => recipe.GrowsItsStation).Needs"

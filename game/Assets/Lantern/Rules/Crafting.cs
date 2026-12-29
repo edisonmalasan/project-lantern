@@ -181,9 +181,24 @@ namespace Lantern.Rules
             return answer;
         }
 
-        public static (int Bars, int Ore)? UpgradeInOre(Bag bag) => null;
+        /// <summary>For the Brass ore card. The price of one first upgrade, wherever you are and however much you have.</summary>
+        public static (int Bars, int Ore)? UpgradeInOre(Bag bag)
+        {
+            Recipe upgrade = Recipe.All.Single(recipe => recipe.UpgradesTo == 2);
+            for (int place = 1; place < Bag.Places; place++)
+                if (CanUpgrade(upgrade, bag, place, bag[place].Thing))
+                    return UpgradeInOre(upgrade, Recipe.All.Single(recipe => recipe.Makes.Any(it => it.Kind == ItemKind.BrassBar)));
+            return null;
+        }
 
-        public static (int Bars, int Ore) UpgradeInOre(Recipe upgrade, Recipe smelt) => default;
+        /// <summary>Count whole batches of bars, including the last when only some are needed.</summary>
+        public static (int Bars, int Ore) UpgradeInOre(Recipe upgrade, Recipe smelt)
+        {
+            int bars = upgrade.Needs.Single(it => it.Kind == ItemKind.BrassBar).Count;
+            int batch = smelt.Makes.Single(it => it.Kind == ItemKind.BrassBar).Count;
+            int ore = smelt.Needs.Single(it => it.Kind == ItemKind.BrassOre).Count;
+            return (bars, ((bars + batch - 1) / batch) * ore);
+        }
 
         private static bool CanUpgrade(Recipe recipe, Bag bag, int place, Thing seen) =>
             Bag.CanHold(place) && !bag[place].IsNothing && bag[place].Thing == seen
