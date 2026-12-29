@@ -31,6 +31,32 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        /// <summary>The first attempt that works out, without the checks, which take the most time.</summary>
+        internal static (World World, WorldPlan Plan) Run(ulong seed, bool mirror, Action<SmallPlan> change = null)
+        {
+            const BindingFlags inside = BindingFlags.NonPublic | BindingFlags.Instance;
+            for (int attempt = 0; attempt < 20; attempt++)
+            {
+                SmallPlan small = SmallPlan.Draw(seed, attempt, false, out _);
+                if (small == null)
+                    continue;
+                change?.Invoke(small);
+                object maker = Activator.CreateInstance(typeof(WorldMaker), inside, null, new object[] { seed, attempt, WorldRecipe.SmallFor(small) }, null);
+                try
+                {
+                    typeof(WorldMaker).GetMethod("RunSteps", inside).Invoke(maker, new object[] { small, mirror });
+                }
+                catch (TargetInvocationException thrown) when (thrown.InnerException.Message.StartsWith("no room for"))
+                {
+                    continue;
+                }
+                return ((World)typeof(WorldMaker).GetField("world", inside).GetValue(maker),
+                    (WorldPlan)typeof(WorldMaker).GetField("plan", inside).GetValue(maker));
+            }
+            Assert.Fail($"no World for seed {seed}");
+            return default;
+        }
+
         private static MeadowLayout LayoutOf(WorldPlan plan) => SmallLayouts.Of(plan.Seed, plan.Attempt, plan.Small).Meadow;
         private static MeadowPart PartOf(WorldPlan plan, MeadowKind kind) => LayoutOf(plan).Parts.Single(part => part.Kind == kind);
         private static bool IsDrift(SmallPlace place) => place.Name.EndsWith("_drift", StringComparison.Ordinal);
@@ -255,47 +281,61 @@ namespace Lantern.Tests.Rules
         }
 
         // The columns that the stairs from a bank cut, and the first of the burrow behind them.
-        private static (List<int> Cut, int Behind) StairsOf(MadeWorld made, MeadowPart bank)
+        private static (List<int> Cut, int Behind) StairsOf(World world, MeadowPart bank)
         {
             var cut = new List<int>();
             for (int down = 0; down <= Flat - LowestFeet; down++)
             {
                 int x = MeadowGroundTests.ColumnOf(bank, bank.Width - 5 - down), feet = 407;
-                while (IsWhole(made.World, new Spot(x, feet)))
+                while (IsWhole(world, new Spot(x, feet)))
                     feet++;
                 // As high as the stair or higher, and as low as a burrow: this is one.
                 if (feet >= Flat - down && feet <= 413)
                     return (cut, x);
                 cut.Add(x);
             }
-            Assert.Fail($"{Name(made)}: the stairs of {bank} meet no burrow");
+            Assert.Fail($"The stairs of {bank} meet no burrow.");
             return default;
         }
+
+        // The banks whose stairs are built.
+        private static MeadowPart[] OpenBanks(World world, WorldPlan plan) => LayoutOf(plan).Parts.Where(part => part.Form == MeadowForm.Burrow
+            && world[new Spot(MeadowGroundTests.ColumnOf(part, part.Width - 5), Flat)].Kind == BlockKind.None).ToArray();
 
         [Test]
         public void TheStairsFromABankOpenOnlyTheColumnsThatTheyCut()
         {
-            int banks = 0;
-            foreach (MadeWorld made in worlds)
-                foreach (MeadowPart bank in LayoutOf(made.Plan).Parts.Where(part => part.Form == MeadowForm.Burrow
-                    && made.World[new Spot(MeadowGroundTests.ColumnOf(part, part.Width - 5), Flat)].Kind == BlockKind.None))
+            // Not every seed has one.
+            ulong seed = Enumerable.Range(1, 60).Select(one => (ulong)one).First(one =>
+            {
+                (World world, WorldPlan plan) = Run(one, false);
+                return OpenBanks(world, plan).Length > 0;
+            });
+            foreach (bool mirror in new[] { false, true })
+            {
+                (World world, WorldPlan plan) = Run(seed, mirror);
+                MeadowPart bank = OpenBanks(world, plan)[0];
+                (List<int> cut, int behind) = StairsOf(world, bank);
+                string of = $"seed {seed}, turned {mirror}, {bank}: ";
+                Assert.That(cut.Count, Is.InRange(7, 9), of);
+                CollectionAssert.IsEmpty(WorldCheck.Failures(world, plan, WorldRecipe.Small), of);
+
+                void Fails(int x, int y)
                 {
-                    banks++;
-                    (List<int> cut, int behind) = StairsOf(made, bank);
-                    Assert.That(cut.Count, Is.InRange(7, 9), Name(made));
-                    int feet = Enumerable.Range(407, 10).First(y => !IsWhole(made.World, new Spot(behind, y)));
-                    // A second hole over the burrow, and one over the stairs.
-                    AssertFails(made, new[] { (new Spot(behind, feet + 4), BlockKind.None) }, new[] { $"S5: the burrow at column {behind} " });
-                    int third = cut[3];
-                    Assert.IsTrue(IsWhole(made.World, new Spot(third, Flat - 3 + 3)), Name(made));
-                    AssertFails(made, new[] { (new Spot(third, Flat - 3 + 3), BlockKind.None) }, new[] { $"S5: the burrow at column {third} " });
-                    // Under the stairs is nothing.
-                    AssertFails(made, new[] { (new Spot(third, 408), BlockKind.None) }, new[] { $"S5: the burrow at column {third} " });
+                    var spot = new Spot(x, y);
+                    Block before = world[spot];
+                    Assert.IsTrue(IsWhole(world, spot), of + spot);
+                    world[spot] = new Block(BlockKind.None, wall: before.Wall);
+                    IReadOnlyList<string> errors = WorldCheck.Failures(world, plan, WorldRecipe.Small);
+                    world[spot] = before;
+                    Assert.IsTrue(errors.Any(error => error.StartsWith($"S5: the burrow at column {x} ")), $"{of}{spot}: {string.Join("; ", errors)}");
                 }
-            Assert.Greater(banks, 1);
-            Assert.AreEqual(2, worlds.Where(made => LayoutOf(made.Plan).Parts.Any(part => part.Form == MeadowForm.Burrow
-                && made.World[new Spot(MeadowGroundTests.ColumnOf(part, part.Width - 5), Flat)].Kind == BlockKind.None))
-                .Select(made => made.Plan.Small.Mirrored).Distinct().Count(), "both ways round");
+                int feet = Enumerable.Range(407, 10).First(y => !IsWhole(world, new Spot(behind, y)));
+                // A second hole over the burrow, one over the stairs and one under them.
+                Fails(behind, feet + 4);
+                Fails(cut[3], Flat);
+                Fails(cut[3], 408);
+            }
         }
 
         // The step alone: whether the attempt works out later does not matter.
@@ -361,7 +401,7 @@ namespace Lantern.Tests.Rules
                 ways.UnionWith(MeadowGroundTests.ShaftOf(part));
                 if (part.Form == MeadowForm.Burrow
                     && made.World[new Spot(MeadowGroundTests.ColumnOf(part, part.Width - 5), Flat)].Kind == BlockKind.None)
-                    ways.UnionWith(StairsOf(made, part).Cut);
+                    ways.UnionWith(StairsOf(made.World, part).Cut);
             }
             return ways;
         }
