@@ -720,3 +720,23 @@ name = "a Guest keeps the page after walking away"
 file = "game/Assets/Lantern/Rules/WorldGuest.Brewing.cs"
 old = " || !Objects.Reaches(player, it, Body.Reach)"
 new = ""
+
+# Proof 10, gathering and falling ground.
+
+[[break]]
+name = "a gathering answer restores a forgotten Shelf"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "ForgetGathering(chunk);"
+new = ""
+
+[[break]]
+name = "the Slam sends a whole Chunk for every bottle and Item"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
+old = "objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)).Distinct()"
+new = "objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot))"
+
+[[break]]
+name = "a Shelf alone fails to hold up the rubble"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = "return on != null && world[Up(block, 1)].Kind == BlockKind.None"
+new = "return on != null && on.Shelf == null && world[Up(block, 1)].Kind == BlockKind.None"

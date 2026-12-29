@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -102,6 +103,15 @@ namespace Lantern.Rules
                 return;
             asTheHostSaid[chunk] = Objects.Pack(chunk);
             ShowGathered(chunk);
+        }
+
+        // A late answer must never put an old Shelf or any other object back into forgotten ground.
+        private void ForgetGathering(Chunk chunk)
+        {
+            if (!asTheHostSaid.Remove(chunk))
+                return;
+            foreach (int number in gathered.Where(one => one.Value.Chunk == chunk).Select(one => one.Key).ToArray())
+                gathered.Remove(number);
         }
 
         // The Host has answered this request, and has told before what came of it.

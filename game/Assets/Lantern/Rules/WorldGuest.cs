@@ -595,7 +595,10 @@ namespace Lantern.Rules
             });
             foreach (Chunk chunk in left)
                 if (World.Contains(chunk.Corner))
+                {
+                    ForgetGathering(chunk);
                     Ground.Forget(chunk);
+                }
         }
 
         private void TakeObjects(BinaryReader reader)

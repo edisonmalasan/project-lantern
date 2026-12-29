@@ -115,8 +115,8 @@ namespace Lantern.Rules
             loose.Add(Item.Dug(block), spot);
             world[spot] = block.Dug();
             Changed(spot);
-            foreach (Drop drop in objects.LetGo(spot, loose))
-                TellObjects(Chunk.Of(drop.Spot));
+            foreach (Chunk chunk in objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)).Distinct())
+                TellObjects(chunk);
         }
 
         private void OpensTheStove(float seconds)
