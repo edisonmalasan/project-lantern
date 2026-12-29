@@ -11,7 +11,7 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-29, 11:55, Asia/Manila)
 
-Working now: Producer, Lead Programmer, Item Programmer, Gameplay Programmer, Artist and Animator and one helper of the Producer (the ground of the Small World). "Free" means ready, waiting for memory or a place.
+Working now: Producer, Lead Programmer, Writer Designer, Gameplay Programmer, Artist and Animator and one helper of the Producer (the ground of the Small World). "Free" means ready, waiting for memory or a place.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
@@ -21,9 +21,9 @@ Working now: Producer, Lead Programmer, Item Programmer, Gameplay Programmer, Ar
 | **Game Designer** | Free | `feat/first-evening` against *The first two hours*: does the evening still flow | It being green |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | The third Forge passed and is merged | The next painting to judge |
-| **Writer Designer** | Free | The ticket for the first two hours is merged (#102); proofs 7 and 8 of the Shelf reviewed | A review of slices 5 to 9 of `feat/small-ground`, when it is finished |
+| **Writer Designer** | Working | Review of proofs 9 and 10 of `feat/brewing-shelf` and of its join | — |
 | **Lead Programmer** | Working | The next two joins: `trial/finds`, then `trial/small` | — |
-| **Item Programmer** | Working | Proofs 9 and 10 of `feat/brewing-shelf` (`Messages 85`), then its join with `next-playtest` | A review |
+| **Item Programmer** | Free | All ten proofs of `feat/brewing-shelf` are green | Its review |
 | **Artist and Animator** | Working | The next open item of the painter's queue in [later-slices.md](later-slices.md) | Art Director |
 | **UI/UX Designer** | Free | The pictures of the two worn finds are done and merged | The next screen that changes |
 | **Game Director** | Free | Their look at *The first two hours* is merged | The next thing that can be played |
