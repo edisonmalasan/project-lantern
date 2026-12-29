@@ -1015,32 +1015,58 @@ namespace Lantern.Tests.Rules
         [TestCase(2, 1)]
         [TestCase(3, 1)]
         public void TheBootBatsAFriendsStoneWithoutPayingOrMarkingForLongSting(int throwUse, int aim)
+            => BatWhileUsing(ItemKind.LongSting, throwUse, aim);
+
+        [TestCase(ItemKind.PondOnAStick)]
+        [TestCase(ItemKind.StayThere)]
+        [TestCase(ItemKind.UnderGlass)]
+        [TestCase(ItemKind.PocketCandle)]
+        public void TheBootBatsAFriendsStoneWithoutBorrowingTheNextWeaponsEffect(ItemKind weapon)
+            => BatWhileUsing(weapon, weapon == ItemKind.PondOnAStick ? 3 : 2, 1);
+
+        private void BatWhileUsing(ItemKind weapon, int throwUse, int aim)
         {
-            Pc wick = Kicker(true, 160.5f, ItemKind.LongSting);
+            Pc wick = Kicker(true, 160.5f, weapon);
             Pc reed = JoinedHere(2, 160.5f, Armed(ItemKind.NineSkips));
             int first = Dummy(162), tip = Dummy(166);
-            TickAt(1);
-            // Use numbers are local to each player. Only throw 2 shares a number with Wick's sweep.
+            var refused = RefusedOf(wick);
             lastUse = 0;
+            int strength = 1;
+            if (weapon == ItemKind.PondOnAStick)
+            {
+                var silt = new Spot(159, Ground);
+                truth[silt] = new Block(BlockKind.Silt);
+                Takes(wick, SwingPond(wick, 1, -1), silt);
+                strength = PondShape.StrengthOf(PondHead.Sticky);
+            }
+            double at = now + 2;
+            TickAt(at);
+            // Use numbers are local to each player. Reed's throw can share a number with Wick's next weapon.
             var thrown = new Blow(reed.Player, throwUse, ItemKind.NineSkips, ItemKind.NineSkips, reed.Body.X, reed.Body.Y, 1, 0, now);
             reed.Guest.Use(thrown, reed.Body);
             Blow kick = Kicks(wick);
-            Assert.AreEqual(1, kick.Use);
             wick.Guest.Bat(kick.Use, reed.Player, throwUse, 0,
                 new StoneBat(wick.Player, thrown.X, thrown.Y, 1, 0, false, now + SkipStone.Held, 0), wick.Body);
             var answers = AnswersOf(wick);
             void StoneHits(int id) => wick.Guest.Hit(new WeaponHit(reed.Player, throwUse, HitTarget.Mob(id), now, flight: 1), now, wick.Body);
-            TickAt(1.16);
+            TickAt(at + 0.16);
             StoneHits(first);
             Assert.AreEqual(1, answers.Single().Answer.Light);
-            TickAt(1.26);
-            Blow sweep = Swing(wick, ItemKind.LongSting, dirX: aim);
-            Assert.AreEqual(2, sweep.Use);
-            TickAt(1.30);
+            TickAt(at + 0.26);
+            if (weapon == ItemKind.PocketCandle)
+                host.GiveLight(wick.Player, 3);
+            Blow next = weapon == ItemKind.PocketCandle ? ThrowsLight(wick, weapon) : Swing(wick, weapon, strength, aim);
+            Assert.AreEqual(weapon == ItemKind.PondOnAStick ? 3 : 2, next.Use);
+            TickAt(at + 0.30);
             StoneHits(tip);
-            TickAt(1.4);
+            TickAt(at + 0.4);
+            Assert.IsEmpty(refused);
             CollectionAssert.AreEqual(new[] { HitRefusal.None, HitRefusal.None }, Whys(answers));
             Assert.Less(Mobs[tip].Health, 60000);
+            Assert.IsFalse(Mobs[tip].IsStuck(now));
+            Assert.IsFalse(Mobs[tip].Lasting.Burns(now));
+            Assert.IsEmpty(host.Jars);
+            Assert.IsEmpty(pushes);
             Assert.IsEmpty(wick.Guest.LineMarks);
             Assert.AreEqual(0, answers.Last().Answer.Light);
         }

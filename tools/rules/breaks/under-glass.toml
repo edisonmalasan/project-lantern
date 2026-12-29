@@ -595,8 +595,8 @@ new = 'it.Act == MobAct.Spins'
 [[break]]
 name = "the glass falls on the wound pot"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow glass'
-new = 'if (Weapons.BlowOf(asked.Player, hit.Use) is Blow glass'
+old = 'if (!newBody && own is Blow glass'
+new = 'if (own is Blow glass'
 
 [[break]]
 name = "a ring misses the legs of a Kind Shade"

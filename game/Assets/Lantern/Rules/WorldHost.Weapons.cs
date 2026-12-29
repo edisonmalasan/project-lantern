@@ -442,12 +442,13 @@ namespace Lantern.Rules
             // A Boss Part that this blow broke has none.
             if (own?.Weapon == ItemKind.ReturnedPost && !newBody && CanBurn(body) && (!target.IsBoss || BodyOf(target, asked.Player) != null))
                 Weapons.Marks.Write(TenDrops.CountAs(target), asked.Player, clock + Address.Stays);
-            if (!newBody && !ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && Weapons.BlowOf(asked.Player, hit.Use) is Blow blow
+            // A batted stone keeps the thrower's use number. The batter can have an unrelated weapon at that number.
+            if (!newBody && !ranApart && target.On == HitOn.Mob && MobsThere.Has(target.Number) && own is Blow blow
                 && blow.Weapon == ItemKind.StayThere)
                 JellyHits(target.Number, blow);
             if (own is Blow roll && roll.Weapon == ItemKind.SnowRoller && target.On == HitOn.Mob)
                 TakesAlong(asked.Player, hit.Use, target.Number, hit.Time);
-            if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow swing && swing.Weapon == ItemKind.PondOnAStick
+            if (!newBody && own is Blow swing && swing.Weapon == ItemKind.PondOnAStick
                 && swing.Strength == PondShape.StrengthOf(PondHead.Sticky))
                 HoldFast(body);
             if (target.On == HitOn.Mob && damage > 0 && !ranApart && !newBody && MobsThere.Has(target.Number)
@@ -455,9 +456,9 @@ namespace Lantern.Rules
                 Spring(target.Number);
             if (damage > 0 && !newBody && target.On == HitOn.Mob && own is { Weapon: ItemKind.CamelSpit, IsBig: false })
                 Slow(target.Number, CamelSpit.Slows);
-            if (!newBody && Weapons.BlowOf(asked.Player, hit.Use) is Blow glass && glass.Weapon == ItemKind.UnderGlass)
+            if (!newBody && own is Blow glass && glass.Weapon == ItemKind.UnderGlass)
                 LandsJar(body, asked.Player);
-            if (!newBody && Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
+            if (own?.IsBig == true && !newBody && Weapons.BurnOf(asked.Player, hit.Use) is Burn burn)
                 SetAlight(body, asked.Player, burn);
             if (bone && damage > 0 && asked.Guest.Stands)
                 answer = AfterBoneHit(asked, hit, damage, small, newBody || ranApart);
@@ -466,7 +467,6 @@ namespace Lantern.Rules
                 nut.Paid = true;
                 answer = new HitAnswer(HitRefusal.None, damage, 1);
             }
-            // A batted stone keeps its thrower's use number. It cannot confirm the batter's sweep.
             if (own?.Weapon == ItemKind.LongSting && lines.TryGetValue((asked.Player, hit.Use), out Sweep line))
             {
                 if (damage > 0 && !line.Paid)
