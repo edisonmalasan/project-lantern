@@ -147,7 +147,7 @@ These are estimates. The walker also keeps a reverse link for each move, and its
 | Blocks | 0.25 to 0.3 MB | 1,197 Chunks at 211 bytes |
 | Plan and objects | 0.05 to 0.1 MB | |
 | Saving while one plays | 10 pictures of 128 Chunks, 0.6 ms each on this PC without Unity | writing goes on another thread already |
-| Opening | not known | slice 8 measures it |
+| Opening | not known | measured in slice 8: see slice 9 |
 
 ### 5.4 Time to make one
 
@@ -343,6 +343,23 @@ Four places outside the maker know only a World 800 wide. In a Small one they fi
 As built: all three ask `SmallLayouts.In(world, plan)`, which gives the drawn lands in the columns of the World and its level row, in a World of 800 too. The basin of Old Sandglass lies three rows under the surface of 420, so Four-Hump looks for ground down to `SkyFrom`, the lowest dry ground. In a World of 800 both are the same row. The fixed numbers are in `SmallReadersTests`.
 
 Then a few lines in CLAUDE.md beside `WorldMaker`: that Small is made west to east and turned last, that a floor in the sheets is a Block, and how `world.py --small` is run.
+
+### Slice 9: the times
+
+As built, measured on GitHub (runs 52456813084 and 52454632386, both green):
+
+| What | Largest |
+|---|---:|
+| Making and checking one, seeds 1 to 50, both sides | 1.85 s |
+| The same, seeds 51 to 100 | 2.76 s |
+| Memory for it, above the warmed worker | 147.6 MB |
+| Packed ground Chunks | 148,520 bytes |
+| Its whole file | 210,100 bytes |
+| Saving and opening it | 12 ms and 28 ms |
+
+All 200 Worlds came from their first Plan. Of seeds 1 to 1000, 7 of 1007 Plans are drawn again: 5 for the firs, 1 for Frost Mint, 1 for the Lampcap Cellars.
+
+**The rule tests.** The classes of Small Worlds take about 65 seconds, about 16 in each of the four parts. They share one World of each side in each part. The job `rules` had grown by far more: where a part has more than 2000 tests, NUnit's adapter runs every test there is and leaves the others out of its answer. One part always did, and the new classes brought a second one over that number. `tools/rules.py` now lifts the limit. The job takes 4 min 16 s, after 5 min 42 s with slice 6 and up to 8 min 9 s before the mend, with the same number of tests.
 
 ---
 
