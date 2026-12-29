@@ -9,24 +9,24 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 2. **The Unity half is assembled but uncompiled:** `feat/unity-world` (`8eb956d6`, `Messages 78`). Keep it off `next-playtest` until Unity compiles it ([decision 77](../decisions.md)).
 3. **No Unity, no `dotnet` on this PC** (tests on GitHub with `-f only`); **never `git fetch --depth`**; **no subagents**; docs/pictures carry `[skip ci]`.
 
-## All roles — one line each (2026-12-29, 11:55, Asia/Manila)
+## All roles — one line each (2026-12-29, 13:55, Asia/Manila)
 
-Working now: Producer, Lead Programmer, Writer Designer, Gameplay Programmer, Artist and Animator and one helper of the Producer (the ground of the Small World). "Free" means ready, waiting for memory or a place.
+Working now: Producer, Item Programmer, UI/UX Designer, Writer Designer and two helpers of the Producer (the ground of the Small World; the first two hours). "Free" means ready, waiting for memory or a place.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | The counts of `merge/finds`, then its merge | Counts finishing |
-| **Gameplay Programmer** | Working | Slices 1 to 3 of [#102](https://github.com/edisonmalasan/project-lantern/issues/102) (`feat/first-two-hours`) | A review |
+| **Gameplay Programmer** | Paused | Slices 1 to 3 of [#102](https://github.com/edisonmalasan/project-lantern/issues/102) are pushed (`feat/first-two-hours` `632b5857`); a helper mends one test and reviews | — |
 | **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
-| **Game Designer** | Free | `feat/first-evening` against *The first two hours*: does the evening still flow | It being green |
+| **Game Designer** | Paused | Nothing unfinished | A look at the ticket for the Wheelhouse |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Free | The third Forge passed and is merged | The next painting to judge |
-| **Writer Designer** | Working | Review of proofs 9 and 10 of `feat/brewing-shelf` and of its join | — |
-| **Lead Programmer** | Working | The next two joins: `trial/finds`, then `trial/small` | — |
-| **Item Programmer** | Free | All ten proofs of `feat/brewing-shelf` are green | Its review |
-| **Artist and Animator** | Working | The next open item of the painter's queue in [later-slices.md](later-slices.md) | Art Director |
-| **UI/UX Designer** | Free | The pictures of the two worn finds are done and merged | The next screen that changes |
-| **Game Director** | Free | Their look at *The first two hours* is merged | The next thing that can be played |
+| **Art Director** | Paused | Nothing unfinished | The two side-land Gulps, to judge |
+| **Writer Designer** | Working | The ticket for `3c`, the Wheelhouse and the City (`docs/ticket-wheelhouse`) | Game Designer |
+| **Lead Programmer** | Paused | `trial/finds` and `trial/small` are pushed and green | Review of slices 7 to 9 of `feat/small-ground` |
+| **Item Programmer** | Working | Two small mends of the Brewing Shelf after its last review | Its count |
+| **Artist and Animator** | Paused | Nothing unfinished | *Lucky Gulp* and the three bees |
+| **UI/UX Designer** | Working | Paints the Gulps of the snow and the sand in the place of the Artist (`art/painted-side-gulps`) | Art Director |
+| **Game Director** | Paused | Their look at *The first two hours* is merged | The next thing that can be played |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
 | **QA Tester** | Paused | [No unfinished branch](briefs.md#paused--qa-tester) (independent code reviews & Unity `D1–D2` playtests) | Resume |
 | **Marketing** | Paused | [No unfinished branch](briefs.md#paused--marketing) (`names-step-3` merged `7be5a42e`) | Resume |
