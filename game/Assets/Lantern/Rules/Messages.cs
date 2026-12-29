@@ -177,7 +177,8 @@ namespace Lantern.Rules
         CastConker = 203,
         HideWear = 204,
         Home = 205,
-        DashHead = 207
+        DashHead = 207,
+        Shelf = 208
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -209,7 +210,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 82;
+        public const ushort Version = 85;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -338,6 +339,12 @@ namespace Lantern.Rules
         {
             writer.Write((ushort)spot.X);
             writer.Write((ushort)spot.Y);
+        }
+
+        public static int ReadShelfNumber(BinaryReader reader)
+        {
+            int number = reader.ReadInt32();
+            return number > 0 ? number : throw new InvalidDataException("Invalid Shelf number.");
         }
 
         public static Spot ReadSpot(BinaryReader reader) => new Spot(reader.ReadUInt16(), reader.ReadUInt16());

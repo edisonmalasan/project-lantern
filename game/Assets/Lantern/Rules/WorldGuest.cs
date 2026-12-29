@@ -201,11 +201,15 @@ namespace Lantern.Rules
                 return Refusal.NothingThere;
             if (it.Spots.Any(IsStallProtected))
                 return Refusal.StallProtected;
+            if (it.Shelf != null && ShelfPending)
+                return Refusal.TooFast;
             Ask(MessageKind.TakeObject, player, writer =>
             {
                 Messages.Write(writer, spot);
                 writer.Write((byte)it.Kind);
-            });
+                if (it.Shelf != null)
+                    writer.Write(it.Shelf.Number);
+            }, it.Shelf == null ? null : new Moving { Shelf = true });
             return Refusal.None;
         }
 

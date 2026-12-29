@@ -9,11 +9,12 @@ namespace Lantern.Rules
     /// How the objects of one Chunk are written down, for sending and for saving: the letter O, version, how many,
     /// each of them, and a check number. Of each: its kind, the column and row of its lowest left Spot in the Chunk,
     /// its height, its marks, the Thing a player put down, who placed it, and its chest. Version 2 also saves the
-    /// batch of each Brewing Shelf. Other Chunks and delivery still use version 1.
+    /// batch of each Brewing Shelf. Version 3 carries the session number and deadline on the wire.
+    /// Chunks without Shelves still use version 1.
     /// </summary>
     internal static class PackedObjects
     {
-        private const byte Mark = (byte)'O', Version = 1, WithShelves = 2;
+        private const byte Mark = (byte)'O', Version = 1, WithShelves = 2, Live = 3;
         internal enum Format { Wire, OldSave, Save }
         private const int CheckBytes = 4;
 
@@ -30,7 +31,7 @@ namespace Lantern.Rules
             using var packed = new MemoryStream();
             using var writer = new BinaryWriter(packed);
             writer.Write(Mark);
-            writer.Write(withNames && sorted.Any(it => it.Shelf != null) ? WithShelves : Version);
+            writer.Write(sorted.Any(it => it.Shelf != null) ? withNames ? WithShelves : Live : Version);
             writer.Write((ushort)sorted.Length);
             foreach (WorldObject it in sorted)
             {
@@ -46,11 +47,11 @@ namespace Lantern.Rules
                     writer.Write(it.PlacedBy.ToByteArray());
                 if (it.Chest != null)
                     SaveFile.WritePart(writer, it.Chest.Pack());
-                if (withNames && it.Shelf != null)
+                if (it.Shelf != null)
                 {
                     if (it.IsOfTheWorld)
                         throw new InvalidDataException("Only players place Brewing Shelves.");
-                    it.Shelf.Write(writer);
+                    it.Shelf.Write(writer, live: !withNames);
                 }
             }
             writer.Write(PackedBag.CheckNumber(packed.ToArray(), (int)packed.Length));
@@ -72,7 +73,7 @@ namespace Lantern.Rules
                 if (reader.ReadByte() != Mark)
                     throw new InvalidDataException("These are not objects.");
                 byte version = reader.ReadByte();
-                if (version != Version && !(format == Format.Save && version == WithShelves))
+                if (version != Version && !(format == Format.Save && version == WithShelves || format == Format.Wire && version == Live))
                     throw new InvalidDataException($"Unexpected object version {version} for {format}.");
 
                 var read = new List<WorldObject>();
@@ -82,10 +83,9 @@ namespace Lantern.Rules
                     WorldObject it = ReadOne(reader, chunk, out int at);
                     if (it.Shelf != null)
                     {
-                        if (it.IsOfTheWorld || version == Version && format != Format.Wire)
+                        if (it.IsOfTheWorld || version == Version)
                             throw new InvalidDataException("No placed Brewing Shelf belongs in this record.");
-                        if (version == WithShelves)
-                            it.Shelf.Read(reader);
+                        it.Shelf.Read(reader, live: version == Live);
                     }
                     // In order. Two in one Spot are in each other's way, and WorldObjects refuses that.
                     if (at < last)

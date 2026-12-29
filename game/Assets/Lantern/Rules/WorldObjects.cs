@@ -89,6 +89,10 @@ namespace Lantern.Rules
         /// </summary>
         public int VersionOf(Chunk chunk) => versions.TryGetValue(chunk, out int version) ? version : 0;
 
+        // Assigned here for newly placed and loaded Shelves only. A Guest keeps the Host's number.
+        private int lastShelf;
+        internal int NextShelf() => checked(++lastShelf);
+
         internal void Changed(WorldObject it) => versions[Chunk.Of(it.Spot)] = VersionOf(Chunk.Of(it.Spot)) + 1;
 
         /// <summary>Each object once.</summary>
@@ -107,6 +111,8 @@ namespace Lantern.Rules
                 throw new ArgumentNullException(nameof(it));
             if (!HasRoomFor(it))
                 throw new ArgumentException($"There is no room for {it}.", nameof(it));
+            if (it.Shelf?.Number == 0)
+                it.Shelf.Number = NextShelf();
             foreach (Spot spot in it.Spots)
                 bySpot.Add(spot, it);
             Changed(it);

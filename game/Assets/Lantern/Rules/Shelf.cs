@@ -11,13 +11,21 @@ namespace Lantern.Rules
     {
         private static readonly IReadOnlyList<Stack> nothing = Array.Empty<Stack>();
 
+        /// <summary>One number per placement and then per batch, until the World closes.</summary>
+        public int Number { get; internal set; }
+
+        /// <summary>The estimated finish on the shared clock. Only a Host update makes bottles available.</summary>
+        public double Until { get; internal set; }
+
+        public int SecondsLeft(double now) => Brews == null ? 0 : (int)Math.Ceiling(Math.Clamp(Until - now, 0, Brewing.Seconds));
+
         /// <summary>The recipe of the batch. Null if none brews.</summary>
         public Recipe Brews { get; private set; }
 
         /// <summary>The very things that went into it, for whoever breaks the Shelf. Empty if none brews.</summary>
         public IReadOnlyList<Stack> Paid { get; private set; } = nothing;
 
-        /// <summary>So long it still brews, in seconds of play.</summary>
+        /// <summary>Remaining play seconds on the Host. A Guest uses SecondsLeft.</summary>
         public double Left { get; private set; }
 
         /// <summary>The bottles that are done, for anybody. Nothing while a batch brews.</summary>
@@ -57,6 +65,7 @@ namespace Lantern.Rules
             Brews = null;
             Paid = nothing;
             Left = 0;
+            Until = 0;
         }
 
         // All that went in becomes the bottles, in one step.

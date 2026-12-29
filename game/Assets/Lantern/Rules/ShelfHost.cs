@@ -23,6 +23,17 @@ namespace Lantern.Rules
             objects.Removed += (it, kept) => brewing.Remove(it);
         }
 
+        private double clock;
+        internal event Action<Chunk> Ready;
+
+        // When play resumes after a pause without players, the time left did not change.
+        internal void Resume(double now)
+        {
+            clock = now;
+            foreach (WorldObject it in brewing)
+                it.Shelf.Until = now + it.Shelf.Left;
+        }
+
         private void Watch(WorldObject it)
         {
             if (it.Shelf?.Brews != null)
@@ -34,8 +45,12 @@ namespace Lantern.Rules
         {
             if (!(seconds > 0))
                 return;
-            foreach (WorldObject it in brewing.Where(it => it.Shelf.Passes(seconds)).ToList())
+            clock += seconds;
+            WorldObject[] done = brewing.Where(it => it.Shelf.Passes(seconds)).ToArray();
+            foreach (WorldObject it in done)
                 IsDone(it);
+            foreach (Chunk chunk in done.Select(it => Chunk.Of(it.Spot)).Distinct())
+                Ready?.Invoke(chunk);
         }
 
         private void IsDone(WorldObject it)
@@ -61,6 +76,8 @@ namespace Lantern.Rules
             // In the order of the recipe, wherever each came from.
             Recipe batch = Recipe.All[recipe];
             it.Shelf.Begin(batch, Array.AsReadOnly(batch.Needs.SelectMany(need => paid.Where(stack => stack.Kind == need.Kind)).ToArray()));
+            it.Shelf.Number = objects.NextShelf();
+            it.Shelf.Until = clock + it.Shelf.Left;
             brewing.Add(it);
             objects.Changed(it);
             return Refusal.None;

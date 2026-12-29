@@ -504,8 +504,8 @@ new = "Left = Brewing.Seconds;"
 [[break]]
 name = "the time left is rounded down on saving"
 file = "game/Assets/Lantern/Rules/Shelf.File.cs"
-old = "writer.Write(Left);"
-new = "writer.Write(Math.Floor(Left));"
+old = "writer.Write(live ? Until : Left);"
+new = "writer.Write(live ? Until : Math.Floor(Left));"
 
 [[break]]
 name = "two bottles come back after taking one"
@@ -570,14 +570,14 @@ new = "bottles.Kind != ItemKind.RestPotion"
 [[break]]
 name = "an old Object record can smuggle in a Shelf"
 file = "game/Assets/Lantern/Rules/PackedObjects.cs"
-old = "it.IsOfTheWorld || version == Version && format != Format.Wire"
+old = "it.IsOfTheWorld || version == Version"
 new = "it.IsOfTheWorld"
 
 [[break]]
 name = "the World maker places a Shelf"
 file = "game/Assets/Lantern/Rules/PackedObjects.cs"
-old = "it.IsOfTheWorld || version == Version && format != Format.Wire"
-new = "version == Version && format != Format.Wire"
+old = "it.IsOfTheWorld || version == Version"
+new = "version == Version"
 
 [[break]]
 name = "the old World reads new Shelf records"

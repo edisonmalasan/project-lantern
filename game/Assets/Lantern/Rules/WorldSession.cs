@@ -277,6 +277,7 @@ namespace Lantern.Rules
             savings.Clear();
             connected.Clear();
             Host = null;
+            Me?.ConnectionEnded();
             Me = null;
             Saved = null;
             Character = null;

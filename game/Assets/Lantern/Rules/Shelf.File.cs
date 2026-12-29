@@ -4,14 +4,16 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
-    // The record in a saved World only. No player, session number or Host clock survives a save.
+    // The wire includes the session number and deadline. The file keeps only remaining play time.
     public sealed partial class Shelf
     {
         private const byte Empty = 0, BrewingNow = 1, Ready = 2;
         private const int MostStacks = 5; // two Glass, two Lampcaps and one Glowbud, even if each came separately
 
-        internal void Write(BinaryWriter writer)
+        internal void Write(BinaryWriter writer, bool live)
         {
+            if (live)
+                writer.Write(Number);
             if (Brews != null)
             {
                 writer.Write(BrewingNow);
@@ -19,7 +21,7 @@ namespace Lantern.Rules
                 writer.Write((byte)Paid.Count);
                 foreach (Stack stack in Paid)
                     WriteStack(writer, stack);
-                writer.Write(Left);
+                writer.Write(live ? Until : Left);
             }
             else if (!Waiting.IsNothing)
             {
@@ -37,14 +39,16 @@ namespace Lantern.Rules
         }
 
         // Only called on a new Object, before it is put into the World.
-        internal void Read(BinaryReader reader)
+        internal void Read(BinaryReader reader, bool live)
         {
+            if (live)
+                Number = Messages.ReadShelfNumber(reader);
             switch (reader.ReadByte())
             {
                 case Empty:
                     return;
                 case BrewingNow:
-                    ReadBatch(reader);
+                    ReadBatch(reader, live);
                     return;
                 case Ready:
                     Stack bottles = ReadStack(reader);
@@ -57,7 +61,7 @@ namespace Lantern.Rules
             }
         }
 
-        private void ReadBatch(BinaryReader reader)
+        private void ReadBatch(BinaryReader reader, bool live)
         {
             Recipe rest = Recipe.All.Single(recipe => recipe.IsBatch);
             if (reader.ReadInt32() != rest.Number)
@@ -83,6 +87,13 @@ namespace Lantern.Rules
             }
             if (at != count)
                 throw new InvalidDataException("Extra ingredients on a Brewing Shelf.");
+            if (live)
+            {
+                Until = Messages.ReadTime(reader);
+                Brews = rest;
+                Paid = Array.AsReadOnly(paid);
+                return;
+            }
             double seconds = reader.ReadDouble();
             if (!(seconds > 0 && seconds <= Brewing.Seconds))
                 throw new InvalidDataException("Invalid time left on a Brewing Shelf.");

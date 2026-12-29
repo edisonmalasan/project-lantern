@@ -41,7 +41,7 @@ new = 'if (reader.ReadByte() == 0)'
 [[break]]
 name = "any version"
 file = "game/Assets/Lantern/Rules/PackedObjects.cs"
-old = 'if (version != Version && !(format == Format.Save && version == WithShelves))'
+old = 'if (version != Version && !(format == Format.Save && version == WithShelves || format == Format.Wire && version == Live))'
 new = 'if (version == 0)'
 
 [[break]]

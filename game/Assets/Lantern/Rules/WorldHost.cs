@@ -246,6 +246,7 @@ namespace Lantern.Rules
             blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
             shelves = new ShelfHost(objects);
+            shelves.Ready += TellObjects;
             falls = new LooseFalls(world, objects, loose, IsKept, IsLent);
             falls.Trickle += at => TellCue(WorldCue.Trickle, at);
             falls.Lands += at => TellCue(WorldCue.Lands, at);
@@ -720,7 +721,7 @@ namespace Lantern.Rules
         {
             // The whole message is read before anything is done, also before its number counts.
             (ushort stay, int number, float x, float y, (Action<Asked> does, bool closes)) = Messages.ReadAll(reader, r =>
-                (r.ReadUInt16(), r.ReadInt32(), r.ReadSingle(), r.ReadSingle(),
+                (r.ReadUInt16(), r.ReadInt32(), Messages.ReadNumber(r), Messages.ReadNumber(r),
                     kind == MessageKind.Home ? ReadHome(r) : kind == MessageKind.Shop ? ReadShop(r) : (ReadWish(kind, r), false)));
             if (stay != guest.Stay || number <= guest.LastRequest)
                 return;
@@ -875,10 +876,17 @@ namespace Lantern.Rules
                     Thing thing = Messages.ReadThing(r);
                     return asked => UseObject(asked, ObjectRequest.Place(asked.Number, spot, asked.There.X, asked.There.Y, place, thing));
                 }
+                case MessageKind.Shelf:
+                    return ReadShelf(r);
                 case MessageKind.TakeObject:
                 {
                     Spot spot = Messages.ReadSpot(r);
                     var saw = (ObjectKind)r.ReadByte();
+                    if (saw == ObjectKind.BrewingShelf)
+                    {
+                        int number = Messages.ReadShelfNumber(r);
+                        return asked => UseShelf(asked, spot, number, null);
+                    }
                     return asked => UseObject(asked, ObjectRequest.Take(asked.Number, spot, asked.There.X, asked.There.Y, saw));
                 }
                 case MessageKind.Sit:

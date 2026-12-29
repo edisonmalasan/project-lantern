@@ -25,10 +25,13 @@ namespace Lantern.Rules
             public WearPlace? Worn;
             /// <summary>One small thrown thing was stopped by the moths round this player.</summary>
             public bool StopsShot;
+            public bool Shelf;
 
             public static Moving Between(Spot chest, params Place[] places) => new Moving { Chest = chest, Changes = place => places.Contains(place) };
             public static Moving InBag(params int[] places) => new Moving { Changes = place => !place.IsInChest && places.Contains(place.Number) };
         }
+
+        internal void ConnectionEnded() => moving.Clear();
 
         // By the number of the request.
         private readonly Dictionary<int, Moving> moving = new Dictionary<int, Moving>();
