@@ -357,7 +357,7 @@ namespace Lantern.Rules
         /// <summary>The first half of Unpack: it may throw, and changes nothing.</summary>
         internal List<WorldObject> Read(Chunk chunk, byte[] packed)
         {
-            List<WorldObject> read = PackedObjects.Read(chunk, packed);
+            List<WorldObject> read = PackedObjects.Read(chunk, packed, PackedObjects.Format.Wire);
             var taken = new HashSet<Spot>();
             foreach (WorldObject it in read)
                 if (!it.Spots.All(spot => world.Contains(spot) && taken.Add(spot)))
@@ -399,8 +399,9 @@ namespace Lantern.Rules
         }
 
         /// <summary>For a World that is being opened and has no objects yet. Throws if there is no room for one.</summary>
-        internal void ReadAll(BinaryReader reader)
+        internal void ReadAll(BinaryReader reader, bool shelves)
         {
+            var format = shelves ? PackedObjects.Format.Save : PackedObjects.Format.OldSave;
             (int Y, int X) last = (-1, -1);
             for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
             {
@@ -411,7 +412,7 @@ namespace Lantern.Rules
                 var chunk = new Chunk(x, y);
                 if (!world.Contains(chunk.Corner))
                     throw new InvalidDataException($"Chunk ({x}, {y}) is not in this World.");
-                foreach (WorldObject it in PackedObjects.Read(chunk, SaveFile.ReadPart(reader)))
+                foreach (WorldObject it in PackedObjects.Read(chunk, SaveFile.ReadPart(reader), format))
                     Put(it);
                 last = (y, x);
             }

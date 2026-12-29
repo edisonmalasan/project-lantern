@@ -6,14 +6,15 @@ using System.Linq;
 namespace Lantern.Rules
 {
     /// <summary>
-    /// How the objects of one Chunk are written down, for sending and for saving: the letter O, version 1, how many,
+    /// How the objects of one Chunk are written down, for sending and for saving: the letter O, version, how many,
     /// each of them, and a check number. Of each: its kind, the column and row of its lowest left Spot in the Chunk,
-    /// its height, its marks, the Thing a player put down, who placed it, and its chest. Worlds are saved this way. To
-    /// change it, write version 2 and go on reading version 1.
+    /// its height, its marks, the Thing a player put down, who placed it, and its chest. Version 2 also saves the
+    /// batch of each Brewing Shelf. Other Chunks and delivery still use version 1.
     /// </summary>
     internal static class PackedObjects
     {
-        private const byte Mark = (byte)'O', Version = 1;
+        private const byte Mark = (byte)'O', Version = 1, WithShelves = 2;
+        internal enum Format { Wire, OldSave, Save }
         private const int CheckBytes = 4;
 
         /// <summary>The marks of an object.</summary>
@@ -29,7 +30,7 @@ namespace Lantern.Rules
             using var packed = new MemoryStream();
             using var writer = new BinaryWriter(packed);
             writer.Write(Mark);
-            writer.Write(Version);
+            writer.Write(withNames && sorted.Any(it => it.Shelf != null) ? WithShelves : Version);
             writer.Write((ushort)sorted.Length);
             foreach (WorldObject it in sorted)
             {
@@ -45,13 +46,19 @@ namespace Lantern.Rules
                     writer.Write(it.PlacedBy.ToByteArray());
                 if (it.Chest != null)
                     SaveFile.WritePart(writer, it.Chest.Pack());
+                if (withNames && it.Shelf != null)
+                {
+                    if (it.IsOfTheWorld)
+                        throw new InvalidDataException("Only players place Brewing Shelves.");
+                    it.Shelf.Write(writer);
+                }
             }
             writer.Write(PackedBag.CheckNumber(packed.ToArray(), (int)packed.Length));
             return packed.ToArray();
         }
 
         /// <summary>Throws InvalidDataException. Whether they fit into the World is for WorldObjects to ask.</summary>
-        public static List<WorldObject> Read(Chunk chunk, byte[] packed)
+        public static List<WorldObject> Read(Chunk chunk, byte[] packed, Format format)
         {
             if (packed == null)
                 throw new ArgumentNullException(nameof(packed));
@@ -65,14 +72,21 @@ namespace Lantern.Rules
                 if (reader.ReadByte() != Mark)
                     throw new InvalidDataException("These are not objects.");
                 byte version = reader.ReadByte();
-                if (version != Version)
-                    throw new InvalidDataException($"These objects are written in version {version}. This game reads {Version}.");
+                if (version != Version && !(format == Format.Save && version == WithShelves))
+                    throw new InvalidDataException($"Unexpected object version {version} for {format}.");
 
                 var read = new List<WorldObject>();
                 int last = -1;
                 for (int left = reader.ReadUInt16(); left > 0; left--)
                 {
                     WorldObject it = ReadOne(reader, chunk, out int at);
+                    if (it.Shelf != null)
+                    {
+                        if (it.IsOfTheWorld || version == Version && format != Format.Wire)
+                            throw new InvalidDataException("No placed Brewing Shelf belongs in this record.");
+                        if (version == WithShelves)
+                            it.Shelf.Read(reader);
+                    }
                     // In order. Two in one Spot are in each other's way, and WorldObjects refuses that.
                     if (at < last)
                         throw new InvalidDataException($"{it} comes too late.");

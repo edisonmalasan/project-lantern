@@ -5,9 +5,9 @@ namespace Lantern.Rules
 {
     /// <summary>
     /// What is on a Brewing Shelf that stands: nothing, one batch that brews, or its bottles. One for the whole World.
-    /// Only the Host's ShelfHost changes it. It is neither saved nor sent yet.
+    /// Only the Host's ShelfHost changes it. Saved with the Object.
     /// </summary>
-    public sealed class Shelf
+    public sealed partial class Shelf
     {
         private static readonly IReadOnlyList<Stack> nothing = Array.Empty<Stack>();
 

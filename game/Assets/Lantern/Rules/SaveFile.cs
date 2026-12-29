@@ -42,6 +42,7 @@ namespace Lantern.Rules
     /// MapVersion (21) appends, in a World, the chests that map letters have named. Older Worlds have none. Version 20
     /// is the accessory places, in the bag.
     /// BedVersion (22) appends, in a World, the bed in which each character rested last. Older Worlds have none.
+    /// ShelfVersion (24) saves a batch with its Brewing Shelf.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
@@ -59,7 +60,9 @@ namespace Lantern.Rules
         // Version 20 introduces PackedBag v4.
         private const byte MapVersion = 21;
         private const byte BedVersion = 22;
-        private const byte Version = BedVersion;
+        // Version 23 adds the Small Plan reader at the shared join.
+        private const byte ShelfVersion = 24;
+        private const byte Version = ShelfVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -369,7 +372,7 @@ namespace Lantern.Rules
             world.SkyFrom = version >= 3 ? reader.ReadUInt16() : LowestOpenRow(world);
             if (version >= 3)
             {
-                saved.Objects.ReadAll(reader);
+                saved.Objects.ReadAll(reader, version >= ShelfVersion);
                 byte plan = reader.ReadByte();
                 if (plan > 2)
                     throw new InvalidDataException($"The Plan is written in a way this game does not know: {plan}.");
