@@ -11,18 +11,18 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-29, 11:55, Asia/Manila)
 
-Working now: Producer and one helper of the Producer (the ground of the Small World). "Free" means ready, waiting for memory or a place.
+Working now: Producer, Lead Programmer, Writer Designer and one helper of the Producer (the ground of the Small World). "Free" means ready, waiting for memory or a place.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | `trial/beds` (`merge/beds` joined with the letters), its counts, then its merge | Counts finishing |
+| **Producer** | Working | The counts of `merge/finds`, then its merge | Counts finishing |
 | **Gameplay Programmer** | Free | `feat/first-evening` is mended and green | Proofs 9 and 10 of the Brewing Shelf, with the Item Programmer first in line |
 | **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
 | **Game Designer** | Free | `feat/first-evening` against *The first two hours*: does the evening still flow | It being green |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | The third Forge passed and is merged | The next painting to judge |
-| **Writer Designer** | Free | Review of proofs 7 and 8 of the Brewing Shelf; then a small ticket from the [five trials of the Game Director](../sandbox/first-two-hours.md) | A place |
-| **Lead Programmer** | Free | A second look at `feat/first-evening`; then the mends of slice 4 and slices 5 and 6 of `feat/small-ground` | Memory |
+| **Writer Designer** | Working | Review of proofs 7 and 8 of the Brewing Shelf; then a small ticket from the [five trials of the Game Director](../sandbox/first-two-hours.md) | — |
+| **Lead Programmer** | Working | The next two joins: `trial/finds`, then `trial/small` | — |
 | **Item Programmer** | Free | Proofs 7 and 8 of `feat/brewing-shelf` are green | Their review, then proofs 9 and 10 (`Messages 85`) |
 | **Artist and Animator** | Free | The third Forge is painted (`art/painted-forge-3`) | The next open item of the painter's queue in [later-slices.md](later-slices.md) |
 | **UI/UX Designer** | Free | The pictures of the two worn finds are done and merged | The next screen that changes |

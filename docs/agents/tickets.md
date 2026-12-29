@@ -8,7 +8,7 @@ Checked on **2026-12-29, 07:00** (Manila) against the issues on GitHub, `origin/
 |---|---|---|---|---|
 | [#93](https://github.com/edisonmalasan/project-lantern/issues/93) | Nobody Home | All eight slices | – | Nothing of this ticket. **Closed** |
 | [#98](https://github.com/edisonmalasan/project-lantern/issues/98) | The Night of Lost Things | All six slices | – | Nothing of this ticket. **Closed** |
-| [#91](https://github.com/edisonmalasan/project-lantern/issues/91) | What the lands give | The thread moves and all seven weapons | `merge/beds`: the finds of the Meadow, the Whitewood and the Dunes | The finds of the Caverns (*Cave lamp*, *Good Pick Hand*) wait for the Mobs that drop their materials, [section 8](../sandbox/ticket-land-weapons.md#8-make-and-use-the-finds) |
+| [#91](https://github.com/edisonmalasan/project-lantern/issues/91) | What the lands give | The thread moves, all seven weapons, the finds of the Meadow, the Whitewood and the Dunes | Nothing | The finds of the Caverns (*Cave lamp*, *Good Pick Hand*) wait for the Mobs that drop their materials, [section 8](../sandbox/ticket-land-weapons.md#8-make-and-use-the-finds) |
 | [#74](https://github.com/edisonmalasan/project-lantern/issues/74) | Great-Uncle Gulp | The fight, his gifts, saving, the main rules of his four weapons | `feat/uncle-weapons-2`: *Ten Drops* on a thread and its Big Spark, the Springy and Round heads of *Pond on a Stick* | *Little Uncle* as a ball. [His sheet](../sandbox/uncle-weapons.md) keeps that until the other three shapes have been played |
 
 **The Other Boot** (`2S`, [ticket](../sandbox/ticket-boot.md)) has no issue. All five slices are merged and counted; only Unity is left.
@@ -19,7 +19,7 @@ The words and paper screens of all these are merged. Drawn and merged: the lost 
 
 | # | Title | Rules | Truly left |
 |---|---|---|---|
-| [#101](https://github.com/edisonmalasan/project-lantern/issues/101) | Going home by holding Heal | Slices 1 to 5 merged. 7 (your own bed) and 8 (*Latchkey*) on `merge/beds` | Slice 6, the screens, in Unity. [On paper](../sandbox/screens-going-home.md) they are done |
+| [#101](https://github.com/edisonmalasan/project-lantern/issues/101) | Going home by holding Heal | Slices 1 to 5, 7 (your own bed) and 8 (*Latchkey*) merged | Slice 6, the screens, in Unity. [On paper](../sandbox/screens-going-home.md) they are done |
 | [#75](https://github.com/edisonmalasan/project-lantern/issues/75) | Sand and rubble fall | Slices 1 to 3 merged: whole | Slice 4: falling bodies and their picture |
 | [#67](https://github.com/edisonmalasan/project-lantern/issues/67) | The Bright and the Dim | Whole; the hour is saved and sent | See the Dim fall, more Mobs come, and a friend who joins sees the same hour |
 | [#64](https://github.com/edisonmalasan/project-lantern/issues/64) | Every Biome a land of its own | Whole for today's five lands | A World to play with the Meadow, the City and two more lands with Mobs |
@@ -27,7 +27,7 @@ The words and paper screens of all these are merged. Drawn and merged: the lost 
 
 ## Step 1: everything waits for Unity
 
-**All rules of `#38` to `#60` that need no engine are merged.** `feat/unity-world` (`d1bc101b`, `Messages 66`, `rules` `52282850977` green) holds the shell for the first evening. **It has never been compiled in Unity,** and it is ten versions of the messages behind. The names `U1` to `U10` and `S1` to `S5` are explained in [unity-side.md](../sandbox/unity-side.md); the order of the first days is in [waiting-for-unity.md](waiting-for-unity.md).
+**All rules of `#38` to `#60` that need no engine are merged.** `feat/unity-world` (`8eb956d6`, `Messages 78`, `rules` `52446415677` green) holds the shell for the first evening. **It has never been compiled in Unity,** and it is four versions of the messages behind. The names `U1` to `U10` and `S1` to `S5` are explained in [unity-side.md](../sandbox/unity-side.md); the order of the first days is in [waiting-for-unity.md](waiting-for-unity.md).
 
 Every row needs first: the shell compiles, its PlayMode tests pass, two copies play at 150 ms and 2% loss, and the real time is written down.
 
