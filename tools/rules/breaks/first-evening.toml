@@ -146,10 +146,8 @@ new = '''if (false)'''
 [[break]]
 name = "nothing can be sold"
 file = "game/Assets/Lantern/Rules/WorldNight.cs"
-old = '''                if (kind == ItemKind.None)
-                    throw new InvalidDataException("Nobody bought that.");
-'''
-new = ''''''
+old = "sold[i] = (player, Item.Of((ItemKind)reader.ReadUInt16()).Kind);"
+new = "sold[i] = (player, (ItemKind)reader.ReadUInt16());"
 
 [[break]]
 name = "two states with other buyers are the same"

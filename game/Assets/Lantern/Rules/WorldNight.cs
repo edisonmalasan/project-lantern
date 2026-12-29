@@ -301,10 +301,8 @@ namespace Lantern.Rules
             for (int i = 0; i < sold.Length; i++)
             {
                 int player = reader.ReadInt32();
-                ItemKind kind = Item.Of((ItemKind)reader.ReadUInt16()).Kind;
-                if (kind == ItemKind.None)
-                    throw new InvalidDataException("Nobody bought that.");
-                sold[i] = (player, kind);
+                // Item.Of knows no such thing as None either.
+                sold[i] = (player, Item.Of((ItemKind)reader.ReadUInt16()).Kind);
             }
 
             return new NightState(phase, plot, goal, twins, slowed, pairsScored, crossSeen, openedAt, sold);
