@@ -133,7 +133,8 @@ function check() {
 }
 function yuv(q) { const { w, h, p } = q, out = Buffer.alloc(w * h * 3 / 2), g = v => 255 * (v <= .0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - .055), T = yuv.t ??= Uint8Array.from({ length: 4097 }, (_, i) => Math.round(g(i / 4096))), Y = w * h, U = Y / 4; for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) { let R = 0, G = 0, B = 0; for (let k = 0; k < 4; k++) { const i = (y + (k >> 1)) * w + x + (k & 1), r = T[clamp(p[i * 4]) * 4096 | 0], v = T[clamp(p[i * 4 + 1]) * 4096 | 0], b = T[clamp(p[i * 4 + 2]) * 4096 | 0]; out[i] = 16 + .1826 * r + .6142 * v + .062 * b + .5; R += r; G += v; B += b; } R /= 4; G /= 4; B /= 4; const j = (y >> 1) * (w >> 1) + (x >> 1); out[Y + j] = 128.5 - .1006 * R - .3386 * G + .4392 * B; out[Y + U + j] = 128.5 + .4392 * R - .3989 * G - .0403 * B; } return out; }
 
-const [what, which, ...rest] = process.argv.slice(2);
+// Other proofs borrow sheet and figure. Only the command itself may rebuild moves.json.
+const [what, which, ...rest] = process.argv[1] === fileURLToPath(import.meta.url) ? process.argv.slice(2) : [];
 if (what === 'data') data(); else if (what === 'picture') pictures(); else if (what === 'check') check();
 else if (what === 'look') { const f = films[which](), [out, ...at] = rest; console.log((f.many / RATE).toFixed(1), 's'); const cols = Math.min(3, at.length), k = at.length > 1 ? .5 : 1, page = new Picture(cols * W * k, Math.ceil(at.length / cols) * H * k); at.forEach((s, i) => lay(page, f.draw(Math.round(s * RATE)), chain(move(i % cols * W * k, Math.floor(i / cols) * H * k), sized(k)))); writePng(out, page.bytes()); }
 else if (what === 'film') { const f = films[which](); console.log(await pack(join(home, `pictures/${which}-painted.mp4`), { wide: W, high: H, rate: RATE, many: f.many, bits: 5e6, read: i => yuv(f.draw(i)) })); }

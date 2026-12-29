@@ -8,6 +8,7 @@ import { coolWarm, dangers, minDanger66, nearestDanger } from './painted-light.m
 import { light } from './night-twin-view.mjs';
 import { readPng, writePng } from './sheet.mjs';
 import { bee, flightPose, lucky, wellPose } from '../art/lucky-gulp/motion.mjs';
+import { proof } from './lucky-gulp-view.mjs';
 
 const mode = process.argv[2], make = mode === 'make';
 assert(make || mode === 'check', 'Use make or check');
@@ -61,7 +62,7 @@ function cut() {
 
   // The ring marks the outside of the hurt disc. Keep the centre clear for the bee's stripes.
   const sweep = JSON.parse(readFileSync(path('tokens.json'))).color.tokens.find(t => t.name === 'danger-sweep').value.game;
-  const ring = (r, col) => E(60, 60, r, r, col), hand = 'M95 60L124 60';
+  const ring = (r, col) => E(60, 60, r, r, col), hand = 'M103 60L124 60';
   const circle = drawn(ring(53, ink) + ring(49, sweep) + ring(43, pale) + ring(40, ink), 144, 120);
   thin(circle, (x, y) => Math.hypot(x - 60, y - 60) - 36);
   const pointer = drawn(L(hand, ink, 18) + L(hand, pale, 11) + L(hand, sweep, 6) +
@@ -120,8 +121,8 @@ function checks(cuts) {
     const { q, at } = cuts[part];
     assert(a(q, ...at) > .5, part + ' pin outside paint');
   }
-  for (let i = 0; i <= 40; i++) {
-    const t = i * lucky.air / 40, p = wellPose('air', t);
+  for (const duration of [lucky.air, .56]) for (let i = 0; i <= 40; i++) {
+    const t = i * duration / 40, p = wellPose('air', t, { duration });
     assert(Math.abs(p.angle - lucky.hang - i * 9) < 1e-6);
     assert(p.eyes.every(([x]) => x - 6 > p.well[0] + 44), 'Well crosses an eye');
   }
@@ -132,6 +133,14 @@ function checks(cuts) {
   }
   const [cx, cy] = sting.at;
   assert.equal(a(sting.q, cx, cy), 0);
+  // Any wing angle. Its furthest painted point plus the offset of the shoulder must fit inside the ink.
+  for (const side of ['fore', 'hind']) {
+    const { q, at } = cuts[side];
+    let reach = 0;
+    for (let y = 0; y < q.h; y++) for (let x = 0; x < q.w; x++)
+      if (a(q, x, y) >= .5) reach = Math.max(reach, Math.hypot(x + .5 - at[0], y + .5 - at[1]));
+    assert(reach * bee.tucked + Math.hypot(...bee.shoulder) < 49, side + ' wing outside warning');
+  }
   for (let i = 0; i < 360; i++) {
     const t = i * Math.PI / 180, r = per * bee.across / 2;
     assert(a(sting.q, Math.floor(cx + r * Math.cos(t)), Math.floor(cy + r * Math.sin(t))) > .98);
@@ -153,3 +162,4 @@ function checks(cuts) {
 cut();
 const cuts = readBack();
 checks(cuts);
+proof(cuts, make);

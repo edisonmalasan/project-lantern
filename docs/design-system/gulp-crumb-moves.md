@@ -120,13 +120,38 @@ For the Lead Programmer, who asked for nothing to be changed: nothing was. [thre
 - **Still to see in the running game:** how the arm goes over to the other side when the player turns round in a swing, and the arm on a thread that pulls a friend.
 - The `game-swing-…` pictures still show the lamp heads. They need `dotnet` and wait.
 
-## Still to be painted
+## Lucky Gulp and the three bees
 
-In this order, once images can be made again:
+Painted on 2026-12-29. **For art review.** The earlier verdict below covers the original Gulp and Crumb. [Crumb’s stall](pictures/first-world-stall.png) has since passed separately.
 
-1. Crumb's stall (first in the list, decided).
-2. The three bees of the hive: one bee, seen from the side, wings apart. In the film they are dots.
-3. The Lucky Gulp with its wishing well: golden, 0.7 × 0.6 Blocks. The moves here fit it.
+![An ordinary Gulp beside Lucky Gulp, the old bee dot beside the new warning and three bees flying towards Wick in Bright, Dim, lamplight and grey](pictures/lucky-gulp-and-bees.png)
+
+The first four rows are at 77 px per Block. The last strip shows the crank, the wing joints and the countdown at 200 px per Block. The old film above still uses dots.
+
+[Painted cuts](art/lucky-gulp/lucky-gulp.png) · [PictureSheet list](art/lucky-gulp/lucky-gulp.json) · [Motion numbers](art/lucky-gulp/moves.json) · [Pose calculations](art/lucky-gulp/motion.mjs) · [Meadow rules](../sandbox/meadow-mobs.md)
+
+The companion sheet has ten cuts at 200 px per Block. It measures 408 × 192 px with at least 4 px between rectangles. Hinges count from the upper left of each cut. Offsets in this companion file are in sheet pixels, right and down, with clockwise turns. Keep the original Gulp’s moves and two eye cuts.
+
+### The wishing well
+
+- **At rest** place the foot at `(MobState.X, MobState.Y − 0.3)`. Mirror the whole figure for left. The gold jelly measures 140 × 120 px at rest, or 0.7 × 0.6 Blocks. Its curled roof breaks the outline even in grey. Draw `gold`, `well`, `rope`, `pail`, then `eyeA` and `eyeB` at 63%. The well keeps its shape as the jelly narrows. The rope turns on the brass crank, 25 px left and 48 px above the well’s pivot. Its free end meets the top of the handle.
+- **When it sees a player** `LuckyRun` goes from `Waits` to `Hops` for 12 s. Use `calm`, then the Gulp’s `air` over each actual `Hop.Seconds` (0.4 s on level ground), with `ground` compressed to 0.1 s. The pail hangs 25° back and turns once per flight. A hit swings it back another 68° at mid-recoil. Keep the hop clock running through the hit. Apply the usual lost-health flattening. Lucky Gulp has no attack or warning.
+- **At each take-off** the Host may leave a coin, at most 24. Draw `coin` centred on each entry in `WorldGuest.Coins` until the Host removes it. A coin lasts at most 60 s. The animation never adds one.
+- **When it escapes** clip the whole figure at the ground as it drops 140 sheet pixels over the 3 s of `Sinks`. It can still be struck. Remove it on `Gone`. The proof shows 1.15 s into the sink. **For the programmers** — `LuckyRun.Phase` is on the Host. I found no dedicated sink act or start time for it in `MobState`. The two PCs need a shared start before they can time that pose together.
+
+### The hive
+
+Only an ordinary Gulp carrying `Swallowed.Beehive` releases bees. One painted side view supplies all three. Draw `hind`, `bee`, `fore` at the centre given by `BeeState.At(when)`. The two hinges meet 4 px right and 9 px above the centre. The wings beat 11 times a second, the hindwing a little later. Turn the bee towards `To` from `From`, keeping the wings uppermost for leftward flight.
+
+- **Waiting.** A surviving hit produces three entries in `WorldGuest.Bees`. At their common `From`, show one bee with a `sting` ring and a pale `tick` on the back for each still waiting. Count each group of three from the same hit separately. The hive shakes. Follow the supplied aim until launch. The number of dots falls as bees leave at 0.6, 0.8 and 1.0 s. Use `Flies` to change pictures even if the message comes late.
+- **Flying.** Each released bee carries its own ring, without dots. Its direction is fixed at launch. It goes 8 Blocks per second for up to 8 Blocks and can sting only the player who struck the hive. Keep the Host’s bee numbers even if the Gulp dies. Remove each bee on `BeeOver`, including when a flame drives it off.
+- **For review.** I used the [Sweep convention for straight shots](painted-step-2-npcs.md) for the ring and clock hand. The hand points along the flight. The dark edge, pale inner line and three counting dots remain visible in grey. The ring covers the 0.4-Block hurt diameter. Draw `sting` and `tick` at full strength above the bee and below players and standable tops. The bee takes World light. Tuck its wings to 68% inside the ring so the tips never break the outline.
+
+### Checks
+
+From the root, `node docs/design-system/tools/lucky-gulp.mjs make` cuts the two paintings and rebuilds the picture. `node docs/design-system/tools/lucky-gulp.mjs check` compares the saved sheet, list, motion data and picture bands, checks the timings against the rules, and tests the hinges, flight, wing clearance and ring all the way round.
+
+The eight non-warning cuts have zero pale fringe on black. Their closest colour to a warning was the coin against Snare. The minimum OKLab distance × 100 was **11.27** unlit, **8.72** over 66 lamp mixes, and **8.29** in both the Meadow and City sweeps of 132 lights each. The lower limit is 8. These are script checks and stills. A moving view in Unity remains to be seen.
 
 ## Open questions
 

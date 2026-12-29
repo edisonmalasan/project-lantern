@@ -8,15 +8,16 @@ export const lucky = {
 };
 export const bee = {
   count: 3, warning: .6, apart: .2, speed: 8, far: 8, across: .4,
-  shoulder: [4, -9], beats: 11, fore: [3, 31], hind: [36, 28], tickRadius: 59, tickStep: 21
+  shoulder: [4, -9], beats: 11, fore: [3, 31], hind: [36, 28], tucked: .68, tickRadius: 59, tickStep: 21
 };
 const rad = Math.PI / 180, clamp = n => Math.min(1, Math.max(0, n));
 const moves = Object.fromEntries(GULP.moves.map(m => [m.name, m]));
 
 // airSeconds follows the actual hop even if a hit interrupts the jelly's pose.
-export function wellPose(move, seconds, { airSeconds = move === 'air' ? seconds : 0, lost = 0, sinking = 0 } = {}) {
-  const m = moves[move], flight = clamp(airSeconds / lucky.air);
-  const at = move === 'air' ? clamp(seconds / lucky.air) : move === 'ground' ? m.seconds * clamp(seconds / lucky.ground) : seconds;
+export function wellPose(move, seconds, options = {}) {
+  const { duration = lucky.air, airSeconds = move === 'air' ? seconds : 0, lost = 0, sinking = 0 } = options;
+  const m = moves[move], flight = duration > 0 ? clamp(airSeconds / duration) : 0;
+  const at = move === 'air' ? flight : move === 'ground' ? m.seconds * clamp(seconds / lucky.ground) : seconds;
   const body = pose(m, at), hurt = move.startsWith('hurt');
   const wide = body.wide * (1 + GULP.feel.flatter.wide * clamp(lost));
   const high = body.high * (1 - GULP.feel.flatter.low * clamp(lost));
