@@ -288,6 +288,50 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, Life(1).Light);
         }
 
+        [Test]
+        public void ShelfNewsSurvivesGatheringAcrossCompletion([Values] bool finishes)
+        {
+            Spot cap = Stands(ObjectKind.Lampcap, 157);
+            Pc pc = ByShelf();
+            Brews(pc);
+            Play(1);
+            double until = SeenShelf(pc).Until;
+            int number = SeenShelf(pc).Number;
+            pc.ToHost.StandStillUntil(now + 0.5);
+            Assert.AreEqual(Refusal.None, pc.Guest.Gather(cap, pc.Body));
+            if (finishes)
+            {
+                Assert.AreEqual(Refusal.None, host.FinishesBatch(1, ShelfAt));
+                Assert.AreEqual(Refusal.None, host.TakesBottles(1, ShelfAt));
+            }
+            Play(1);
+            Assert.AreEqual(number, SeenShelf(pc).Number);
+            Assert.AreEqual(finishes, SeenShelf(pc).IsEmpty);
+            Assert.AreEqual(finishes ? 0 : until, SeenShelf(pc).Until);
+            AssertTheSame(pc);
+        }
+
+        [Test]
+        public void ShelfNewsCannotBeRewoundByGatheringInAForgottenChunk()
+        {
+            Spot cap = Stands(ObjectKind.Lampcap, 157);
+            Pc pc = ByShelf();
+            Brews(pc);
+            Play(1);
+            pc.ToHost.StandStillUntil(now + 2);
+            Assert.AreEqual(Refusal.None, pc.Guest.Gather(cap, pc.Body));
+            Move(pc, 240.5f);
+            Play(3);
+            Assert.IsFalse(pc.Guest.Ground.Has(Chunk.Of(ShelfAt)));
+            Assert.IsTrue(pc.Guest.Ground.Has(Chunk.Of(new Spot(160, Ground))));
+            Assert.IsNull(pc.Guest.Objects[ShelfAt]);
+            Assert.AreEqual(Refusal.NothingThere, pc.Guest.FinishBatch(ShelfAt, pc.Body));
+            Move(pc, 160.5f);
+            Play(5);
+            Assert.AreEqual(ShelfThere.Number, pc.Guest.ShelfInReach(ShelfAt, pc.Body).Number);
+            AssertTheSame(pc);
+        }
+
         [TestCase(208)]
         [TestCase(70)]
         [TestCase(71)]
