@@ -20,7 +20,7 @@ Written 2026-12-29 by the Writer Designer (AI), for the Producer, the Level Desi
 | Four basins in the Low Fires, the lake under the second Lampcap Cave, the Cisterns' Tank: **dry,** with steps to climb out | Every liquid. The cave over the lake (3g), the way to the Tank (3a.3) |
 | How far each ore glows | Its colour in the picture (Art Director) |
 | Torn holes in the back walls of ordinary chambers | The far cave seen through them |
-| If the Producer says yes (question 1): blue copper, singing nickel, clock silver | Forges and picks for them |
+| Blue copper, singing nickel and clock silver | Forges and picks for them |
 
 The tunnels to later doors (row 3b, part 1) are [3a.3's](ticket-small-ground.md#1-what-it-makes-and-what-it-leaves). Sickness and traps (C30) come with 3f and 3C.
 
@@ -32,9 +32,9 @@ All **next free at the merge.** I claim none.
 
 | Kind | How many | For |
 |---|---|---|
-| Maker steps (`Chance`) | 3: cold iron, ember ore, silver roots. 1 more for the later metals | Brass keeps 9, as in today's Worlds. Torn holes keep **34**, which their own sheet gave them. One number for each ore, so that a change to one moves no other |
-| `BlockKind` | 3: ember ore, silver roots, root soil. 3 more for the later metals | At the end of the enum |
-| `ItemKind` | 1: root soil. 1 more for blue copper ore | What no pick opens yet gives nothing yet, so it needs no Item |
+| Maker steps (`Chance`) | 4: cold iron, ember ore, silver roots, the three later metals | Brass keeps 9, as in today's Worlds. Torn holes keep **34**, which their own sheet gave them. One number for each ore, so that a change to one moves no other |
+| `BlockKind` | 6: ember ore, silver roots, root soil, blue copper ore, singing nickel ore, clock silver ore | At the end of the enum |
+| `ItemKind` | 2: root soil and blue copper ore | What no pick opens yet gives nothing yet, so it needs no Item |
 | `Saves.KnownKinds` | one higher in each slice that adds a kind | The failing test says so |
 
 **No** new `SaveFile.Version`, Plan format, message, `Messages.Version` or `LandKind`. The veins are not written into the Plan: they are Blocks, and the checks count Blocks.
@@ -59,7 +59,7 @@ Rows and columns are those of the World with the Belfry to the east, before it i
 
 Quarters: 2–499, 500–999, 1000–1499, 1500–1997.
 
-**How these fit the approved numbers.** [C31](places-step-3.md#nooks-and-checks-for-the-maker--3a2ac-3a-3b) asks for 700 of brass and of cold iron. [3F](step-3-numbers.md#3f--one-forge-grows) splits the iron into 234 deep and 466 in the Whitewood. The number of veins is chosen so that **even the smallest veins give more:** 720 brass, 240 and 480 iron. The Lode's 24 are not counted for the 700. Ember and roots are C56 and C44 as approved. The later metals: section 7, slice 3.
+**How these fit the approved numbers.** [C31](places-step-3.md#nooks-and-checks-for-the-maker--3a2ac-3a-3b) asks for 700 of each mined metal. [3F](step-3-numbers.md#3f--one-forge-grows) splits the iron into 234 deep and 466 in the Whitewood. The number of veins is chosen so that **even the smallest veins give more:** 720 brass, 240 and 480 iron. The Lode's 24 are not counted for the 700. Ember and roots are C56 and C44 as approved. The later metals have 72 veins of 10 to 12 each, so 720 to 864: section 7, slice 3.
 
 **What the sheets say differently, and what I chose**
 
@@ -78,6 +78,8 @@ Quarters: 2–499, 500–999, 1000–1499, 1500–1997.
 | | Can a new player take it? | What locks the next step |
 |---|---|---|
 | Brass | Yes, with the first pick, as today | Forge 2 |
+| Blue copper | Only with the Bell pick | Forge 4, which needs the bitten iron of the evil's boss. Nothing uses the ore before |
+| Singing nickel, clock silver | No pick of step 3 opens them | Picks 5 and 7, from later bosses |
 | Cold iron | No. Bell pick, from Old Hush | Old Hush: his bronze makes both the pick and Forge 3 |
 | Ember ore, silver roots | No pick of step 3 opens them. A Popper digs only up to hardness 2 | Step 7 |
 
@@ -116,7 +118,7 @@ Counted: with the first three veins anywhere in the City near the start, **470 o
 | **The lake** | (1520,166), 64 × 22 | The two bowls as [drawn](places-step-3.md#the-lake-below-the-second-cave--3b3-now-sixty-of-us-in-4a), the divider of three columns, both shafts from 184 to 190 |
 | **The Tank** | (1330,194), 39 × 20 | 1332–1366 × 196–211 empty. Platforms five wide on both sides at 198, 201, 204, 207, 210. A way out at the left: 1330–1335 × 211–213 |
 
-**Two gaps in the sheets, found by walking the drawings:**
+**Two gaps in the sheets, found by walking the drawings.** Both answers are **Trial** until the Level Designer has looked:
 
 - **A basin has a lid.** Its drawing ends at row 33 and "the roof stays open", but the Plan reserves nothing over it, so natural ground lies on the rim and **nobody gets from the bowl to the landing.** Cut rows 34 to 36 over local columns 2 to 39, up to the landing. Then one walks in and out on both sides. No place of the Plan is there.
 - **The Tank has no opening.** "Feet 211 into the top of the stair" needs rows 211 and 212 through the wall, and the shell begins at 212. The opening above gives three rows, stays four above the line at 207, and touches only the left end of the shell.
@@ -161,7 +163,7 @@ As [their sheet](first-world-maker.md#10-torn-holes-in-the-back-walls) says, ste
 |---|---|
 | **C07** | 24 brass within 60 columns of the start, and three veins that begin within reach of a way |
 | **C13** | Hard stone only in the hard band |
-| **C31** (instead of C14) | 700 of each metal at its proper place, without the Lode; the iron at least 234 deep and 466 in the Whitewood. Each on its own: extra in one place excuses nothing in the other |
+| **C31** (instead of C14) | 700 of each mined metal at its proper place, without the Lode: brass and cold iron from slice 1, blue copper, singing nickel and clock silver from slice 3; the iron at least 234 deep and 466 in the Whitewood. Each on its own: extra in one place excuses nothing in the other |
 | **C33** | On a copy: each fill holds at its line. No doorway, road or boss's way is in a fill |
 | **C34** | From the bottom of each dry basin one walks out: 3 up, 5 across, no dash and no thread. Platforms do not hold liquid |
 | **C44, C56** | 12 veins of 3 roots, each with 40 root soil round it, 8 apart. 30 of ember, in their rows, 8, 7, 7, 8, 8 apart and 8 from what is reserved |
@@ -209,7 +211,7 @@ Three Blocks, one Item, `KnownKinds`. C44, C56.
 
 *Unity later:* three looks in the sheet `plain-blocks.json`. Ember needs "do not touch" at a glance, its warning is a glow that breathes.
 
-### Slice 3: the metals of later steps (only if question 1 is answered yes)
+### Slice 3: the metals of later steps
 
 | | Pick | Where | Veins × Blocks |
 |---|---|---|---|
@@ -217,11 +219,11 @@ Three Blocks, one Item, `KnownKinds`. C44, C56.
 | Singing nickel | 5 | Bottom of the Caverns, 70–132, by quarters | 72 × 10–12 |
 | Clock silver | 7 | Low Fires, 8–53, by quarters | 72 × 10–12 |
 
-1. 720 to 864 of each in its place, and C31 for brass and iron is as before without them.
+1. 720 to 864 of each in its place. C31 fails at 699 of any one of the five with the others at 700, and passes with 700 of each.
 2. Blue copper can be dug with the Bell pick and gives its ore. No recipe takes it, nobody buys it, and its card ("What is this for?") names no use. The two others are refused.
 3. A World with them keeps S6 for all six.
 
-*Planted mistakes:* blue copper counts as cold iron; nickel has hardness 3; clock silver lies in the Caverns; blue copper is for sale.
+*Planted mistakes:* C31 leaves out one of the three; blue copper counts as cold iron; nickel has hardness 3; clock silver lies in the Caverns; blue copper is for sale.
 
 *Unity later:* three looks, one icon.
 
@@ -317,11 +319,13 @@ The rest is for those who dig, and for *A Nose for It*. The Whitewood is the ric
 
 ---
 
-## 9. Questions, each with what I recommend
+## 9. Answered by the Producer, 2026-12-29
 
-1. **Are blue copper, singing nickel and clock silver laid now?** The [rule of 2026-12-24](places-two.md#steps) says that the maker of step 3 lays all ores, because a World is never made again. The newer C31 counts only brass and cold iron, and row 3b names only ember and roots. **I recommend yes, as slice 3:** it costs three Blocks, one Item, one maker step and hardly any time, and no player of step 3 ends with a World in which Forge 5 is impossible. Blue copper can then be dug early with the Bell pick. It is a riddle in the chest and no shortcut, for Forge 4 needs the bitten iron of a boss. If no: slice 3 goes, but it must come before anybody is offered a Small World.
-2. **Clock silver in the Low Fires?** One sheet has "all of it in the Heartworks until there is a Foundry", but this World has no such ground. **I recommend the Low Fires, 8–53,** as the chain says.
-3. **Brass by place, 24 of 72 veins in the City?** No sheet says how it is spread. **I recommend it:** the first evening is played there, and it keeps the City nearly as rich as today's.
-4. **The first three veins at a way,** for brass and for deep iron? **I recommend it.** For today's Worlds I would change nothing.
-5. **For the Level Designer: the three open rows over a basin and the Tank's way out** (section 4). Without them nobody gets out. **I recommend both as written;** the Plan does not change.
-6. **The ore glow in today's Worlds** (slice 4). **I recommend it for all Worlds:** one rule, and only the picture changes. Otherwise a line decides it by the World's size.
+1. **Blue copper, singing nickel and clock silver are laid now.** A World is never made again, so the maker of step 3 lays every metal that is mined. C31 counts all five. Blue copper can be dug early with the Bell pick: a riddle in the chest and no shortcut, for Forge 4 needs the bitten iron of a boss.
+2. **Clock silver lies in the Low Fires,** rows 8 to 53. This World has no Heartworks ground.
+3. **24 of the 72 brass veins lie in the City,** where the first evening is played.
+4. **The first three veins of brass and of deep iron start at a way.** Today's Worlds stay as they are.
+5. **Trial: three open rows over each basin's rim, and the way out of the Tank,** as in section 4. The Level Designer looks at both from 3 January 2027. The build does not wait. The Plan does not change.
+6. **The ore glow is for all Worlds,** today's too. Only their picture changes, not a Block.
+
+The older pages are corrected: C31, C56 and the two drawings in [the places of step 3](places-step-3.md), steps 20 and 31 and C31 in [places two](places-two.md), where the metals lie in [the chain](crafting-and-home.md#1-the-chain-stage-by-stage) and [the World](world.md), and row 3b of [step 3](step-3.md).

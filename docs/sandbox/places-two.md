@@ -156,7 +156,7 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | 17 | 3 | Small Biomes of step 3, by their counts; **the Great Pipe is one of them** | 5 | keeps what it has; later small Biomes are **only in a new World** | new |
 | 18 | 3 | Traps, each only where [its whole size](filling-gaps.md#how-large-everything-is) is free and the way through stays open | 10 | has them; later kinds only in a new World | new |
 | 19 | 3 | One starting patch of the World's sickness, 60 or more from the start | 10 | has it | new |
-| 20 | 3 | **All ores, each in its Biome and depth:** brass, cold iron, blue copper, singing nickel, **clock silver (all of it in the Heartworks until there is a Foundry)**; **700 Blocks of each mined metal** (350 bars). Cold iron: a third under the Sunk Streets, two thirds in the Frost Yard, from the start | 8 | has all of it | #46 lays brass (160 to 192) and cold iron (40 to 55) in one hard band |
+| 20 | 3 | **All ores, each in its Biome and depth:** brass, cold iron, blue copper, singing nickel, **clock silver (in the Low Fires)**; **700 Blocks of each mined metal** (350 bars). Cold iron: a third under the Sunk Streets, two thirds in the Frost Yard, from the start | 8 | has all of it | #46 lays brass (160 to 192) and cold iron (40 to 55) in one hard band |
 | 21 | **3 (was: 4)** | **All tanks and pool basins, dry,** written in the Plan with the height to fill; sea water's basins marked | 7 | the water version fills them once; what a player built in one stays | #46 has no water or tanks |
 | 22 | 5 | Tramway with its signal box; Stopped Hours or Tired Chains (three to begin with) | 17 | no Tramway; the Hours and Chains come anyway, one a day. The Candle hall's floor is now built with its place | new |
 | 23 | **ground 3; places 6** | Salt Galleries, Frost Yard ramp: ground, so step 3. Library shell with **the slot for returned books, half a Block high, and four ordinary chests in the first room behind it**: built with Overdue | 17 | ground is there; the Library is built into its rectangle | new |
@@ -182,7 +182,7 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | C28 | 3 | From the start, can the **digging** walker reach the door of each boss's kept rectangle and come back, with the pick of that boss's stage, through nothing harder than it digs? |
 | C29 | 3 | Is every small Biome there in its count, each with its chest, and reached with a round trip? |
 | C30 | 3 | Is no sick Spot within 60 of the start, and no trap within 40 of it? |
-| C31 | 3 | Is each ore only in its Biome and depth, at least 700 Blocks of each mined metal? |
+| C31 | 3 | Is each ore only in its Biome and depth, at least 700 Blocks of each mined metal (brass, cold iron, blue copper, singing nickel, clock silver)? [Where each lies](ticket-small-ore.md#31-which-where-how-much) |
 | C32 | 3 | Does surface travel pass every reserved rectangle: a street over it, or a door on each side? |
 | C33 | 3 | With every dry tank and basin filled to its height in the Plan, does each hold its water (no open side below that height), and does no pool stand in a doorway or on the way of C04 and C28? |
 | C34 | 3 | Filled the same way, does every pool deeper than 3 have a way out? |
@@ -207,7 +207,7 @@ C36, C37, C39 and C42 are asked when the place is built, in a new or an old Worl
 
 ### Ember ore, and the twelve spare flames
 
-**Ember ore.** A Small World has **30 veins of 4 to 6** (about 150 Blocks, so about 300 white slag: two players need about 180 for their gear, and Furnace Cooks drop it too). Rows 8 to 92, veins 8 or more apart, at least 6 in each quarter (500 columns). It is laid in every new World from step 3 (step 31), though nobody can dig it before the pick of stage 7: a saved World is never made again.
+**Ember ore.** A Small World has **30 veins of 4 to 6** (about 150 Blocks, so about 300 white slag: two players need about 180 for their gear, and Furnace Cooks drop it too). Rows 8 to 53 and 65 to 69 ([ticket 3b](ticket-small-ore.md#31-which-where-how-much)), veins 8 or more apart, at least 6 in each quarter (500 columns). It is laid in every new World from step 3 (step 31), though nobody can dig it before the pick of stage 7: a saved World is never made again.
 
 **Spare flames: 12, and 2 more later** ([the finds sheet](finds.md); 10 can be used). Flames 1 to 12 stand in the Roofline, the Under-streets and the Deep Halls, which every World has from step 3, so no World is ever short: a saved World is never made again. Columns are those of the table in section 1 and mirror with the World.
 

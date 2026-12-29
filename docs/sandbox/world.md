@@ -313,7 +313,7 @@ From [the crafting sheet](crafting-and-home.md), which says what each one makes.
 | Cold iron | Hard ground deep under the Sunk City (Caverns). Most of it in the hard ground of the Whitewood |
 | Blue copper | Hard ground of the Wheelhouse, Cisterns and under the Big Green |
 | Singing nickel | Deep ground, at the bottom of the Caverns |
-| Clock silver | The hardest ground of the Heartworks and the Low Fires |
+| Clock silver | The Low Fires ([where every metal lies in a Small World](ticket-small-ore.md#31-which-where-how-much)) |
 
 Scrap lies in heaps in the Long Meadow and Sunk City. Thunder tin and dawn metal are not dug: they are melted from tight springs and star gears.
 
