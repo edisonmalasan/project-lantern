@@ -1,6 +1,6 @@
 # Briefs: ready to send in queue order
 
-Kept by the **Assistant Producer** with [roster.md](roster.md). Here: what each paused role left behind, and the two briefs of the Sound Composer for `2026-12-30`. Finished briefs are removed. Every brief stands alone, is at most 25 lines, uses no extra helpers, and ends with **a report to the Producer only**.
+Kept by the **Assistant Producer** with [roster.md](roster.md). Here: what each paused role left behind, and the three briefs of the Sound Composer for `2026-12-30`. Finished briefs are removed. Every brief stands alone, is at most 25 lines, uses no extra helpers, and ends with **a report to the Producer only**.
 
 ## Cold-pickup briefs for paused roles
 
@@ -17,7 +17,7 @@ No paused role left anything unfinished on a branch. For all: no Unity, no `dotn
 ### Paused — Sound Composer (until `2026-12-30, 03:00`)
 
 - **Branch & head:** **none** (listening files 1–7 and `docs/sounds/first-world/` clips are merged).
-- **Left unfinished:** nothing unfinished on a branch. Ready on `2026-12-30` to start [Brief 3a](#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) and [Brief 3b](#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds). **Report to the Producer only.**
+- **Left unfinished:** nothing unfinished on a branch. Ready on `2026-12-30` to start [Brief 3a](#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) and [Brief 3b](#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds), then [Brief 3c](#3c-sound-composer-next-3-2026-12-30-the-tune-of-the-sunk-ballroom). **Report to the Producer only.**
 
 ### Paused — QA Tester
 
@@ -48,3 +48,19 @@ No paused role left anything unfinished on a branch. For all: no Unity, no `dotn
 - **Do not do:** do not copy into `game/Assets/Lantern/Resources/Audio/` before the user listens; no C# edits; no music yet.
 - **Reviewed by:** Producer (or Game Director).
 - **Standing rules:** no Unity, no `dotnet` on this PC; sound/docs only with `[skip ci]`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, listening file size and measurements), then end your turn.
+
+## 3c. Sound Composer (Next 3, `2026-12-30`): the tune of the Sunk Ballroom
+
+- **Priority:** after 3a and 3b. Slice 7 of [ticket 3c](../sandbox/ticket-wheelhouse.md#slice-7-the-music-box) builds its rules without it. **Second helper:** **No.**
+- **Branch & base:** `sound/ballroom` from `origin/next-playtest` (`[skip ci]`).
+- **Sources:** [sound-direction.md](../sound-direction.md) (*Five ideas*, *Music of the lands and the sky*), the ticket's slices 6, 7 and 9, `tools/compose_audio.py` (how the layers of *Two Threads* are made).
+- **Where:** a music box in a drowned dance hall. Any player starts and stops it, for all who are in the room. It is never heard outside.
+- **Length:** 64 s exactly, 32 bars of 3/4 at 90 beats a minute. Two bars are 4 s, one swing of a chandelier.
+- **Mood:** a dance for guests who left long ago. Warm and a little crooked, a tooth of the cylinder missing here and there; never sad, never a threat. D minor, no E flat. Not to be taken for *Two Threads* or the waltz planned for Nobody Home, both also in 3/4.
+- **Two layers, the same length to the sample:** `room-ballroom`, the music box alone, a whole tune (you); `room-ballroom-friend`, the bowed string that answers (a friend is in the room).
+- **It can begin anywhere:** the World says how far the tune is, and whoever walks in hears it from there. So no beginning and no end: the tails of the last bar run into the first, no silence longer than 1 s, no note longer than one bar, no bar that makes sense only after the one before. The game fades in over 0.3 s. **Prove it:** cut in at 8 places, among them the middle of a note and 0.5 s before the seam, and put the 8 into the listening file.
+- **What must stay audible over it:** the warnings of Moth Lamp and Button Thief and `button-thief-runs`, the traps' warnings, `hurt`, the sound of a thread that takes hold, and a friend's. Music dips under warnings as in the boss fight, but measure without the dip as well. Bright, clear glass is the sound of good news: keep the music box darker than that. No louder than *Two Threads*.
+- **Build:** a listening file, `docs/sounds/9-ballroom.wav` (each layer alone, both together, the 8 starts, then both with the warnings on top), and its section in `docs/sounds/README.md` with the measurements. The two layers mono, 16 bit, 44,100 Hz: 5.6 MB each.
+- **Do not do:** nothing into `game/Assets/Lantern/Resources/Audio/` before the user has listened; no C#; no sounds for crystals or chandeliers yet.
+- **Reviewed by:** Producer (or Game Director).
+- **Standing rules:** no Unity, no `dotnet` on this PC; `[skip ci]`; never `git fetch --depth`; no subagents; push every small step; do not merge; **report to the Producer only** (branch, commit, file size, measurements), then end your turn.

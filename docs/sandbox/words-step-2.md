@@ -843,7 +843,7 @@ For [ticket 2j](ticket-land-weapons.md). They need no change when a slice is bui
 | `item.dripstone` | Dripstone | It took nine hundred years. You took a minute. |
 | `item.leather` | Leather | From a Scatter Stone. It was a purse once. |
 | `item.crystal` | Crystal | From a Geode Crab. It rings when you tap it. |
-| `item.gem` | Gem | From a Geode Crab, with luck. It catches every light. |
+| `item.gem` | Gem | Chime Mites drop one, with luck. It catches every light. |
 
 **There is no *Piece of ice*:** what a Frost Gulp or an Umbrella Bat drops, and what a recipe takes, is the Block, `block.ice`.
 

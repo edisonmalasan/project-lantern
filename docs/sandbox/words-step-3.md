@@ -247,7 +247,42 @@ Tying has its own line because `refuse.cannot_be_placed`, *You cannot place this
 | `item.cold_iron_bar` | Cold iron | Melted from hard ore, deep down or under the snow. |
 | `station.forge_3` | Forge 3 | It also melts cold iron, and makes weapons stronger still. |
 
-## 9. What is measured, and what is open
+## 9. The Wheelhouse and the rooms along the street
+
+For [ticket 3c](ticket-wheelhouse.md). A line comes with its slice, not before.
+
+| Key | Name | `.card` |
+|---|---|---|
+| `item.oil` | Oil | From an Oiler. Slippery, and it burns. For later. |
+| `item.cog` | Cog | From a Stilt Wheel. For later. |
+| `item.spring` | Spring | From a Stilt Wheel, with luck. For later. |
+| `item.pipe_brick` | Pipe brick | The walls of the Wheelhouse are made of it. |
+| `item.marble` | Marble | From the floor of a ballroom. Too hard for a poor pick. |
+
+`item.gem` is in [step 2](words-step-2.md), and its card now names the Chime Mite.
+
+| Key | Name | `.card` |
+|---|---|---|
+| `mob.oiler` | Oiler | It leaves oil behind it. Mobs slip on it, and it burns. |
+| `mob.stilt_wheel` | Stilt Wheel | It stamps three times, then it is tired. Now! |
+| `mob.chime_mite` | Chime Mite | Hit one and the others leap to the sound. Step aside. |
+
+| Key | Name |
+|---|---|
+| `object.crystal` | Crystal |
+| `object.chandelier` | Chandelier |
+| `object.music_box` | Music box |
+| `place.wheelhouse` | The Wheelhouse |
+| `place.sunk_ballroom` | The Sunk Ballroom |
+| `place.glass_cave` | The Glass Cave |
+
+| Key | Text | When |
+|---|---|---|
+| `help.ride` | Hold your thread on it to ride | First time a Stilt Wheel is tired within reach of your thread. With the button of the Tether |
+| `help.music_on` | Play the music | At the music box while it is still. With the button for Interact |
+| `help.music_off` | Stop the music | The same while it plays |
+
+## 10. What is measured, and what is open
 
 - **Measured** at the sizes in the drawings, in Segoe UI, Arial and Verdana: the reworded lines on the map, on the street, on the Shelf, at Dot's and in the help line fit one line each. In Verdana **and** a third longer the longest of them take two, such as `map.travel_timeout`, `drink.wait`, `shop.changed` and `wish.needs`. For the travel reasons I took the place of the help line, 676 wide, as no drawing shows them. The cards of the traps are within 60 letters, but not measured.
 - **The names of the traps** are for Marketing to search: *Pin organ, Hour weight, Popper mine.* *Steam valve, Trip thread* and *Spring plate* are plain words. So are the signs, but *Mind your head* and *No standing* are meant to sound like any street.
