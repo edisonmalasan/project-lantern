@@ -441,3 +441,19 @@ From the repository root, `node docs/design-system/tools/field-stone.mjs make` r
 - **Assembly & readability checks:** Checked at game size (`77` px/Block), quarter size, greyscale, silhouette, pale dusk sky and night sky beside Wick. The pale dandelion puff's crisp dark ink outline and cool sage shadow crescent hold cleanly against the pale evening sky (the [creatures-meadow.md](../sandbox/creatures-meadow.md#dandelion-owlet) dusk-sky check), Wick still draws the eye first in both full colour and greyscale, the swooping root claws use the ink-preserving Slam-red warning tint ([painted.md](painted.md#tint-the-part-keep-the-ink)) without bleeding over neighbouring parts, and the shy bare calyx reads cleanly hurrying away below. Nothing has run in Unity.
 
 ![Dandelion Owlet assembled with Wick — pale dusk sky with daytime bud, swooping night warning with fleeing bald body, greyscale, quarter size and silhouette](pictures/dandelion-owlet.png)
+
+#### 6. Forge 3
+
+**Art Director · PASS on the first painting (`566898dd`).** [Game-size comparison and close views](pictures/forge-3.png) · [First painting](art/forge-3/forge-3-1.png) · [Prompt](art/forge-3/forge-3-1.txt) · [Sheet](art/first-world/forge-3-painted.png) · [Pivots](art/first-world/forge-3-painted.json)
+
+At 77 px per Block the molten line sits 23 px higher than Forge 2’s. In the Dim and in one-third grey I can pick out the wide mouth, the two arms of the yoke and the toothed wheel even on the cold stove. The wheel tells me how someone tips that old bell to pour the metal. Keep the worn rim and the dark gap under the bell.
+
+The dark ink and broad planes of chipped stone sit well beside the Workbench and lamp. Wick’s mask and flame still catch my eye first. In all three frames the pale line rests on the lip, with a little haze rising over its middle. It picks up the fire below and reads as heat. Nothing points out towards Wick. I ran the sheet check again. Snare came closest at 8.93, above the required 8.
+
+The bell stands mouth up in its yoke. The small wheel tips it. Two brass bands on the chimney and the high, wide lip distinguish it from Forge 2 even before the fire shows. The three-slot air vent, arched opening and low grate stay where they were. I used the cold `forge-3` cut from [the drawn sheet](../sandbox/look/step-1/stands.png) as the guide, at (35, 27) on a clear 406 × 406 square. The returned painting has its own alpha and measures 1254 × 1254.
+
+- **Fit.** The stove stands on the same 2 × 2 Spots. The cap and foot still fall at rows 5 and 352 of a 336 × 352 cut at 160 px per Block. The hinge is (168, 352) from the top left. A short iron axle behind the bell joins the two painted pins. The cutter removes stray alpha, gives the edge its ink and reduces warm colour strength by 8% in linear light.
+- **Fire.** The three light frames come from the drawn Forge 3. The line of molten metal moves two sheet pixels right and two down onto the new lip. The dark opening masks the fire so the grate stays in front. The stove takes World light. The matching fire supplies its own light. See [Unity settings](unity-pictures.md#forge-3). The bag icon is a separate job.
+- **Checks.** The saved stove has no bright fringe on black. The closest warning is Snare at 11.67 in the cut, 9.14 over 66 daylight and lamp mixes, and 8.93 over 132 Meadow mixes. Each lit frame also scored 8.93 at its closest in the five lights tested. The minimum is 8. The comparison includes Wick, a Workbench and a lamp in Bright, Dim, lamplight and one-third grey. Unity and BC7 import remain untested.
+
+Run `node docs/design-system/tools/forge-3.mjs check` to check the four parts, their fit and the comparison. Use `make` on Windows to rebuild them, then `node docs/design-system/tools/first-world.mjs list` and `node docs/design-system/tools/first-world.mjs check`.

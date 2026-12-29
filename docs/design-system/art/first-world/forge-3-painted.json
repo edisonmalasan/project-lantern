@@ -1,0 +1,44 @@
+{
+  "name": "forge-3-painted",
+  "pixelsPerUnit": 160,
+  "width": 696,
+  "height": 728,
+  "parts": [
+    {
+      "name": "forge-3",
+      "x": 8,
+      "y": 8,
+      "width": 336,
+      "height": 352,
+      "hingeX": 168,
+      "hingeY": 352
+    },
+    {
+      "name": "forge-3-light-1",
+      "x": 352,
+      "y": 8,
+      "width": 336,
+      "height": 352,
+      "hingeX": 168,
+      "hingeY": 352
+    },
+    {
+      "name": "forge-3-light-2",
+      "x": 8,
+      "y": 368,
+      "width": 336,
+      "height": 352,
+      "hingeX": 168,
+      "hingeY": 352
+    },
+    {
+      "name": "forge-3-light-3",
+      "x": 352,
+      "y": 368,
+      "width": 336,
+      "height": 352,
+      "hingeX": 168,
+      "hingeY": 352
+    }
+  ]
+}
