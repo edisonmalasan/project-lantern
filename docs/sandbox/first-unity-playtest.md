@@ -164,6 +164,12 @@ Start on **Host PC** with **`Play your World`** (`"Opening your World..."` — o
 
 Keep this second part for **later evenings** once Mobs, crafting, Bag/Chest/Door UI, Crumb, Bright/Dim, and Old Hush / Great-Uncle Gulp are wired in Unity (`#45`–`#60`). Nothing below runs in `feat/unity-world` yet. **It is measured against [the first two hours](first-two-hours.md)**, whose minutes are the World's clock with nobody asleep: write down that clock, not the one on the wall.
 
+### A whole evening without hints
+
+Try one first-time player alone, then two first-time friends together from the start in another fresh World. Use fresh characters on Normal and the same build. Compare [the two walks](first-two-hours.md#two-players-and-one-minute-by-minute) **afterwards**. Keep the prepared saves and instructions below for separate checks. A guided fight cannot fill a missing first on this sheet.
+
+Say “This is your World. Play as you would at home. You can stop when you want.” At first control start a timer alongside the World clock. Note any sleep, break, reload or help given. Stop at 120 minutes or when they choose to leave. Before asking anything, write down their last words about coming back. Ask the friends separately.
+
 ### Later Parts A–E
 
 Always the World of step 2, `800 × 240`: the `400 × 120` World has no Crumb and no crooked house. Parts A to D take 50 to 60 minutes. **Part E is an evening of its own.** Best of all is one whole evening of two hours from minute 0, nobody helping: then only the sheet below counts.
@@ -176,11 +182,20 @@ Always the World of step 2, `800 × 240`: the `400 × 120` World has no Crumb an
 
 ### Later observation sheet (for Steps 2–3 Worlds)
 
-One for each player. Worry beyond the number in brackets.
+One for each player. Worry beyond the number in brackets. For each blank distinguish a missing feature, no opportunity, a missed clue, a failed attempt and choosing something else. A player without a Map letter cannot tell us how well the arrow works.
 
 ```text
 Player: _____________  Date: ________  Build zip: __________________  Steam / LAN: ______
 Part(s) or whole evening: ____________  Alone / with ____ friends
+Seed ___ Host / Guest ___ Trial rules in build ___ First control ___ Breaks / help ___ Stop ___
+Real minutes played        15      30      45      60      75      90     105     120
+World day and hour        ____    ____    ____    ____    ____    ____    ____    ____
+Light / coins if visible  ____    ____    ____    ____    ____    ____    ____    ____
+Last new thing            ____    ____    ____    ____    ____    ____    ____    ____
+Trying now / waiting      ____    ____    ____    ____    ____    ____    ____    ____
+Who paid Light at each rescue ___ Bun cold / replaced ___ Who waited for Peg or ore ___
+Key worn ___ Bed rested in ___ New lamp touched ___ Intended / actual return ___ Refusal ___
+Night warning ___ Opened ___ First letters ___ Tickets per pair ___ Who saw the arrow ___
 [ ] ASKED TO KEEP PLAYING OR NAMED WHAT THEY WANT TO DO TOMORROW (UNPROMPTED)
     Quote: _____________________________________________________________________________
 
@@ -223,6 +238,10 @@ ONE MORE, only about what they played (choose the one where you saw something od
   Night:        What was going on that night? What did you do with your tickets?
   Lost Postman: What did he want?
   Coins:        What are you saving for?
+  Bed:          Where did you expect to end up when you held that button? Why there?
+  Worn find:    What changed when you put it on? How could you tell?
+  Friends:      What could you see that your friend couldn't? How did you meet up again?
+  After dawn:   What made you choose where to go next?
 
 VERDICT FOR THIS EVENING
   [ ] CONTINUE: unprompted pull to keep playing or come back tomorrow.
