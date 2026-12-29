@@ -16,23 +16,29 @@ Split out from [STATE.md](../STATE.md) and updated on **2026-12-28, 15:08**. Eve
 3. **Turf rebuild benchmark (`docs/design-system/unity.md`):** in a 1920 × 1080 development build (not the Editor), measure rebuilding painted-Meadow turf after 100 single digs and 20 nine-Block digs (**fail if worst > 2 ms for 1 Block or > 4 ms for 9**).
 4. **Real Steam 2-PC test ([steam-testing.md](../steam-testing.md)):** run `RealSteamTests` and one real two-PC Steam invitation (never run yet); fall back to home-network IP `Join` if Steam blocks the evening.
 
-## Assembled Unity shell (`feat/unity-world`, Messages 66, Save 18)
+## Assembled Unity shell (`feat/unity-world`, Messages 78, Save 21)
 
-**Keep the shell off `next-playtest` until Unity compiles it.** Merge `df4d9a98` brings `next-playtest` through `45eccc78` into `3aed95f6`. [Rules passed on Linux and Windows](https://github.com/edisonmalasan/project-lantern/actions/runs/52282850977). All 9,432 planted changes still fit their source and the 1,193 asset GUIDs passed the metadata check.
+**Keep the shell off `next-playtest` until Unity compiles it.** On 2026-12-29, merge `597c0a27` brought `next-playtest` through `978df0fb` into `d1bc101b`. [Full Rules passed on Linux and Windows](https://github.com/edisonmalasan/project-lantern/actions/runs/52446415677). The metadata check passed for 1,273 files. The stall refusal and its PlayMode test followed in `da6e87af`. Unity still needs to compile and run them.
 
 ### What the first evening uses
 
 - **Start a fresh fixed World to see the revised route.** `WorldSessionView.Open` calls `FeelWorld.New` only when there is no World in the save folder. An existing save keeps its terrain. Check the grass slopes on the way up, the Lamp below the cellar and the high Hooks on the way home. Leave, reopen the same World and check that digging and building survived.
-- **Use the same build on both PCs.** `WorldPost` carries the session's messages. `WorldSession` gives the Host the whole `SavedWorld` and handles saving, including changes to Residents. Character records and visits go through the existing save and join paths. The shell has no separate bag format to update.
+- **Use the same build on both PCs.** `WorldPost` carries the session's bytes unchanged. `WorldSession` gives the Host the whole `SavedWorld`. Try a copy of a Save 18 World and character, leave and reopen. Check visits, bags and Lamps on both PCs. The shared readers handle the Night schedule, accessory places and chests named by map letters.
 - **Walk, swing, dig and place on both screens.** `GridMover` reads the new slopes. `WorldGuest` already applies `BlockGuess` when ground changes or a Chunk arrives. Try building while a friend's dig is on its way. Check that the ground, grass edge and light agree after both answers. `ChunkPainter` uses the merged plain colours and slope edges. `WorldLight` still uses Bright daylight.
 
-### What can wait
+### What the shell still does not show
 
-The fixed World has no Plan or Resident finds. Leave Crumb's advice places empty. Save the cards, rumours, Crumb and Peg, shops, bun quest and Resident events for the town and Bag screens. Painting and scraping need their own controls later. The Thigh Bone, Conker, boss prizes and Nobody Home's doorway, moving furniture, Gust, Cough, Fetch, Sit and signs belong with combat. The [first evening](../sandbox/first-unity-playtest.md) ends after saving and reopening, before those activities.
+The [first evening](../sandbox/first-unity-playtest.md) ends after saving and reopening. These checks need later screens or controls.
+
+- **Night of Lost Things.** The fixed World has no Plan and the session supplies no stall plot. Use a generated World with a plot for the Night notices, twins, pulls, glove slowdown, score, bell, stall and Claim ticket purchases. These still need Unity work. The bar can already explain a refused dig or build with “Not while the stall is here.” Check this with `WorldControlsTests`.
+- **Town and letters.** The fixed World has no Resident finds. Leave Crumb's advice places empty. Crumb and Peg, cards, rumours, shops, the bun quest, Resident events, the Lost Postman, taking a letter and the private arrow and mark for a named chest still need views.
+- **Bag and home.** The quick bar reads names from `Item.Of`. There is no screen for extra accessory places or hiding worn gear. Heal and passing Light still use their existing controls. Holding Heal to go home needs the input, progress ring, refusal and arrival checks. Beds have no sleep control.
+- **Ground and objects.** `ObjectType.Of` maps House items to the existing Door, Table, Chair, Bed, Chest and Lamp. Check their ordinary shapes and the Lamp sound when those items are available. Loose ground has sounds but still needs a moving picture between breaking away and landing. Painting and scraping need controls.
+- **Combat.** The Other Boot's shadow and fall, Long Sting sweeps and marks, helper reactions to jumping, the Thigh Bone, Conker, boss prizes and Nobody Home's doorway, moving furniture, Gust, Cough, Fetch, Sit and signs still need Unity work.
 
 ### What was checked by reading the code
 
-Compared the Runtime and PlayMode calls with the public declarations in `Lantern.Rules` at `df4d9a98`, including the calls through `host.World.Session` in `MenuTests`. No call needed a new argument or a different result. The changed boss, shop and packing signatures have no direct shell callers.
+Checked the shell against the merged Rules. `WorldHost` can still open the save without an explicit stall plot. `WorldSessionView` calls `See` with the player's body and leaves the optional jump flag false. `Waking` keeps the shell's first Lamp check alongside the new home landing rules.
 
 | Shell code | Calls and callbacks checked |
 |---|---|
