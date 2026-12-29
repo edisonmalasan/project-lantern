@@ -451,8 +451,8 @@ new = 'if ('
 [[break]]
 name = "handmade corners cut"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = 'Slopes.IsNatural(world[spot].Kind) && !IsReserved(spot)'
-new = 'Slopes.IsNatural(world[spot].Kind)'
+old = '!Slopes.IsNatural(block.Kind) || IsReserved(spot)'
+new = '!Slopes.IsNatural(block.Kind)'
 
 [[break]]
 name = "a World that fails is used"
@@ -595,14 +595,14 @@ new = 'recipe.PotsInAHouse'
 [[break]]
 name = "no pot at the near entrance"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = 'Spread(chance, FindKind.Pot, 1, PlacesOn(new[] { row }));'
+old = 'Spread(chance, FindKind.Pot, 1, row);'
 new = ';'
 
 [[break]]
 name = "that pot lies at the bottom"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = 'Area row = plan.Entrances[0];'
-new = 'Area row = new Area(plan.Entrances[0].X, 70, 4, 1);'
+old = 'int y = plan.Entrances[0].Y; row.Count'
+new = 'int y = plan.Entrances[0].Y - 10; row.Count'
 
 [[break]]
 name = "no first pots in the chambers"
@@ -619,7 +619,7 @@ new = 'wanted'
 [[break]]
 name = "no chest under the near entrance"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
-old = 'PlacesIn(new[] { ChamberUnder(plan.Entrances[0]) })'
+old = 'ChamberUnder(plan.Entrances[0]) is Chamber under ? PlacesIn(new[] { under }) : new List<Spot>()'
 new = 'PlacesWithoutChest(true)'
 
 [[break]]

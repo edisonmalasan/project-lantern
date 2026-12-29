@@ -558,8 +558,8 @@ new = ''
 [[break]]
 name = "C21: handmade places too"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
-old = ' && !plan.Reserved.Exists(place => place.Contains(spot))'
-new = ''
+old = '(plan.Reserved.Exists(place => place.Contains(spot))'
+new = '(false'
 
 [[break]]
 name = "C05: inside a Block"

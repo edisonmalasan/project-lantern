@@ -54,9 +54,15 @@ namespace Lantern.Tests.Rules
             if (wanted > 0)
                 Assert.AreEqual(new Area(16 + 48 * 14 + 9, CityFloor + 1, 30, wanted), chamber.Inside);
             // It is over that slot only, and a road is no reason.
-            Assert.AreEqual((null, 14), (SmallChambers.InTheCity(places, 17, 30, 14, 8).Skipped, SmallChambers.InTheCity(places, 17, 30, 14, 8).Inside.Height));
+            void AssertWhole(int slot)
+            {
+                SmallChamber free = SmallChambers.InTheCity(places, slot, 30, 14, 8);
+                Assert.IsNull(free.Skipped);
+                Assert.AreEqual(14, free.Inside.Height);
+            }
+            AssertWhole(17);
             places[0] = Place(SmallKind.Road, "road", 700, driftFloor, 60, 4);
-            Assert.AreEqual((null, 14), (SmallChambers.InTheCity(places, 14, 30, 14, 8).Skipped, SmallChambers.InTheCity(places, 14, 30, 14, 8).Inside.Height));
+            AssertWhole(14);
         }
 
         [TestCase(22, 40, 1084, 24)]
@@ -257,7 +263,8 @@ namespace Lantern.Tests.Rules
                 })
                     Assert.That(made.Plan.Finds.Count(find => find.Kind == kind), Is.InRange(least, most), $"{made.Of}: {kind}");
 
-                Area[] drawn = GreatPlace.Of(made.Plan.Small, made.Plan.Seed, made.Plan.Attempt).Select(place => place.Whole).ToArray();
+                // Those have what their drawings say.
+                Area[] drawn = new[] { "ice_hall", "tucked_in_tomb_stamp", "great_cave", "old_mine", "mother_lode" }.Select(made.Place).ToArray();
                 SmallPlace[] places = made.Plan.Small.Places.ToArray();
                 var strewn = new HashSet<FindKind>
                 {
@@ -290,6 +297,37 @@ namespace Lantern.Tests.Rules
                     }
                 Assert.Greater(cut, 50, made.Of);
             }
+        }
+
+        // The chamber lies across the border, and its middle is in the land.
+        [TestCase(9, 461, true)]
+        [TestCase(13, 682, true)]
+        [TestCase(27, 1348, false)]
+        public void WhatALandLaysInAChamberEndsAtItsBorder(int slot, int beyond, bool isWhitewood)
+        {
+            BlockKind[] own = isWhitewood ? new[] { BlockKind.Snow, BlockKind.Ice, BlockKind.ClearIce } : new[] { BlockKind.Sand, BlockKind.CutSandstone };
+            int inTheLand = 0, columns = 0;
+            for (int seed = 1; seed <= 20 && (inTheLand == 0 || seed <= 10); seed++)
+            {
+                SmallSidesTests.Ground made = seed <= 10 ? SmallSidesTests.Ten[seed - 1] : SmallSidesTests.Run((ulong)seed, false);
+                Chamber chamber = made.Plan.Chambers.Single(one => one.Floor == 305 && SlotOf(made, one) == slot);
+                Area inside = AreaOf(made, chamber.Inside);
+                Assert.IsTrue(inside.HasColumn(beyond + (slot == 13 ? -1 : slot == 9 ? 1 : -1)), $"{made.Of}: {inside}");
+                for (int x = inside.X; x <= inside.Right; x++)
+                {
+                    bool isBeyond = slot == 9 ? x <= beyond : x >= beyond;
+                    columns += isBeyond ? 1 : 0;
+                    // The ground itself strays over the border to the City, so there only the room is asked.
+                    for (int y = slot == 13 && isBeyond ? inside.Y : inside.Y - 6; y <= (slot == 13 && isBeyond ? inside.Top : inside.Top + 2); y++)
+                        if (own.Contains(made.At(x, y).Kind))
+                        {
+                            Assert.IsFalse(isBeyond, $"{made.Of}, {chamber.Kind}: {made.At(x, y).Kind} at {x}, {y}");
+                            inTheLand++;
+                        }
+                }
+            }
+            Assert.Greater(inTheLand, 0);
+            Assert.Greater(columns, 0);
         }
 
         // --- The checks ---

@@ -126,5 +126,5 @@ new = 'if (door < 0)'
 [[break]]
 name = "enough for four"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
-old = 'if (there < needed)'
-new = 'if (there < 0)'
+old = 'if (there < needed &&'
+new = 'if (there < 0 &&'

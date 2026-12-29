@@ -155,7 +155,8 @@ namespace Lantern.Rules
                 HasLeftNiche = niches.Contains((chamber, false)), HasRightNiche = niches.Contains((chamber, true))
             };
             foreach ((Spot spot, char letter) in things.All())
-                Set(spot, letter, isGround: spot.Y < inside.Y || spot.Y > inside.Top);
+                if (!IsBeyondItsLand(chamber, spot.X, letter))
+                    Set(spot, letter, isGround: spot.Y < inside.Y || spot.Y > inside.Top);
             foreach (bool isAtTheRight in new[] { false, true })
                 if (niches.Contains((chamber, isAtTheRight)))
                     Reserve(things.NicheAt(isAtTheRight), isBuilt: false);
@@ -171,6 +172,14 @@ namespace Lantern.Rules
             if (chamber.Kind == ChamberKind.Workshop)
                 Spread(chance, FindKind.ScrapHeap, inside.Width < ChamberThings.Wide ? 1 : 3, PlacesOn(new[] { inside }).FindAll(spot =>
                     spot.X >= inside.X + 2 && spot.X <= inside.Right - 2 && (spot.X < chamber.Middle - 1 || spot.X > chamber.Middle + 2)));
+        }
+
+        // In a Small World a chamber may lie across a border. A land's own snow, ice and sand end there.
+        private bool IsBeyondItsLand(Chamber chamber, int x, char letter)
+        {
+            const string OfALand = "nIjaU";
+            return recipe.IsSmall && OfALand.IndexOf(letter) >= 0
+                && !Array.Find(recipe.Areas, land => land.Columns.Contains(chamber.Middle)).Columns.Contains(x);
         }
 
         private void Set(Spot spot, char letter, bool isGround)
@@ -229,11 +238,14 @@ namespace Lantern.Rules
             // One is under the frozen fall.
             int left = Pick(chance, recipe.ClearNiches) - 1;
             foreach ((Chamber In, bool IsRight) place in places)
-                if (left > 0 && !MustStay(new ChamberThings(place.In.Kind, place.In.Inside, place.In.Ledges).NicheAt(place.IsRight), place.In.Inside))
+            {
+                Area niche = new ChamberThings(place.In.Kind, place.In.Inside, place.In.Ledges).NicheAt(place.IsRight);
+                if (left > 0 && !MustStay(niche, place.In.Inside) && !IsBeyondItsLand(place.In, niche.X, 'j') && !IsBeyondItsLand(place.In, niche.Right, 'j'))
                 {
                     niches.Add(place);
                     left--;
                 }
+            }
             if (left > 0)
                 throw new NoRoom("the niches of clear ice");
         }

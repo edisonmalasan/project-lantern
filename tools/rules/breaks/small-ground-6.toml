@@ -4,20 +4,20 @@ does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSam
 [[break]]
 name = "a place may be touched"
 file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
-old = '''InTheWay(inside.Around(1))'''
-new = '''InTheWay(inside)'''
+old = '''string skipped = InTheWay(places, inside.Around(1));'''
+new = '''string skipped = InTheWay(places, inside);'''
 
 [[break]]
 name = "only the chamber is asked and not its passage"
 file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
-old = '''string blocked = InTheWay(way.Around(0, 1));'''
+old = '''string blocked = InTheWay(places, way.Around(0, 1));'''
 new = '''string blocked = null;'''
 
 [[break]]
 name = "a passage may touch a place"
 file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
-old = '''InTheWay(way.Around(0, 1))'''
-new = '''InTheWay(way)'''
+old = '''InTheWay(places, way.Around(0, 1))'''
+new = '''InTheWay(places, way)'''
 
 [[break]]
 name = "the passage goes to the farther shaft"
@@ -26,12 +26,12 @@ old = '''.OrderBy(shaft => shaft.ColumnsFrom(inside))'''
 new = '''.OrderByDescending(shaft => shaft.ColumnsFrom(inside))'''
 
 [[break]]
-name = "a skipped slot takes no numbers"
+name = "a skipped slot takes another count of numbers"
 file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
-old = '''int wide = chance.Range(width.Least, width.Most), high'''
-new = '''if (floor == LowerFloor && slot == 10)
-                        continue;
-                    int wide = chance.Range(width.Least, width.Most), high'''
+old = '''                    all.Add(At(places, slot, floor, wide, high));'''
+new = '''                    all.Add(At(places, slot, floor, wide, high));
+                    if (all[all.Count - 1].Skipped != null)
+                        chance.Range(0, 1);'''
 
 [[break]]
 name = "the chamber is not centred"
@@ -60,8 +60,8 @@ new = ''''''
 [[break]]
 name = "a passage goes on through the next chamber"
 file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
-old = '''all.AddRange(row.Select(chamber => EndingAtTheNext(chamber, row)));'''
-new = '''all.AddRange(row);'''
+old = '''alone.Select(chamber => EndingAtTheNext(chamber, alone.Where(other => other.Inside.Y == chamber.Inside.Y))).ToArray();'''
+new = '''alone;'''
 
 [[break]]
 name = "a skipped chamber carries others"

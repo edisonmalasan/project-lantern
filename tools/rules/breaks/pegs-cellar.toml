@@ -36,7 +36,7 @@ new = 'slots[0]'
 [[break]]
 name = "the cellar is on the side with more room"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
-old = 'bool isRight = over.Middle < SlotStart(pegSlot) + recipe.SlotWidth / 2;'
+old = 'bool isRight = middle < SlotStart(slot) + recipe.SlotWidth / 2;'
 new = 'bool isRight = true;'
 
 [[break]]
