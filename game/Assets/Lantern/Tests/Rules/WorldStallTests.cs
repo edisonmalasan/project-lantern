@@ -310,13 +310,15 @@ namespace Lantern.Tests.Rules
             Pc buyer = Joined(2, With(20)), far = Joined(3, With(0));
             Goes(far, WorldNight.PlotWidth + WorldNight.SyncRange + 5);
             Opens();
+            // No news of a pair may incidentally refresh the stall during either change of player.
+            Assert.IsTrue(host.ClearNightPair(host.Night.Twins[0].PairId));
             Assert.AreEqual(Refusal.None, Buys(buyer));
             CollectionAssert.AreEqual(new[] { (2, Sold) }, far.Guest.Night.Sold);
 
             SavedCharacter bought = Leaves(buyer, out _);
             Play(0.4);
             Assert.IsEmpty(far.Guest.Night.Sold, "the buyer left");
-            Pc newcomer = Joined(2, With(10));
+            Pc newcomer = Joined(2, new SavedCharacter(Guid.NewGuid(), "Newcomer", With(10)), wait: 0.5);
             Assert.IsFalse(newcomer.Guest.IsSoldOut(Sold));
             Assert.IsEmpty(far.Guest.Night.Sold, "somebody else has that number");
             host.Disconnect(2);
@@ -324,6 +326,7 @@ namespace Lantern.Tests.Rules
 
             // No increase in the peak, and no new pair to send everybody the stall again.
             Pc again = Joined(4, bought, wait: 0.5);
+            Assert.IsEmpty(host.Night.Twins);
             Assert.IsTrue(again.Guest.IsSoldOut(Sold));
             CollectionAssert.AreEqual(new[] { (4, Sold) }, far.Guest.Night.Sold);
         }
