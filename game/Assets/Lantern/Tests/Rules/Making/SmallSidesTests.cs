@@ -15,7 +15,7 @@ namespace Lantern.Tests.Rules
         private const int Flat = 420, WayFloor = 386;
 
         // A World and its Plan, with or without the checks.
-        private sealed class Ground
+        internal sealed class Ground
         {
             public World World;
             public WorldPlan Plan;
@@ -56,9 +56,9 @@ namespace Lantern.Tests.Rules
             whole = new[] { false, true }.Select(mirror => SmallMeadowTests.Make(1, mirror)).Select(made => new Ground { World = made.World, Plan = made.Plan }).ToArray();
 
         // Ten seeds, each other one turned round. Without the checks, which take the most time.
-        private static List<Ground> Ten => ten ??= Enumerable.Range(1, 10).Select(seed => Run((ulong)seed, seed % 2 == 0)).ToList();
+        internal static List<Ground> Ten => ten ??= Enumerable.Range(1, 10).Select(seed => Run((ulong)seed, seed % 2 == 0)).ToList();
 
-        private static Ground Run(ulong seed, bool mirror, Action<SmallPlan> change = null)
+        internal static Ground Run(ulong seed, bool mirror, Action<SmallPlan> change = null)
         {
             (World world, WorldPlan plan) = SmallMeadowTests.Run(seed, mirror, change);
             return new Ground { World = world, Plan = plan };
