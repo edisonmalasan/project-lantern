@@ -6,10 +6,10 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 
 | Kind | File | Highest in `next-playtest` | Kept on open branches / reserved | **Next free** |
 |---|---|---|---|---|
-| `ItemKind` | `Item.cs` | **153** (`ClaimTicket`) | 146 (`The Other Boot`, 2S), 151 (Cold Nose), 152 (Long Sting), 154–161 (`HouseNail`, `Latchkey`, `HouseDoor`, `HouseTable`, `HouseChair`, `HouseBed`, `HouseChest`, `HouseLamp`, #93 slice 8), 162–166 (Turnip, Cone, Shade and Cave lamp, Good Pick Hand, #91 finds) | **167** |
+| `ItemKind` | `Item.cs` | **153** (`ClaimTicket`) | 146 (`The Other Boot`, 2S), 151 (Cold Nose), 152 (Long Sting), 154–161 (`HouseNail`, `Latchkey`, `HouseDoor`, `HouseTable`, `HouseChair`, `HouseBed`, `HouseChest`, `HouseLamp`, #93 slice 8), 162–166 (Turnip, Cone, Shade and Cave lamp, Good Pick Hand, #91 finds), 167 (Brewing Shelf, `3I.1`) | **168** |
 | `MobKind` | `Mob.cs` | **46** (`CrossUmbrella`) | — | **47** |
-| `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | 41–44 (Turnip, Cone, Shade and Cave lamp, #91 finds) | **45** |
-| Request (`MessageKind`) | `Messages.cs` | **204** (`HideWear`) | 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 205 (going home), 206 (`DropHand`, Ten Drops on a thread, #74), 207 (Hard Head, #91 finds) | **208** |
+| `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | 41–44 (Turnip, Cone, Shade and Cave lamp, #91 finds), 45 (Brewing Shelf, `3I.1`) | **46** |
+| Request (`MessageKind`) | `Messages.cs` | **204** (`HideWear`) | 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 205 (going home), 206 (`DropHand`, Ten Drops on a thread, #74), 207 (Hard Head, #91 finds), 208 (Brewing Shelf, `3I.1`) | **209** |
 | Host message (`MessageKind`) | `Messages.cs` | **154** (`ThighBone`) | 143–144 (2T), 145 (2S); 155 (`HomeAnswer`, going home), 156–157 (Long Sting), 158 (falling ground, #75 slice 3), 159 (`LitDrops`, #74), 160 (`PondRoll`, #74), 161 (silent feet and Fuse, `3H.2` slice 9) | **162** |
 | `HomeResult` | going home (#101) | — | 15 Rested, 16 NoBed, 17 Bed, 18 MissedBed (own bed, Latchkey), 19 a carried letter (`merge/letters`) | **20** |
 | `Refusal` | `Refusal.cs` | **28** (`TooFewTickets`) | — | **29** |
@@ -36,7 +36,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `PackedChunk.Version` | **2** | 1 base 6-row Chunk, 2 adds Block & wall paint, **3** reserved for liquids |
 | `Saves.KnownKinds` | **5** | Shared across all new kinds since the last game with players (`WithHammers = 5` in `SaveFile.cs`) |
 
-**Recipes are numbered too**, by their place in `Recipe.All`, and that number is sent. New ones go at the very end, never in between, and the "never change" test in `RecipeTests` only ever grows. 0–38 up to the Conker, 39–44 the House pieces, 45 Cold Nose, 46 Long Sting. Whoever joins next starts at 47: that will be the finds of the lands, whose own branch says 45.
+**Recipes are numbered too**, by their place in `Recipe.All`, and that number is sent. New ones go at the very end, never in between, and the "never change" test in `RecipeTests` only ever grows. 0–38 up to the Conker, 39–44 the House pieces, 45 Cold Nose, 46 Long Sting. 47–52 the finds of the lands, 53 the Brewing Shelf, 54 the Rest potion at it (`feat/brewing-shelf`). Whoever joins next starts at 55.
 
 ## `ItemKind` (`game/Assets/Lantern/Rules/Item.cs`)
 
