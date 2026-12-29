@@ -105,7 +105,7 @@ All swatches below were measured against `tokens.json` dangers both unlit (`raw`
 2. **Above ground vs underground:** Night is **never black** above ground — distant ridges, snow/dune crests and Mob outlines stay readable against the night sky (`#122042 → #3a5e82` in Whitewood, `#1b2350 → #57648c` in Dunes). True darkness begins only in roofed caves and underground vaults.
 3. **Lamps and warnings at night:**
    - Warm lamplight (`1.21, 0.97, 0.73`) on Whitewood snow must cool slightly toward pale ivory rather than yellow-orange; run the full 66-level and 132-level World light danger checks (`>= 8` OKLab) on every exported sheet before passing.
-   - On painted Mobs (`FrostGulp`, `SandGulp`), all attacks use **[Tint the part, keep the ink](painted.md#tint-the-part-keep-the-ink)** (`0.015..0.055` unlit luminance ramp into the danger token, `0.115..0.175` ridge glint, zero alpha growth, zero spill). Underside leap danger follows `gulp-crumb-moves.md` (Slam red bar with dark-outlined teeth and pale inner line, only on descent).
+   - On painted Mobs (`FrostGulp`, `SandGulp`), all attacks use **[Tint the part, keep the ink](painted.md#tint-the-part-keep-the-ink)** (`0.015..0.055` unlit luminance ramp into the danger token, `0.115..0.175` ridge glint, zero alpha growth, zero spill). The underside lights on descent. A hard [Frost Gulp slide](#7-frost-gulp-and-sand-gulp) keeps the teeth red for its first 2 Blocks or until it stops, whichever comes first.
 
 ---
 
@@ -174,7 +174,7 @@ Parts separated by `>= 50 px`, facing right, at 160 px/Block final export (`crea
 
 ## 6. The ground at game size
 
-The pictures compare the fillings with the finished Meadow earth and turf, all four Lantern Spirits, a lamp, a hook and a Tether. They show Bright, Dim with a lamp, one third light in greyscale and the walking edge alone. The edge, depth shade and gleam belong to the scene. Each ground tile repeats at 1160 × 1160 px across 16 × 16 Blocks, 72.5 px per unit, fixed to the World. The Gulp comparison waits for the Mob paintings.
+The pictures compare the fillings with the finished Meadow earth and turf, all four Lantern Spirits, a lamp, a hook and a Tether. They show Bright, Dim with a lamp, one third light in greyscale and the walking edge alone. The edge, depth shade and gleam belong to the scene. Each ground tile repeats at 1160 × 1160 px across 16 × 16 Blocks, 72.5 px per unit, fixed to the World. [Compare the Gulps on their ground](#7-frost-gulp-and-sand-gulp).
 
 ### Whitewood
 
@@ -242,7 +242,7 @@ W4 and D5 are cut from [the fir](whitewood-fir.png) and [the Dunes' plants](dune
 | Fir | 11.65 | 18.62 | 10.46 | 10.11 | 9.98 |
 | Dunes | 12.91 | 17.46 | 10.24 | 9.76 | 9.82 |
 
-Run `node docs/design-system/tools/side-plants.mjs whitewood` or `dunes` to check them, with `make` to cut them again, or `view` for the picture alone. The Gulp comparisons wait for their paintings.
+Run `node docs/design-system/tools/side-plants.mjs whitewood` or `dunes` to check them, with `make` to cut them again, or `view` for the picture alone. [The Gulp comparison](pictures/side-gulps.png) uses the same ground.
 
 #### Frost mint and the Whitewood scenery
 
@@ -277,7 +277,7 @@ Run `node docs/design-system/tools/side-plants.mjs frost-mint` to check the expo
 
 Keep the mature top and blossom. For the two regrowth heights, cut a blunt ribbed end from the existing middle, with a pair of dark side needles near the top. Carry the full width down into the sand on all three. Leave the rules alone. Check every row of the prick box at the packed pivot, including the foot, before accepting the cuts.
 
-Run `node docs/design-system/tools/side-plants.mjs frost-mint compare` for [the comparison](tools/side-plants-view.mjs) and the coverage count at alpha ≥ 0.5. All three packed sheets reproduced the light checks above with zero pink pixels detected. The nearest danger in the finished comparison was Toll at 9.64. These are stills. Moving light, jumping past regrowth and the two Gulps remain untested.
+Run `node docs/design-system/tools/side-plants.mjs frost-mint compare` for [the comparison](tools/side-plants-view.mjs) and the coverage count at alpha ≥ 0.5. All three packed sheets reproduced the light checks above with zero pink pixels detected. The nearest danger in the finished comparison was Toll at 9.64. These are stills. Moving light and jumping past regrowth remain untested. See the separate [Gulp checks](#7-frost-gulp-and-sand-gulp).
 
 ### Reading the measurements
 
@@ -316,3 +316,35 @@ Only **W3**, **D4** and the new **carved stones** sheet were re-judged; **W1**, 
 | Asset | Verdict | Exact reason & cutter target (no fourth painting) |
 |---|---|---|
 | **W3 · `Ice`** (`whitewood-ice-3.png`) | **PASS with cutter calming** | Try 3 reads unmistakably as hard solid glacial ice with clean joins (`wrap 0.122 / 0.143`) and readable stress cracks in one-third greyscale, never water. However, the cutter's `1.27×` contrast stretch makes the 3 × 3 repeat (`p1–p99` span `27.72 L`, `max L 77.30`) louder than snow (`4.11 L`) and frozen soil (`10.70 L`) and slightly cut-paper-like. Do **not** repaint; calm this painting in `side-ground.mjs` (replacing the `1.27×` stretch around `0.616` with ~`0.78–0.85×` and softly rolling off highlights above `L 70`) to hit: **mean `L 61.6 ± 0.2`**, **1st–99th percentile planes `L 52.5–54.0` to `L 69.5–71.0`** (total span **`16–18.5 L`**, roughly one-third calmer), **lightest slivers `max L ≤ 72.0`**, **dark stress cracks `min L ≤ 48.0`** (so cracks stay crisp in one-third greyscale), all five OKLab danger columns **`≥ 8`**, and wrap **`≤ 0.15`**. No further Art Director review needed once those numbers pass and the Producer checks the picture. |
+
+## 7. Frost Gulp and Sand Gulp
+
+[Compare all three Gulps beside Wick](pictures/side-gulps.png). The first four rows show rest, the warning and the fall at 77 px per Block in Bright, Dim, lamplight and one-third grey. The next two show the slide and the first rebuild. The last row pairs each painting with its silhouette at 160 px per Block.
+
+| Mob | Painting and prompt | Nine cuts and their pivots |
+|---|---|---|
+| W7 · Frost Gulp | [Pond, skater and tree](art/side-gulps/frost-gulp-1.png) · [prompt](art/side-gulps/frost-gulp-1.txt) | [Sheet](art/side-gulps/frost-gulp-cuts.png) · [pivots](art/side-gulps/frost-gulp-cuts.json) |
+| D7 · Sand Gulp | [Castle, flag and tools](art/side-gulps/sand-gulp-1.png) · [prompt](art/side-gulps/sand-gulp-1.txt) | [Sheet](art/side-gulps/sand-gulp-cuts.png) · [pivots](art/side-gulps/sand-gulp-cuts.json) |
+
+### What the player sees
+
+I followed [style.md](style.md) and [variety.md](../sandbox/variety.md) where the prompts left a choice. A low cluster of flowers, a crooked fork and a row of square towers with daylight under the pennant give the three Gulps different outlines. The fork bends away from the skater so the scarf, head and boots stay clear against the ice. A dark blue foot separates ice from snow. A band of wet brown sand separates the castle from loose sand. In the Dim, a small pale fleck catches the light inside each dark eye.
+
+- **[Frost Gulp](../sandbox/first-lands-mobs.md#frost-gulp).** The skater circles the pond. During the 0.6 s warning, `FrostGulp.LeansTo(warns)` sets the lean for the whole attack. I chose 30° left or right, upright for soft. The leap takes 0.6 s on level ground. The red teeth show on the way down. For `MobAct.Slides` they stay through the first 2 Blocks after landing, at most. Clear them at 2, or sooner on stopping. A soft landing ends the danger at once. The skater hops over cracks when hurt and bows on the puddle when beaten.
+- **[Sand Gulp](../sandbox/first-lands-mobs.md#sand-gulp).** The warning takes 0.6 s and the level leap takes 0.7 s. When the castle runs apart the heap stays where it fell. Only the flag moves during `MobAct.Flag`. Start the rebuild immediately if the flag has nowhere to go. In `MobAct.BuildsUp` the keep rises first, followed by the remaining towers over 0.8 s in all. Both acts clear the attack. The [Host](../../game/Assets/Lantern/Rules/WorldHost.Sand.cs) decides when they start.
+- **Five towers.** I counted the keep as one and used each loose tower twice at different heights. Leave off one side tower per return, down to the keep. Beaten, it leaves the complete castle with its bucket and spade. The [pose code](art/side-gulps/motion.mjs) takes a cosmetic return count. [MobState](../../game/Assets/Lantern/Rules/MobsThere.cs) has no such count. A player joining late may see more towers if the picture counts only rebuilds seen locally. The number never decides a hit.
+
+### Fit and checks
+
+Both paintings use the [Meadow sheet](art/gulp-crumb/gulp.png) as their guide. The [cutter](tools/side-gulps.mjs) fits the paint between the old lobes and foot, retaining the jelly and eye alpha and pivots at 160 px per Block. Each jelly measures 217 × 153 px with its foot at (108.616, 151.208) from the upper left. The body in the rules stays 1.2 × 1 Block. The new parts use the flower spring, with the skater turning at the boot and the flag at the foot of the twig. Some gaps in the returned paintings are smaller than the requested 50 px. Separate boxes isolate the parts, including the two eyes. Each 544 × 256 sheet leaves 8 px between cuts.
+
+| Closest danger, OKLab × 100 | Unlit | 66 daylight and lamp mixes | 132 World mixes | Underside L |
+|---|---:|---:|---:|---:|
+| Frost Gulp | 11.77 | 8.80 | 9.15 | 56.7–57.6 |
+| Sand Gulp | 12.91 | 9.76 | 9.66 | 51.3–52.9 |
+
+Snare came closest in each sweep. The limit is 8. I reduced warm colour strength on the Sand Gulp by 32% in linear light. Both Mobs take the warm `None` row, even on snow. The 132 mixes also pass with translucent paint at full strength. No bright fringe showed at the outer edge. The underside sample spans the middle half of each jelly at 89% of its height. The brightest part of that sample is 29 L below the snow tile’s mean of 86.59 for Frost and 22 L below the sand tile’s mean of 75.29 for Sand.
+
+The [comparison](tools/side-gulps-view.mjs) checks all 53 keys of the 12 [Meadow moves](art/gulp-crumb/motion.mjs) for each Mob. The shared rim and underside masks take Slam red, with the pale line inside and the dark ink kept separate. The fall follows the actual leap, including one cut short by a wall. Across 36 Frost and 27 Sand renders, switching the signal on changed no alpha and no pixel outside the masks. With the signal off the nearest danger measured 9.40 and 10.11 respectively.
+
+Run `node docs/design-system/tools/side-gulps.mjs check` to verify the saved sheets, pivots, colours, poses and picture rows. Use `make` on Windows to rebuild them or `view` to redraw the comparison alone. These are stills. Unity import, BC7 compression and movement in play remain untested.

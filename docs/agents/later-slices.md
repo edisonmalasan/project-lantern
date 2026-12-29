@@ -23,8 +23,6 @@ Only what is still open. Checked against the code on **2026-12-29**. Settled not
 
 ## Painter's queue & Artist follow-ups
 
-- **Next for the painter, in order** (prompts in [painted-meadow.md](../design-system/painted-meadow.md#paintings-to-order-next-in-order-of-use-once-image-generation-resumes), [painted-side-lands.md](../design-system/painted-side-lands.md), [painted-bosses-and-traps.md](../design-system/painted-bosses-and-traps.md), and [painted-step-2-npcs.md](../design-system/painted-step-2-npcs.md)):
-  1. Field stone in moss (Meadow sheet 3 again: it lies under every foot from minute 0)
-  2. Forge 3 as it stands (`2 × 2` Blocks). It is drawn, not painted
-  3. The first side-land Mobs (`FrostGulp`, `SandGulp`); later Lucky Gulp and the three bees
+- **Ready for art review.** [Frost Gulp and Sand Gulp](../design-system/painted-side-lands.md#7-frost-gulp-and-sand-gulp). Check the skater’s lean and the moving flag in the [comparison with Wick](../design-system/pictures/side-gulps.png).
+- **Next for the painter.** Lucky Gulp and the three bees. See [Meadow](../design-system/painted-meadow.md), [side lands](../design-system/painted-side-lands.md), [bosses and traps](../design-system/painted-bosses-and-traps.md) and [Residents](../design-system/painted-step-2-npcs.md) for the painting briefs.
 - **Artist:** three mends are on `art/night-mends`, then *Parasol Hat* and *Bucket and Spade* on the body ([how](../design-system/worn-costumes.md)). Later: badges for freely mixed masks and flames; `docs/design-system/pictures/game-*` still show lamp heads until Unity runs.
