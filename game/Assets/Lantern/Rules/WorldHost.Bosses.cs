@@ -297,8 +297,10 @@ namespace Lantern.Rules
                 loose.Add(Item.Dug(block), spot);
                 world[spot] = block.Dug();
                 TellChanged(spot, null);
-                foreach (Drop drop in objects.LetGo(spot, loose))
-                    TellObjects(Chunk.Of(drop.Spot));
+                // The lamp itself sends this Chunk once it stands. Other Chunks need the fall only once.
+                foreach (Chunk chunk in objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)).Distinct())
+                    if (chunk != Chunk.Of(spot))
+                        TellObjects(chunk);
             }
             if (!(objects[spot] is WorldObject it))
                 return;

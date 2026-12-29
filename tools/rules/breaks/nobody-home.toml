@@ -197,8 +197,8 @@ new = 'loose.Add(it.Chest[place], it.Spot);'
 [[break]]
 name = "only the touched Chunk hears that it went"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
-old = 'TellObjects(Chunk.Of(it.Spot));'
-new = 'TellObjects(Chunk.Of(spot));'
+old = 'changed.Add(Chunk.Of(it.Spot));'
+new = 'changed.Add(Chunk.Of(spot));'
 
 [[break]]
 name = "what stood there is lost"

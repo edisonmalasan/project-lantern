@@ -124,6 +124,7 @@ namespace Lantern.Rules
         private void ClearOut(int side)
         {
             Spot inside = FloorInside(side);
+            var changed = new HashSet<Chunk>();
             foreach (Spot spot in SpotsOf(home.Gaps[side]))
             {
                 Block block = world[spot];
@@ -135,7 +136,7 @@ namespace Lantern.Rules
                     foreach (Drop drop in objects.LetGo(spot, loose))
                     {
                         loose.MoveTo(drop.Id, inside);
-                        TellObjects(Chunk.Of(drop.Spot));
+                        changed.Add(Chunk.Of(drop.Spot));
                     }
                 }
                 if (!(objects[spot] is WorldObject it) || it.IsOfTheWorld)
@@ -143,8 +144,10 @@ namespace Lantern.Rules
                 ReturnHomeObject(it, inside);
                 // A shutter is a Block and says nothing of objects. It belongs to the Chunk of its lowest left Spot,
                 // which may not be that of the doorway.
-                TellObjects(Chunk.Of(it.Spot));
+                changed.Add(Chunk.Of(it.Spot));
             }
+            foreach (Chunk chunk in changed)
+                TellObjects(chunk);
         }
 
         private void ReturnHomeObject(WorldObject it, Spot inside)

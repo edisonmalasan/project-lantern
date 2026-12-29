@@ -263,6 +263,16 @@ Rules only (#101, `docs/sandbox/ticket-going-home.md`, slices 7a and 7b). While 
 
 **The *Latchkey*** (slice 8) is an Accessory: whoever wears it, hidden too, goes home to that bed. While `WorldGuest.HomeKey` is true, show `home.key_full` or `home.key_low` until the preview comes. `HomeAnswer` is then `Bed` (`help.bed_filling`) or `MissedBed` (`bed.missed`: no bed there, or no room at either end, so to the last lamp); without the key it is `Lamp`. The hold goes on after each of the three. If the bed, the lamp or the key changes meanwhile, it ends with `Changed`, and only a fresh press leads elsewhere. `HomeSigns` says for each friend whether to draw a small bed or a lamp over them. Falling and coming in always go by `Lamps`.
 
+### The Brewing Shelf
+
+Rules only (3I.1, `docs/sandbox/ticket-brewing-shelf.md`). In `Rules`, `ShelfHost` and `WorldHost.Brewing.cs` run the batch. On every PC use `WorldGuest.Brewing.cs` through `WorldSession.Me`. When a bed and a Shelf are both in reach, E rests while you stand in the bed. Everywhere else it opens the Shelf.
+
+Keep the Spot and ask `ShelfInReach(spot, body)` each step. A new copy can arrive with the Chunk. Close the page on null. While `ShelfPending`, show the last confirmed state and disable the buttons. Send one request per fresh press.
+
+- On an empty Shelf, `StartBatch(spot, recipe.Number, body)` starts the Rest recipe.
+- While `Brews` is set, draw `SecondsLeft(now)` using the shared Host clock. At zero wait for the Host. `FinishBatch(spot, body)` spends one Light to finish early.
+- Show `Waiting.Count` bottles. `TakeBottles(spot, body)` takes as many as fit. The rest stay for anyone.
+
 ### Crumb the baker
 
 Rules only (#92, `docs/sandbox/ticket-crumb.md`). Give the Host the whole `SavedWorld`. Its `Residents` keep the last completed step. The rooms alone keep the home and date. `WorldSession` collects `WorldHost.ResidentChanged` requests and saves them together on the first step when all fights have ended and the Saver is free.

@@ -740,3 +740,37 @@ name = "a Shelf alone fails to hold up the rubble"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = "return on != null && world[Up(block, 1)].Kind == BlockKind.None"
 new = "return on != null && on.Shelf == null && world[Up(block, 1)].Kind == BlockKind.None"
+
+# Proof 10. The deadline after opening a World or waiting for the next player.
+
+[[break]]
+name = "the Host skips resuming the Shelf clock"
+file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
+old = "                if (brewedUntil == null)\n                    shelves.Resume(clock);\n"
+new = ""
+
+[[break]]
+name = "the clock resumes but the old deadlines remain"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = "            foreach (WorldObject it in brewing)\n                it.Shelf.Until = now + it.Shelf.Left;\n"
+new = ""
+
+# Proof 10. One update per affected Chunk.
+
+[[break]]
+name = "the doorway sends the same Chunk for every stack"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = "var changed = new HashSet<Chunk>();"
+new = "var changed = new List<Chunk>();"
+
+[[break]]
+name = "making room for the lamp sends a neighbouring Chunk once per stack"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)).Distinct()"
+new = "objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot))"
+
+[[break]]
+name = "the lamp's Chunk is sent once before the lamp and again after"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "                    if (chunk != Chunk.Of(spot))\n                        TellObjects(chunk);"
+new = "                    TellObjects(chunk);"
