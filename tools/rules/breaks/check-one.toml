@@ -1,0 +1,9 @@
+# The first evening: Crumb's bun, the first Night, the Lost Postman in it, one of each at the stall, and the rumour of the
+# crooked house (rulings of 2026-12-29; #96, #98, #99, #100; docs/sandbox/first-two-hours.md).
+
+[[break]]
+name = "nothing can be sold"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = "sold[i] = (player, Item.Of((ItemKind)reader.ReadUInt16()).Kind);"
+new = "sold[i] = (player, (ItemKind)reader.ReadUInt16());"
+
