@@ -1,4 +1,6 @@
 # Small ground, 3a.2 slice 3.
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver", "TheSameSeedGivesTheSamePlanForEver"]
+
 [[break]]
 name = "forget to turn the ceiling"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Turn.cs"

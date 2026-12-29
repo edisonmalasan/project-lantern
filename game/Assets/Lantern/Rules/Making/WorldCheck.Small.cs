@@ -82,25 +82,25 @@ namespace Lantern.Rules
                     Report("S1", shaft.Name, low);
 
                 AskLoose(shaft.Name, a, top + 1);
+                // Where a burrow comes by one walks on over the way down. How low it is there, only its own cut says.
+                int? burrow = null;
+                foreach (Way way in plan.Ways)
+                    if (isOfTheSeed && !way.IsShaft && way.Space.HasColumn(a.X) && way.Space.Height == recipe.TunnelHeight
+                        && recipe.BurrowRows.Contains(way.Space.Y))
+                        burrow = way.Space.Y - 1;
                 int previous = a.Y;
                 bool broken = false;
                 for (int y = a.Y + 1; y <= top; y++)
                 {
                     bool crossing = y == top || shaft == green && y == landing.Bounds.Y
                         || roads.Any(road => road.Bounds.Y == y && road.Bounds.HasColumn(a.X));
-                    bool platform = !(shaft == near && y == top) && (crossing || (y - previous) % 3 == 0);
+                    bool platform = !(shaft == near && y == top) && (crossing || y == burrow || (y - previous) % 3 == 0);
                     if (crossing)
                         previous = y;
                     for (int x = a.X; x <= a.Right; x++)
                     {
                         platforms[At(x, y)] = platform;
                         Block block = world[new Spot(x, y)];
-                        // Where a burrow comes by one walks on over the way down.
-                        if (isOfTheSeed && meadow.Columns.Contains(x) && recipe.BurrowRows.Contains(y + 1) && block.Shape == BlockShape.Platform && block.CarriesFeet)
-                        {
-                            platforms[At(x, y)] = true;
-                            continue;
-                        }
                         if (broken || (platform ? block.Shape == BlockShape.Platform && block.CarriesFeet : block.Kind == BlockKind.None))
                             continue;
                         broken = true;
@@ -199,37 +199,54 @@ namespace Lantern.Rules
         }
 
         // S5. In each column of the Meadow a burrow is one hole, as high as a tunnel or a den, and two whole Blocks lie over it
-        // up to the ground there, in a ditch too. The ways in are open: the shafts, the stairs from the banks and Crumb's pocket.
+        // up to the ground there, in a ditch too. The ways in are open: the shafts and Crumb's pocket. Stairs from a bank open
+        // what they cut, from its face down to where they meet the burrow, and nothing else.
         private string RoofsOfBurrows()
         {
             const int Roof = 2;
             MeadowLayout layout = MeadowThere();
             var ways = new HashSet<int> { recipe.Crumb.X };
+            int lowest = Array.Find(recipe.Areas, land => land.Ground == BlockKind.MeadowSoil).Down;
+            bool IsOpen(int x, int y) => !world[new Spot(x, y)].IsSolid;
+            int LowestOpen(int x)
+            {
+                int y = lowest;
+                while (y <= plan.Surface[x] && !IsOpen(x, y))
+                    y++;
+                return y;
+            }
             foreach (MeadowPart part in layout.Parts)
             {
                 for (int i = 0; part.ShaftX is int shaft && i < recipe.ShaftWidth; i++)
                     ways.Add(shaft + i);
                 int face = part.Width - 1 - WorldMaker.BankFace;
                 if (part.Form == MeadowForm.Burrow && At(WorldMaker.ColumnOf(part, face), recipe.FlatRow) == BlockKind.None)
-                    for (int down = 0; down <= recipe.FlatRow - recipe.BurrowRows.Least; down++)
-                        ways.Add(WorldMaker.ColumnOf(part, face - down));
+                    for (int stair = recipe.FlatRow; stair >= recipe.BurrowRows.Least; stair--)
+                    {
+                        int x = WorldMaker.ColumnOf(part, face - recipe.FlatRow + stair), under = LowestOpen(x);
+                        // From here on it is a burrow like any other.
+                        if (under >= stair && recipe.BurrowRows.Contains(under))
+                            break;
+                        for (int y = lowest; y <= plan.Surface[x]; y++)
+                            if (IsOpen(x, y) != (y >= stair && y < stair + recipe.TunnelHeight
+                                || recipe.BurrowRows.Contains(under) && y >= under && y < under + recipe.TunnelHeight))
+                                return $"the burrow at column {x} is open or closed at row {y}, beside its stairs";
+                        ways.Add(x);
+                    }
             }
-            int lowest = Array.Find(recipe.Areas, land => land.Ground == BlockKind.MeadowSoil).Down;
             for (int x = layout.Parts[0].X; x <= layout.Parts[layout.Parts.Count - 1].Right; x++)
             {
                 if (ways.Contains(x))
                     continue;
-                int feet = lowest;
-                while (feet <= plan.Surface[x] && world[new Spot(x, feet)].IsSolid)
-                    feet++;
+                int feet = LowestOpen(x);
                 if (feet > plan.Surface[x])
                     continue;
                 int over = feet;
-                while (over <= plan.Surface[x] && !world[new Spot(x, over)].IsSolid)
+                while (over <= plan.Surface[x] && IsOpen(x, over))
                     over++;
                 bool isWhole = plan.Surface[x] - over + 1 >= Roof;
                 for (int y = over; y <= plan.Surface[x]; y++)
-                    isWhole &= world[new Spot(x, y)].IsSolid;
+                    isWhole &= !IsOpen(x, y);
                 if (!recipe.BurrowRows.Contains(feet) || over - feet != recipe.TunnelHeight && over - feet != recipe.DenHeight || !isWhole)
                     return $"the burrow at column {x} is open or too near to the grass, in rows {feet} to {over - 1}";
             }
