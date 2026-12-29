@@ -9,9 +9,9 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 2. **The Unity half is assembled but uncompiled:** `feat/unity-world` (`8eb956d6`, `Messages 78`). Keep it off `next-playtest` until Unity compiles it ([decision 77](../decisions.md)).
 3. **No Unity, no `dotnet` on this PC** (tests on GitHub with `-f only`); **never `git fetch --depth`**; **no subagents**; docs/pictures carry `[skip ci]`.
 
-## All roles — one line each (2026-12-29, 14:15, Asia/Manila)
+## All roles — one line each (2026-12-29, 14:20, Asia/Manila)
 
-Working now: Producer and three helpers of the Producer (the ground of the Small World; the Oiler, slice 1 of #103; the side-land Gulps). "Free" means ready, waiting for memory or a place.
+Working now: Producer, Writer Designer and four helpers of the Producer (the ores, `3b`, on `feat/small-ore`; the Oiler, slice 1 of #103, on `feat/oiler`; the Chime Mite, slice 4 of #103, on `feat/chime-mite`; the side-land Gulps). "Free" means ready, waiting for memory or a place.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
@@ -21,8 +21,8 @@ Working now: Producer and three helpers of the Producer (the ground of the Small
 | **Game Designer** | Paused | Nothing unfinished | A look at the ticket for the Wheelhouse |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Paused | Nothing unfinished | The two side-land Gulps, to judge |
-| **Writer Designer** | Free | The ticket for `3c`, the Wheelhouse and the City, is merged (#103) | Review of slices 7 to 9 of `feat/small-ground`, or of the Oiler |
-| **Lead Programmer** | Paused | `trial/finds` and `trial/small` are pushed and green | Review of slices 7 to 9 of `feat/small-ground` |
+| **Writer Designer** | Working | Review of slices 7 to 9 of `feat/small-ground` and its mends | Review of the Oiler |
+| **Lead Programmer** | Paused | `trial/finds` and `trial/small` are pushed and green | Review of the join on `trial/small` |
 | **Item Programmer** | Paused | The Brewing Shelf is finished and green (`938aa507`); its count runs | What the count finds |
 | **Artist and Animator** | Paused | Nothing unfinished | *Lucky Gulp* and the three bees |
 | **UI/UX Designer** | Paused | The parts of the snow and sand Gulps are painted (`art/painted-side-gulps`); a helper cuts them | — |
