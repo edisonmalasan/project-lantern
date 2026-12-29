@@ -298,7 +298,7 @@ namespace Lantern.Tests.Rules
                     for (int x = way.Space.X; x <= way.Space.Right; x++)
                     {
                         int y = way.Space.Top + 1;
-                        while (y < 430 && !made.World[new Spot(x, y)].IsSolid)
+                        while (y < 430 && !MeadowBurrowsTests.IsWhole(made.World, new Spot(x, y)))
                             y++;
                         Assert.IsFalse(IsLoose(new Spot(x, y)), $"{made.Of}: {made.World[new Spot(x, y)].Kind} at {x}, {y} over {way.Space}");
                     }
