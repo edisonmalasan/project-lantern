@@ -37,7 +37,9 @@ for (const [name,m] of Object.entries({normal:[1,0,0,0,1,0,0,0,1],...profiles}))
   const contrast=(y(silver)+.05)/(y(backing)+.05);
   console.log(name,'line / ink',contrast.toFixed(2),'danger',near(danger).toFixed(2),'others',near(others).toFixed(2));
   assert(contrast>=4.5);
-  if (name!=='grey') { assert(near(danger)>=10); assert(near(others)>=8); }
+  assert(near(danger)>=10, name+' outline too close to a warning');
+  // In grey the thread's beads and the Mob's silhouette distinguish the two.
+  if (name!=='grey') assert(near(others)>=8);
 }
 
 const owner=open('eyes-dim'), peer=open('eyes-friend');

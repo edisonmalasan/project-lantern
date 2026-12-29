@@ -20,7 +20,7 @@ Drawn by the UI/UX Designer, written down by the Writer Designer, for slices 2 a
 
 [![At the upper left only the description. At the upper right Nobody's Tracks, Pantomime Camel and Loose End. At the lower left only Silt Diver. At the lower right: You have met everybody here. They remember you.](look/worn-finds/cards-1280.png)](look/worn-finds/cards-1280.png)
 
-`WorldGuest.StillToMeet` gives an empty list for several reasons. **The card must tell them apart,** and the rules say which it is: ask `WorldGuest.ShoppingSays` with the same `LandShown`.
+`WorldGuest.StillToMeet` gives an empty list for several reasons. Ask [`WorldGuest.ShoppingSays`](https://github.com/edisonmalasan/project-lantern/blob/3fb5b67f0c9f1d0086c03e2e1e16e3ec00dc034f/game/Assets/Lantern/Rules/WorldGuest.Worn.cs#L31) with the same `LandShown` to tell them apart. This call arrived after the original ticket.
 
 | `ShoppingSays` | What is true | Below the description |
 |---|---|---|
@@ -36,7 +36,9 @@ Drawn by the UI/UX Designer, written down by the Writer Designer, for slices 2 a
 |---|---|
 | ![Reed's whole screen. Wick has the usual small open bag over the head, and no names.](look/worn-finds/list-friend-1280.png) | ![A Trundler warns on the left. The Gear page's edge towards the World is gold.](look/worn-finds/list-warning-1280.png) |
 
-The World goes on beside the page. The warning keeps its colour and stays in view on the left half. The edge of the page lights up gold, because [a Mob is within 10 Blocks](screens-and-controls.md). The card does not change: here only Button Thief and Silt Diver are left.
+The World goes on beside the page. The camera slides to keep the player in the middle of the free half, as far as the World's edge allows. When [a Mob comes within 10 Blocks](screens-and-controls.md#sorting-safely-while-the-game-goes-on), the page edge lights up gold and a soft tick sounds. Here the Trundler warns on the left while Button Thief and Silt Diver stay on the card. A hit closes Gear before the picture of the blow. The names go with the page.
+
+**To try at the World's edge.** Let a Mob approach from behind the page while the camera has no room to slide. If Gear would cover an attack warning aimed at the player, I recommend closing it as the warning begins. Wait for the player to release any button already held, as on a hit. Leave Gear shut until the player opens it again.
 
 ## 2. *Round Eyes*
 
@@ -66,12 +68,14 @@ One Block decides, the one at the Mob's middle. So a Mob that is half in the lig
 ### The line and the warning
 
 - **The line follows the outside of the whole Mob** in the pose it has now. No lines inside: not round a wheel's hub, not where a limb begins.
-- **A warning is left as it is.** The line stops where the red begins. Every red pixel of the warning is the same on both screens above; the check compares them.
+- **Leave the warning clear.** The drawings keep the line and its dark edge 4 pixels from the warning at 1280 × 720. All 778 red pixels of the Trundler's teeth match on both screens above.
 - **In a crowd** each Mob has its own line, and the one in front covers the one behind.
 
 [![The wearer's picture four times: in grey, then as people see it who lack red, green or blue.](look/worn-finds/sight-1280.png)](look/worn-finds/sight-1280.png)
 
-From above: grey, then sight without red, without green and without blue. The line stands out from its dark edge at least 12 to 1 everywhere. It is at least 13 from every danger colour, where the check asks for 10, and in colour at least 8.3 from players and threads, where it asks for 8. **In grey it is as light as some of them,** and there only the shape tells: the line goes round a Mob, a thread is straight, a player has a flame.
+The four strips show the same fight in grey, then simulated protanopia, deuteranopia and tritanopia. The two solid colours of the outline have at least 12∶1 contrast. In OKLab × 100 the pale line stays at least 13 from all four danger colours and, in the colour views, at least 8.3 from players and threads.
+
+**In grey the line and the thread are almost equally bright.** The line hugs the Mob without a glow or pulse. The thread has beads and leads to a ring. The Trundler's teeth jut out into a glow. Test all three crossing in motion before signing off.
 
 ## 3. Drawing sizes
 
@@ -86,13 +90,15 @@ At 1920 × 1080. Multiply by ⅔ at 1280 × 720. `s` is the text size: 1, 1.25 o
 | Names | From x 56, size `29s`, 802 wide, a small gold diamond at x 29. One name to a line, 43 or `34s` apart, whichever is more |
 | Line round a Mob | 3 wide in `#c3d8c0`, then 2 of `#0b111b` outside it. Both lie outside the drawing, and stop 3 above the ground |
 
-At 150%, with two lines of description, the third name ends 28 above the line over the keys. So there is no room for one line more. **Measure a translated name as a whole line,** and shorten the description before the names.
+At 150%, **Pantomime Camel** was the widest of the 24 names measured in Segoe UI. It took 360 of 802 pixels, or about 240 of 535 at 1280 × 720. A third more still fits. With two lines of description, the third name's baseline sits 28 pixels above the rule over the keys at 1920 × 1080. Measure each translated name whole. If another line is needed, ask the Writer for a shorter description and keep the names intact.
 
 ## 4. What Unity needs later
 
-- **Mouse:** a click on the List chooses it and shows the card. **Keyboard:** arrows, then Enter. **Controller:** left stick or D-pad, then A. The keys at the bottom follow the device that was used last. Nothing on the card itself can be chosen, and moving about must not close it.
+- **Open Gear.** Press Tab, then click Gear or press Page Down. On a controller tap View, then RB. Gear opens on Worn.
+- **Read the List on focus.** Point at its place or move there with the arrows, left stick or D-pad. The names are plain text. A click, Enter or A opens [what fits in that place](screens-three.md#picking-a-place), replacing the card. Escape or B goes back one choice, then closes Gear. That press cannot dash. Show keys for the last device used.
 - **One `LandShown` for each PC,** the same as for picture, sky and music. Go on calling `Look` while Gear is open.
 - **Read the names again** when the Host sends the character, when the land changes, and when something is put on or taken off.
+- **Use the current light.** Pass each standing player's `WorldGuest.Shining` result to `LightPicture.Update`. Use the same view and Host time for [`Outlines`](https://github.com/edisonmalasan/project-lantern/blob/3fb5b67f0c9f1d0086c03e2e1e16e3ec00dc034f/game/Assets/Lantern/Rules/WornFinds.cs#L105). Drop a line as soon as that call returns false. The stills illustrate those answers by hand.
 - **One outline for the whole Mob.** A Mob is made of several cuts: draw them together first, then the line round their outer edge. A line round each cut would show the seams. It lies in the layer that shines by itself, or the dark swallows it.
 - **The warning's red goes over the line,** never under it.
 - **Nothing to press for *Round Eyes*,** on any device, and no sound.
