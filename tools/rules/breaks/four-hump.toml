@@ -481,8 +481,8 @@ new = "if (refusal == Refusal.None && slot < Chest.Places)\n                    
 [[break]]
 name = "the larger World has no basin"
 file = "game/Assets/Lantern/Rules/FourHump.cs"
-old = "world.Width == WorldRecipe.Larger.Width"
-new = "world.Width != WorldRecipe.Larger.Width"
+old = "SmallLayouts.In(world, plan)?.Lands"
+new = "SmallLayouts.In(world, plan?.Small == null ? null : plan)?.Lands"
 
 [[break]]
 name = "the mirrored basin is not mirrored"

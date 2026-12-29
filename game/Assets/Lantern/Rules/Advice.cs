@@ -40,11 +40,10 @@ namespace Lantern.Rules
             if (plan == null)
                 return new AdvicePlaces();
             bool hasGreen = plan.Finds.Exists(find => find.Kind == FindKind.EmptyPlot);
-            if (world.Width != WorldRecipe.Larger.Width)
+            if (!(SmallLayouts.In(world, plan) is (SmallLayouts lands, int flatRow)))
                 return new AdvicePlaces(true, hasGreen);
-            SidePart[] parts = SideLayout.Draw(plan.Seed, plan.Attempt).SelectMany(side => side.Parts).ToArray();
-            SidePart fall = parts.Single(part => part.Kind == SideKind.FrozenFall), sand = parts.Single(part => part.Kind == SideKind.SandglassGround);
-            int above = WorldRecipe.Larger.FlatRow + 1;
+            SidePart fall = lands.SideOf(SideKind.FrozenFall), sand = lands.SideOf(SideKind.SandglassGround);
+            int above = flatRow + 1;
             return new AdvicePlaces(true, hasGreen,
                 new Area(fall.Flipped ? fall.X : fall.X + WorldMaker.RingingField, above, fall.Width - WorldMaker.RingingField, 16),
                 new Area(sand.X, above, sand.Width, 20));

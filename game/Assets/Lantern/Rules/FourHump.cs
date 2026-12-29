@@ -104,9 +104,7 @@ namespace Lantern.Rules
 
         public static Spot? Water(World world, WorldObjects objects, WorldPlan plan, Spot start)
         {
-            SidePart? basin = plan != null && world.Width == WorldRecipe.Larger.Width
-                ? SideLayout.Draw(plan.Seed, plan.Attempt).SelectMany(side => side.Parts).Single(p => p.Kind == SideKind.SandglassGround)
-                : (SidePart?)null;
+            SidePart? basin = SmallLayouts.In(world, plan)?.Lands.SideOf(SideKind.SandglassGround);
 
             // Count surface columns on each side. Only the 21 possible landings need a full clearance check.
             var left = Side(-1);
@@ -122,7 +120,7 @@ namespace Lantern.Rules
                 {
                     int y = Surface(world, x);
                     var place = new Spot(x, y);
-                    if (y < world.LowestGround || y >= world.Height || LandTable.Real.At(world, objects, place).Land != LandKind.SingingDunes)
+                    if (y < 0 || y >= world.Height || LandTable.Real.At(world, objects, place).Land != LandKind.SingingDunes)
                         continue;
                     count++;
                     int away = Math.Abs(x - start.X);
@@ -143,7 +141,8 @@ namespace Lantern.Rules
 
         internal static int Surface(World world, int x)
         {
-            for (int y = world.Height - 1; y >= world.LowestGround - 1 && y >= 0; y--)
+            // In a Small World a dry basin lies lower than what counts as the surface.
+            for (int y = world.Height - 1; y >= Math.Min(world.LowestGround, world.SkyFrom) - 1 && y >= 0; y--)
                 if (world[new Spot(x, y)].CarriesFeet)
                     return y + 1;
             return -1;

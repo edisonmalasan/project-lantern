@@ -1,4 +1,5 @@
 # Small ground, 3a.2 slice 1.
+does_not_count = ["TheSameSeedGivesTheSameSmallWorldForEver"]
 [[break]]
 name = "forget the last reserved column"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"

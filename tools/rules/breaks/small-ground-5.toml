@@ -1,5 +1,5 @@
 # Small ground, 3a.2 slice 5: snow and sand, the ways at 386, the ice hall and the tomb.
-does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver", "TheSameSeedGivesTheSamePlanForEver"]
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver", "TheSameSeedGivesTheSamePlanForEver", "TheSameSeedGivesTheSameSmallWorldForEver"]
 
 [[break]]
 name = "the ground of the side lands ends at 340"

@@ -44,15 +44,15 @@ new = "fall.Width, 16"
 
 [[break]]
 name = "the places are those of another seed"
-file = "game/Assets/Lantern/Rules/Advice.cs"
-old = "SideLayout.Draw(plan.Seed, plan.Attempt)"
-new = "SideLayout.Draw(plan.Seed + 1, plan.Attempt)"
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
+old = "meadow, SideLayout.Draw(plan.Seed, plan.Attempt)"
+new = "meadow, SideLayout.Draw(plan.Seed + 1, plan.Attempt)"
 
 [[break]]
 name = "the places begin a row too high"
 file = "game/Assets/Lantern/Rules/Advice.cs"
-old = "WorldRecipe.Larger.FlatRow + 1;"
-new = "WorldRecipe.Larger.FlatRow + 2;"
+old = "int above = flatRow + 1;"
+new = "int above = flatRow + 2;"
 
 [[break]]
 name = "the wood is as high as the hill"

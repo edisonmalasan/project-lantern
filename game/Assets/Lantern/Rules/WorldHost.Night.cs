@@ -52,15 +52,12 @@ namespace Lantern.Rules
 
         internal static Area? FindStallPlot(World world, WorldPlan plan)
         {
-            if (plan == null || world.Width != WorldRecipe.Larger.Width)
+            if (!(SmallLayouts.In(world, plan) is (SmallLayouts lands, int flatRow)))
                 return null;
-            MeadowLayout layout = MeadowLayout.Draw(plan.Seed, plan.Attempt);
-            if (plan.Belfry.X < plan.Start.X)
-                layout = layout.Mirrored();
-            foreach (MeadowPart part in layout.Parts)
+            foreach (MeadowPart part in lands.Meadow.Parts)
                 if (part.Kind == MeadowKind.StallPlot)
                 {
-                    Area plot = WorldMaker.StallPlotIn(part, WorldRecipe.Larger.FlatRow);
+                    Area plot = WorldMaker.StallPlotIn(part, flatRow);
                     return plan.Reserved.Any(one => one.X == plot.X && one.Y == plot.Y
                         && one.Width == plot.Width && one.Height == plot.Height) ? plot : (Area?)null;
                 }

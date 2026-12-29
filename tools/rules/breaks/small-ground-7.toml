@@ -1,5 +1,5 @@
 # Small ground, 3a.2 slice 7: the City's row, Peg, the Lampcap Cellars, the Lamplighter's Room, the finds and the slopes.
-does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver", "TheSameSeedGivesTheSamePlanForEver"]
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver", "TheSameSeedGivesTheSamePlanForEver", "TheSameSeedGivesTheSameSmallWorldForEver"]
 
 [[break]]
 name = "the row begins at slot 15"

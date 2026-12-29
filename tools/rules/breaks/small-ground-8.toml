@@ -1,0 +1,50 @@
+# Small ground, 3a.2 slice 8: who reads the old columns.
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver", "TheSameSeedGivesTheSamePlanForEver", "TheSameSeedGivesTheSameSmallWorldForEver"]
+
+[[break]]
+name = "Crumb knows only the places of 800"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "if (!(SmallLayouts.In(world, plan) is (SmallLayouts lands, int flatRow)))"
+new = "if (world.Width != WorldRecipe.Larger.Width || !(SmallLayouts.In(world, plan) is (SmallLayouts lands, int flatRow)))"
+
+[[break]]
+name = "the Night has a stall only in a World of 800"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = "if (!(SmallLayouts.In(world, plan) is (SmallLayouts lands, int flatRow)))"
+new = "if (world.Width != WorldRecipe.Larger.Width || !(SmallLayouts.In(world, plan) is (SmallLayouts lands, int flatRow)))"
+
+[[break]]
+name = "Four-Hump knows the basin only in a World of 800"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "SmallLayouts.In(world, plan)?.Lands"
+new = "SmallLayouts.In(world, world.Width == WorldRecipe.Larger.Width ? plan : null)?.Lands"
+
+[[break]]
+name = "what lies under the surface is no ground for Four-Hump"
+file = "game/Assets/Lantern/Rules/FourHump.cs"
+old = "Math.Min(world.LowestGround, world.SkyFrom) - 1"
+new = "world.LowestGround - 1"
+
+[[break]]
+name = "the lands of a turned World are not turned"
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
+old = "return (Of(plan.Seed, plan.Attempt, plan.Small), SmallPlaces.FlatRow);"
+new = "return (Draw(plan.Seed, plan.Attempt), SmallPlaces.FlatRow);"
+
+[[break]]
+name = "the row stays that of 800"
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
+old = "return (Of(plan.Seed, plan.Attempt, plan.Small), SmallPlaces.FlatRow);"
+new = "return (Of(plan.Seed, plan.Attempt, plan.Small), WorldRecipe.Larger.FlatRow);"
+
+[[break]]
+name = "the lands are those of the first attempt"
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
+old = "SideLayout.Draw(plan.Seed, plan.Attempt)), WorldRecipe.Larger.FlatRow);"
+new = "SideLayout.Draw(plan.Seed, 0)), WorldRecipe.Larger.FlatRow);"
+
+[[break]]
+name = "the Meadow of 800 does not turn with its Belfry"
+file = "game/Assets/Lantern/Rules/Making/SmallLayouts.cs"
+old = "plan.Belfry.X < plan.Start.X ? meadow.Mirrored() : meadow"
+new = "meadow"

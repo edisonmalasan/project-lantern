@@ -340,6 +340,8 @@ Four places outside the maker know only a World 800 wide. In a Small one they fi
 
 *Planted mistakes:* the width of `Larger` is asked in one of the three; the layout is not turned; the row stays 191.
 
+As built: all three ask `SmallLayouts.In(world, plan)`, which gives the drawn lands in the columns of the World and its level row, in a World of 800 too. The basin of Old Sandglass lies three rows under the surface of 420, so Four-Hump looks for ground down to `SkyFrom`, the lowest dry ground. In a World of 800 both are the same row. The fixed numbers are in `SmallReadersTests`.
+
 Then a few lines in CLAUDE.md beside `WorldMaker`: that Small is made west to east and turned last, that a floor in the sheets is a Block, and how `world.py --small` is run.
 
 ---

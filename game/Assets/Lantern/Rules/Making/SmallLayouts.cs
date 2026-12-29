@@ -27,6 +27,24 @@ namespace Lantern.Rules
                 : drawn;
         }
 
+        /// <summary>
+        /// The drawn lands of a World that the World maker made, in its own columns, and the row of its level ground: of one of
+        /// 800 and of a Small one. Null for every other.
+        /// </summary>
+        internal static (SmallLayouts Lands, int FlatRow)? In(World world, WorldPlan plan)
+        {
+            if (plan?.Small != null)
+                return (Of(plan.Seed, plan.Attempt, plan.Small), SmallPlaces.FlatRow);
+            if (plan == null || world.Width != WorldRecipe.Larger.Width)
+                return null;
+            // There only the Meadow turns with the Belfry.
+            MeadowLayout meadow = MeadowLayout.Draw(plan.Seed, plan.Attempt);
+            return (new SmallLayouts(plan.Belfry.X < plan.Start.X ? meadow.Mirrored() : meadow, SideLayout.Draw(plan.Seed, plan.Attempt)), WorldRecipe.Larger.FlatRow);
+        }
+
+        /// <summary>The one part of this kind in the two side lands.</summary>
+        internal SidePart SideOf(SideKind kind) => Sides.SelectMany(side => side.Parts).Single(part => part.Kind == kind);
+
         // The Plan itself starts with these, before turning the whole World round.
         internal static SmallLayouts Draw(ulong seed, int attempt)
         {
