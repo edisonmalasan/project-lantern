@@ -35,8 +35,9 @@ SLOW = ["CityChambersTests", "CityFindsTests", "MeadowBurrowsTests", "LargerWorl
 ALONE = ["LowNoteTests.AStrikeAndItsListeningTakeLessThan1Ms"]
 # Printed when it is this run's turn and all is built. break_rules.py waits for it.
 BEGIN = "The tests begin."
-# No tests found would otherwise count as a pass.
-AT_LEAST_ONE = ["--", "RunConfiguration.TreatNoTestsAsError=true"]
+# No tests found would otherwise count as a pass. And where more than 2000 tests are chosen, NUnit would run every test
+# there is and only leave the others out of its answer: a part would then take as long as all four.
+AT_LEAST_ONE = ["--", "RunConfiguration.TreatNoTestsAsError=true", "NUnit.AssemblySelectLimit=1000000"]
 
 
 def dotnet():
