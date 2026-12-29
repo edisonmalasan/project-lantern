@@ -31,9 +31,18 @@ namespace Lantern.Tests.Rules
 
         public bool IsQuiet => messages.Count == 0;
 
+        // Force one reliable retry in addition to the usual losses.
+        public byte? LoseNext;
+
         public void Send(double now, byte[] what)
         {
-            last = Math.Max(last, now + OneWay + (random.Next(50) == 0 ? LostComesLater : 0));
+            bool retry = random.Next(50) == 0;
+            if (LoseNext != null && what[0] == LoseNext)
+            {
+                retry = true;
+                LoseNext = null;
+            }
+            last = Math.Max(last, now + OneWay + (retry ? LostComesLater : 0));
             messages.Enqueue((last, what));
             Sent.Add(what);
             Bytes += what.Length;
