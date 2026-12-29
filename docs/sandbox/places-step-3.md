@@ -90,7 +90,7 @@ Fixed within the City, 914–977 × 348–373. Origin (914,348). Pipe brick shel
 15-16  ##............................................................##
    14  ##------..................------------..................------##
 12-13  ##............................................................##
-   11  ##------....========....................................------##
+   11  ##----------========................................----------##
  9-10  ##............................................................##
     8  ##------................................................------##
   6-7  ##............................................................##
@@ -100,7 +100,7 @@ Fixed within the City, 914–977 × 348–373. Origin (914,348). Pipe brick shel
   0-1  ################################################################
 ```
 
-`=` eight Platforms at left rest. Move their left edge from 12 to 44 on row 11 in the Bright and back in the Dim, uniformly by the World clock. At WorldClock.IntoDay t in seconds the left edge is 12 + 32t/900 through t = 900, then 44 − 32(t − 900)/540. Test x = 12, 28, 44, 28 at t = 0, 450, 900, 1170. Keep fractional positions. Carry a standing rider by that change in x until jumping, dropping or blocked. Stop the rider at a wall, never crush. On load or join draw at t without applying earlier travel. No second set at rest. Reach the middle shelf from the moving ledge. The side teeth and the ground work with the clock stopped. Keep the lower six rows over the street free of solids, with 48 clear columns between the teeth. Try a body 2 × 3 from both sides. The hooks hang from the roof on short links.
+`=` eight Platforms at left rest. Move their left edge from 12 to 44 on row 11 in the Bright and back in the Dim, uniformly by the World clock. At WorldClock.IntoDay t in seconds the left edge is 12 + 32t/900 through t = 900, then 44 − 32(t − 900)/540. Test x = 12, 28, 44, 28 at t = 0, 450, 900, 1170. Keep fractional positions. Carry a standing rider by that change in x until jumping, dropping or blocked. Stop the rider at a wall, never crush. On load or join draw at t without applying earlier travel. No second set at rest. The teeth on row 11 are 10 wide, 4 wider than the others, so that the ledge at rest touches them (**Trial**, Producer, 2026-12-29). Reach the middle shelf from the moving ledge. The side teeth and the ground work with the clock stopped. Keep the lower six rows over the street free of solids, with 48 clear columns between the teeth. Try a body 2 × 3 from both sides. The hooks hang from the roof on short links.
 
 ### Dry today · 3b.3, C33–34
 

@@ -201,7 +201,7 @@ All of this is **Trial:** the Mob sheet has one sentence about it.
 | **Its line** | Stage 3, a swarm: 18 health, hit 34, 0.7 × 0.7, climbs at 5 on floor, wall and ceiling, warning 0.6, rest 1.2, 2 coins |
 | **It hangs** | On a ceiling, as a crystal, and does nothing (`Sleeps`), until a player is within 9 with a free line (**Trial**), or it hears a ring |
 | **It leaps** | Straight, 5 far, at 12 a second (**Trial**). It hurts on the way, each player once, and ends at a Block. Then it falls to whatever is under it |
-| **A ring** | **Whoever hits one makes it ring, whether it is beaten or not.** All others within 6 of that place turn to it, warn 0.6 s and leap where the sound was, not where anybody is now. A crystal that a thread takes hold of rings just so |
+| **A ring** | **Whoever hits one makes it ring, whether it is beaten or not.** All others within 6 of that place turn to it, warn 0.6 s and leap where the sound was, not where anybody is now. **A crystal that a thread takes hold of is heard within 10 (Trial),** so that it wakes those on the ceiling |
 | **They come** | 4 to 8 together, all or none, on a ceiling. **As many as there is room for:** alone that is 4 or 5, for [5 Mobs are the most](mobs.md) near one player underground. With fewer than 4 places free none comes |
 | **Drops** | Glass, 1 each, always. Gem, 1 in 20, with Luck |
 
@@ -209,13 +209,13 @@ All of this is **Trial:** the Mob sheet has one sentence about it.
 2. *Given* two players, *then* up to 7 come; the size is drawn once, then cut to the room there is.
 3. *Given* mites at 5.9 and 6.1 from one that is hit, *then* the first leaps there after 0.6 s and the second does not move.
 4. *Given* a player who hits one and steps 3 aside, *then* nobody hits them.
-5. *Given* a crystal rung while they are awake, *then* all within 6 of it leap to it, and each lands after 5 at most.
+5. *Given* the real room and mites that hang at row 265, *when* the crystal at column 1168 is rung, *then* one whose middle is 4.0 columns aside (9.99 away) wakes, warns and leaps towards it, and one 4.1 aside (10.03) hangs on. The leap ends after 5, in the air, and it falls to the floor. A mite that is hit is still heard within 6 only.
 6. *Given* one is ringing already or is in its leap, *then* a second ring does not start its warning again: no player can keep them still by ringing.
 7. *Given* one that dies of a fire, a trap or a Helper, *then* fire rings nothing, the other two do.
 8. A blow through three rings three times, from three places; each mite goes to the nearest.
 9. A thread on one holds it as any small Mob; it is no hook.
 
-*Planted mistakes:* the beaten one is silent; the radius is 5; they leap at the player; group of 3; the group takes no account of the 5; gem without Luck; 1 to 3 glass; a leap 6 far; a ring begins the warning again; fire rings; they come on the floor.
+*Planted mistakes:* the beaten one is silent; the radius is 5; a crystal is heard within 6; a mite within 10; they leap at the player; group of 3; the group takes no account of the 5; gem without Luck; 1 to 3 glass; a leap 6 far; a ring begins the warning again; fire rings; they come on the floor.
 
 *Sent:* their states. *Saved:* nothing. *Unity later:* crystal or mite? One must see it by a second look and hear it by a click. The ring as a circle, so that nobody needs the sound.
 
@@ -281,7 +281,7 @@ Eight Platforms side by side that are no Blocks. **Every PC works out where they
 
 *Sent:* its time when it is switched and to whoever joins; on or off goes with the object. *Saved:* one number.
 
-*Unity later:* **the tune does not exist yet.** The file must be able to begin in the middle. With the sound off one sees it: the cylinder turns, and the chandeliers may nod.
+*Unity later:* **the tune does not exist yet;** it is [brief 3c](../agents/briefs.md#3c-sound-composer-next-3-2026-12-30-the-tune-of-the-sunk-ballroom). The file must be able to begin in the middle. With the sound off one sees it: the cylinder turns, and the chandeliers may nod.
 
 ### Slice 8: the Wheelhouse stands in the World
 
@@ -291,8 +291,8 @@ Eight Platforms side by side that are no Blocks. **Every PC works out where they
 
 1. C67 takes the room, both ways round: each Spot is as drawn, no Block where `=` is.
 2. *Given* the street, *then* one walks through both doors and out again, also a body of 2 × 3, and the rows 351–356 between the teeth are free of solids.
-3. *Given* the clock stands still, *then* all twelve teeth are reached on foot, from either side. The middle shelf is not: with the thread it is, over the hooks from row 365 up.
-4. *Given* the ledge at 14 to 42, *then* one gets from it onto the shelf on foot.
+3. The teeth on row 11 are 10 wide, the others 6 (**Trial**). *Given* the clock stands still, *then* all twelve teeth are reached on foot, from either side. The middle shelf is not: with the thread it is, over the hooks from row 365 up.
+4. *Given* the ledge at either end, *then* it touches the teeth and one walks onto it. *Given* it at 14 to 42, *then* one gets from it onto the shelf on foot.
 5. *Given* any Spot in the room, *then* its land is the Wheelhouse, with every brick dug away too. One column outside it is the Sunk City. Finds and letters say Sunk City for both.
 6. *Given* 1000 draws there, *then* only these two come. In the City round it none of them.
 7. The steam valve's area (946,350), 20 × 8, holds nothing but its floor.
@@ -356,16 +356,16 @@ A pipe of pipe brick from the upper road down to the lower. The floor at 250 is 
 
 | | Pages | What I chose |
 |---|---|---|
-| 1 | The ledge is ["a shortcut"](places-step-3.md#wheelhouse--3c12) and one reaches the shelf from it. But it takes 15 minutes for 32 Blocks, and at 12 it is 4 Blocks from the teeth. With gaps of 5 one can step onto it on foot in **90 s of the 1440 of a day** | Build it as drawn. It is a thing to notice and a ride for whoever waits; the thread is the way. **The Level Designer should look:** teeth on row 11 that are 4 wider on each side would make it 450 s, 7½ of the 24 minutes |
+| 1 | The ledge is ["a shortcut"](places-step-3.md#wheelhouse--3c12) and one reaches the shelf from it. But it takes 15 minutes for 32 Blocks, and at 12 it is 4 Blocks from the teeth. With gaps of 5 one can step onto it on foot in **90 s of the 1440 of a day** | **The teeth on row 11 are 4 wider,** 10 in all: then it is 450 s, 7½ of the 24 minutes. Trial (Producer). The Level Designer looks at it on 3 January; slice 8 does not wait |
 | 2 | [The living World](living-world.md#which-blocks-and-how-many) counts 190 pipe bricks for the Wheelhouse, [the lands](lands.md) give it a rectangle | The rectangle. Counted: at 128 of 180 places in the hall the window holds fewer than 190, so the land would change as one walks |
 | 3 | The rooms "do not create four more lands", but Mobs come by land | A small land that is `PartOf` a real one: section 4 |
 | 4 | [The Mob table](mobs.md) has a Wick Snipper in the dark Wheelhouse, Downpipes in the Pipe, and plain Deep Halls | [The numbers of step 3](step-3-numbers.md) are newer: 50/50, 100, 50/50. The Pipe is in the Caverns and gets whoever comes there |
 | 5 | A swarm gives its material [1 time in 4](mob-numbers.md), the Chime Mite "always" glass | Always, but 1 and not 1 to 3. The Mob's own line counts |
 | 6 | A group of 4 to 8, but at most 5 Mobs near one player underground | The group is cut to what fits and never smaller than 4 |
-| 7 | All within 6 hear a ring. The crystals hang on 256, the ceiling is at 265: **no mite that still hangs ever hears a crystal** (9.15 away) | Keep 6. The crystal helps once they are awake and come along wall and floor. **The Game Designer should look:** 10 for a crystal would wake them on purpose from afar |
+| 7 | All within 6 hear a ring. The crystals hang on 256, the ceiling is at 265: **no mite that still hangs ever hears a crystal** (9.15 away) | **A crystal is heard within 10,** a mite within 6 as before. Trial (Producer) |
 | 8 | Stilt Wheel "34, heavy 68" | The stamp is the heavy one and its only attack. Its 0.8 s are enough: the [rule](mobs.md) asks 0.8 of a heavy hit. The 0.9 in step 3's numbers is for the creatures of the small lands |
 | 9 | Boiler Suit boots, Slick shot and Folding Wheel are drops, but none exists in 3c | Nothing in their place, but one more oil for the shot, as the Downpipe does with its pipe. Whoever builds the thing adds the drop. No card promises it earlier |
-| 10 | `numbers.md` says the next free Mob is 47. [The Caverns' sheet](first-lands-mobs.md) has given 45 to 50 to its six, and 45 and 46 are now the Night's | **Chime Mite 51.** Then 47 to 50 stay with their owners, and only Cave Gulp and Nine Hundred Years need new ones |
+| 10 | `numbers.md` says the next free Mob is 47. [The Caverns' sheet](first-lands-mobs.md) has given 45 to 50 to its six, and 45 and 46 are now the Night's | **Chime Mite 51,** Cave Gulp 52, Nine Hundred Years 53. 47 to 50 stay with their owners. The next free one is 54 |
 | 11 | Marble is [step 5](crafting-and-home.md), the Ballroom stands in step 3 | Lay it now, as 3b lays the later metals |
 | 12 | Gem Lamp, Shadow Show and Door Hook are kept for these chests, but "ordinary contents until then" | Ordinary chests from the start. Whoever has opened one before the later step does not get it there: Door Hook has [its second source](finds.md) already, **Shadow Show and the Gem Lamp each need one** when they are built |
 | 13 | Wheel parts are "found in the Wheelhouse", music boxes "in the Ballroom", gems in the Cave's ground | None of the three sheets of places has a Spot for them, and no recipe of step 3 needs one. Gems come from the mites. The other two wait for the step that uses them |
@@ -397,10 +397,14 @@ By a script outside the repository, the one of the Sunk City: the Plans of seeds
 
 ---
 
-## 8. Questions
+## 8. Decided
 
-1. **Producer:** three small lands with `PartOf`, or shall the Host draw Mobs by the Plan's rooms? I recommend the lands: they are saved and sent already, and music and sky will ask the same.
-2. **Producer:** marble now, 144 Blocks in the floor? I recommend yes.
-3. **Producer:** riding (slice 3) is the largest unknown and nothing waits for it. I recommend building it last of the free ones, and leaving it out if time is short.
-4. **Level Designer:** the ledge's 90 seconds (1) and the crystals out of the mites' hearing (7, with the **Game Designer**). The build waits for neither.
-5. **Audio:** a tune for the Ballroom that can begin anywhere.
+By the Producer, 2026-12-29. **No question is open.**
+
+1. Three small lands, each `PartOf` a real one (section 4).
+2. Marble in the Ballroom's floor now.
+3. Riding is the last of the free slices, and nothing waits for it.
+4. The teeth on row 11 are 4 wider. Trial.
+5. A crystal is heard within 10. Trial.
+6. The tune is [brief 3c](../agents/briefs.md#3c-sound-composer-next-3-2026-12-30-the-tune-of-the-sunk-ballroom) for the Sound Composer.
+7. Mob numbers: Oiler 9, Stilt Wheel 10, Chime Mite 51.

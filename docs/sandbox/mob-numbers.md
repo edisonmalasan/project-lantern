@@ -245,7 +245,7 @@ The lost things are **not Mobs until they are cross.** Calm ones cannot be hurt:
 
 | Mob | Step | Stage | Size | Health | Hit | Warning, s | Rest, s | Speed | Its attack | Best answer |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Chime Mite** | 3 | 3 | swarm | 18 | 34 | 0.6 | 1.2 | 5, on walls too | Hangs like a crystal. **Hit one, and it rings: all within 6 leap where the sound was,** 5 far | Ring a crystal with your thread: they leap there, and you stand elsewhere |
+| **Chime Mite** | 3 | 3 | swarm | 18 | 34 | 0.6 | 1.2 | 5, on walls too | Hangs like a crystal. **Hit one, and it rings: all within 6 leap where the sound was,** 5 far | Ring a crystal with your thread: those within 10 leap that way, and you stand elsewhere |
 
 | Mob | Always | Second thing | Special thing, odds |
 |---|---|---|---|
