@@ -185,6 +185,9 @@ namespace Lantern.Tests.Rules
                         int width = chance.Range(20, 40), height = chance.Range(8, 14);
                         SmallChamber wanted = SmallChambers.At(SmallPlaces.All, slot, floor, width, height);
                         string of = $"{made.Of}: {wanted}";
+                        // The Lamplighter's Room is SmallCityTests'.
+                        if (made.Plan.Chambers.Any(one => one.IsSmallRoom && one.Floor == floor + 1 && SlotOf(made, one) == slot))
+                            continue;
                         Chamber chamber = there.SingleOrDefault(one => one.Floor == floor + 1 && SlotOf(made, one) == slot);
                         Assert.AreEqual(wanted.Skipped == null, chamber != null, of);
                         if (chamber == null)
@@ -219,7 +222,7 @@ namespace Lantern.Tests.Rules
                         if (other.Floor == chamber.Floor && Math.Abs(other.Slot - chamber.Slot) == 1 || other.Slot == chamber.Slot && other.Floor != chamber.Floor)
                             Assert.AreNotEqual(chamber.Kind, other.Kind, $"{of} and {other.Inside}");
                 }
-                Assert.AreEqual(1, there.Count(chamber => chamber.Kind == ChamberKind.PotRun), made.Of);
+                Assert.AreEqual(1, made.Plan.Chambers.Count(chamber => chamber.Kind == ChamberKind.PotRun), made.Of);
             }
             Assert.Greater(seen.Count, 17, string.Join(", ", seen));
         }
@@ -336,10 +339,10 @@ namespace Lantern.Tests.Rules
                 Spot[] stands = made.Plan.Finds.Where(find => find.Kind == FindKind.UnlitLamp).Select(find => find.Spot).ToArray();
                 foreach (Area foot in feet)
                     Assert.AreEqual(1, stands.Count(foot.Contains), $"{made.Of}: {foot}");
-                // One more is Great-Uncle Gulp's. Of the lit ones only that at the start is there so far.
+                // One more is Great-Uncle Gulp's. Lit are that at the start and that in the Lamplighter's Room.
                 Assert.AreEqual(21, stands.Length, made.Of);
                 Assert.IsTrue(stands.All(stand => MeadowBurrowsTests.IsWhole(made.World, new Spot(stand.X, stand.Y - 1))), made.Of);
-                Assert.AreEqual(1, made.Plan.Finds.Count(find => find.Kind == FindKind.Lamp), made.Of);
+                Assert.AreEqual(2, made.Plan.Finds.Count(find => find.Kind == FindKind.Lamp), made.Of);
             }
         }
 
@@ -367,9 +370,10 @@ namespace Lantern.Tests.Rules
 
         // --- The checks ---
 
-        private string[] With(Area area, Block block)
+        private string[] With(Area area, Block block) => With(whole[0], area, block);
+
+        internal static string[] With(SmallSidesTests.Ground made, Area area, Block block)
         {
-            SmallSidesTests.Ground made = whole[0];
             var old = new List<(Spot Spot, Block Block)>();
             try
             {
@@ -388,12 +392,12 @@ namespace Lantern.Tests.Rules
             }
         }
 
-        private static readonly Block Stone = new Block(BlockKind.Stone, wall: WallKind.Stone), Air = new Block(BlockKind.None, wall: WallKind.Stone);
+        internal static readonly Block Stone = new Block(BlockKind.Stone, wall: WallKind.Stone), Air = new Block(BlockKind.None, wall: WallKind.Stone);
 
         [Test]
         public void EachPlaceOfTheseCavesIsAskedFor()
         {
-            Chamber first = Ordinary(whole[0]).Single(chamber => chamber.Slot == 0);
+            Chamber first = Ordinary(whole[0]).First(chamber => chamber.Floor == Low + 1 && chamber.Slot < 4);
             foreach ((Area area, Block block, string wanted) in new[]
             {
                 // Its passage is shut.

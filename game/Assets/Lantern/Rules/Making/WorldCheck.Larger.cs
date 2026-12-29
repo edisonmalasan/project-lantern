@@ -169,7 +169,8 @@ namespace Lantern.Rules
                 (FindsOf(FindKind.Lampcap).Count(), 65, "lampcaps"), (FindsOf(FindKind.Bed).Count(), 6, "beds"),
                 (FindsOf(FindKind.FlatStone).Count(), 30, "flat stones")
             })
-                if (there < needed)
+                // No ore before 3b.
+                if (there < needed && !(recipe.IsSmall && what == "brass ore"))
                     return $"{there} {what} is not enough for four";
             return null;
         }

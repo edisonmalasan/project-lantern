@@ -83,6 +83,9 @@ namespace Lantern.Rules
             recipe.SlotColumns = SmallChambers.Slots;
             // Where one stands in the rows of chambers: in the Caverns, over the upper road, and in the City's own row.
             recipe.SlotRows = new[] { new Amount(191, 204), new Amount(305, 318), new Amount(387, 400) };
+            // Over its highest row, 380, five rows of stone and the floor of the chamber.
+            recipe.PegSlots = new[] { 14, 15 };
+            recipe.PegRow = 373;
             recipe.CitySlots = plan.Mirrored ? new Amount(18, 26) : new Amount(14, 22);
             recipe.StartColumn = plan.Start.X;
             // Of the 40 level columns the start is the 21st, or the 20th when turned round.
@@ -194,7 +197,8 @@ namespace Lantern.Rules
         public int PegRow;
 
         /// <summary>Which row of slots a chamber is in, or -1.</summary>
-        public int SlotRowOf(Chamber chamber) => System.Array.FindIndex(SlotRows, rows => rows.Contains(chamber.Floor));
+        public int SlotRowOf(Chamber chamber) => SlotRowAt(chamber.Floor);
+        public int SlotRowAt(int feet) => System.Array.FindIndex(SlotRows, rows => rows.Contains(feet));
         public Amount ChamberWidth = new Amount(20, 40), ChamberHeight = new Amount(8, 14);
         public Amount LedgeWidth = new Amount(5, 8);
         public int LedgeStep = 3, LedgeReach = 4, LedgeLevels = 3;

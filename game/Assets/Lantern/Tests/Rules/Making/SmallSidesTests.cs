@@ -131,7 +131,7 @@ namespace Lantern.Tests.Rules
                             deep++;
                         Assert.That(deep, Is.InRange(side.Deep.Least, side.Deep.Most), of);
                         depths.Add(deep);
-                        Assert.IsFalse(made.Plan.Finds.Any(find => find.Spot.X == made.ColumnOf(x) && find.Spot.Y > 401), of);
+                        Assert.IsFalse(made.Plan.Finds.Any(find => find.Kind != FindKind.ScrapHeap && find.Spot.X == made.ColumnOf(x) && find.Spot.Y > 401), of);
                     }
                     Assert.Greater(depths.Count, 2, made.Of);
                 }

@@ -51,6 +51,8 @@ namespace Lantern.Rules
             }
             StandLamps();
             CutSmallChambers(small);
+            DigPegsCellar(ChamberAt((pegSlot, TheCitysRow)));
+            FitOutSmallChambers();
             FitOutChambers(ChanceOf(52), isInASideLand: false);
             Roughen(ChanceOf(6));
             StrewLooseGround(ChanceOf(8));
@@ -60,6 +62,8 @@ namespace Lantern.Rules
             ChooseNiches(ChanceOf(53));
             FitOutChambers(ChanceOf(52), isInASideLand: true);
             PlantSideLands(ChanceOf(50));
+            StrewFinds(ChanceOf(10));
+            CutSlopes();
 
             if (mirror)
                 TurnRound(world, plan);
@@ -91,22 +95,116 @@ namespace Lantern.Rules
         private bool IsAboveADrift(Area shaft) =>
             plan.Small.Places.Any(place => SmallPlan.IsDrift(place) && place.Bounds.Y == shaft.Y - 1 && place.Bounds.HasColumn(shaft.X));
 
+        // The Caverns' row is the lowest of the three, the City's the highest.
+        private const int TheCavernsRow = 0, TheCitysRow = 2, LeastOfTheCity = 6;
+
         private void CutSmallChambers(SmallPlan small)
         {
-            foreach (SmallChamber drawn in SmallChambers.Draw(small.Places, ChanceOf(57), recipe.ChamberWidth, recipe.ChamberHeight))
+            Chance sizes = ChanceOf(57), rooms = ChanceOf(46);
+            List<SmallChamber> alone = SmallChambers.DrawAlone(small.Places, sizes, recipe.ChamberWidth, recipe.ChamberHeight);
+            List<SmallChamber> city = SmallChambers.DrawCity(small.Places, sizes, recipe.ChamberWidth, recipe.ChamberHeight)
+                .Where(chamber => chamber.Skipped == null).ToList();
+            if (city.Count < LeastOfTheCity)
+                throw new NoRoom($"the City: only {city.Count} chambers");
+
+            ChoosePegsSlot(ChanceOf(13), small, city);
+            ChooseCellars(rooms, small, city);
+            ChooseLamplightersRoom(rooms, small, alone);
+            foreach (SmallChamber drawn in SmallChambers.Joined(alone).Where(chamber => chamber.Skipped == null))
             {
-                if (drawn.Skipped != null)
-                    continue;
-                Area inside = drawn.Inside;
-                var middle = new Spot(inside.X + inside.Width / 2, inside.Y);
-                plan.Chambers.Add(new Chamber(inside, drawn.Slot, isUpper: KindsIn(middle) != CavernKinds, isSmallRoom: false));
-                Cut(inside);
+                AddSmallChamber(drawn, isSmallRoom: room == (drawn.Slot, recipe.SlotRowAt(drawn.Inside.Y)));
                 if (drawn.Passage is Area way && way.Width > 0)
                     CutTunnel(way.X, way.Right, way.Y);
             }
+            foreach (SmallChamber drawn in city)
+                AddSmallChamber(drawn, isSmallRoom: cellars.Contains((drawn.Slot, TheCitysRow)));
+            JoinTheCity(small, city);
+        }
+
+        private void AddSmallChamber(SmallChamber drawn, bool isSmallRoom)
+        {
+            Area inside = drawn.Inside;
+            var middle = new Spot(inside.X + inside.Width / 2, inside.Y);
+            plan.Chambers.Add(new Chamber(inside, drawn.Slot, isUpper: KindsIn(middle) != CavernKinds, isSmallRoom));
+            Cut(inside);
+            if (isSmallRoom)
+                Reserve(inside.Around(1));
+        }
+
+        // Under a chamber that stands. The cellar and the shaft to it touch no place of the Plan and no way down of the seed.
+        private void ChoosePegsSlot(Chance chance, SmallPlan small, List<SmallChamber> city)
+        {
+            const int FromTheStart = 100;
+            var slots = new List<int>();
+            foreach (SmallChamber over in city.Where(chamber => Array.IndexOf(recipe.PegSlots, chamber.Slot) >= 0))
+            {
+                (Area cellar, int shaft, _) = PegsCellarUnder(over.Slot, over.Inside.X + over.Inside.Width / 2);
+                var down = new Area(shaft, cellar.Y, recipe.ShaftWidth, over.Inside.Y - cellar.Y);
+                bool isFar = Math.Min(Math.Abs(cellar.X - recipe.StartColumn), Math.Abs(cellar.Right - recipe.StartColumn)) >= FromTheStart;
+                if (isFar && !small.Places.Any(place => SmallPlan.Share(place.Bounds, cellar.Around(1)) || SmallPlan.Share(place.Bounds, down.Around(1, 0))))
+                    slots.Add(over.Slot);
+            }
+            if (slots.Count == 0)
+                throw new NoRoom("Peg's cellar");
+            pegSlot = slots[chance.Range(0, slots.Count - 1)];
+        }
+
+        private bool HasNoWayDown(SmallPlan small, SmallChamber chamber) => !small.Places.Any(place => place.Kind == SmallKind.Road
+            && SmallPlan.Share(place.Bounds, new Area(SlotStart(chamber.Slot), chamber.Inside.Y, recipe.SlotWidth, recipe.ChamberHeight.Most)));
+
+        private void ChooseCellars(Chance chance, SmallPlan small, List<SmallChamber> city)
+        {
+            SmallChamber CellarIn(SmallChamber chamber) =>
+                SmallChambers.InTheCity(small.Places, chamber.Slot, recipe.CellarWidth, recipe.CellarHeight, recipe.CellarHeight);
+            List<SmallChamber> free = city.FindAll(chamber => chamber.Slot != pegSlot && HasNoWayDown(small, chamber) && CellarIn(chamber).Skipped == null);
+            if (free.Count < recipe.Cellars)
+                throw new NoRoom("the Lampcap Cellars");
+            Shuffle(chance, free);
+            foreach (SmallChamber chamber in free.GetRange(0, recipe.Cellars))
+            {
+                cellars.Add((chamber.Slot, TheCitysRow));
+                city[city.IndexOf(chamber)] = CellarIn(chamber);
+            }
+        }
+
+        // Its chest and its lamp come with the finds.
+        private void ChooseLamplightersRoom(Chance chance, SmallPlan small, List<SmallChamber> alone)
+        {
+            SmallChamber RoomIn(SmallChamber chamber) =>
+                SmallChambers.At(small.Places, chamber.Slot, SmallChambers.LowerFloor, recipe.RoomWidth, recipe.RoomHeight);
+            List<SmallChamber> free = alone.FindAll(chamber => chamber.Skipped == null && chamber.Inside.Y == SmallChambers.LowerFloor + 1
+                && HasNoWayDown(small, chamber) && RoomIn(chamber).Skipped == null);
+            if (free.Count == 0)
+                throw new NoRoom("the Lamplighter's Room");
+            SmallChamber chosen = free[chance.Range(0, free.Count - 1)];
+            room = (chosen.Slot, TheCavernsRow);
+            alone[alone.IndexOf(chosen)] = RoomIn(chosen);
+        }
+
+        // From the way under the Whitewood through all of them to the way under the Dunes. The ways down keep their Platforms.
+        private void JoinTheCity(SmallPlan small, List<SmallChamber> city)
+        {
+            int from = recipe.SunkCity.X;
+            foreach (int to in city.Select(chamber => chamber.Inside.X - 1).Append(recipe.SunkCity.Right))
+            {
+                if (to >= from)
+                {
+                    var way = new Area(from, SmallChambers.CityFloor + 1, to - from + 1, recipe.TunnelHeight);
+                    if (SmallChambers.InTheWay(small.Places, way.Around(0, 1)) is string inTheWay)
+                        throw new NoRoom($"the way through the City, for {inTheWay}");
+                    CutTunnel(way.X, way.Right, way.Y);
+                }
+                SmallChamber next = city.Find(chamber => chamber.Inside.X == to + 1);
+                if (next != null)
+                    from = next.Inside.Right + 1;
+            }
+        }
+
+        private void FitOutSmallChambers()
+        {
             ChooseKinds(ChanceOf(51));
             Chance ledges = ChanceOf(4);
-            foreach (Chamber chamber in OpenChambers())
+            foreach (Chamber chamber in plan.Chambers.Where(chamber => !chamber.IsGreatPlace))
                 LayLedges(ledges, chamber, recipe.SlotRowOf(chamber));
         }
 

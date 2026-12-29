@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -88,7 +89,12 @@ namespace Lantern.Rules
         }
 
         // Air to put something in, on something to put it on.
-        private bool IsPlace(Spot spot) =>
+        private bool IsPlace(Spot spot) => IsFree(spot) && !IsInThePlan(spot);
+
+        // A reserved place or a road of a Small World. Only what is drawn there stands in it.
+        private bool IsInThePlan(Spot spot) => plan.Small != null && plan.Small.Places.Any(place => place.Bounds.Contains(spot));
+
+        private bool IsFree(Spot spot) =>
             world[spot].Kind == BlockKind.None && world[new Spot(spot.X, spot.Y - 1)].Kind != BlockKind.None && !used.Contains(spot);
 
         /// <summary>The lowest row of each area, where a place is.</summary>
@@ -135,10 +141,13 @@ namespace Lantern.Rules
             }
 
             // Down the shaft of the near entrance to its highest platform.
-            Area row = plan.Entrances[0];
-            while (PlacesOn(new[] { row }).Count == 0)
-                row = new Area(row.X, row.Y - 1, row.Width, 1);
-            Spread(chance, FindKind.Pot, 1, PlacesOn(new[] { row }));
+            // It shows the way, so in a Small World too it stands on that road.
+            var row = new List<Spot>();
+            for (int y = plan.Entrances[0].Y; row.Count == 0; y--)
+                for (int x = plan.Entrances[0].X; x <= plan.Entrances[0].Right; x++)
+                    if (IsFree(new Spot(x, y)))
+                        row.Add(new Spot(x, y));
+            Spread(chance, FindKind.Pot, 1, row);
 
             foreach (Chamber chamber in OpenChambers())
                 if (chamber.Kind == ChamberKind.JarCellar)
@@ -172,7 +181,7 @@ namespace Lantern.Rules
         {
             plan.GrumpyBoxChest = AddChest(chance, PlacesIn(new[] { lamplighter }));
             plan.LowNoteChest = AddChest(chance, PlacesWithoutChest(isUpper: false));
-            AddChest(chance, PlacesIn(new[] { ChamberUnder(plan.Entrances[0]) }));
+            AddChest(chance, ChamberUnder(plan.Entrances[0]) is Chamber under ? PlacesIn(new[] { under }) : new List<Spot>());
             for (int i = 0; i < recipe.UpperChests + recipe.LowerChests; i++)
                 AddChest(chance, PlacesWithoutChest(isUpper: i < recipe.UpperChests));
             AddChest(chance, PlacesInTheNearestHouse());
@@ -243,7 +252,7 @@ namespace Lantern.Rules
                         var wall = new Spot(spot.X + side, y);
                         if (!world[wall].IsSolid)
                             (spot, wall) = (wall, new Spot(wall.X + side, y));
-                        if (world[wall].IsSolid && world[spot].Kind == BlockKind.None && !used.Contains(spot) && CanBeReachedFromBeside(spot))
+                        if (world[wall].IsSolid && world[spot].Kind == BlockKind.None && !used.Contains(spot) && !IsInThePlan(spot) && CanBeReachedFromBeside(spot))
                             mouths.Add(spot);
                     }
                 if (mouths.Count < recipe.PipesInAChamber)
@@ -355,8 +364,13 @@ namespace Lantern.Rules
                 for (int y = 0; y < recipe.Height; y++)
                 {
                     var spot = new Spot(x, y);
-                    if (Slopes.IsNatural(world[spot].Kind) && !IsReserved(spot))
-                        world[spot] = world[spot].Shaped(Slopes.ShapeAt(world, spot, recipe.FloorSlopes));
+                    Block block = world[spot];
+                    if (!Slopes.IsNatural(block.Kind) || IsReserved(spot))
+                        continue;
+                    BlockShape shape = Slopes.ShapeAt(world, spot, recipe.FloorSlopes);
+                    // Hardly one in a thousand is a corner.
+                    if (shape != block.Shape)
+                        world[spot] = block.Shaped(shape);
                 }
         }
     }

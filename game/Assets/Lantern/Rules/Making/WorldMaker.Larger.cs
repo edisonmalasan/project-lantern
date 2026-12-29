@@ -94,19 +94,30 @@ namespace Lantern.Rules
             room = lower[chance.Range(0, lower.Count - 1)];
         }
 
-        // Under a chamber of the highest row, in place of a way down from it: section 11 has the drawing. The door that fell
-        // is towards the shaft, and the first pick opens it.
         private void DigPegsCellar(Chance chance)
         {
-            const int Width = 12, Height = 8, DoorHigh = 2, FromDoor = 6;
             int highest = recipe.SlotRows.Length - 1;
             int[] slots = System.Array.FindAll(recipe.PegSlots, slot => !ChamberAt((slot, highest)).IsSmallRoom);
             pegSlot = slots[chance.Range(0, slots.Length - 1)];
-            Chamber over = ChamberAt((pegSlot, highest));
-            int shaft = ShaftAround(over.Middle);
+            DigPegsCellar(ChamberAt((pegSlot, highest)));
+        }
+
+        // Where it is under a chamber with this middle, and the column of the shaft to it.
+        private (Area Cellar, int Shaft, bool IsRight) PegsCellarUnder(int slot, int middle)
+        {
+            const int Width = 12, Height = 8;
+            int shaft = ShaftAround(middle);
             // To the side with more room in the slot.
-            bool isRight = over.Middle < SlotStart(pegSlot) + recipe.SlotWidth / 2;
-            var cellar = new Area(isRight ? shaft + recipe.ShaftWidth : shaft - Width, recipe.PegRow, Width, Height);
+            bool isRight = middle < SlotStart(slot) + recipe.SlotWidth / 2;
+            return (new Area(isRight ? shaft + recipe.ShaftWidth : shaft - Width, recipe.PegRow, Width, Height), shaft, isRight);
+        }
+
+        // Under a chamber of the highest row, in place of a way down from it: section 11 has the drawing. The door that fell
+        // is towards the shaft, and the first pick opens it.
+        private void DigPegsCellar(Chamber over)
+        {
+            const int DoorHigh = 2, FromDoor = 6;
+            (Area cellar, int shaft, bool isRight) = PegsCellarUnder(over.Slot, over.Middle);
             Reserve(cellar);
             Cut(cellar.Around(-1));
             for (int up = 1; up <= DoorHigh; up++)

@@ -103,6 +103,10 @@ namespace Lantern.Tests.Rules
             return found[0];
         }
 
+        // Another one is in the Lamplighter's Room.
+        private static Spot LampAtTheStart(MadeWorld made) =>
+            made.Plan.Finds.Single(find => find.Kind == FindKind.Lamp && find.Spot.Y == Flat + 1).Spot;
+
         [Test]
         public void StartPocketCrumbAndBelfryAreWhereThePlanSays()
         {
@@ -119,7 +123,7 @@ namespace Lantern.Tests.Rules
                             made.World[new Spot(x, y)].Kind, $"{of}: the pocket at {x}, {y}");
                 Assert.AreEqual(small.Belfry, made.Plan.Belfry, of);
                 Assert.AreEqual(BlockKind.Frame, made.World[new Spot(small.Belfry.X, small.Belfry.Top)].Kind, of);
-                int lamp = Math.Abs(Only(made, FindKind.Lamp).Spot.X - small.Start.X);
+                int lamp = Math.Abs(LampAtTheStart(made).X - small.Start.X);
                 Assert.That(lamp, Is.InRange(3, 6), of);
                 // The hills stand on the new row.
                 MeadowPart mill = PartOf(made.Plan, MeadowKind.MillHill);
@@ -505,7 +509,7 @@ namespace Lantern.Tests.Rules
             try
             {
                 // One column aside, with the lamp still beside it.
-                made.Plan.Start = new Spot(before.X + (before.X - Only(made, FindKind.Lamp).Spot.X > 3 ? -1 : 1), before.Y);
+                made.Plan.Start = new Spot(before.X + (before.X - LampAtTheStart(made).X > 3 ? -1 : 1), before.Y);
                 AssertFails(made, Array.Empty<(Spot, BlockKind)>(), new[] { "C02" });
             }
             finally

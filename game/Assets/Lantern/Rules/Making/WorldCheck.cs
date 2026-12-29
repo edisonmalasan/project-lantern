@@ -412,8 +412,12 @@ namespace Lantern.Rules
                 Block block = world[spot];
                 if (block.Shape == BlockShape.Platform)
                     continue;
-                bool mayBeCut = Slopes.IsNatural(block.Kind) && !plan.Reserved.Exists(place => place.Contains(spot));
-                if (block.Shape != (mayBeCut ? Slopes.ShapeAt(world, spot, recipe.FloorSlopes) : BlockShape.Full))
+                BlockShape corner = Slopes.IsNatural(block.Kind) ? Slopes.ShapeAt(world, spot, recipe.FloorSlopes) : BlockShape.Full;
+                // Only a corner needs the long question.
+                if (corner != BlockShape.Full && (plan.Reserved.Exists(place => place.Contains(spot))
+                    || plan.Small != null && plan.Small.Places.Any(place => place.Bounds.Contains(spot))))
+                    corner = BlockShape.Full;
+                if (block.Shape != corner)
                     return $"the corner at {spot} is cut wrongly";
             }
             return null;

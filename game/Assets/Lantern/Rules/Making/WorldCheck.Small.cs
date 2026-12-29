@@ -214,23 +214,58 @@ namespace Lantern.Rules
             Ask("C01", Edge());
             Ask("C02", StartAndLamp() ?? (plan.Start == small.Start && FindsOf(FindKind.Start).Single().Spot == small.Start
                 ? null : "the start is not where the Plan says"));
+            Ask("C03", Counts());
             Ask("C04", WayToTheBelfry());
             Ask("C05", WaysToFinds());
+            Ask("C06", WayToTheStreetLamp());
             Ask("C08", RubbleOnGround());
             Ask("C09", (walking.Trap ?? digging.Trap) is Spot trap ? $"no way back from {trap}" : null);
             Ask("C10", SurfaceLine());
             Ask("C11", FlatStart());
             Ask("C12", BelfryAsDrawn());
             Ask("C13", HardGroundOnlyBelow());
+            Ask("C15", SizesOfSmallChambers());
             Ask("C16", WaysToFloorsAndLedges());
             Ask("C17", RoofsOfChambers());
+            Ask("C18", FirstThingsNear());
+            Ask("C19", EntranceNear());
+            Ask("C20", RoomForMobs());
+            Ask("C21", CutCorners());
             Ask("C25", StallPlot());
             Ask("C62", CrookedHouse());
             Ask("C63", WayToCrumb());
+            Ask("C64", WayToPeg());
+            Ask("C65", EnoughForFour());
             Ask("C66", LandsHold());
             Ask("C67", GreatPlacesAsDrawn());
             Ask("S2", WaysToEveryPlace(small));
             Ask("S5", RoofsOfBurrows());
+        }
+
+        // C15. The rooms of one size too, and that enough of the City stands.
+        private string SizesOfSmallChambers()
+        {
+            const int LeastOfTheCity = 6;
+            int city = 0, cellars = 0, rooms = 0;
+            foreach (Chamber chamber in plan.Chambers.Where(chamber => !chamber.IsGreatPlace))
+            {
+                Area inside = chamber.Inside;
+                int row = recipe.SlotRowOf(chamber), slot = recipe.FirstSlot + chamber.Slot * recipe.SlotWidth;
+                bool isCity = row == recipe.SlotRows.Length - 1;
+                if (chamber.IsSmallRoom && isCity && (inside.Width, inside.Height) == (recipe.CellarWidth, recipe.CellarHeight))
+                    cellars++;
+                else if (chamber.IsSmallRoom && row == 0 && (inside.Width, inside.Height) == (recipe.RoomWidth, recipe.RoomHeight))
+                    rooms++;
+                else if (chamber.IsSmallRoom || !recipe.ChamberWidth.Contains(inside.Width) || !recipe.ChamberHeight.Contains(inside.Height))
+                    return $"the chamber {inside} has a wrong size";
+                if (row < 0 || inside.Y != recipe.SlotRows[row].Least || inside.X < slot + recipe.SlotMargin
+                    || inside.Right >= slot + recipe.SlotWidth - recipe.SlotMargin
+                    || isCity && (inside.X < recipe.SunkCity.X || inside.Right > recipe.SunkCity.Right))
+                    return $"the chamber {inside} has a wrong place";
+                city += isCity ? 1 : 0;
+            }
+            return city >= LeastOfTheCity && cellars == recipe.Cellars && rooms == 1 ? null
+                : $"{city} chambers in the City, {cellars} Lampcap Cellars and {rooms} Lamplighter's Rooms";
         }
 
         // S2. There and back with everything a player can do from the start, but no digging. C16 asks for the chambers.
@@ -252,6 +287,10 @@ namespace Lantern.Rules
                     goals.Add((place.Name, new Spot(a.Right, a.Y + 1)));
                 }
             }
+            // Through the City, in and out of each chamber. C64 asks for Peg.
+            foreach (Chamber chamber in plan.Chambers.Where(chamber => chamber.Floor == SmallChambers.CityFloor + 1 && !chamber.IsGreatPlace))
+                foreach (int door in new[] { chamber.Inside.X - 1, chamber.Inside.Right + 1 })
+                    goals.Add(("the City", new Spot(door, chamber.Floor)));
             foreach (GreatPlace place in GreatPlace.Of(small, plan.Seed, plan.Attempt))
             {
                 if (place.WayIn is Area way)
