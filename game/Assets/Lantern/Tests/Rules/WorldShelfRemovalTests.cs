@@ -135,6 +135,56 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, Lies(ItemKind.Brick));
         }
 
+        // The Objects message starts with the column and row of the Chunk.
+        private static int ShelfUpdates(Pc pc, Spot foot)
+        {
+            Chunk chunk = Chunk.Of(foot);
+            return pc.ToGuest.Sent.Count(b => b[0] == ObjectsMessage &&
+                System.BitConverter.ToUInt16(b, 1) == chunk.X && System.BitConverter.ToUInt16(b, 3) == chunk.Y);
+        }
+
+        // The placed Block under one foot is cleared first. All stacks belong to the same Shelf.
+        [Test]
+        public void ClearingAShelfSupportSendsItsChunkOnce([Values] bool doorway, [Values] bool across, [Values] bool ready)
+        {
+            if (doorway)
+            {
+                BuildAHouseAtAChunkEdge();
+                TheDimBegins();
+            }
+            Spot under = doorway ? At(0, 0) : Hall.Memory;
+            Spot foot = new Spot(under.X - (across ? 1 : 0), under.Y + 1);
+            truth[under] = default(Block).Placed(BlockKind.Brick);
+            truth[new Spot(under.X + (across ? -1 : 1), under.Y)] = default(Block).Placed(BlockKind.Brick);
+            objects.Put(new WorldObject(ItemKind.BrewingShelf, foot));
+            Pc reed = doorway ? Comes(1, -3, With(ForBatches(1))) : AtTheShelf(false, ForBatches(1));
+            Assert.AreEqual(Refusal.None, host.StartsBatch(1, foot, RestBatch));
+            if (ready)
+            {
+                HasLight(reed, 1);
+                Assert.AreEqual(Refusal.None, host.FinishesBatch(1, foot));
+            }
+            Play(1);
+            Assert.IsNotNull(reed.Guest.Objects[foot]);
+            int before = ShelfUpdates(reed, foot);
+            if (doorway)
+                Stand(reed, 9);
+            else
+            {
+                HushFights();
+                HushIsBeaten();
+            }
+            Play(1);
+            Assert.IsNull(objects[foot]);
+            Assert.IsNull(reed.Guest.Objects[foot]);
+            Assert.AreEqual(FromAShelf(ready), Spilt);
+            if (doorway)
+                AssertAllLieIn(house.Inside);
+            else
+                Assert.AreEqual(ObjectKind.MemoryLamp, reed.Guest.Objects[under].Kind);
+            Assert.AreEqual(1, ShelfUpdates(reed, foot) - before);
+        }
+
         [Test]
         public void WhatWasOnItComesBackOnTheFloorInsideWhenTheCrookedHouseShuts([Values] bool isDone)
         {

@@ -54,6 +54,19 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((2, 2), (ShelfThere.Waiting.Count, objects[other].Shelf.Waiting.Count));
         }
 
+        // A Guest joins in the first second back. Its countdown comes from the deadline in the Chunk.
+        private void AGuestSeesFortySecondsLeft()
+        {
+            double back = now;
+            Pc friend = Connect(3, ShelfAt.X + 0.5f);
+            friend.Guest.Join();
+            Play(0.5);
+            Assert.IsTrue(friend.Guest.Ground.Has(Chunk.Of(ShelfAt)));
+            Shelf shelf = SeenShelf(friend);
+            Assert.AreEqual(40, shelf.SecondsLeft(now));
+            Assert.AreEqual(back + 40, shelf.Until, 1e-6);
+        }
+
         [Test]
         public void NothingBrewsWhileNobodyPlays([Values] bool isTheHosts, [Values] bool hostGoesOn)
         {
@@ -71,6 +84,7 @@ namespace Lantern.Tests.Rules
             TickAt(now + 0.02);
             Assert.AreEqual(40, ShelfThere.Left, 1e-6);
             double back = now;
+            AGuestSeesFortySecondsLeft();
             TickAt(back + 39.99);
             Assert.AreEqual(0, ShelfThere.Waiting.Count);
             TickAt(back + 40);
@@ -99,6 +113,7 @@ namespace Lantern.Tests.Rules
             TickAt(1000);
             JoinedHere(2, 160.5f, With());
             TickAt(1000);
+            AGuestSeesFortySecondsLeft();
             TickAt(1039.99);
             Assert.AreEqual(0, ShelfThere.Waiting.Count);
             TickAt(1040);
