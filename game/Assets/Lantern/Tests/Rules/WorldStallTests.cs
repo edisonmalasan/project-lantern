@@ -103,12 +103,20 @@ namespace Lantern.Tests.Rules
             return pc;
         }
 
-        /// <summary>The character from its own file, as its PC opens it before the next visit.</summary>
-        private static SavedCharacter Opened(SavedCharacter character)
+        // Save the visit while the buyer can still hear the Host acknowledge it.
+        private SavedCharacter Leaves(Pc buyer, out Saves worldFiles)
         {
-            var disk = new PretendDisk();
-            new Saves(disk).Save(character, Evening);
-            return new Saves(disk).OpenCharacter(character.Id).It;
+            worldFiles = new Saves(new PretendDisk());
+            worldFiles.Save(saved, Evening);
+            Play(0.6);
+            Assert.AreNotEqual(Guid.Empty, buyer.Character.Visit);
+            host.Disconnect(buyer.Player);
+            pcs.Remove(buyer);
+
+            var files = new Saves(new PretendDisk());
+            files.Save(buyer.Character, Evening);
+            files.Close(buyer.Character);
+            return files.OpenCharacter(buyer.Character.Id).It;
         }
 
         private static Body BodyAt(float at) => new Body(Plot.X + at, Ground + 1.5f, 0.8f, 0.8f);
@@ -284,12 +292,11 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = AtTheStall(With(30));
             Assert.AreEqual(Refusal.None, Buys(reed));
-            host.Disconnect(2);
-            pcs.Remove(reed);
+            SavedCharacter bought = Leaves(reed, out _);
             Pc other = Joined(2, With(10));
             Assert.IsFalse(other.Guest.IsSoldOut(Sold));
             Assert.AreEqual(Refusal.None, Buys(other));
-            Pc again = Joined(3, Opened(reed.Character));
+            Pc again = Joined(3, bought);
             Assert.IsTrue(again.Guest.IsSoldOut(Sold), "it comes with the welcome");
             Assert.AreEqual(Refusal.SoldOut, again.Guest.BuyStall(Sold, again.Body));
             Assert.AreEqual(20, host.WhoIs(3).Bag.CountOf(ItemKind.ClaimTicket));
@@ -466,11 +473,9 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = AtTheStall(With(20));
             Assert.AreEqual(Refusal.None, Buys(reed));
-            host.Disconnect(2);
-            SavedCharacter bought = Opened(reed.Character);
-            var disk = new PretendDisk();
-            new Saves(disk).Save(saved, Evening);
-            saved = new Saves(disk).OpenWorld(saved.Id).It;
+            SavedCharacter bought = Leaves(reed, out Saves worldFiles);
+            worldFiles.Close(saved);
+            saved = worldFiles.OpenWorld(saved.Id).It;
             pcs.Clear();
             now = 0;
             Hosts();
