@@ -182,6 +182,9 @@ namespace Lantern.Rules
         public static bool Smokes(WorldClock clock, BossState now) =>
             now.Phase != BossPhase.Beaten && !clock.IsDim && clock.IntoDay >= WorldClock.BrightLasts - SmokesBefore;
 
+        /// <summary>Whether the chimney has ever smoked in this World: from the evening of its first Bright on.</summary>
+        internal static bool HasSmoked(WorldClock clock) => clock.Time >= WorldClock.BrightLasts - SmokesBefore;
+
         /// <summary>Whether his window is lit: in the Dim, until he is beaten.</summary>
         public static bool IsLit(WorldClock clock, BossState now) => now.Phase != BossPhase.Beaten && clock.IsDim;
 

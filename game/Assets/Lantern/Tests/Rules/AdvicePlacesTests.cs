@@ -27,7 +27,7 @@ namespace Lantern.Tests.Rules
             AdvicePlaces places = AdvicePlaces.Of(made.World, made.Plan);
             Area wood = places.RingingWood.Value;
             Assert.AreEqual((40, 16, Flat + 1), (wood.Width, wood.Height, wood.Y));
-            Assert.AreEqual((true, true), (places.HasBelfry, places.HasUncleGreen));
+            Assert.AreEqual((true, true, true), (places.HasBelfry, places.HasUncleGreen, places.HasCrookedHouse));
 
             bool HasIce(int x) => made.World[new Spot(x, Flat - 2)].Kind == BlockKind.Ice;
             // A way down may go through it.
@@ -57,7 +57,10 @@ namespace Lantern.Tests.Rules
             AdvicePlaces places = AdvicePlaces.Of(first.World, first.Plan);
             Assert.AreEqual((true, false, (Area?)null, (Area?)null), (places.HasBelfry, places.HasUncleGreen, places.RingingWood, places.Sandglass));
 
+            Assert.IsFalse(places.HasCrookedHouse);
+
             places = AdvicePlaces.Of(first.World, null);
+            Assert.IsFalse(places.HasCrookedHouse);
             Assert.AreEqual((false, false, (Area?)null, (Area?)null), (places.HasBelfry, places.HasUncleGreen, places.RingingWood, places.Sandglass));
         }
 

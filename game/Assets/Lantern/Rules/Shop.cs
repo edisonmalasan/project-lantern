@@ -159,8 +159,9 @@ namespace Lantern.Rules
     }
 
     /// <summary>
-    /// How much of what has a limit each character bought in this World, and on which day: saved with the World, so
-    /// that the coins that the World keeps and the count are of the same moment. Only the last day of each counts.
+    /// How much of what has a limit each character bought in this World, also at the stall of the Night, and on which day:
+    /// saved with the World, so that the coins that the World keeps and the count are of the same moment. Only the last day
+    /// of each counts.
     /// </summary>
     public sealed class WorldShop
     {

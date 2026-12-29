@@ -218,8 +218,7 @@ namespace Lantern.Tests.Rules
 
         private SavedWorld WorldOnDisk() => new Saves(new PretendDisk(host.Disk.Files)).OpenWorld(world).It;
 
-        [Test]
-        public void NobodyWonTheSessionSavesTheConversionWithoutWaitingFiveMinutes()
+        private void OpensWithCrookedHouse()
         {
             var saves = new Saves(host.Disk);
             SavedWorld saved = saves.OpenWorld(world).It;
@@ -245,6 +244,31 @@ namespace Lantern.Tests.Rules
             saves.Save(saved, Utc);
             saves.Close(saved);
             OpensTheWorld();
+        }
+
+        [Test]
+        public void NobodyWonAnOldHouseCannotSaveTheNextGame()
+        {
+            OpensWithCrookedHouse();
+            WorldHost old = host.Session.Host;
+            SavedWorld previous = host.Session.Saved;
+            HostCloses();
+            OpensTheWorld();
+            int before = host.Disk.Steps.Count;
+
+            // Only the old Host converts its house. The new game has no reason to save.
+            Assert.IsTrue(previous.Bosses.IsBeaten(NobodyHome.Number));
+            old.Tick(now + 1);
+            Assert.AreEqual(ObjectKind.Door, previous.Objects[new Spot(97, Ground)].Kind);
+            Play(0.5);
+            Assert.IsFalse(host.Session.IsSaving);
+            Assert.AreEqual(before, host.Disk.Steps.Count, "the old house requested a save");
+        }
+
+        [Test]
+        public void NobodyWonTheSessionSavesTheConversionWithoutWaitingFiveMinutes()
+        {
+            OpensWithCrookedHouse();
             // Only now: whatever opening it changes is in its first save anyway.
             Assert.IsFalse(WorldOnDisk().Bosses.WasBeaten(NobodyHome.Number));
             host.Session.Saved.Bosses.IsBeaten(NobodyHome.Number);

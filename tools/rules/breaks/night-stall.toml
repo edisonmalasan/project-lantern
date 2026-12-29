@@ -166,8 +166,8 @@ new = '''            CrossSeen = false;
 [[break]]
 name = "the Guest forgets when it opened"
 file = "game/Assets/Lantern/Rules/WorldNight.cs"
-old = '''slowed, pairsScored, crossSeen, openedAt);'''
-new = '''slowed, pairsScored, crossSeen);'''
+old = '''slowed, pairsScored, crossSeen, openedAt, sold);'''
+new = '''slowed, pairsScored, crossSeen, null, sold);'''
 
 [[break]]
 name = "a Night opens at the warning"

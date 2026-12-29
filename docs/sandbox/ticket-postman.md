@@ -222,7 +222,7 @@ Only in the Night of Lost Things, until step 3 gives him the Deep Halls. So he i
 
 | Rule | Number (all GD) |
 |---|---|
-| The first | 60 s after the stall has opened |
+| The first | 60 s after the stall has opened. **Trial (Producer, 2026-12-29): in a World's first Night 180 s,** so that the pairs are learned first |
 | The next | 45 s after the last one was gone |
 | At once | 1, also with four players |
 | The last | Not in the last 60 s of the Dim |
@@ -230,7 +230,7 @@ Only in the Night of Lost Things, until step 3 gives him the Deep Halls. So he i
 | Where | On the surface, by the rules every Mob appears by (`MobSpawning.MayComeAt`): off the screen, 12 from lit lamps. Not in the plot. He does not count among the Mobs near a player |
 | At dawn | He walks off and is gone; a letter that is carried still counts [until its time is over](#3-carry-a-letter-to-its-door) |
 
-- **So about six a night** (worked out: the Dim lasts 540 s, and one encounter about 25).
+- **So about six a night,** and about five in the first (worked out: the Dim lasts 540 s, and one encounter about 25).
 - *Returned Post* **2 in 25, certain at the 25th**, in such a night. That is twice what its Rarity says, by [the rule for rare nights](mob-numbers.md#1-how-to-read-it). Make it one rule in `Odds`, asked with "is this a rare night". The Cross Boot wants the same. In step 3, in the Deep Halls, it is 1 in 25 and certain at the 50th, with the same count of misses.
 - His letters do not move the twins, and he cannot score a pair.
 
@@ -241,7 +241,7 @@ Only in the Night of Lost Things, until step 3 gives him the Deep Halls. So he i
 - "He does not count" goes both ways: he takes no place among the Mobs near a player, and he comes however many are there.
 - He appears on the topmost ground of a column, as the player's lamps, screen and built walls allow, and any such Spot is as likely as another.
 - Nobody whose turn it is can meet him (no free Spot, too far, fallen, stood still for 2 minutes): the next one gets him. They must be able to meet him themself, at that very Spot: a friend who can does not count for them, but every friend's screen keeps him off. If nobody can, the Host looks again every second.
-- In the World that was opened again in the middle of the Night, he comes 60 s after it was opened, as nobody knows how long the stall has stood there.
+- In the World that was opened again in the middle of the Night, he comes 60 s after it was opened, in the first Night 180 s, as nobody knows how long the stall has stood there.
 - At dawn he is gone at once (`MobEnd.TakenAway`), at the start of the first step of the Bright: no fire can still beat him, and a carried letter counts on. Walking off is the picture's.
 - A house that fights lets him in no more than any other Mob (`WorldHost.LeftByTheHouse`).
 - The doubled odds go by the Night at the moment he is beaten, and for a letter handed in by the Night at its throw. They are his alone: every other Mob keeps its odds in the Night.
@@ -296,7 +296,7 @@ Write the failing example first. Each slice has its Host and Guest and a join; s
 | **2T-3 · To its door** | 1 | A thousand grounds: the door is always 12 to 20 away, on firm flat ground, and he can walk there. Island of 5 Blocks: no letter. All ways to lose the letter. Kettle, bells and box leave him alone, and attack again once he fights. Gift at 20 Blocks yes, at 21 no, once. Bag full: owed. Handed in after dawn with 24 misses: *Returned Post* comes. Dawn while it is carried: he goes, the door and the time stay, the gift comes once; a join in between hears of them. Dawn while it lies there: gone. Handed in and lost reach every PC as what they are |
 | **2T-4 · The map** | – | Nearest unopened chest, also through rock. A nearer personal chest is skipped. Opening it leaves the name alone. One is named: refused, the letter is there. None left: the same. Open it without following: the name goes. Close and reopen the World: the name is there. A file of the version before opens without one |
 | **2T-5 · Returned Post** | `HitMarks` and the thread moves (merged) | Address at 4.9 s yes, at 5.1 s no. Thrown away from the target, round two corners: it hits. Way of 24 yes, 25 straight on. Thrown away from a target at 20: hits; at 24: gone after 24. A straight slanting way of 20 with 28 steps: it follows. Target gone in flight: the shot is over, nobody is hit. A Block put into its way between two searches: it ends there. A friend's *Springbow* turns, a flame does not. The Host drops a forged aim, and the shot flies straight. It goes on the thrower's PC too. A *Springbow* from a fast thread, at 45: follows, and its hit counts. Four players, 32 shots at one target: at most 10 searches a second for it |
-| **2T-6 · In the night** | 1 to 3, 2R | First at 60 s, next 45 s after the last. Never two. None in the last 60 s. 25 without the bag: the 25th gives it. A Dim without the night: nobody |
+| **2T-6 · In the night** | 1 to 3, 2R | First at 60 s, in a World's first Night at 180 s, next 45 s after the last. Never two. None in the last 60 s. 25 without the bag: the 25th gives it. A Dim without the night: nobody |
 
 **The lands' weapons are merged. Slices 1 to 5 can begin as their rows allow. Slice 6 still needs 2R.** Row 3 owns `Weapon.cs` and `WeaponHost.cs`, so slice 5 goes to it.
 
