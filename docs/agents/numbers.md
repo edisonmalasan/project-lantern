@@ -21,7 +21,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | `MovedWhy` | `Life.cs` | 2 (`GotUp`) | 3 (`Home`, going home), 4 (`Pushed`, falling sand) | **5** |
 | `HurtOf` | `Life.cs` | **7** (`Cactus`, #81) | — | **8** |
 | `Messages.Version` | `Messages.cs` | **78** (the letters) | on trial: 80–82 `merge/beds`, 83 the worn finds and 84 the uncle's last weapons (`merge/finds`) | **85** |
-| `SaveFile.Version` | `SaveFile.cs` | **21** (the map letter, 2T-4) | 22 the own bed (going home, slice 7a). **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used. 23 the Small World's Plan (`3a.1` slice 3; with it plan format 3 and maker step 56; step 57 is `3a.2`'s) | **24** |
+| `SaveFile.Version` | `SaveFile.cs` | **21** (the map letter, 2T-4) | 22 the own bed (going home, slice 7a). **They merge in this order:** a file holds nothing of a branch that merges after it with a lower number. 16 is not used. 23 the Small World's Plan (`3a.1` slice 3; with it plan format 3 and maker step 56; step 57 is `3a.2`'s). 24 the Brewing Shelf (`feat/brewing-shelf`, proof 8) | **25** |
 | `PackedChunk.Version` | `PackedChunk.cs` | 2 (paint) | 3 (reserved for liquids, step 4a) | **3** |
 | `Saves.KnownKinds` | `Saves.cs` | 5 | Stays 5 across all active branches until next game with players | **5** |
 
