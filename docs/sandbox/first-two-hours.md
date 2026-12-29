@@ -249,7 +249,7 @@ And four questions: **the longest time without anything new** (hoped: under 8 mi
 
 **Alone is as rich, but less forgiving.** At 68–77 a solo player can spend nine minutes repeating one mistake. Two can talk it through, but one can also wait for brass while the other plays. The longest gap is theirs. If both borders are familiar and no Map letter drops, **96–120 has no promised first** in step 2. A player who chooses to build has a plan. Count five minutes without a plan for **either** player, even if the other is busy.
 
-**Five trials, in order of worth.** The minutes tell QA when to watch. Nothing fires by the clock.
+**Five trials, in order of worth.** The minutes tell QA when to watch. Nothing fires by the clock. [The ticket](ticket-first-two-hours.md) says how each is built.
 
 | # | Minute | Change one thing | What would convince me |
 |---|---|---|---|

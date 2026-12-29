@@ -245,6 +245,7 @@ The name is read in a ping. **The line is for the notebook of step 4,** as in st
 | `help.signpost` | Read it | Near a signpost |
 | `help.memory_lamp` | Touch it, and the Reel is yours | Near it, only if you lack the Reel |
 | `help.reel` | Tap to fly there | First time a hook is in reach, once you have the Reel |
+| `help.reel_stair` | Tap from hook to hook | First time you aim at the bottom hook of the White Stair with the Reel. Trial: [slice 5](ticket-first-two-hours.md) |
 | `help.mint` | Take it. It grows again | First plant of these lands |
 | `help.slide` | You slide here. Jump early | First ice |
 
@@ -422,6 +423,8 @@ The words are those of [Crumb's tips](people-and-firsts.md#6-what-to-do-next-cru
 | `now.sandglass.plain` | *"Look for the flash in the Dunes, near the Meadow."* | |
 | `now.all_told` | *"I've told you all I know. Now you tell me something."* | The next step is built |
 | `now.all_told.plain` | *"Go where you have not been yet. Most of it is below."* | |
+| `now.all_told.snow` | *"Take four lamps. Look for the Great Cave under the snow."* | In place of `.plain`, if the cave lies under the Whitewood and nobody has been there. Trial: [slice 1](ticket-first-two-hours.md) |
+| `now.all_told.sand` | *"Take four lamps. Look for the Great Cave under the sand."* | The same under the Dunes |
 | `rumour.great_uncle_gulp` | *"The village pond likes being fed. Three courses a day, all different."* | He is beaten. Told once a Forge 2 stands |
 
 ### What the door tells you
