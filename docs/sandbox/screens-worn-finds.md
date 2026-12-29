@@ -2,7 +2,7 @@
 
 **The *Shopping List* names up to three Mobs that you have not met in this land.** It says so on its own card on the Gear page and nowhere else. ***Round Eyes* draw a pale line round Mobs that stand in the dark,** a third farther than your own light reaches. Friends see neither.
 
-Drawn by the UI/UX Designer, written down by the Writer Designer, for slices 2 and 8 of [What the worn finds do](https://github.com/edisonmalasan/project-lantern/blob/d8c823a6/docs/sandbox/ticket-worn-finds.md) (3H.2). On paper: nothing here has run in Unity. **The Art Director has not judged it yet.**
+Drawn by the UI/UX Designer, written down by the Writer Designer, for slices 2 and 8 of [What the worn finds do](https://github.com/edisonmalasan/project-lantern/blob/d8c823a6/docs/sandbox/ticket-worn-finds.md) (3H.2). On paper: nothing here has run in Unity. **[Art Director’s verdict](#6-art-directors-verdict) · MEND the wall behind Round Eyes.**
 
 ## 1. The *Shopping List*
 
@@ -109,3 +109,15 @@ At 150%, **Pantomime Camel** was the widest of the 24 names measured in Segoe UI
 All are in [the words of step 2](words-step-2.md#things-to-wear-and-to-use); no new key is needed: `item.shopping_list`, `shopping.here`, `shopping.none`, the Mobs' own `mob.` names, and `item.round_eyes` for its card. *Round Eyes* write nothing on the screen.
 
 **Paper checks,** from the root of the repository: `node docs/sandbox/look/worn-finds/check.mjs` compares the colours, the warning and where lines may be. `node docs/sandbox/look/worn-finds/make.mjs --check` measures the texts at all three sizes; without `--check` it draws the pictures again.
+
+## 6. Art Director’s verdict
+
+**MEND the wall alone.** In the [Dim](look/worn-finds/eyes-dim-1280.png) I see a window. The clock disappears behind the right arch, the bridge continues across the three openings and a streak of light crosses the middle pane. In [Bright](look/worn-finds/eyes-bright-1280.png) I recognise the same street lamps as [outside](look/worn-finds/list-bright-1280.png). That teaches the wrong rule. Under open sky *Round Eyes* do nothing, even in the Dim.
+
+In [the drawing of the walk](look/worn-finds/arcade.mjs), fill each arch with solid masonry. Carry two staggered mortar courses through a flat painted sky. Let a chip in the paint expose the same stone as the sill. Keep the same painted clouds in both lights. Take out the window bars, reflections and distant street. Keep the arch stones, lamp, hook and fight in place. Draw the Bright pair, both Dim views and the sight strips again. At 1280 × 720, cover the caption and check that the masonry still shows through the sky in both lights.
+
+**PASS the line in the stills.** In [grey](look/worn-finds/sight-1280.png) the closest player or thread colour is only 0.11 away. Shape carries it. I can follow the pale edge round the three overlapping Mobs on the left. The Tether runs straight between beads to a ring. The players have lit masks and flames. Keep the line steady and unbroken round the visible silhouette, with no glow. The closest colour view measures 8.39 against the required 8.
+
+Of seven Mobs, six have a line for Wick. The Snipper in the light has none. [Reed](look/worn-finds/eyes-friend-1280.png) sees none of the six lines. The Trundler’s three teeth project clear of the outline in all four sight strips. All 778 warning pixels match between the two views. Keep the 4 px gap. In play, swing the beaded thread across the warning and the outlined crowd in grey. The stills show those shapes apart.
+
+**PASS the Shopping List.** At [150% on the controller](look/worn-finds/list-dim-1280.png), the description takes two lines and *Moth Lamp* clears the rule above the keys. The [four cards](look/worn-finds/cards-1280.png) keep *Pantomime Camel* on one line and distinguish a blank card from meeting everybody. The text checks passed at 100%, 125% and 150% at both 1280 × 720 and 1920 × 1080.
