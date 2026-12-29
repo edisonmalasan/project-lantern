@@ -303,6 +303,8 @@ Steps 7 (the rest), 8, 9 without the City's row, and 10. C67, S2.
 
 *Planted mistakes:* a place may be touched; only the chamber is asked and not its passage; the passage goes to the farther shaft; a skipped slot takes no numbers, so that all others change; the chamber is not centred; the lift ends at 250; rubble is laid over a shaft; the stands are lit; a niche lies in a kept hall; at 304 only the nearest shaft is tried.
 
+As built: `SmallChambers` says where the chambers are and which place is in the way, before a Block is cut. A passage needs a free row over and under it; at its ends are a chamber and a shaft. The seed says which way round the Great Cave and the Old Mine stand (55), the Mother Lode stands as its shaft needs it, its brass is stone until 3b. A stand is in the shaft's own four columns, 20 in all, also at the foot of the Mine's lift and in the Lode; two parts of one shaft have one foot. A shaft through a chamber keeps its own Platforms, so ledges end beside it. The Whitewood has only five chambers at 304 (slots 9 to 13): any of them may have a second niche. A chamber of a side land may reach over its border, with snow or sand in its floor there. The Lamplighter's Room comes with slice 7. Beds of flat stones are placed (8), the stones come with the finds.
+
 *(A skipped slot takes its two numbers all the same: then a place that moves by a slice of its own does not change every chamber after it.)*
 
 ### Slice 7: the City's third row, Peg and the finds

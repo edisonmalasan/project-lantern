@@ -79,7 +79,7 @@ namespace Lantern.Tests.Rules
                     {
                         int first = 280;
                         for (; first <= Flat && made.At(x, first).Wall != side.Wall; first++)
-                            Assert.IsFalse(side.Counts(made.At(x, first).Kind), $"{of}: {x}, {first}");
+                            Assert.IsTrue(!side.Counts(made.At(x, first).Kind) || made.IsAtAChamber(made.SpotOf(x, first)), $"{of}: {x}, {first}");
                         Assert.That(first, Is.InRange(293, 300), $"{of}: column {x}");
                         if (rows.Count > 0)
                             Assert.LessOrEqual(Math.Abs(first - rows.Last()), 1, $"{of}: column {x}");
