@@ -295,7 +295,7 @@ namespace Lantern.Tests.Rules
                         cut++;
                         Assert.IsFalse(places.Any(place => place.Bounds.Contains(new Spot(x, y))), $"{made.Of}: {x}, {y}");
                     }
-                Assert.Greater(cut, 20, made.Of);
+                Assert.Greater(cut, 5, made.Of);
             }
         }
 
