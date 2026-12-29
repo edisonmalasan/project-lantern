@@ -60,6 +60,7 @@ namespace Lantern
             ["end.lost.do"] = "You can join again. What you carry is safe.",
             ["refuse.too_far"] = "Too far away.",
             ["refuse.protected"] = "This has to stay.",
+            ["refuse.protected.stall"] = "Not while the stall is here.",
             ["refuse.protected.wall"] = "Nobody can dig these walls.",
             ["refuse.protected.under"] = "Something stands on it. Take that away first.",
             ["refuse.first_lamp"] = "The first lamp always stays.",
@@ -147,6 +148,7 @@ namespace Lantern
             {
                 Refusal.TooFar => "refuse.too_far",
                 Refusal.Protected => "refuse.protected",
+                Refusal.StallProtected => "refuse.protected.stall",
                 Refusal.PickTooWeak => "refuse.tool_weak",
                 Refusal.Taken => "refuse.taken",
                 Refusal.NothingToHoldOn => "refuse.nothing_to_hold_on",

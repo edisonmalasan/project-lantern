@@ -181,6 +181,14 @@ namespace Lantern.Tests
         }
 
         [Test]
+        public void TheHostCanExplainAProtectedStallWithoutTheOldCursor()
+        {
+            var lines = new WorldFeedback();
+            lines.Say(UiText.Reason(Refusal.StallProtected));
+            Assert.AreEqual("Not while the stall is here.", lines.Show(0, false));
+        }
+
+        [Test]
         public void TheBarShowsTheReportedStackAndKeepsTheChosenEmptySlot()
         {
             var bag = Bag.ToStartWith();
