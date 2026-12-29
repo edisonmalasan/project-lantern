@@ -115,6 +115,35 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(withAWall ? 10.45f : 13.45f, At(a), 0.01f);
         }
 
+        [Test]
+        public void TheBootCannotMoveACalmBootHeldOnAFriendsThread()
+        {
+            Opens(LostThingKind.Boot);
+            Pc pc = Kicker(false), friend = JoinedHere(2, 10);
+            Goes(pc, 9);
+            Stands(a, Plot.X + 10, false);
+            Holds(friend, a);
+            ThreadEnd held = ThreadEnd.OnLostThing(a);
+            Assert.AreEqual(held, host.ThreadOf(2));
+            int light = 0;
+            host.LightWon += (_, won) => light += won;
+            Strikes(pc, a, Boot);
+            Assert.AreEqual((HitRefusal.None, 0, 0), (pc.Answers.Single().Refusal, pc.Answers[0].Damage, pc.Answers[0].Light));
+            BootShadow shadow = host.BootsOf(1).Waiting.Value;
+            Assert.That(Now(a).X, Is.InRange(shadow.Left, shadow.Right));
+            Play(1, () =>
+            {
+                Assert.AreEqual(10, At(a), 0.01f);
+                Assert.AreEqual(held, host.ThreadOf(2));
+            });
+            Assert.IsTrue(host.BootsOf(1).AreNone);
+            Assert.AreEqual((TwinMood.Calm, 0), (Now(a).Mood, light));
+            Assert.IsEmpty(host.TakingPart.Of(a, now));
+            friend.Guest.LetGo(friend.Body);
+            Play(0.3);
+            Assert.AreEqual(10, At(a), 0.01f, "no waiting shove after release");
+        }
+
         // ---- The sole
 
         // off: how far right of the sole's middle it is. A last kick that looks the other way has no say but on a tie.

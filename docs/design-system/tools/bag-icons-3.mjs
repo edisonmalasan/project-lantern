@@ -161,15 +161,13 @@ const art = {
     ].join(''), 'translate(3.6 8.6) scale(.82)'),
   ].join(''), 'rotate(17 22 22) translate(1.6 1.4) scale(.94)'),
 
-  // Coarse cloth off a costume, rolled up, with its patch.
+  // Coarse cloth off a costume. One turned corner and three long tears.
   sacking: G([
-    shape('M12 12H34.4L36 41L32.6 39.4L30 43.4L26.8 40.2L23.6 44.6L20.4 40.8L17 44.8L14 40.8L10.8 42.6Z', '#a3936f'),
-    P('M12.6 17Q24 20 34.4 16.4L34.8 21Q22 24.4 12.6 21.8Z', '#6f644c'), P('M30 21.4L34.8 20L35.4 39L32.6 37.8L30 41Z', '#6f644c'),
-    L('M17 38V41M23.6 38V41', '#6f644c', 1.4),
-    shape('M15 24.6L25 23.4L26.2 32.4L16.4 33.8Z', slate, 1.6), L('M13.6 27.2L17 26.8M19.6 22L20.2 25.6M24 29.4L27.8 28.8M21 31L21.6 34.8', ivory, 1.6),
-    shape('M7 4.6H37Q41.4 6 41.4 11.4Q41.4 17 37 18H7Z', '#a3936f'), P('M8 13.6Q24 15.4 40 13Q39.4 16.4 37 17H8Z', '#6f644c'),
-    E(7.4, 11.3, 4.6, 6.8, woodLt, out(2)), L('M7.6 14.4C4.4 13.6 5 8 7.8 8C10 8.4 9.6 12 7.6 11.8', ink, 1.4), L('M16 8H20M24 9.4H29M32 7.4H35', woodLt, 1.4),
-  ].join(''), 'rotate(-19 22 22) translate(3.6 3) scale(.86)'),
+    shape('M3 9Q13 10 26 4L39 17Q38 26 42 33L34 36L31 24L29 36L25 39L21 27L19 37L12 39L13 27L7 35L2 32Q7 23 3 9Z', '#a3936f'),
+    P('M25 6L38 18Q37 26 40.4 32.6L34.6 34Q31 22 22 19Z', '#6f644c'),
+    shape('M26 4Q26 12 21 18L39 17Z', '#cabb90', 1.9),
+    G(shape('M15 24.6L25 23.4L26.2 32.4L16.4 33.8Z', slate, 1.6) + L('M13.6 27.2L17 26.8M19.6 22L20.2 25.6M24 29.4L27.8 28.8M21 31L21.6 34.8', ivory, 1.6), 'translate(-4 -9)'),
+  ].join(''), 'translate(2.2 2.2) scale(.9)'),
 
   // Rolled up, and already running off again.
   bandage: [

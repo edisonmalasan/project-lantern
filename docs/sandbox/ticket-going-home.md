@@ -74,14 +74,14 @@ Keep the chosen route (lamp, own bed or fallback), object kind and origin Spot o
 
 ## 5. Every line of text
 
-Local player only. Show the bound button and ring from the first frame. **+** new Trial lines, **Δ** replaces the proposed card when slice 8 ships. Reuse [step 1](words-step-1.md), [step 2](words-step-2.md) and [step 3](words-step-3.md). Keep normal heal, give, touch and Ghost prompts. Release, own action, disconnect, fall and a normal arrival need no line.
+Local player only. Show the bound button and ring from the first frame. **+** new Trial lines, **Δ** replaces the proposed card when slice 8 ships. Reuse [step 1](words-step-1.md), [step 2](words-step-2.md) and [step 3](words-step-3.md). The text itself stands in [step 2](words-step-2.md#going-home); if the two ever differ, that one counts. Keep normal heal, give, touch and Ghost prompts. Release, own action, disconnect, fall and a normal arrival need no line.
 
 | When / result | Key | Line |
 |---|---|---|
 | World controls | + `controls.home` | Hold Heal for 3 seconds to go home when you cannot heal. |
 | After a minute within 2 Blocks, if eligible | `help.last_lamp` / + `help.home_key` with key | Hold to go to your last lamp / Hold to go home |
 | Full health | + `home.full` | Hold 3 seconds to return to your last lamp. |
-| Hurt, short of Light | + `home.low` | Too little Light to heal. Hold 3 seconds to return to your last lamp. |
+| Hurt, short of Light | + `home.low` | Too little Light to heal. Hold 3 s for your last lamp. |
 | Host finds healing possible | + `home.heal` | Release and press again to heal. |
 | Lamp preview | `help.last_lamp_filling` | Going to your last lamp... |
 | Ghost would be left alone | + `home.ghost` | Help your friend's Ghost first. |
@@ -95,7 +95,7 @@ Local player only. Show the bound button and ring from the first frame. **+** ne
 | Letter / lost thing | + `home.letter` / + `home.twin` | Deliver the letter first. / Let go of the lost thing first. |
 | 7 · Interact / accepted | + `help.rest_here` / + `bed.mine` | Rest here to set your bed. / This is your bed now. |
 | Rest no longer possible | + `bed.missing` | You cannot rest here. |
-| 8 · Key card | Δ `item.latchkey.card` | Going home takes you to your bed. If you cannot use it, you return to your last lamp. |
+| 8 · Key card | Δ `item.latchkey.card` / + `item.latchkey.more` | Going home takes you to your bed. / If you cannot use it, you return to your last lamp. |
 | Key pending, full / short | + `home.key_full` / + `home.key_low` | Hold 3 seconds to go home. / Too little Light to heal. Hold 3 seconds to go home. |
 | Bed / fallback preview | + `help.bed_filling` / + `bed.missed` | Going to your bed... / You cannot use your bed. Going to your last lamp... |
 

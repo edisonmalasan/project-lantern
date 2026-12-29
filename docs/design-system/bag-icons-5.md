@@ -25,11 +25,11 @@ The Lamplighter Armour, the rest of the Meadow's materials, what is worn from th
 
 | At 32 px, or in the bag | Must be | Is |
 |---|---|---|
-| Outlines of any two new icons | 25% apart | 25.1%, Hard Head and Patch cloth |
+| Outlines of any two new icons | 25% apart | 25.3%, Hard Head and Patch cloth |
 | A new icon and any of the 117 older ones | 20% apart | 22.3%, Hard Head and Felt |
 | Distance to a danger colour (OKLab × 100) | 8 | 12.40, Summer gem to Snare |
 
-Velvet, Fur and Hard Head were the weakest and were drawn again: the velvet was a skirt, the fur a caterpillar and the cap a pair of headphones. Weakest now are **Patch cloth**, whose patches run together at 32 px in grey, and **Second Knot**, whose small first knot is hard to see. After BC7 in Unity look again at the hairs of the down and round the goggles.
+At 32 px two pixels of **Patch cloth** separate the pale square from the dark diamond. On **Second Knot**, follow the cord from the handle to the dark crossing in the small knot. After BC7 in Unity check that gap, both stitches, the hairs of the down and the edges of the goggles.
 
 ## What still has no icon
 

@@ -19,7 +19,9 @@ Every cell has the size and the foot of the plain one in [stands.json](../sandbo
 | Chest | `house-chest-1` shut, `-2` open, `-3` open and empty | A thatched lid. Its lock is where the plain one's is |
 | Lamp | `house-lamp`, and over it `house-lamp-light` when lit | A cottage as a lantern, its window lit |
 
-All have feet of roots, forged nails and a small sign without a word: the item cards say *EMPTY*, and the game writes its own words. `house-lamp-light` has its own light (`ownLight` in the list). It never falls on the straw.
+All six pieces have feet of roots, forged nails and the [same dark sign](verdict-house-and-lamps.md) reading **EMPTY**. At 77 px a Block the board measures about 35 × 12 px, with 6 px capitals. Both door views and all three chests keep the sign. Look for the tilted roll above the lock to tell a full chest in Dim. The bag icons carry no lettering.
+
+`house-lamp-light` has its own light (`ownLight` in the list). It never falls on the straw.
 
 A chest somebody made has no `chest-light`. If a House chest should ever be found, the plain light fits its gap.
 

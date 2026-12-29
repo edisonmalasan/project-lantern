@@ -9,11 +9,6 @@ namespace Lantern.Rules
         private void DashHead(Asked asked, int dash, double start, float x, float y, bool facesLeft)
         {
             Guest guest = asked.Guest;
-            if (asked.IsTooFast)
-            {
-                Finish(asked, Refusal.TooFast);
-                return;
-            }
             if (dash <= guest.LastDash)
             {
                 Finish(asked, Refusal.AlreadyAnswered);

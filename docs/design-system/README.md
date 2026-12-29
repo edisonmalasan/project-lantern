@@ -151,7 +151,15 @@ Anything you can stand on has a lit top edge in `edge`. If it has none, you cann
 
 [Wick's workshop, all 64 pictures](audition-verdict.md) lists the 14 icons the Artist can use now, how to keep them clear of danger colours and what to paint next for the Long Meadow.
 
-[Bag icons, third sheet](bag-icons-3.md): 16 icons for the first things of step 2. [Fourth sheet](bag-icons-4.md): the Rest potion, five weapons, the bosses' gifts and the Meadow's first materials. [Fifth sheet](bag-icons-5.md): the Lamplighter Armour, worn things and more materials. [Sixth sheet](bag-icons-6.md): the last worn things, the Blocks of the side lands and the back walls. With it every thing in the bag has an icon.
+[Bag icons, third sheet](bag-icons-3.md): 16 icons for the first things of step 2. [Fourth sheet](bag-icons-4.md): the Rest potion, five weapons, the bosses' gifts and the Meadow's first materials. [Fifth sheet](bag-icons-5.md): the Lamplighter Armour, worn things and more materials. [Sixth sheet](bag-icons-6.md): the last worn things, the Blocks of the side lands and the back walls. With it every thing in the bag has an icon. [The lamps of the lands](land-lamps.md): Turnip, Cone, Shade and Cave lamp, as they stand in the World and as icons.
+
+[Peg the carpenter](peg.md): knocking in the cellar, on the way home, at work, with the bun and sitting, and the chalk mark on the door.
+
+[Things that stand in the World](world-things.md): the boat, the apple tree, the empty plot, the signposts and the memory lamp.
+
+[New weapons in use](weapons-in-use.md): Cold Nose, The Other Boot, Camel Spit, Long Sting, Ten Drops, the seven heads of Pond on a Stick and Returned Post, at the size at which they hit.
+
+[Turnip Grin and Wooden Head](worn-costumes.md) on the Lantern Spirit, for all four masks, and which other worn finds should be seen.
 
 - **Display** (`display`, Texturina): names, titles and menu lines. **Body** (`body`, Alegreya Sans): everything that is read. Both are free under the SIL Open Font License.
 - Sizes are for a 1080p screen and grow with it. Nothing is smaller than 20 pixels.

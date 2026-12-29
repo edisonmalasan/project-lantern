@@ -80,9 +80,9 @@ new = '(CellHit?)null'
 
 [[break]]
 name = "Hard Head dash works while fallen"
-file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
-old = '            if (asked.IsTooFast)'
-new = '            if (false)'
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'kind == MessageKind.SortBag || kind == MessageKind.Sit;'
+new = 'kind == MessageKind.SortBag || kind == MessageKind.Sit || kind == MessageKind.DashHead;'
 
 [[break]]
 name = "Hard Head dash accepts an old dash number"

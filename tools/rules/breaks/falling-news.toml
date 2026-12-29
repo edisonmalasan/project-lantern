@@ -203,16 +203,10 @@ old = "FootOf(one.Key, now) + one.Value.Blocks.Count"
 new = "FootOf(one.Key, now)"
 
 [[break]]
-name = "a piece beside the World"
-file = "game/Assets/Lantern/Rules/WorldGuest.LooseGround.cs"
-old = "World.Contains(fall.From) && "
-new = ""
-
-[[break]]
 name = "a piece out of the top of the World"
 file = "game/Assets/Lantern/Rules/WorldGuest.LooseGround.cs"
-old = " && World.Contains(new Spot(fall.From.X, fall.From.Y + fall.Blocks.Count - 1))"
-new = ""
+old = "World.Contains(new Spot(fall.From.X, fall.From.Y + fall.Blocks.Count - 1))"
+new = "World.Contains(fall.From)"
 
 [[break]]
 name = "it never goes from the picture"

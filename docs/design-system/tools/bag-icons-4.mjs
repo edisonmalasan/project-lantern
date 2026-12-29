@@ -44,7 +44,7 @@ const spiral = Array.from({ length: 61 }, (_, i) => {
 });
 const beads = (c, more) => spiral.map(([x, y, w]) => E(x, y, w + more, w + more, c)).join('');
 /** Where the curls of the moss wool lie: middle, size, turn. */
-const fleece = [[15, 14.6, 7], [25.6, 10.6, 6.6, 40], [33, 18.6, 6.4, 100], [22.6, 20.6, 6.6, 20], [9.6, 24.6, 6.6, -40], [18, 31.6, 7.4, 10], [29.6, 29, 7, 60]].map(([x, y, r, t = 0]) => [x, y, r, t]);
+const fleece = [[15, 14.6, 7], [25.6, 10.6, 6.6], [33, 18.6, 6.4], [22.6, 20.6, 6.6], [9.6, 24.6, 6.6], [18, 31.6, 7.4], [29.6, 29, 7]];
 /** A small bell that is asleep, hanging on its cord from the top. */
 const sleeper = (x, y, turn, c, dark) => L(`M${x} 2.6V${y - 7}`, ink, 4) + L(`M${x} 3V${y - 7}`, paperSh, 1.4) + G([
   E(0, 8, 2.6, 2.6, dark, out(1.7)), E(0, -7.4, 2, 2, c, out(1.7)),
@@ -139,8 +139,8 @@ const art = {
   // A lump out of a Gulp: no eyes, and it still wobbles.
   jelly: [
     shape('M7.6 38.6Q4 38 5.4 33Q9.6 24 13.4 14.4Q15 8.4 20.6 10.4Q27 13 32 9Q37 7 37 13.4Q35 24 37 33Q38 38.4 33 38.6Q21 41.6 7.6 38.6Z', '#83ac78'),
-    P('M32 14.6Q32.4 24 35.6 33Q36.6 37 33 37.4Q21 40.4 8 37.4Q5.8 36.6 6.6 33Q19 36.8 29 32Q32.6 26 32 14.6Z', jellyDk), P('M16 15Q23.6 17.8 31 13.8Q24 20.6 14.8 18.8Z', '#c4d9ab'),
-    E(17, 27, 2.2, 2.2, '#c4d9ab'), E(24, 30.4, 1.4, 1.4, '#c4d9ab'),
+    P('M6.6 33Q25 36.8 35 29L35.6 33Q36.6 37 33 37.4Q21 40.4 8 37.4Q5.8 36.6 6.6 33Z', jellyDk),
+    P('M16 14L24 16L15 17.6Z', '#c4d9ab'),
     rim('M4.4 22Q2.6 17.6 5 13', ivory, 1.5), rim('M39.8 24Q41.4 19 39.6 14.4', ivory, 1.5),
   ].join(''),
 
@@ -158,12 +158,12 @@ const art = {
     P('M25 20.6L26 17.4H29L31 19.6L29 22.4H26Z', brassLt), P('M31 25.4H28.4Q27.6 29.6 28.2 33Q29.2 39.8 26.6 39.8Q28.4 32 26 26.4L35.6 25.4Z', '#8d6f36'),
   ].join(''),
 
-  // Grown, not shorn: a tuft of the hill, all curls, with what else grows there.
+  // Two broad curls, each with an open centre at 32 px.
   'moss-wool': [
     rim('M34 31Q41 29.6 40.4 34.4Q39 38 36 36', '#7b9357', 2), rim('M8 15Q3.6 12.6 6 8.4Q9 6.6 10 9.4', '#7b9357', 2),
     fleece.map(([x, y, r]) => E(x, y, r, r, '#7b9357', out(2.4))).join(''), fleece.map(([x, y, r]) => E(x, y, r - .4, r - .4, '#7b9357')).join(''),
-    fleece.slice(4).map(([x, y, r]) => E(x + .6, y + 1.4, r - 1.8, r - 1.8, '#5f7a48')).join(''),
-    fleece.map(([x, y, r, t]) => G(L('M-5.6 1.6Q-5.4 -5 .6 -5Q5 -4.4 4.4 .2Q3.4 4 -.4 3Q-2.6 1.4 -.6 -.6', '#36492f', 1.7), `translate(${x} ${y}) rotate(${t}) scale(${r / 7.4})`)).join(''),
+    P('M11.4 29Q23 35 35.4 26C38 32 31 38 24 34C21 41 11 39 11.4 29Z', '#5f7a48'),
+    L('M9.4 22C7 10 21.6 7 22 15C22.4 22.6 11.6 22 14.4 14.6M19.6 33C15 22 31 18 32 26C33 34 21 35 23.8 26.6', '#2e432c', 2.6),
     daisy(30.6, 14, 3.2),
   ].join(''),
 

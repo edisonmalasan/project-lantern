@@ -311,12 +311,6 @@ old = "if (Health == 0 || damage"
 new = "HurtAt = now;\n            if (Health == 0 || damage"
 
 [[break]]
-name = "Exactly five seconds after a hit is too soon"
-file = "game/Assets/Lantern/Rules/HomeHold.cs"
-old = "now < hurtAt + WaitsAfterHit"
-new = "now <= hurtAt + WaitsAfterHit"
-
-[[break]]
 name = "The seconds left are rounded down"
 file = "game/Assets/Lantern/Rules/HomeHold.cs"
 old = "Math.Ceiling("

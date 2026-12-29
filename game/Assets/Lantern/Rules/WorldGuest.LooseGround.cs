@@ -35,7 +35,8 @@ namespace Lantern.Rules
                 (r.ReadInt32(), PackedRecord.ReadYesOrNo(r) ? Messages.ReadLooseFall(r) : null));
             if (fall == null)
                 looseFalls.Remove(number);
-            else if (World.Contains(fall.From) && World.Contains(new Spot(fall.From.X, fall.From.Y + fall.Blocks.Count - 1)))
+            // Its lowest Block is never under the World: the message has no such number.
+            else if (World.Contains(new Spot(fall.From.X, fall.From.Y + fall.Blocks.Count - 1)))
                 looseFalls[number] = fall;
             return true;
         }

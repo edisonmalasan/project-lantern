@@ -1,0 +1,668 @@
+{
+  "name": "peg",
+  "pixelsPerUnit": 160,
+  "width": 512,
+  "height": 512,
+  "parts": [
+    {
+      "name": "peg-body",
+      "x": 4,
+      "y": 4,
+      "width": 112,
+      "height": 112,
+      "hingeX": 56,
+      "hingeY": 96,
+      "neck": [
+        58,
+        12
+      ],
+      "near": [
+        33,
+        28
+      ],
+      "far": [
+        82,
+        27
+      ],
+      "loop": [
+        27,
+        79
+      ]
+    },
+    {
+      "name": "peg-head",
+      "x": 120,
+      "y": 4,
+      "width": 108,
+      "height": 104,
+      "hingeX": 55,
+      "hingeY": 92
+    },
+    {
+      "name": "peg-mallet",
+      "x": 232,
+      "y": 4,
+      "width": 64,
+      "height": 84,
+      "hingeX": 33,
+      "hingeY": 60,
+      "face": [
+        33,
+        24
+      ]
+    },
+    {
+      "name": "peg-upper",
+      "x": 300,
+      "y": 4,
+      "width": 68,
+      "height": 44,
+      "hingeX": 18,
+      "hingeY": 22,
+      "elbow": [
+        56,
+        22
+      ]
+    },
+    {
+      "name": "peg-fore",
+      "x": 372,
+      "y": 4,
+      "width": 88,
+      "height": 44,
+      "hingeX": 19,
+      "hingeY": 24,
+      "hand": [
+        63,
+        24
+      ]
+    },
+    {
+      "name": "peg-leg",
+      "x": 304,
+      "y": 52,
+      "width": 68,
+      "height": 68,
+      "hingeX": 26,
+      "hingeY": 63
+    },
+    {
+      "name": "peg-leg-sit",
+      "x": 376,
+      "y": 52,
+      "width": 80,
+      "height": 68,
+      "hingeX": 8,
+      "hingeY": 63
+    },
+    {
+      "name": "peg-stool",
+      "x": 232,
+      "y": 92,
+      "width": 68,
+      "height": 68,
+      "hingeX": 34,
+      "hingeY": 59,
+      "seat": [
+        34,
+        18
+      ]
+    },
+    {
+      "name": "peg-board",
+      "x": 464,
+      "y": 4,
+      "width": 36,
+      "height": 124,
+      "hingeX": 18,
+      "hingeY": 120,
+      "top": [
+        18,
+        6
+      ]
+    },
+    {
+      "name": "peg-loop",
+      "x": 376,
+      "y": 124,
+      "width": 52,
+      "height": 24,
+      "hingeX": 46,
+      "hingeY": 12,
+      "ring": [
+        12,
+        11
+      ]
+    },
+    {
+      "name": "peg-bun",
+      "x": 304,
+      "y": 124,
+      "width": 64,
+      "height": 68,
+      "hingeX": 31,
+      "hingeY": 48
+    },
+    {
+      "name": "door-chalk-mark",
+      "x": 4,
+      "y": 120,
+      "width": 168,
+      "height": 320,
+      "hingeX": 84,
+      "hingeY": 316
+    }
+  ],
+  "poses": {
+    "stopped": {
+      "head": 10,
+      "lean": 0,
+      "up": 0,
+      "x": -14,
+      "awake": 0,
+      "feet": [
+        -15,
+        0,
+        16,
+        0
+      ],
+      "sit": false,
+      "near": [
+        42,
+        22.1
+      ],
+      "far": [
+        56.4,
+        -118.6
+      ],
+      "mallet": [
+        "far",
+        78
+      ],
+      "board": [
+        62,
+        0,
+        0
+      ]
+    },
+    "raise": {
+      "head": 4,
+      "lean": 0,
+      "up": 0,
+      "x": -14,
+      "awake": 0,
+      "feet": [
+        -15,
+        0,
+        16,
+        0
+      ],
+      "sit": false,
+      "near": [
+        42,
+        22.1
+      ],
+      "far": [
+        54.4,
+        -94.1
+      ],
+      "mallet": [
+        "far",
+        27
+      ],
+      "board": [
+        62,
+        0,
+        0
+      ]
+    },
+    "knock": {
+      "head": 11,
+      "lean": 1,
+      "up": 0,
+      "x": -14,
+      "awake": 0,
+      "feet": [
+        -15,
+        0,
+        16,
+        0
+      ],
+      "sit": false,
+      "near": [
+        45.8,
+        20.2
+      ],
+      "far": [
+        40,
+        -133.5
+      ],
+      "mallet": [
+        "far",
+        78
+      ],
+      "board": [
+        62,
+        0,
+        0
+      ]
+    },
+    "wake": {
+      "head": -10,
+      "lean": -2,
+      "up": 0,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -15,
+        0,
+        16,
+        0
+      ],
+      "sit": false,
+      "near": [
+        -132.9,
+        -77.9
+      ],
+      "far": [
+        103,
+        1.1
+      ],
+      "mallet": "loop",
+      "board": [
+        66,
+        0,
+        4
+      ]
+    },
+    "stand": {
+      "head": 0,
+      "lean": 0,
+      "up": 0,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -15,
+        0,
+        16,
+        0
+      ],
+      "sit": false,
+      "near": [
+        125.9,
+        20.2
+      ],
+      "far": [
+        -4.5,
+        89.8
+      ],
+      "mallet": [
+        "far",
+        164
+      ],
+      "board": [
+        4,
+        -34,
+        -28
+      ]
+    },
+    "talk": {
+      "head": -4,
+      "lean": 0,
+      "up": 0,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -15,
+        0,
+        16,
+        0
+      ],
+      "sit": false,
+      "near": [
+        125.9,
+        20.2
+      ],
+      "far": [
+        54.8,
+        -43.1
+      ],
+      "mallet": "loop",
+      "board": [
+        4,
+        -34,
+        -28
+      ]
+    },
+    "walk": {
+      "head": 2,
+      "lean": 7,
+      "up": 0,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -24,
+        0,
+        20,
+        0
+      ],
+      "sit": false,
+      "near": [
+        64,
+        155.7
+      ],
+      "far": [
+        110.4,
+        -27.5
+      ],
+      "mallet": "loop",
+      "board": [
+        64,
+        -92,
+        -68
+      ]
+    },
+    "pass": {
+      "head": -1,
+      "lean": 6,
+      "up": 5,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        8,
+        -11,
+        -6,
+        0
+      ],
+      "sit": false,
+      "near": [
+        28.2,
+        111
+      ],
+      "far": [
+        109.7,
+        -25.4
+      ],
+      "mallet": "loop",
+      "board": [
+        64,
+        -97,
+        -66
+      ]
+    },
+    "climb": {
+      "head": -10,
+      "lean": 2,
+      "up": 0,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -10,
+        0,
+        16,
+        -26
+      ],
+      "sit": false,
+      "near": [
+        -9.3,
+        -45
+      ],
+      "far": [
+        67,
+        -52.5
+      ],
+      "mallet": "loop",
+      "board": [
+        4,
+        -34,
+        -28
+      ]
+    },
+    "reach": {
+      "head": -10,
+      "lean": 2,
+      "up": 0,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -10,
+        -22,
+        16,
+        0
+      ],
+      "sit": false,
+      "near": [
+        33.5,
+        -21.6
+      ],
+      "far": [
+        -3,
+        -87.8
+      ],
+      "mallet": "loop",
+      "board": [
+        4,
+        -34,
+        -28
+      ]
+    },
+    "drop": {
+      "head": 5,
+      "lean": 0,
+      "up": 0,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -15,
+        5,
+        17,
+        -6
+      ],
+      "sit": false,
+      "near": [
+        -214.7,
+        -97.5
+      ],
+      "far": [
+        27.1,
+        -74
+      ],
+      "mallet": "loop",
+      "board": [
+        4,
+        -34,
+        -34
+      ]
+    },
+    "lift": {
+      "head": 9,
+      "lean": 2,
+      "up": 0,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -15,
+        0,
+        16,
+        0
+      ],
+      "sit": false,
+      "near": [
+        39.1,
+        37.3
+      ],
+      "far": [
+        46.8,
+        -82.7
+      ],
+      "mallet": [
+        "far",
+        22
+      ],
+      "stool": [
+        67,
+        -66,
+        180
+      ]
+    },
+    "tap": {
+      "head": 14,
+      "lean": 4,
+      "up": 0,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -15,
+        0,
+        16,
+        0
+      ],
+      "sit": false,
+      "near": [
+        50.5,
+        30.2
+      ],
+      "far": [
+        59.3,
+        -108.7
+      ],
+      "mallet": [
+        "far",
+        78
+      ],
+      "stool": [
+        67,
+        -66,
+        180
+      ]
+    },
+    "take": {
+      "head": 6,
+      "lean": 8,
+      "up": 0,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -15,
+        0,
+        16,
+        0
+      ],
+      "sit": false,
+      "near": [
+        32.4,
+        10.7
+      ],
+      "far": [
+        74.3,
+        -15.7
+      ],
+      "mallet": "loop",
+      "board": [
+        4,
+        -34,
+        -28
+      ],
+      "bun": [
+        76,
+        -96
+      ]
+    },
+    "bun": {
+      "head": 14,
+      "lean": -1,
+      "up": 0,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -15,
+        0,
+        16,
+        0
+      ],
+      "sit": false,
+      "near": [
+        78.1,
+        -23.6
+      ],
+      "far": [
+        103.7,
+        -20.6
+      ],
+      "mallet": "loop",
+      "board": [
+        4,
+        -34,
+        -28
+      ],
+      "bun": [
+        42,
+        -102
+      ]
+    },
+    "sit": {
+      "head": 4,
+      "lean": -3,
+      "up": -15,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -15,
+        0,
+        16,
+        0
+      ],
+      "sit": true,
+      "near": [
+        63,
+        10.3
+      ],
+      "far": [
+        106.8,
+        14.3
+      ],
+      "mallet": [
+        -62,
+        -56,
+        188
+      ],
+      "stool": [
+        0,
+        0,
+        0
+      ]
+    },
+    "look": {
+      "head": -9,
+      "lean": -5,
+      "up": -15,
+      "x": 0,
+      "awake": 1,
+      "feet": [
+        -15,
+        0,
+        16,
+        0
+      ],
+      "sit": true,
+      "near": [
+        97.6,
+        4
+      ],
+      "far": [
+        93.2,
+        -42.9
+      ],
+      "mallet": [
+        -62,
+        -56,
+        188
+      ],
+      "stool": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
