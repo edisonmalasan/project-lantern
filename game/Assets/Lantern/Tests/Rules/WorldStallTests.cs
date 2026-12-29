@@ -36,7 +36,7 @@ namespace Lantern.Tests.Rules
 
         // ---- The Night. All come before it opens.
 
-        private void Begins()
+        private void Begins(int worldNumber = 5)
         {
             pcs.Clear();
             now = 0;
@@ -44,7 +44,7 @@ namespace Lantern.Tests.Rules
             for (int y = Ground - 3; y <= Ground; y++)
                 for (int x = 0; x < world.Width; x++)
                     world[new Spot(x, y)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
-            saved = new SavedWorld(new Guid(5, 0, 0, new byte[8]), "Old Harbour", world);
+            saved = new SavedWorld(new Guid(worldNumber, 0, 0, new byte[8]), "Old Harbour", world);
             Hosts();
             saved.Bosses.IsBeaten(Hush.Number);
         }
@@ -85,9 +85,11 @@ namespace Lantern.Tests.Rules
             return pc;
         }
 
-        private Pc Joined(int player, Bag bag)
+        private Pc Joined(int player, Bag bag) => Joined(player, new SavedCharacter(Guid.NewGuid(), $"Player{player}", bag));
+
+        private Pc Joined(int player, SavedCharacter who, double wait = 3)
         {
-            var pc = new Pc { Player = player, Body = BodyAt(15), Character = new SavedCharacter(Guid.NewGuid(), $"Player{player}", bag) };
+            var pc = new Pc { Player = player, Body = BodyAt(15), Character = who };
             pc.ToHost = new PretendLine(100 + player, bytes => host.Hear(player, bytes));
             pc.ToGuest = new PretendLine(150 + player, bytes => pc.Guest.Hear(bytes));
             pc.Guest = new WorldGuest(pc.Character, bytes => pc.ToHost.Send(now, bytes));
@@ -96,9 +98,25 @@ namespace Lantern.Tests.Rules
             host.See(player, pc.Body);
             pcs.Add(pc);
             pc.Guest.Join();
-            Play(3);
+            Play(wait);
             Assert.IsTrue(pc.Guest.IsIn);
             return pc;
+        }
+
+        // Save the visit while the buyer can still hear the Host acknowledge it.
+        private SavedCharacter Leaves(Pc buyer, out Saves worldFiles)
+        {
+            worldFiles = new Saves(new PretendDisk());
+            worldFiles.Save(saved, Evening);
+            Play(0.6);
+            Assert.AreNotEqual(Guid.Empty, buyer.Character.Visit);
+            host.Disconnect(buyer.Player);
+            pcs.Remove(buyer);
+
+            var files = new Saves(new PretendDisk());
+            files.Save(buyer.Character, Evening);
+            files.Close(buyer.Character);
+            return files.OpenCharacter(buyer.Character.Id).It;
         }
 
         private static Body BodyAt(float at) => new Body(Plot.X + at, Ground + 1.5f, 0.8f, 0.8f);
@@ -207,7 +225,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheSameRequestTwiceIsPaidOnceAndANewOneAgain()
+        public void TheSameRequestTwiceIsPaidOnceAndANewOneIsSoldOut()
         {
             Pc reed = AtTheStall(With(30));
             Assert.AreEqual(Refusal.None, Buys(reed));
@@ -216,8 +234,162 @@ namespace Lantern.Tests.Rules
             host.Hear(2, asked);
             Play(0.6);
             Has(reed, 1, 20);
+            Assert.AreEqual(Refusal.SoldOut, reed.Guest.BuyStall(Sold, reed.Body), "their own PC knows it");
+            Play(0.6);
+            Has(reed, 1, 20);
+        }
+
+        // ---- One for each player in a Night. The Host has the last word: these two are on their way before anybody hears.
+
+        [Test]
+        public void TwoOfOnePlayerInOneStepAreOneAndItIsSaidBeforeTheirTickets()
+        {
+            Pc reed = AtTheStall(With(10));
+            Assert.AreEqual(Refusal.None, reed.Guest.BuyStall(Sold, reed.Body));
+            Assert.AreEqual(Refusal.None, reed.Guest.BuyStall(Sold, reed.Body));
+            Play(0.6);
+            Assert.AreEqual(new[] { Refusal.SoldOut }, reed.Refused.ToArray());
+            Has(reed, 1, 0);
+        }
+
+        [Test]
+        public void ItIsSoldOutForWhoeverBoughtAndOnAllPcsAtOnce()
+        {
+            Begins();
+            Pc wick = JoinedHere(1, With(20)), reed = Joined(2, With(20)), far = Joined(3, With(0));
+            Goes(far, WorldNight.PlotWidth + WorldNight.SyncRange + 5);
+            Opens();
+            Assert.IsFalse(reed.Guest.IsSoldOut(Sold));
             Assert.AreEqual(Refusal.None, Buys(reed));
-            Has(reed, 2, 10);
+            Assert.IsTrue(reed.Guest.IsSoldOut(Sold));
+            Assert.IsFalse(reed.Guest.IsSoldOut(ItemKind.LampOil));
+            Assert.IsFalse(wick.Guest.IsSoldOut(Sold), "a friend has their own");
+            CollectionAssert.AreEqual(new[] { (2, Sold) }, wick.Guest.Night.Sold);
+            CollectionAssert.AreEqual(new[] { (2, Sold) }, far.Guest.Night.Sold, "where the lost things are too far off to be told of");
+            Assert.AreEqual(Refusal.None, Buys(wick));
+            Has(wick, 1, 10);
+            Has(reed, 1, 10);
+        }
+
+        [Test]
+        public void GivingItAwayOrPuttingItInAChestGivesNoSecond()
+        {
+            Begins();
+            Pc wick = JoinedHere(1, With(20));
+            Opens();
+            Assert.AreEqual(Refusal.None, wick.Guest.BuyStall(Sold, wick.Body));
+            Bag bag = host.WhoIs(1).Bag;
+            bag.Put(Enumerable.Range(1, Bag.Places - 1).First(place => bag[place].Kind == Sold), default);
+            // The Host answers this one: they hear of the first with the next step.
+            Assert.AreEqual(Refusal.None, wick.Guest.BuyStall(Sold, wick.Body));
+            Assert.AreEqual(new[] { Refusal.SoldOut }, wick.Refused.ToArray());
+            Has(wick, 0, 10);
+        }
+
+        // Whoever comes under the number of somebody who left is somebody else.
+        [Test]
+        public void LeavingAndComingBackGivesNoSecondAndTheNumberOfOneWhoLeftSaysNothing()
+        {
+            Pc reed = AtTheStall(With(30));
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            SavedCharacter bought = Leaves(reed, out _);
+            Pc other = Joined(2, With(10));
+            Assert.IsFalse(other.Guest.IsSoldOut(Sold));
+            Assert.AreEqual(Refusal.None, Buys(other));
+            Pc again = Joined(3, bought);
+            Assert.IsTrue(again.Guest.IsSoldOut(Sold), "it comes with the welcome");
+            Assert.AreEqual(Refusal.SoldOut, again.Guest.BuyStall(Sold, again.Body));
+            Assert.AreEqual(20, host.WhoIs(3).Bag.CountOf(ItemKind.ClaimTicket));
+        }
+
+        [Test]
+        public void APlayerFarAwaySeesTheBuyerLeaveAndReturnUnderAnotherNumber()
+        {
+            Begins();
+            JoinedHere(1, With(0));
+            Pc buyer = Joined(2, With(20)), far = Joined(3, With(0));
+            Goes(far, WorldNight.PlotWidth + WorldNight.SyncRange + 5);
+            Opens();
+            // No news of a pair may incidentally refresh the stall during either change of player.
+            Assert.IsTrue(host.ClearNightPair(host.Night.Twins[0].PairId));
+            Assert.AreEqual(Refusal.None, Buys(buyer));
+            CollectionAssert.AreEqual(new[] { (2, Sold) }, far.Guest.Night.Sold);
+
+            SavedCharacter bought = Leaves(buyer, out _);
+            Play(0.4);
+            Assert.IsEmpty(far.Guest.Night.Sold, "the buyer left");
+            Pc newcomer = Joined(2, new SavedCharacter(Guid.NewGuid(), "Newcomer", With(10)), wait: 0.5);
+            Assert.IsFalse(newcomer.Guest.IsSoldOut(Sold));
+            Assert.IsEmpty(far.Guest.Night.Sold, "somebody else has that number");
+            host.Disconnect(2);
+            pcs.Remove(newcomer);
+
+            // No increase in the peak, and no new pair to send everybody the stall again.
+            Pc again = Joined(4, bought, wait: 0.5);
+            Assert.IsEmpty(host.Night.Twins);
+            Assert.IsTrue(again.Guest.IsSoldOut(Sold));
+            CollectionAssert.AreEqual(new[] { (4, Sold) }, far.Guest.Night.Sold);
+        }
+
+        [Test]
+        public void OneCharacterCanBuyOnceInEachWorldAndNoMoreOnReturning()
+        {
+            Pc buyer = AtTheStall(With(30));
+            Assert.AreEqual(Refusal.None, Buys(buyer));
+            Has(buyer, 1, 20);
+            SavedCharacter traveller = Leaves(buyer, out Saves first);
+            Guid home = saved.Id;
+            first.Close(saved);
+
+            Begins(worldNumber: 6);
+            JoinedHere(1, With(0));
+            buyer = Joined(2, traveller);
+            Opens();
+            Assert.AreEqual(Refusal.None, Buys(buyer));
+            Assert.AreEqual(Refusal.SoldOut, buyer.Guest.BuyStall(Sold, buyer.Body));
+            Has(buyer, 2, 10);
+            traveller = Leaves(buyer, out _);
+
+            saved = first.OpenWorld(home).It;
+            pcs.Clear();
+            now = 0;
+            Hosts();
+            JoinedHere(1, With(0));
+            buyer = Joined(3, traveller);
+            Assert.AreEqual(Refusal.SoldOut, buyer.Guest.BuyStall(Sold, buyer.Body));
+            Has(buyer, 2, 10);
+        }
+
+        // The World's clock is already in the next day, and the Host has not made a step since: it is still this Night.
+        [Test]
+        public void AtTheFirstMomentOfTheMorningItIsStillSoldOut()
+        {
+            Begins();
+            Pc wick = JoinedHere(1, With(30));
+            Opens();
+            Assert.AreEqual(Refusal.None, wick.Guest.BuyStall(Sold, wick.Body));
+            saved.Clock.Passes(2 * WorldClock.DayLasts + 0.01 - saved.Clock.Time);
+            Assert.AreEqual(NightPhase.Open, host.Night.Phase);
+            Assert.AreEqual(Refusal.None, wick.Guest.BuyStall(Sold, wick.Body));
+            Assert.AreEqual(new[] { Refusal.SoldOut }, wick.Refused.ToArray());
+        }
+
+        [Test]
+        public void TheNextNightHasOneForEachAgain()
+        {
+            Pc reed = AtTheStall(With(20));
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            for (int day = 0; day < 100 && (day == 0 || host.Night.Phase != NightPhase.Open); day++)
+            {
+                Step((saved.Clock.Day + 1) * WorldClock.DayLasts + 100 - saved.Clock.Time);
+                Assert.AreEqual(NightPhase.None, host.Night.Phase);
+                Step(WorldClock.BrightLasts - saved.Clock.IntoDay);
+            }
+            Assert.AreEqual(NightPhase.Open, host.Night.Phase);
+            Play(0.5);
+            Assert.IsFalse(reed.Guest.IsSoldOut(Sold));
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            Has(reed, 2, 0);
         }
 
         [Test]
@@ -355,12 +527,13 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void InAnOpenedWorldItBeganLongAgoAndTheStallIsOpen()
+        public void InAnOpenedWorldItBeganLongAgoAndTheStallIsOpenButSoldOutForWhoeverBought()
         {
-            Pc reed = AtTheStall(With(10));
-            var disk = new PretendDisk();
-            new Saves(disk).Save(saved, Evening);
-            saved = new Saves(disk).OpenWorld(saved.Id).It;
+            Pc reed = AtTheStall(With(20));
+            Assert.AreEqual(Refusal.None, Buys(reed));
+            SavedCharacter bought = Leaves(reed, out Saves worldFiles);
+            worldFiles.Close(saved);
+            saved = worldFiles.OpenWorld(saved.Id).It;
             pcs.Clear();
             now = 0;
             Hosts();
@@ -371,6 +544,9 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(reed.Guest.Night.ShowsStart(now), "the Host's clock begins anew");
             Assert.AreEqual(Refusal.None, Buys(reed));
             Has(reed, 1, 0);
+            Pc again = Joined(3, bought);
+            Assert.IsTrue(again.Guest.IsSoldOut(Sold));
+            Assert.AreEqual(Refusal.SoldOut, again.Guest.BuyStall(Sold, again.Body));
         }
     }
 }

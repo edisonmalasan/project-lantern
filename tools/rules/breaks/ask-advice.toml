@@ -101,7 +101,7 @@ new = ''
 [[break]]
 name = "an unknown rumour is let through"
 file = "game/Assets/Lantern/Rules/Advice.cs"
-old = 'rumours.Any(one => one != Rumour.GreatUncleGulp) || '
+old = 'rumours.Any(one => one < Rumour.GreatUncleGulp || one > Rumour.NobodyHome) || '
 new = ''
 
 [[break]]

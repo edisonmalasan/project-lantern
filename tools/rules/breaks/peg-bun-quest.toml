@@ -3,8 +3,8 @@
 [[break]]
 name = "Crumb gives a bun even in a World without Peg"
 file = "game/Assets/Lantern/Rules/WorldHost.Quests.cs"
-old = "if (!residents.All.ContainsKey(ResidentKind.Peg) || quests.BunDone)"
-new = "if (quests.BunDone)"
+old = ": hasPeg && Crumb is ResidentState baker"
+new = ": Crumb is ResidentState baker"
 
 [[break]]
 name = "Crumb gives a second warm bun while someone carries it"

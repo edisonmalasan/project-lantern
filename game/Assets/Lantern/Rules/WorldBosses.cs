@@ -42,12 +42,11 @@ namespace Lantern.Rules
                 bosses.Add(boss, it = new Lasting());
             bool isFirst = it.BeatenOn == null;
             it.BeatenOn = clock.Day;
+            // Nothing reads it since the first Night always comes on the next day (Trial, 2026-12-29). It stays in the file.
             if (isFirst && boss == Hush.Number && clock.IsDim)
                 it.Own = new byte[] { it.Own.Length > 0 ? it.Own[0] : (byte)0, 1 };
             return isFirst;
         }
-
-        internal bool FirstWonInDim(int boss) => bosses.TryGetValue(boss, out Lasting it) && it.Own.Length >= 2 && it.Own[1] != 0;
 
         /// <summary>Whether it was ever beaten in this World.</summary>
         public bool WasBeaten(int boss) => BeatenOn(boss) != null;

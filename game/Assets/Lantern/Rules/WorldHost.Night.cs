@@ -163,6 +163,7 @@ namespace Lantern.Rules
             }
             if (night.Phase != NightPhase.None)
             {
+                StallBuyerChanged(joining.Who);
                 joining.NightTwinsNext = clock + MobsEvery;
                 joining.Send(NightStateMessage());
             }
@@ -193,6 +194,6 @@ namespace Lantern.Rules
         }
 
         private byte[] NightStateMessage() =>
-            Messages.Write(MessageKind.NightState, night.Snapshot(stallPlot).Write);
+            Messages.Write(MessageKind.NightState, night.Snapshot(stallPlot, SoldTonight()).Write);
     }
 }

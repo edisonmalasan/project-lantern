@@ -26,7 +26,8 @@ namespace Lantern.Rules
                 return;
             }
             // Of a World that was opened again nobody knows when its stall opened.
-            postmanComes ??= (night.OpenedAt ?? clock) + NightPostman.FirstAfter;
+            postmanComes ??= (night.OpenedAt ?? clock)
+                + (night.FirstNightDone ? NightPostman.FirstAfter : NightPostman.InTheFirstNight);
             if (nightPostman != null || clock < postmanComes
                 || WorldClock.DayLasts - lasting.Clock.IntoDay <= NightPostman.NoneInTheLast)
                 return;

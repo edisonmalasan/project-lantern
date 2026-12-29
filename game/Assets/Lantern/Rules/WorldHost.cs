@@ -427,6 +427,7 @@ namespace Lantern.Rules
             if (guest.Who == null)
                 return;
             LeavesLife(player, guest);
+            StallBuyerChanged(guest.Who);
             EndThread(player, guest);
             EndThreadsOn(ThreadEnd.OnPlayer(player));
             EndSnaresOn(player, SnareEnd.Over);

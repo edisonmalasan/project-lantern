@@ -147,6 +147,40 @@ namespace Lantern.Tests.Rules
             Tells(wick, AdviceLine.Room);
         }
 
+        // ---- The crooked house
+
+        [Test]
+        public void AdviceTellsOfTheCrookedHouseFromItsFirstSmokeUntilNobodyHomeIsBeaten()
+        {
+            host.AdvicePlaces = new AdvicePlaces(hasUncleGreen: true, hasCrookedHouse: true);
+            Pc wick = HostsOwn();
+            Tells(wick, AdviceLine.Room);
+            harbour.Clock.Passes(WorldClock.BrightLasts - 180.1 - harbour.Clock.Time);
+            Play(1.1);
+            Tells(wick, AdviceLine.Room);
+            // In the last three minutes of the first Bright, in the Dim and on every day after it, also by noon.
+            foreach (double time in new[] { WorldClock.BrightLasts - 179.9, WorldClock.BrightLasts + 1, WorldClock.DayLasts + 1 })
+            {
+                harbour.Clock.Passes(time - harbour.Clock.Time);
+                Play(1.1);
+                Tells(wick, AdviceLine.Room, Rumour.NobodyHome);
+            }
+            AForgeStands();
+            Play(1.1);
+            Tells(wick, AdviceLine.Room, Rumour.GreatUncleGulp, Rumour.NobodyHome);
+            harbour.Bosses.IsBeaten(NobodyHome.Number);
+            Play(1.1);
+            Tells(wick, AdviceLine.Room, Rumour.GreatUncleGulp);
+        }
+
+        [Test]
+        public void AdviceTellsOfNoCrookedHouseWhereNoneStands()
+        {
+            AllPlacesAreThere();
+            harbour.Clock.Passes(WorldClock.DayLasts);
+            Tells(HostsOwn(), AdviceLine.Room);
+        }
+
         // ---- What this World lacks
 
         [Test]
@@ -327,7 +361,7 @@ namespace Lantern.Tests.Rules
             foreach (byte[] wrong in new[]
             {
                 new byte[] { TellsAdvice }, new byte[] { TellsAdvice, 1 }, new byte[] { TellsAdvice, 1, 1 }, new byte[] { TellsAdvice, 0, 0 },
-                new byte[] { TellsAdvice, 7, 0 }, new byte[] { TellsAdvice, 1, 1, 0 }, new byte[] { TellsAdvice, 1, 1, 2 },
+                new byte[] { TellsAdvice, 7, 0 }, new byte[] { TellsAdvice, 1, 1, 0 }, new byte[] { TellsAdvice, 1, 1, 3 },
                 new byte[] { TellsAdvice, 1, 2, 1, 1 }, new byte[] { TellsAdvice, 1, 0, 1 }
             })
             {
