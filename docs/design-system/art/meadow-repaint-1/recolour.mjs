@@ -82,11 +82,17 @@ const mill = (q, name, at) => each(q, at, L => [.50 + (L - .85) * .34, -.034, .0
 
 const MOSS = [-.013, -.007], stony = (q, i) => smooth(...MOSS, lab(q.p[i], q.p[i + 1], q.p[i + 2])[1]); // Moss lies at -0.020 from green to red, stone at -0.001.
 /** Closes the stones at all four sides. Fading one end into the other would melt two stones into one, so the join winds through the moss between them. much: how many pixels the ends lie over each other. */
-export function joined(q, much) {
+export function joined(q, much, match) {
   const turned = q => { const t = new Picture(q.h, q.w); for (let y = 0; y < q.h; y++) for (let x = 0; x < q.w; x++) for (let k = 0; k < 4; k++) t.p[(x * q.h + y) * 4 + k] = q.p[(y * q.w + x) * 4 + k]; return t; };
   /** Lays the right end over the left one. round: the join must end where it began. */
   const side = (q, round) => {
-    const w = q.w - much, h = q.h, near = soft(copy(q), 5), cost = new Float32Array(much * h); for (let y = 0; y < h; y++) for (let x = 0; x < much; x++) { const a = (y * q.w + x) * 4, b = a + w * 4, A = stony(near, a), B = stony(near, b); cost[y * much + x] = .02 + A + B + 3 * Math.abs(near.p[a + 1] - near.p[b + 1]) + (x < 4 || x > much - 5 ? 9 : 0); }
+    const w = q.w - much, h = q.h, near = soft(copy(q), 5), cost = new Float32Array(much * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < much; x++) {
+      const a = (y * q.w + x) * 4, b = a + w * 4;
+      const price = match ? match(q.p, near.p, a, b)
+        : stony(near, a) + stony(near, b) + 3 * Math.abs(near.p[a + 1] - near.p[b + 1]);
+      cost[y * much + x] = .02 + price + (x < 4 || x > much - 5 ? 9 : 0);
+    }
     let best = [1e9]; for (let from = round ? 4 : -1; from < (round ? much - 4 : 0); from += 3) {
       let row = Float32Array.from({ length: much }, (_, x) => from < 0 || x === from ? cost[x] : 1e9); const way = new Int8Array(much * h);
       for (let y = 1; y < h; y++) { const next = new Float32Array(much); for (let x = 0; x < much; x++) { let m = 1e9; for (let d = -1; d <= 1; d++) if (row[x + d] < m) { m = row[x + d]; way[y * much + x] = d; } next[x] = m + cost[y * much + x]; } row = next; }
