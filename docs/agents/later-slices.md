@@ -23,8 +23,8 @@ Only what is still open. Checked against the code on **2026-12-29**. Settled not
 
 ## Painter's queue & Artist follow-ups
 
-- **Next for the painter, in order** (prompts in [painted-meadow.md](../design-system/painted-meadow.md#paintings-to-order-next-in-order-of-use-once-image-generation-resumes), [painted-side-lands.md](../design-system/painted-side-lands.md), [painted-bosses-and-traps.md](../design-system/painted-bosses-and-traps.md), and [painted-step-2-npcs.md](../design-system/painted-step-2-npcs.md)):
-  1. Field stone in moss (Meadow sheet 3 again: it lies under every foot from minute 0)
-  2. Forge 3 as it stands (`2 × 2` Blocks). It is drawn, not painted
-  3. The first side-land Mobs (`FrostGulp`, `SandGulp`); later Lucky Gulp and the three bees
-- **Artist:** three mends are on `art/night-mends`, then *Parasol Hat* and *Bucket and Spade* on the body ([how](../design-system/worn-costumes.md)). Later: badges for freely mixed masks and flames; `docs/design-system/pictures/game-*` still show lamp heads until Unity runs.
+- **Ready for art review.** [Lucky Gulp and the three bees](../design-system/gulp-crumb-moves.md#lucky-gulp-and-the-three-bees). Check the bucket in flight and the countdown beside the hive in the [comparison with Wick](../design-system/pictures/lucky-gulp-and-bees.png).
+- **Also painted.** Frost Gulp and Sand Gulp on `art/painted-side-gulps` (`01af66a7`). Check the skater’s lean and the moving flag in `docs/design-system/pictures/side-gulps.png` on that branch.
+- **Passed.** ~~Field stone in moss~~ and ~~Forge 3~~ in the [Meadow](../design-system/painted-meadow.md), ~~the three night mends~~ and ~~[Parasol Hat and Bucket and Spade](../design-system/worn-costumes.md)~~.
+- **Painting briefs.** [Meadow](../design-system/painted-meadow.md), [side lands](../design-system/painted-side-lands.md), [bosses and traps](../design-system/painted-bosses-and-traps.md) and [Residents](../design-system/painted-step-2-npcs.md).
+- **Later for the Artist.** Badges for freely mixed masks and flames. The `docs/design-system/pictures/game-*` views still show lamp heads until Unity runs.
