@@ -492,3 +492,95 @@ name = "a spill never pushes an old Block out"
 file = "game/Assets/Lantern/Rules/LooseItems.cs"
 old = "one.Key < (firstOfSpill ?? lastId)"
 new = "one.Key < (firstOfSpill.HasValue ? 0 : lastId)"
+
+# Proof 8.
+
+[[break]]
+name = "a batch starts its minute again on opening"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "Left = seconds;"
+new = "Left = Brewing.Seconds;"
+
+[[break]]
+name = "the time left is rounded down on saving"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "writer.Write(Left);"
+new = "writer.Write(Math.Floor(Left));"
+
+[[break]]
+name = "two bottles come back after taking one"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "Waiting = bottles;"
+new = "Waiting = new Stack(bottles.Thing, 2);"
+
+[[break]]
+name = "the inputs lose their colours"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "PackedBag.Write(writer, stack.Thing);"
+new = "PackedBag.Write(writer, (Thing)stack.Kind);"
+
+[[break]]
+name = "only four different stacks fit"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "MostStacks = 5"
+new = "MostStacks = 4"
+
+[[break]]
+name = "a different recipe can brew on opening"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "reader.ReadInt32() != rest.Number"
+new = "reader.ReadInt32() < 0"
+
+[[break]]
+name = "any five things will do"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "stack.Kind != need.Kind || "
+new = ""
+
+[[break]]
+name = "zero time is allowed"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "seconds > 0"
+new = "seconds >= 0"
+
+[[break]]
+name = "a saved batch can take more than a minute"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "seconds <= Brewing.Seconds"
+new = "seconds <= 61"
+
+[[break]]
+name = "the clock accepts NaN"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "!(seconds > 0 && seconds <= Brewing.Seconds)"
+new = "seconds <= 0 || seconds > Brewing.Seconds"
+
+[[break]]
+name = "a third finished bottle fits"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "bottles.Count > 2"
+new = "bottles.Count > 3"
+
+[[break]]
+name = "a ready bottle can be dyed"
+file = "game/Assets/Lantern/Rules/Shelf.File.cs"
+old = "bottles.Thing != (Thing)ItemKind.RestPotion"
+new = "bottles.Kind != ItemKind.RestPotion"
+
+[[break]]
+name = "an old Object record can smuggle in a Shelf"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = "it.IsOfTheWorld || version == Version && format != Format.Wire"
+new = "it.IsOfTheWorld"
+
+[[break]]
+name = "the World maker places a Shelf"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = "it.IsOfTheWorld || version == Version && format != Format.Wire"
+new = "version == Version && format != Format.Wire"
+
+[[break]]
+name = "the old World reads new Shelf records"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "saved.Objects.ReadAll(reader, version >= ShelfVersion);"
+new = "saved.Objects.ReadAll(reader, true);"

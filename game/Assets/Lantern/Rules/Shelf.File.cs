@@ -92,7 +92,7 @@ namespace Lantern.Rules
 
         private static Stack ReadStack(BinaryReader reader)
         {
-            int count = reader.ReadByte(), partsLeft = 0;
+            int count = reader.ReadByte(), partsLeft = Thing.MostPartsInAll;
             return new Stack(PackedBag.ReadThing(reader, ref partsLeft), count);
         }
     }

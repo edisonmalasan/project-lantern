@@ -72,6 +72,23 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void FiveDistinctStacksAndAFractionOfASecondSurvive()
+        {
+            who.Bag.Put(11, new Stack(ItemKind.Glass, 1));
+            who.Bag.Put(12, new Stack(new Thing(ItemKind.Glass, colour: 7), 1));
+            who.Bag.Put(13, new Stack(ItemKind.Lampcap, 1));
+            who.Bag.Put(14, new Stack(new Thing(ItemKind.Lampcap, 2, Tuning.Generous, 3, ItemKind.Stone), 1));
+            who.Bag.Put(15, new Stack(ItemKind.Glowbud, 1));
+            Assert.AreEqual(Refusal.None, host.Start(Foot, Rest, Here, who.Bag));
+            host.Passes(59.875);
+            new Saves(disk).Save(world, Today);
+            Shelf opened = Reopen().Objects[Foot].Shelf;
+            Assert.AreEqual(5, opened.Paid.Count);
+            CollectionAssert.AreEqual(Shelf.Paid, opened.Paid);
+            Assert.AreEqual(0.125, opened.Left);
+        }
+
+        [Test]
         public void BreakingWhatWasLoadedReturnsExactlyThePaidStacks()
         {
             Start();
@@ -156,13 +173,18 @@ namespace Lantern.Tests.Rules
         // One object. Header (4), kind, x, y, height, marks (5), placed Thing (6), then the Shelf.
         private const int State = 15, Stacks = State + 5, First = Stacks + 1;
 
+        private static (int At, int Length) Record(byte[] file)
+        {
+            byte[] header = { (byte)'O', 2, 1, 0, (byte)ObjectKind.BrewingShelf };
+            int at = Enumerable.Range(4, file.Length - 8).Single(i => file.AsSpan(i, header.Length).SequenceEqual(header));
+            return (at, BitConverter.ToInt32(file, at - 4));
+        }
+
         private byte[] Changed(Func<byte[], IEnumerable<byte>> change, byte version = 24)
         {
             byte[] file = disk.Files[Name].ToArray();
             file[5] = version;
-            byte[] header = { (byte)'O', 2, 1, 0, (byte)ObjectKind.BrewingShelf };
-            int at = Enumerable.Range(4, file.Length - 8).Single(i => file.AsSpan(i, header.Length).SequenceEqual(header));
-            int length = BitConverter.ToInt32(file, at - 4);
+            (int at, int length) = Record(file);
             byte[] record = Closed(change(file.Skip(at).Take(length - 4).ToArray()));
             return Closed(file.Take(at - 4).Concat(BitConverter.GetBytes(record.Length)).Concat(record)
                 .Concat(file.Skip(at + length).SkipLast(4)));
@@ -188,6 +210,7 @@ namespace Lantern.Tests.Rules
             Refused(b => Set(b, State, 3));
             Refused(b => Set(b, State + 1, (byte)(Rest + 1)));
             Refused(b => Set(b, Stacks, 6));
+            Refused(b => Set(b, First + 1, (byte)ItemKind.Stone));
             Refused(b => Set(b, First, 2)); // an extra Glass
             Refused(b => Set(b, First + 14, 1)); // a Lampcap short
             Refused(b => Set(b, First + 3, 0)); // no such stage
@@ -216,6 +239,7 @@ namespace Lantern.Tests.Rules
             Refused(b => Set(b, State + 1, 3));
             Refused(b => Set(b, State + 2, (byte)ItemKind.Glass));
             Refused(b => Set(b, State + 4, 0));
+            Refused(b => Set(b, State + 6, 1)); // a dyed output cannot come from this recipe
         }
 
         [Test]
@@ -228,11 +252,9 @@ namespace Lantern.Tests.Rules
             Refused(b => Set(b, 8, 0).Take(9).Concat(b.Skip(State))); // made by the World
             Refused(b => world.Objects.Pack(Chunk.Of(Foot)).SkipLast(4));
             Shelf before = Shelf;
-            Changed(b =>
-            {
-                Assert.Throws<System.IO.InvalidDataException>(() => world.Objects.Unpack(Chunk.Of(Foot), Closed(b)));
-                return b;
-            });
+            (int at, int length) = Record(disk.Files[Name]);
+            byte[] record = disk.Files[Name].Skip(at).Take(length).ToArray();
+            Assert.Throws<System.IO.InvalidDataException>(() => world.Objects.Unpack(Chunk.Of(Foot), record));
             Assert.AreSame(before, Shelf);
         }
 
