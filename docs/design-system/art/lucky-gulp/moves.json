@@ -1,0 +1,54 @@
+{
+  "lucky": {
+    "width": 0.7,
+    "height": 0.6,
+    "air": 0.4,
+    "ground": 0.1,
+    "hopsFor": 12,
+    "sinksFor": 3,
+    "mostCoins": 24,
+    "well": [
+      -25,
+      -24
+    ],
+    "pin": [
+      -25,
+      -48
+    ],
+    "rope": 22,
+    "hang": 25,
+    "eyes": [
+      [
+        33,
+        -45
+      ],
+      [
+        48,
+        -36
+      ]
+    ]
+  },
+  "bee": {
+    "count": 3,
+    "warning": 0.6,
+    "apart": 0.2,
+    "speed": 8,
+    "far": 8,
+    "across": 0.4,
+    "shoulder": [
+      4,
+      -9
+    ],
+    "beats": 11,
+    "fore": [
+      3,
+      31
+    ],
+    "hind": [
+      36,
+      28
+    ],
+    "tickRadius": 59,
+    "tickStep": 21
+  }
+}

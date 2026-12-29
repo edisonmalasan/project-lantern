@@ -1,0 +1,98 @@
+{
+  "name": "lucky-gulp",
+  "pixelsPerUnit": 200,
+  "width": 408,
+  "height": 192,
+  "parts": [
+    {
+      "name": "gold",
+      "x": 4,
+      "y": 4,
+      "width": 148,
+      "height": 128,
+      "hingeX": 74,
+      "hingeY": 124
+    },
+    {
+      "name": "well",
+      "x": 156,
+      "y": 4,
+      "width": 96,
+      "height": 120,
+      "hingeX": 48,
+      "hingeY": 116
+    },
+    {
+      "name": "pail",
+      "x": 4,
+      "y": 136,
+      "width": 36,
+      "height": 40,
+      "hingeX": 17,
+      "hingeY": 5
+    },
+    {
+      "name": "coin",
+      "x": 44,
+      "y": 136,
+      "width": 48,
+      "height": 48,
+      "hingeX": 24,
+      "hingeY": 24
+    },
+    {
+      "name": "bee",
+      "x": 96,
+      "y": 136,
+      "width": 84,
+      "height": 44,
+      "hingeX": 42,
+      "hingeY": 22
+    },
+    {
+      "name": "fore",
+      "x": 184,
+      "y": 136,
+      "width": 56,
+      "height": 48,
+      "hingeX": 50,
+      "hingeY": 40
+    },
+    {
+      "name": "hind",
+      "x": 256,
+      "y": 148,
+      "width": 44,
+      "height": 36,
+      "hingeX": 38,
+      "hingeY": 30
+    },
+    {
+      "name": "rope",
+      "x": 304,
+      "y": 148,
+      "width": 12,
+      "height": 32,
+      "hingeX": 6,
+      "hingeY": 5
+    },
+    {
+      "name": "sting",
+      "x": 256,
+      "y": 4,
+      "width": 144,
+      "height": 120,
+      "hingeX": 60,
+      "hingeY": 60
+    },
+    {
+      "name": "tick",
+      "x": 320,
+      "y": 148,
+      "width": 24,
+      "height": 24,
+      "hingeX": 12,
+      "hingeY": 12
+    }
+  ]
+}
