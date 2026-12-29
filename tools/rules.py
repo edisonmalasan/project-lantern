@@ -68,6 +68,16 @@ def slowest(results, many=8):
         found = xml.etree.ElementTree.parse(file).getroot()
         of = {one.get("id"): method.get("className").split(",")[0].rsplit(".", 1)[-1]
               for one in found.iter(SPACE + "UnitTest") for method in one.iter(SPACE + "TestMethod")}
+        import datetime
+        at = lambda text: datetime.datetime.fromisoformat(text[:26].rstrip("Z")).timestamp()
+        rows = sorted((at(one.get("startTime")), at(one.get("endTime")), one.get("duration"), of[one.get("testId")] + "." + one.get("testName")[:80]) for one in found.iter(SPACE + "UnitTestResult"))
+        print("PART", part, "from", rows[0][0], "to", rows[-1][1], "whole", round(rows[-1][1] - rows[0][0]), len(rows))
+        took_by = collections.Counter()
+        for a, b in zip(rows, rows[1:]):
+            took_by[a[3].split(".")[0]] += b[0] - a[0]
+        print("GAPS", part, [(name, round(took)) for name, took in took_by.most_common(25)])
+        for size, a, b in sorted(((b[0] - a[0], a, b) for a, b in zip(rows, rows[1:])), reverse=True)[:12]:
+            print("GAP", part, round(size, 1), a[2], a[3], "->", b[3])
         for one in found.iter(SPACE + "UnitTestResult"):
             hours, minutes, seconds = one.get("duration", "0:0:0").split(":")
             took = int(hours) * 3600 + int(minutes) * 60 + float(seconds)
