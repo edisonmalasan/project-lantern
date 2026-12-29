@@ -41,6 +41,7 @@ namespace Lantern.Rules
     /// NightVersion appends, in a World, the Night of Lost Things schedule and phase. Older Worlds have none.
     /// MapVersion (21) appends, in a World, the chests that map letters have named. Older Worlds have none. Version 20
     /// is the accessory places, in the bag.
+    /// BedVersion (22) appends, in a World, the bed in which each character rested last. Older Worlds have none.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
@@ -57,7 +58,8 @@ namespace Lantern.Rules
         private const byte NightVersion = 19;
         // Version 20 introduces PackedBag v4.
         private const byte MapVersion = 21;
-        private const byte Version = MapVersion;
+        private const byte BedVersion = 22;
+        private const byte Version = BedVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -214,6 +216,7 @@ namespace Lantern.Rules
             WritePart(writer, world.Been.Pack());
             WritePart(writer, world.Night.Pack());
             WritePart(writer, world.Named.Pack());
+            WritePart(writer, world.Beds.Pack());
             return bytes.ToArray();
         }
 
@@ -421,6 +424,12 @@ namespace Lantern.Rules
                 saved.Named.Unpack(ReadPart(reader));
                 if (!saved.Named.AreAmong(saved.Objects))
                     throw new InvalidDataException("A letter names a chest that is none of this World's.");
+            }
+            if (version >= BedVersion)
+            {
+                saved.Beds.Unpack(ReadPart(reader));
+                if (!saved.Beds.AreIn(world))
+                    throw new InvalidDataException("Somebody has rested outside this World.");
             }
             return saved;
         }

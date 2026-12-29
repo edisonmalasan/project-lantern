@@ -126,7 +126,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void OnlyTheSixteenWearableFindsFit()
+        public void OnlyTheSeventeenWearableFindsFit()
         {
             var finds = Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => At(0).Fits(kind)).ToArray();
             Assert.IsTrue(finds.All(kind => Armour.Of(kind) == 0));
@@ -135,7 +135,8 @@ namespace Lantern.Tests.Rules
                 ItemKind.FeltSoles, ItemKind.SecondKnot, ItemKind.SpareFuse, ItemKind.BouncingBoots,
                 ItemKind.HardHead, ItemKind.TurnipGrin, ItemKind.DirtyFingernails, ItemKind.SoftLanding,
                 ItemKind.RoundEyes, ItemKind.OneMoreCoat, ItemKind.HoldYourBreath, ItemKind.ThumbSkates,
-                ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ParasolHat, ItemKind.WoodenHead
+                ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ParasolHat, ItemKind.WoodenHead,
+                ItemKind.Latchkey
             }, finds);
         }
 

@@ -8,7 +8,7 @@ namespace Lantern.Rules
     {
         private readonly HealPress healPress = new HealPress();
         private readonly Dictionary<int, HomeSign> homeSigns = new Dictionary<int, HomeSign>();
-        private int homeNumber;
+        private int homeNumber, restNumber;
         private Body? homeArrival;
         private bool sentHeld;
 
@@ -16,9 +16,35 @@ namespace Lantern.Rules
         public HomeResult HomeAnswer { get; private set; }
         public int HomeSecondsLeft { get; private set; }
         public bool HomeRing => homeNumber != 0;
+        /// <summary>They wear the Latchkey: until the preview comes, say that they go home and not where to.</summary>
+        public bool HomeKey => character.Bag.IsWearing(ItemKind.Latchkey);
         public bool HomeLowLight => healPress.LowLight;
         public double HomeProgress(double now) => !HomeRing ? 0 : sentHeld ? 1 : healPress.Progress(now);
         public event Action<HomeResult> HomeChanged;
+
+        /// <summary>What became of the last Rest: Rested, NoBed, or Retry if it came too fast.</summary>
+        public event Action<HomeResult> RestAnswered;
+
+        /// <summary>The bed that they can rest in where they stand, by either half, or null. For the prompt.</summary>
+        public Spot? BedAt(Body player) => IsIn ? OwnBeds.At(Objects, player)?.Spot : null;
+
+        /// <summary>
+        /// Interact, while they stand still at a bed: it is theirs from now on, and they get straight up. False if there is
+        /// none. The Host decides (RestAnswered).
+        /// </summary>
+        public bool Rest(Body player)
+        {
+            if (!(BedAt(player) is Spot bed))
+                return false;
+            // First, for the Host's own player has the answer before Send is over.
+            restNumber = NextNumber();
+            Send(MessageKind.Home, restNumber, player, writer =>
+            {
+                writer.Write((byte)HomeAction.Rest);
+                Messages.Write(writer, bed);
+            });
+            return true;
+        }
 
         /// <summary>Gate movement and input until the new ground arrives. Keep receiving Chunks meanwhile.</summary>
         public bool WaitingForGround
@@ -102,9 +128,15 @@ namespace Lantern.Rules
                     homeSigns[message.Number] = sign;
                 return;
             }
+            if (message.Stay == stay && message.Number == restNumber)
+            {
+                restNumber = 0;
+                RestAnswered?.Invoke(message.Result);
+                return;
+            }
             if (message.Stay != stay || message.Number != homeNumber || HomeAnswer == message.Result)
                 return;
-            if (message.Result != HomeResult.Lamp)
+            if (!message.IsPreview)
             {
                 homeNumber = 0;
                 healPress.Refused();

@@ -93,6 +93,7 @@ namespace Lantern.Rules
             saver = new Saver(saves, Character, Saved);
             Host.ResidentChanged += ResidentChanged;
             Host.HouseChanged += ResidentChanged;
+            Host.BedChanged += ResidentChanged;
             State = WorldSessionState.Playing;
             Ask();
         }

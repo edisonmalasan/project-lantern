@@ -265,6 +265,7 @@ namespace Lantern.Rules
             if (Host != null)
             {
                 Host.ResidentChanged -= ResidentChanged;
+                Host.BedChanged -= ResidentChanged;
                 Host.CameIn -= Arrived;
             }
             residentSaveDue = false;

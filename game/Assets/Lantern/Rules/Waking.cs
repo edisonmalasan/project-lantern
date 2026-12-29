@@ -32,20 +32,37 @@ namespace Lantern.Rules
             IReadOnlyList<Spot> lamps, Body start, Func<Body, bool> occupied)
         {
             var footing = new Footing(world, objects, start.Width, start.Height);
-            Spot from = Footing.FeetOf(start);
-            bool Free(Spot feet) => feet != from && footing.CarriesAt(feet) && !occupied(footing.At(feet));
-
+            Func<Spot, bool> free = Free(footing, start, occupied);
             foreach (WorldObject lamp in Remembered(world, objects, lamps))
-                if (BesideIt(footing, lamp, Free) is Spot feet)
+                if (BesideIt(footing, lamp, free) is Spot feet)
                     return (lamp, footing.At(feet));
 
             WorldObject first = FirstLamp(objects);
             if (first == null)
                 return null;
-            Spot? landing = BesideIt(footing, first, Free) ?? footing.Nearest(first.Spot, Free);
+            Spot? landing = BesideIt(footing, first, free) ?? footing.Nearest(first.Spot, free);
             if (landing == null)
                 return null;
             return (first, footing.At(landing.Value));
+        }
+
+        /// <summary>
+        /// The same beside the bed that they rested in last, at either end of it. Null if no bed begins at that Spot now,
+        /// or both ends are blocked.
+        /// </summary>
+        public static (WorldObject Bed, Body Body)? OwnBed(World world, WorldObjects objects, Spot bed, Body start, Func<Body, bool> occupied)
+        {
+            var footing = new Footing(world, objects, start.Width, start.Height);
+            if (objects[bed] is WorldObject it && it.Kind == ObjectKind.Bed && it.Spot == bed
+                && BesideIt(footing, it, Free(footing, start, occupied)) is Spot feet)
+                return (it, footing.At(feet));
+            return null;
+        }
+
+        private static Func<Spot, bool> Free(Footing footing, Body start, Func<Body, bool> occupied)
+        {
+            Spot from = Footing.FeetOf(start);
+            return feet => feet != from && footing.CarriesAt(feet) && !occupied(footing.At(feet));
         }
 
         private static IEnumerable<WorldObject> Remembered(World world, WorldObjects objects, IReadOnlyList<Spot> lamps)

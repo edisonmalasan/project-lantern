@@ -203,6 +203,16 @@ The rules of the Stray Hand, Springbow, Pocket Candle, Street Lamp, Nine Skips a
 - `Armour` has the points of each piece and stage, and what a hit leaves. Say where a hurt comes from with `HurtFrom`, and `NoArmourHelps` where Armour does not count.
 - With the whole *Lamplighter's* set a heal near a player's lit lamp costs less. Its price is fixed when it begins; ask `WorldGuest.HealCosts` before showing it.
 
+### The finds of the lands
+
+`docs/sandbox/ticket-land-weapons.md`, section 8. In `Lantern/Rules`; the game does not use them yet. The first three work only while worn, hidden too.
+
+- **Hard Head:** when its player dashes with it on, call `WorldGuest.DashHead` once with a number that rises with each dash of this visit, the Host's time at the start, the middle of the body, the side and the body. The Host sweeps the way (`HardHead.Sweep`) and pushes each small Mob on it up to 3 Blocks, without damage; not one in its warning or attack, nor the Lost Postman while he follows a friend or bows. Whoever moves the Mobs hears `MobPushed`, as for Stay There, and both share the wait between two pushes with The Other Boot.
+- **Thumb Skates:** ask `WorldGuest.IsOnIce(body)` in every step for the player's own movement: Ice, Clear Ice and the strips in `WorldGuest.Ice`. It says no while the skates are worn. How far somebody slides is movement, and still to be written.
+- **Parasol Hat:** ask `WorldGuest.FallLimit(usual, up, dashing, forced)` for the fastest fall. It is half while up is held in free fall, never in a dash or a forced move.
+- **Turnip lamp, Cone lamp and Shade lamp** (`ObjectKind` 41 to 43, `ItemKind` 162 to 164) are lamps in every rule: 12 Blocks of light, warmth, waking, a room's light. A new lamp is an item in `Item.cs` and a line in `ObjectType` with `shines: 12`, `Head` and `IsRoomLight`.
+- The finds of the Caverns (Cave lamp, Good Pick Hand) are not built.
+
 ### What is used up
 
 Also in `Lantern/Rules`, and not in the game yet (#77).
@@ -244,6 +254,14 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 - Who stood in one of the two areas once has found it for all: `SavedWorld.Been`, saved.
 - A new line or rumour is a number at the end of `AdviceLine` or `Rumour` (never change one), its place in the order in `Advice.Of`, and comes only together with its fight.
 - **The conversation** is `WorldGuest.CrumbTalk`, on each PC alone. Show `help.talk` exactly while `MayOpen(body)`; then `Open`, and `Ask` at each "What now?". `Heard` says which answer (kinds, never words), `Number` and `Count` are for the rings. Call `Step(body, Host time)` in every picture while `IsOpen`: it shuts by itself when they are too far away, hit or fallen, and when Crumb falls or is sent home. Then shut list, balloon and card together, without a line.
+
+### A bed of one's own
+
+Rules only (#101, `docs/sandbox/ticket-going-home.md`, slices 7a and 7b). While `WorldGuest.BedAt(body)` gives a bed and they stand still outside build mode, show `help.rest_here`; Interact calls `Rest(body)`. On `RestAnswered` show `bed.mine` for `Rested`, `bed.missing` for `NoBed` and `home.retry` for `Retry`. No night passes and nobody lies down.
+
+`SavedWorld.Beds` keeps, for each character, the bed they rested in last in this World. Touching a bed changes only `Lamps`. The bed may be gone: the Host asks when somebody goes home.
+
+**The *Latchkey*** (slice 8) is an Accessory: whoever wears it, hidden too, goes home to that bed. While `WorldGuest.HomeKey` is true, show `home.key_full` or `home.key_low` until the preview comes. `HomeAnswer` is then `Bed` (`help.bed_filling`) or `MissedBed` (`bed.missed`: no bed there, or no room at either end, so to the last lamp); without the key it is `Lamp`. The hold goes on after each of the three. If the bed, the lamp or the key changes meanwhile, it ends with `Changed`, and only a fresh press leads elsewhere. `HomeSigns` says for each friend whether to draw a small bed or a lamp over them. Falling and coming in always go by `Lamps`.
 
 ### Crumb the baker
 
@@ -378,7 +396,7 @@ Rules only (#87, `docs/sandbox/first-lands-mobs.md`). Call `StepCamels` after ea
 The bird and the Parasol Hat in `docs/sandbox/first-lands-mobs.md` (#87) are rules only. For the day draw use the ordinary spawning checks, with other birds as `alike`. After each Host tick call `StepShades` with the shared `AttackTurns`. The Host looks at the players it sees, flies to a landing (`Flies`), walks, heals, warns and deals the one beak hit. Nobody sends a second hit for it.
 
 - Draw the full `KindShade.Beak` while it warns. The head is down during `Rests`. For hits use `KindShade.Part` (0 head, 1 left leg, 2 right leg) and `KindShade.Touches` once per blow. The skin stops nothing. Only the Host doubles the damage.
-- On the owner's PC use `ParasolHat.FallLimit` for the maximum downward speed. The hat must be worn. Heat and the movement wiring come later.
+- On the owner's PC use `WorldGuest.FallLimit` for the maximum downward speed. The hat must be worn. Heat and the movement wiring come later.
 
 ### Nobody's Tracks
 
@@ -499,7 +517,7 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 - Keep one `NobodySigns` per PC. Each picture call `Read` with `WorldGuest.PartsOf(NobodyHome.Number)` and the time in seconds. Once `Visible`, show all three bar signs and fill the ones named by `Light`, `Table` and `Chair`. While `Glowing` has a value, use `Glow` for its fill and light `Left` to `Right` at `Floor`. A furnishing part gives the middle of the lower edge. A tipped thing with the turn has its own kind until the Gust ends. The Host alone counts the ten seconds and awards the share.
 - On a win the shutters go back and the Host reserves the whole house until the ground, doors and lintels are clear. Draw `NobodyHouse.Outline(state)` while it has a value. Show `home.wait` only when `house.ShowsWait(state, own)`. Each PC hears `WorldGuest.HomeIsYours` once on completion for `home.yours`. Joining a finished house is silent.
 - `WorldSession` queues saves on `WorldHost.HouseChanged` for the win and the completed room. A pending win resumes on opening. A finished one keeps later edits.
-- Every connected participant gets 12 House nails. Their first win also gives the Latchkey. It has no travel action yet. A prize without weapons keeps earlier cards open. Use `WorldGuest.HomePrizeOwed` for `quest.reward_owed` on the winning step only. Each PC hears it only if its own share could not all fit.
+- Every connected participant gets 12 House nails. Their first win also gives the Latchkey (see A bed of one's own). A prize without weapons keeps earlier cards open. Use `WorldGuest.HomePrizeOwed` for `quest.reward_owed` on the winning step only. Each PC hears it only if its own share could not all fit.
 - At the workbench one House nail and six Timber make any one of the six House pieces. They use the same `ObjectKind` as their plain counterparts. Use the placed `WorldObject.Thing` for the picture and for what comes back.
 
 ### Find each other

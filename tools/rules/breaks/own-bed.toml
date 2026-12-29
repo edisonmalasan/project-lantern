@@ -1,0 +1,145 @@
+# Rest and remember (#101, slices 7a and 7b): docs/sandbox/ticket-going-home.md, sections 3 and 4.
+
+[[break]]
+name = "One bed is saved for the whole World"
+file = "game/Assets/Lantern/Rules/OwnBeds.cs"
+old = "beds.TryGetValue(character, out Spot bed) ? bed : (Spot?)null"
+new = "beds.Count > 0 ? beds.Values.First() : (Spot?)null"
+
+[[break]]
+name = "The first bed they rest in stays theirs"
+file = "game/Assets/Lantern/Rules/OwnBeds.cs"
+old = "if (Of(character) is Spot before && before == bed.Spot)"
+new = "if (Of(character) != null)"
+
+[[break]]
+name = "Resting in the same bed again saves the World again"
+file = "game/Assets/Lantern/Rules/OwnBeds.cs"
+old = "if (Of(character) is Spot before && before == bed.Spot)"
+new = "if (character == default)"
+
+[[break]]
+name = "An old bed for springs counts"
+file = "game/Assets/Lantern/Rules/OwnBeds.cs"
+old = "it != null && it.Kind == ObjectKind.Bed"
+new = "it != null && it.Kind is ObjectKind.Bed or ObjectKind.OldBed"
+
+[[break]]
+name = "Only the left half is a bed"
+file = "game/Assets/Lantern/Rules/OwnBeds.cs"
+old = "it.Spot.X + it.Type.Width, it.Spot.Y"
+new = "it.Spot.X + 1, it.Spot.Y"
+
+[[break]]
+name = "Only the right half is a bed"
+file = "game/Assets/Lantern/Rules/OwnBeds.cs"
+old = "body.Overlaps(it.Spot.X, it.Spot.Y"
+new = "body.Overlaps(it.Spot.X + 1, it.Spot.Y"
+
+[[break]]
+name = "Of two beds the farther is taken"
+file = "game/Assets/Lantern/Rules/OwnBeds.cs"
+old = "Away(it) < Away(nearest)"
+new = "Away(it) > Away(nearest)"
+
+[[break]]
+name = "They can rest in a bed far away"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "OwnBeds.IsIn(objects[spot], here)"
+new = "objects[spot]?.Kind == ObjectKind.Bed && here.Width > 0"
+
+[[break]]
+name = "They can rest where they stood a moment ago"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "OwnBeds.IsIn(objects[spot], here)"
+new = "OwnBeds.IsIn(objects[spot], here.Width > 0 ? asked.Seen : here)"
+
+[[break]]
+name = "Whoever has fallen or asks too often rests all the same"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (!asked.IsTooFast && guest.Seen is Body here && OwnBeds"
+new = "if (guest.Seen is Body here && OwnBeds"
+
+[[break]]
+name = "Resting lets them go home all the same"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "StopHome(guest, HomeResult.Cancelled);\n            HomeResult answer = asked.IsTooFast"
+new = "HomeResult answer = asked.IsTooFast"
+
+[[break]]
+name = "A Rest never spends a press"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "return (asked => Rest(asked, bed), false);"
+new = "return (asked => Rest(asked, bed), true);"
+
+[[break]]
+name = "Touching a bed makes it their own"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = "lamps.Touch(guest.Who.Id, world, touches);"
+new = "lamps.Touch(guest.Who.Id, world, touches);\n                if (touches.Kind == ObjectKind.Bed)\n                    beds.Rest(guest.Who.Id, touches);"
+
+[[break]]
+name = "The Host keeps the beds to itself"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            beds = saved.Beds;\n"
+new = ""
+
+[[break]]
+name = "A new bed waits for the next save by the clock"
+file = "game/Assets/Lantern/Rules/WorldSession.Host.cs"
+old = "            Host.BedChanged += ResidentChanged;\n"
+new = ""
+
+[[break]]
+name = "Their PC never hears what became of a Rest"
+file = "game/Assets/Lantern/Rules/WorldGuest.Home.cs"
+old = "RestAnswered?.Invoke(message.Result);"
+new = ""
+
+[[break]]
+name = "An answer from another stay counts"
+file = "game/Assets/Lantern/Rules/WorldGuest.Home.cs"
+old = "if (message.Stay == stay && message.Number == restNumber)"
+new = "if (message.Number == restNumber)"
+
+[[break]]
+name = "The answer to another request counts"
+file = "game/Assets/Lantern/Rules/WorldGuest.Home.cs"
+old = "if (message.Stay == stay && message.Number == restNumber)"
+new = "if (message.Stay == stay && restNumber != 0)"
+
+[[break]]
+name = "One Rest is answered twice"
+file = "game/Assets/Lantern/Rules/WorldGuest.Home.cs"
+old = "                restNumber = 0;\n"
+new = ""
+
+[[break]]
+name = "The version before is read as if it had beds"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "if (version >= BedVersion)"
+new = "if (version >= BedVersion - 1)"
+
+[[break]]
+name = "A bed outside the World is taken from a file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "if (!saved.Beds.AreIn(world))"
+new = "if (saved.Beds == null)"
+
+[[break]]
+name = "Somebody can be there twice or out of order"
+file = "game/Assets/Lantern/Rules/OwnBeds.cs"
+old = "if (last != null && character.CompareTo(last.Value) <= 0)"
+new = "if (last != null && character == last.Value)"
+
+[[break]]
+name = "Beds are written in no order"
+file = "game/Assets/Lantern/Rules/OwnBeds.cs"
+old = "beds.Keys.OrderBy(id => id)"
+new = "beds.Keys.OrderByDescending(id => id)"
+
+[[break]]
+name = "A game that is over still asks the next one to save"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = "                Host.BedChanged -= ResidentChanged;\n"
+new = ""

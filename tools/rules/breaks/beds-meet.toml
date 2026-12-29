@@ -1,0 +1,94 @@
+# Where a bed of one's own, the Latchkey (#101) and the land finds (#91) meet the letters (#96), loose ground, shut doors
+# and The Other Boot. The tests are in WorldBedsMeetTests, and one is in SavesTests.
+# How a kick and a dash share the 2 seconds between pushes is counted in land-finds and boot-shadow, and the hat in a
+# forced move in kind-shade. That a thing falls when its ground is dug is in world-objects. The same changes, so not here.
+
+[[break]]
+name = "whoever has a key goes to their bed with a letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (CarriesLetter(player))"
+new = "if (!WearsHomeKey(guest) && CarriesLetter(player))"
+
+[[break]]
+name = "taking a letter does not end a hold by itself"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "MessageKind.Home or MessageKind.Here\n"
+new = "MessageKind.Home or MessageKind.Here or MessageKind.TakeLetter\n"
+
+[[break]]
+name = "nobody rests with a letter"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (!asked.IsTooFast && guest.Seen is Body here && OwnBeds"
+new = "if (!asked.IsTooFast && !CarriesLetter(asked.Player) && guest.Seen is Body here && OwnBeds"
+
+[[break]]
+name = "a shut door at the end of a bed is no wall"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = "private bool IsShut(Spot spot) => objects.IsShutDoor(spot);"
+new = "private bool IsShut(Spot spot) => false;"
+
+[[break]]
+name = "an open door is a wall too"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = "private bool IsShut(Spot spot) => objects.IsShutDoor(spot);"
+new = "private bool IsShut(Spot spot) => objects[spot]?.Kind == ObjectKind.Door;"
+
+[[break]]
+name = "sand runs out from under a bed"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = "objects != null && objects.Keeps(spot)"
+new = "false"
+
+[[break]]
+name = "rubble falls through a bed"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = "objects.IsFree(spot) || "
+new = "objects.IsFree(spot) || objects[spot]?.Kind == ObjectKind.Bed || "
+
+[[break]]
+name = "the key goes on when the bed is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "if (trip != null && !trip.SameWay(route, landing.Lamp))"
+new = "if (trip != null && route != HomeResult.MissedBed && !trip.SameWay(route, landing.Lamp))"
+
+[[break]]
+name = "a dash with Hard Head ends no hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Home.cs"
+old = "MessageKind.Home or MessageKind.Here\n"
+new = "MessageKind.Home or MessageKind.Here or MessageKind.DashHead\n"
+
+[[break]]
+name = "Hard Head pushes a Postman at peace"
+file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
+old = "IsAtPeace(mob) || "
+new = ""
+
+[[break]]
+name = "Hard Head pushes a Postman who bows"
+file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
+old = "bows.ContainsKey(mob) || "
+new = ""
+
+[[break]]
+name = "Hard Head pushes no further than a kick"
+file = "game/Assets/Lantern/Rules/WorldHost.HardHead.cs"
+old = "!facesLeft, clock, HardHead.PushFar)"
+new = "!facesLeft, clock, OtherBoot.Pushes)"
+
+[[break]]
+name = "no Turnip lamp is a last lamp"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = "            ObjectKind.Lampcap => false,\n"
+new = "            ObjectKind.Lampcap => false,\n            ObjectKind.TurnipLamp => false,\n"
+
+[[break]]
+name = "a file has the beds before the names"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "            WritePart(writer, world.Named.Pack());\n            WritePart(writer, world.Beds.Pack());\n"
+new = "            WritePart(writer, world.Beds.Pack());\n            WritePart(writer, world.Named.Pack());\n"
+
+[[break]]
+name = "a file of version 21 has beds"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "BedVersion = 22"
+new = "BedVersion = 21"
