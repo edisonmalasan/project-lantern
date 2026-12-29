@@ -155,7 +155,7 @@ namespace Lantern.Rules
         /// Call it in every step. It has no use for a step longer than a tenth of a second. isStuck: MobState.IsStuck. Then it
         /// stays where it flew, and no hit makes it fall, nor later.
         /// </summary>
-        public void Passes(World world, double seconds, IEnumerable<SeenPlayer> players, bool isStuck = false)
+        public void Passes(World world, double seconds, IEnumerable<SeenPlayer> players, bool isStuck = false, float travelFactor = 1)
         {
             // A hit between its last step held and its first free one was still while it was held.
             bool falls = isHit && !wasStuck;
@@ -192,7 +192,7 @@ namespace Lantern.Rules
                         Fall(hurts: false);
                     break;
                 default:
-                    Flies(world, Open.Speed * (float)seconds);
+                    Flies(world, Open.Speed * travelFactor * (float)seconds);
                     break;
             }
         }

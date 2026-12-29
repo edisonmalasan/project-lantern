@@ -39,15 +39,15 @@ new = '(ItemKind.SnipperAxe, 1)'
 [[break]]
 name = "no recipe of the sheet is left out"
 file = "game/Assets/Lantern/Rules/Recipe.cs"
-old = ''',
-            Make(Bench, 2, ItemKind.Conker, 1, (ItemKind.Chestnut, 1), (ItemKind.BrassBar, 6), (ItemKind.ThreadWax, 1)));'''
-new = ');'
+old = '''
+            Make(Bench, 2, ItemKind.Conker, 1, (ItemKind.Chestnut, 1), (ItemKind.BrassBar, 6), (ItemKind.ThreadWax, 1)),'''
+new = ''
 
 [[break]]
 name = "no recipe that the sheet does not have"
 file = "game/Assets/Lantern/Rules/Recipe.cs"
-old = 'Make(Bench, 2, ItemKind.Conker, 1, (ItemKind.Chestnut, 1), (ItemKind.BrassBar, 6), (ItemKind.ThreadWax, 1)));'
-new = 'Make(Bench, 2, ItemKind.Conker, 1, (ItemKind.Chestnut, 1), (ItemKind.BrassBar, 6), (ItemKind.ThreadWax, 1)), Make(Bench, 2, ItemKind.DinnerBell, 2, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)));'
+old = 'Make(Bench, 2, ItemKind.Conker, 1, (ItemKind.Chestnut, 1), (ItemKind.BrassBar, 6), (ItemKind.ThreadWax, 1)),'
+new = 'Make(Bench, 2, ItemKind.Conker, 1, (ItemKind.Chestnut, 1), (ItemKind.BrassBar, 6), (ItemKind.ThreadWax, 1)), Make(Bench, 2, ItemKind.DinnerBell, 2, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)),'
 
 [[break]]
 name = "the numbers of the recipes stay"

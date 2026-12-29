@@ -310,6 +310,42 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheFirstCorrectionAfterTheStoneIsGoneLeavesItWhereItEnded([Values] bool wedged)
+        {
+            SkipStone stone = Throw();
+            double leaves = Thrown + 0.5;
+            int skips = wedged ? 0 : SkipStone.MostSkips;
+            stone.Bat(world, Ben, 10.5f, wedged ? 0.5f : 2f, 1, 0, false, leaves, skips);
+            double later = leaves + SkipStone.Idle + 1;
+            StoneState last = stone.At(world, later);
+            double ended = stone.EndsAt;
+            Assert.Less(ended, later);
+
+            var correction = new StoneBat(Ben, 10.5f, 1.5f, 1, 0, false, leaves, skips);
+            Assert.IsFalse(stone.CorrectBat(1, correction));
+            Assert.AreEqual(ended, stone.EndsAt);
+            Assert.AreEqual(last, stone.At(world, later));
+        }
+
+        [Test]
+        public void AnOldAnswerCannotSpendTheNextFlightsCorrection()
+        {
+            SkipStone stone = Throw();
+            double first = Thrown + 0.5, second = first + 0.2;
+            stone.Bat(world, Ben, 10, 2, 1, 0, false, first, 0);
+            stone.Bat(world, Ben, 14, 2, -1, 0, true, second, 0);
+            StoneState before = stone.At(world, second + 0.05);
+            Assert.IsFalse(stone.CorrectBat(1, new StoneBat(Ben, 9, 2, 1, 0, false, first, 0)));
+            Assert.AreEqual(before, stone.At(world, second + 0.05));
+
+            var right = new StoneBat(Ben, 13, 2, -1, 0, true, second, 0);
+            Assert.IsTrue(stone.CorrectBat(2, right));
+            Assert.AreEqual(13f, stone.At(world, second).X);
+            Assert.IsFalse(stone.CorrectBat(2, right));
+            Assert.AreEqual(2, stone.Flight);
+        }
+
+        [Test]
         public void EachBatIsAQuarterFasterTo28AndTheCountGoesOn()
         {
             SkipStone stone = Throw();

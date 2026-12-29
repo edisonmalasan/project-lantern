@@ -1,0 +1,475 @@
+{
+  "name": "lost-postman",
+  "pixelsPerUnit": 160,
+  "width": 1024,
+  "height": 512,
+  "parts": [
+    {
+      "name": "delivery-door",
+      "x": 4,
+      "y": 4,
+      "width": 336,
+      "height": 488,
+      "hingeX": 168,
+      "hingeY": 484,
+      "halo": [
+        168,
+        210
+      ]
+    },
+    {
+      "name": "postman-body",
+      "x": 344,
+      "y": 4,
+      "width": 160,
+      "height": 296,
+      "hingeX": 80,
+      "hingeY": 292,
+      "hip": [
+        80,
+        226
+      ],
+      "cap": [
+        89,
+        52
+      ],
+      "shoulder": [
+        62,
+        136
+      ],
+      "far": [
+        104,
+        135
+      ],
+      "strap": [
+        50,
+        123
+      ]
+    },
+    {
+      "name": "postman-bag",
+      "x": 508,
+      "y": 4,
+      "width": 124,
+      "height": 132,
+      "hingeX": 94,
+      "hingeY": 46
+    },
+    {
+      "name": "postman-cap",
+      "x": 636,
+      "y": 4,
+      "width": 144,
+      "height": 72,
+      "hingeX": 66,
+      "hingeY": 50
+    },
+    {
+      "name": "postman-arm-throw",
+      "x": 784,
+      "y": 4,
+      "width": 132,
+      "height": 72,
+      "hingeX": 24,
+      "hingeY": 30,
+      "hand": [
+        108,
+        31
+      ]
+    },
+    {
+      "name": "postman-grip",
+      "x": 920,
+      "y": 4,
+      "width": 44,
+      "height": 44,
+      "hingeX": 21,
+      "hingeY": 22
+    },
+    {
+      "name": "postman-stamp",
+      "x": 968,
+      "y": 4,
+      "width": 48,
+      "height": 72,
+      "hingeX": 25,
+      "hingeY": 25,
+      "base": [
+        25,
+        64
+      ]
+    },
+    {
+      "name": "postman-hands-follow",
+      "x": 640,
+      "y": 80,
+      "width": 120,
+      "height": 92,
+      "hingeX": 26,
+      "hingeY": 24
+    },
+    {
+      "name": "postman-leg",
+      "x": 764,
+      "y": 80,
+      "width": 84,
+      "height": 84,
+      "hingeX": 30,
+      "hingeY": 79
+    },
+    {
+      "name": "postman-palm",
+      "x": 724,
+      "y": 304,
+      "width": 108,
+      "height": 112,
+      "hingeX": 25,
+      "hingeY": 25,
+      "pad": [
+        66,
+        78
+      ]
+    },
+    {
+      "name": "postman-fan-cards",
+      "x": 508,
+      "y": 140,
+      "width": 128,
+      "height": 96,
+      "hingeX": 64,
+      "hingeY": 82,
+      "signal": "sweep"
+    },
+    {
+      "name": "letter-ground",
+      "x": 640,
+      "y": 176,
+      "width": 104,
+      "height": 100,
+      "hingeX": 52,
+      "hingeY": 94
+    },
+    {
+      "name": "letter-hand",
+      "x": 748,
+      "y": 176,
+      "width": 96,
+      "height": 72,
+      "hingeX": 12,
+      "hingeY": 43,
+      "centre": [
+        48,
+        36
+      ]
+    },
+    {
+      "name": "letter-fly",
+      "x": 852,
+      "y": 176,
+      "width": 72,
+      "height": 72,
+      "hingeX": 36,
+      "hingeY": 36,
+      "ownLight": true,
+      "signal": "sweep"
+    },
+    {
+      "name": "letter-back",
+      "x": 928,
+      "y": 176,
+      "width": 72,
+      "height": 72,
+      "hingeX": 36,
+      "hingeY": 36,
+      "ownLight": true
+    },
+    {
+      "name": "letter-trail",
+      "x": 848,
+      "y": 252,
+      "width": 76,
+      "height": 40,
+      "hingeX": 68,
+      "hingeY": 20,
+      "ownLight": true
+    },
+    {
+      "name": "postman-needle",
+      "x": 344,
+      "y": 304,
+      "width": 172,
+      "height": 48,
+      "hingeX": 4,
+      "hingeY": 23,
+      "ownLight": true,
+      "signal": "sweep"
+    },
+    {
+      "name": "address-mark",
+      "x": 344,
+      "y": 356,
+      "width": 88,
+      "height": 64,
+      "hingeX": 44,
+      "hingeY": 32
+    },
+    {
+      "name": "address-friend",
+      "x": 436,
+      "y": 356,
+      "width": 88,
+      "height": 64,
+      "hingeX": 44,
+      "hingeY": 32
+    },
+    {
+      "name": "door-halo",
+      "x": 528,
+      "y": 304,
+      "width": 160,
+      "height": 160,
+      "hingeX": 80,
+      "hingeY": 80,
+      "ownLight": true
+    },
+    {
+      "name": "postman-strap",
+      "x": 692,
+      "y": 304,
+      "width": 28,
+      "height": 100,
+      "hingeX": 14,
+      "hingeY": 10
+    }
+  ],
+  "poses": {
+    "step": {
+      "lean": 14,
+      "feet": [
+        -38,
+        0,
+        24,
+        0
+      ],
+      "bag": [
+        -4,
+        10,
+        -9
+      ],
+      "cap": 7,
+      "arm": 38,
+      "cards": 33
+    },
+    "pass": {
+      "lean": 11,
+      "feet": [
+        8,
+        -13,
+        -15,
+        0
+      ],
+      "bag": [
+        -7,
+        16,
+        -3
+      ],
+      "cap": 4,
+      "arm": 32,
+      "cards": 27
+    },
+    "warn": {
+      "lean": 5,
+      "feet": [
+        -30,
+        0,
+        23,
+        0
+      ],
+      "bag": [
+        0,
+        19,
+        -6
+      ],
+      "cap": -3,
+      "arm": -129,
+      "cards": -31,
+      "tint": true
+    },
+    "release": {
+      "lean": 18,
+      "feet": [
+        -30,
+        0,
+        23,
+        0
+      ],
+      "bag": [
+        -10,
+        12,
+        -16
+      ],
+      "cap": 9,
+      "arm": -8
+    },
+    "rest": {
+      "lean": 11,
+      "feet": [
+        -23,
+        0,
+        19,
+        0
+      ],
+      "bag": [
+        0,
+        14,
+        -2
+      ],
+      "cap": 9,
+      "arm": 61
+    },
+    "lower": {
+      "lean": 6,
+      "feet": [
+        -23,
+        0,
+        19,
+        0
+      ],
+      "bag": [
+        -2,
+        48,
+        6
+      ],
+      "cap": 11,
+      "arm": 53,
+      "peace": true
+    },
+    "follow": {
+      "lean": 3,
+      "feet": [
+        -36,
+        0,
+        25,
+        0
+      ],
+      "bag": [
+        -8,
+        72,
+        5
+      ],
+      "cap": 12,
+      "clasp": true,
+      "peace": true
+    },
+    "close": {
+      "lean": 0,
+      "feet": [
+        6,
+        0,
+        -14,
+        -12
+      ],
+      "bag": [
+        -10,
+        72,
+        -4
+      ],
+      "cap": 15,
+      "clasp": true,
+      "peace": true
+    },
+    "wait": {
+      "lean": 0,
+      "feet": [
+        -19,
+        0,
+        17,
+        0
+      ],
+      "bag": [
+        -8,
+        72,
+        0
+      ],
+      "cap": 12,
+      "clasp": true,
+      "peace": true
+    },
+    "ready": {
+      "lean": 0,
+      "feet": [
+        -23,
+        0,
+        20,
+        -12
+      ],
+      "bag": [
+        -10,
+        72,
+        -4
+      ],
+      "cap": 8,
+      "arm": -6,
+      "stamp": true,
+      "peace": true
+    },
+    "stamp": {
+      "lean": 4,
+      "feet": [
+        -23,
+        0,
+        20,
+        0
+      ],
+      "bag": [
+        -8,
+        72,
+        2
+      ],
+      "cap": 14,
+      "arm": 10,
+      "stamp": true,
+      "peace": true
+    },
+    "doff": {
+      "lean": -6,
+      "feet": [
+        -20,
+        0,
+        17,
+        0
+      ],
+      "bag": [
+        0,
+        74,
+        4
+      ],
+      "cap": -12,
+      "arm": -14,
+      "doff": [
+        55,
+        -4
+      ]
+    },
+    "bow": {
+      "lean": 48,
+      "feet": [
+        -20,
+        0,
+        17,
+        0
+      ],
+      "bag": [
+        -38,
+        62,
+        16
+      ],
+      "cap": 22,
+      "arm": 56,
+      "doff": [
+        32,
+        10
+      ]
+    }
+  }
+}

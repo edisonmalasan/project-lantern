@@ -91,7 +91,7 @@ namespace Lantern.Rules
                 it = it.Doing(MobAct.Flies, clock, aim.X, aim.Y);
             Spot at = MobWalking.PlaceOf(line, it.Room);
             if (!it.IsStuck(clock))
-                visit.Steps += elapsed * KindShade.Flight;
+                visit.Steps += elapsed * KindShade.Flight * it.Lasting.TravelFactor(clock, HeldOnThread(id));
             while (at != to && visit.Steps + ShadeEpsilon >= 1)
             {
                 visit.Steps--;
@@ -215,7 +215,7 @@ namespace Lantern.Rules
         {
             if (it.IsStuck(clock))
                 return;
-            visit.Steps += elapsed * it.Line.Speed;
+            visit.Steps += elapsed * TravelSpeed(id);
             if (visit.Steps + ShadeEpsilon < 1)
                 return;
             Guest target = guests.Values.FirstOrDefault(g => g.Stands && g.Who.Id == visit.CalledBy);

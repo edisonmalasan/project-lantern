@@ -43,7 +43,10 @@ namespace Lantern.Rules
 
         private void LayDown(Helper mouse, Spot spot, int? player)
         {
+            bool wasBun = Item.IsBun(mouse.Carries);
             loose.PutDown(loads[mouse].Id, spot, player);
+            if (wasBun && player.HasValue)
+                SetBunCarrier(null);
             loads.Remove(mouse);
             mouse.Carries = ItemKind.None;
         }
@@ -71,7 +74,7 @@ namespace Lantern.Rules
         // Where it is to go now, besides its fights; null if nowhere.
         private HelperErrand? ErrandOf(Helper mouse, Guest owner, Body seen)
         {
-            if (!mouse.Kind.Fetches || !mouse.IsOut || !owner.Stands)
+            if (!mouse.Kind.Fetches && mouse.Nose == null || !mouse.IsOut || !owner.Stands || mouse.Mood == HelperMood.Hides)
                 return null;
             if (loads.TryGetValue(mouse, out Load load))
             {
@@ -90,7 +93,8 @@ namespace Lantern.Rules
                 return null;
             }
             fetches[mouse] = id;
-            return new HelperErrand(Middle(loose.At(id)), false);
+            Spot spot = loose.At(id);
+            return new HelperErrand(Middle(ShaftFor(mouse, seen, spot) ?? spot), false);
         }
 
         private static Body Middle(Spot spot) => new Body(spot.X + 0.5f, spot.Y + 0.5f, 0, 0);
@@ -99,7 +103,10 @@ namespace Lantern.Rules
         // player runs to.
         private int? ThingFor(Helper mouse, Guest owner, Body seen)
         {
-            bool May(int id) => Mice.IsNear(seen, Middle(loose.At(id)), Mice.FetchFar) && loose.MayPickUp(id, mouse.Owner, clock)
+            bool Near(Spot spot) => mouse.Nose == null ? Mice.IsNear(seen, Middle(spot), Mice.FetchFar)
+                : Mice.IsNear(seen, Middle(spot), mouse.Kind.Sight) || ShaftFor(mouse, seen, spot) != null;
+
+            bool May(int id) => Near(loose.At(id)) && loose.MayPickUp(id, mouse.Owner, clock)
                 && !loose.IsThrownBy(id, mouse.Owner) && !notFetched.ContainsKey((mouse.Owner, id)) && owner.Who.Bag.HasRoomFor(loose[id]);
 
             if (fetches.TryGetValue(mouse, out int already) && !loose[already].IsNothing && May(already))
@@ -122,6 +129,13 @@ namespace Lantern.Rules
             }
             else if (fetches.TryGetValue(mouse, out int id) && (step.Arrived || step.StuckOnErrand))
             {
+                if (step.Arrived && owner.Seen is Body seen && ShaftFor(mouse, seen, loose.At(id)) is Spot mouth)
+                {
+                    mouse.Nose.Mouth = mouth;
+                    mouse.Nose.Bottom = loose.At(id);
+                    mouse.Nose.Since = clock;
+                    return;
+                }
                 fetches.Remove(mouse);
                 if (step.Arrived)
                     Takes(mouse, id, null);
@@ -137,16 +151,23 @@ namespace Lantern.Rules
             loads.Add(mouse, new Load { Id = id, To = to });
             mouse.Carries = loose[id].Kind;
             fetches.Remove(mouse);
+            if (Item.IsBun(mouse.Carries))
+                SetBunCarrier(mouse.Owner);
         }
 
         private void Brings(Helper mouse, Guest owner, Load load)
         {
+            ItemKind kind = loose[load.Id].Kind;
+            bool wasBun = Item.IsBun(kind);
             Guest whom = load.To is int to ? guests[to] : owner;
-            loose.Bring(load.Id, whom.Who.Bag);
+            if (loose.Bring(load.Id, whom.Who.Bag) > 0 && kind == ItemKind.PaintPot && GivePaintTools(whom.Who))
+                TellCharacter(whom);
             if (loose[load.Id].IsNothing)
             {
                 loads.Remove(mouse);
                 mouse.Carries = ItemKind.None;
+                if (wasBun)
+                    SetBunCarrier(load.To ?? mouse.Owner);
             }
             // A friend's bag is full: back with it. Their own is full too: it lies at their feet.
             else if (load.To != null)

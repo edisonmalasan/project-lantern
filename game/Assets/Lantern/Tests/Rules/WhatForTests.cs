@@ -127,6 +127,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheOtherBootNamesTheStallAndTheCrossBootOnceTheyMetIt()
+        {
+            WhatFor card = Card(ItemKind.OtherBoot, Who(Kinds()));
+            CollectionAssert.AreEqual(new[] { Source.Stall(10) }, card.From);
+            Assert.AreEqual((108, 1, false), (card.CrumbPays, card.Unknown, card.StallTakes));
+            card = Card(ItemKind.OtherBoot, Who(Kinds(), new[] { MobKind.CrossBoot }));
+            CollectionAssert.AreEqual(new[] { Source.Stall(10), Source.MobRare(MobKind.CrossBoot) }, card.From);
+            Assert.AreEqual(0, card.Unknown);
+        }
+
+        [Test]
+        public void OnlyTheStallWantsAClaimTicket()
+        {
+            WhatFor card = Card(ItemKind.ClaimTicket, Who(Kinds()));
+            CollectionAssert.AreEqual(new[] { Source.Pairs }, card.From);
+            Assert.AreEqual((true, 0, 0, false), (card.StallTakes, card.CrumbPays, card.Unknown, card.IsForNothing));
+            foreach (ItemKind kind in ((ItemKind[])Enum.GetValues(typeof(ItemKind))).Where(kind => kind != ItemKind.None && kind != ItemKind.ClaimTicket))
+                Assert.IsFalse(Card(kind, Who(Kinds())).StallTakes, kind.ToString());
+        }
+
+        [Test]
         public void AThingNeverHeldHasItsCardToo()
         {
             WhatFor card = Card(ItemKind.RopeShot, Who(Kinds(ItemKind.Scrap)));
@@ -298,6 +319,25 @@ namespace Lantern.Tests.Rules
             SavedCharacter who = Who(Kinds(), bag: Bag.ToStartWith());
             Assert.AreEqual(ItemKind.ScrapPick, who.Bag.Worn(Tool.Pick).Kind);
             Assert.AreEqual(0, Card(ItemKind.ScrapPick, who).Have);
+        }
+
+        [Test]
+        public void PaintPotAndPainterToolsHaveTheirSourcesAndCrumbPrice()
+        {
+            SavedCharacter nobody = Who(Kinds());
+            WhatFor pot = Card(new Thing(ItemKind.PaintPot, colour: 1), nobody);
+            Assert.AreEqual(3, pot.CrumbPays);
+            CollectionAssert.AreEqual(new[] { Source.Sold(ResidentKind.Peg, 12) }, pot.From);
+            Assert.AreEqual(0, pot.Unknown);
+
+            foreach (ItemKind tool in new[] { ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper })
+            {
+                WhatFor card = Card(tool, nobody);
+                Assert.AreEqual(0, card.CrumbPays, tool.ToString());
+                CollectionAssert.AreEqual(new[] { Source.PaintPot }, card.From, tool.ToString());
+                Assert.AreEqual(0, card.Unknown, tool.ToString());
+                Assert.IsFalse(card.IsForNothing, tool.ToString());
+            }
         }
     }
 }

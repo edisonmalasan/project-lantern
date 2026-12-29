@@ -387,7 +387,7 @@ new = "ThreadTo.LooseEnd => ThreadEnd.OnMob"
 [[break]]
 name = "the pot never arrives"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = "(int)MobAct.Along)"
+old = "(int)MobAct.Bows)"
 new = "(int)MobAct.Spins)"
 
 [[break]]
@@ -501,5 +501,5 @@ new = "ItemKind.ParasolHat"
 [[break]]
 name = "the List has no rarity"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = " or ItemKind.ShoppingList"
-new = ""
+old = " or ItemKind.ShoppingList or ItemKind.ParasolHat or ItemKind.DirtyFingernails"
+new = " or ItemKind.ParasolHat or ItemKind.DirtyFingernails"

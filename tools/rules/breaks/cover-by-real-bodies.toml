@@ -1,0 +1,37 @@
+# Cover along the actual trail (#91).
+
+[[break]]
+name = "the Icicle sees an empty corner of a Mob's trail"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "Icicle.IsInView(world, stab, room, trail?.Bodies)"
+new = "Icicle.IsInView(world, stab, room, null)"
+
+[[break]]
+name = "the Icicle sees an empty corner of a lost thing's trail"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = "Icicle.IsInView(world, stab, room, trail?.Bodies)"
+new = "Icicle.IsInView(world, stab, room, null)"
+
+[[break]]
+name = "the Camel Spit cone takes the centre between two bodies"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "WeaponHost.BodiesForCover(room, trail?.Bodies).Any(body => CamelSpit.InCone(world, objects, blow, body))"
+new = "CamelSpit.InCone(world, objects, blow, room)"
+
+[[break]]
+name = "a glob of Camel Spit strikes an empty corner before cover"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "foreach (Body body in WeaponHost.BodiesForCover(room, trail?.Bodies))"
+new = "foreach (Body body in WeaponHost.BodiesForCover(room, null))"
+
+[[break]]
+name = "the Thigh Bone sweeps the box between two places"
+file = "game/Assets/Lantern/Rules/WorldHost.ThighBone.cs"
+old = "WeaponHost.BodiesForCover(room, trail?.Bodies).Any(Meets)"
+new = "WeaponHost.BodiesForCover(room, null).Any(Meets)"
+
+[[break]]
+name = "Low Note sees a hidden boss in an empty corner"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = "BodiesForCover(target, places).Max(body => line.DamageOn(world, body, boss))"
+new = "line.DamageOn(world, target, boss)"

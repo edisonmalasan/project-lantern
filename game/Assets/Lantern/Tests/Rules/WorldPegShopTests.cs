@@ -36,7 +36,9 @@ namespace Lantern.Tests.Rules
             ShopNow page = pc.Guest.Counter;
             Assert.IsTrue(page.BuyOnly);
             Assert.AreEqual("shop.peg_only_sells", page.FooterKey);
-            CollectionAssert.AreEqual(new[] { ItemKind.Door, ItemKind.Table, ItemKind.Chair, ItemKind.Chest, ItemKind.Bed },
+            CollectionAssert.AreEqual(
+                new[] { ItemKind.Door, ItemKind.Table, ItemKind.Chair, ItemKind.Chest, ItemKind.Bed }
+                    .Concat(Enumerable.Repeat(ItemKind.PaintPot, 15)),
                 page.Offers.Select(offer => offer.Thing.Kind));
             Assert.IsEmpty(refusals);
             pc.Guest.Buy(ItemKind.LampOil, pc.Body);
@@ -82,7 +84,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.NoRoom, Buys(b, ItemKind.Bed));
             Assert.AreEqual(Refusal.NotForSale, Buys(a, ItemKind.RestPotion));
             Assert.AreEqual(Refusal.NotForSale, Asked(b, b.Guest.Buy(new Thing(ItemKind.Door, colour: 1), b.Body)));
-            Assert.AreEqual(Refusal.NotForSale, Asked(b, b.Guest.Buy(new Thing(ItemKind.PaintPot, colour: 1), b.Body)));
+            foreach (byte bad in new byte[] { 0, 13, 24, 28 })
+                Assert.AreEqual(Refusal.NotForSale, Asked(b, b.Guest.Buy(new Thing(ItemKind.PaintPot, colour: bad), b.Body)));
             Assert.AreEqual((11, 60), (Coins(a), Coins(b)));
             Assert.AreEqual((0, 0), (HostsBag(a).CountOf(ItemKind.Door), HostsBag(b).CountOf(ItemKind.Bed)));
             AssertAsTold(a);

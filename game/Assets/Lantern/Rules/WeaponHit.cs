@@ -9,14 +9,16 @@ namespace Lantern.Rules
         /// <summary>What holds a friend fast.</summary>
         Snare = 4,
         /// <summary>A ball of a Snow Roller that lies there, anybody's: it rolls on (RollerBall).</summary>
-        Roller = 5
+        Roller = 5,
+        /// <summary>A calm lost thing of the Night: it is shoved and never hurt.</summary>
+        LostThing = 6
     }
 
     /// <summary>Whom or what a hit is on: a kind and a number, so that a new Mob or boss changes nothing here.</summary>
     public readonly struct HitTarget
     {
         public readonly HitOn On;
-        /// <summary>The Mob's number, or the boss's; of a Snare the number of the boss whose it is, of a Roller that in WorldGuest.Rollers.</summary>
+        /// <summary>The Mob's number, or the boss's; of a Snare the number of the boss whose it is, of a Roller that in WorldGuest.Rollers, of a lost thing NightTwin.Id.</summary>
         public readonly int Number;
 
         /// <summary>
@@ -37,6 +39,8 @@ namespace Lantern.Rules
         public static HitTarget Snare(int boss) => new HitTarget(HitOn.Snare, boss);
         public static HitTarget Roller(int ball) => new HitTarget(HitOn.Roller, ball);
 
+        public static HitTarget LostThing(int twin) => new HitTarget(HitOn.LostThing, twin);
+
         /// <summary>What a piece that follows nobody is aimed at.</summary>
         public bool IsNobody => On == 0;
 
@@ -48,8 +52,15 @@ namespace Lantern.Rules
         /// </summary>
         internal int Enemy => On == HitOn.Mob ? Number
             : On == HitOn.Snare ? -100_000 - Number
+            : On == HitOn.LostThing ? FirstLostThing - Number
             : Part > 0 ? -1_000_000 - Number * 256 - Part
             : -1 - Number;
+
+        // Below every number of a Boss Part.
+        private const int FirstLostThing = -100_000_000;
+
+        /// <summary>Whether this Enemy is only a calm lost thing.</summary>
+        internal static bool IsNoEnemy(int enemy) => enemy <= FirstLostThing;
 
         public override string ToString() => Part > 0 ? $"{On} {Part} of {Number}" : $"{On} {Number}";
     }

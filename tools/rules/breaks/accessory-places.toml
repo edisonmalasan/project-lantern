@@ -1,0 +1,307 @@
+# Accessory places, old bags and what each player sees (3H.1).
+
+[[break]]
+name = "An Accessory name can only be worn once"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "Holds(place, seen) && IsOpen(where)"
+new = "Holds(place, seen) && !IsWearing(seen.Kind) && IsOpen(where)"
+
+[[break]]
+name = "The fourth find displaces the first"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "? FirstFreeAccessory() : new WearPlace(kind)"
+new = "? FirstFreeAccessory() ?? new WearPlace(kind) : new WearPlace(kind)"
+
+[[break]]
+name = "All seven places start open"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "where.Number < AccessoryPlaces"
+new = "where.Number < MostAccessoryPlaces"
+
+[[break]]
+name = "Wearing a find bypasses the character's closed places"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "Holds(place, seen) && IsOpen(where) &&"
+new = "Holds(place, seen) &&"
+
+[[break]]
+name = "A full bag refuses even a single copy on a swap"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "if (rest.IsNothing)\n                Set(place, old"
+new = "if (rest.IsNothing && (old == null || stacks.Skip(1).Any(s => s.IsNothing)))\n                Set(place, old"
+
+[[break]]
+name = "A failed swap loses the outgoing find"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "else if (old != null && !Lay(new Stack(old, 1)).IsNothing)\n                return false;"
+new = "else if (old != null && !Lay(new Stack(old, 1)).IsNothing)\n                stacks[place] = rest;"
+
+[[break]]
+name = "Crafts count worn finds"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "stacks.Where(stack => stack.Kind == kind).Sum(stack => stack.Count);"
+new = "stacks.Where(stack => stack.Kind == kind).Sum(stack => stack.Count) + (IsWearing(kind) ? 1 : 0);"
+
+[[break]]
+name = "A hidden find stops working"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "gear.Values.Any(Includes)"
+new = "gear.Any(pair => !IsHidden(pair.Key) && Includes(pair.Value))"
+
+[[break]]
+name = "Joined finds only count their outermost part"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = " || thing.Parts.Any(Includes)"
+new = ""
+
+[[break]]
+name = "A coat can be hidden"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "where.Kind != WearKind.Accessory || !IsOpen(where) || IsHidden(where) == hidden"
+new = "!IsOpen(where) || IsHidden(where) == hidden"
+
+[[break]]
+name = "A closed Accessory place can be hidden"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "!IsOpen(where) || IsHidden(where) == hidden"
+new = "!where.IsOpen || IsHidden(where) == hidden"
+
+[[break]]
+name = "An unchanged request flips the bit"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = " || IsHidden(where) == hidden"
+new = ""
+
+[[break]]
+name = "The fourth place is forgotten when opening fewer"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "if (count <= AccessoryPlaces)"
+new = "if (count == AccessoryPlaces)"
+
+[[break]]
+name = "The eighth place is allowed"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "Math.Min(upTo, MostAccessoryPlaces)"
+new = "upTo"
+
+[[break]]
+name = "Opening another place is never reported"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "AccessoryPlaces = count;\n            Version++;"
+new = "AccessoryPlaces = count;"
+
+[[break]]
+name = "A save can fill a closed place"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = "if (!IsOpen(where) || !where.Fits(thing))"
+new = "if (!where.Fits(thing))"
+
+[[break]]
+name = "Boss rewards ignore worn finds"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = " || Bag.IsWearing(kind)"
+new = ""
+
+[[break]]
+name = "The copy with more places teaches nothing"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "Bag.OpenAccessoryPlaces(other.Bag.AccessoryPlaces);"
+new = ""
+
+[[break]]
+name = "Taking over a smaller bag closes a place"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = "Bag.OpenAccessoryPlaces(opened);"
+new = ""
+
+[[break]]
+name = "Taking off a find never lasts beyond a save"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = "if (version < 4)\n                    WearOldFinds(bag);"
+new = "WearOldFinds(bag);"
+
+[[break]]
+name = "Soles take precedence over an active find"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = "Fill(true);\n            Fill(false);"
+new = "Fill(false);\n            Fill(true);"
+
+[[break]]
+name = "The last bag place is overlooked on first opening"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = "for (int place = 1; place < Bag.Places; place++)"
+new = "for (int place = 1; place < Bag.Places - 1; place++)"
+
+[[break]]
+name = "Skates get no priority"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = " or ItemKind.ThumbSkates"
+new = ""
+
+[[break]]
+name = "Hidden bits may refer to closed places"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = " || hidden >> count != 0"
+new = ""
+
+[[break]]
+name = "A save may open too few places"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = "count < Bag.DefaultAccessoryPlaces || "
+new = ""
+
+[[break]]
+name = "The eighth place is silently lost on opening"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = "count > Bag.MostAccessoryPlaces || "
+new = ""
+
+[[break]]
+name = "Hidden flags are never saved"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = "writer.Write(bag.HiddenAccessories);"
+new = "writer.Write((byte)0);"
+
+[[break]]
+name = "The seventh place always shows on reopening"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = "i < count; i++)\n                        if ((hidden"
+new = "i < count - 1; i++)\n                        if ((hidden"
+
+[[break]]
+name = "The same find is put on twice when opening an old bag"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = " && worn.Add(stack.Kind)"
+new = ""
+
+[[break]]
+name = "An earlier bag may claim a worn Accessory"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = " || version < 4 && where.Kind == WearKind.Accessory"
+new = ""
+
+[[break]]
+name = "A part uses up the free place for a different find"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = "worn.Add(stack.Kind)"
+new = "!bag.IsWearing(stack.Kind)"
+
+[[break]]
+name = "The parasol works from the bag"
+file = "game/Assets/Lantern/Rules/ParasolHat.cs"
+old = "bag.IsWearing(ItemKind.ParasolHat)"
+new = "bag.CountOf(ItemKind.ParasolHat) > 0"
+
+[[break]]
+name = "Soft Landing works from the bag"
+file = "game/Assets/Lantern/Rules/WorldHost.Cushions.cs"
+old = "!asked.Bag.IsWearing(ItemKind.SoftLanding)"
+new = "asked.Bag.CountOf(ItemKind.SoftLanding) == 0"
+
+[[break]]
+name = "A hidden Soft Landing makes no cushion"
+file = "game/Assets/Lantern/Rules/WorldHost.Cushions.cs"
+old = "!asked.Bag.IsWearing(ItemKind.SoftLanding)"
+new = "!asked.Bag.IsWearing(ItemKind.SoftLanding) || asked.Bag.HiddenAccessories != 0"
+
+[[break]]
+name = "A loose Soft Landing makes a cushion locally"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "!character.Bag.IsWearing(ItemKind.SoftLanding)"
+new = "character.Bag.CountOf(ItemKind.SoftLanding) == 0"
+
+[[break]]
+name = "Joining players see hidden finds"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = "one.Value.WornTold.ToList()"
+new = "one.Value.Who.Bag.Gear.ToList()"
+
+[[break]]
+name = "The first picture reveals a hidden find"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = "Thing now = Visible(bag, where);"
+new = "Thing now = bag.Worn(where);"
+
+[[break]]
+name = "An empty picture gives away a hidden place on arrival"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = "(guest.WornTold.TryGetValue(where, out Thing told) ? told : null) == now"
+new = "guest.WornTold.TryGetValue(where, out Thing told) && told == now"
+
+[[break]]
+name = "A visible picture stays up after hiding"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = "TellEverybody(AboutWorn(one.Key, where, now));"
+new = "if (!bag.IsHidden(where)) TellEverybody(AboutWorn(one.Key, where, now));"
+
+[[break]]
+name = "The owner gets only a bag after hiding"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = "TellCharacter(asked.Guest);"
+new = "TellBag(asked.Guest);"
+
+[[break]]
+name = "A repeated or invalid toggle is accepted"
+file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
+old = "asked.Bag.SetHidden(where, hidden) ? Refusal.None : Refusal.Changed"
+new = "asked.Bag.SetHidden(where, hidden) ? Refusal.None : Refusal.None"
+
+[[break]]
+name = "Ghosts cannot hide a find"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "kind == MessageKind.HideWear || "
+new = ""
+
+[[break]]
+name = "Any nonzero byte may hide an Accessory"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "bool hidden = PackedRecord.ReadYesOrNo(r);"
+new = "bool hidden = r.ReadBoolean();"
+
+[[break]]
+name = "Visitors may only show places open to the viewer"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = "if (!where.IsOpen ||"
+new = "if (!character.Bag.IsOpen(where) ||"
+
+[[break]]
+name = "The Guest asks to wear in a closed place"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = "if (!character.Bag.IsOpen(where))\n                return Refusal.Changed;"
+new = ""
+
+[[break]]
+name = "The Guest guesses a swap when all places are full"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = "return Refusal.NoRoom;"
+new = "where = new WearPlace(WearKind.Accessory);"
+
+[[break]]
+name = "A second toggle overtakes the first"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = " || IsMoving(where)"
+new = ""
+
+[[break]]
+name = "The Guest forgets a pending change to the picture"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = "writer.Write(hidden);\n            }, new Moving { Worn = where });"
+new = "writer.Write(hidden);\n            });"
+
+[[break]]
+name = "The Guest tries to hide a coat"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = "where.Kind != WearKind.Accessory || "
+new = ""
+
+[[break]]
+name = "The Guest asks to hide a locked place"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = "!character.Bag.IsOpen(where) || IsMoving(where)"
+new = "IsMoving(where)"
+
+[[break]]
+name = "A player can ask to hide before joining"
+file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
+old = "!IsIn || where.Kind != WearKind.Accessory"
+new = "where.Kind != WearKind.Accessory"

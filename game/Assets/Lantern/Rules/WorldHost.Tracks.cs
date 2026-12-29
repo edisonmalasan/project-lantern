@@ -14,7 +14,7 @@ namespace Lantern.Rules
             public int Attacker, Target, Previous;
             public AttackTurns Turns;
             public double LastWarning, AloneSince, LastStep;
-            public double Fraction;
+            public readonly Dictionary<int, double> Fractions = new Dictionary<int, double>();
             public double? BlockedSince;
             public bool Pursuing;
             public TrackLeap Leap;
@@ -34,6 +34,7 @@ namespace Lantern.Rules
                 if (Attacker == id)
                     Release();
                 Members.Remove(id);
+                Fractions.Remove(id);
                 if (Members.Count == 1)
                     AloneSince = now;
             }
@@ -82,7 +83,7 @@ namespace Lantern.Rules
                 if (it.Act == MobAct.Rests && clock >= it.Since + it.Line.Rest)
                 {
                     fires.Out(HitTarget.Mob(id));
-                    MobsThere.Change(id, it.Under(default).Doing(MobAct.Hidden, clock));
+                    MobsThere.Change(id, it.Under(it.Lasting.Burning(0, 0).Stuck(0)).Doing(MobAct.Hidden, clock));
                 }
                 if (MobsThere[id].Act == MobAct.Hidden)
                     SettlePrints(id);
@@ -98,9 +99,6 @@ namespace Lantern.Rules
                 return;
             }
             pack.Pursuing = true;
-            pack.Fraction += elapsed * Mob.Of(MobKind.NobodysTracks).Speed;
-            int steps = (int)Math.Floor(pack.Fraction + 1e-8);
-            pack.Fraction -= steps;
             bool waiting = pack.Members.Count == 1 && clock < Math.Max(pack.AloneSince, pack.LastWarning) + 6;
             bool ground = TrackLeap.OnLoose(world, target.Body);
             int chosen = 0;
@@ -119,6 +117,10 @@ namespace Lantern.Rules
             {
                 int id = pack.Members[i];
                 MobState it = MobsThere[id];
+                pack.Fractions.TryGetValue(id, out double fraction);
+                fraction += elapsed * TravelSpeed(id);
+                int steps = (int)Math.Floor(fraction + 1e-8);
+                pack.Fractions[id] = fraction - steps;
                 if (it.Act != MobAct.Hidden || !TrackLeap.OnLoose(world, it.Room))
                     continue;
                 float offset = waiting ? (it.X < target.Body.X ? -10 : 10)
@@ -206,7 +208,21 @@ namespace Lantern.Rules
             {
                 if (clock < it.Since + it.Line.Warning)
                     return;
-                foreach (SeenPlayer target in players)
+                if (it.AttackAim(clock) is (float x, float y))
+                {
+                    var shape = (LeapShape)it.Line.Attack;
+                    float to = Math.Clamp(x, it.X - shape.Far, it.X + shape.Far);
+                    float ground = TrackLeap.LiesAt(world, new Body(to, y, it.Line.Width, 0));
+                    var end = new Body(to, ground + it.Line.Height / 2, it.Line.Width, it.Line.Height);
+                    if (TrackLeap.CanStart(world, objects, it, end))
+                    {
+                        MobState leap = TrackLeap.Launch(it, end, clock);
+                        pack.Leap = new TrackLeap(leap);
+                        MobsThere.Set(id, leap);
+                        return;
+                    }
+                }
+                else foreach (SeenPlayer target in players)
                     if (target.Id == pack.Target && !target.HasFallen && TrackLeap.CanStart(world, objects, it, target.Body))
                     {
                         MobState leap = TrackLeap.Launch(it, target.Body, clock);

@@ -1,0 +1,217 @@
+# Lost Postman, 2T-6 (#96): he comes only in the Night of Lost Things.
+
+[[break]]
+name = "the first comes after 50 seconds"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "FirstAfter = 60"
+new = "FirstAfter = 50"
+
+[[break]]
+name = "the first comes after 70 seconds"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "FirstAfter = 60"
+new = "FirstAfter = 70"
+
+[[break]]
+name = "the next comes after 40 seconds"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "NextAfter = 45"
+new = "NextAfter = 40"
+
+[[break]]
+name = "the next comes after 60 seconds"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "NextAfter = 45"
+new = "NextAfter = 60"
+
+[[break]]
+name = "one comes in the last minute"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "NoneInTheLast = 60"
+new = "NoneInTheLast = 30"
+
+[[break]]
+name = "none comes in the last 70 seconds"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "NoneInTheLast = 60"
+new = "NoneInTheLast = 70"
+
+[[break]]
+name = "he comes 49 Blocks from the stall"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "NearStall = 48"
+new = "NearStall = 49"
+
+[[break]]
+name = "he does not come 48 Blocks from the stall"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "NearStall = 48"
+new = "NearStall = 47"
+
+[[break]]
+name = "it is measured from the plot"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "Area stall = WorldNight.StallOf(plot);"
+new = "Area stall = plot;"
+
+[[break]]
+name = "how high somebody is does not count"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "across * across + up * up <="
+new = "across * across <="
+
+[[break]]
+name = "he comes to somebody in the ground"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "LandTable.IsSurface(world, feet) && "
+new = ""
+
+[[break]]
+name = "he appears in the plot"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = " && !body.Overlaps(plot.X, plot.Y, plot.Right + 1, plot.Top + 1)"
+new = ""
+
+[[break]]
+name = "the lamps do not keep him off"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "Enumerable.Empty<Body>(), lamps)"
+new = "Enumerable.Empty<Body>(), Enumerable.Empty<Spot>())"
+
+[[break]]
+name = "he appears on the screen"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "MobSpawning.MayAppear(world, him, at, players, Enumerable.Empty<Body>(), lamps)"
+new = "MobWalking.CanStand(world, him, at)"
+
+[[break]]
+name = "he looks for a place again after half a minute"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "TriesAgain = 1;"
+new = "TriesAgain = 30;"
+
+[[break]]
+name = "two are there at once"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "nightPostman != null || clock"
+new = "clock"
+
+[[break]]
+name = "he stays after dawn"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "MobTakenAway(still);"
+new = "{ }"
+
+[[break]]
+name = "he comes through a friend who can meet him"
+file = "game/Assets/Lantern/Rules/NightPostman.cs"
+old = "MobSpawning.Meets(player, body) && "
+new = ""
+
+[[break]]
+name = "the fire of the morning can still beat him"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "!lasting.Clock.IsDim)\n                MobTakenAway"
+new = "!IsNightRunning)\n                MobTakenAway"
+
+[[break]]
+name = "a house that fights lets him in"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = "places.Where(at => !KeepsMobsOut(mob.BodyAt(at))).ToList()"
+new = "places.ToList()"
+
+[[break]]
+name = "he comes in every Dim"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "if (!IsNightRunning)"
+new = "if (!lasting.Clock.IsDim || stallPlot == null)"
+
+[[break]]
+name = "the next Night does not count anew"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "                postmanComes = null;\n"
+new = ""
+
+[[break]]
+name = "after opening it counts from the start of the Host's clock"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "night.OpenedAt ?? clock"
+new = "night.OpenedAt ?? 0"
+
+[[break]]
+name = "he comes to a Ghost"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "!one.Guest.Stands || one.Guest.Still.HasStoodStill"
+new = "one.Guest.Still.HasStoodStill"
+
+[[break]]
+name = "he comes to whoever stands still"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "!one.Guest.Stands || one.Guest.Still.HasStoodStill"
+new = "!one.Guest.Stands"
+
+[[break]]
+name = "the Host does not tell him of the lamps"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "there, players, lamps)"
+new = "there, players, new List<Spot>())"
+
+[[break]]
+name = "he comes to the first player every time"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "                guest.MetPostman = clock;\n"
+new = ""
+
+[[break]]
+name = "where one has no place he comes to nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "                if (places.Count == 0)\n                    continue;"
+new = "                if (places.Count == 0)\n                    return false;"
+
+[[break]]
+name = "he always takes the first place"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "Rolls.Pick(places.Count)"
+new = "0"
+
+[[break]]
+name = "he looks away from the player"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "there.Body.X > body.X"
+new = "there.Body.X < body.X"
+
+[[break]]
+name = "the next comes at once"
+file = "game/Assets/Lantern/Rules/WorldHost.NightPostman.cs"
+old = "            postmanComes = clock + NightPostman.NextAfter;\n"
+new = ""
+
+[[break]]
+name = "there is one in the whole Night"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "            NightPostmanGone(mob);\n"
+new = ""
+
+[[break]]
+name = "he takes the place of a Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Camel.cs"
+old = "if (id == nightPostman)"
+new = "if (false)"
+
+[[break]]
+name = "his bag has the odds of the Night by day"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "it.Kind == MobKind.LostPostman && IsNightRunning"
+new = "it.Kind == MobKind.LostPostman"
+
+[[break]]
+name = "every special thing has the odds of the Night"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "it.Kind == MobKind.LostPostman && IsNightRunning"
+new = "IsNightRunning"
+
+[[break]]
+name = "a win in the Night has the odds of the day"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = "LinesOf(kind, rareNight);"
+new = "LinesOf(kind);"

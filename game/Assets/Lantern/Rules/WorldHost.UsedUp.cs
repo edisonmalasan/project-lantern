@@ -8,6 +8,7 @@ namespace Lantern.Rules
         {
             Refusal refusal = !Bag.CanHold(place) || asked.Bag[place].Thing != seen ? Refusal.NotInTheBag
                 : !UsedUp.Is(seen.Kind) ? Refusal.CannotBeUsedUp
+                : UsedUp.NamesAChest(seen.Kind) ? NameChest(asked)
                 : Drink(asked.Guest.Life, UsedUp.HealsPercent(seen.Kind));
             if (refusal == Refusal.None)
                 asked.Bag.Use(place, seen);

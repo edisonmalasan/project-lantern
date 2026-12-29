@@ -1,0 +1,35 @@
+# The weapons of the lands meet loose ground (#91).
+
+[[break]]
+name = "a climbing Cold Nose drops its stack too late"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "HelperMood.Climbs or HelperMood.Hauls or HelperMood.Holds"
+new = "HelperMood.Hauls or HelperMood.Holds"
+
+[[break]]
+name = "the carrier alone is buried with a Mob still in its mouth"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "HelperMood.Climbs or HelperMood.Hauls or HelperMood.Holds"
+new = "HelperMood.Climbs or HelperMood.Holds"
+
+[[break]]
+name = "a holding Cold Nose stays attached when rubble misses the prey"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = " or HelperMood.Holds"
+new = ""
+
+[[break]]
+name = "a walking Cold Nose keeps its stack until disconnect buries it"
+file = "game/Assets/Lantern/Rules/WorldHost.InTheWay.cs"
+old = "|| helper.Mood == HelperMood.Walks && loads.ContainsKey(helper)"
+new = ""
+
+[[break]]
+name = "Cold Nose takes the number of the House door"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = '''            House(ItemKind.HouseDoor), House(ItemKind.HouseTable), House(ItemKind.HouseChair),
+            House(ItemKind.HouseBed), House(ItemKind.HouseChest), House(ItemKind.HouseLamp),
+            Make(Bench, 2, ItemKind.ColdNose, 1, (ItemKind.WhiteHide, 10), (ItemKind.Claw, 2)),'''
+new = '''            Make(Bench, 2, ItemKind.ColdNose, 1, (ItemKind.WhiteHide, 10), (ItemKind.Claw, 2)),
+            House(ItemKind.HouseDoor), House(ItemKind.HouseTable), House(ItemKind.HouseChair),
+            House(ItemKind.HouseBed), House(ItemKind.HouseChest), House(ItemKind.HouseLamp),'''

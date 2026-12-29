@@ -454,14 +454,16 @@ new = 'if (false)'
 [[break]]
 name = "what fights by itself leaves it alone"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = 'MobsThere.Ids.Where(mob => !MobsThere[mob].Line.IsLeftAlone)'
+old = 'MobsThere.Ids.Where(mob => !IsLeftAlone(mob))'
 new = 'MobsThere.Ids'
 
 [[break]]
 name = "no thread takes it"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = 'holdsThread: false, leftAlone: true),'
-new = 'leftAlone: true),'
+old = '''moves: MobMoves.Climbs,
+                holdsThread: false, leftAlone: true),'''
+new = '''moves: MobMoves.Climbs,
+                leftAlone: true),'''
 
 [[break]]
 name = "it gives one gem"

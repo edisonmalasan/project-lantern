@@ -9,14 +9,32 @@ namespace Lantern.Rules
         private void Wear(Asked asked, int place, Thing seen, WearPlace where)
         {
             bool may = asked.Bag.MayWear(place, seen, where);
-            Finish(asked, asked.Bag.Wear(place, seen, where) ? Refusal.None : may ? Refusal.NoRoom : Refusal.Changed);
+            FinishWear(asked, where, asked.Bag.Wear(place, seen, where) ? Refusal.None : may ? Refusal.NoRoom : Refusal.Changed);
         }
 
         private void TakeOff(Asked asked, WearPlace where, Thing seen)
         {
-            bool isThere = asked.Bag.Worn(where) == seen;
-            Finish(asked, asked.Bag.TakeOff(where, seen) ? Refusal.None : isThere ? Refusal.NoRoom : Refusal.Changed);
+            bool isThere = asked.Bag.IsOpen(where) && asked.Bag.Worn(where) == seen;
+            FinishWear(asked, where, asked.Bag.TakeOff(where, seen) ? Refusal.None : isThere ? Refusal.NoRoom : Refusal.Changed);
         }
+
+        private static void HideWear(Asked asked, WearPlace where, bool hidden) =>
+            FinishWear(asked, where, asked.Bag.SetHidden(where, hidden) ? Refusal.None : Refusal.Changed);
+
+        // The owner gets the entire character, including hidden gear. Others get only visible changes.
+        private static void FinishWear(Asked asked, WearPlace where, Refusal refusal)
+        {
+            if (where.Kind != WearKind.Accessory || refusal != Refusal.None)
+            {
+                Finish(asked, refusal);
+                return;
+            }
+            asked.Guest.Who.TakeOwed();
+            TellCharacter(asked.Guest);
+            TellDone(asked.Guest, asked.Number, refusal);
+        }
+
+        private static Thing Visible(Bag bag, WearPlace where) => bag.IsHidden(where) ? null : bag.Worn(where);
 
         /// <summary>For whoever comes in: what the others wear, as everybody was told last.</summary>
         private void TellWornTo(Guest guest)
@@ -38,8 +56,8 @@ namespace Lantern.Rules
                 guest.WornVersion = bag.Version;
                 foreach (WearPlace where in guest.WornTold.Keys.Union(bag.Gear.Select(piece => piece.Key)).ToList())
                 {
-                    Thing now = bag.Worn(where);
-                    if (guest.WornTold.TryGetValue(where, out Thing told) && told == now)
+                    Thing now = Visible(bag, where);
+                    if ((guest.WornTold.TryGetValue(where, out Thing told) ? told : null) == now)
                         continue;
                     if (now == null)
                         guest.WornTold.Remove(where);

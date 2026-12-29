@@ -43,7 +43,8 @@ namespace Lantern.Rules
                     LetGoOfWall(mob);
                 else if (jelly.HangingOf(mob) is MobState hanging)
                     MobsThere.Set(mob, hanging.With(MobsThere[mob].Health));
-                else if (jelly.TryHang(world, objects, mob, MobsThere[mob], MobStops, clock))
+                // His thanks are one bow, whatever still sticks to him.
+                else if (!bows.ContainsKey(mob) && jelly.TryHang(world, objects, mob, MobsThere[mob], MobStops, clock))
                 {
                     MobsThere.Set(mob, jelly.HangingOf(mob).Value);
                     // At once: whoever ends the noose later would take it off the wall.

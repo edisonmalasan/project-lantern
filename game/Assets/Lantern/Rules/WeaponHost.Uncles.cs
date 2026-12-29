@@ -35,6 +35,8 @@ namespace Lantern.Rules
                 // One helper key.
                 Boxes.Remove(player);
                 Helpers.Remove(player);
+                if (Stings.Enemy(player) is int enemy)
+                    Uncles.Mark(player, enemy);
             }
             made.Planted = true;
             return HitRefusal.None;

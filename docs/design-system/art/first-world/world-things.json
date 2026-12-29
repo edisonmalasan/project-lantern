@@ -1,0 +1,232 @@
+{
+  "name": "world-things",
+  "pixelsPerUnit": 160,
+  "width": 1648,
+  "height": 1248,
+  "parts": [
+    {
+      "name": "boat",
+      "x": 812,
+      "y": 4,
+      "width": 832,
+      "height": 488,
+      "hingeX": 416,
+      "hingeY": 488,
+      "ownLight": false
+    },
+    {
+      "name": "apple-tree",
+      "x": 4,
+      "y": 4,
+      "width": 800,
+      "height": 1240,
+      "hingeX": 400,
+      "hingeY": 1240,
+      "ownLight": false
+    },
+    {
+      "name": "apple",
+      "x": 1572,
+      "y": 852,
+      "width": 68,
+      "height": 72,
+      "hingeX": 34,
+      "hingeY": 72,
+      "ownLight": false
+    },
+    {
+      "name": "plot-doorstep",
+      "x": 812,
+      "y": 852,
+      "width": 200,
+      "height": 128,
+      "hingeX": 100,
+      "hingeY": 128,
+      "ownLight": false
+    },
+    {
+      "name": "plot-note",
+      "x": 1020,
+      "y": 852,
+      "width": 144,
+      "height": 168,
+      "hingeX": 72,
+      "hingeY": 168,
+      "ownLight": false
+    },
+    {
+      "name": "plot-chimney",
+      "x": 812,
+      "y": 500,
+      "width": 192,
+      "height": 344,
+      "hingeX": 96,
+      "hingeY": 344,
+      "ownLight": false
+    },
+    {
+      "name": "plot-footing",
+      "x": 812,
+      "y": 1036,
+      "width": 320,
+      "height": 40,
+      "hingeX": 160,
+      "hingeY": 40,
+      "ownLight": false
+    },
+    {
+      "name": "signpost-whitewood",
+      "x": 1012,
+      "y": 500,
+      "width": 240,
+      "height": 344,
+      "hingeX": 124,
+      "hingeY": 344,
+      "ownLight": false
+    },
+    {
+      "name": "signpost-dunes",
+      "x": 1260,
+      "y": 500,
+      "width": 240,
+      "height": 344,
+      "hingeX": 124,
+      "hingeY": 344,
+      "ownLight": false
+    },
+    {
+      "name": "memory-lamp",
+      "x": 1172,
+      "y": 852,
+      "width": 144,
+      "height": 176,
+      "hingeX": 72,
+      "hingeY": 176,
+      "ownLight": false
+    },
+    {
+      "name": "memory-lamp-light",
+      "x": 1324,
+      "y": 852,
+      "width": 144,
+      "height": 176,
+      "hingeX": 72,
+      "hingeY": 176,
+      "ownLight": true
+    },
+    {
+      "name": "memory-lamp-reel",
+      "x": 1476,
+      "y": 852,
+      "width": 88,
+      "height": 80,
+      "hingeX": 40,
+      "hingeY": 80,
+      "ownLight": false
+    }
+  ],
+  "objects": {
+    "boat": [
+      {
+        "part": "boat",
+        "x": 2.5,
+        "turned": false
+      }
+    ],
+    "apple-tree": [
+      {
+        "part": "apple-tree",
+        "x": 0.5,
+        "turned": false
+      }
+    ],
+    "signpost": [
+      {
+        "part": "signpost-whitewood",
+        "x": 0.5,
+        "turned": false
+      },
+      {
+        "part": "signpost-dunes",
+        "x": 0.5,
+        "turned": false
+      }
+    ],
+    "memory-lamp": [
+      {
+        "part": "memory-lamp",
+        "x": 0.5,
+        "turned": false
+      },
+      {
+        "part": "memory-lamp-light",
+        "x": 0.5,
+        "turned": false
+      },
+      {
+        "part": "memory-lamp-reel",
+        "x": 1.05,
+        "turned": false
+      }
+    ],
+    "empty-plot": [
+      {
+        "part": "plot-footing",
+        "x": 1,
+        "turned": false
+      },
+      {
+        "part": "plot-footing",
+        "x": 3,
+        "turned": true
+      },
+      {
+        "part": "plot-footing",
+        "x": 5,
+        "turned": false
+      },
+      {
+        "part": "plot-footing",
+        "x": 7,
+        "turned": true
+      },
+      {
+        "part": "plot-doorstep",
+        "x": 1.5,
+        "turned": false
+      },
+      {
+        "part": "plot-note",
+        "x": 2.5,
+        "turned": false
+      },
+      {
+        "part": "plot-chimney",
+        "x": 6.5,
+        "turned": false
+      }
+    ]
+  },
+  "hook": [
+    0,
+    6.5
+  ],
+  "apples": [
+    [
+      -1.7625,
+      4.025
+    ],
+    [
+      -0.8625,
+      3.7125
+    ],
+    [
+      1.0375,
+      3.6375
+    ],
+    [
+      1.8125,
+      4.125
+    ]
+  ]
+}

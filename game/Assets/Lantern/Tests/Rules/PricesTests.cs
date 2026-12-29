@@ -15,13 +15,13 @@ namespace Lantern.Tests.Rules
         // The whole table of section 2, copied, with the Items that came since.
         private static readonly (int Coins, ItemKind[] Items)[] Table =
         {
-            (108, new[] { ItemKind.ReturnedPost }),
+            (108, new[] { ItemKind.ReturnedPost, ItemKind.OtherBoot }),
             (72, new[] { ItemKind.StreetLamp, ItemKind.LowNote, ItemKind.GrumpyBox, ItemKind.PorchLight, ItemKind.ButtonMice,
                 ItemKind.SnowRoller, ItemKind.Icicle, ItemKind.ThighBone, ItemKind.CamelSpit }),
             (40, new[] { ItemKind.LamplighterCage }),
             (25, new[] { ItemKind.LamplighterCoat, ItemKind.LamplighterBoots }),
             (18, new[] { ItemKind.SecondKnot, ItemKind.SpareFuse, ItemKind.OneMoreCoat, ItemKind.HoldYourBreath,
-                ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ThumbSkates, ItemKind.ParasolHat, ItemKind.WoodenHead }),
+                ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ThumbSkates, ItemKind.ParasolHat, ItemKind.WoodenHead, ItemKind.ColdNose, ItemKind.LongSting }),
             (17, new[] { ItemKind.WalkingKettle }),
             (14, new[] { ItemKind.Springbow }),
             (15, new[] { ItemKind.Forge3 }),
@@ -40,7 +40,8 @@ namespace Lantern.Tests.Rules
                 ItemKind.ThreadWax, ItemKind.Fur, ItemKind.WhiteHide, ItemKind.Claw, ItemKind.SummerGem, ItemKind.Bandage,
                 ItemKind.ColdIronOre, ItemKind.FrostMint, ItemKind.Saltwort, ItemKind.Door, ItemKind.Bone, ItemKind.LongBone,
                 ItemKind.StripedSkin, ItemKind.Sacking, ItemKind.PaintPot,
-                ItemKind.ColdIronBar }),
+                ItemKind.ColdIronBar, ItemKind.HouseDoor, ItemKind.HouseTable, ItemKind.HouseChair,
+                ItemKind.HouseBed, ItemKind.HouseChest, ItemKind.HouseLamp }),
             (2, new[] { ItemKind.FlatStone, ItemKind.CandleWax, ItemKind.BedSpring, ItemKind.LampOil, ItemKind.Scrap,
                 ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
                 ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
@@ -54,13 +55,14 @@ namespace Lantern.Tests.Rules
             (NoSale.Quest, new[] { ItemKind.Bun, ItemKind.ColdBun }),
             (NoSale.Boss, new[] { ItemKind.BellBronze, ItemKind.Doorknocker, ItemKind.SleepyBells, ItemKind.PondOnAStick,
                 ItemKind.StayThere, ItemKind.TenDrops, ItemKind.LittleUncle, ItemKind.SoftLanding, ItemKind.Boat,
-                ItemKind.AppleTree, ItemKind.Reel, ItemKind.BellPull, ItemKind.UnderGlass }),
+                ItemKind.AppleTree, ItemKind.Reel, ItemKind.BellPull, ItemKind.UnderGlass, ItemKind.HouseNail, ItemKind.Latchkey }),
             (NoSale.Ground, new[] { ItemKind.Stone, ItemKind.Rubble, ItemKind.Silt, ItemKind.HardStone, ItemKind.MeadowSoil,
                 ItemKind.Snow, ItemKind.FrozenSoil, ItemKind.Ice, ItemKind.Sand, ItemKind.Sandstone, ItemKind.CutSandstone }),
             (NoSale.TooLittle, new[] { ItemKind.ScrapPick, ItemKind.Axe, ItemKind.Hammer, ItemKind.SnipperHammer,
                 ItemKind.Platform, ItemKind.Glass, ItemKind.Brick, ItemKind.Hook, ItemKind.RopeShot, ItemKind.Popper,
                 ItemKind.StoneWall, ItemKind.TimberWall, ItemKind.BrickWall, ItemKind.GlassWall,
-                ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper })
+                ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper }),
+            (NoSale.Ticket, new[] { ItemKind.ClaimTicket })
         };
 
         [Test]
@@ -166,7 +168,7 @@ namespace Lantern.Tests.Rules
         public void EverythingABossGivesButJellyIsABossPiece()
         {
             var given = new List<ItemKind>(Uncle.Swallows);
-            foreach (BossPrize prize in new[] { Hush.Prize, Uncle.Prize })
+            foreach (BossPrize prize in BossPrize.All)
             {
                 given.AddRange(prize.Weapons);
                 given.AddRange(new[] { prize.Material.Kind, prize.First, prize.Remembered });
@@ -209,15 +211,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void PegShopSellsFiveThingsWithoutADailyLimit()
+        public void PegShopSellsFiveThingsAndFifteenPaintPotsWithoutADailyLimit()
         {
-            var rows = Prices.Sold.Where(offer => offer.Seller == ResidentKind.Peg)
-                .Select(offer => (offer.Thing.Kind, offer.Coins, offer.PerDay));
+            byte[] expectedColours = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 25, 26, 27 };
+            var rows = Prices.Sold.Where(offer => offer.Seller == ResidentKind.Peg).ToArray();
             CollectionAssert.AreEqual(new[]
             {
                 (ItemKind.Door, 12, 0), (ItemKind.Table, 40, 0), (ItemKind.Chair, 40, 0),
                 (ItemKind.Chest, 40, 0), (ItemKind.Bed, 60, 0)
-            }, rows);
+            }, rows.Take(5).Select(offer => (offer.Thing.Kind, offer.Coins, offer.PerDay)));
+            CollectionAssert.AreEqual(expectedColours, rows.Skip(5).Select(offer => offer.Thing.Colour));
+            Assert.IsTrue(rows.Skip(5).All(offer => offer.Thing.Kind == ItemKind.PaintPot && offer.Coins == 12 && offer.PerDay == 0));
+            foreach (byte bad in new byte[] { 0, 13, 24, 28 })
+                Assert.IsNull(Prices.Asks(ResidentKind.Peg, new Thing(ItemKind.PaintPot, colour: bad)));
+            Assert.AreEqual(3, Prices.Pays(new Thing(ItemKind.PaintPot, colour: 1)).Coins);
+            foreach (ItemKind tool in new[] { ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper })
+                Assert.AreEqual(NoSale.TooLittle, Prices.Pays(tool).Why);
         }
 
         [TestCase(ItemKind.Door, 3, 6)]
@@ -255,6 +264,7 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(Prices.Asks(ResidentKind.Crumb, new Thing(ItemKind.RestPotion, 2)));
             // Somebody else sells only what has their name on it.
             Assert.IsNull(Prices.Asks(ResidentKind.Peg, ItemKind.LampOil));
+            Assert.IsNull(Prices.Asks(ResidentKind.Crumb, new Thing(ItemKind.PaintPot, colour: 1)));
         }
 
         [Test]

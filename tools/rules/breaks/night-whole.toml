@@ -1,0 +1,104 @@
+# Mistakes in the whole Night together and in what later tickets ask of it (#98, slice 2R-6).
+# The first four are those the ticket names. Its fifth, a state with eleven twins or a sixth stitching, is in night-twins.toml.
+
+[[break]]
+name = "whoever joins hears again that it opened"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = '''        private void TellAllNight(Guest joining)
+        {
+'''
+new = '''        private void TellAllNight(Guest joining)
+        {
+            if (night.Phase == NightPhase.Open)
+                joining.Send(Messages.Write(MessageKind.NightNotice, new NightNotice(NightNoticeKind.Opened).Write));
+'''
+
+[[break]]
+name = "whoever joins hears again of the first cross one"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = '''        private void TellAllNight(Guest joining)
+        {
+'''
+new = '''        private void TellAllNight(Guest joining)
+        {
+            if (night.CrossSeen)
+                joining.Send(Messages.Write(MessageKind.NightNotice, new NightNotice(NightNoticeKind.FirstCross).Write));
+'''
+
+[[break]]
+name = "the file forgets that one was beaten"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''writer.Write(t.ChanceSpent);'''
+new = '''writer.Write(t.Mood == TwinMood.Calmed);'''
+
+[[break]]
+name = "a file from before the Night does not open"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''            if (version >= NightVersion)
+                saved.Night.Unpack(ReadPart(reader));'''
+new = '''            saved.Night.Unpack(ReadPart(reader));'''
+
+[[break]]
+name = "a Night without its stall goes on"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            else
+                night.HasNoStall();
+'''
+new = ''''''
+
+[[break]]
+name = "a warning without its stall stays"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''                IsOver();
+            Phase = NightPhase.None;
+'''
+new = '''                IsOver();
+'''
+
+[[break]]
+name = "a Night whose stall is gone was none"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''        internal void HasNoStall()
+        {
+            if (Phase == NightPhase.Open)
+                IsOver();
+'''
+new = '''        internal void HasNoStall()
+        {
+            ClearOpenState();
+'''
+
+[[break]]
+name = "a warning whose stall is gone was a Night"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''            if (Phase == NightPhase.Open)
+                IsOver();
+'''
+new = '''            IsOver();
+'''
+
+[[break]]
+name = "the Host's game does not read when it opened"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''public double? OpenedAt => openedAt;'''
+new = '''public double? OpenedAt => null;'''
+
+[[break]]
+name = "the first Night is never done"
+file = "game/Assets/Lantern/Rules/WorldNight.cs"
+old = '''            FirstNightDone = true;
+            PeakPlayers = 0;'''
+new = '''            PeakPlayers = 0;'''
+
+[[break]]
+name = "it runs at the warning"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = '''IsNightRunning => night.Phase == NightPhase.Open;'''
+new = '''IsNightRunning => night.Phase != NightPhase.None;'''
+
+[[break]]
+name = "whoever joins in the middle hears nothing of it"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = '''                joining.Send(NightStateMessage());
+'''
+new = ''''''

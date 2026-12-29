@@ -10,7 +10,7 @@ namespace Lantern.Rules
 
         private void LandSoft(Asked asked, JellyCushion cushion)
         {
-            Refusal refusal = asked.Bag.CountOf(ItemKind.SoftLanding) == 0 ? Refusal.NotInTheBag
+            Refusal refusal = !asked.Bag.IsWearing(ItemKind.SoftLanding) ? Refusal.NotInTheBag
                 : asked.IsFarFromThere || !cushion.Carries(asked.There) || !asked.There.Reaches(cushion.On) ? Refusal.TooFar
                 : cushion.Since < clock - LandingLate || !cushion.Lies(world, clock) ? Refusal.NothingThere
                 : Refusal.None;

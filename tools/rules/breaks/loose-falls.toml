@@ -219,8 +219,8 @@ new = "piece.From.Y - piece.Row > rows"
 [[break]]
 name = "it takes the place of what came into its room"
 file = "game/Assets/Lantern/Rules/LooseFalls.cs"
-old = "landed < piece.Blocks.Count && LooseGround.IsEmpty(world, spot, objects);"
-new = "landed < piece.Blocks.Count;"
+old = "landed < most && LooseGround.IsEmpty(world, spot, objects);"
+new = "landed < most;"
 
 [[break]]
 name = "on lent ground it is natural"

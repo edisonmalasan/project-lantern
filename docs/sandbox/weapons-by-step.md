@@ -320,7 +320,7 @@ By the Game Designer, 2026-12-25, for ticket 2P. First guesses, not played. **Wh
 
 **Long Sting** is [Line 13](gear-and-growing.md#lines-whips-that-mark), in place of the baton. [Ticket 2j](ticket-land-weapons.md) gives all seven thread moves and tests.
 
-**Where they come from.** Umbrella Bat, Still Coming, the pack of Nobody's Tracks and the Pantomime Camel drop theirs ([drops](first-lands-mobs.md)). Made at the Workbench: *Conker* from 1 chestnut, 6 brass bars and 1 thread wax (a chestnut falls from 1 in 5 of the Meadow's round trees when you fell them); *Cold Nose* from 10 white hide and 2 claws; *Long Sting* from 8 bones and 4 striped skin. The Conker and Chestnut are in `tools/recipes.json`. The Cold Nose and Long Sting recipes follow in their own parts of [ticket 2j](ticket-land-weapons.md).
+**Where they come from.** Umbrella Bat, Still Coming, the pack of Nobody's Tracks and the Pantomime Camel drop theirs ([drops](first-lands-mobs.md)). Made at the Workbench: *Conker* from 1 chestnut, 6 brass bars and 1 thread wax (a chestnut falls from 1 in 5 of the Meadow's round trees when you fell them); *Cold Nose* from 10 white hide and 2 claws; *Long Sting* from 8 bones and 4 striped skin. The Conker, Cold Nose and Long Sting recipes and their materials are in `tools/recipes.json`.
 
 ### Step 3
 

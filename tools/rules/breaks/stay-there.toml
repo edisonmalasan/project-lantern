@@ -99,7 +99,7 @@ new = ''
 [[break]]
 name = "it is pushed at each hit"
 file = "game/Assets/Lantern/Rules/WallJelly.cs"
-old = ' || now < jelly.PushedAt + PushEvery'
+old = ' || !MayPush(mob, now)'
 new = ''
 
 [[break]]

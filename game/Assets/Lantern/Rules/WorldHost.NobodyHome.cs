@@ -18,6 +18,10 @@ namespace Lantern.Rules
         /// </summary>
         public bool KeepsMobsOut(Body mob) => IsHomeFighting && home.Holds(mob);
 
+        /// <summary>Those of these Spots where such a Mob may appear as far as KeepsMobsOut goes.</summary>
+        public IReadOnlyList<Spot> LeftByTheHouse(Mob mob, IEnumerable<Spot> places) =>
+            places.Where(at => !KeepsMobsOut(mob.BodyAt(at))).ToList();
+
         private bool IsHomeFighting => home != null && homeFight.Phase == BossPhase.Fighting;
 
         private void FindHome()
@@ -30,13 +34,23 @@ namespace Lantern.Rules
             objects.Added += FurnitureAdded;
             objects.Removed += (it, kept) => FurnitureRemoved(it);
             homeChooser = new NobodyChooser(n => Rolls.Pick(n), NobodyMove.Slam, NobodyMove.Gust, NobodyMove.Cough, NobodyMove.Fetch);
-            SetBoss(isWon ? new BossState(NobodyHome.Number, home.Whole, BossPhase.Beaten, clock, 1, 0, 0) : Whole(BossPhase.Waiting, 1));
+            bool pending = lasting.IsStillToLeave(NobodyHome.Number);
+            SetBoss(isWon ? new BossState(NobodyHome.Number, home.Whole, BossPhase.Beaten, clock, 1, 0, pending ? 1 : 0)
+                : Whole(BossPhase.Waiting, 1));
+            if (pending)
+                BossKeeps(NobodyHome.Number, home.Whole);
         }
 
         private void StepHome()
         {
-            if (home == null || lasting.WasBeaten(NobodyHome.Number))
+            if (home == null)
                 return;
+            if (lasting.WasBeaten(NobodyHome.Number))
+            {
+                if (lasting.IsStillToLeave(NobodyHome.Number))
+                    SettleHome();
+                return;
+            }
             List<BossPlayer> players = guests.Where(one => one.Value.Who != null && one.Value.Seen != null)
                 .Select(one => new BossPlayer(one.Key, one.Value.Seen.Value, !one.Value.Stands)).ToList();
             if (homeFight.Phase == BossPhase.Waiting)
@@ -126,18 +140,23 @@ namespace Lantern.Rules
                 }
                 if (!(objects[spot] is WorldObject it) || it.IsOfTheWorld)
                     continue;
-                for (int place = 0; it.Chest != null && place < Chest.Places; place++)
-                    if (!it.Chest[place].IsNothing)
-                    {
-                        loose.Add(it.Chest[place], inside);
-                        it.Chest.Put(place, default);
-                    }
-                it.Chest?.TakeAway();
-                loose.MoveTo(objects.Fall(it, loose).Id, inside);
+                ReturnHomeObject(it, inside);
                 // A shutter is a Block and says nothing of objects. It belongs to the Chunk of its lowest left Spot,
                 // which may not be that of the doorway.
                 TellObjects(Chunk.Of(it.Spot));
             }
+        }
+
+        private void ReturnHomeObject(WorldObject it, Spot inside)
+        {
+            for (int place = 0; it.Chest != null && place < Chest.Places; place++)
+                if (!it.Chest[place].IsNothing)
+                {
+                    loose.Add(it.Chest[place], inside);
+                    it.Chest.Put(place, default);
+                }
+            it.Chest?.TakeAway();
+            loose.MoveTo(objects.Fall(it, loose).Id, inside);
         }
 
         private static IEnumerable<Spot> SpotsOf(Area area)

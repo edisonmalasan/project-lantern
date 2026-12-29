@@ -479,23 +479,20 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(Parts);
             Assert.IsEmpty(reed.Guest.Threads);
             Assert.AreEqual(BossPhase.Beaten, reed.Guest.Bosses[NobodyHome.Number].Phase);
-            AssertShut(0, false);
-            AssertShut(1, false);
-            Assert.IsEmpty(loose.Ids, "nothing is given yet");
-            Assert.IsTrue(harbour.Bosses.IsStillToLeave(NobodyHome.Number), "what the win leaves comes with slice 7");
+            Play(1);
+            CheckWonRoom();
             Assert.IsFalse(host.KeepsMobsOut(InHouse(12)), "the fight is over");
+            builder.Guest.Place(10, At(0, 1), BlockShape.Full, builder.Body, Nobody);
             Play(1);
-            builder.Guest.Place(10, At(0, 2), BlockShape.Full, builder.Body, Nobody);
-            Play(1);
-            Assert.AreEqual(BlockKind.Brick, truth[At(0, 2)].Kind, "and the doorway is theirs again");
+            Assert.AreEqual(BlockKind.Brick, truth[At(0, 1)].Kind, "the outer doorway is theirs again");
 
             Use(Reopened(harbour));
             TheDimBegins();
             Comes(1, 9);
             Play(1);
             Assert.AreEqual(BossPhase.Beaten, Home.Phase);
-            // The other one: the Brick stands in this one now.
-            AssertShut(1, false);
+            Assert.AreEqual(BlockKind.Brick, truth[At(0, 1)].Kind);
+            Assert.AreEqual(ObjectKind.Door, objects[At(18, 0)].Kind);
         }
     }
 }

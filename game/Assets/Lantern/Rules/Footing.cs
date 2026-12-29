@@ -95,7 +95,7 @@ namespace Lantern.Rules
         /// The good place nearest to this Spot, however far, or null if the whole World has none. In rings, so that it is
         /// quick where there is one near by.
         /// </summary>
-        public Spot? Nearest(Spot to)
+        public Spot? Nearest(Spot to, Func<Spot, bool> free = null)
         {
             Spot? best = null;
             long bestAway = long.MaxValue;
@@ -117,7 +117,7 @@ namespace Lantern.Rules
             void Look(int x, int y)
             {
                 long across = x - to.X, up = y - to.Y, away = across * across + up * up;
-                if (away >= bestAway || !IsGood(new Spot(x, y)))
+                if (away >= bestAway || !IsGood(new Spot(x, y)) || free != null && !free(new Spot(x, y)))
                     return;
                 best = new Spot(x, y);
                 bestAway = away;

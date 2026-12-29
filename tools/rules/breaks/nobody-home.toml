@@ -53,7 +53,7 @@ new = 'WakesTo = 17;'
 [[break]]
 name = "a won house fights again"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
-old = 'if (home == null || lasting.WasBeaten(NobodyHome.Number))'
+old = 'if (lasting.WasBeaten(NobodyHome.Number))'
 new = 'if (home == null)'
 
 [[break]]
@@ -192,7 +192,7 @@ new = 'world[spot] = default;'
 name = "what was in the chest is paid twice"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
 old = 'it.Chest.Put(place, default);'
-new = 'loose.Add(it.Chest[place], spot);'
+new = 'loose.Add(it.Chest[place], it.Spot);'
 
 [[break]]
 name = "only the touched Chunk hears that it went"
@@ -429,17 +429,13 @@ new = '0'
 [[break]]
 name = "he is never beaten"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
-old = '''
-homeFight.Beat();
-'''
+old = 'homeFight.Beat() && '
 new = ''
 
 [[break]]
 name = "the win is forgotten"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyStove.cs"
-old = '''
-lasting.IsBeaten(NobodyHome.Number);
-'''
+old = ' && lasting.IsBeaten(NobodyHome.Number)'
 new = ''
 
 [[break]]

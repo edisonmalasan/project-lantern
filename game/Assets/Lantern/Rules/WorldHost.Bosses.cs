@@ -54,7 +54,9 @@ namespace Lantern.Rules
         /// How it stands with a boss now. Say so at every change, and once for every boss when the World is opened. When
         /// it does not fight any longer, its attack and its Snare are over.
         /// </summary>
-        public void SetBoss(BossState now)
+        public void SetBoss(BossState now) => SetBoss(now, null);
+
+        private void SetBoss(BossState now, ISet<int> newlyOwed)
         {
             if (!bosses.TryGetValue(now.Boss, out BossThere there))
                 bosses.Add(now.Boss, there = new BossThere());
@@ -67,13 +69,18 @@ namespace Lantern.Rules
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
                 Weapons.Doors.Gone(HitTarget.Boss(now.Boss).Enemy);
+                EndLineMarks(HitTarget.Boss(now.Boss), now.Phase == BossPhase.Beaten && bossBodies.TryGetValue(now.Boss, out var lastBody)
+                    ? lastBody.Body : null);
                 Weapons.Marks.Gone(HitTarget.Boss(now.Boss));
                 ForgetStop(HitTarget.Boss(now.Boss));
                 fires.Out(HitTarget.Boss(now.Boss));
                 ForgetParts(there);
             }
+            // The part that belongs to him: an address stands on it alone.
+            if (now.Phase != BossPhase.Fighting || now.PartHealth == 0)
+                Weapons.Marks.Gone(HitTarget.BossPart(now.Boss));
             if (!now.IsOnlyHurtSince(there.Told))
-                TellBoss(there);
+                TellBoss(there, newlyOwed);
             if (wakes)
                 SendResidentsHome(now.Boss, now.Place);
         }
@@ -185,6 +192,7 @@ namespace Lantern.Rules
             BossThere there = Fighting(boss);
             if (there.Snare != null || !guests.TryGetValue(player, out Guest guest) || !guest.Stands)
                 return false;
+            StopHome(guest, HomeResult.Cancelled);
             there.Snare = new BossSnare(player, clock);
             there.SnareHits = 0;
             TellEverybody(AboutSnare(boss, there.Snare.Value));
@@ -250,13 +258,16 @@ namespace Lantern.Rules
         /// hears of its own. players: who took part. Whoever is not in this World any longer gets nothing. Call it once for
         /// each win.
         /// </summary>
-        public void GivePrize(BossPrize prize, IEnumerable<int> players, Rolls rolls)
+        public void GivePrize(BossPrize prize, IEnumerable<int> players, Rolls rolls) => GivePrize(prize, players, rolls, null);
+
+        private void GivePrize(BossPrize prize, IEnumerable<int> players, Rolls rolls, ISet<int> newlyOwed)
         {
             foreach (int player in players.Distinct())
                 if (guests.TryGetValue(player, out Guest guest) && guest.Who != null)
                 {
                     guest.Who.Met.AddBoss(prize.Boss);
-                    prize.GiveTo(guest.Who, rolls);
+                    if (prize.GiveTo(guest.Who, rolls))
+                        newlyOwed?.Add(player);
                     TellCharacter(guest);
                 }
         }
@@ -359,11 +370,15 @@ namespace Lantern.Rules
             Finish(asked, weapon == ItemKind.None ? Refusal.NothingThere : Refusal.None);
         }
 
-        private void TellBoss(BossThere there)
+        private void TellBoss(BossThere there, ISet<int> newlyOwed = null)
         {
             there.Told = there.Now;
             there.ToldNext = clock + BossHealthEvery;
-            TellEverybody(AboutBoss(there.Now));
+            if (newlyOwed == null)
+                TellEverybody(AboutBoss(there.Now));
+            else
+                foreach ((int player, Guest guest) in Players())
+                    guest.Send(AboutBoss(there.Now, newlyOwed.Contains(player)));
         }
 
         private void TellBossesHealth()
@@ -393,7 +408,12 @@ namespace Lantern.Rules
                 guest.Send(message);
         }
 
-        private static byte[] AboutBoss(BossState boss) => Messages.Write(MessageKind.Boss, writer => Messages.Write(writer, boss));
+        private static byte[] AboutBoss(BossState boss, bool owed = false) => Messages.Write(MessageKind.Boss, writer =>
+        {
+            Messages.Write(writer, boss);
+            if (NobodyHouse.Outline(boss).HasValue)
+                writer.Write(owed);
+        });
 
         private static byte[] AboutSnare(int boss, BossSnare snare) => Messages.Write(MessageKind.Snared, writer =>
         {

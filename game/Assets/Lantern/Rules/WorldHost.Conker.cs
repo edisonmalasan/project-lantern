@@ -28,10 +28,13 @@ namespace Lantern.Rules
 
         private readonly Dictionary<int, Turning> conkers = new Dictionary<int, Turning>();
 
-        private HitRefusal TryWeapon(Asked asked, Blow said, bool cast, out Blow accepted)
+        private HitRefusal TryWeapon(Asked asked, Blow said, bool cast, int discount, out Blow accepted)
         {
             accepted = said;
             var history = new ThreadHistory(asked.Guest.Thread, asked.Guest.ThreadBefore, asked.Guest.ThreadEnded);
+            if (said.Weapon == ItemKind.LongSting && (said.DirX, said.DirY) == (0f, 0f)
+                && said.Thread.To == ThreadTo.Mob && history.IsLive(said.Thread, said.Time) && WhereIs(said.Thread) is Body aim)
+                said = said.Towards(aim.X - said.X, aim.Y - said.Y);
             bool nut = said.Weapon == ItemKind.Conker;
             if (cast && !nut || nut && !(said.Time <= clock + WeaponHost.Ahead && said.Time >= clock - WeaponHost.Late))
                 return HitRefusal.UnknownUse;
@@ -52,7 +55,7 @@ namespace Lantern.Rules
                     return Weapons.ContinueConker(said, asked.Bag, asked.Seen, clock, history, out accepted);
                 }
             }
-            return Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted, asked.Guest.Life.Light, history);
+            return Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted, asked.Guest.Life.Light, history, discount);
         }
 
         private void StartConker(Blow blow, bool cast)

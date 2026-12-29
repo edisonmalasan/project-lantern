@@ -16,8 +16,11 @@ namespace Lantern.Tests.Rules
         private void AssertTheSameWorn(Pc pc)
         {
             foreach (Pc one in pcs)
-                CollectionAssert.AreEquivalent(host.IsIn(one.Player) ? HostsBag(one).Gear : new Bag().Gear, pc.Guest.WornBy(one.Player),
+            {
+                Bag bag = host.IsIn(one.Player) ? HostsBag(one) : new Bag();
+                CollectionAssert.AreEquivalent(bag.Gear.Where(piece => !bag.IsHidden(piece.Key)), pc.Guest.WornBy(one.Player),
                     $"player {pc.Player} of player {one.Player}");
+            }
         }
 
         private static SavedCharacter WithCoats() => With(new Stack(Coat, 1), new Stack(BlueCoat, 1), new Stack(ItemKind.LamplighterBoots, 1));

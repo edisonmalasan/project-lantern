@@ -11,6 +11,9 @@ namespace Lantern.Rules
         /// </summary>
         public Advice Advice { get; private set; }
 
+        /// <summary>This player's conversation with Crumb about it.</summary>
+        public CrumbTalk CrumbTalk { get; }
+
         // Whether it was about this.
         private bool HearOfAdvice(MessageKind kind, BinaryReader reader)
         {

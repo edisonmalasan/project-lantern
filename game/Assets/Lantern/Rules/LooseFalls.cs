@@ -5,6 +5,33 @@ using System.Linq;
 namespace Lantern.Rules
 {
     /// <summary>
+    /// A piece of loose ground in the air, for its picture. The Host says it when the piece leaves the World, and again if it
+    /// comes to land in another row. WorldGuest.FootOf says where it is.
+    /// </summary>
+    public sealed class LooseFall
+    {
+        /// <summary>Its lowest Spot, before it fell.</summary>
+        public readonly Spot From;
+        /// <summary>The row in which its lowest Block comes to lie, as the World is now.</summary>
+        public readonly int Landing;
+        /// <summary>From the bottom up. All fall as one.</summary>
+        public readonly IReadOnlyList<Block> Blocks;
+        /// <summary>When it began to fall, by the Host's clock. The dust came before that.</summary>
+        public readonly double Since;
+
+        internal LooseFall(Spot from, int landing, IReadOnlyList<Block> blocks, double since)
+        {
+            From = from;
+            Landing = landing;
+            Blocks = blocks;
+            Since = since;
+        }
+
+        /// <summary>How high its lower edge is then, if no other piece is in its way.</summary>
+        public float FootAt(double now) => (float)Math.Max(Landing, From.Y - LooseFalls.FallenAfter(Math.Max(0, now - Since)));
+    }
+
+    /// <summary>
     /// Loose ground in its turns, only on the Host (ticket-lands-maker.md, ticket 2d). When the Spot under it became empty
     /// it waits for a moment, then leaves the World, falls, and is back in the World where it lands. Nothing is ever scanned:
     /// say Changed for every Spot whose Block changes. What stands in the World says so by itself when it goes.
@@ -20,6 +47,7 @@ namespace Lantern.Rules
 
         private sealed class Falling
         {
+            public int Number;
             public Spot From;
             public IReadOnlyList<Block> Blocks;
             public double Since;
@@ -36,6 +64,7 @@ namespace Lantern.Rules
         private readonly List<(Spot Spot, double At)> waiting = new List<(Spot, double)>();
         private readonly List<Falling> inAir = new List<Falling>();
         private double clock;
+        private int last;
 
         /// <summary>
         /// isKept: a Spot whose Block stays, besides what WorldObjects protects. isLent: ground that goes back to how it was
@@ -63,6 +92,18 @@ namespace Lantern.Rules
         // Once per piece, at its lowest Block. A warning can still be cancelled by building under it.
         internal event Action<Spot> Trickle;
         internal event Action<Spot> Lands;
+
+        // Its foot came down through these rows just now: whoever is there is hit. With its number.
+        internal event Action<int, LooseFall, Area> ComesThrough;
+
+        /// <summary>
+        /// For whoever is where these Blocks land, the lowest first: makes room, and says how many of them may lie there. The
+        /// rest are things. Null if there is nobody.
+        /// </summary>
+        internal Func<Spot, IReadOnlyList<Block>, int> MakesRoom { get; set; }
+
+        /// <summary>What is in the air now, by numbers that are never given twice while the World is open.</summary>
+        internal IReadOnlyDictionary<int, LooseFall> Pieces => inAir.ToDictionary(piece => piece.Number, Now);
 
         /// <summary>Nothing falls, and nothing waits to.</summary>
         public bool IsStill => inAir.Count == 0 && waiting.Count == 0;
@@ -119,11 +160,17 @@ namespace Lantern.Rules
         private void Turn(List<Spot> changed, HashSet<Chunk> letGo, bool atOnce)
         {
             foreach (Falling piece in inAir.ToArray())
-                if (ComesDown(piece, atOnce ? int.MaxValue : FallenAfter(clock - piece.Since)))
+            {
+                int before = piece.Row;
+                bool isDown = ComesDown(piece, atOnce ? int.MaxValue : (int)FallenAfter(clock - piece.Since));
+                if (piece.Row < before)
+                    ComesThrough?.Invoke(piece.Number, Now(piece), new Area(piece.From.X, piece.Row, 1, before - piece.Row));
+                if (isDown)
                 {
                     inAir.Remove(piece);
                     Land(piece, changed);
                 }
+            }
             while (waiting.Count > 0 && inAir.Count < MostInAir && (atOnce || waiting[0].At <= clock))
             {
                 Spot spot = waiting[0].Spot;
@@ -134,10 +181,10 @@ namespace Lantern.Rules
             }
         }
 
-        private static int FallenAfter(double seconds)
+        internal static double FallenAfter(double seconds)
         {
             const double gathered = Speed / Gathers;
-            return (int)(seconds < gathered ? Gathers / 2 * seconds * seconds : Speed * (seconds - gathered / 2));
+            return seconds < gathered ? Gathers / 2 * seconds * seconds : Speed * (seconds - gathered / 2);
         }
 
         private FallingPiece Over(Spot emptied) =>
@@ -149,11 +196,23 @@ namespace Lantern.Rules
             foreach (Spot spot in spots)
                 world[spot] = world[spot].Dug();
             changed.AddRange(spots);
-            inAir.Add(new Falling { From = piece.From, Blocks = piece.Blocks, Since = clock, Row = piece.From.Y });
+            inAir.Add(new Falling { Number = ++last, From = piece.From, Blocks = piece.Blocks, Since = clock, Row = piece.From.Y });
             foreach (Spot spot in spots)
                 letGo.UnionWith(objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)));
             // The rest of a long column.
             Emptied(spots[spots.Length - 1], clock);
+        }
+
+        private LooseFall Now(Falling piece) => new LooseFall(piece.From, LandingOf(piece), piece.Blocks, piece.Since);
+
+        // On the first thing that holds, and on those that will lie there before it.
+        private int LandingOf(Falling piece)
+        {
+            int floor = piece.Row;
+            while (LooseGround.IsEmpty(world, new Spot(piece.From.X, floor - 1), objects))
+                floor--;
+            return floor + inAir.Where(other => other.From.X == piece.From.X && other.Row >= floor && other.Row < piece.Row)
+                .Sum(other => other.Blocks.Count);
         }
 
         // Moves it down by as many rows in all. Whether it has come to lie on something.
@@ -174,9 +233,9 @@ namespace Lantern.Rules
         {
             var filled = new HashSet<Spot>();
             var spot = new Spot(piece.From.X, piece.Row);
-            int landed = 0;
+            int landed = 0, most = MakesRoom?.Invoke(spot, piece.Blocks) ?? piece.Blocks.Count;
             // Something may have come into its room on the way.
-            for (; landed < piece.Blocks.Count && LooseGround.IsEmpty(world, spot, objects); landed++, spot = new Spot(spot.X, spot.Y + 1))
+            for (; landed < most && LooseGround.IsEmpty(world, spot, objects); landed++, spot = new Spot(spot.X, spot.Y + 1))
             {
                 Block block = piece.Blocks[landed];
                 world[spot] = isLent(spot) ? world[spot].Placed(block.Kind, block.Shape).Painted(block.Paint) : block.InFrontOf(world[spot]);

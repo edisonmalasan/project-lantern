@@ -471,8 +471,8 @@ new = 'false && p'
 [[break]]
 name = "jelly pushes a Camel in its attack"
 file = "game/Assets/Lantern/Rules/WallJelly.cs"
-old = '|| Camel.IsAttack(it.Act) || now'
-new = '|| now'
+old = '|| Camel.IsAttack(it.Act) || !MayPush'
+new = '|| !MayPush'
 
 [[break]]
 name = "jelly pushes a Camel in its noose"

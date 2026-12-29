@@ -36,9 +36,23 @@ namespace Lantern.Rules
                 }
         }
 
+        // Once it arrives, judge every later report from the fixed point of release, even if they let go.
+        internal bool ReleaseSpit(Blow cast)
+        {
+            Made made = Find(cast.Player, cast.Use);
+            if (made == null || made.Refusal != HitRefusal.None || !ThreadSpark.Runs(made.Blow) || made.Stopped)
+                return false;
+            if (!cast.IsBig && ThreadSpark.IsOnABody(made.Blow.Thread))
+                made.SpitOn = made.Blow.Thread;
+            made.Blow = cast;
+            return true;
+        }
+
+        internal ThreadEnd SpitOn(Blow cast) => Find(cast.Player, cast.Use)?.SpitOn ?? default;
+
         private HitAnswer HitAlong(Made made, WeaponHit hit, int enemy, Body target, Body? end, double now)
         {
-            if (made.Stopped || made.Arrived <= now - Keep || hit.Piece != 0)
+            if (made.Blow.Weapon == ItemKind.CamelSpit || made.Stopped || made.Arrived <= now - Keep || hit.Piece != 0)
                 return new HitAnswer(HitRefusal.UnknownUse);
             if (made.Refusal != HitRefusal.None)
                 return new HitAnswer(made.Refusal);
@@ -58,7 +72,7 @@ namespace Lantern.Rules
             if (!(canBe && Gap(there, made.Blow.X, made.Blow.Y) <= ran + Beyond && Gap(target, there.X, there.Y) <= reach + Beyond))
                 return new HitAnswer(HitRefusal.TooFar);
 
-            int light = made.Struck.Count == 0 ? 1 : 0;
+            int light = NoEnemyIn(made.Struck) ? 1 : 0;
             made.End = there;
             made.Struck.Add((0, enemy));
             return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, weapon.Of(made.Blow).Damage, now), light);

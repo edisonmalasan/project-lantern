@@ -15,8 +15,8 @@ new = ''
 [[break]]
 name = "the place they ask for counts"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'wanted ?? new WearPlace(Item.Of(seen.Kind).Worn)'
-new = 'new WearPlace(Item.Of(seen.Kind).Worn)'
+old = 'WhereToWear(seen, wanted)'
+new = 'WhereToWear(seen, null)'
 
 [[break]]
 name = "only what they saw is taken off"
@@ -79,14 +79,14 @@ new = 'else if (version == 0)'
 [[break]]
 name = "each place once, in order"
 file = "game/Assets/Lantern/Rules/PackedBag.cs"
-old = 'if (where.CompareTo(last) <= 0)'
-new = 'if (where.CompareTo(last) < 0)'
+old = 'where.CompareTo(last) <= 0'
+new = 'where.CompareTo(last) < 0'
 
 [[break]]
 name = "places in order"
 file = "game/Assets/Lantern/Rules/PackedBag.cs"
-old = 'if (where.CompareTo(last) <= 0)'
-new = 'if (where.CompareTo(last) == 0)'
+old = 'where.CompareTo(last) <= 0'
+new = 'where.CompareTo(last) == 0'
 
 [[break]]
 name = "a coat has its own Armour"
@@ -127,5 +127,5 @@ new = 'Tool.Hammer => WearKind.Axe'
 [[break]]
 name = "nothing is put on where it does not belong"
 file = "game/Assets/Lantern/Rules/Bag.cs"
-old = 'if (!where.Fits(thing))'
+old = 'if (!IsOpen(where) || !where.Fits(thing))'
 new = 'if (false)'

@@ -50,6 +50,22 @@ namespace Lantern.Rules
         }
     }
 
+    /// <summary>A Returned Post of this player has written its address there, by the Host's clock. At Until it is gone.</summary>
+    public readonly struct Address
+    {
+        /// <summary>So long it stays after a hit, in seconds.</summary>
+        public const double Stays = 5;
+
+        public readonly int Player;
+        public readonly double Until;
+
+        public Address(int player, double until)
+        {
+            Player = player;
+            Until = until;
+        }
+    }
+
     /// <summary>All that is marked on one body, or on none. One message says it.</summary>
     internal sealed class MarksOn
     {
@@ -57,7 +73,9 @@ namespace Lantern.Rules
         internal readonly List<Splinter> Splinters = new List<Splinter>();
         internal readonly List<GrowingBack> Growing = new List<GrowingBack>();
 
-        internal bool IsEmpty => Counts.Count + Splinters.Count + Growing.Count == 0;
+        internal readonly List<Address> Addresses = new List<Address>();
+
+        internal bool IsEmpty => Counts.Count + Splinters.Count + Growing.Count + Addresses.Count == 0;
     }
 
     /// <summary>
@@ -77,6 +95,15 @@ namespace Lantern.Rules
         /// <summary>The oldest first. On a PC some may be over that it has not heard of yet: look at Until.</summary>
         public IReadOnlyList<Splinter> SplintersIn(HitTarget body) =>
             on.TryGetValue(body, out MarksOn marks) ? marks.Splinters : (IReadOnlyList<Splinter>)Array.Empty<Splinter>();
+
+        /// <summary>Whose address stands on this body. Some may be over: look at Until. A Mob is asked for whole, without a part.</summary>
+        public IReadOnlyList<Address> AddressesOn(HitTarget body) =>
+            on.TryGetValue(body, out MarksOn marks) ? marks.Addresses : (IReadOnlyList<Address>)Array.Empty<Address>();
+
+        /// <summary>Whether a shot thrown at that time turns to it, for whoever's address.</summary>
+        public bool IsAddressed(HitTarget body, double at) => AddressesOn(body).Any(one => at < one.Until);
+
+        public bool IsAddressedBy(HitTarget body, int player, double at) => AddressesOn(body).Any(one => one.Player == player && at < one.Until);
 
         /// <summary>Whether this weapon of theirs is still short for a use at that time.</summary>
         public bool IsGrowing(int player, ItemKind weapon, double at) => on.TryGetValue(default, out MarksOn marks)
@@ -123,6 +150,13 @@ namespace Lantern.Rules
             Tidy(body);
         }
 
+        /// <summary>This player's address stands there, and nowhere else any more.</summary>
+        public void Write(HitTarget body, int player, double until)
+        {
+            Remove(marks => marks.Addresses.RemoveAll(one => one.Player == player));
+            Change(body).Addresses.Add(new Address(player, until));
+        }
+
         /// <summary>It broke off now. If it was short already, it was short all the time.</summary>
         public void Breaks(int player, ItemKind weapon, double now, double lasts)
         {
@@ -146,11 +180,12 @@ namespace Lantern.Rules
 
         /// <summary>They left, or start again.</summary>
         public void Forget(int player) => Remove(marks => marks.Counts.RemoveAll(one => one.Player == player)
-            + marks.Splinters.RemoveAll(one => one.Maker == player) + marks.Growing.RemoveAll(one => one.Player == player));
+            + marks.Splinters.RemoveAll(one => one.Maker == player) + marks.Growing.RemoveAll(one => one.Player == player)
+            + marks.Addresses.RemoveAll(one => one.Player == player));
 
-        /// <summary>What is over by now goes.</summary>
+        /// <summary>What is over by now goes; an address when no use can come any more that was made in its time.</summary>
         public void Passes(double now) => Remove(marks => marks.Splinters.RemoveAll(one => now >= one.Until)
-            + marks.Growing.RemoveAll(one => now >= one.Until));
+            + marks.Growing.RemoveAll(one => now >= one.Until) + marks.Addresses.RemoveAll(one => now >= one.Until + WeaponHost.Late));
 
         private void Remove(Func<MarksOn, int> from)
         {

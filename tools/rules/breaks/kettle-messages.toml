@@ -16,9 +16,9 @@ new = ""
 name = "a Helper's hit counts"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
 old = '''
-Hurt(target, owner, Weapons.HelperHit(enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null,
+Hurt(target, owner, Weapons.HelperHit(owner, enemy, damage, clock).Damage, fromX, byHelper: true, fromAbove ? float.PositiveInfinity : (float?)null,
                 origin: fromAbove ? (Body?)null : from);'''
-new = ';'
+new = 'Hurt(target, owner, 0, fromX, byHelper: true);'
 
 [[break]]
 name = "a gate stops it"
@@ -47,8 +47,8 @@ new = "fromX, byHelper: false, fromAbove"
 [[break]]
 name = "a fist of the box is a Helper's"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'Weapons.BoxHit(enemy, clock).Damage, from.X, byHelper: true, origin: from);'
-new = 'Weapons.BoxHit(enemy, clock).Damage, from.X, origin: from);'
+old = 'Weapons.BoxHit(box.Owner, enemy, clock).Damage, from.X, byHelper: true, origin: from);'
+new = 'Weapons.BoxHit(box.Owner, enemy, clock).Damage, from.X, origin: from);'
 
 [[break]]
 name = "the Host knows who has stood still"
@@ -59,8 +59,8 @@ new = ";"
 [[break]]
 name = "coins only is told to the drops"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = "luck(player), coinsOnly);"
-new = "luck(player));"
+old = "luck(player), coinsOnly,"
+new = "luck(player), false,"
 
 [[break]]
 name = "coins only leaves out what was swallowed"
@@ -131,7 +131,7 @@ new = "false ? HitRefusal.TooOften\n                : Weapons.Kick("
 [[break]]
 name = "a kick counts where it was a moment ago"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "helper?.IsOut == true ? RoomOf(helper) : (Body?)null"
+old = "helper?.IsOut == true ? TrailOf(helper) : null"
 new = "null"
 
 [[break]]
@@ -155,7 +155,7 @@ new = ""
 [[break]]
 name = "each butt has its own time"
 file = "game/Assets/Lantern/Rules/Helper.cs"
-old = ": buttsFrom ?? 0;"
+old = ": buttsFrom ?? Nose?.HiddenSince ?? 0;"
 new = ": 0;"
 
 [[break]]
@@ -179,7 +179,7 @@ new = ""
 [[break]]
 name = "an order reaches it"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
-old = "asked.IsTooFast ? HitRefusal.TooOften : Weapons.Order(asked.Player, use, world, spot, asked.Seen, clock));"
+old = "asked.IsTooFast ? HitRefusal.TooOften : Weapons.Order(asked.Player, use, world, spot, asked.Seen, clock, objects));"
 new = "asked.IsTooFast ? HitRefusal.TooOften : HitRefusal.None);"
 
 [[break]]

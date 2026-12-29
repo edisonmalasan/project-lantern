@@ -40,6 +40,7 @@ namespace Lantern.Rules
         {
             this.character = character ?? throw new ArgumentNullException(nameof(character));
             this.send = send ?? throw new ArgumentNullException(nameof(send));
+            CrumbTalk = new CrumbTalk(this);
         }
 
         /// <summary>The Host has let this player in. The ground comes after that: see Ground.</summary>
@@ -109,6 +110,8 @@ namespace Lantern.Rules
         /// <summary>Digs with the pick that is worn. None if it may: then it is dug here at once, and the Host is asked.</summary>
         public Refusal Dig(Spot spot, Body player)
         {
+            if (IsStallProtected(spot))
+                return Refusal.StallProtected;
             if (!IsIn)
                 return Refusal.Protected;
             int pick = character.Bag.PowerOf(Tool.Pick);
@@ -136,6 +139,8 @@ namespace Lantern.Rules
         /// </summary>
         public Refusal Place(int bagPlace, Spot spot, BlockShape shape, Body player, IEnumerable<Body> others)
         {
+            if (IsStallProtected(spot))
+                return Refusal.StallProtected;
             if (!IsIn)
                 return Refusal.Protected;
             Thing thing = Seen(bagPlace);
@@ -175,6 +180,7 @@ namespace Lantern.Rules
             ObjectType type = ObjectType.Of(thing.Kind);
             Refusal refusal = type == null ? Refusal.CannotBePlaced
                 : Ground != null && WorldObject.SpotsOf(spot, type.Width, type.Height).Any(Ground.IsUnknown) ? Refusal.Protected
+                : WorldObject.SpotsOf(spot, type.Width, type.Height).Any(IsStallProtected) ? Refusal.StallProtected
                 : Objects.MayPlace(type.Kind, spot, player, others);
             if (refusal != Refusal.None)
                 return refusal;
@@ -193,6 +199,8 @@ namespace Lantern.Rules
             WorldObject it = IsIn ? Objects[spot] : null;
             if (it == null)
                 return Refusal.NothingThere;
+            if (it.Spots.Any(IsStallProtected))
+                return Refusal.StallProtected;
             Ask(MessageKind.TakeObject, player, writer =>
             {
                 Messages.Write(writer, spot);
@@ -443,6 +451,8 @@ namespace Lantern.Rules
                 TakeChunk(reader);
             else if (kind == MessageKind.Left)
                 HearLeft(reader);
+            else if (kind == MessageKind.HomeAnswer)
+                HearHome(reader);
             else if (kind == MessageKind.FriendHand)
                 HearHand(reader);
             else if (kind == MessageKind.WorldCue)
@@ -476,7 +486,7 @@ namespace Lantern.Rules
                 TakeObjects(reader);
             else if (kind == MessageKind.Done)
             {
-                (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NotForSale)));
+                (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.TooFewTickets)));
                 // Nobody pressed anything to pick a thing up: that it was gone, or had no room after all, is no news.
                 bool wasPickUp = moving.TryGetValue(number, out Moving asked) && asked.Loose != null;
                 IsGathered(number);
@@ -497,15 +507,18 @@ namespace Lantern.Rules
                 HearTrap(reader);
             else if (kind == MessageKind.LetterTurned)
                 LetterTurned?.Invoke(Messages.ReadAll(reader, LetterTurn.Read));
+            else if (kind == MessageKind.LostLetter)
+                HearLostLetter(reader);
             else if (kind == MessageKind.Resident)
                 HearResident(reader);
             else if (kind == MessageKind.Quests)
                 HearQuests(reader);
             else if (!HearOfMobs(kind, reader) && !HearOfCushions(kind, reader) && !HearOfGulps(kind, reader) && !HearOfThreads(kind, reader)
-                && !HearOfWeapons(kind, reader) && !HearOfPorchLights(kind, reader) && !HearOfBells(kind, reader) && !HearOfBurning(kind, reader) && !HearOfJars(kind, reader) && !HearOfFinds(kind, reader)
+                && !HearOfWeapons(kind, reader) && !HearOfPorchLights(kind, reader) && !HearOfBells(kind, reader) && !HearOfBurning(kind, reader) && !HearOfJars(kind, reader) && !HearOfFinds(kind, reader) && !HearOfMapLetters(kind, reader)
                 && !HearOfLife(kind, reader) && !HearOfFalling(kind, reader) && !HearOfBalls(kind, reader) && !HearOfIce(kind, reader) && !HearOfRooms(kind, reader)
-                && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader) && !HearOfConkers(kind, reader) && !HearOfBones(kind, reader)
-                && !HearOfAdvice(kind, reader))
+                && !HearOfMarks(kind, reader) && !HearOfRollers(kind, reader) && !HearOfLines(kind, reader) && !HearOfConkers(kind, reader) && !HearOfBones(kind, reader) && !HearOfBoots(kind, reader)
+                && !HearOfAdvice(kind, reader) && !HearOfNight(kind, reader)
+                && !HearOfLooseGround(kind, reader))
                 HearOfBosses(kind, reader);
         }
 
@@ -636,7 +649,8 @@ namespace Lantern.Rules
             var cameOut = (BlockKind)reader.ReadUInt16();
             var shape = (BlockShape)reader.ReadByte();
             var cameDown = (WallKind)reader.ReadUInt16();
-            if (refusal > Refusal.WallThere || !BlockType.IsKnown(cameOut) || shape > Block.NewestShape || !WallType.IsKnown(cameDown))
+            if (refusal > Refusal.WallThere && refusal != Refusal.StallProtected
+                || !BlockType.IsKnown(cameOut) || shape > Block.NewestShape || !WallType.IsKnown(cameDown))
                 throw new InvalidDataException("There is no such answer.");
             return new BlockAnswer(number, spot, refusal, truth, cameOut, cameOutShape: shape, cameDown: cameDown);
         }

@@ -25,6 +25,7 @@ namespace Lantern.Rules
         private readonly Dictionary<int, (float X, float Y, double For)> still = new Dictionary<int, (float, float, double)>();
         // What its last warning promised.
         private bool leapsSoft, leapsRight;
+        private Body? fixedAim;
 
         /// <summary>Whether it is soft now. Its next warning goes by that.</summary>
         public bool IsWarm { get; private set; }
@@ -56,6 +57,8 @@ namespace Lantern.Rules
         /// </summary>
         public MobState Warns(MobState gulp, Body player, double now)
         {
+            fixedAim = gulp.AttackAim(now) is (float x, float y) ? new Body(x, y, player.Width, player.Height) : null;
+            player = fixedAim ?? player;
             leapsSoft = IsWarm;
             leapsRight = player.X == gulp.X ? gulp.FacesRight : player.X > gulp.X;
             return gulp.At(gulp.X, gulp.Y, leapsRight).Doing(MobAct.Warns, now, leapsSoft ? gulp.X : gulp.X + (leapsRight ? 1 : -1), gulp.Y);
@@ -73,6 +76,7 @@ namespace Lantern.Rules
         /// </summary>
         public MobState? Leaps(World world, MobState gulp, Body player, double now)
         {
+            player = fixedAim ?? player;
             float x = leapsRight ? Math.Max(gulp.X, player.X) : Math.Min(gulp.X, player.X);
             if (!(Leap.Target(world, leapsSoft ? Soft : Hard, gulp.Room, new Body(x, player.Y, player.Width, player.Height)) is (float toX, float toFeet)))
                 return null;

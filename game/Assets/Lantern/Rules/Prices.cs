@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -32,7 +33,9 @@ namespace Lantern.Rules
         Boss,
         Ground,
         /// <summary>Less than one coin, or a thing that everybody gets back for nothing.</summary>
-        TooLittle
+        TooLittle,
+        /// <summary>A Claim ticket: only the stall of the Night takes it (refuse.sell_ticket).</summary>
+        Ticket
     }
 
     /// <summary>What Crumb pays for one. Either coins above 0, or none and the reason.</summary>
@@ -54,6 +57,9 @@ namespace Lantern.Rules
     /// </summary>
     public static class Prices
     {
+        // 12 plain colours (1..12) with Chalk (25), Ash (26) and Soot (27).
+        private static readonly byte[] StepTwoPaintColours = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 25, 26, 27 };
+
         public static readonly IReadOnlyList<Offer> Sold = Array.AsReadOnly(new[]
         {
             new Offer(ResidentKind.Crumb, ItemKind.LampOil, 4),
@@ -63,7 +69,8 @@ namespace Lantern.Rules
             new Offer(ResidentKind.Peg, ItemKind.Chair, 40),
             new Offer(ResidentKind.Peg, ItemKind.Chest, 40),
             new Offer(ResidentKind.Peg, ItemKind.Bed, 60)
-        });
+        }.Concat(StepTwoPaintColours.Select(colour =>
+            new Offer(ResidentKind.Peg, new Thing(ItemKind.PaintPot, colour: colour), 12))).ToArray());
 
         // Half of what the one step that makes a weapon stronger takes: 8 brass bars.
         private const int Stronger = 8;
@@ -72,13 +79,13 @@ namespace Lantern.Rules
         // rounded down, but candle wax and brass bars, which are materials; and never more than a fifth of its price,
         // rounded up, if somebody sells it: so the bed brings 12 and not 16.
         private static readonly Dictionary<ItemKind, Paid> pays = Table(
-            (108, new[] { ItemKind.ReturnedPost }),
+            (108, new[] { ItemKind.ReturnedPost, ItemKind.OtherBoot }),
             (72, new[] { ItemKind.StreetLamp, ItemKind.LowNote, ItemKind.GrumpyBox, ItemKind.PorchLight, ItemKind.ButtonMice,
                 ItemKind.SnowRoller, ItemKind.Icicle, ItemKind.ThighBone, ItemKind.CamelSpit }),
             (40, new[] { ItemKind.LamplighterCage }),
             (25, new[] { ItemKind.LamplighterCoat, ItemKind.LamplighterBoots }),
             (18, new[] { ItemKind.SecondKnot, ItemKind.SpareFuse, ItemKind.OneMoreCoat, ItemKind.HoldYourBreath,
-                ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ThumbSkates, ItemKind.ParasolHat, ItemKind.WoodenHead }),
+                ItemKind.BucketAndSpade, ItemKind.ShoppingList, ItemKind.ThumbSkates, ItemKind.ParasolHat, ItemKind.WoodenHead, ItemKind.ColdNose, ItemKind.LongSting }),
             (17, new[] { ItemKind.WalkingKettle }),
             (14, new[] { ItemKind.Springbow }),
             (15, new[] { ItemKind.Forge3 }),
@@ -98,6 +105,8 @@ namespace Lantern.Rules
                 ItemKind.ColdIronOre, ItemKind.FrostMint, ItemKind.Saltwort, ItemKind.Door, ItemKind.Bone, ItemKind.LongBone,
                 ItemKind.StripedSkin, ItemKind.Sacking, ItemKind.PaintPot,
                 ItemKind.ColdIronBar }),
+            (3, new[] { ItemKind.HouseDoor, ItemKind.HouseTable, ItemKind.HouseChair,
+                ItemKind.HouseBed, ItemKind.HouseChest, ItemKind.HouseLamp }),
             (2, new[] { ItemKind.FlatStone, ItemKind.CandleWax, ItemKind.BedSpring, ItemKind.LampOil, ItemKind.Scrap,
                 ItemKind.Felt, ItemKind.Jelly, ItemKind.FlowerSeed, ItemKind.Honey, ItemKind.MossWool, ItemKind.RootHorn,
                 ItemKind.PatchCloth, ItemKind.TurnipLantern, ItemKind.Velvet, ItemKind.Acorn, ItemKind.DandelionDown,
@@ -115,6 +124,7 @@ namespace Lantern.Rules
             Refuse(NoSale.Boss, ItemKind.BellBronze, ItemKind.Doorknocker, ItemKind.SleepyBells, ItemKind.PondOnAStick,
                 ItemKind.StayThere, ItemKind.TenDrops, ItemKind.LittleUncle, ItemKind.SoftLanding, ItemKind.Boat,
                 ItemKind.AppleTree, ItemKind.Reel, ItemKind.BellPull, ItemKind.UnderGlass);
+            Refuse(NoSale.Boss, ItemKind.HouseNail, ItemKind.Latchkey);
             Refuse(NoSale.Ground, ItemKind.Stone, ItemKind.Rubble, ItemKind.Silt, ItemKind.HardStone, ItemKind.MeadowSoil,
                 ItemKind.Snow, ItemKind.FrozenSoil, ItemKind.Ice, ItemKind.Sand, ItemKind.Sandstone, ItemKind.CutSandstone);
             // Every hammer, for whoever has none is given one.
@@ -122,6 +132,7 @@ namespace Lantern.Rules
                 ItemKind.Platform, ItemKind.Glass, ItemKind.Brick, ItemKind.Hook, ItemKind.RopeShot, ItemKind.Popper,
                 ItemKind.StoneWall, ItemKind.TimberWall, ItemKind.BrickWall, ItemKind.GlassWall,
                 ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper);
+            Refuse(NoSale.Ticket, ItemKind.ClaimTicket);
             return table;
 
             void Refuse(NoSale why, params ItemKind[] items)

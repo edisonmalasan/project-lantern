@@ -38,6 +38,9 @@ namespace Lantern.Rules
     /// AskVersion (18) appends, in a character, whom they have met, and in a World which places somebody has found.
     /// No game that was given to anybody wrote 16 or 17; read here, they bring nothing new. A file of version 18 has nothing
     /// of theirs, so a part that comes after this one needs a number above 18.
+    /// NightVersion appends, in a World, the Night of Lost Things schedule and phase. Older Worlds have none.
+    /// MapVersion (21) appends, in a World, the chests that map letters have named. Older Worlds have none. Version 20
+    /// is the accessory places, in the bag.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
@@ -51,7 +54,10 @@ namespace Lantern.Rules
         // Version 16 adds nothing to these sections. Version 17 adds Peg and the Quests together.
         private const byte QuestVersion = 17;
         private const byte AskVersion = 18;
-        private const byte Version = AskVersion;
+        private const byte NightVersion = 19;
+        // Version 20 introduces PackedBag v4.
+        private const byte MapVersion = 21;
+        private const byte Version = MapVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -206,6 +212,8 @@ namespace Lantern.Rules
             WritePart(writer, world.Traps.Pack());
             WritePart(writer, world.Quests.Pack());
             WritePart(writer, world.Been.Pack());
+            WritePart(writer, world.Night.Pack());
+            WritePart(writer, world.Named.Pack());
             return bytes.ToArray();
         }
 
@@ -406,6 +414,14 @@ namespace Lantern.Rules
                 saved.Quests.Unpack(ReadPart(reader), world);
             if (version >= AskVersion)
                 saved.Been.Unpack(ReadPart(reader));
+            if (version >= NightVersion)
+                saved.Night.Unpack(ReadPart(reader));
+            if (version >= MapVersion)
+            {
+                saved.Named.Unpack(ReadPart(reader));
+                if (!saved.Named.AreAmong(saved.Objects))
+                    throw new InvalidDataException("A letter names a chest that is none of this World's.");
+            }
             return saved;
         }
 

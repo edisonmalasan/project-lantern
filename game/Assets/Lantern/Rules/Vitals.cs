@@ -55,6 +55,8 @@ namespace Lantern.Rules
         public LifeState State { get; private set; } = LifeState.Stands;
         /// <summary>When they fell, got up or woke; 0 if they never did.</summary>
         public double Since { get; private set; }
+        /// <summary>When something last took health from them, or null.</summary>
+        public double? HurtAt { get; private set; }
         public bool IsHealing => healsAt.HasValue;
         /// <summary>When the heal under way will be done.</summary>
         public double? HealsAt => healsAt;
@@ -64,7 +66,7 @@ namespace Lantern.Rules
         /// </summary>
         public double? DrinksAgainAt { get; private set; }
 
-        private bool CanHeal(int costs) => State == LifeState.Stands && Light >= costs && Health < Most;
+        internal bool CanHeal(int costs) => State == LifeState.Stands && Light >= costs && Health < Most;
 
         /// <summary>
         /// Something hit them. A heal under way ends, also if the hit does nothing: their own PC has ended it already.
@@ -81,6 +83,7 @@ namespace Lantern.Rules
             if (Health == 0 || damage <= 0 || now < safeUntil)
                 return false;
             Health = Math.Max(0, Health - damage);
+            HurtAt = now;
             safeUntil = now + SafeAfterHit - Early;
             return true;
         }

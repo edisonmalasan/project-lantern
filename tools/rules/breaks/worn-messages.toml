@@ -24,8 +24,8 @@ new = 'guest.WornVersion == null | guest.WornVersion == guest.Who.Bag.Version'
 [[break]]
 name = "what is the same is not told again"
 file = "game/Assets/Lantern/Rules/WorldHost.Worn.cs"
-old = '&& told == now'
-new = '&& false'
+old = '? told : null) == now'
+new = '? told : null) == now && false'
 
 [[break]]
 name = "a full bag is the reason"
@@ -98,8 +98,8 @@ new = '''if (false)
 [[break]]
 name = "the place they choose is asked for"
 file = "game/Assets/Lantern/Rules/WorldGuest.Worn.cs"
-old = 'wanted ?? new WearPlace(Item.Of(thing.Kind).Worn)'
-new = 'new WearPlace(Item.Of(thing.Kind).Worn)'
+old = 'WhereToWear(thing, wanted)'
+new = 'WhereToWear(thing, null)'
 
 [[break]]
 name = "the place shows as moving when putting on"

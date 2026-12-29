@@ -37,7 +37,7 @@ namespace Lantern.Rules
         /// <summary>Those that this game knows.</summary>
         public IReadOnlyCollection<int> Bosses => bosses.Select(number => (int)number).Where(IsKnownBoss).ToArray();
 
-        public bool Has(MobKind mob) => mobs.Contains((byte)mob);
+        public bool Has(MobKind mob) => Mob.IsKnown(mob) && mobs.Contains((byte)mob);
         public bool HasBoss(int boss) => IsKnownBoss(boss) && bosses.Contains((ushort)boss);
 
         internal bool Add(MobKind mob)

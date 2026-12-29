@@ -13,12 +13,12 @@ namespace Lantern.Rules
         public IReadOnlyDictionary<int, JellyCushion> Cushions => cushions;
 
         /// <summary>
-        /// SoftLanding says that this player lands on one, and they carry it: it lies there at once, and the one before is
+        /// SoftLanding says that this player lands on one, and they wear it: it lies there at once, and the one before is
         /// gone. now is network time.
         /// </summary>
         public void LandsOnACushion(Body player, double now)
         {
-            if (!IsIn || !(JellyCushion.Under(World, player, now) is JellyCushion cushion))
+            if (!IsIn || !character.Bag.IsWearing(ItemKind.SoftLanding) || !(JellyCushion.Under(World, player, now) is JellyCushion cushion))
                 return;
             cushions[Player] = cushion;
             Ask(MessageKind.Cushion, player, writer => Messages.Write(writer, cushion));

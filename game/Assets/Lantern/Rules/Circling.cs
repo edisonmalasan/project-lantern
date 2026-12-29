@@ -35,6 +35,9 @@ namespace Lantern.Rules
 
         public void Passes(double seconds) => turned += seconds * mob.Speed / mob.Circle.Aside;
 
+        public void Passes(double seconds, MobState it, double now, bool held = false) =>
+            turned += seconds * it.TravelSpeed(now, held) / mob.Circle.Aside;
+
         /// <summary>The place it wants to be at now.</summary>
         public (float X, float Y) Over(Body player) => (player.X + mob.Circle.Aside * (float)Math.Cos(turned),
             player.Y + mob.Circle.Over + mob.Circle.UpAndDown * (float)Math.Sin(turned));

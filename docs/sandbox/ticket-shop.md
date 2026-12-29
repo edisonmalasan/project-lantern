@@ -55,7 +55,7 @@ One table, `Prices`, says for every `ItemKind` what Crumb pays for one, and if n
 
 | Coins | Items |
 |---:|---|
-| **108** | ReturnedPost |
+| **108** | ReturnedPost, OtherBoot |
 | **72** | StreetLamp, LowNote, GrumpyBox, PorchLight, ButtonMice, SnowRoller |
 | **40** | LamplighterCage |
 | **25** | LamplighterCoat, LamplighterBoots |

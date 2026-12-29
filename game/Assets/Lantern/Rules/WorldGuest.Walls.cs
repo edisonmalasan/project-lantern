@@ -14,6 +14,8 @@ namespace Lantern.Rules
         {
             if (!IsIn || IsUnknown(spot))
                 return Refusal.Protected;
+            if (IsStallProtected(spot))
+                return Refusal.StallProtected;
             Refusal refusal = WallBag.Take(Left(), wall);
             if (refusal != Refusal.None)
                 return refusal;
@@ -38,6 +40,8 @@ namespace Lantern.Rules
         {
             if (!IsIn || IsUnknown(spot))
                 return Refusal.Protected;
+            if (IsStallProtected(spot))
+                return Refusal.StallProtected;
             int hammer = character.Bag.PowerOf(Tool.Hammer);
             WallKind saw = World[spot].Wall;
             BlockRequest request = default;

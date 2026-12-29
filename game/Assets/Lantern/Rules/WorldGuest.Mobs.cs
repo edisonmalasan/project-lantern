@@ -16,7 +16,7 @@ namespace Lantern.Rules
         public event Action<int, MobState, MobEnd> MobGone;
 
         /// <summary>
-        /// What this player got from that Mob: so many coins, and these things. It is in their bag already, or owed to
+        /// What this player got from that Mob, or by a pair of the Night if the number is 0: so many coins, and these things. It is in their bag already, or owed to
         /// them; this is only for showing it.
         /// </summary>
         public event Action<int, int, IReadOnlyList<Stack>> Got;
@@ -39,6 +39,7 @@ namespace Lantern.Rules
                     if (nooses.TryGetValue(id, out var catchNow) && (mob.Act != MobAct.Tight || mob.Since != catchNow.Since))
                         LetOut(id, catchNow.Since);
                     mobs[id] = mob;
+                    SeesHimFollow(id);
                     if (landed)
                         PotLanded?.Invoke(id, mob);
                     return true;
@@ -51,7 +52,7 @@ namespace Lantern.Rules
                     return true;
                 case MessageKind.MobGone:
                 {
-                    (int id, MobEnd how) = Messages.ReadAll(reader, r => (r.ReadInt32(), (MobEnd)Messages.ReadUpTo(r, (int)MobEnd.OutOfReach)));
+                    (int id, MobEnd how) = Messages.ReadAll(reader, r => (r.ReadInt32(), (MobEnd)Messages.ReadUpTo(r, (int)MobEnd.Thanked)));
                     if (how == 0)
                         throw new InvalidDataException("It is gone, and not why.");
                     nooses.Remove(id);

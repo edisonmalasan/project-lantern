@@ -381,8 +381,8 @@ new = ''
 [[break]]
 name = "what is in the bag is not theirs"
 file = "game/Assets/Lantern/Rules/Saved.cs"
-old = 'Bag.CountOf(kind) > 0 || Owed'
-new = 'Owed'
+old = 'Bag.CountOf(kind) > 0 || Bag.IsWearing(kind)'
+new = 'Bag.IsWearing(kind)'
 
 [[break]]
 name = "what is owed waits though there is room"

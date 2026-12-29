@@ -13,7 +13,7 @@
   // ---------------------------------------------------------------- Colours
   // flame: at the mask, the player's colour, the deeper tone of the tips. metal: the bright edge, then dark metal from light to shade.
   const TONE = {
-    wick: { flame: ['#fff9e6', '#ffda72', '#cfb553', '#6e6538'], metal: ['#ffdc8a', '#554521', '#322710', '#18120a'], skin: '#ffd98a', shade: '#a87a24', hot: '#fffaf0' },
+    wick: { flame: ['#fff9e6', '#ffda72', '#cfb553', '#6e6538'], metal: ['#ffdc8a', '#554521', '#322710', '#18120a'], skin: '#ffd98a', shade: '#8c805a', hot: '#fffaf0' },
     reed: { flame: ['#f5fffa', '#8fe6c0', '#3fae86', '#1c6f5b'], metal: ['#a8f0d4', '#215c50', '#12382f', '#081a17'], skin: '#a9efd0', shade: '#2a8a6c', hot: '#f5fffa' },
     tallow: { flame: ['#fffdf4', '#f8ebc8', '#d9c293', '#94794c'], metal: ['#f6ead0', '#5a5144', '#38332c', '#191715'], skin: '#fbf0d4', shade: '#a8946a', hot: '#ffffff' },
     glim: { flame: ['#f6f9ff', '#98bbff', '#5a80ea', '#2b4bb4'], metal: ['#b9ccff', '#31488f', '#1a2a60', '#0b1230'], skin: '#a9c1ff', shade: '#3f62cc', hot: '#f6f9ff' }
@@ -226,7 +226,7 @@
   /** The hour hand of a tower clock as a blade: broad all the way, its long back straight, its tip cut aslant. Two bronzes, one cut along the middle, one light edge. As long as the old one: 74.6 from the fist. */
   function blade() {
     const steel = 'M14 -5.6L22 -9.4L57 -11.6L74.6 1.4L52 8.8L22 7.8L14 5.2Z';
-    return inked('M-6 -2.4H16V2.4H-6Z', 0.6, 0.4) + dot(-10, 0, 6.6, INK) + dot(-10, -0.4, 4.4, '#8a7443') + p('M-13.6 -1.4C-13 -4.4 -8.4 -5.6 -6.4 -2.6C-9 -3 -11.4 -2.6 -13.6 -1.4Z', '#d9bd7c') + inked(steel, 1.6, 1.4) + p(steel, '#a98f55') + p('M14 0.6L72 1.7L52 8.8L22 7.8L14 5.2Z', '#54462f') + p('M22 -9.4L57 -11.6L74.6 1.4L56.4 -7.8L23 -6.4Z', '#efd79b') + line('M25 0.4L50 0.8', INK, 2) + inked('M11 -10.4L16.4 -11.4L17.6 10.2L12 9.4Z', 1.1, 0.7) + p('M11 -10.4L16.4 -11.4L17.6 10.2L12 9.4Z', '#6f5b36') + p('M11 -10.4L16.4 -11.4L16.8 -3L11.5 -2.6Z', '#c0a468');
+    return inked('M-6 -2.4H16V2.4H-6Z', 0.6, 0.4) + dot(-10, 0, 6.6, INK) + dot(-10, -0.4, 4.4, '#8a7443') + p('M-13.6 -1.4C-13 -4.4 -8.4 -5.6 -6.4 -2.6C-9 -3 -11.4 -2.6 -13.6 -1.4Z', '#d9bd7c') + inked(steel, 1.6, 1.4) + p(steel, '#a98f55') + p('M14 0.6L72 1.7L52 8.8L22 7.8L14 5.2Z', '#54462f') + p('M22 -9.4L57 -11.6L74.6 1.4L56.4 -7.8L23 -6.4Z', '#efd79b') + line('M25 0.4L50 0.8', INK, 2) + inked('M11 -10.4L16.4 -11.4L17.6 10.2L12 9.4Z', 1.1, 0.7) + p('M11 -10.4L16.4 -11.4L17.6 10.2L12 9.4Z', '#6f5b36') + p('M11 -10.4L16.4 -11.4L16.8 -3L11.5 -2.6Z', '#b7a777');
   }
 
   // ---------------------------------------------------------------- The whole figure

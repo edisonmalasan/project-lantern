@@ -40,7 +40,7 @@ namespace Lantern.Rules
             if (luck == null)
                 throw new ArgumentNullException(nameof(luck));
             MobState it = MobsThere[mob];
-            if (it.Kind == MobKind.FourHump)
+            if (it.Kind == MobKind.FourHump || Calms(mob, takingPart, rolls, luck, byHelper))
                 return;
             if (it.Kind == MobKind.LooseEnd && it.Act != MobAct.WoundPot && WindUp(mob, it))
                 return;
@@ -56,7 +56,8 @@ namespace Lantern.Rules
                     continue;
                 BadLuck misses = guest.Who.Finds.BadLuck;
                 Loot loot = earlier.Contains(player) ? new Loot()
-                    : MobDrops.Roll(it.Kind, it.Inside, trail, misses, rolls, luck(player), coinsOnly);
+                    : MobDrops.Roll(it.Kind, it.Inside, trail, misses, rolls, luck(player), coinsOnly,
+                        rareNight: it.Kind == MobKind.LostPostman && IsNightRunning);
                 if (last && !coinsOnly)
                     MobDrops.AddPackReward(loot, misses, rolls, luck(player));
                 guest.Who.Met.Add(it.Kind);
@@ -86,9 +87,14 @@ namespace Lantern.Rules
             TellCharacter(guest);
         }
 
-        /// <summary>It was off every screen for too long. What it had stolen goes back.</summary>
+        /// <summary>
+        /// It was off every screen for too long. What it had stolen goes back. A cross lost thing stays until the morning,
+        /// also with nobody there.
+        /// </summary>
         public void MobTakenAway(int mob)
         {
+            if (IsCrossTwin(mob))
+                return;
             GiveBack(mob);
             Remove(mob, MobEnd.TakenAway);
         }
@@ -174,6 +180,7 @@ namespace Lantern.Rules
 
         private void Remove(int mob, MobEnd how)
         {
+            EndLineMarks(HitTarget.Mob(mob), how == MobEnd.Beaten ? MobsThere[mob].Room : (Body?)null);
             caravans.Remove(mob);
             ReleaseCamel(mob);
             camels.Remove(mob);
@@ -182,6 +189,9 @@ namespace Lantern.Rules
             if (tracks.Remove(mob, out TrackPack pack))
                 pack.Gone(mob, clock);
             ShadeGone(mob);
+            PostmanGone(mob, how);
+            NightPostmanGone(mob);
+            CrossGone(mob);
             mobPulledAt.Remove(mob);
             spunAt.Remove(mob);
             oaks.Remove(mob);

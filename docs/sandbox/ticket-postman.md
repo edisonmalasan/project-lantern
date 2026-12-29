@@ -87,6 +87,7 @@ His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's 
    - **A hit whose own time is before the decision still hurts,** as far back as every hit may be (`HurtsBehind`). It changes nothing about the letter.
 3. The Host flies it back to where he **is** when it arrives, says `LetterTurned` to the others (which throw, which letter, turned or only taken down, by whom), and takes the health through the same code as every hit. A letter that comes back when he is gone does nothing.
 4. If the Host says no, the letter is simply gone on that PC. No line.
+5. **A shut door stops letters too,** as it stops every other shot: his own three, and one on its way back. One that stops there ends its way there, and may be laid down at that door.
 
 - **Only swings can send a letter back, each letter once.** One swing may turn two at once.
 - A friend whom the letter had already hit on their own PC stays hit. That is fair on both sides, as with moths.
@@ -111,7 +112,7 @@ His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's 
 **While somebody carries it**
 
 - He attacks nobody. He follows at 8, no nearer than 2, with the act *Follows*.
-- **Nothing that fights by itself attacks him:** Helpers, moths, bells, boxes, fire that leaps. Today that is asked of the Mob's line (`IsLeftAlone`, in `WhatHelpersSee`). Here it depends on his act. Without this your own Kettle breaks the peace.
+- **Nothing that fights by itself attacks him:** Helpers, moths, bells, boxes, fire that leaps. Today that is asked of the Mob's line (`IsLeftAlone`, in `WhatHelpersSee`). Here it depends on his letter being carried, and not on his act: in a jar, on a wall or in the mouth of a *Cold Nose* he has another one, and the peace holds there too (`IsAtPeace`). Without this your own Kettle breaks the peace. *The Other Boot*'s big boot falls by itself too: it passes him and hits the others, while a kick at him ends the peace. *Long Sting*'s mark does not jump to him.
 - A player who hits him ends it: he snatches the letter back and fights. No other letter comes from him. Beaten, he drops as usual.
 - The carrier may dash, swing, fight and be hit. The letter is no Item, takes no place in the bag and cannot be thrown.
 - **Friends are told not to hit him:** `letter.friend` for 5 s, when a friend first sees him follow, also after a late join. It goes at once when he stops.
@@ -125,6 +126,8 @@ His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's 
 3. The Host raises an event with the carrier: the achievement *Right Address* and Dot's Quest will want it.
 
 **What the PCs hear:** `LostLetter` for him: where it lies or who carries it, where the door is, until when; or that there is none, **and then how it ended:** handed in, or lost. A PC never guesses that from the clock or the bow. It goes to all who know this Mob, always to the carrier, and to whoever comes near him or the door later. Whoever gets the gift hears *handed in* in the same step, even if they never saw him. Whoever joins afterwards hears nothing of it.
+
+**As built (slice 3):** the 12 to 20 Blocks count from middle to middle. He looks for the way no further than every walking Mob does. A letter falls with the ground under it, and is lost under a Block that is put on it. Loose ground that comes down on it lifts it on top, as every loose thing. Whoever carries one stays here: going home says `home.letter`, also after the morning. His bow takes him off a wall, out of the mouth of a *Cold Nose* and out of a jar, which breaks. No wall takes him while he bows, even with fresh jelly of *Stay There* on him. Whoever gets the gift counts as having met him. His own `Beaten` drops keep the odds of any hour until slice 6.
 
 **Plant:** the door stands behind a wall that nobody can pass · the Kettle bites him while he follows · a carrier who falls keeps the letter · friends 20 Blocks away get nothing · the gift comes again when the carrier walks into the door a second time · at dawn the carried letter goes with him · a lost letter is thanked for.
 
@@ -146,6 +149,8 @@ His `MobKind` is 7, from the sheet. He needs no new `Refusal`. Keep the Camel's 
 Clear that character's name on a successful `OpenChest` in `WorldHost.Gathering.cs`. Opening a Four-Hump chest with `UsePersonal` (58) leaves it alone, even at the same Spot.
 
 **Where it is saved.** Keep the character and Spot in `SavedWorld`. Leave the shared `PackedRecord` version of `WorldFinds.Pack` alone. Append a part for the names at the end of `SaveFile.RestOf`, under the version given at the merge. Keep Residents (11) before personal chests (12). Paint (13) changes the Chunks and bosses' ground. Its branch alone lacks the personal chests. Older files have no names. A Spot without a chest of the World is damage.
+
+**As built (slice 4):** SaveFile version 21, the last part of a World. The distance counts from where the Host sees the reader to the middle of the chest; of two as far away it is the lower one, then the left one. `ChestNamed` also says whether the letter was read just now, so that `letter.named` shows only then.
 
 **Worth (worked out from [the finds](finds.md)):** a chest is about 10 Mobs. One letter in 3, so he is worth about 3 Mobs more to somebody who goes and looks. The World of step 2 has 20 chests, so letters run dry. Then they are for selling, and for the next World.
 
@@ -181,7 +186,7 @@ An ordinary shot, `HandStyle.Shoot`. New is only the address.
 1. 0.1 s straight on as aimed. So a shot over the shoulder leaves over the shoulder, and then thinks again.
 2. If nothing stands between it and the middle of its target: straight there. Else to the middle of the next Spot on the way; if even that is not free, first to the middle of its own. "Nothing between" is always asked for the shot with its width, so it cuts no corner.
 3. **Where the search has no step for it,** more than 24 steps away or shut in, it flies on as it flies, until one of the two in point 2 is true again.
-4. **Every step is swept through the World as it is now,** also while the search is up to 0.1 s old. A Block that has just come ends it, as every shot.
+4. **Every step is swept through the World as it is now,** also while the search is up to 0.1 s old. A Block that has just come ends it, as every shot, and so does a door that has just shut.
 5. Its speed stays what it was at the start. While it follows, it does not fall. **At the start** means with what the thread gave: a *Springbow* leaves at 28, and at up to 45 from a thread. The ordinary end of a shot (`Shot.Gone`) does not count while it follows, only point 7.
 6. It hits only whom it follows, and passes the others.
 7. **It is gone after 24 Blocks truly flown, the first 0.1 s included.** So a *Returned Post* thrown away from a target 24 far does not reach it: at 20 a second it has a way of 26. That is right; a target 20 far it reaches. A faster shot loses more in its first 0.1 s.
@@ -191,7 +196,17 @@ An ordinary shot, `HandStyle.Shoot`. New is only the address.
 
 `FreeWay.Towards` looks at up to 2,665 Spots and gives **one** step. Four players may have 32 shots in the air at 20 to 28 Spots a second. That would be 640 searches or more each second, over a million Spots.
 
-**So search once from the target outwards,** 24 steps in four directions: at most about 1,200 Spots, each with its number of steps. Every shot at that target reads its next Spot there. Search again when the target is in another Spot or a Block in the area changed, at most 10 times a second. One class of its own, for this and for whatever turns later. A solid Block of any shape is closed; a Platform is open.
+**So search once from the target outwards,** 24 steps in four directions: at most about 1,200 Spots, each with its number of steps. Every shot at that target reads its next Spot there. Search again when the target is in another Spot or a Block in the area changed, at most 10 times a second. One class of its own, for this and for whatever turns later. A solid Block of any shape and a shut door are closed; a Platform is open.
+
+**As built (slice 5):** `ShotWays` is the search and picks the aim, `Shot.Follow.cs` flies, `HitMarks.Write` keeps the address. Not in the text above, settled here:
+
+- The Host keeps an address 1 s longer than it counts, for a use that is still on its way. Every question looks at `Until`.
+- Whoever has an own address on a body that their PC sees follows that one or nobody: a friend's does not step in when the way is too long.
+- The Boss Part that belongs to a boss loses its address when it breaks.
+- If the next Spot has been closed since the search, the shot flies into that Block.
+- It is over after 4 s at the latest: a thread can take almost all of its speed.
+- It passes a letter, a stuck flame and a ball of the Snow Roller too: the Host refuses such a hit.
+- A Gulp's gate, a weak back and the push of *Stay There* still go by where and which way the shot was thrown, also when it came from behind. That is easy to understand, and the Host can check it. **Question for the first playtest:** does that feel wrong to anybody?
 
 ### What the Host asks
 
@@ -220,6 +235,16 @@ Only in the Night of Lost Things, until step 3 gives him the Deep Halls. So he i
 - His letters do not move the twins, and he cannot score a pair.
 
 **Plant:** two are there at once · the odds stay doubled by day · he appears in the plot.
+
+**As built (slice 6):** `NightPostman` has the numbers and the places, `WorldHost.NightPostman.cs` brings him. Not in the text above, settled here:
+
+- "He does not count" goes both ways: he takes no place among the Mobs near a player, and he comes however many are there.
+- He appears on the topmost ground of a column, as the player's lamps, screen and built walls allow, and any such Spot is as likely as another.
+- Nobody whose turn it is can meet him (no free Spot, too far, fallen, stood still for 2 minutes): the next one gets him. They must be able to meet him themself, at that very Spot: a friend who can does not count for them, but every friend's screen keeps him off. If nobody can, the Host looks again every second.
+- In the World that was opened again in the middle of the Night, he comes 60 s after it was opened, as nobody knows how long the stall has stood there.
+- At dawn he is gone at once (`MobEnd.TakenAway`), at the start of the first step of the Bright: no fire can still beat him, and a carried letter counts on. Walking off is the picture's.
+- A house that fights lets him in no more than any other Mob (`WorldHost.LeftByTheHouse`).
+- The doubled odds go by the Night at the moment he is beaten, and for a letter handed in by the Night at its throw. They are his alone: every other Mob keeps its odds in the Night.
 
 ## Host, Guests and saves
 

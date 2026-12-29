@@ -1,0 +1,193 @@
+# Lost Postman, 2T-4 (#96): the letter that is a map to a chest. And a pin that hits him while he follows (2T-3).
+
+[[break]]
+name = "the farthest chest is named"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = "left.OrderBy(Away)"
+new = "left.OrderByDescending(Away)"
+
+[[break]]
+name = "the way counts along rows and columns"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = "return across * across + up * up;"
+new = "return Math.Abs(across) + Math.Abs(up);"
+
+[[break]]
+name = "how deep it lies does not count"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = "return across * across + up * up;"
+new = "return across * across;"
+
+[[break]]
+name = "the way ends at the corner of the chest"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = "spot.X + 0.5 - x"
+new = "spot.X - x"
+
+[[break]]
+name = "of two as far away it is the one that was put there first"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = ".ThenBy(spot => spot.Y).ThenBy(spot => spot.X)"
+new = ""
+
+[[break]]
+name = "a chest that they have opened is named"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = " && !finds.HasOpened(character, it.Spot)"
+new = ""
+
+[[break]]
+name = "a chest that a player put down is named"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = "it.IsOfTheWorld && it.Kind"
+new = "it.Kind"
+
+[[break]]
+name = "a pot is named"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = "it.IsOfTheWorld && it.Kind == ObjectKind.Chest"
+new = "it.IsOfTheWorld"
+
+[[break]]
+name = "any chest that is opened takes the name away"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = "Of(character) == chest && named.Remove"
+new = "named.Remove"
+
+[[break]]
+name = "the chest was opened and the arrow stays"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = "Of(character) == chest && named.Remove(character)"
+new = "Of(character) == chest"
+
+[[break]]
+name = "a name may point at nothing"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = "named.Values.All(spot => objects[spot] is WorldObject it && IsOne(it))"
+new = "true"
+
+[[break]]
+name = "one character has two names"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = "read.Add(character, chest);"
+new = "read[character] = chest;"
+
+[[break]]
+name = "the names are written in another order"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = "named.OrderBy(one => one.Key)"
+new = "named.OrderByDescending(one => one.Key)"
+
+[[break]]
+name = "the names look like the lamps"
+file = "game/Assets/Lantern/Rules/NamedChests.cs"
+old = "Mark = 'C'"
+new = "Mark = 'W'"
+
+[[break]]
+name = "a letter is used up for nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.MapLetter.cs"
+old = "return Refusal.NotNeeded;"
+new = "return Refusal.None;"
+
+[[break]]
+name = "the reader is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.MapLetter.cs"
+old = "            TellNamedChest(asked.Guest, isNews: true);\n"
+new = ""
+
+[[break]]
+name = "a letter that was read is no news"
+file = "game/Assets/Lantern/Rules/WorldHost.MapLetter.cs"
+old = "isNews: true"
+new = "isNews: false"
+
+[[break]]
+name = "coming back is news"
+file = "game/Assets/Lantern/Rules/WorldHost.MapLetter.cs"
+old = "isNews ? 2 : 1"
+new = "2"
+
+[[break]]
+name = "a map letter cannot be used up"
+file = "game/Assets/Lantern/Rules/UsedUp.cs"
+old = " || NamesAChest(kind);"
+new = ";"
+
+[[break]]
+name = "a map letter heals"
+file = "game/Assets/Lantern/Rules/WorldHost.UsedUp.cs"
+old = "                : UsedUp.NamesAChest(seen.Kind) ? NameChest(asked)\n"
+new = ""
+
+[[break]]
+name = "whoever opens the chest keeps the arrow until they come back"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = "                    TellNamedChest(guest);\n            }"
+new = "                { }\n            }"
+
+[[break]]
+name = "whoever comes back has no arrow"
+file = "game/Assets/Lantern/Rules/WorldHost.Gathering.cs"
+old = "if (named.Of(guest.Who.Id) != null)"
+new = "if (false)"
+
+[[break]]
+name = "a private chest at the same Spot takes the name away"
+file = "game/Assets/Lantern/Rules/WorldHost.Personal.cs"
+old = "                if (slot == byte.MaxValue)\n                {\n"
+new = "                if (slot == byte.MaxValue)\n                {\n                    named.Opened(guest.Who.Id, entry.At);\n"
+
+[[break]]
+name = "the names of the World that was opened are not the Host's"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "            named = saved.Named;\n"
+new = ""
+
+[[break]]
+name = "a file with names says version 20"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "MapVersion = 21"
+new = "MapVersion = 20"
+
+[[break]]
+name = "the names are read and not looked at"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "!saved.Named.AreAmong(saved.Objects)"
+new = "false"
+
+[[break]]
+name = "the message of the name has another number"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = "ChestNamed = 144"
+new = "ChestNamed = 250"
+
+[[break]]
+name = "whoever comes back is told anew"
+file = "game/Assets/Lantern/Rules/WorldGuest.MapLetter.cs"
+old = "news == 2"
+new = "news > 0"
+
+[[break]]
+name = "a Guest hears a name of a kind there is not"
+file = "game/Assets/Lantern/Rules/WorldGuest.MapLetter.cs"
+old = "Messages.ReadUpTo(r, 2)"
+new = "r.ReadByte()"
+
+[[break]]
+name = "a Guest keeps the arrow"
+file = "game/Assets/Lantern/Rules/WorldGuest.MapLetter.cs"
+old = "NamedChest = chest;"
+new = "NamedChest = chest ?? NamedChest;"
+
+[[break]]
+name = "a pin ends the peace with him"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = "if (player != NoPlayer && !byHelper)\n                        SnatchesLetter"
+new = "if (true)\n                        SnatchesLetter"
+
+[[break]]
+name = "a second letter is read while one is named"
+file = "game/Assets/Lantern/Rules/WorldHost.MapLetter.cs"
+old = "named.Of(who.Id) != null\n                || "
+new = ""

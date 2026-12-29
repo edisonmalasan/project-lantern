@@ -1,0 +1,163 @@
+# The conversation with Crumb (#100, slice 5). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "the count leaves out the help"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'countWhenAsked = today.Count;'
+new = 'countWhenAsked = today.Count(one => one.Says != CrumbSays.Help);'
+
+[[break]]
+name = "the number counts on"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'Number = next + 1;'
+new = 'Number++;'
+
+[[break]]
+name = "the count changes while you read"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'Number > 0 ? countWhenAsked : '
+new = ''
+
+[[break]]
+name = "it may begin while Crumb walks"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = ' && !it.Next.HasValue'
+new = ''
+
+[[break]]
+name = "Crumb's fall closes nothing"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'guest.BakerFell += Close;'
+new = ''
+
+[[break]]
+name = "Crumb sent home by a boss closes nothing"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'guest.BakerSentHome += Close;'
+new = ''
+
+[[break]]
+name = "a fight lost to any boss counts"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'boss == Hush.Number ? 1 : 0'
+new = '1'
+
+[[break]]
+name = "the help comes for every line"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'line == AdviceLine.OldHush && '
+new = ''
+
+[[break]]
+name = "the help comes after two fights"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'LostBeforeHelp = 3'
+new = 'LostBeforeHelp = 2'
+
+[[break]]
+name = "a new line goes on in the old place"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'Heard.Line == guest.Advice.Line ? '
+new = 'Number > 0 ? '
+
+[[break]]
+name = "Crumb says the same again"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'one.Place > Heard.Place'
+new = 'one.Place >= Heard.Place'
+
+[[break]]
+name = "a hit that takes nothing closes it"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'damage > 0'
+new = 'damage >= 0'
+
+[[break]]
+name = "no hit closes it"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'damage > 0'
+new = 'damage > 1000'
+
+[[break]]
+name = "your fall closes nothing"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = '!Stands(out _) || '
+new = ''
+
+[[break]]
+name = "it begins four Blocks away"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'Reach = 3'
+new = 'Reach = 4'
+
+[[break]]
+name = "it ends six Blocks away"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'Leaves = 5'
+new = 'Leaves = 6'
+
+[[break]]
+name = "the way to begin is measured to the feet"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'crumb.Feet.Y + 1)'
+new = 'crumb.Feet.Y)'
+
+[[break]]
+name = "the way to end is measured to the feet"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'x, feet + 1)'
+new = 'x, feet)'
+
+[[break]]
+name = "it begins while you heal"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = ' && !life.HealsAt.HasValue'
+new = ''
+
+[[break]]
+name = "a Ghost may talk"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = ' && life.State == LifeState.Stands'
+new = ''
+
+[[break]]
+name = "the help line stays while it is open"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = '!IsOpen && guest'
+new = 'guest'
+
+[[break]]
+name = "it begins with a Crumb who sleeps"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'it.Act != ResidentAct.Stopped && '
+new = ''
+
+[[break]]
+name = "it begins with a Crumb who has fallen"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'it.Act != ResidentAct.Fallen && '
+new = ''
+
+[[break]]
+name = "it begins with a Crumb who waits to return"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = ' && it.Act != ResidentAct.ReturnPending'
+new = ''
+
+[[break]]
+name = "it begins with a Crumb who waits to be restored"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'it.Act != ResidentAct.RestorePending && '
+new = ''
+
+[[break]]
+name = "a new conversation goes on with the old one"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'Heard = default;'
+new = ''
+
+[[break]]
+name = "a closed conversation keeps its number"
+file = "game/Assets/Lantern/Rules/CrumbTalk.cs"
+old = 'Number = 0;'
+new = ''

@@ -464,8 +464,8 @@ namespace Lantern.Tests.Rules
             HitTarget body = HitTarget.Mob(mob);
             byte[] sent = reed.ToGuest.Sent.Last(message => message[0] == AboutMarks && message[1] == 1);
             byte[] grows = reed.ToGuest.Sent.Last(message => message[0] == AboutMarks && message[1] == 0);
-            // One count of 7 bytes, one splinter of 22, and nothing grows. Then the one that grows, on no body.
-            Assert.AreEqual((8 + 2 + 7 + 2 + 22 + 2, 2 + 2 + 2 + 2 + 22), (sent.Length, grows.Length));
+            // One count of 7 bytes, one splinter of 22, nothing grows and no address. Then the one that grows, on no body.
+            Assert.AreEqual((8 + 2 + 7 + 2 + 22 + 2 + 2, 2 + 2 + 2 + 2 + 22 + 2), (sent.Length, grows.Length));
             foreach (byte[] message in new[] { sent, grows })
                 for (int length = 1; length <= message.Length + 1; length++)
                     if (length != message.Length)

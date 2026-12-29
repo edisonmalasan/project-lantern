@@ -138,7 +138,7 @@ new = ''
 [[break]]
 name = "nobody needs the thing for it"
 file = "game/Assets/Lantern/Rules/WorldHost.Cushions.cs"
-old = 'asked.Bag.CountOf(ItemKind.SoftLanding) == 0'
+old = '!asked.Bag.IsWearing(ItemKind.SoftLanding)'
 new = 'false'
 
 [[break]]

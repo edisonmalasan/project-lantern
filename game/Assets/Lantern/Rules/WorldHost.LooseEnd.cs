@@ -49,6 +49,7 @@ namespace Lantern.Rules
             jelly.Gone(mob);
             jars.Gone(HitTarget.Mob(mob));
             taken.Remove(mob);
+            EndLineMarks(HitTarget.Mob(mob), null);
             Weapons.Marks.Gone(HitTarget.Mob(mob));
             MobStops.Gone(mob);
             fires.Out(HitTarget.Mob(mob));

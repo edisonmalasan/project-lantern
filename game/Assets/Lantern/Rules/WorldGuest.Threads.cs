@@ -97,12 +97,13 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// In place of LetGo after a tap on a friend or a Mob: they are pulled, if the Host agrees. A tap on this player's own
+        /// In place of LetGo after a tap on a friend, a Mob or a lost thing: they are pulled, if the Host agrees. A tap on this player's own
         /// Helper calls it.
         /// </summary>
         public Refusal Pull(ThreadEnd end, Body player)
         {
-            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob && end.To != ThreadTo.LooseEnd && end.To != ThreadTo.CamelHead && end.To != ThreadTo.Helper)
+            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob && end.To != ThreadTo.LooseEnd && end.To != ThreadTo.CamelHead && end.To != ThreadTo.Helper
+                && end.To != ThreadTo.LostThing)
                 return Refusal.NothingThere;
             if (end.To == ThreadTo.Helper && MayCall(end, player) is Refusal why && why != Refusal.None)
                 return why;
@@ -117,7 +118,8 @@ namespace Lantern.Rules
             if (end.Id != Player || !helpersOut.Any(one => one.Owner == end.Id && one.Number == end.Part))
                 return Refusal.NothingThere;
             HelperState helper = helpersOut.First(one => one.Owner == end.Id && one.Number == end.Part);
-            return helper.Mood != HelperMood.Walks && helper.Mood != HelperMood.Butts ? Refusal.NotYet
+            return helper.Mood != HelperMood.Walks && helper.Mood != HelperMood.Butts && helper.Mood != HelperMood.Hides
+                && helper.Mood != HelperMood.Hauls && helper.Mood != HelperMood.Holds && helper.Mood != HelperMood.Climbs ? Refusal.NotYet
                 : !player.IsWithin(ThreadMoves.CallsFrom, helper.X, helper.Y) ? Refusal.TooFar
                 : CellCast.First(World, player.X, player.Y, helper.X, helper.Y, 0, platformsStop: false) != null ? Refusal.HoldsNoThread
                 : Refusal.None;

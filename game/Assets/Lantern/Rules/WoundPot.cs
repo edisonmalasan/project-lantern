@@ -23,9 +23,9 @@ namespace Lantern.Rules
             it = it.At(here.X, here.Y, it.FacesRight);
             if (step != HopStep.Nothing || hops.Now == null && it.AimX != 0)
                 return it.Doing(MobAct.WoundPot, now);
-            if (!hops.IsReady || it.IsStuck(now) || !hops.Start(world, MobWalking.Way(world, it.Line, hops.At, target).Next))
+            if (!hops.IsReady || it.IsStuck(now) || !hops.Start(world, MobWalking.Way(world, it.Line, hops.At, target).Next, it, now, held))
                 return it;
-            Body to = it.Line.BodyAt(hops.Now.To);
+            Body to = hops.Now.At(hops.Now.Seconds);
             return it.At(here.X, here.Y, target.X >= here.X).Doing(MobAct.WoundPot, now, to.X, to.Y);
         }
 

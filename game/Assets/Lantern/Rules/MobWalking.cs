@@ -137,6 +137,10 @@ namespace Lantern.Rules
             return new MobWay(false, walk.TowardsNearest(place => Square(mob.BodyAt(place), player)));
         }
 
+        /// <summary>Every place it can get to from this one, no further than Way looks. None if it cannot stand here.</summary>
+        internal static HashSet<Spot> PlacesFrom(World world, Mob mob, Spot from) =>
+            world.Contains(from) && CanStand(world, mob, from) ? new HashSet<Spot>(WalkFrom(world, mob, from).Places) : new HashSet<Spot>();
+
         // Everywhere it can get from here, no further than near and within these columns.
         private static Walk WalkFrom(World world, Mob mob, Spot from, int leftmost = 0, int rightmost = int.MaxValue)
         {

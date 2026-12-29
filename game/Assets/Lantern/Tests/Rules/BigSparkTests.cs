@@ -74,7 +74,7 @@ namespace Lantern.Tests.Rules
 
         [Test]
         public void OnlyTheSparkWeaponsHaveOne() => CollectionAssert.AreEquivalent(
-            new[] { ItemKind.PocketCandle, ItemKind.LowNote, ItemKind.PorchLight, ItemKind.BellPull },
+            new[] { ItemKind.PocketCandle, ItemKind.LowNote, ItemKind.PorchLight, ItemKind.BellPull, ItemKind.CamelSpit },
             Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Where(kind => Weapon.Find(kind)?.Big != null));
 
         [TestCase(0, 3)]

@@ -53,5 +53,25 @@ namespace Lantern.Rules
                     other.Send(Messages.Write(MessageKind.Painted, new PaintStroke(seen, stroke.Side, colour).Write));
             }
         }
+
+        private static readonly ItemKind[] PaintTools = { ItemKind.Brush, ItemKind.PaintRoller, ItemKind.Scraper };
+
+        // Free with a pot whenever missing from bag and Owed. Returns true if anything went into Owed.
+        private static bool GivePaintTools(SavedCharacter who)
+        {
+            bool anyOwed = false;
+            foreach (ItemKind tool in PaintTools)
+            {
+                if (who.Bag.CountOf(tool) > 0 || who.Owed.Things.Any(stack => stack.Kind == tool))
+                    continue;
+                Stack left = who.Bag.Add(new Stack(tool, 1));
+                if (!left.IsNothing)
+                {
+                    who.Owed.Add(left);
+                    anyOwed = true;
+                }
+            }
+            return anyOwed;
+        }
     }
 }

@@ -25,7 +25,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[]
             {
                 "Trundler=1", "WickSnipper=2", "Downpipe=3", "SiltDiver=4", "MothLamp=5", "ButtonThief=6", "LostPostman=7", "Gulp=27", "LuckyGulp=28", "HillRam=29", "Crowcoat=30", "ChimneyMole=31", "DandelionOwlet=32",
-                "FrostGulp=33", "SevenCoats=34", "StillComing=35", "NineBreaths=36", "UmbrellaBat=37", "SummerBeetle=38", "SandGulp=39", "KindShade=40", "NobodysTracks=41", "PantomimeCamel=42", "LooseEnd=43", "FourHump=44"
+                "FrostGulp=33", "SevenCoats=34", "StillComing=35", "NineBreaths=36", "UmbrellaBat=37", "SummerBeetle=38", "SandGulp=39", "KindShade=40", "NobodysTracks=41", "PantomimeCamel=42", "LooseEnd=43", "FourHump=44", "CrossBoot=45", "CrossUmbrella=46"
             }, all.Select(kind => $"{kind}={(int)kind}"));
             foreach (MobKind kind in all)
                 Assert.AreEqual(kind, Mob.Of(kind).Kind);
@@ -154,6 +154,19 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Number(row[4]), mob.Rest);
             Assert.AreEqual(Number(row[5]), mob.Sight);
             Assert.AreEqual((0.4f, 9f, 11f), (fan.Across, mob.KeepsFrom, mob.KeepsTo));
+        }
+
+        [TestCase(MobKind.CrossBoot, "The heel lifts and the lace whips; kicks 2 far and pushes you 4")]
+        [TestCase(MobKind.CrossUmbrella, "Shuts with a snap and dives at 12, 9 far")]
+        public void TheCrossLostThingsLinesOfTheTable(MobKind kind, string attack)
+        {
+            Mob mob = Mob.Of(kind);
+            string[] row = Row("sandbox/mob-numbers.md", "### Step 2: the Night of Lost Things", $@"^\| \*\*{mob.Name}\*\*");
+            Assert.AreEqual((Number(row[2]), "small", Number(row[4]), Number(row[5]), Number(row[6])),
+                ((float)mob.Stage, mob.IsSmall ? "small" : "", (float)mob.Health, (float)mob.Hit, mob.Warning));
+            Assert.AreEqual((Number(Found(row[7], @"^([\d.]+)")), Number(Found(row[8], @"^([\d.]+)")), attack), (mob.Rest, mob.Speed, row[9]));
+            Assert.AreEqual(kind == MobKind.CrossBoot ? (2f, 4f) : (12f, 9f),
+                kind == MobKind.CrossBoot ? (mob.AttackFar, CrossBoot.Pushes) : (mob.AttackSpeed, mob.AttackFar));
         }
 
         private static string[] Line(Mob mob)

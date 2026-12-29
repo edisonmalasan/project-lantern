@@ -325,6 +325,16 @@ namespace Lantern.Rules
             }
         }
 
+        /// <summary>All places it came to, the start too.</summary>
+        internal IEnumerable<Spot> Places
+        {
+            get
+            {
+                foreach (int place in order)
+                    yield return SpotOf(place);
+            }
+        }
+
         /// <summary>
         /// The first place on the way, in the fewest moves, to a place that will do: the start itself if that one
         /// does. Null if no place reached will do.

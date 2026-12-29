@@ -24,9 +24,11 @@ new = '{ }'
 name = "GivePrize records the boss after TellCharacter so Guests miss it"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
 old = '''                    guest.Who.Met.AddBoss(prize.Boss);
-                    prize.GiveTo(guest.Who, rolls);
+                    if (prize.GiveTo(guest.Who, rolls))
+                        newlyOwed?.Add(player);
                     TellCharacter(guest);'''
-new = '''                    prize.GiveTo(guest.Who, rolls);
+new = '''                    if (prize.GiveTo(guest.Who, rolls))
+                        newlyOwed?.Add(player);
                     TellCharacter(guest);
                     guest.Who.Met.AddBoss(prize.Boss);'''
 
@@ -148,3 +150,9 @@ name = "older character counts the Reel as meeting Old Hush"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
 old = 'prize.First != ItemKind.None && character.Gifts.Given.Contains(prize.First)'
 new = 'prize.First != ItemKind.None && character.Gifts.Given.Contains(prize.First) || prize.Remembered != ItemKind.None && character.Gifts.Given.Contains(prize.Remembered)'
+
+[[break]]
+name = "a Mob that this game does not know counts as met"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = 'Mob.IsKnown(mob) && mobs.Contains((byte)mob)'
+new = 'mobs.Contains((byte)mob)'

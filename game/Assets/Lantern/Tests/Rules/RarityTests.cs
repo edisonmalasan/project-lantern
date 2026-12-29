@@ -61,7 +61,7 @@ namespace Lantern.Tests.Rules
             }
             // And the table of all weapons: "| 2 | 43 | Sleepy Bells | Flock | Ticking | 2 |".
             foreach (Match row in Regex.Matches(Sheets.Read("docs/sandbox/weapons-by-step.md"),
-                @"^\| \d+ \| \d+ \| ([^|*]+?) \| \w+ \| (Ticking|Chiming|Striking|Midnight) \| \d+ \|", RegexOptions.Multiline))
+                @"^\| \d+ \| \d+ \| ([^|*]+?)(?: \*\*new\*\*)? \| \w+ \| (Ticking|Chiming|Striking|Midnight) \| \d+ \|", RegexOptions.Multiline))
                 if (!weapons.ContainsKey(row.Groups[1].Value))
                     weapons.Add(row.Groups[1].Value, Named(row.Groups[2].Value));
             // The Meadow's sheet says it in a sentence.

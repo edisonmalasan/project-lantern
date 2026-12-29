@@ -39,7 +39,7 @@ namespace Lantern.Rules
             // One that rolls nowhere hurts nobody.
             if (ball.Speed == 0 || !(RollGap(ball, target, time - Look, time + Ahead) <= Beyond))
                 return new HitAnswer(HitRefusal.TooFar);
-            int light = run.Struck.Count == 0 ? 1 : 0;
+            int light = run.Struck.All(HitTarget.IsNoEnemy) ? 1 : 0;
             run.Struck.Add(enemy);
             return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, ball.DamageAt(time), now), light);
         }
@@ -66,18 +66,21 @@ namespace Lantern.Rules
         /// A player's PC says that a use hit a ball that lies there, anybody's. If the answer is None the use has done it: each use
         /// does it once to one ball, and an ordinary shot ends there.
         /// </summary>
-        internal HitRefusal SendsOn(int player, int use, int ball, Body room, World world, double now)
+        internal HitRefusal SendsOn(int player, int use, int ball, Body room, World world, double now, WorldObjects objects)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
                 return HitRefusal.UnknownUse;
             if (made.Refusal != HitRefusal.None)
                 return made.Refusal;
+            // It passes this too.
+            if (made.Follows)
+                return HitRefusal.UnknownUse;
             bool shot = Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;
             if (made.SentOn.Contains(ball) || shot && (made.Struck.Count > 0 || made.Stuck))
                 return HitRefusal.AlreadyHit;
-            if (!CanReach(player, made, room, world, now))
-                return HitRefusal.TooFar;
+            if (!CanReach(player, made, room, world, now, objects))
+                return made.Blow.Weapon == ItemKind.OtherBoot ? HitRefusal.NothingThere : HitRefusal.TooFar;
             // A hit of a pull-out is its blow.
             if (made.Blow.Weapon == ItemKind.StreetLamp && made.Blow.Strength >= 2 && !TakeUp(made))
                 return HitRefusal.NothingThere;

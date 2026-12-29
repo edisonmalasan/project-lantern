@@ -51,7 +51,7 @@ new = "? -8 : 8"
 [[break]]
 name = "it runs at half speed"
 file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
-old = "elapsed * Mob.Of(MobKind.NobodysTracks).Speed"
+old = "elapsed * TravelSpeed(id)"
 new = "elapsed * 3.5"
 
 [[break]]
@@ -123,7 +123,7 @@ new = "it.Since + 2"
 [[break]]
 name = "the fire is still shown on prints"
 file = "game/Assets/Lantern/Rules/WorldHost.Tracks.cs"
-old = "it.Under(default).Doing"
+old = "it.Under(it.Lasting.Burning(0, 0).Stuck(0)).Doing"
 new = "it.Doing"
 
 [[break]]

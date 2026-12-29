@@ -30,13 +30,13 @@ What it means day to day:
 
 ## Where we are
 
-As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the rules run on each merge). **Merged since 14:18:** `#94` live Crumb (`5adb0730`, closed), `#81` cactus (`42ccffca`, closed), `#91` Conker (`Messages 59`), `3H.1` spec, `#100` `2I` review, `screens-two-night`, `art-bag2-and-npcs`, Night cures & Hammer/Peg words.
+As of **2026-12-29, 11:55** on `next-playtest` (`Messages 78`, `Save 21`; the rules run on each merge). **Merged since 28 December, 18:25:** the falling sand (`#75`), going home (`#101` slices 1 to 5), Camel Spit, Cold Nose and Long Sting (`#91`), all of Peg but the talk (`#99`), painting whole (`#95`), Nobody Home's won house, the accessory places, the whole Night of Lost Things (`#98`), The Other Boot (`#93`), all of the Lost Postman (`#96`), the House furniture and its icons, Wick's new tones in the Unity pictures, the ticket and screens for going home (`#101`).
 
-**`feat/unity-world` (`3aed95f6`, `Messages 55`) adds wall/Block help, device checks and 36 shell mistakes** (`rules` `52224604763` green; **still never compiled in Unity**; needs merge-in of `9103a643`). See [unity-side.md](sandbox/unity-side.md) & [tickets.md](agents/tickets.md).
+**`feat/unity-world` (`d1bc101b`, `Messages 66`) adds wall/Block help, device checks and 36 shell mistakes** (`rules` `52224604763` green; **still never compiled in Unity**; needs merge-in of `next-playtest`). See [unity-side.md](sandbox/unity-side.md) & [tickets.md](agents/tickets.md).
 
 - **Step 0 (The fight):** built (`StartScreen`, `Playable`, Old Hush); last Unity run cut off by crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)); 48 mask sheets + C# merged, never compiled.
-- **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** all rules-only Unity-half pieces, `feel-world-3`, `slope-grass`, 54+ BC7 sheets & both flat bag-icon sheets (`bag-icons-2.md` Art Director PASS) merged; **shell (`3aed95f6`) uncompiled in Unity**.
-- **Step 2 (First lands & home):** rules (`Messages` **65**, World file **18**; `#81`, `#92` & `#94` closed; `#91` Conker merged, Thigh Bone merged; `#93` s6 merged; `#95` s3 merged; `#98` `2R`, `#99` `2J` & `#100` `2I` in work), words, screens, painted Meadow & side-land ground, NPC/boss/trap art briefs & sounds 1–6 merged.
+- **Step 1 (The first World, [#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** all rules-only Unity-half pieces, `feel-world-3`, `slope-grass`, 54+ BC7 sheets & both flat bag-icon sheets (`bag-icons-2.md` Art Director PASS) merged; **shell (`d1bc101b`) uncompiled in Unity**.
+- **Step 2 (First lands & home):** rules (`Messages` **78**, World file **21**; what is left of each ticket is in [tickets.md](agents/tickets.md), what waits to be merged in section 3), words, screens, painted Meadow & side-land ground, NPC/boss/trap art briefs & sounds 1–6 merged.
 - **Step 3 (Small World, 2000 × 600):** spec, places, numbers, final-word screens (`a339562a`), `3H.1` spec (`546f9c0f`), trap names & sounds, `3C.1–2`, `3F.1`/`3F.3`, `3S.1`+`3S.2` s1 & `3f.1` (`517fdefe`, commits say `#86` by mistake) merged ([decision 75](decisions.md)).
 - **Step 4 (4a Water, 4b Other evil):** 15 open questions settled ([decision 76](decisions.md)); **no tickets before step 3 is played in Unity**.
 - **Step 5 (5a Our city, 5b Wild nights):** designed on paper ([roadmap.md](sandbox/roadmap.md)); not built.
@@ -48,22 +48,23 @@ As of **2026-12-28, 18:25** on `next-playtest` (`Messages 65`, `Save 18`; the ru
 
 | Branch | What | Versions | Tests and review | What it still waits for |
 |---|---|---|---|---|
-| `next-playtest` (`c5c6dfbc`) | Merged since: Thigh Bone, whom you have met (`Save 18`), the ask card, Peg's bun to carry, "What now?" and its places (`#100` slices 4 and 4b) | **66**, World **17**, `Save 18` | `rules` `52280584520` running for the bun; "What now?" runs after it | The merges below |
-| `feat/ask-talk` (`039cdb53`) | `#100` slice 5 | — | Green, PASS | In count (`52278815618`) |
-| `feat/peg-bun-quest` (`9fb988d9`) | `#99` slice 4, second half, by the Level Designer: asking Crumb, the 300 seconds, handing over, the reward | — | Green (`52280939661`), Producer PASS | Its count (26 mistakes) |
-| `feat/night-schedule` (`598bc152`) → `feat/night-twins` (`369ae704`) → `feat/night-pairs` (`78e243d9`) → `feat/night-cross` (`040f4bb8`) → `feat/night-stall` (`d09c5c24`) → `feat/night-whole` (`c7a4fc4c`) | `#98` `2R-1` the schedule, `2R-2` the twins, `2R-3` pairs and tickets, `2R-4` cross twins, `2R-5` the ticket shop, `2R-6` the whole Night together | **61**, `Save 19` | All green; `2R-1`, `2R-3`, `2R-4`, `2R-5` and `2R-6` PASS; `2R-2` PASS, with a test by the Producer that the Writer Designer read | Counts; merges after Peg and `feat/ask-met` |
-| `feat/nobody-house-won` (`a4c304b5`) → `feat/nobody-gifts` (`81b3bbe1`) | `#93` `2L-7` the won house; `2L-8` the gifts, by the Lead Programmer. They land together | —, then **66** or later | Both green (`52276195692`, `52280335804`), Producer PASS | Their counts (39 and 34 mistakes) |
-| `feat/camel-spit` (`e2356d0d`) | `#91` Camel Spit, by the Item Programmer | **66** or later | Green (`52278352150`), Producer PASS | Its count (47 mistakes) |
-| `feat/accessory-places` | `3H.1` the Accessory places, by the Gameplay Programmer | next number, `Save 20` | In work | Rules, review, count |
-| `feat/unity-world` (`3aed95f6`) | Full evening-1 shell (wall/Block help, device checks, 36 mistakes) | **55** | `rules` `52224604763` green | Merge `9103a643` in, then real Unity compile (never merge uncompiled) |
+| `next-playtest` | Merged last: the Lost Postman's letters, his map and Returned Post (`8f537eba`) | **78**, `Save 21` | `rules` `52406376443` green (joined, before the push); all planted mistakes noticed | The merges below, in this order |
+| `merge/beds` (`7afeb6c1`) | What waits behind the letters, joined: hits past cover, your own bed, the *Latchkey*, the finds of the lands, with tests for where they meet. Takes the place of their own rows | 80, 81, 82, `Save 22` | Green (`52400929635`); PASS (Lead Programmer), the three planted mistakes are mended | The counts `own-bed`, `latchkey`, `land-finds` (running), then `beds-meet` |
+| `merge/finds` (`3fb5b67f`) | The worn finds (`3H.2`) and the uncle's last weapons (`#74`: Ten Drops on a thread and its Big Spark, the Springy and Round heads) joined on top of `merge/beds`; four faults where they meet, mended. By the Writer Designer | 83, 84, `Save 22` | Green (`52409172929`); PASS, the join too | The beds, then the counts `worn-finds-a`, `worn-finds-b`, `lit-drops`, `big-drops`, `pond-heads`, `finds-meet` |
+| `feat/brewing-shelf` (`a6b91eaf`) | `3I.1` the Brewing Shelf: tables, object, payment, the timed batch, saving and messages. On `merge/beds` | next | 1 to 6 green (`52412826554`); 1 to 3 PASS (Writer Designer) | Review of 4 to 6; proofs 7 to 10 (tests for 7 begun, `wip/shelf-proof-7`), never to be merged without them; then the count |
+| `feat/first-evening` (`f36a0538`) | Five small changes so the first evening is neither crowded nor empty (Trial): Peg's bun later, the first Night the day after Old Hush, the Postman later in it, one Other Boot per Night, a rumour. On `merge/beds` | next | Green (`52444114183`) | Its review (Lead Programmer), the count `first-evening` |
+| `feat/unity-world` (`d1bc101b`) | Full evening-1 shell, up to date with `45eccc78` | 66 | `rules` `52282850977` green | A real Unity compile (never merge uncompiled) |
+| `feat/small-ground` (`c21a00d8`) | `3a.2` the ground of the Small World: slices 1 to 4 done, now 5. By a helper, on top of `feat/small-saved` | the same | Green (`52412252537`, seeds 51-100 `52412257021`): 1.86 s and 149 MB at the worst; slices 1 and 2 PASS | Review of slice 4 and the mends of 3 (Lead Programmer); slices 5 to 9, the counts |
+| `feat/small-saved` (`ab4644e3`) | `3a.1` slice 3: the plan of the Small World is saved. On `merge/beds` and `feat/small-plan` | `Save 23` | Green (`52406485390`); PASS | The merges above it, the counts `small-saved`, `small-saved-pins`, `object-files`, `visits` |
+| `feat/small-plan` (`a3929b46`) | `3a.1` slices 1 and 2: the plan of the Small World, on paper only; no game calls it yet. By a helper | none; `Save 23` with slice 3 | Green (`52366181655`); PASS (Lead Programmer) | Its count (`small-plan`, `52398412633`) |
 
 ## 4. Working now, and next when a place is free
 
 Live states, paused dates and next ready jobs live in [roster.md](agents/roster.md); ready & cold-pickup briefs in [briefs.md](agents/briefs.md).
 
-- **Working now (6 of 6):** Producer; Lead Programmer (brings `feat/unity-world` up to date); Gameplay Programmer (`3H.1`); Item Programmer (`#91` Cold Nose, first slice); Game Designer (the going-home ticket); Art Director (looks at the four mended traps again).
-- **Waiting for a free place:** Level Designer, Writer Designer, Artist and Animator, UI/UX Designer, Game Director.
+- **Working now:** see [roster.md](agents/roster.md).
 - **Paused until 2026-12-31, 19:00:** Assistant Producer.
+- **Free, waiting for a place:** see [roster.md](agents/roster.md), with the next job for each.
 - **Paused:** QA Tester and Marketing; Sound Composer until `2026-12-30, 03:00` ([cold-pickup briefs](agents/briefs.md#cold-pickup-briefs-for-paused-roles)).
 
 ## 5. What only the user can do

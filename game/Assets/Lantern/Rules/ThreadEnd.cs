@@ -19,7 +19,9 @@ namespace Lantern.Rules
         LooseEnd = 7,
         CamelHead = 8,
         /// <summary>A Helper that walks. It is only tapped, which calls it: no thread stays tied to it.</summary>
-        Helper = 9
+        Helper = 9,
+        /// <summary>A calm lost thing of the Night (NightTwin.Id): held it comes along, tapped it is pulled.</summary>
+        LostThing = 10
     }
 
     /// <summary>The other end of a player's thread, so that every PC finds the same one.</summary>
@@ -30,7 +32,7 @@ namespace Lantern.Rules
         public readonly Spot Spot;
         /// <summary>Of a Block.</summary>
         public readonly CellSide Side;
-        /// <summary>The number of a player, also of a lamp's or a Helper's owner, of a Mob, or of a boss.</summary>
+        /// <summary>The number of a player, also of a lamp's or a Helper's owner, of a Mob, of a boss, or of a lost thing.</summary>
         public readonly int Id;
         /// <summary>Of a boss: which part, BossPart.Number. Of a Helper: which of its owner's, Helper.Number.</summary>
         public readonly byte Part;
@@ -67,6 +69,8 @@ namespace Lantern.Rules
         public static ThreadEnd OnBossPart(int boss, byte part) => new ThreadEnd(ThreadTo.BossPart, default, default, boss, part);
 
         public static ThreadEnd OnHelper(int owner, byte number = 0) => new ThreadEnd(ThreadTo.Helper, default, default, owner, number);
+
+        public static ThreadEnd OnLostThing(int twin) => new ThreadEnd(ThreadTo.LostThing, default, default, twin);
 
         public bool IsNothing => To == ThreadTo.Nothing;
 

@@ -168,6 +168,12 @@ namespace Lantern.Rules
         /// <summary>Which of the places to be found somebody has stood in at least once (#100).</summary>
         public readonly WorldBeen Been = new WorldBeen();
 
+        /// <summary>Schedule, phase and progress of the Night of Lost Things.</summary>
+        public readonly WorldNight Night = new WorldNight();
+
+        /// <summary>The chest that a map letter has named to each character.</summary>
+        public readonly NamedChests Named = new NamedChests();
+
         public WorldResidents Residents { get; internal set; } = new WorldResidents();
 
         /// <summary>A brand new World, with all that the World maker strewed.</summary>
@@ -326,7 +332,9 @@ namespace Lantern.Rules
         /// </summary>
         internal void TakeOver(SavedCharacter other)
         {
+            int opened = Bag.AccessoryPlaces;
             Bag.Unpack(other.Bag.Pack());
+            Bag.OpenAccessoryPlaces(opened);
             Owed.Unpack(other.Owed.Pack());
             Coins = other.Coins;
             PaintPots.TakeOver(other.PaintPots);
@@ -348,15 +356,16 @@ namespace Lantern.Rules
             TakeOwed();
         }
 
-        /// <summary>Whether such a thing is theirs, in the bag or owed. For BossGifts.Offer.</summary>
-        public bool Has(ItemKind kind) => Bag.CountOf(kind) > 0 || Owed.Things.Any(stack => stack.Kind == kind);
+        /// <summary>Whether such a thing is theirs, in the bag, worn or owed. For BossGifts.Offer.</summary>
+        public bool Has(ItemKind kind) => Bag.CountOf(kind) > 0 || Bag.IsWearing(kind) || Owed.Things.Any(stack => stack.Kind == kind);
 
         /// <summary>This is theirs from now on: into the bag, and what has no room there is owed to them.</summary>
-        internal void Receives(Stack stack)
+        internal bool Receives(Stack stack)
         {
             Stack rest = Bag.Add(stack);
             if (!rest.IsNothing)
                 Owed.Add(rest);
+            return !rest.IsNothing;
         }
 
         /// <summary>
@@ -372,6 +381,7 @@ namespace Lantern.Rules
             SecondsPlayed = Math.Max(SecondsPlayed, other.SecondsPlayed);
             Finds.Join(other.Finds);
             known.UnionWith(other.known);
+            Bag.OpenAccessoryPlaces(other.Bag.AccessoryPlaces);
             Met.Join(other.Met);
         }
 

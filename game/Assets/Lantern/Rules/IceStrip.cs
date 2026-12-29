@@ -17,16 +17,21 @@ namespace Lantern.Rules
         public readonly float Left, Right;
         /// <summary>When it came to lie there.</summary>
         public readonly double At;
+        /// <summary>Zero for a Mob's slide. A player's strip has a shorter life.</summary>
+        public readonly int Maker;
+        public readonly double Duration;
         // One bit for each column that has lost its ice, from the left.
         internal readonly byte Lost;
 
-        internal IceStrip(int row, float left, float right, double at, byte lost = 0)
+        internal IceStrip(int row, float left, float right, double at, byte lost = 0, int maker = 0, double duration = LiesFor)
         {
             Row = row;
             Left = left;
             Right = right;
             At = at;
             Lost = lost;
+            Maker = maker;
+            Duration = duration;
         }
 
         /// <summary>The columns it lies in: five at the most.</summary>
@@ -48,7 +53,7 @@ namespace Lantern.Rules
         /// <summary>The same strip with the Blocks as they are now; null if nothing is left of it.</summary>
         internal IceStrip? Now(World world, double now)
         {
-            if (now >= At + LiesFor)
+            if (now >= At + Duration)
                 return null;
             byte lost = Lost;
             bool isThere = false;
@@ -57,12 +62,12 @@ namespace Lantern.Rules
                     lost |= (byte)(1 << (column - First));
                 else
                     isThere |= IsIn(column);
-            return isThere ? new IceStrip(Row, Left, Right, At, lost) : (IceStrip?)null;
+            return isThere ? new IceStrip(Row, Left, Right, At, lost, Maker, Duration) : (IceStrip?)null;
         }
 
-        public bool Equals(IceStrip other) => (Row, Left, Right, At, Lost) == (other.Row, other.Left, other.Right, other.At, other.Lost);
+        public bool Equals(IceStrip other) => (Row, Left, Right, At, Lost, Maker, Duration) == (other.Row, other.Left, other.Right, other.At, other.Lost, other.Maker, other.Duration);
         public override bool Equals(object other) => other is IceStrip strip && Equals(strip);
-        public override int GetHashCode() => (Row, Left, Right, At, Lost).GetHashCode();
+        public override int GetHashCode() => (Row, Left, Right, At, Lost, Maker, Duration).GetHashCode();
     }
 
     /// <summary>
