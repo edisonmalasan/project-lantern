@@ -2,7 +2,7 @@
 
 **The *Shopping List* names up to three Mobs that you have not met in this land.** It says so on its own card on the Gear page and nowhere else. ***Round Eyes* draw a pale line round Mobs that stand in the dark,** a third farther than your own light reaches. Friends see neither.
 
-Drawn by the UI/UX Designer, written down by the Writer Designer, for slices 2 and 8 of [What the worn finds do](https://github.com/edisonmalasan/project-lantern/blob/d8c823a6/docs/sandbox/ticket-worn-finds.md) (3H.2). On paper: nothing here has run in Unity. **[Art Director’s verdict](#6-art-directors-verdict) · MEND the wall behind Round Eyes.**
+Drawn by the UI/UX Designer, written down by the Writer Designer, for slices 2 and 8 of [What the worn finds do](https://github.com/edisonmalasan/project-lantern/blob/d8c823a6/docs/sandbox/ticket-worn-finds.md) (3H.2). Nothing here has run in Unity. **[The Art Director passed the List and the outline](#6-art-directors-verdict). The wall has since been redrawn.**
 
 ## 1. The *Shopping List*
 
@@ -38,7 +38,7 @@ Drawn by the UI/UX Designer, written down by the Writer Designer, for slices 2 a
 
 The World goes on beside the page. The camera slides to keep the player in the middle of the free half, as far as the World's edge allows. When [a Mob comes within 10 Blocks](screens-and-controls.md#sorting-safely-while-the-game-goes-on), the page edge lights up gold and a soft tick sounds. Here the Trundler warns on the left while Button Thief and Silt Diver stay on the card. A hit closes Gear before the picture of the blow. The names go with the page.
 
-**To try at the World's edge.** Let a Mob approach from behind the page while the camera has no room to slide. If Gear would cover an attack warning aimed at the player, I recommend closing it as the warning begins. Wait for the player to release any button already held, as on a hit. Leave Gear shut until the player opens it again.
+**Trial · At a World's edge.** If Gear would cover an attack warning aimed at the player, Gear closes as the warning begins. Any button already held does nothing until the player lets go. Gear stays shut until the player opens it again.
 
 ## 2. *Round Eyes*
 
@@ -112,9 +112,9 @@ All are in [the words of step 2](words-step-2.md#things-to-wear-and-to-use); no 
 
 ## 6. Art Director’s verdict
 
-**MEND the wall alone.** In the [Dim](look/worn-finds/eyes-dim-1280.png) I see a window. The clock disappears behind the right arch, the bridge continues across the three openings and a streak of light crosses the middle pane. In [Bright](look/worn-finds/eyes-bright-1280.png) I recognise the same street lamps as [outside](look/worn-finds/list-bright-1280.png). That teaches the wrong rule. Under open sky *Round Eyes* do nothing, even in the Dim.
+**MEND the wall alone.** In the [first drawings](https://github.com/edisonmalasan/project-lantern/blob/fd3e757968d7ca13403232e1f56e24c2880a1a7b/docs/sandbox/screens-worn-finds.md#6-art-directors-verdict) the clock, bridge and street lamps made the arches look like windows. That taught the wrong rule. Under open sky *Round Eyes* do nothing, even in the Dim.
 
-In [the drawing of the walk](look/worn-finds/arcade.mjs), fill each arch with solid masonry. Carry two staggered mortar courses through a flat painted sky. Let a chip in the paint expose the same stone as the sill. Keep the same painted clouds in both lights. Take out the window bars, reflections and distant street. Keep the arch stones, lamp, hook and fight in place. Draw the Bright pair, both Dim views and the sight strips again. At 1280 × 720, cover the caption and check that the masonry still shows through the sky in both lights.
+**Wall after the Producer’s ruling.** Solid masonry fills each arch in [the walk](look/worn-finds/arcade.mjs). The same clouds stay painted in place in the [Bright](look/worn-finds/eyes-bright-1280.png) and the [Dim](look/worn-finds/eyes-dim-1280.png). Chipped paint exposes the stone beneath. Mortar lines show only on bare stone and stop at the painted sky.
 
 **PASS the line in the stills.** In [grey](look/worn-finds/sight-1280.png) the closest player or thread colour is only 0.11 away. Shape carries it. I can follow the pale edge round the three overlapping Mobs on the left. The Tether runs straight between beads to a ring. The players have lit masks and flames. Keep the line steady and unbroken round the visible silhouette, with no glow. The closest colour view measures 8.39 against the required 8.
 
