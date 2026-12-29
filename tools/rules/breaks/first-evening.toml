@@ -246,3 +246,9 @@ name = "only the buyer hears of the old purchase on coming back below the peak"
 file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
 old = "StallBuyerChanged(joining.Who);"
 new = ""
+
+[[break]]
+name = "the old Host still asks for a save when its house is finished"
+file = "game/Assets/Lantern/Rules/WorldSession.cs"
+old = "                Host.HouseChanged -= ResidentChanged;\n"
+new = ""
