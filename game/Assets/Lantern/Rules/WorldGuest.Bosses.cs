@@ -56,6 +56,9 @@ namespace Lantern.Rules
         private readonly Dictionary<int, BossSnare> snares = new Dictionary<int, BossSnare>();
         private readonly Dictionary<int, IReadOnlyList<BossPart>> bossParts = new Dictionary<int, IReadOnlyList<BossPart>>();
 
+        /// <summary>At Old Hush's door, show hush.rings below hush.retry.</summary>
+        public bool ShowsRings { get; private set; }
+
         /// <summary>All bosses by their numbers.</summary>
         public IReadOnlyDictionary<int, BossState> Bosses => bosses;
 

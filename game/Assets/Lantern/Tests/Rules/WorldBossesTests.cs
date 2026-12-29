@@ -41,6 +41,120 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(host.PartsOf(Hush.Number), pc.Guest.PartsOf(Hush.Number), $"player {pc.Player}: the parts");
         }
 
+        // The ring hint belongs to one player and one visit (#102). The Host answers the hits on the usual line.
+        private void HushHit(Pc pc, bool toll, int damage = 1)
+        {
+            host.BossHurts = by => damage;
+            BossAttack attack = toll ? host.BossAttacks(Hush.Number, (int)HushMove.Toll, pc.Player, now, Hall.Middle,
+                HushOrders.Toll(new[] { 0f, 90 })) : Slam();
+            Play(0.4);
+            if (toll)
+                Slam(); // By the time the answer comes even Attacks has forgotten the rings.
+            int before = Life(pc.Player).Health;
+            pc.Guest.BeHit(HurtBy.Boss(Hush.Number, attack.Number), now, pc.Body);
+            Play(1.4);
+            Assert.AreEqual(before - damage, Life(pc.Player).Health);
+        }
+
+        private void HushLoss()
+        {
+            host.SetBoss(Now.In(BossPhase.Lost, now));
+            Play(0.4);
+            host.BossLost(Hush.Number, new BossLoss(3, 0.5f, 1, 4, 2, 1));
+            Play(0.5);
+        }
+
+        [TestCase(1, true)]
+        [TestCase(2, false)]
+        [TestCase(4, true)]
+        public void RingsFirstHelpAtTheNextLonelyLossWithARing(int before, bool here)
+        {
+            Pc wick = here ? HostsOwn() : Joined(1);
+            Pc friend = Joined(2, 163.5f);
+            for (int i = 0; i < before; i++)
+            {
+                HushFights();
+                HushHit(wick, i == 0 && before == 2);
+                HushLoss();
+                Assert.IsFalse(wick.Guest.ShowsRings);
+            }
+            HushFights();
+            HushHit(wick, true);
+            HushHit(wick, false);
+            Assert.IsFalse(wick.Guest.ShowsRings);
+            HushLoss();
+            Assert.IsTrue(wick.Guest.ShowsRings);
+            Assert.IsFalse(friend.Guest.ShowsRings);
+
+            HushFights();
+            Play(0.5);
+            Assert.IsFalse(wick.Guest.ShowsRings);
+            HushHit(friend, true);
+            HushLoss();
+            Assert.IsFalse(friend.Guest.ShowsRings, "the losses before were Wick's");
+            HushFights();
+            HushHit(wick, true);
+            HushLoss();
+            Assert.IsFalse(wick.Guest.ShowsRings, "once in a visit");
+        }
+
+        [Test]
+        public void RingsIgnoreRetreatsAndCompanyAndHitsThatTookNothing()
+        {
+            Pc reed = Joined(1);
+            HushFights();
+            HushHit(reed, true);
+            host.SetBoss(Hanging);
+            HushFights();
+            HushHit(reed, true);
+            host.SetBoss(Now.For(2));
+            host.SetBoss(Now.For(1));
+            HushLoss();
+            Assert.IsFalse(reed.Guest.ShowsRings);
+
+            HushFights();
+            HushHit(reed, true);
+            HushLoss();
+            Assert.IsFalse(reed.Guest.ShowsRings, "only the first alone");
+            HushFights();
+            HushHit(reed, true, 0);
+            HushHit(reed, false);
+            HushLoss();
+            Assert.IsFalse(reed.Guest.ShowsRings);
+            HushFights();
+            HushHit(reed, true);
+            host.SetBoss(Now.For(2));
+            HushLoss();
+            Assert.IsFalse(reed.Guest.ShowsRings);
+            HushFights();
+            HushHit(reed, true);
+            HushLoss();
+            Assert.IsTrue(reed.Guest.ShowsRings);
+        }
+
+        [Test]
+        public void RingsNeedOldHushHimselfAndHisLoss()
+        {
+            Pc wick = HostsOwn();
+            HushFights();
+            HushHit(wick, false);
+            HushLoss();
+            HushFights();
+            host.SetBoss(new BossState(Uncle.Number, Green.Place, BossPhase.Fighting, now, 1, Uncle.Health, 0));
+            BossAttack other = host.BossAttacks(Uncle.Number, (int)HushMove.Toll, wick.Player, now, Hall.Middle);
+            wick.Guest.BeHit(HurtBy.Boss(Uncle.Number, other.Number), now, wick.Body);
+            Play(1.4);
+            HushHit(wick, false);
+            HushLoss();
+            Assert.IsFalse(wick.Guest.ShowsRings);
+            HushFights();
+            HushHit(wick, true);
+            host.BossLost(Uncle.Number, new BossLoss(3, 0.5f, 1, 4, 2, 1));
+            Assert.IsFalse(wick.Guest.ShowsRings);
+            HushLoss();
+            Assert.IsTrue(wick.Guest.ShowsRings);
+        }
+
         // ---- How it stands with him
 
         [Test]
