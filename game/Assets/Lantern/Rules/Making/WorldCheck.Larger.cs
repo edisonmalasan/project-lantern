@@ -55,14 +55,14 @@ namespace Lantern.Rules
             return null;
         }
 
-        // But for the ways that lead into it. In a Small World they fit the drawing, or a whole road would excuse everything.
+        // But for the ways that lead into it. In a Small World that is a lift or a shaft: a whole road would excuse everything.
         private bool IsAsDrawn(GreatPlace place)
         {
             foreach ((Spot spot, char letter) in place.Cells())
             {
                 if (WorldMaker.FindOf(letter) is FindKind find && !plan.Finds.Exists(one => one.Kind == find && one.Spot == spot))
                     return false;
-                if (!recipe.IsSmall && plan.Ways.Exists(way => way.Space.Contains(spot)))
+                if (recipe.IsSmall ? place.WayIn?.Contains(spot) == true : plan.Ways.Exists(way => way.Space.Contains(spot)))
                     continue;
                 bool isPlatform = letter == '-';
                 if (isPlatform != (world[spot].Shape == BlockShape.Platform) || !isPlatform && world[spot].Kind != WorldMaker.KindOf(letter))

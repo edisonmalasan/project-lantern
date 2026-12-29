@@ -20,7 +20,9 @@ namespace Lantern.Rules
                     for (int y = chamber.Inside.Y; y <= chamber.Inside.Top; y++)
                     {
                         var spot = new Spot(x, y);
-                        if (world[spot].Kind == BlockKind.Stone && chance.OneIn(recipe.RoughenOneIn) && world[new Spot(x, y - 1)].IsSolid)
+                        if (world[spot].Kind == BlockKind.Stone && chance.OneIn(recipe.RoughenOneIn) && world[new Spot(x, y - 1)].IsSolid
+                            // This column may be all that lies between the chamber and a place of the Plan.
+                            && !(recipe.IsSmall && IsReserved(new Spot(x < chamber.Inside.X ? x - 1 : x + 1, y))))
                             world[spot] = world[spot].Dug();
                     }
         }
@@ -224,8 +226,8 @@ namespace Lantern.Rules
         // The upper rows at the sides are not the City's.
         private bool IsInASideLand(Chamber chamber) => recipe.Areas.Length > 0 && chamber.IsUpper && !recipe.CitySlots.Contains(chamber.Slot);
 
-        // Above the City and the Caverns. A patch grows no further than their border.
-        private bool IsInALand(Spot spot) => Array.Exists(recipe.Areas, land => land.Columns.Contains(spot.X) && spot.Y >= land.Down);
+        // Above the City and the Caverns. A patch grows no further than their border. A land that is still plain stone has none.
+        private bool IsInALand(Spot spot) => Array.Exists(recipe.Areas, land => land.Down > 0 && land.Columns.Contains(spot.X) && spot.Y >= land.Down);
 
         // It keeps its own soil and stone.
         private bool IsInTheMeadow(Spot spot) => recipe.Areas.Length > 0 && Meadow.Columns.Contains(spot.X) && spot.Y >= Meadow.Down;

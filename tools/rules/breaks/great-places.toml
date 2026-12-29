@@ -58,7 +58,7 @@ new = '''
 name = "C67: ways may go in"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
 old = '''
-                if (!recipe.IsSmall && plan.Ways.Exists(way => way.Space.Contains(spot)))
+                if (recipe.IsSmall ? place.WayIn?.Contains(spot) == true : plan.Ways.Exists(way => way.Space.Contains(spot)))
                     continue;
                 bool isPlatform'''
 new = '''
@@ -193,7 +193,7 @@ new = '''
 name = "a way in stays open"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
 old = '''
-letter == '-' || plan.Ways.Exists(way => way.Space.Contains(spot))'''
+letter == '-' || (recipe.IsSmall ? place.WayIn?.Contains(spot) == true : plan.Ways.Exists(way => way.Space.Contains(spot)))'''
 new = '''
 letter == '-''''
 
@@ -201,9 +201,9 @@ letter == '-''''
 name = "its Platforms stay"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.GreatPlaces.cs"
 old = '''
-letter == '-' || plan'''
+letter == '-' || (recipe'''
 new = '''
-plan'''
+(recipe'''
 
 [[break]]
 name = "its air is dug"
@@ -630,7 +630,8 @@ chamber => true);'''
 name = "C16: the upper chambers of the cave have no floor"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
 old = '''
-chamber.Kind == ChamberKind.GreatCave && recipe.SlotRowOf(chamber) > 0 ? 0 : chamber.Inside.Width'''
+chamber.Kind == ChamberKind.GreatCave && plan.Chambers.Exists(other => other.Kind == ChamberKind.GreatCave && other.Floor < chamber.Floor)
+                    ? 0 : chamber.Inside.Width'''
 new = '''
 chamber.Inside.Width'''
 

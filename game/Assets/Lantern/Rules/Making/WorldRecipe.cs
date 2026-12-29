@@ -80,6 +80,10 @@ namespace Lantern.Rules
             recipe.BurrowRows = new Amount(411, 413);
             // Where one stands on the street.
             recipe.RoadRow = SmallShaft.Street + 1;
+            recipe.SlotColumns = SmallChambers.Slots;
+            // Where one stands in the rows of chambers: in the Caverns, over the upper road, and in the City's own row.
+            recipe.SlotRows = new[] { new Amount(191, 204), new Amount(305, 318), new Amount(387, 400) };
+            recipe.CitySlots = plan.Mirrored ? new Amount(18, 26) : new Amount(14, 22);
             recipe.StartColumn = plan.Start.X;
             // Of the 40 level columns the start is the 21st, or the 20th when turned round.
             int first = plan.Start.X - (plan.Mirrored ? 19 : 20);

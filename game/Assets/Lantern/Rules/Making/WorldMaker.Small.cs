@@ -44,11 +44,21 @@ namespace Lantern.Rules
             CutShaftsOfTheSeed(small);
             LayBurrowFloors();
             foreach (GreatPlace place in GreatPlace.Of(small, seed, attempt))
+            {
                 AddGreatPlace(place, SlotOf(place.Whole.X + place.Whole.Width / 2));
-            FindWaysides();
+                if (place.WayIn is Area way)
+                    CutShaft(way.X, way.Y, way.Top);
+            }
+            StandLamps();
+            CutSmallChambers(small);
+            FitOutChambers(ChanceOf(52), isInASideLand: false);
+            Roughen(ChanceOf(6));
+            StrewLooseGround(ChanceOf(8));
             LaySideLands(ChanceOf(48), ChanceOf(49));
             StampSidePieces();
             StampGreatPlaces();
+            ChooseNiches(ChanceOf(53));
+            FitOutChambers(ChanceOf(52), isInASideLand: true);
             PlantSideLands(ChanceOf(50));
 
             if (mirror)
@@ -57,6 +67,79 @@ namespace Lantern.Rules
             world.LowestGround = SmallPlaces.FlatRow;
             world.Fix(LandKind.SunkCity, mirror ? SmallPlaces.Mirrored(SmallPlaces.City) : SmallPlaces.City);
             world.Fix(LandKind.SunkCity, plan.Belfry);
+        }
+
+        // A lamp that nobody has lit at the foot of each shaft. Two parts of one shaft, joined at a road or by a drift, have one foot.
+        private void StandLamps()
+        {
+            foreach (Way way in plan.Ways.FindAll(way => way.IsShaft))
+            {
+                Area shaft = way.Space;
+                if (plan.Ways.Exists(other => other.IsShaft && other.Space.X == shaft.X && other.Space.Top == shaft.Y - 1)
+                    || IsAboveADrift(shaft))
+                    continue;
+                int x = shaft.X;
+                // Not over a shaft that goes on from this road elsewhere.
+                while (x <= shaft.Right && !world[new Spot(x, shaft.Y - 1)].IsSolid)
+                    x++;
+                if (x > shaft.Right)
+                    throw new NoRoom("a lamp at the foot of a shaft");
+                Add(FindKind.UnlitLamp, new Spot(x, shaft.Y));
+            }
+        }
+
+        private bool IsAboveADrift(Area shaft) =>
+            plan.Small.Places.Any(place => SmallPlan.IsDrift(place) && place.Bounds.Y == shaft.Y - 1 && place.Bounds.HasColumn(shaft.X));
+
+        private void CutSmallChambers(SmallPlan small)
+        {
+            foreach (SmallChamber drawn in SmallChambers.Draw(small.Places, ChanceOf(57), recipe.ChamberWidth, recipe.ChamberHeight))
+            {
+                if (drawn.Skipped != null)
+                    continue;
+                Area inside = drawn.Inside;
+                var middle = new Spot(inside.X + inside.Width / 2, inside.Y);
+                plan.Chambers.Add(new Chamber(inside, drawn.Slot, isUpper: KindsIn(middle) != CavernKinds, isSmallRoom: false));
+                Cut(inside);
+                if (drawn.Passage is Area way && way.Width > 0)
+                    CutTunnel(way.X, way.Right, way.Y);
+            }
+            ChooseKinds(ChanceOf(51));
+            Chance ledges = ChanceOf(4);
+            foreach (Chamber chamber in OpenChambers())
+                LayLedges(ledges, chamber, recipe.SlotRowOf(chamber));
+        }
+
+        // Of the land that this Spot is in. A side land goes down to its wavy line, below which the Caverns begin.
+        private ChamberKind[] KindsIn(Spot middle)
+        {
+            if (recipe.SunkCity.Contains(middle))
+                return CityKinds;
+            foreach (SideLayout side in sides)
+            {
+                LandArea land = Array.Find(recipe.Areas, area => area.Columns.Contains(side.Parts[0].X));
+                if (land.Columns.Contains(middle.X) && middle.Y >= land.Down)
+                    return side.Land == SideLand.Whitewood ? WhitewoodKinds : DunesKinds;
+            }
+            return CavernKinds;
+        }
+
+        // A shaft through a chamber keeps its own Platforms and nothing else.
+        private void LeaveShaftsFree(Chamber chamber)
+        {
+            foreach (Way way in plan.Ways)
+                if (way.IsShaft && SmallPlan.Share(way.Space, chamber.Inside))
+                    for (int i = chamber.Ledges.Count - 1; i >= 0; i--)
+                    {
+                        Area ledge = chamber.Ledges[i], shaft = way.Space;
+                        if (ledge.ColumnsFrom(shaft) >= 0)
+                            continue;
+                        chamber.Ledges.RemoveAt(i);
+                        if (ledge.Right > shaft.Right)
+                            chamber.Ledges.Insert(i, new Area(shaft.Right + 1, ledge.Y, ledge.Right - shaft.Right, 1));
+                        if (ledge.X < shaft.X)
+                            chamber.Ledges.Insert(i, new Area(ledge.X, ledge.Y, shaft.X - ledge.X, 1));
+                    }
         }
 
         // Down to the street, and where one turns aside, to its drift and from there on.

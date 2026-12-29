@@ -63,6 +63,8 @@ namespace Lantern.Rules
                     AddLedgesOf(chance, chamber);
                 }
                 AddHook(chamber);
+                if (recipe.IsSmall)
+                    LeaveShaftsFree(chamber);
             }
             foreach (Area ledge in chamber.Ledges)
                 LayPlatform(ledge);
@@ -159,7 +161,8 @@ namespace Lantern.Rules
             if (chamber.Inside.Width < recipe.HookFromWidth && chamber.Kind != ChamberKind.ClockPit && chamber.Kind != ChamberKind.TallShaft)
                 return;
             var hook = new Spot(chamber.Middle, chamber.Floor + recipe.HookRow);
-            while (chamber.Ledges.Exists(ledge => ledge.Contains(hook)))
+            // In a Small World a shaft may go through the chamber, with Platforms already.
+            while (chamber.Ledges.Exists(ledge => ledge.Contains(hook)) || world[hook].Shape == BlockShape.Platform)
                 hook = new Spot(hook.X, hook.Y + 1);
             Record(new Find(FindKind.Hook, hook));
         }

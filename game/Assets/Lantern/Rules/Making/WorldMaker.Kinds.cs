@@ -16,6 +16,7 @@ namespace Lantern.Rules
 
         // How thick the walls of ice in a crevasse are.
         private readonly Dictionary<Chamber, (int Left, int Right)> iceWalls = new Dictionary<Chamber, (int Left, int Right)>();
+        private const int FarBelow = 20;
         // The niches of clear ice, besides the one under the frozen fall.
         private readonly HashSet<(Chamber In, bool IsRight)> niches = new HashSet<(Chamber In, bool IsRight)>();
 
@@ -25,7 +26,7 @@ namespace Lantern.Rules
             foreach (Chamber chamber in OpenChambers())
             {
                 int row = recipe.SlotRowOf(chamber);
-                var kinds = new List<ChamberKind>(KindsAt(chamber.Slot, row));
+                var kinds = new List<ChamberKind>(recipe.IsSmall ? KindsIn(new Spot(chamber.Middle, chamber.Floor)) : KindsAt(chamber.Slot, row));
                 kinds.RemoveAll(kind => kind == KindOf(chamber.Slot - 1, row) || kind == KindOf(chamber.Slot, row - 1)
                     // Those two are as deep as they are high.
                     || chamber.Inside.Height < ChamberThings.High && (kind == ChamberKind.ClockPit || kind == ChamberKind.TallShaft)
@@ -148,7 +149,8 @@ namespace Lantern.Rules
                 RoadRoom = IsOnTheRoad(chamber.Slot, recipe.SlotRowOf(chamber)) ? RoomOverTheRoad(chamber) : null,
                 IsWay = spot => plan.Ways.Exists(way => way.Space.Contains(spot)),
                 MustStay = area => MustStay(area, inside) || IsUnderAWayDown(area, inside),
-                HasWayUnder = x => plan.Ways.Exists(way => way.Space.Y <= inside.Top && x >= way.Space.X - 1 && x <= way.Space.Right + 1),
+                // Far below every column of a Small World runs a road. That one is safe.
+                HasWayUnder = x => plan.Ways.Exists(way => way.Space.Y <= inside.Top && (!recipe.IsSmall || way.Space.Top >= inside.Y - FarBelow) && x >= way.Space.X - 1 && x <= way.Space.Right + 1),
                 LeftWall = ice.Left, RightWall = ice.Right, IsRight = isRight,
                 HasLeftNiche = niches.Contains((chamber, false)), HasRightNiche = niches.Contains((chamber, true))
             };
@@ -221,6 +223,9 @@ namespace Lantern.Rules
             var places = stores.ConvertAll(store => (store, false));
             places.AddRange(stores.FindAll(store => store.Inside.Width >= ChamberThings.Wide).ConvertAll(store => (store, true)));
             places.AddRange(whitewood.FindAll(chamber => chamber.Kind != ChamberKind.FrozenStore).ConvertAll(chamber => (chamber, false)));
+            // A Small World has five such chambers at most, and a shaft goes through one. So any of them may have a second one.
+            if (recipe.IsSmall)
+                places.AddRange(whitewood.ConvertAll(chamber => (chamber, true)).FindAll(place => !places.Contains(place)));
             // One is under the frozen fall.
             int left = Pick(chance, recipe.ClearNiches) - 1;
             foreach ((Chamber In, bool IsRight) place in places)

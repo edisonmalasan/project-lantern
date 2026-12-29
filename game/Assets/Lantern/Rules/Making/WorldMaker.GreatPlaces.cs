@@ -130,7 +130,8 @@ namespace Lantern.Rules
                     if (FindOf(letter) is FindKind find)
                         Add(find, spot);
                     // Its Platforms lie already, and a way goes in through its wall or its floor.
-                    if (letter == '-' || plan.Ways.Exists(way => way.Space.Contains(spot)))
+                    // A road of a Small World goes through what is drawn, steps and all.
+                    if (letter == '-' || (recipe.IsSmall ? place.WayIn?.Contains(spot) == true : plan.Ways.Exists(way => way.Space.Contains(spot))))
                         continue;
                     BlockKind kind = KindOf(letter);
                     if (kind == BlockKind.None)

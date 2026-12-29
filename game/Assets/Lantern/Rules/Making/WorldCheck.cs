@@ -324,7 +324,8 @@ namespace Lantern.Rules
             foreach (Chamber chamber in plan.Chambers)
             {
                 // The upper chambers of the Great Cave are over the lower ones.
-                int floors = chamber.Kind == ChamberKind.GreatCave && recipe.SlotRowOf(chamber) > 0 ? 0 : chamber.Inside.Width;
+                int floors = chamber.Kind == ChamberKind.GreatCave && plan.Chambers.Exists(other => other.Kind == ChamberKind.GreatCave && other.Floor < chamber.Floor)
+                    ? 0 : chamber.Inside.Width;
                 IEnumerable<Spot> floor = Enumerable.Range(chamber.Inside.X, floors).Select(x => FloorOf(chamber, x));
                 foreach (Spot spot in chamber.Ledges.Where(ledge => !IsAnIsland(chamber, ledge)).SelectMany(SpotsOf).Concat(floor))
                     if (!walking.ReachesAndReturns(new Spot(spot.X, spot.Y + 1)))

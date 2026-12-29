@@ -70,7 +70,7 @@ new = 'box.Y - DrawingOf(kind).Low'
 [[break]]
 name = "the hall is always the same way round"
 file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
-old = 'ChamberKind.IceHall, chance.OneIn(2))'
+old = 'ChamberKind.IceHall, hall.OneIn(2))'
 new = 'ChamberKind.IceHall, false)'
 
 [[break]]
@@ -117,9 +117,11 @@ new = ''
 
 [[break]]
 name = "sand is the wall of a way"
-file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
-old = '            FindWaysides();'
-new = ''
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''            if (isLarger)
+                FindWaysides();'''
+new = '''            if (isLarger && !recipe.IsSmall)
+                FindWaysides();'''
 
 [[break]]
 name = "a chamber stands in the slot of its left end"
@@ -142,7 +144,7 @@ new = ''
 [[break]]
 name = "a road excuses what is wrong in the hall"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
-old = 'if (!recipe.IsSmall && plan.Ways.Exists'
+old = 'if (recipe.IsSmall ? place.WayIn?.Contains(spot) == true : plan.Ways.Exists'
 new = 'if (plan.Ways.Exists'
 
 [[break]]

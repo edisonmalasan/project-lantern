@@ -32,7 +32,8 @@ namespace Lantern.Rules
             int At(int x, int y) => y * world.Width + x;
             SmallPlace[] roads = small.Places.Where(SmallPlan.IsRoad).ToArray();
             // C67 asks for every Block of these.
-            Area[] drawn = GreatPlace.Of(small, plan.Seed, plan.Attempt).Select(place => place.Whole).ToArray();
+            GreatPlace[] great = GreatPlace.Of(small, plan.Seed, plan.Attempt);
+            Area[] drawn = great.Select(place => place.Whole).ToArray();
             SmallPlace green = small.Places.Single(p => p.Name == "big_green_rare_2_shaft");
             SmallPlace landing = small.Places.Single(p => p.Name == "big_green_rare_2_landing");
 
@@ -67,14 +68,19 @@ namespace Lantern.Rules
             if (!OnFoot(world, surface, plan.Start, mouth))
                 Report("S1", near.Name, mouth);
 
-            foreach (SmallPlace shaft in small.Places)
+            // The lift of the Old Mine and the shaft of the Mother Lode begin on the floor of their drawing.
+            var intoGreat = great.Where(place => place.WayIn != null).Select(place => new SmallPlace(SmallKind.Approach,
+                place.Kind == ChamberKind.MineGallery ? "old_mine_lift" : "mother_lode_shaft",
+                new Area(place.WayIn.Value.X, place.WayIn.Value.Y - 1, place.WayIn.Value.Width, place.WayIn.Value.Height + 1), SmallSide.Top)).ToArray();
+            foreach (SmallPlace shaft in small.Places.Concat(intoGreat))
             {
+                bool isIntoGreat = Array.IndexOf(intoGreat, shaft) >= 0;
                 bool isOfTheSeed = SmallPlan.IsShaftOfTheSeed(shaft);
-                if (SmallPlan.IsDrift(shaft) || !isOfTheSeed && shaft != green && !shaft.Name.StartsWith("shaft_", StringComparison.Ordinal)
+                if (SmallPlan.IsDrift(shaft) || !isOfTheSeed && !isIntoGreat && shaft != green && !shaft.Name.StartsWith("shaft_", StringComparison.Ordinal)
                     && !shaft.Name.StartsWith("library_drop_shaft_", StringComparison.Ordinal))
                     continue;
                 Area a = shaft.Bounds;
-                int top = shaft == green || isOfTheSeed ? a.Top : a.Top - 6;
+                int top = shaft == green || isOfTheSeed || isIntoGreat ? a.Top : a.Top - 6;
                 // From the grass beside the open one.
                 var segment = new Area(shaft == near ? Math.Min(a.X, mouth.X) : a.X, a.Y, shaft == near ? a.Width + 1 : a.Width, top - a.Y + 3);
                 Open(new Area(a.X, a.Y, a.Width, top - a.Y + 1));
@@ -216,12 +222,49 @@ namespace Lantern.Rules
             Ask("C11", FlatStart());
             Ask("C12", BelfryAsDrawn());
             Ask("C13", HardGroundOnlyBelow());
+            Ask("C16", WaysToFloorsAndLedges());
+            Ask("C17", RoofsOfChambers());
             Ask("C25", StallPlot());
             Ask("C62", CrookedHouse());
             Ask("C63", WayToCrumb());
             Ask("C66", LandsHold());
             Ask("C67", GreatPlacesAsDrawn());
+            Ask("S2", WaysToEveryPlace(small));
             Ask("S5", RoofsOfBurrows());
+        }
+
+        // S2. There and back with everything a player can do from the start, but no digging. C16 asks for the chambers.
+        private string WaysToEveryPlace(SmallPlan small)
+        {
+            var goals = new List<(string Name, Spot Spot)>
+            {
+                ("the west end of the surface", new Spot(recipe.Edge, SmallPlaces.FlatRow + 1)),
+                ("the east end of the surface", new Spot(world.Width - 1 - recipe.Edge, SmallPlaces.FlatRow + 1))
+            };
+            foreach (SmallPlace place in small.Places)
+            {
+                Area a = place.Bounds;
+                if (SmallPlan.IsShaftOfTheSeed(place))
+                    goals.Add((place.Name, new Spot(a.X + 1, a.Y + 1)));
+                else if (SmallPlan.IsRoad(place))
+                {
+                    goals.Add((place.Name, new Spot(a.X, a.Y + 1)));
+                    goals.Add((place.Name, new Spot(a.Right, a.Y + 1)));
+                }
+            }
+            foreach (GreatPlace place in GreatPlace.Of(small, plan.Seed, plan.Attempt))
+            {
+                if (place.WayIn is Area way)
+                    goals.Add(($"{place.Kind}", new Spot(way.X + 1, way.Y)));
+                if (place.Kind == ChamberKind.MotherLode)
+                    continue;
+                foreach (int door in new[] { place.Whole.X, place.Whole.Right })
+                    goals.Add(($"{place.Kind}", new Spot(door, place.Insides[0].Y)));
+            }
+            foreach ((string name, Spot spot) in goals)
+                if (!walking.ReachesAndReturns(spot))
+                    return $"no way to {name} at {spot} and back";
+            return null;
         }
 
         // S5. In each column of the Meadow a burrow is one hole, as high as a tunnel or a den, and two whole Blocks lie over it

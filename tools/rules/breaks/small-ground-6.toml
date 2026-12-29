@@ -1,0 +1,229 @@
+# Small ground, 3a.2 slice 6: the great places, the chambers at 190 and 304, the lamp stands.
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver", "TheSameSeedGivesTheSamePlanForEver"]
+
+[[break]]
+name = "a place may be touched"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''InTheWay(inside.Around(1))'''
+new = '''InTheWay(inside)'''
+
+[[break]]
+name = "only the chamber is asked and not its passage"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''string blocked = InTheWay(way.Around(0, 1));'''
+new = '''string blocked = null;'''
+
+[[break]]
+name = "a passage may touch a place"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''InTheWay(way.Around(0, 1))'''
+new = '''InTheWay(way)'''
+
+[[break]]
+name = "the passage goes to the farther shaft"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''.OrderBy(shaft => shaft.ColumnsFrom(inside))'''
+new = '''.OrderByDescending(shaft => shaft.ColumnsFrom(inside))'''
+
+[[break]]
+name = "a skipped slot takes no numbers"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''int wide = chance.Range(width.Least, width.Most), high'''
+new = '''if (floor == LowerFloor && slot == 10)
+                        continue;
+                    int wide = chance.Range(width.Least, width.Most), high'''
+
+[[break]]
+name = "the chamber is not centred"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''(SlotWidth - width) / 2'''
+new = '''3'''
+
+[[break]]
+name = "its floor is where one stands"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''floor + 1, width, height'''
+new = '''floor, width, height'''
+
+[[break]]
+name = "at 304 only the nearest shaft is tried"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''if (floor == UpperFloor)'''
+new = '''if (floor < 0)'''
+
+[[break]]
+name = "at 190 the other side is tried too"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''if (floor == UpperFloor)'''
+new = ''''''
+
+[[break]]
+name = "a passage goes on through the next chamber"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''all.AddRange(row.Select(chamber => EndingAtTheNext(chamber, row)));'''
+new = '''all.AddRange(row);'''
+
+[[break]]
+name = "a skipped chamber carries others"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''other.Skipped == null && '''
+new = ''''''
+
+[[break]]
+name = "a road is in the way of a chamber"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''place.Kind != SmallKind.Road && '''
+new = ''''''
+
+[[break]]
+name = "a touching shaft gets a passage"
+file = "game/Assets/Lantern/Rules/Making/SmallChambers.cs"
+old = '''ColumnsFrom(inside) <= 0)'''
+new = '''ColumnsFrom(inside) < 0)'''
+
+[[break]]
+name = "the brass of the lode is there already"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''{ hasOre = false }'''
+new = '''{ hasOre = true }'''
+
+[[break]]
+name = "the cave is always the same way round"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''ChamberKind.GreatCave, deep.OneIn(2)'''
+new = '''ChamberKind.GreatCave, false'''
+
+[[break]]
+name = "the mine is always the same way round"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''ChamberKind.MineGallery, deep.OneIn(2)'''
+new = '''ChamberKind.MineGallery, false'''
+
+[[break]]
+name = "the lode is turned away from its shaft"
+file = "game/Assets/Lantern/Rules/Making/GreatPlace.cs"
+old = '''ChamberKind.MotherLode, false'''
+new = '''ChamberKind.MotherLode, true'''
+
+[[break]]
+name = "the lift ends at 250"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''CutShaft(way.X, way.Y, way.Top);'''
+new = '''CutShaft(way.X, way.Y, way.Top - 1);'''
+
+[[break]]
+name = "the lift begins over the drawing"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''CutShaft(way.X, way.Y, way.Top);'''
+new = '''CutShaft(way.X, way.Y + 10, way.Top);'''
+
+[[break]]
+name = "no lamp stands at a foot"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''            StandLamps();
+'''
+new = ''''''
+
+[[break]]
+name = "the stands are lit"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''Add(FindKind.UnlitLamp, new Spot(x, shaft.Y));'''
+new = '''Add(FindKind.Lamp, new Spot(x, shaft.Y));'''
+
+[[break]]
+name = "each part of a shaft has a stand"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''other.Space.Top == shaft.Y - 1)'''
+new = '''false)'''
+
+[[break]]
+name = "a stand over a drift"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''
+
+                    || IsAboveADrift(shaft))'''
+new = ''')'''
+
+[[break]]
+name = "City kinds under the City"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''if (recipe.SunkCity.Contains(middle))'''
+new = '''if (middle.X >= 682 && middle.X <= 1107)'''
+
+[[break]]
+name = "no kinds of the side lands"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''land.Columns.Contains(middle.X) && middle.Y >= land.Down'''
+new = '''middle.Y < 0'''
+
+[[break]]
+name = "ledges lie in a shaft"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = '''                if (recipe.IsSmall)
+                    LeaveShaftsFree(chamber);
+'''
+new = ''''''
+
+[[break]]
+name = "a ledge ends at the shaft"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''if (ledge.Right > shaft.Right)'''
+new = '''if (ledge.X < 0)'''
+
+[[break]]
+name = "rubble at a way"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''!waysides.Contains(spot) && !IsInALand(spot);'''
+new = '''!IsInALand(spot);'''
+
+[[break]]
+name = "a place holds rubble"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '''world[spot].Kind == BlockKind.Stone && !IsReserved(spot) &&'''
+new = '''world[spot].Kind == BlockKind.Stone &&'''
+
+[[break]]
+name = "no niches in chambers"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Small.cs"
+old = '''            ChooseNiches(ChanceOf(53));
+'''
+new = ''''''
+
+[[break]]
+name = "a niche beside every one"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Kinds.cs"
+old = '''places.AddRange(whitewood.ConvertAll(chamber => (chamber, true)).FindAll(place => !places.Contains(place)));'''
+new = ''';'''
+
+[[break]]
+name = "C67: the way in is asked for too"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"
+old = '''recipe.IsSmall ? place.WayIn?.Contains(spot) == true :'''
+new = '''recipe.IsSmall ? false :'''
+
+[[break]]
+name = "C16 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''            Ask("C16", WaysToFloorsAndLedges());
+'''
+new = ''''''
+
+[[break]]
+name = "C17 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''            Ask("C17", RoofsOfChambers());
+'''
+new = ''''''
+
+[[break]]
+name = "S2 is not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''            Ask("S2", WaysToEveryPlace(small));
+'''
+new = ''''''
+
+[[break]]
+name = "the lift is not asked for"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.Small.cs"
+old = '''small.Places.Concat(intoGreat)'''
+new = '''small.Places'''

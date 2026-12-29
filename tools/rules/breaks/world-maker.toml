@@ -217,7 +217,7 @@ new = 'other.ColumnsFrom(ledge) < 0'
 [[break]]
 name = "hook inside a ledge"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
-old = 'while (chamber.Ledges.Exists(ledge => ledge.Contains(hook)))'
+old = 'while (chamber.Ledges.Exists(ledge => ledge.Contains(hook)) || world[hook].Shape == BlockShape.Platform)'
 new = 'while (hook.Y < 0)'
 
 [[break]]
@@ -271,8 +271,8 @@ new = '{ }'
 [[break]]
 name = "notch over a notch"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
-old = ' && world[new Spot(x, y - 1)].IsSolid)'
-new = ')'
+old = ' && world[new Spot(x, y - 1)].IsSolid'
+new = ''
 
 [[break]]
 name = "walls stay smooth"

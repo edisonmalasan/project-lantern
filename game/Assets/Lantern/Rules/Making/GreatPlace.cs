@@ -25,6 +25,10 @@ namespace Lantern.Rules
         public readonly Area[] Insides;
         private readonly int left, floor;
         private readonly bool isFlipped;
+        // The brass of the Mother Lode is laid with the other ores of a Small World.
+        private bool hasOre = true;
+        /// <summary>In a Small World: the lift or the shaft down to its floor, from there up to a road. Null if one walks in.</summary>
+        public Area? WayIn { get; private set; }
         // The Great Cave's: under the ways in from the chambers beside its upper half.
         private readonly List<Area> landings = new List<Area>();
 
@@ -76,18 +80,28 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// Those that stand in a Small World so far, where its Plan says. The tomb is drawn for the springs beside it. Which way
-        /// round the hall is, the seed says.
+        /// Those of a Small World, where its Plan says. The tomb is drawn for the springs beside it, and the Mother Lode for its
+        /// shaft. Which way round the others are, the seed says.
         /// </summary>
         public static GreatPlace[] Of(SmallPlan small, ulong seed, int attempt)
         {
-            GreatPlace At(string name, ChamberKind kind, bool isFlipped)
+            Area BoxOf(string name) => small.Places.Single(place => place.Name == name).Bounds;
+            GreatPlace At(string name, ChamberKind kind, bool isFlipped, string way = null)
             {
-                Area box = small.Places.Single(place => place.Name == name).Bounds;
-                return new GreatPlace(kind, box.X, box.Y + 1 - DrawingOf(kind).Low, isFlipped != small.Mirrored);
+                Area box = BoxOf(name);
+                var place = new GreatPlace(kind, box.X, box.Y + 1 - DrawingOf(kind).Low, isFlipped != small.Mirrored) { hasOre = false };
+                // The Plan has it from the roof on.
+                if (way != null)
+                    place.WayIn = new Area(BoxOf(way).X, place.floor, BoxOf(way).Width, BoxOf(way).Top - place.floor + 1);
+                return place;
             }
-            var chance = new Chance(seed, attempt, 54);
-            return new[] { At("ice_hall", ChamberKind.IceHall, chance.OneIn(2)), At("tucked_in_tomb_stamp", ChamberKind.Tomb, false) };
+            Chance hall = new Chance(seed, attempt, 54), deep = new Chance(seed, attempt, 55);
+            return new[]
+            {
+                At("ice_hall", ChamberKind.IceHall, hall.OneIn(2)), At("tucked_in_tomb_stamp", ChamberKind.Tomb, false),
+                At("great_cave", ChamberKind.GreatCave, deep.OneIn(2)), At("old_mine", ChamberKind.MineGallery, deep.OneIn(2), "old_mine_lift"),
+                At("mother_lode", ChamberKind.MotherLode, false, "mother_lode_shaft")
+            };
         }
 
         public static SideDrawing DrawingOf(ChamberKind kind) => kind switch
@@ -109,7 +123,8 @@ namespace Lantern.Rules
                 for (int i = 0; i < Drawing.Width; i++)
                 {
                     var spot = new Spot(left + (isFlipped ? Drawing.Width - 1 - i : i), floor - 1 + row);
-                    yield return (spot, landings.Exists(landing => landing.Contains(spot)) ? '-' : Drawing.At(i, row));
+                    char letter = landings.Exists(landing => landing.Contains(spot)) ? '-' : Drawing.At(i, row);
+                    yield return (spot, letter == 'v' && !hasOre ? '#' : letter);
                 }
         }
 
