@@ -249,3 +249,16 @@ name = "a file from before the cave names it"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
 old = "version < CaveVersion && (saved.Been.Has"
 new = "version < 22 && (saved.Been.Has"
+
+[[break]]
+name = "alone at the end means alone"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = """if (state.Players > 1)
+                aloneWithHush = false;"""
+new = "aloneWithHush = state.Players == 1;"
+
+[[break]]
+name = "the cave under the sand is no place to have found"
+file = "game/Assets/Lantern/Rules/Met.cs"
+old = " || place == AdviceLine.CaveUnderSand;"
+new = ";"

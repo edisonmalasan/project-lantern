@@ -298,6 +298,21 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(world.Been.Places, new Saves(disk).OpenWorld(HarbourId).It.Been.Places);
         }
 
+        [Test]
+        public void ACharacterFromBeforeTheCaveIsReadAsBefore()
+        {
+            SavedCharacter before = NewCharacter();
+            before.Met.Unpack(MetRecord(new[] { (byte)MobKind.Trundler }, new[] { (ushort)Hush.Number }));
+            var disk = new PretendDisk();
+            var saves = new Saves(disk);
+            saves.Save(before, Evening);
+            byte[] file = disk.Files[CharacterName];
+            file[5] = 22;
+            disk.Files[CharacterName] = Closed(file.SkipLast(4));
+            SavedCharacter after = new Saves(disk).OpenCharacter(CharacterId).It;
+            CollectionAssert.AreEqual(before.Pack().Skip(40).SkipLast(4), after.Pack().Skip(40).SkipLast(4));
+        }
+
         [TestCase(AdviceLine.CaveUnderSnow)]
         [TestCase(AdviceLine.CaveUnderSand)]
         public void AFileFromBeforeTheCaveCannotNameIt(AdviceLine line)

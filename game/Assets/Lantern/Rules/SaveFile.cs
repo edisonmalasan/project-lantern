@@ -42,6 +42,7 @@ namespace Lantern.Rules
     /// MapVersion (21) appends, in a World, the chests that map letters have named. Older Worlds have none. Version 20
     /// is the accessory places, in the bag.
     /// BedVersion (22) appends, in a World, the bed in which each character rested last. Older Worlds have none.
+    /// CaveVersion (25) lets a World name the Great Cave among the places that somebody has found. No bytes are new.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile

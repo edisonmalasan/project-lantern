@@ -137,12 +137,12 @@ In this order, the surest first:
 | 3 | `OldHush` | `WorldBosses.WasBeaten(Hush.Number)` | The Belfry is in this World |
 | 4 | `RingingWood` | Somebody has been there | The place is in this World |
 | 5 | `Sandglass` | Somebody has been there | The place is in this World |
-| 6 | `CaveUnderSnow` or `CaveUnderSand`, not built yet: [the first two hours, slice 1](ticket-first-two-hours.md) | Somebody has been there | The Great Cave is in this World |
+| 6 | `CaveUnderSnow` or `CaveUnderSand`: [the first two hours, slice 1](ticket-first-two-hours.md) | Somebody has been there | The Great Cave is in this World |
 | – | `AllTold` | Never. It comes when all others are done | |
 
 - **It looks at what is so now.** If somebody takes the only Forge 2 away, Crumb speaks of brass again. Nothing has to be remembered for lines 1 to 3.
 - **"Somebody has been there" (kept):** a player who stands, not a Ghost, was inside the place's area once, also long before Crumb spoke of it. These two have no fight before step 3, so finding them is all there is to do. It is saved with the World: `SavedWorld.Been`.
-- **Never send anybody after what is not there.** A line or a rumour whose place this World lacks is passed over. All five places (Belfry, green, wood, hill, crooked house) are given from outside, and may be missing. An older World has no Uncle.
+- **Never send anybody after what is not there.** A line or a rumour whose place this World lacks is passed over. All six places (Belfry, green, wood, hill, crooked house, Great Cave) are given from outside, and may be missing. An older World has no Uncle.
 - The two areas to be found: the Ringing Wood's ground beside the frozen fall, 40 × 16, and Old Sandglass's ground in the Dunes, 50 × 20 ([where they lie](ticket-lands-places.md)).
 - **The later lines of the sheet are not in the table.** Each comes with its boss. When step 3 is built, lines 4 and 5 go.
 - **A Workbench changes nothing.** The crafting page says already that a door, a table and a chair need one.
@@ -346,7 +346,7 @@ Each can be tested, reviewed and merged alone. **The examples are those of `merg
 | The same as two lines above, and Great-Uncle Gulp was beaten | `RingingWood` | none, also when he can be fed again |
 | Old Hush is beaten, and somebody was in the Ringing Wood on the first day | `Sandglass` | |
 | A Ghost floats through the Ringing Wood | still `RingingWood` | |
-| Both places found | `AllTold` | |
+| Both places found, and the Great Cave too or none is there | `AllTold` | |
 | Old Hush is beaten in a World without the wood and the hill | `AllTold` | |
 | A Forge 2 stands in a World without Great-Uncle Gulp's green | `OldHush` | none |
 | Room and Forge 2 are there, in a World without a Belfry | `RingingWood` | Great-Uncle Gulp |

@@ -1,6 +1,6 @@
 # Ticket: five trials for the first two hours
 
-Written 2026-12-29 by the Writer Designer (AI), checked by reading against `next-playtest` at `f6ef6a76`. The five are the Game Director's, from [the first two hours](first-two-hours.md#game-director--what-would-i-do-for-another-five-minutes). The Producer accepted all of them as **Trial**: each may go again after the first playtest. Nothing here is built or played.
+Written 2026-12-29 by the Writer Designer (AI), checked by reading against `next-playtest` at `f6ef6a76`. The five are the Game Director's, from [the first two hours](first-two-hours.md#game-director--what-would-i-do-for-another-five-minutes). The Producer accepted all of them as **Trial**: each may go again after the first playtest. Slices 1 to 3 and the question about the hook in slice 5 are built in the rules (2026-12-29); nothing is in the game or played yet.
 
 ## What you can do afterwards
 

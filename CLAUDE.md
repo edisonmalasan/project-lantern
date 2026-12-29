@@ -252,6 +252,7 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 
 - **Its places:** a Host that has the whole `SavedWorld` reads from the Plan whether the Belfry, Great-Uncle Gulp's green and the crooked house are in this World, and where the Ringing Wood's and Old Sandglass's ground lie (`AdvicePlaces.Of`). In a World without a Plan, set `WorldHost.AdvicePlaces` before anybody comes in. What is not there is passed over.
 - After Sandglass, `CaveUnderSnow` or `CaveUnderSand` gives the usual `now.all_told` hint and then the land over the Great Cave. A standing player who enters any of these areas finds it for everybody, even before asking Crumb. The World keeps the finds in `SavedWorld.Been`.
+- **The card of Brass ore:** `Crafting.UpgradeInOre(bag)` gives the bars and the ore of `block.brass_ore.upgrade`, or null: then no line. Each PC asks its own bag, anew when that changes.
 - A new line or rumour is a number at the end of `AdviceLine` or `Rumour` (never change one), its place in the order in `Advice.Of`, and comes only together with its fight.
 - **The conversation** is `WorldGuest.CrumbTalk`, on each PC alone. Show `help.talk` exactly while `MayOpen(body)`; then `Open`, and `Ask` at each "What now?". `Heard` says which answer (kinds, never words), `Number` and `Count` are for the rings. Call `Step(body, Host time)` in every picture while `IsOpen`: it shuts by itself when they are too far away, hit or fallen, and when Crumb falls or is sent home. Then shut list, balloon and card together, without a line.
 
@@ -455,6 +456,10 @@ The rules of [falling](docs/sandbox/modes-and-together.md#2-falling) in `Lantern
 - `GhostFloat.Move` in every step on the Ghost's own PC, with the nearest friend who stands.
 - `GettingUp.Place` needs the friend's last safe ground. On a Guest's PC give it `ArrivedChunks.IsUnknown`.
 - Both places come from `Footing`: room for the body, no drop deeper than 3 Blocks, and a way on by walking or digging.
+
+### Help at the Belfry and on the White Stair
+
+Rules only (#102, `docs/sandbox/ticket-first-two-hours.md`). At Old Hush's door show `hush.rings` under `hush.retry` while `WorldGuest.ShowsRings`: each PC works it out for its own player, once in a visit. Show `help.reel_stair` in place of `help.reel` while they stand, have the Reel and aim at a hook for which `WorldObjects.IsBottomOfWhiteStair(spot, WorldGuest.Ground)` says yes. A Guest must give the `Ground`, or a hook further up can pass for the lowest. Remembering that it was shown once is the screen's.
 
 ### The thread on Blocks
 

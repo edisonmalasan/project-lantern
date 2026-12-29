@@ -956,7 +956,7 @@ namespace Lantern.Tests.Rules
             host.GiveLight(1, -3);
             PlayATick();
             byte[] no = reed.ToGuest.Sent.Last(m => m[0] == 71);
-            Assert.AreEqual(25, no[5]);
+            Assert.AreEqual((byte)Refusal.NoLight, no[5]);
             Assert.AreEqual(BitConverter.ToInt32(yes, 1), BitConverter.ToInt32(no, 1));
             Assert.AreEqual(0, tips);
             if (when != "held")
