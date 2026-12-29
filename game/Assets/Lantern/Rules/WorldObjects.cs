@@ -27,6 +27,8 @@ namespace Lantern.Rules
         /// <summary>Whether a door there is shut: nobody gets through.</summary>
         public bool IsShutDoor(Spot spot) => this[spot] is WorldObject there && there.Kind == ObjectKind.Door && !there.IsOpen;
 
+        public bool IsBottomOfWhiteStair(Spot hook, ArrivedChunks ground = null) => false;
+
         public WorldObjects(World world) => this.world = world ?? throw new ArgumentNullException(nameof(world));
 
         /// <summary>

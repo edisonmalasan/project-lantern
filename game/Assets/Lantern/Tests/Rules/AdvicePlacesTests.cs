@@ -78,6 +78,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhiteStairHasOneBottomHookAmongEveryHookInTheWholeWorld()
+        {
+            var flips = new System.Collections.Generic.HashSet<bool>();
+            for (int seed = 1; seed <= 40; seed++)
+            {
+                MadeWorld made = MeadowGroundTests.Make(seed);
+                WorldObjects objects = WorldObjects.Of(made.World, made.Plan);
+                SidePart stair = PartOf(made, SideKind.WhiteStair);
+                flips.Add(stair.Flipped);
+                Spot[] hooks = objects.All.Where(it => it.Kind == ObjectKind.Hook).Select(it => it.Spot).ToArray();
+                Spot[] seven = hooks.Where(s => s.X >= stair.X && s.X <= stair.Right && s.Y > Flat).OrderBy(s => s.Y).ToArray();
+                Assert.AreEqual(7, seven.Length, $"seed {seed}");
+                CollectionAssert.AreEqual(new[] { seven[0] }, hooks.Where(s => objects.IsBottomOfWhiteStair(s)), $"seed {seed}");
+            }
+            Assert.AreEqual(2, flips.Count);
+        }
+
+        [Test]
         public void WhatAWorldLacksIsNotGiven()
         {
             MadeWorld first = WorldMaker.Make(1, WorldRecipe.First);

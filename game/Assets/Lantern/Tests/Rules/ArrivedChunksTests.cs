@@ -27,6 +27,39 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhiteStairWaitsForTheHooksAboveAndTheEmptyPlaceBelow()
+        {
+            Spot Step(int n) => new Spot(36 + 2 * n, 27 + 5 * n);
+            for (int i = 0; i < 6; i++)
+                trueObjects.Put(new WorldObject(ObjectKind.Hook, Step(i)));
+            Assert.IsTrue(trueObjects.IsBottomOfWhiteStair(Step(0)));
+            Assert.IsFalse(trueObjects.IsBottomOfWhiteStair(Step(1)));
+
+            var below = new Chunk(1, 0);
+            Arrive(below);
+            Assert.IsFalse(myObjects.IsBottomOfWhiteStair(Step(0), arrived));
+            Arrive(new Chunk(1, 1));
+            Assert.IsTrue(myObjects.IsBottomOfWhiteStair(Step(0), arrived));
+            arrived.Forget(below);
+            Assert.IsFalse(myObjects.IsBottomOfWhiteStair(Step(1), arrived));
+        }
+
+        [Test]
+        public void WhiteStairNeedsFiveHooksOfTheWorldInOneDirection()
+        {
+            Spot Step(int n) => new Spot(36 + 2 * n, 27 + 5 * n);
+            for (int i = 0; i < 5; i++)
+                trueObjects.Put(new WorldObject(ItemKind.Hook, Step(i)));
+            Assert.IsFalse(trueObjects.IsBottomOfWhiteStair(Step(0)));
+            for (int i = 0; i < 4; i++)
+                myObjects.Put(new WorldObject(ObjectKind.Hook, Step(i)));
+            myObjects.Put(new WorldObject(ObjectKind.Hook, new Spot(40, 47)));
+            Assert.IsFalse(myObjects.IsBottomOfWhiteStair(Step(0)));
+            myObjects.Put(new WorldObject(ItemKind.Hook, Step(4)));
+            Assert.IsFalse(myObjects.IsBottomOfWhiteStair(Step(0)));
+        }
+
+        [Test]
         public void AChunkThatArrivesIsPutInItsPlace()
         {
             truth[new Spot(40, 70)] = new Block(BlockKind.Stone);
