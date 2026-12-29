@@ -9,7 +9,6 @@ Checked on **2026-12-29, 07:00** (Manila) against the issues on GitHub, `origin/
 | [#93](https://github.com/edisonmalasan/project-lantern/issues/93) | Nobody Home | All eight slices | – | Nothing of this ticket. **Closed** |
 | [#98](https://github.com/edisonmalasan/project-lantern/issues/98) | The Night of Lost Things | All six slices | – | Nothing of this ticket. **Closed** |
 | [#91](https://github.com/edisonmalasan/project-lantern/issues/91) | What the lands give | The thread moves and all seven weapons | `merge/beds`: the finds of the Meadow, the Whitewood and the Dunes | The finds of the Caverns (*Cave lamp*, *Good Pick Hand*) wait for the Mobs that drop their materials, [section 8](../sandbox/ticket-land-weapons.md#8-make-and-use-the-finds) |
-| [#96](https://github.com/edisonmalasan/project-lantern/issues/96) | The Lost Postman | Slices 1 and 2 | `merge/letters`: slices 3 to 6 | Its five counts. Then it can be closed |
 | [#74](https://github.com/edisonmalasan/project-lantern/issues/74) | Great-Uncle Gulp | The fight, his gifts, saving, the main rules of his four weapons | `feat/uncle-weapons-2`: *Ten Drops* on a thread and its Big Spark, the Springy and Round heads of *Pond on a Stick* | *Little Uncle* as a ball. [His sheet](../sandbox/uncle-weapons.md) keeps that until the other three shapes have been played |
 
 **The Other Boot** (`2S`, [ticket](../sandbox/ticket-boot.md)) has no issue. All five slices are merged and counted; only Unity is left.
