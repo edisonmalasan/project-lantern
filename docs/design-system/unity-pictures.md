@@ -61,6 +61,7 @@ The [door card, umbrella, paints and walls](first-world-sheets.md#step-2-screens
 |---|---|---|---|---|---|---|---|---|
 | `World/stone-cuts` | 1160 × 1160 | 72.5 | not cut: repeats every 16 Blocks | Repeat | sRGB | 2048 | ground -60 | lit |
 | `Drawn/objects` | 1088 × 216 | 160 | by its list, 5 pictures | Clamp | sRGB | 2048 | objects -70 | both, see `ownLight` |
+| `Drawn/forge-3-painted` | 696 × 728 | 160 | by its list, 4 pictures | Clamp | sRGB | 2048 | objects -70 | both, see `ownLight` |
 | `Drawn/icons-painted` | 392 × 112 | 56 | by its list, 14 pictures | Clamp | sRGB | 2048 | signs 6 | own light |
 | `Drawn/stall` | 1136 × 352 | 160 | by its list, 5 pictures | Clamp | sRGB | 2048 | objects -70 | both, see `ownLight` |
 | `Drawn/oak-wood` | 2696 × 760 | 77 | by its list, 3 pictures | Clamp | sRGB | 4096 | plants and trees -80 | lit |
@@ -80,6 +81,10 @@ The [door card, umbrella, paints and walls](first-world-sheets.md#step-2-screens
 | `Drawn/crowcoat` | 1024 × 312 | 160 | by its list, 9 pictures | Clamp | sRGB | 2048 | mobs -30 | lit |
 | `Drawn/dandelion-owlet` | 1024 × 152 | 160 | by its list, 10 pictures | Clamp | sRGB | 2048 | mobs -30 | lit |
 <!-- end -->
+
+### Forge 3
+
+In pass 2 take the stove and its fire together from `Drawn/forge-3-painted`. In the World list use `painted-forge-3`, then one of `painted-forge-3-light-1` through `-3` at the same foot. Keep the existing three-frame timing. Only the light has `ownLight`. The [comparison](pictures/forge-3.png) shows both passes. The icon stays on the drawn sheet.
 
 ### Bag and quick bar
 
