@@ -436,3 +436,59 @@ name = "a Shelf is used from anywhere"
 file = "game/Assets/Lantern/Rules/WorldHost.Brewing.cs"
 old = 'if (!objects.Reaches(seen, it, Body.Reach))'
 new = 'if (!objects.Reaches(seen, it, 16))'
+
+# Proof 7.
+
+[[break]]
+name = "the timer runs after removal"
+file = "game/Assets/Lantern/Rules/ShelfHost.cs"
+old = "objects.Removed += (it, kept) => brewing.Remove(it);"
+new = ""
+
+[[break]]
+name = "the paid stacks stay behind"
+file = "game/Assets/Lantern/Rules/Shelf.cs"
+old = "Waiting.IsNothing ? Paid :"
+new = "Waiting.IsNothing ? nothing :"
+
+[[break]]
+name = "only one waiting bottle comes out"
+file = "game/Assets/Lantern/Rules/Shelf.cs"
+old = "new[] { Waiting }"
+new = "new[] { new Stack(Waiting.Kind, 1) }"
+
+[[break]]
+name = "the same contents spill twice"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = "loose.Spill(contents, it.Spot, drops);"
+new = "{ loose.Spill(contents, it.Spot, drops); loose.Spill(contents, it.Spot, drops); }"
+
+[[break]]
+name = "only the Shelf moves inside"
+file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
+old = "foreach (Drop drop in objects.Fall(it, loose))"
+new = "foreach (Drop drop in objects.Fall(it, loose).Take(1))"
+
+[[break]]
+name = "a neighbour misses the left foot"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = "if (Chunk.Of(it.Spot) != Chunk.Of(spot))"
+new = "if (Chunk.Of(it.Spot) == Chunk.Of(spot))"
+
+[[break]]
+name = "the fight remembers only the Shelf"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = "it.Shelf == null && "
+new = ""
+
+[[break]]
+name = "one stack pushes out the glass beside it"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = "one.Key < (firstOfSpill ?? lastId)"
+new = "one.Key < lastId"
+
+[[break]]
+name = "a spill never pushes an old Block out"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = "one.Key < (firstOfSpill ?? lastId)"
+new = "one.Key < (firstOfSpill.HasValue ? 0 : lastId)"

@@ -65,7 +65,7 @@ namespace Lantern.Rules
         /// </summary>
         public IReadOnlyCollection<Chunk> Swallows(Area place, IReadOnlyCollection<ItemKind> kinds)
         {
-            var gone = objects.All.Where(it => !it.IsOfTheWorld && kinds.Contains(it.Thing.Kind) && it.Spots.Any(place.Contains)).ToList();
+            var gone = objects.All.Where(it => it.Shelf == null && !it.IsOfTheWorld && kinds.Contains(it.Thing.Kind) && it.Spots.Any(place.Contains)).ToList();
             foreach (WorldObject it in gone)
             {
                 objects.Remove(it);

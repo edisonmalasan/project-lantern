@@ -582,7 +582,7 @@ new = 'all.Count >= Most'
 [[break]]
 name = "the newest stays"
 file = "game/Assets/Lantern/Rules/LooseItems.cs"
-old = 'one.Key != lastId && '
+old = 'one.Key < (firstOfSpill ?? lastId) && '
 new = ''
 
 [[break]]

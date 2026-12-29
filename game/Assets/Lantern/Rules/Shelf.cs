@@ -43,14 +43,28 @@ namespace Lantern.Rules
             return true;
         }
 
+        // A fall takes the contents out before the World announces the removal.
+        internal IReadOnlyList<Stack> Spill()
+        {
+            IReadOnlyList<Stack> stacks = Waiting.IsNothing ? Paid : new[] { Waiting };
+            Waiting = default;
+            ClearBatch();
+            return stacks;
+        }
+
+        private void ClearBatch()
+        {
+            Brews = null;
+            Paid = nothing;
+            Left = 0;
+        }
+
         // All that went in becomes the bottles, in one step.
         internal void Finish()
         {
             ItemCount made = Brews.Makes[0];
             Waiting = new Stack(made.Kind, made.Count);
-            Brews = null;
-            Paid = nothing;
-            Left = 0;
+            ClearBatch();
         }
     }
 }

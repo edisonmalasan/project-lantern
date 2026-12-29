@@ -202,7 +202,18 @@ namespace Lantern.Rules
             return true;
         }
 
-        private int Add(Loose loose)
+        // A Shelf and everything on it land together. Only older Blocks can make way for them.
+        internal void Spill(IReadOnlyList<Stack> contents, Spot spot, List<Drop> drops)
+        {
+            int first = drops[0].Id;
+            foreach (Stack part in contents)
+            {
+                int id = Add(new Loose { Stack = part, Spot = spot }, first);
+                drops.Add(new Drop(id, spot));
+            }
+        }
+
+        private int Add(Loose loose, int? firstOfSpill = null)
         {
             if (loose.Stack.IsNothing)
                 throw new ArgumentException("Nothing cannot lie in the World.");
@@ -210,7 +221,7 @@ namespace Lantern.Rules
             Remember(lastId);
             if (all.Count > Most)
             {
-                int oldest = all.Where(one => one.Key != lastId && !one.Value.IsCarried && IsBlock(one.Value.Stack.Kind)).Select(one => one.Key).FirstOrDefault();
+                int oldest = all.Where(one => one.Key < (firstOfSpill ?? lastId) && !one.Value.IsCarried && IsBlock(one.Value.Stack.Kind)).Select(one => one.Key).FirstOrDefault();
                 if (all.Remove(oldest))
                     Remember(oldest);
             }

@@ -318,19 +318,23 @@ namespace Lantern.Rules
         /// </summary>
         public IReadOnlyList<Drop> LetGo(Spot spot, LooseItems loose) => Beside(spot)
             .Where(it => !it.IsOfTheWorld && it.Chest == null && !IsHeld(it.Type, it.Spot, it.Height)).ToList()
-            .ConvertAll(it => Fall(it, loose));
+            .SelectMany(it => Fall(it, loose)).ToList();
 
         /// <summary>The back wall of this Spot has gone. What a player had hung on it alone becomes a loose Item.</summary>
         public IReadOnlyList<Drop> LetGoOfWall(Spot spot, LooseItems loose) =>
             this[spot] is WorldObject it && !it.IsOfTheWorld && !IsHeld(it.Type, it.Spot, it.Height)
-                ? new[] { Fall(it, loose) }
+                ? Fall(it, loose)
                 : Array.Empty<Drop>();
 
         /// <summary>Out of the World and among the loose Items, in one step.</summary>
-        internal Drop Fall(WorldObject it, LooseItems loose)
+        internal IReadOnlyList<Drop> Fall(WorldObject it, LooseItems loose)
         {
+            IReadOnlyList<Stack> contents = it.Shelf?.Spill();
             Remove(it);
-            return new Drop(loose.Add(new Stack(it.Thing, 1), it.Spot), it.Spot);
+            var drops = new List<Drop> { new Drop(loose.Add(new Stack(it.Thing, 1), it.Spot), it.Spot) };
+            if (contents != null)
+                loose.Spill(contents, it.Spot, drops);
+            return drops;
         }
 
         /// <summary>

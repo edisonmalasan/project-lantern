@@ -203,13 +203,15 @@ new = 'TellObjects(Chunk.Of(spot));'
 [[break]]
 name = "what stood there is lost"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
-old = 'loose.MoveTo(objects.Fall(it, loose).Id, inside);'
+old = """foreach (Drop drop in objects.Fall(it, loose))
+                loose.MoveTo(drop.Id, inside);"""
 new = 'objects.Remove(it);'
 
 [[break]]
 name = "what began outside the doorway lands outside"
 file = "game/Assets/Lantern/Rules/WorldHost.NobodyHome.cs"
-old = 'loose.MoveTo(objects.Fall(it, loose).Id, inside);'
+old = """foreach (Drop drop in objects.Fall(it, loose))
+                loose.MoveTo(drop.Id, inside);"""
 new = 'objects.Fall(it, loose);'
 
 [[break]]

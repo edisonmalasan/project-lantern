@@ -309,8 +309,10 @@ namespace Lantern.Rules
                     it.Chest.Put(place, default);
                 }
             it.Chest?.TakeAway();
-            // Nobody has to be told: what comes here now takes its place on every PC (WorldObjects.Unpack).
             objects.Fall(it, loose);
+            // A neighbour may know only the Chunk of the left foot, where the lamp will not appear.
+            if (Chunk.Of(it.Spot) != Chunk.Of(spot))
+                TellObjects(Chunk.Of(it.Spot));
         }
 
         private BossThere There(int boss) =>

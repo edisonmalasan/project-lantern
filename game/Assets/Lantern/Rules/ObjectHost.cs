@@ -37,7 +37,7 @@ namespace Lantern.Rules
             if (refusal == Refusal.None && request.What == ObjectRequest.Wish.Take)
             {
                 // In front of the player lies its Item, as after digging. So a full bag loses nothing.
-                Drop dropped = objects.Fall(objects[request.Spot], loose);
+                Drop dropped = objects.Fall(objects[request.Spot], loose)[0];
                 return new ObjectAnswer(request, refusal, null, dropped);
             }
             return new ObjectAnswer(request, refusal, objects[request.Spot]);

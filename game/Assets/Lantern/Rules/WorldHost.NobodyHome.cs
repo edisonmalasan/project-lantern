@@ -156,7 +156,8 @@ namespace Lantern.Rules
                     it.Chest.Put(place, default);
                 }
             it.Chest?.TakeAway();
-            loose.MoveTo(objects.Fall(it, loose).Id, inside);
+            foreach (Drop drop in objects.Fall(it, loose))
+                loose.MoveTo(drop.Id, inside);
         }
 
         private static IEnumerable<Spot> SpotsOf(Area area)

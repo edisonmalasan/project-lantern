@@ -329,10 +329,10 @@ name = "a hook that still holds falls"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = '''
 it && !it.IsOfTheWorld && !IsHeld(it.Type, it.Spot, it.Height)
-                ? new'''
+                ? Fall'''
 new = '''
 it && !it.IsOfTheWorld
-                ? new'''
+                ? Fall'''
 
 [[break]]
 name = "the ground stays for a hook that hangs on a wall"

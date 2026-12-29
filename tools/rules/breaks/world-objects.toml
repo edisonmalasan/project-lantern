@@ -319,8 +319,8 @@ new = 'answered.ContainsKey(player)'
 name = "it stays in the World"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = '''            Remove(it);
-            return new Drop'''
-new = '            return new Drop'
+            var drops = new List<Drop>'''
+new = '            var drops = new List<Drop>'
 
 [[break]]
 name = "a chest falls"
