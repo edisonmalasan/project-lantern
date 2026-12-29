@@ -100,7 +100,8 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(426, made.Plan.Surface[mill.X + mill.Width / 2], of);
                 Assert.AreEqual(BlockKind.MeadowSoil, made.World[new Spot(mill.X + mill.Width / 2, 426)].Kind, of);
                 // Under a House Oak lies no patch of stone.
-                int oak = small.Mirrored ? 1314 : 685;
+                // As near to the border the snow may lie under the soil.
+                int oak = small.Mirrored ? 1308 : 691;
                 Assert.AreEqual(BlockKind.MeadowSoil, made.World[new Spot(oak, 407)].Kind, of);
                 Assert.AreEqual(BlockKind.Stone, made.World[new Spot(oak, 406)].Kind, of);
                 CollectionAssert.IsEmpty(WorldCheck.Failures(made.World, made.Plan, WorldRecipe.Small), of);
@@ -253,6 +254,104 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        // The columns that the stairs from a bank cut, and the first of the burrow behind them.
+        private static (List<int> Cut, int Behind) StairsOf(MadeWorld made, MeadowPart bank)
+        {
+            var cut = new List<int>();
+            for (int down = 0; down <= Flat - LowestFeet; down++)
+            {
+                int x = MeadowGroundTests.ColumnOf(bank, bank.Width - 5 - down), feet = 407;
+                while (IsWhole(made.World, new Spot(x, feet)))
+                    feet++;
+                // As high as the stair or higher, and as low as a burrow: this is one.
+                if (feet >= Flat - down && feet <= 413)
+                    return (cut, x);
+                cut.Add(x);
+            }
+            Assert.Fail($"{Name(made)}: the stairs of {bank} meet no burrow");
+            return default;
+        }
+
+        [Test]
+        public void TheStairsFromABankOpenOnlyTheColumnsThatTheyCut()
+        {
+            int banks = 0;
+            foreach (MadeWorld made in worlds)
+                foreach (MeadowPart bank in LayoutOf(made.Plan).Parts.Where(part => part.Form == MeadowForm.Burrow
+                    && made.World[new Spot(MeadowGroundTests.ColumnOf(part, part.Width - 5), Flat)].Kind == BlockKind.None))
+                {
+                    banks++;
+                    (List<int> cut, int behind) = StairsOf(made, bank);
+                    Assert.That(cut.Count, Is.InRange(7, 9), Name(made));
+                    int feet = Enumerable.Range(407, 10).First(y => !IsWhole(made.World, new Spot(behind, y)));
+                    // A second hole over the burrow, and one over the stairs.
+                    AssertFails(made, new[] { (new Spot(behind, feet + 4), BlockKind.None) }, new[] { $"S5: the burrow at column {behind} " });
+                    int third = cut[3];
+                    Assert.IsTrue(IsWhole(made.World, new Spot(third, Flat - 3 + 3)), Name(made));
+                    AssertFails(made, new[] { (new Spot(third, Flat - 3 + 3), BlockKind.None) }, new[] { $"S5: the burrow at column {third} " });
+                    // Under the stairs is nothing.
+                    AssertFails(made, new[] { (new Spot(third, 408), BlockKind.None) }, new[] { $"S5: the burrow at column {third} " });
+                }
+            Assert.Greater(banks, 1);
+            Assert.AreEqual(2, worlds.Where(made => LayoutOf(made.Plan).Parts.Any(part => part.Form == MeadowForm.Burrow
+                && made.World[new Spot(MeadowGroundTests.ColumnOf(part, part.Width - 5), Flat)].Kind == BlockKind.None))
+                .Select(made => made.Plan.Small.Mirrored).Distinct().Count(), "both ways round");
+        }
+
+        // The step alone: whether the attempt works out later does not matter.
+        [Test]
+        public void ARollingHillStandsOnTheNewRow()
+        {
+            const BindingFlags inside = BindingFlags.NonPublic | BindingFlags.Instance;
+            SmallPlan any = worlds[0].Plan.Small;
+            int hills = 0;
+            for (ulong seed = 1; hills < 3 && seed < 200; seed++)
+            {
+                MeadowPart[] rolling = SmallLayouts.Of(seed, 0, any).Meadow.Parts.Where(part => part.Form == MeadowForm.RollingHill).ToArray();
+                if (rolling.Length == 0)
+                    continue;
+                hills++;
+                object maker = Activator.CreateInstance(typeof(WorldMaker), inside, null, new object[] { seed, 0, WorldRecipe.SmallFor(any) }, null);
+                var plan = (WorldPlan)typeof(WorldMaker).GetField("plan", inside).GetValue(maker);
+                plan.Surface = Enumerable.Repeat(Flat, SmallPlaces.Width).ToArray();
+                typeof(WorldMaker).GetMethod("LayMeadowSurface", inside).Invoke(maker, new object[] { new Chance(seed, 0, 42) });
+                foreach (MeadowPart part in rolling)
+                {
+                    int[] rows = Enumerable.Range(part.X, part.Width).Select(x => plan.Surface[x]).ToArray();
+                    string of = $"seed {seed}: {part.X} to {part.Right}: {string.Join(" ", rows)}";
+                    Assert.AreEqual((Flat, Flat), (rows[0], rows[rows.Length - 1]), of);
+                    Assert.That(rows[rows.Length / 2], Is.InRange(Flat + 1, Flat + 6), of);
+                    Assert.IsTrue(rows.All(row => row >= Flat), of);
+                }
+            }
+            Assert.AreEqual(3, hills);
+        }
+
+        // One walks on over the way down in a burrow: on one floor, and on no other one beside it.
+        [Test]
+        public void WhereABurrowCrossesAWayDownIsItsFloorAndNoOther()
+        {
+            foreach (MadeWorld made in worlds.Take(2))
+            {
+                int from = made.Plan.Small.Mirrored ? 1131 : 865;
+                string name = made.Plan.Small.Places.Single(place => place.Bounds.X == from && place.Bounds.Top == Flat).Name;
+                Block Of(int x, int y) => made.World[new Spot(x, y)];
+                foreach (int x in Enumerable.Range(from, 4))
+                    Assert.AreEqual((BlockShape.Platform, BlockKind.None), (Of(x, 411).Shape, Of(x, 412).Kind), Name(made));
+                AssertFails(made, Enumerable.Range(from, 4).Select(x => (new Spot(x, 411), BlockKind.None)).ToArray(), new[] { "S4 " + name });
+                var stray = new Spot(from + 1, 412);
+                made.World[stray] = new Block(BlockKind.Timber, BlockShape.Platform, WallKind.Stone);
+                try
+                {
+                    AssertFails(made, Array.Empty<(Spot, BlockKind)>(), new[] { "S4 " + name });
+                }
+                finally
+                {
+                    made.World[stray] = new Block(BlockKind.None, wall: WallKind.Stone);
+                }
+            }
+        }
+
         // Ways in are the shafts, the stairs from the banks and Crumb's pocket.
         private static HashSet<int> WaysIn(MadeWorld made)
         {
@@ -262,7 +361,7 @@ namespace Lantern.Tests.Rules
                 ways.UnionWith(MeadowGroundTests.ShaftOf(part));
                 if (part.Form == MeadowForm.Burrow
                     && made.World[new Spot(MeadowGroundTests.ColumnOf(part, part.Width - 5), Flat)].Kind == BlockKind.None)
-                    ways.UnionWith(Enumerable.Range(0, Flat - LowestFeet + 1).Select(down => MeadowGroundTests.ColumnOf(part, part.Width - 5 - down)));
+                    ways.UnionWith(StairsOf(made, part).Cut);
             }
             return ways;
         }
