@@ -236,3 +236,9 @@ name = "players can build a White Stair"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = "it.Kind == ObjectKind.Hook && it.IsOfTheWorld"
 new = "it.Kind == ObjectKind.Hook"
+
+[[break]]
+name = "a blow from another boss counts as your loss"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "by.Number != Hush.Number || damage <= 0"
+new = "damage <= 0"

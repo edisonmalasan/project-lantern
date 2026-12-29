@@ -157,6 +157,31 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void RingsIgnoreTwoLossesToGreatUncleGulp()
+        {
+            Pc wick = HostsOwn();
+            host.BossHurts = by => 1;
+            for (int i = 0; i < 2; i++)
+            {
+                HushFights(); // Somebody else is at the Belfry.
+                var uncle = new BossState(Uncle.Number, Green.Place, BossPhase.Fighting, now, 1, Uncle.Health, 0);
+                host.SetBoss(uncle);
+                BossAttack other = host.BossAttacks(Uncle.Number, (int)HushMove.Toll, wick.Player, now, Hall.Middle);
+                wick.Guest.BeHit(HurtBy.Boss(Uncle.Number, other.Number), now, wick.Body);
+                Play(1.4);
+                Assert.AreEqual(99 - i, Life(wick.Player).Health);
+                host.SetBoss(uncle.In(BossPhase.Lost, now));
+                host.BossLost(Uncle.Number, new BossLoss(3, 0.5f, 1, 4, 2, 1));
+                HushLoss();
+                Assert.IsFalse(wick.Guest.ShowsRings);
+            }
+            HushFights();
+            HushHit(wick, true);
+            HushLoss();
+            Assert.IsFalse(wick.Guest.ShowsRings, "the first loss at the Belfry");
+        }
+
+        [Test]
         public void RingsNeedOldHushHimselfAndHisLoss()
         {
             Pc wick = HostsOwn();
