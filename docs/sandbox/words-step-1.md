@@ -30,6 +30,12 @@ The name of the Block and of the item in the bag is the same. The word behind th
 | `block.glass` | Glass | For windows, bottles and lamps. | – |
 | `block.platform` | Platform | Stand on it. Hold down to drop through. | – |
 
+**A second line on the card of Brass ore,** while a weapon in your bag can still be made better with brass (Trial, [slice 3](ticket-first-two-hours.md)):
+
+| Key | Text |
+|---|---|
+| `block.brass_ore.upgrade` | One weapon upgrade takes {bars} bars. That's {ore} ore. |
+
 ## 2. Things you place
 
 | Key | Name | `.card` |
@@ -531,6 +537,7 @@ One stands [near each border](ticket-meadow.md) and knows which land lies beyond
 | `hush.lost.half` | Old Hush was half beaten. | |
 | `hush.lost.most` | Old Hush was three quarters beaten. | |
 | `hush.retry` | Hit the Clapper to try again | Back at the door |
+| `hush.rings` | Watch for the gaps in the rings. | Under it, once in a visit: your first loss alone, from the second on, in which a ring hurt you. Trial: [slice 2](ticket-first-two-hours.md) |
 | `hush.won` | One o'clock, says the bell. It is wrong, but it is trying. | It is beaten, once |
 | `hush.gift` | Old Hush left something for you. | You alone |
 | `hush.gift_choose` | Choose one. There is no hurry. | On the two cards |

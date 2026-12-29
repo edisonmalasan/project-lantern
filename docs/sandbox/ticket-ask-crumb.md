@@ -137,6 +137,7 @@ In this order, the surest first:
 | 3 | `OldHush` | `WorldBosses.WasBeaten(Hush.Number)` | The Belfry is in this World |
 | 4 | `RingingWood` | Somebody has been there | The place is in this World |
 | 5 | `Sandglass` | Somebody has been there | The place is in this World |
+| 6 | `CaveUnderSnow` or `CaveUnderSand`, not built yet: [the first two hours, slice 1](ticket-first-two-hours.md) | Somebody has been there | The Great Cave is in this World |
 | – | `AllTold` | Never. It comes when all others are done | |
 
 - **It looks at what is so now.** If somebody takes the only Forge 2 away, Crumb speaks of brass again. Nothing has to be remembered for lines 1 to 3.
