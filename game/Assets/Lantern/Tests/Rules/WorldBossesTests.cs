@@ -133,6 +133,29 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void RingsBeginAgainWhenTheSamePlayerReturns()
+        {
+            var who = NewCharacter("Reed");
+            for (int visit = 1; visit <= 3; visit++)
+            {
+                Pc reed = Joined(1, 160.5f, who);
+                Assert.IsFalse(reed.Guest.ShowsRings);
+                HushFights();
+                HushHit(reed, true);
+                HushLoss();
+                Assert.IsFalse(reed.Guest.ShowsRings);
+                if (visit > 1)
+                {
+                    HushFights();
+                    HushHit(reed, true);
+                    HushLoss();
+                    Assert.IsTrue(reed.Guest.ShowsRings);
+                }
+                Leave(reed);
+            }
+        }
+
+        [Test]
         public void RingsNeedOldHushHimselfAndHisLoss()
         {
             Pc wick = HostsOwn();

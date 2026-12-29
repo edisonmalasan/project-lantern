@@ -59,6 +59,52 @@ namespace Lantern.Rules
         /// <summary>At Old Hush's door, show hush.rings below hush.retry.</summary>
         public bool ShowsRings { get; private set; }
 
+        // One WorldGuest lasts one visit. Keep attack numbers until the try ends, since a hit can be
+        // answered after the next attack has begun. HurtBy.Which is the attack number for a boss.
+        private readonly HashSet<double> tolls = new HashSet<double>();
+        private bool aloneWithHush, hurtByHush, hurtByRing, showedRings;
+        private int soloLosses;
+
+        private void HushTries(BossState state)
+        {
+            if (state.Boss != Hush.Number || state.Phase != BossPhase.Fighting)
+                return;
+            if (!bosses.TryGetValue(Hush.Number, out BossState last) || last.Phase != BossPhase.Fighting)
+            {
+                ShowsRings = false;
+                aloneWithHush = true;
+                hurtByHush = hurtByRing = false;
+                tolls.Clear();
+            }
+            if (state.Players > 1)
+                aloneWithHush = false;
+        }
+
+        private void HushAttacks(int boss, BossAttack attack)
+        {
+            if (boss == Hush.Number && attack.Move == (int)HushMove.Toll)
+                tolls.Add(attack.Number);
+        }
+
+        private void HushHurts(HurtBy by, int damage)
+        {
+            if (by.Of != HurtOf.Boss || by.Number != Hush.Number || damage <= 0)
+                return;
+            hurtByHush = true;
+            hurtByRing |= tolls.Contains(by.Which);
+        }
+
+        private void HushWon(int boss, BossLoss loss)
+        {
+            // Lost may already have arrived. Only the loss notice counts, never a retreat.
+            if (boss != Hush.Number || !aloneWithHush || !hurtByHush)
+                return;
+            aloneWithHush = false;
+            soloLosses++;
+            if (!showedRings && soloLosses >= 2 && hurtByRing)
+                ShowsRings = showedRings = true;
+        }
+
         /// <summary>All bosses by their numbers.</summary>
         public IReadOnlyDictionary<int, BossState> Bosses => bosses;
 
@@ -139,6 +185,7 @@ namespace Lantern.Rules
                     bool yours = state.Boss == NobodyHome.Number && state.Phase == BossPhase.Beaten && state.PartHealth == 0
                         && bosses.TryGetValue(state.Boss, out BossState was) && NobodyHouse.Outline(was).HasValue;
                     bool reward = owed && bosses.TryGetValue(state.Boss, out BossState last) && last.Phase == BossPhase.Fighting;
+                    HushTries(state);
                     bosses[state.Boss] = state;
                     if (reward)
                         HomePrizeOwed?.Invoke();

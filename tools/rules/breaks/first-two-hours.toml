@@ -69,3 +69,98 @@ name = "the intervening formats are mistaken for this one"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
 old = "version == 23 || version == 24 || "
 new = ""
+[[break]]
+name = "help after the first loss"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "soloLosses >= 2"
+new = "soloLosses >= 1"
+
+[[break]]
+name = "only at exactly two losses"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "soloLosses >= 2"
+new = "soloLosses == 2"
+
+[[break]]
+name = "the hint repeats"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "!showedRings && soloLosses"
+new = "soloLosses"
+
+[[break]]
+name = "only losses with a ring count"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "soloLosses++;"
+new = "if (hurtByRing) soloLosses++;"
+
+[[break]]
+name = "a slam suffices"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "soloLosses >= 2 && hurtByRing"
+new = "soloLosses >= 2"
+
+[[break]]
+name = "any attack rings"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = " && attack.Move == (int)HushMove.Toll"
+new = ""
+
+[[break]]
+name = "look up the attack only at the answer"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "tolls.Contains(by.Which)"
+new = "attacks.TryGetValue(Hush.Number, out BossAttack attack) && attack.Move == (int)HushMove.Toll"
+
+[[break]]
+name = "a hit for nothing counts"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "by.Number != Hush.Number || damage <= 0"
+new = "by.Number != Hush.Number"
+
+[[break]]
+name = "a ring from the previous try counts"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "hurtByHush = hurtByRing = false;"
+new = "hurtByHush = false;"
+
+[[break]]
+name = "only the last hit counts"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "hurtByRing |="
+new = "hurtByRing ="
+
+[[break]]
+name = "a friend loses for you"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = " || !hurtByHush)"
+new = ")"
+
+[[break]]
+name = "two still means alone"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "if (state.Players > 1)"
+new = "if (state.Players > 2)"
+
+[[break]]
+name = "a retreat counts as a loss"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "ShowsRings = false;"
+new = "if (aloneWithHush && hurtByHush) soloLosses++; ShowsRings = false;"
+
+[[break]]
+name = "any boss reports the loss"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "boss != Hush.Number || !aloneWithHush"
+new = "!aloneWithHush"
+
+[[break]]
+name = "the line stays in the fight"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "                ShowsRings = false;"
+new = ""
+
+[[break]]
+name = "the Lost state forgets the try too soon"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = "if (state.Boss != Hush.Number || state.Phase != BossPhase.Fighting)"
+new = "if (state.Phase == BossPhase.Lost) hurtByHush = false;\n            if (state.Boss != Hush.Number || state.Phase != BossPhase.Fighting)"

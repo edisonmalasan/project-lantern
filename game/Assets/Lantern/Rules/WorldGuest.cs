@@ -41,6 +41,9 @@ namespace Lantern.Rules
             this.character = character ?? throw new ArgumentNullException(nameof(character));
             this.send = send ?? throw new ArgumentNullException(nameof(send));
             CrumbTalk = new CrumbTalk(this);
+            BossAttacks += HushAttacks;
+            WasHurt += HushHurts;
+            BossLost += HushWon;
         }
 
         /// <summary>The Host has let this player in. The ground comes after that: see Ground.</summary>
