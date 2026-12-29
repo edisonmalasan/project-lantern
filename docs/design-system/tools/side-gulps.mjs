@@ -1,4 +1,4 @@
-// node docs/design-system/tools/side-gulps.mjs [cut | check]
+// node docs/design-system/tools/side-gulps.mjs [make | view | check]
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +9,7 @@ import { real, mix } from './drawn.mjs';
 
 const file = n => fileURLToPath(new URL('../art/' + n, import.meta.url));
 const mode = process.argv[2] ?? 'check', per = 160, line = real('#0b111b');
-assert(['cut', 'check'].includes(mode));
+assert(['cut', 'make', 'view', 'check'].includes(mode));
 
 function unpack(path) {
   const { pixelsPerUnit, parts } = JSON.parse(readFileSync(path + '.json', 'utf8'));
@@ -110,7 +110,7 @@ function build(kind) {
   }
   const packed = path + '-cuts', png = all.bytes();
   const about = { name: kind + '-gulp', pixelsPerUnit: per, width: all.w, height: all.h, parts };
-  if (mode === 'cut') {
+  if (mode === 'cut' || mode === 'make') {
     writePng(packed + '.png', png);
     writeFileSync(packed + '.json', JSON.stringify(about, null, 2) + '\n');
   }
@@ -121,9 +121,9 @@ function build(kind) {
 }
 
 // Same linear daylight and lamp as the two stretches of ground in side-ground.mjs.
-function light(kind, dim, d, l) {
+function light(kind, dim, d, l, ground = false) {
   const ice = kind === 'frost';
-  const base = ice ? [.066, .116, .143] : [.096, .102, .102];
+  const base = ice && ground ? [.066, .116, .143] : [.096, .102, .102];
   const sky = ice ? (dim ? [.27, .37, .54] : [.80, .86, .92]) : (dim ? [.32, .37, .52] : [.92, .86, .74]);
   const day = mix(base, sky.map(v => 1.25 * v), d * d);
   const bulb = mix(base, [1.21, .97, .73].map(v => 1.25 * v), l * l);
@@ -167,6 +167,13 @@ function check(kind, { all, parts }) {
   assert(Math.max(...foot) < (kind === 'frost' ? 72 : 75));
 }
 
+const actors = { green };
 for (const kind of ['frost', 'sand']) {
-  check(kind, build(kind));
+  const sheet = build(kind);
+  if (mode !== 'view') check(kind, sheet);
+  actors[kind] = { ...green, ...sheet.parts };
+}
+if (mode !== 'cut') {
+  const { proof } = await import('./side-gulps-view.mjs');
+  proof(actors, light, mode !== 'check');
 }
