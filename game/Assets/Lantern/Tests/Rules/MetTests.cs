@@ -298,6 +298,21 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(world.Been.Places, new Saves(disk).OpenWorld(HarbourId).It.Been.Places);
         }
 
+        [TestCase(AdviceLine.CaveUnderSnow)]
+        [TestCase(AdviceLine.CaveUnderSand)]
+        public void AFileFromBeforeTheCaveCannotNameIt(AdviceLine line)
+        {
+            SavedWorld world = SmallWorld();
+            world.Been.Visit(line);
+            var disk = new PretendDisk();
+            new Saves(disk).Save(world, Evening);
+            byte[] file = disk.Files[WorldName];
+            file[5] = 22;
+            disk.Files[WorldName] = Closed(file.SkipLast(4));
+            Assert.AreEqual(SaveRefusal.Damaged,
+                Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(HarbourId)).Why);
+        }
+
         // ---- Numbers of a later game
 
         [Test]
