@@ -4,7 +4,7 @@ Written 2026-12-29 by the Writer Designer (AI), checked by reading against `next
 
 ## What you can do afterwards
 
-When Crumb has nothing left to tell, they send you to one real place, on the right side of the World. If Old Hush beats you twice alone and a ring hit you, one line at his door says what to look for. The card of your first Brass ore says how much of it a better weapon takes.
+When Crumb has nothing left to tell, they send you to one real place, on the right side of the World. Once Old Hush has beaten you alone before, the next lonely loss in which a ring hit you brings one line at his door that says what to look for. The card of your first Brass ore says how much of it a better weapon takes.
 
 | Slice | What | Who can build it now | Sent | Saved |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ They stand in the word sheets, and those count.
 - **Never send anybody after what is not there.** No Plan, the first World, an older Plan without chamber kinds, a Small World: no cave line. The Small World gets its own when Crumb's lines for step 3 are built.
 - **Four lamps is advice, not a condition.** Nobody counts lamps, and nothing is paid for the fourth.
 
-**Saved:** 7 or 8 in `SavedWorld.Been`, which is there already. An older game refuses that number, so `SaveFile.Version` goes up by one: then it says "made by a newer game", not "damaged". The bytes of older files are read as before. **Sent:** the line is one byte, as today; `Messages.Version` goes up by one. The Producer gives both numbers at the merge.
+**Saved:** 7 or 8 in `SavedWorld.Been`, which is there already. An older game refuses that number, so `SaveFile.Version` goes up by one: then it says "made by a newer game", not "damaged". The bytes of older files are read as before. **Sent:** the line is one byte, as today; `Messages.Version` goes up by one. The Producer's numbers: **Save 25 and Messages 86, or the next free at the merge** (24 and 85 are the Brewing Shelf's).
 
 All is told in these examples (Crumb has a room, a Forge 2 stands, Old Hush is beaten, wood and hill are found, Great-Uncle Gulp is beaten), if nothing else is said.
 
@@ -68,7 +68,7 @@ All is told in these examples (Crumb has a room, a Forge 2 stands, Old Hush is b
 
 ## Slice 2: the gaps in the rings
 
-**After your second loss alone to Old Hush in this visit, if a ring hurt you in that try.** Your own PC works it out from what it hears already. Nothing is asked, sent or saved.
+**Once in a visit: at your first loss alone to Old Hush, from the second one on, in which a ring hurt you.** Your own PC works it out from what it hears already. Nothing is asked, sent or saved.
 
 | Word | Means |
 |---|---|
@@ -79,8 +79,8 @@ All is told in these examples (Crumb has a room, a Forge 2 stands, Old Hush is b
 | **This visit** | Since this PC came into the World, as with Crumb's help |
 
 - `WorldGuest` gives one yes or no, `ShowsRings`. The screen shows `hush.rings` under `hush.retry` at the door while it is yes.
-- **Yes** from the `BossLost` of the second such loss, **no** again when the next fight begins, also a friend's. It is said for one loss in a visit, never again.
-- **The second loss only.** If no ring hurt you there, it never comes. After three losses Crumb helps in their own words.
+- **Yes** from the `BossLost` of that loss, **no** again when the next fight begins, also a friend's. After that it is never yes again in this visit.
+- **Every loss of yours alone counts towards "the second one on",** with a ring or without. Only the try just lost says whether a ring hurt you. So a second loss to a Slam and a third to a ring shows it at the third.
 - **Nothing waits for it.** The wait after a loss, the lamp at the door and the first hit on the Clapper stay as they are.
 - `BossLost` always comes after the hit that felled you. A new `BossState` may come before it, so do not clear a try at `Lost`, only when the next begins.
 
@@ -90,20 +90,24 @@ All is told in these examples (Crumb has a room, a Forge 2 stands, Old Hush is b
 | Two losses, a ring hurt you in the second | | the line |
 | Two losses, a ring only in the first | | nothing |
 | Two losses, only Slam and Sweep hurt you | | nothing |
+| The second to a Slam alone, the third with a ring | after each | nothing, then the line |
+| Four losses without a ring, the fifth with one | | the line at the fifth |
 | In the second a ring hurt you early, a Slam felled you | | the line |
 | A ring touched you, and the Host says 0 damage | second loss | nothing |
 | The ring's hit is answered after his next Slam has begun | second loss | the line |
 | A loss, then a fight you walked out of, then a loss with a ring | | the line |
 | The first loss with a friend, the second alone | | nothing: it is your first alone |
-| A friend joined in the middle of your second | both fall | nothing |
+| A friend joined in the middle of your second | both fall | nothing, and it is no loss alone |
 | A friend loses twice alone while you dig | | nothing on your PC, the line on theirs |
 | The line stands there | you hit the Clapper | it goes |
-| Third loss, with a ring | | nothing |
+| The line came at the second loss; a third, with a ring | | nothing |
+| The line came at the third; a fourth, with a ring | | nothing |
+| The line came; leave the World and come back; two more losses, a ring in the second | | the line again: a new visit |
 | Leave the World and come back after one loss | one more loss, with a ring | nothing |
 | Two losses to Great-Uncle Gulp | | nothing |
 | You are the Host's own player, or a Guest at 150 ms and 2% loss | second loss with a ring | the line in both |
 
-**Mistakes to plant:** already after the first loss · after every loss from the second on · any attack counts as a ring · the attack is looked up when the answer comes · a hit without damage counts · a ring of the try before counts · a friend's loss counts as yours · a fight for two counts as alone · a fight that he healed from counts · any boss counts · it stays when the next fight begins.
+**Mistakes to plant:** already after the first loss · only at the second loss and never later · at every loss with a ring from the second on · only losses with a ring count towards the second · at the second loss also without a ring · any attack counts as a ring · the attack is looked up when the answer comes · a hit without damage counts · a ring of the try before counts · a friend's loss counts as yours · a fight for two counts as alone · a fight that he healed from counts · any boss counts · it stays when the next fight begins.
 
 ## Slice 3: the price on the Brass ore card
 
@@ -176,9 +180,9 @@ So that the case with other numbers can be tested, the sum itself takes the two 
 
 ## What I decided, and what I doubt
 
-Say if one of these is wrong; each is one line to change.
+The Producer has agreed to 1, 3 and 4 and changed 2.
 
 1. **The cave line ends once somebody has been in the cave** (slice 1). It costs a new file version. Without it Crumb would send you to look for a cave you know.
-2. **The rings: the second loss and no other** (slice 2), as the Director wrote it. Whoever loses the second to a Slam and the third to a ring gets no line. If the playtest shows that, let it be "the first loss with a ring, from the second on".
+2. **The rings: the first loss alone with a ring, from the second on, once in a visit** (slice 2). The Producer decided this on 2026-12-29. The Director wrote "the second loss", and then whoever loses that one to a Slam would never get the line.
 3. **The price stays until your last weapon is better** (slice 3), not only until the first is. The Director wants 32 ore set aside for two weapons.
 4. **A Forge 2 needs no brass** (20 stone, 8 scrap, 3 lamp oil), so 16 ore is the whole brass for the first upgrade. If that recipe ever takes brass, the line is too low.
