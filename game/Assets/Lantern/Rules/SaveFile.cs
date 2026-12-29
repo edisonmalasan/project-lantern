@@ -60,7 +60,8 @@ namespace Lantern.Rules
         private const byte MapVersion = 21;
         private const byte BedVersion = 22;
         // The Great Cave adds place numbers to Been without adding a section.
-        private const byte Version = 25;
+        private const byte CaveVersion = 25;
+        private const byte Version = CaveVersion;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -419,6 +420,8 @@ namespace Lantern.Rules
                 saved.Quests.Unpack(ReadPart(reader), world);
             if (version >= AskVersion)
                 saved.Been.Unpack(ReadPart(reader));
+            if (version < CaveVersion && (saved.Been.Has(AdviceLine.CaveUnderSnow) || saved.Been.Has(AdviceLine.CaveUnderSand)))
+                throw new InvalidDataException("This version did not know the Great Cave.");
             if (version >= NightVersion)
                 saved.Night.Unpack(ReadPart(reader));
             if (version >= MapVersion)

@@ -61,7 +61,7 @@ new = "{ }"
 [[break]]
 name = "the file keeps the old version number"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = "Version = 25;"
+old = "Version = CaveVersion;"
 new = "Version = BedVersion;"
 
 [[break]]
@@ -69,6 +69,7 @@ name = "the intervening formats are mistaken for this one"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
 old = "version == 23 || version == 24 || "
 new = ""
+
 [[break]]
 name = "help after the first loss"
 file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
@@ -242,3 +243,9 @@ name = "a blow from another boss counts as your loss"
 file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
 old = "by.Number != Hush.Number || damage <= 0"
 new = "damage <= 0"
+
+[[break]]
+name = "a file from before the cave names it"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "version < CaveVersion && (saved.Been.Has"
+new = "version < 22 && (saved.Been.Has"
