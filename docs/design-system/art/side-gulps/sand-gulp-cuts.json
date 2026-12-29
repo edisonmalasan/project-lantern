@@ -1,0 +1,89 @@
+{
+  "name": "sand-gulp",
+  "pixelsPerUnit": 160,
+  "width": 544,
+  "height": 256,
+  "parts": [
+    {
+      "name": "jelly",
+      "x": 8,
+      "y": 8,
+      "width": 217,
+      "height": 153,
+      "hingeX": 108.616,
+      "hingeY": 151.208
+    },
+    {
+      "name": "flag",
+      "x": 233,
+      "y": 8,
+      "width": 80,
+      "height": 98,
+      "hingeX": 57.02,
+      "hingeY": 95
+    },
+    {
+      "name": "tower-2",
+      "x": 321,
+      "y": 8,
+      "width": 45,
+      "height": 91,
+      "hingeX": 22.5,
+      "hingeY": 88
+    },
+    {
+      "name": "castle-base",
+      "x": 374,
+      "y": 8,
+      "width": 102,
+      "height": 80,
+      "hingeX": 51,
+      "hingeY": 77
+    },
+    {
+      "name": "tower-1",
+      "x": 484,
+      "y": 8,
+      "width": 43,
+      "height": 71,
+      "hingeX": 21.5,
+      "hingeY": 68
+    },
+    {
+      "name": "sand-heap",
+      "x": 8,
+      "y": 169,
+      "width": 210,
+      "height": 66,
+      "hingeX": 105,
+      "hingeY": 63
+    },
+    {
+      "name": "spade-bucket",
+      "x": 226,
+      "y": 169,
+      "width": 77,
+      "height": 56,
+      "hingeX": 38.5,
+      "hingeY": 53
+    },
+    {
+      "name": "eyeA",
+      "x": 311,
+      "y": 169,
+      "width": 15,
+      "height": 19,
+      "hingeX": 7.312,
+      "hingeY": 9.112
+    },
+    {
+      "name": "eyeB",
+      "x": 334,
+      "y": 169,
+      "width": 14,
+      "height": 18,
+      "hingeX": 6.792,
+      "hingeY": 8.872
+    }
+  ]
+}

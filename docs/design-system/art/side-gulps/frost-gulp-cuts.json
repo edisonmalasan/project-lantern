@@ -1,0 +1,89 @@
+{
+  "name": "frost-gulp",
+  "pixelsPerUnit": 160,
+  "width": 544,
+  "height": 256,
+  "parts": [
+    {
+      "name": "jelly",
+      "x": 8,
+      "y": 8,
+      "width": 217,
+      "height": 153,
+      "hingeX": 108.616,
+      "hingeY": 151.208
+    },
+    {
+      "name": "tree",
+      "x": 233,
+      "y": 8,
+      "width": 122,
+      "height": 142,
+      "hingeX": 29.68,
+      "hingeY": 139
+    },
+    {
+      "name": "skater",
+      "x": 363,
+      "y": 8,
+      "width": 72,
+      "height": 80,
+      "hingeX": 49.86,
+      "hingeY": 77
+    },
+    {
+      "name": "puddle",
+      "x": 8,
+      "y": 169,
+      "width": 213,
+      "height": 60,
+      "hingeX": 106.5,
+      "hingeY": 57
+    },
+    {
+      "name": "pond",
+      "x": 229,
+      "y": 169,
+      "width": 150,
+      "height": 48,
+      "hingeX": 75,
+      "hingeY": 45
+    },
+    {
+      "name": "crack-2",
+      "x": 387,
+      "y": 169,
+      "width": 35,
+      "height": 40,
+      "hingeX": 17.5,
+      "hingeY": 37
+    },
+    {
+      "name": "crack-1",
+      "x": 430,
+      "y": 169,
+      "width": 40,
+      "height": 39,
+      "hingeX": 20,
+      "hingeY": 36
+    },
+    {
+      "name": "eyeA",
+      "x": 478,
+      "y": 169,
+      "width": 15,
+      "height": 19,
+      "hingeX": 7.312,
+      "hingeY": 9.112
+    },
+    {
+      "name": "eyeB",
+      "x": 501,
+      "y": 169,
+      "width": 14,
+      "height": 18,
+      "hingeX": 6.792,
+      "hingeY": 8.872
+    }
+  ]
+}
