@@ -152,6 +152,7 @@ namespace Lantern.Tests.Rules
                     Assert.IsTrue(reed.Guest.ShowsRings);
                 }
                 Leave(reed);
+                who = SameAgain(reed);
             }
         }
 
