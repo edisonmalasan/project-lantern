@@ -24,6 +24,68 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ShelfOnBossGroundSpillsBeforeTheLastSave([Values] bool ready)
+        {
+            Pc reed = ByShelf();
+            Brews(reed);
+            if (ready)
+                host.FinishesBatch(1, ShelfAt);
+            host.SetBoss(Sleeping);
+            host.BossFightsOn(Uncle.Number, new Area(UnderItsRight.X, UnderItsRight.Y, 1, 1));
+            truth[UnderItsRight] = default(Block).Placed(BlockKind.Brick);
+            host.GroundGoesBackNow();
+            host.LooseGroundLandsNow();
+            Assert.AreEqual(FromAShelf(ready), Spilt);
+            var disk = new PretendDisk();
+            new Saves(disk).Save(harbour, ThatEvening);
+            SavedWorld again = new Saves(disk).OpenWorld(harbour.Id).It;
+            new WorldHost(again).GroundGoesBackNow();
+            Assert.IsNull(again.Objects[ShelfAt]);
+            CollectionAssert.AreEquivalent(loose.Ids.Select(id => loose[id]), again.Loose.Ids.Select(id => again.Loose[id]));
+        }
+
+        [Test]
+        public void ShelfLosesItsFloorToIceOrRubble([Values] bool melts, [Values] bool ready)
+        {
+            truth[UnderItsRight] = new Block(melts ? BlockKind.ClearIce : BlockKind.Rubble);
+            Pc reed = ByShelf();
+            Brews(reed);
+            if (ready)
+                host.FinishesBatch(1, ShelfAt);
+            if (melts)
+                host.Melt(new[] { UnderItsRight });
+            else
+                Undercut(UnderItsRight.X, Ground - 2);
+            Play(3);
+            Assert.IsNull(objects[ShelfAt]);
+            Assert.AreEqual(FromAShelf(ready), Spilt);
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void ShelfLosesItsFloorToTheSlam([Values] bool ready)
+        {
+            OpenTheCrookedHouse();
+            host.Rolls = new Rolls(n => 0);
+            Spot foot = At(11, 1);
+            truth[At(11, 0)] = truth[At(12, 0)] = default(Block).Placed(BlockKind.Brick);
+            objects.Put(new WorldObject(ItemKind.BrewingShelf, foot));
+            Pc reed = Comes(1, 9, With(ForBatches(1)));
+            Assert.AreEqual(Refusal.None, host.StartsBatch(1, foot, RestBatch));
+            if (ready)
+            {
+                HasLight(reed, 1);
+                Assert.AreEqual(Refusal.None, host.FinishesBatch(1, foot));
+            }
+            WaitFor(() => reed.Guest.Attacks.ContainsKey(NobodyHome.Number));
+            WaitForTheOpenStove();
+            Fight(0.3);
+            Assert.IsNull(objects[foot]);
+            Assert.IsNull(reed.Guest.Objects[foot]);
+            Assert.AreEqual(FromAShelf(ready), Spilt);
+        }
+
+        [Test]
         public void WhoeverTakesItBackOrDigsUnderItLeavesAllThatWasOnItForEverybody([Values] bool isTheHosts, [Values] bool isDone, [Values] bool digs, [Values] bool left)
         {
             Pc reed = AtTheShelf(isTheHosts, ForBatches(1)), wick = Joined(2, 162.5f);

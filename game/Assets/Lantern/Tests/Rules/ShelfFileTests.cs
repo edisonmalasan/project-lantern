@@ -259,6 +259,28 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ShelfWireRequiresItsOwnFormatANumberAndAFiniteDeadline()
+        {
+            Start();
+            Chunk chunk = Chunk.Of(Foot);
+            byte[] record = world.Objects.Pack(chunk).SkipLast(4).ToArray();
+            Shelf before = Shelf;
+            void Reject(IEnumerable<byte> bad)
+            {
+                Assert.Throws<System.IO.InvalidDataException>(() => world.Objects.Unpack(chunk, Closed(bad)));
+                Assert.AreSame(before, Shelf);
+            }
+            Reject(Set(record.ToArray(), 1, 1).Take(State));
+            Reject(Set(record.ToArray(), 8, 0).Take(9).Concat(record.Skip(State)));
+            foreach (int number in new[] { 0, -1 })
+                Reject(record.Take(State).Concat(BitConverter.GetBytes(number)).Concat(record.Skip(State + 4)));
+            foreach (double until in new[] { double.NaN, double.NegativeInfinity, double.PositiveInfinity })
+                Reject(record.SkipLast(8).Concat(BitConverter.GetBytes(until)));
+            Reject(record.SkipLast(1));
+            Reject(record.Append((byte)0));
+        }
+
+        [Test]
         public void ACorruptClockFallsBackToThePreviousGoodBatch()
         {
             Start();

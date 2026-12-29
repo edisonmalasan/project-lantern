@@ -197,6 +197,97 @@ namespace Lantern.Tests.Rules
             Assert.AreNotEqual(batch, SeenShelf(pc).Number);
         }
 
+        [Test]
+        public void ShelfPressChecksTheFootAndThePressLimit()
+        {
+            Pc pc = ByShelf();
+            pc.Guest.StartBatch(ShelfAt, RestBatch, pc.Body);
+            byte[] request = pc.ToHost.Sent.Last().ToArray();
+            pc.ToHost.Cut();
+            void Send(int number, int x)
+            {
+                BitConverter.GetBytes(number).CopyTo(request, 3);
+                BitConverter.GetBytes((ushort)x).CopyTo(request, 15);
+                host.Hear(1, request);
+            }
+            Send(100, 160); // right half
+            Assert.AreEqual(Refusal.Changed, LastAnswer(pc));
+            Send(101, 161); // no Shelf
+            Assert.AreEqual(Refusal.NothingThere, LastAnswer(pc));
+            for (int i = 102; i < 130; i++)
+                Send(i, 161);
+            Send(130, 159);
+            Assert.AreEqual(Refusal.TooFast, LastAnswer(pc));
+            Assert.IsTrue(ShelfThere.IsEmpty);
+            Assert.AreEqual(2, HostsBag(pc).CountOf(ItemKind.Glass));
+        }
+
+        [Test]
+        public void ShelfPressRefusesAGhost([Values] bool here, [Values(1, 2, 3, 4)] int action)
+        {
+            Pc pc = ByShelf(here);
+            Joined(2);
+            BeforePress(pc, action);
+            host.Hurt(1, 100, HurtFrom.Boss);
+            Assert.AreEqual(LifeState.Ghost, Life(1).State);
+            Refusal why = Refusal.None;
+            pc.Guest.HostRefused += refusal => why = refusal;
+            PressShelf(pc, action, pc.Body);
+            Play(1);
+            Assert.AreEqual(Refusal.TooFast, why);
+            Assert.IsNull(pc.Guest.ShelfInReach(ShelfAt, pc.Body));
+        }
+
+        [Test]
+        public void ShelfPressSplitsABatchAndKeepsTheLastBottleForAFriend([Values] bool here)
+        {
+            Pc pc = ByShelf(here), friend = Joined(2);
+            Brews(pc);
+            HasLight(pc, 0);
+            Play(1);
+            Refusal why = Refusal.None;
+            pc.Guest.HostRefused += refusal => why = refusal;
+            pc.Guest.FinishBatch(ShelfAt, pc.Body);
+            Play(1);
+            Assert.AreEqual(Refusal.NoLight, why);
+            int number = ShelfThere.Number;
+            HasLight(friend, 1);
+            friend.Guest.FinishBatch(ShelfAt, friend.Body);
+            Play(1);
+            Bag bag = HostsBag(pc);
+            for (int place = 1; place < Bag.Places; place++)
+                bag.Put(place, new Stack(ItemKind.Brick, 1));
+            bag.Put(20, new Stack(ItemKind.RestPotion, 98));
+            pc.Guest.TakeBottles(ShelfAt, pc.Body);
+            Play(1);
+            Assert.AreEqual((99, 1, number), (bag.CountOf(ItemKind.RestPotion), SeenShelf(friend).Waiting.Count, SeenShelf(friend).Number));
+            pc.Guest.TakeBottles(ShelfAt, pc.Body);
+            Play(1);
+            Assert.AreEqual(Refusal.NoRoom, why);
+            friend.Guest.TakeBottles(ShelfAt, friend.Body);
+            Play(1);
+            Assert.AreEqual(1, HostsBag(friend).CountOf(ItemKind.RestPotion));
+            Assert.IsTrue(SeenShelf(pc).IsEmpty);
+            AssertTheSame(pc);
+            AssertTheSame(friend);
+        }
+
+        [Test]
+        public void ShelfPressFromAnOldBatchCannotFinishANewOne()
+        {
+            Pc pc = ByShelf(false, 2);
+            Brews(pc);
+            Play(1);
+            pc.Guest.FinishBatch(ShelfAt, pc.Body);
+            Assert.AreEqual(Refusal.None, host.FinishesBatch(1, ShelfAt));
+            Assert.AreEqual(Refusal.None, host.TakesBottles(1, ShelfAt));
+            Brews(pc);
+            Play(1);
+            Assert.AreEqual(Refusal.Changed, LastAnswer(pc));
+            Assert.IsNotNull(SeenShelf(pc).Brews);
+            Assert.AreEqual(1, Life(1).Light);
+        }
+
         [TestCase(208)]
         [TestCase(70)]
         [TestCase(71)]

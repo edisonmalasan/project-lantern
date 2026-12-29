@@ -704,6 +704,43 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ShelfTakeSurvivesALostAnswerAndANewSession()
+        {
+            OpensTheWorld();
+            var at = new Spot(FirstLampAt + 2, Ground);
+            host.Session.Saved.Objects.Put(new WorldObject(ItemKind.BrewingShelf, at));
+            Bag bag = host.Session.Character.Bag;
+            bag.Add(new Stack(ItemKind.Glass, 2));
+            bag.Add(new Stack(ItemKind.Lampcap, 2));
+            bag.Add(new Stack(ItemKind.Glowbud, 1));
+            Assert.AreEqual(Refusal.None, host.Session.Host.StartsBatch(Own, at, Recipe.All.Single(recipe => recipe.IsBatch).Number));
+            Play(61);
+            Pc reed = NewGuest();
+            Joins(reed);
+            WorldGuest before = reed.Session.Me;
+            int original = reed.Session.Character.Bag.CountOf(ItemKind.RestPotion);
+            Assert.AreEqual(2, before.Objects[at].Shelf.Waiting.Count);
+            reed.ToGuest.StandStillUntil(now + 10);
+            before.TakeBottles(at, reed.Session.StartsAt.Value);
+            Play(0.5);
+            Assert.IsTrue(before.ShelfPending);
+            Assert.IsTrue(host.Session.Saved.Objects[at].Shelf.IsEmpty);
+            reed.ToGuest.Cut();
+            reed.ToHost.Cut();
+            reed.Session.Lost(hostSaidGoodbye: false);
+            Assert.IsFalse(before.ShelfPending);
+            host.Session.Disconnected(reed.Number);
+            guests.Remove(reed);
+            HostCloses();
+            OpensTheWorld();
+            Joins(reed);
+            Assert.IsFalse(reed.Session.Me.ShelfPending);
+            Assert.IsTrue(reed.Session.Me.Objects[at].Shelf.IsEmpty);
+            Assert.AreEqual(original + 2, reed.Session.Character.Bag.CountOf(ItemKind.RestPotion));
+            Assert.IsFalse(reed.ToHost.Sent.Any(b => b[0] == 208));
+        }
+
+        [Test]
         public void TheLineIsLostAndTheyComeBack()
         {
             OpensTheWorld();
