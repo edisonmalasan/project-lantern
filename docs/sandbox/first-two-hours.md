@@ -242,3 +242,23 @@ And four questions: **the longest time without anything new** (hoped: under 8 mi
 - **The Bright of 15 minutes** may be long for the very first. If all have a roof by minute 11, only the first Bright gets shorter: 12.
 - **Great-Uncle Gulp before Old Hush:** both are stage 2 with 1,050 health. Digging may be harder to understand than a bell, and then they change places. Old Hush would then fall before dark, and the Night be sure at 87.
 - Whoever explores alone in the group misses what the others see. The arrows to friends must do much here.
+
+## Game Director · What would I do for another five minutes?
+
+**29 December, on paper.** I used the [minute-by-minute run](#two-players-and-one-minute-by-minute) and the five rules at `f36a0538`. The bun waits for Crumb's room. The house rumour starts with the first smoke. A Bell win at 61 **or 64** gives the first Night at 87. A win at 77 gives it at 111. That puts the first Postman chance three minutes later, at **90 or 114**. Each player can buy one Boot that Night.
+
+**Alone is as rich, but less forgiving.** At 68–77 a solo player can spend nine minutes repeating one mistake. Two can talk it through, but one can also wait for brass while the other plays. The longest gap is theirs. If both borders are familiar and no Map letter drops, **96–120 has no promised first** in step 2. A player who chooses to build has a plan. Count five minutes without a plan for **either** player, even if the other is busy.
+
+**Five trials, in order of worth.** The minutes tell QA when to watch. Nothing fires by the clock.
+
+| # | Minute | Change one thing | What would convince me |
+|---|---|---|---|
+| 1 | 96–120 together, 90–105 alone | In step 2 change Crumb's second answer when all is told. “Take four lamps. Look for the Great Cave under the snow.” Say “sand” if the [cave](ticket-great-places.md#the-great-cave) lies under the Dunes. | With no Map letter, they pack lamps and set out within five minutes of asking. Alone, someone lights a high stand. Together, they split the two stairs. |
+| 2 | 68–77 | On the second solo loss to Old Hush in a Visit, if a ring hit you that try, add one line at the door. “Watch for the gaps in the rings.” Keep the quick restart. | On the next Toll the player moves towards a gap before the ring reaches them, without a friend explaining. |
+| 3 | 26–49 | Put the cost of the first weapon improvement on the Brass ore card while they are still near the vein. “One weapon upgrade takes [8 bars](../../game/Assets/Lantern/Rules/Recipe.cs). That's 16 ore.” | They set aside 16 ore alone or 32 for two weapons before spending any on hooks. Nobody waits through a second trip for a forgotten share. |
+| 4 | 6–8, again at Peg | During the [half-second hold](ticket-crumb.md#find-them), show one bead of Light travelling down the thread on both screens. Only the winning thread lights the face. | Even the friend who cut Timber can say who spent Light. At Peg they try the thread themselves. |
+| 5 | 62–69 together, 78–84 alone | With the Reel, on first aiming at the bottom Hook of the [White Stair](ticket-side-drawings.md#white-stair-36), show “Tap from hook to hook” once, before takeoff. | They take two Hooks without landing and climb to the chest before moving on to sand. |
+
+**What feels ours.** The same thread wakes a baker, carries you up ice and reunites two lost boots. You can beat a house by furnishing it. The bed earns its place on the first trip back from the City. The Reel needs that second Hook. The Boot gets the shortest turn alone. A buyer at 116 has four minutes until dawn. Wanting to try the falling boot tomorrow is a good ending.
+
+**Leave out** a guaranteed letter, another stall prize, cheaper upgrades and a fight at an unfinished landmark. Keep the cave a place the players choose to light. No counter or reward for the fourth lamp.

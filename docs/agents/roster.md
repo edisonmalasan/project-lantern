@@ -6,27 +6,27 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 1. **At most six roles active at once** (Producer and GitHub waits counted); nobody new starts below **1 GB free memory** (`head -2 /proc/meminfo`).
    **Finished work is reported to the Producer only.** The Producer starts reviewers and tells the Assistant Producer. A message to a resting role starts it, so never message resting roles directly.
-2. **The Unity half is assembled but uncompiled:** `feat/unity-world` (`d1bc101b`, `Messages 66`). Keep it off `next-playtest` until Unity compiles it ([decision 77](../decisions.md)).
+2. **The Unity half is assembled but uncompiled:** `feat/unity-world` (`8eb956d6`, `Messages 78`). Keep it off `next-playtest` until Unity compiles it ([decision 77](../decisions.md)).
 3. **No Unity, no `dotnet` on this PC** (tests on GitHub with `-f only`); **never `git fetch --depth`**; **no subagents**; docs/pictures carry `[skip ci]`.
 
 ## All roles — one line each (2026-12-29, 11:55, Asia/Manila)
 
-Working now: Producer, Item Programmer, Lead Programmer, Artist and Animator and one helper of the Producer (the ground of the Small World). "Free" means ready, waiting for memory or a place.
+Working now: Producer, Item Programmer, Gameplay Programmer and one helper of the Producer (the ground of the Small World). "Free" means ready, waiting for memory or a place.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
-| **Producer** | Working | The counts of `merge/beds`, then its merge | Counts finishing |
-| **Gameplay Programmer** | Free | `feat/first-evening` is green (`f36a0538`) | What its review finds |
+| **Producer** | Working | `trial/beds` (`merge/beds` joined with the letters), its counts, then its merge | Counts finishing |
+| **Gameplay Programmer** | Working | Mends two faults the review found in `feat/first-evening` | A second look by the Lead Programmer |
 | **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
 | **Game Designer** | Free | `feat/first-evening` against *The first two hours*: does the evening still flow | It being green |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
-| **Art Director** | Free | The field stone in moss, third try, is pushed (`art/field-stone-in-moss`) | The Artist's verdict on it |
-| **Writer Designer** | Free | The ticket for the ore is done (`docs/ticket-small-ore`, goes with `feat/small-ground`); proofs 4 to 6 of the Shelf reviewed | Review of `feat/first-evening` when it is green |
-| **Lead Programmer** | Working | Reviews `feat/first-evening`, then brings `feat/unity-world` up to date with `next-playtest` | — |
+| **Art Director** | Free | The third Forge, to judge | A place |
+| **Writer Designer** | Free | A small ticket from the [five trials of the Game Director](../sandbox/first-two-hours.md), all accepted as Trial: 1 to 3 are words and rules, 4 and 5 wait for Unity | A place |
+| **Lead Programmer** | Free | `feat/unity-world` is up to date | Review of the mends of slice 4 and of slice 5 of `feat/small-ground` |
 | **Item Programmer** | Working | Proofs 7 and 8 of `feat/brewing-shelf` (`Save 24`) | A review, then proofs 9 and 10 |
-| **Artist and Animator** | Working | Verdict on the field stone in moss, then the painter's queue in [later-slices.md](later-slices.md) | Art Director |
+| **Artist and Animator** | Free | The third Forge is painted (`art/painted-forge-3`) | The next open item of the painter's queue in [later-slices.md](later-slices.md) |
 | **UI/UX Designer** | Free | The pictures of the two worn finds are done and merged | The next screen that changes |
-| **Game Director** | Free | A look at *The first two hours* | A place |
+| **Game Director** | Free | Their look at *The first two hours* is merged | The next thing that can be played |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
 | **QA Tester** | Paused | [No unfinished branch](briefs.md#paused--qa-tester) (independent code reviews & Unity `D1–D2` playtests) | Resume |
 | **Marketing** | Paused | [No unfinished branch](briefs.md#paused--marketing) (`names-step-3` merged `7be5a42e`) | Resume |
@@ -36,4 +36,4 @@ Working now: Producer, Item Programmer, Lead Programmer, Artist and Animator and
 | Role | Next real unblocked job | Exact source in our pages |
 |---|---|---|
 
-*Next code pickup for a free programmer:* `feat/unity-world` up to date with `next-playtest`.
+*Next code pickup for a free programmer:* see the table.
