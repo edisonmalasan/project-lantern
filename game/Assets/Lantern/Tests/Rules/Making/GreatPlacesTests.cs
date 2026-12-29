@@ -15,13 +15,13 @@ namespace Lantern.Tests.Rules
     {
         private const int Seeds = 40;
 
-        private static readonly Dictionary<char, BlockKind> Letters = new Dictionary<char, BlockKind>
+        internal static readonly Dictionary<char, BlockKind> Letters = new Dictionary<char, BlockKind>
         {
             ['I'] = BlockKind.Ice, ['u'] = BlockKind.Sandstone, ['U'] = BlockKind.CutSandstone, ['-'] = BlockKind.Timber,
             ['#'] = BlockKind.Stone, ['w'] = BlockKind.HouseTimber, ['E'] = BlockKind.Frame, ['v'] = BlockKind.BrassOre
         };
 
-        private static readonly Dictionary<char, FindKind> Things = new Dictionary<char, FindKind>
+        internal static readonly Dictionary<char, FindKind> Things = new Dictionary<char, FindKind>
             { ['p'] = FindKind.Pot, ['c'] = FindKind.Chest, ['H'] = FindKind.ScrapHeap, ['o'] = FindKind.Hook };
 
         // Its name on the sheet, for how many chambers it stands, and at which column of the drawing the first one begins.
@@ -31,7 +31,7 @@ namespace Lantern.Tests.Rules
             (ChamberKind.GreatCave, "cave", 4, 0), (ChamberKind.MotherLode, "lode", 1, 10)
         };
 
-        private sealed class Drawing
+        internal sealed class Drawing
         {
             public string[] Rows;
             public int Low, Width;
@@ -53,7 +53,7 @@ namespace Lantern.Tests.Rules
 
         private static readonly Dictionary<ChamberKind, Drawing> Drawings = Kinds.ToDictionary(kind => kind.Kind, kind => DrawingOf(kind.Name));
 
-        private static Drawing DrawingOf(string name)
+        internal static Drawing DrawingOf(string name)
         {
             Match match = Regex.Match(Sheets.Read("docs/sandbox/ticket-great-places.md"), $"```place name={name} w=(\\d+) low=(-?\\d+) ([^\r\n]*)\r?\n([^`]*)```");
             Assert.IsTrue(match.Success, name);

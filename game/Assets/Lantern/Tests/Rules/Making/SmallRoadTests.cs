@@ -45,7 +45,7 @@ namespace Lantern.Tests.Rules
         [TestCase(228, 229, 234, 235)]
         public void FeetAreOneAboveTheFloor(int floor, int feet, int last, int ceiling)
         {
-            int centre = floor == 228 ? 184 : 460;
+            int centre = floor == 228 ? 184 : 452;
             for (int x = centre; x < centre + 3; x++)
             {
                 Assert.AreEqual(BlockKind.Stone, made.World[new Spot(x, floor)].Kind);
@@ -68,9 +68,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(BlockKind.None, made.World[new Spot(1610, 400)].Kind);
             Assert.AreEqual(BlockShape.Platform, made.World[new Spot(1601, 399)].Shape);
             Assert.AreEqual(420, made.World.LowestGround);
-            // The lowest dry ground is the pond's bed or a ditch.
+            // The lowest dry ground is in the Whitewood's crevasse, in a hollow, in the pond's bed or in a ditch.
             Assert.AreEqual(made.Plan.Surface.Min() + 1, made.World.SkyFrom);
-            Assert.That(made.World.SkyFrom, Is.InRange(417, 418));
+            Assert.That(made.World.SkyFrom, Is.InRange(412, 418));
         }
 
         [Test]
@@ -199,7 +199,7 @@ namespace Lantern.Tests.Rules
 
         // From row 410 up to the grass, one column wide.
         private static IEnumerable<(Spot, Block)> Pit(int top) =>
-            Enumerable.Range(410, top - 409).Select(y => (new Spot(640, y), new Block(BlockKind.None, wall: WallKind.Stone)));
+            Enumerable.Range(410, top - 409).Select(y => (new Spot(290, y), new Block(BlockKind.None, wall: WallKind.Stone)));
 
         [Test]
         public void WhoeverWalksIntoAPitIsCaught()
@@ -207,7 +207,7 @@ namespace Lantern.Tests.Rules
             string[] errors = With(Pit(420));
             // With a pick one gets out of it.
             Assert.AreEqual(1, errors.Length, string.Join("\n", errors));
-            Assert.That(errors[0], Does.StartWith("C09").And.Contain("(640, 410)"));
+            Assert.That(errors[0], Does.StartWith("C09").And.Contain("(290, 410)"));
         }
 
         [Test]
@@ -215,8 +215,8 @@ namespace Lantern.Tests.Rules
         {
             var hard = new Block(BlockKind.HardStone, wall: WallKind.Stone);
             // Nobody who only walks comes into it: its lid is whole.
-            var changes = Pit(419).Append((new Spot(640, 409), hard))
-                .Concat(Enumerable.Range(409, 12).SelectMany(y => new[] { (new Spot(639, y), hard), (new Spot(641, y), hard) }));
+            var changes = Pit(419).Append((new Spot(290, 409), hard))
+                .Concat(Enumerable.Range(409, 12).SelectMany(y => new[] { (new Spot(289, y), hard), (new Spot(291, y), hard) }));
             string[] errors = With(changes);
             Assert.IsTrue(errors.Any(error => error.StartsWith("C09")), string.Join("\n", errors));
         }
