@@ -143,6 +143,7 @@ namespace Lantern.Rules
             return read;
         });
 
-        private static bool IsPlace(AdviceLine place) => place == AdviceLine.RingingWood || place == AdviceLine.Sandglass;
+        private static bool IsPlace(AdviceLine place) => place == AdviceLine.RingingWood || place == AdviceLine.Sandglass
+            || place == AdviceLine.CaveUnderSnow || place == AdviceLine.CaveUnderSand;
     }
 }

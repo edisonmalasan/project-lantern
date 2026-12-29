@@ -21,9 +21,10 @@ namespace Lantern.Rules
     public sealed class AdvicePlaces
     {
         public readonly bool HasBelfry, HasUncleGreen, HasCrookedHouse;
-        /// <summary>The ground to stand in once, or null: beside the frozen fall, and Old Sandglass's in the Dunes.</summary>
+        /// <summary>The ground to stand in once, or null: beside the frozen fall, Old Sandglass's in the Dunes and the Great Cave.</summary>
         public readonly Area? RingingWood, Sandglass, GreatCave;
         public readonly bool CaveUnderSand;
+        public AdviceLine CaveLine => CaveUnderSand ? AdviceLine.CaveUnderSand : AdviceLine.CaveUnderSnow;
 
         public AdvicePlaces(bool hasBelfry = false, bool hasUncleGreen = false, Area? ringingWood = null, Area? sandglass = null,
             bool hasCrookedHouse = false, Area? greatCave = null, bool caveUnderSand = false)
@@ -50,12 +51,25 @@ namespace Lantern.Rules
             bool hasHouse = NobodyHouse.Find(world, plan, isTurned: false) != null;
             if (world.Width != WorldRecipe.Larger.Width)
                 return new AdvicePlaces(true, hasGreen, hasCrookedHouse: hasHouse);
-            SidePart[] parts = SideLayout.Draw(plan.Seed, plan.Attempt).SelectMany(side => side.Parts).ToArray();
+            IReadOnlyList<SideLayout> sides = SideLayout.Draw(plan.Seed, plan.Attempt);
+            Area? cave = CaveOf(plan);
+            bool underSand = cave is Area box && sides[box.X < world.Width / 2 ? 0 : 1].Land == SideLand.SingingDunes;
+            SidePart[] parts = sides.SelectMany(side => side.Parts).ToArray();
             SidePart fall = parts.Single(part => part.Kind == SideKind.FrozenFall), sand = parts.Single(part => part.Kind == SideKind.SandglassGround);
             int above = WorldRecipe.Larger.FlatRow + 1;
             return new AdvicePlaces(true, hasGreen,
                 new Area(fall.Flipped ? fall.X : fall.X + WorldMaker.RingingField, above, fall.Width - WorldMaker.RingingField, 16),
-                new Area(sand.X, above, sand.Width, 20), hasHouse);
+                new Area(sand.X, above, sand.Width, 20), hasHouse, cave, underSand);
+        }
+
+        // The two storeys include the space between their chambers. Older Plans have no chamber kinds.
+        private static Area? CaveOf(WorldPlan plan)
+        {
+            Area[] parts = plan.Chambers.Where(c => c.Kind == ChamberKind.GreatCave).Select(c => c.Inside).ToArray();
+            if (parts.Length != 4)
+                return null;
+            int x = parts.Min(p => p.X), y = parts.Min(p => p.Y);
+            return new Area(x, y, parts.Max(p => p.Right) - x + 1, parts.Max(p => p.Top) - y + 1);
         }
     }
 
@@ -72,7 +86,7 @@ namespace Lantern.Rules
         /// <summary>Throws ArgumentException for a line or a rumour that this game does not know, and for one told twice.</summary>
         public Advice(AdviceLine line, params Rumour[] rumours)
         {
-            if (line < AdviceLine.Room || line > AdviceLine.AllTold)
+            if (line < AdviceLine.Room || line > AdviceLine.CaveUnderSand)
                 throw new ArgumentOutOfRangeException(nameof(line), line, "There is no such line.");
             if (rumours.Any(one => one < Rumour.GreatUncleGulp || one > Rumour.NobodyHome) || rumours.Distinct().Count() != rumours.Length)
                 throw new ArgumentException("A rumour is unknown or told twice.", nameof(rumours));
@@ -92,6 +106,7 @@ namespace Lantern.Rules
                 : places.HasBelfry && !bosses.WasBeaten(Hush.Number) ? AdviceLine.OldHush
                 : places.RingingWood.HasValue && !been.Has(AdviceLine.RingingWood) ? AdviceLine.RingingWood
                 : places.Sandglass.HasValue && !been.Has(AdviceLine.Sandglass) ? AdviceLine.Sandglass
+                : places.GreatCave.HasValue && !been.Has(places.CaveLine) ? places.CaveLine
                 : AdviceLine.AllTold;
             var rumours = new List<Rumour>();
             if (places.HasUncleGreen && isThereAForge2 && !bosses.WasBeaten(Uncle.Number))

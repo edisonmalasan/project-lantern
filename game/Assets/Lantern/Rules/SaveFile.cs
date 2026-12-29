@@ -59,7 +59,8 @@ namespace Lantern.Rules
         // Version 20 introduces PackedBag v4.
         private const byte MapVersion = 21;
         private const byte BedVersion = 22;
-        private const byte Version = BedVersion;
+        // The Great Cave adds place numbers to Been without adding a section.
+        private const byte Version = 25;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         // The first number of Saves.KnownKinds with a hammer in it.
@@ -114,7 +115,8 @@ namespace Lantern.Rules
             long time = reader.ReadInt64();
             if (version == 0 || kinds == 0 || expected != null && expected != Id)
                 return;
-            IsNewer = version > Version || kinds > Saves.KnownKinds;
+            // Until the two intervening formats are merged, we cannot read them.
+            IsNewer = version > Version || version == 23 || version == 24 || kinds > Saves.KnownKinds;
             if (!IsNewer)
             {
                 if (Number < lowestNumber || Number > HighestNumber || time < 0 || time > DateTime.MaxValue.Ticks)

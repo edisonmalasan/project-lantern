@@ -47,6 +47,8 @@ namespace Lantern.Rules
                 been.Visit(AdviceLine.RingingWood);
             if (advicePlaces.Sandglass is Area hill && hill.Contains(at))
                 been.Visit(AdviceLine.Sandglass);
+            if (advicePlaces.GreatCave is Area cave && cave.Contains(at))
+                been.Visit(advicePlaces.CaveLine);
         }
 
         private Advice AdviceNow() => Advice.Of(rooms.HomeOf(ResidentKind.Crumb) != null,

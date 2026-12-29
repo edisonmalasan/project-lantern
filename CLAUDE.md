@@ -251,7 +251,7 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 **"What now?"** (the same sheet, sections 6 and 8) is `WorldGuest.Advice`: one `AdviceLine` for the whole World and the open `Rumours`, numbers and never words. The Host works it out once a second and sends it with the welcome and at each change; nobody asks for it.
 
 - **Its places:** a Host that has the whole `SavedWorld` reads from the Plan whether the Belfry, Great-Uncle Gulp's green and the crooked house are in this World, and where the Ringing Wood's and Old Sandglass's ground lie (`AdvicePlaces.Of`). In a World without a Plan, set `WorldHost.AdvicePlaces` before anybody comes in. What is not there is passed over.
-- Who stood in one of the two areas once has found it for all: `SavedWorld.Been`, saved.
+- After Sandglass, `CaveUnderSnow` or `CaveUnderSand` gives the usual `now.all_told` hint and then the land over the Great Cave. A standing player who enters any of these areas finds it for everybody, even before asking Crumb. The World keeps the finds in `SavedWorld.Been`.
 - A new line or rumour is a number at the end of `AdviceLine` or `Rumour` (never change one), its place in the order in `Advice.Of`, and comes only together with its fight.
 - **The conversation** is `WorldGuest.CrumbTalk`, on each PC alone. Show `help.talk` exactly while `MayOpen(body)`; then `Open`, and `Ask` at each "What now?". `Heard` says which answer (kinds, never words), `Number` and `Count` are for the rings. Call `Step(body, Host time)` in every picture while `IsOpen`: it shuts by itself when they are too far away, hit or fallen, and when Crumb falls or is sent home. Then shut list, balloon and card together, without a line.
 

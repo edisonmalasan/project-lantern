@@ -113,7 +113,7 @@ new = ''
 [[break]]
 name = "a line after the last is let through"
 file = "game/Assets/Lantern/Rules/Advice.cs"
-old = ' || line > AdviceLine.AllTold'
+old = ' || line > AdviceLine.CaveUnderSand'
 new = ''
 
 [[break]]

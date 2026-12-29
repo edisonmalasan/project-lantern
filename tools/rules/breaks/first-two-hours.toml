@@ -1,0 +1,71 @@
+[[break]]
+name = "snow and sand are swapped"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "CaveUnderSand ? AdviceLine.CaveUnderSand : AdviceLine.CaveUnderSnow"
+new = "CaveUnderSand ? AdviceLine.CaveUnderSnow : AdviceLine.CaveUnderSand"
+
+[[break]]
+name = "the west is always the Whitewood"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "sides[box.X < world.Width / 2 ? 0 : 1].Land == SideLand.SingingDunes"
+new = "box.X >= world.Width / 2"
+
+[[break]]
+name = "the cave is always in the west"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "sides[box.X < world.Width / 2 ? 0 : 1]"
+new = "sides[0]"
+
+[[break]]
+name = "the land is drawn from another seed"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "Draw(plan.Seed, plan.Attempt)"
+new = "Draw(plan.Seed + 1, plan.Attempt)"
+
+[[break]]
+name = "only the first chamber counts"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "return new Area(x, y, parts.Max(p => p.Right) - x + 1, parts.Max(p => p.Top) - y + 1);"
+new = "return parts[0];"
+
+[[break]]
+name = "a Plan without kinds has a cave"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = "if (parts.Length != 4)\n                return null;"
+new = "if (parts.Length != 4)\n                return new Area(1, 1, 90, 54);"
+
+[[break]]
+name = "the cave comes before the hill"
+file = "game/Assets/Lantern/Rules/Advice.cs"
+old = ": places.Sandglass.HasValue"
+new = ": places.GreatCave.HasValue && !been.Has(places.CaveLine) ? places.CaveLine\n                : places.Sandglass.HasValue"
+
+[[break]]
+name = "only a Ghost finds the cave"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = "guest.Stands && guest.Seen"
+new = "!guest.Stands && guest.Seen"
+
+[[break]]
+name = "a Ghost finds the cave too"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = "guest.Stands && guest.Seen"
+new = "guest.Seen"
+
+[[break]]
+name = "the visit to the cave goes unrecorded"
+file = "game/Assets/Lantern/Rules/WorldHost.Advice.cs"
+old = "been.Visit(advicePlaces.CaveLine);"
+new = "{ }"
+
+[[break]]
+name = "the file keeps the old version number"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "Version = 25;"
+new = "Version = BedVersion;"
+
+[[break]]
+name = "the intervening formats are mistaken for this one"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = "version == 23 || version == 24 || "
+new = ""
