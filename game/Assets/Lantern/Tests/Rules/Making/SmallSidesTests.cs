@@ -25,6 +25,8 @@ namespace Lantern.Tests.Rules
             public Spot SpotOf(int x, int y) => new Spot(ColumnOf(x), y);
             public Block At(int x, int y) => World[SpotOf(x, y)];
             public IReadOnlyList<SideLayout> Sides => SmallLayouts.Of(Plan.Seed, Plan.Attempt, Plan.Small).Sides;
+            // What a chamber puts in its floor and its roof is not the land's.
+            public bool IsAtAChamber(Spot spot) => Plan.Chambers.Exists(chamber => !chamber.IsGreatPlace && chamber.Inside.Around(1, 6).Contains(spot));
             public Area Place(string name) => Plan.Small.Places.Single(place => place.Name == name).Bounds;
         }
 
@@ -87,7 +89,7 @@ namespace Lantern.Tests.Rules
                         {
                             Block block = made.At(x, y);
                             Assert.AreEqual(side.Wall, block.Wall, $"{of}: behind {x}, {y}");
-                            if (!Slopes.IsNatural(block.Kind))
+                            if (!Slopes.IsNatural(block.Kind) || made.IsAtAChamber(made.SpotOf(x, y)))
                                 continue;
                             natural++;
                             counting += side.Counts(block.Kind) ? 1 : 0;
@@ -175,7 +177,7 @@ namespace Lantern.Tests.Rules
                             }
                             // Under it neither snow nor sand.
                             for (int y = Flat + drawing.Low - 1; y > 300; y--)
-                                Assert.AreNotEqual(top, made.World[new Spot(x, y)].Kind, $"{of}, row {y}");
+                                Assert.IsTrue(made.World[new Spot(x, y)].Kind != top || made.IsAtAChamber(new Spot(x, y)), $"{of}, row {y}");
                         }
                     }
                 }
