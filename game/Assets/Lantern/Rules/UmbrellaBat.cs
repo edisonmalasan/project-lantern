@@ -66,6 +66,8 @@ namespace Lantern.Rules
         public BatPhase Phase { get; private set; }
         /// <summary>Its fall hurts: only after the whole of its warning.</summary>
         public bool Hurts { get; private set; }
+        // Only on the step it opened under its own power. Losing the floor is a different ending.
+        internal bool OpenedNaturally { get; private set; }
 
         /// <summary>What everybody sees of it.</summary>
         public MobAct Act => Phase switch
@@ -158,6 +160,7 @@ namespace Lantern.Rules
         public void Passes(World world, double seconds, IEnumerable<SeenPlayer> players, bool isStuck = false, float travelFactor = 1)
         {
             // A hit between its last step held and its first free one was still while it was held.
+            OpenedNaturally = false;
             bool falls = isHit && !wasStuck;
             isHit = false;
             wasStuck = isStuck;
@@ -187,7 +190,10 @@ namespace Lantern.Rules
                 case BatPhase.Sticks:
                     bool isLoose = Plunge.LandsAt(world, Body, JellyCushion.FeetOf(Body) - Body.Touch) == null;
                     if ((isLoose || since >= Its.Rest - 1e-6) && RoomToOpen(world) is Spot room)
+                    {
+                        OpenedNaturally = !isLoose;
                         Opens(world, room);
+                    }
                     else if (isLoose)
                         Fall(hurts: false);
                     break;
@@ -217,7 +223,7 @@ namespace Lantern.Rules
             return there.Act == Act ? there : there.Doing(Act, now, Body.X, Body.Y);
         }
 
-        private bool SetsItOff(World world, SeenPlayer player) => !player.HasFallen
+        private bool SetsItOff(World world, SeenPlayer player) => player.VisibleFrom(Body.X, Body.Y)
             && MobSpawning.IsOnScreen(world, player.Body, Body)
             && Plunge.MayBegin(world, (FallShape)Its.Attack, Body, player.Body);
 

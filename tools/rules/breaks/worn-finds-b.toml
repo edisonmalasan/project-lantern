@@ -1,0 +1,409 @@
+# Worn finds, Batch B (3H.2).
+
+[[break]]
+name = "only visible soles silence feet"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "guest.Who.Bag.IsWearing(ItemKind.FeltSoles)"
+new = "System.Linq.Enumerable.Any(guest.WornTold.Values, thing => thing.Kind == ItemKind.FeltSoles)"
+
+[[break]]
+name = "a sleeping Owlet sees quiet feet"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "!(mind.IsAsleep && FeetAndLightOf(guest).Silent)"
+new = "true"
+
+[[break]]
+name = "an awake Owlet overlooks quiet feet"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "mind.IsAsleep && FeetAndLightOf(guest).Silent"
+new = "FeetAndLightOf(guest).Silent"
+
+[[break]]
+name = "a new friend misses quiet feet"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "guest.Send(AboutFeet(one.Key, state));"
+new = "_ = one.Key;"
+
+[[break]]
+name = "keep the last visitor's silence"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = "feet.Remove(gone);"
+new = "_ = gone;"
+
+[[break]]
+name = "accept a made-up flag for feet"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "Messages.ReadUpTo(r, 1) == 1"
+new = "r.ReadByte() != 0"
+
+[[break]]
+name = "accept an infinite light clock"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "double.IsFinite(state.Until) && state.Until >= 0"
+new = "state.Until >= 0"
+
+[[break]]
+name = "start the Fuse at the beginning of the heal"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "guest.FuseUntil = clock + 5;"
+new = "guest.FuseUntil = clock + 5 - Vitals.HealTakes;"
+
+[[break]]
+name = "quadruple the reach on the first payment"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = "fused ? 2 * reach : reach"
+new = "fused ? 4 * reach : reach"
+
+[[break]]
+name = "a second StartHeal pays early without lighting the Fuse"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = "if (healsAt <= now + Early)\n                Heal();"
+new = "if (healsAt <= now + Early) { var notify = PaidHeal; PaidHeal = null; Heal(); PaidHeal = notify; }"
+
+[[break]]
+name = "a payment while the Fuse still burns keeps its old expiry"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "guest.FuseUntil = clock + 5;"
+new = "if (guest.FuseUntil <= clock) guest.FuseUntil = clock + 5;"
+
+[[break]]
+name = "only a visible Fuse lights on payment"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = "if (guest.Who.Bag.IsWearing(ItemKind.SpareFuse))"
+new = "if (System.Linq.Enumerable.Any(guest.WornTold.Values, item => item.Kind == ItemKind.SpareFuse))"
+
+[[break]]
+name = "keep the Fuse clock without wearing it"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = " || !guest.Who.Bag.IsWearing(ItemKind.SpareFuse)"
+new = ""
+
+[[break]]
+name = "ignore the Fuse in the light picture"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = "player.MostLight, player.Fused"
+new = "player.MostLight, false"
+
+[[break]]
+name = "the thief ignores the Fuse"
+file = "game/Assets/Lantern/Rules/ButtonThief.cs"
+old = "player.MostLight, player.Fused"
+new = "player.MostLight, false"
+
+[[break]]
+name = "another copy of the clock buys another five seconds"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "(state.Silent, state.Until);"
+new = "(state.Silent, state.Until > 0 && feet.TryGetValue(state.Player, out var before) && before.Until == state.Until ? state.Until + 5 : state.Until);"
+
+[[break]]
+name = "keep the last instant of the Fuse"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "now < state.Until"
+new = "now <= state.Until"
+
+[[break]]
+name = "give the outline to a bystander"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "!character.Bag.IsWearing(ItemKind.RoundEyes) || "
+new = ""
+
+[[break]]
+name = "round the outline up"
+file = "game/Assets/Lantern/Rules/LightPicture.cs"
+old = "Reach * 4 / 3, mob.X"
+new = "(float)Math.Ceiling(Reach * 4 / 3), mob.X"
+
+[[break]]
+name = "withhold the outline at exactly half darkness"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "light.Width + x] >= 128"
+new = "light.Width + x] > 128"
+
+[[break]]
+name = "draw through the wall"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "CellCast.First(World, owner.X, owner.Y, it.X, it.Y, 0, false, Ground, Objects) == null"
+new = "true"
+
+[[break]]
+name = "outline the margin outside the picture"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "!view.Shows(it.X, it.Y) || "
+new = ""
+
+[[break]]
+name = "Breath hides a tick too early"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "guest.Breath.Value.Since + 0.5"
+new = "guest.Breath.Value.Since + 0.49"
+
+[[break]]
+name = "Breath tolerates a longer walk"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "!body.IsWithin(0.05f + rounding, guest.Breath"
+new = "!body.IsWithin(0.1f, guest.Breath"
+
+[[break]]
+name = "Breath loses the boundary when a centre rounds up"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "0.05f + rounding"
+new = "0.05f"
+
+[[break]]
+name = "Breath follows small steps instead of measuring from the start"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "guest.Breath = (body, clock);"
+new = "guest.Breath = (body, clock);\n            else guest.Breath = (body, guest.Breath.Value.Since);"
+
+[[break]]
+name = "Breath keeps its time through a jump"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "if (jumped || guest.Breath == null"
+new = "if (guest.Breath == null"
+
+[[break]]
+name = "Breath ignores a Platform"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "StandsOn(body, Body.Touch, false)"
+new = "StandsOn(body, Body.Touch, true)"
+
+[[break]]
+name = "Breath hides even at six"
+file = "game/Assets/Lantern/Rules/SeenPlayer.cs"
+old = "!quiet || body.IsWithin(6,"
+new = "!quiet || body.IsWithin(5,"
+
+[[break]]
+name = "Breath leaves a nearer player for the Moth"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = "!player.VisibleFrom(moth.X, moth.Y)"
+new = "player.HasFallen"
+
+[[break]]
+name = "Breath is warm up close"
+file = "game/Assets/Lantern/Rules/NineBreaths.cs"
+old = "!player.HasFallen && !player.HoldingBreath"
+new = "!player.HasFallen"
+
+[[break]]
+name = "The Thief can still see a hidden player"
+file = "game/Assets/Lantern/Rules/ButtonThief.cs"
+old = "player.VisibleFrom(thief.X, thief.Y)"
+new = "!player.HasFallen"
+
+[[break]]
+name = "The Owlet wakes for a hidden player"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = "&& VisibleFrom(guest, body, owlet.X, owlet.Y)"
+new = "&& guest.Stands"
+
+[[break]]
+name = "Breath keeps running without the last copy"
+file = "game/Assets/Lantern/Rules/WornFinds.cs"
+old = " || !guest.Who.Bag.IsWearing(ItemKind.HoldYourBreath)"
+new = ""
+
+[[break]]
+name = "Knot follows a dug floor"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "OpenedNaturally = !isLoose;"
+new = "OpenedNaturally = true;"
+
+[[break]]
+name = "Knot is lost if the Bat had to wait for room"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "OpenedNaturally = !isLoose;"
+new = "OpenedNaturally = !isLoose && since < Its.Rest + 0.05;"
+
+[[break]]
+name = "Knot swings from the open body"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = "UmbrellaBat.HookOf(before)"
+new = "UmbrellaBat.HookOf(bat.Shown(before, clock))"
+
+[[break]]
+name = "Knot goes to every listener"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "guest.Send(guest == whose ? owner : message);"
+new = "guest.Send(owner);"
+
+[[break]]
+name = "Knot ends a moment early"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = "whose.ThreadEnded + WorldGuest.KnotSeconds"
+new = "whose.ThreadEnded + 0.49"
+
+[[break]]
+name = "Knot keeps its last instant"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "now < point.Until && input.Held"
+new = "now <= point.Until && input.Held"
+
+[[break]]
+name = "Knot can come from a resting mummy"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "bat.Kind == MobKind.UmbrellaBat && bat.Act == MobAct.Rests"
+new = "bat.Act == MobAct.Rests"
+
+[[break]]
+name = "Knot can come from a flying bat"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "bat.Kind == MobKind.UmbrellaBat && bat.Act == MobAct.Rests"
+new = "bat.Kind == MobKind.UmbrellaBat"
+
+[[break]]
+name = "Knot can swing from any clear point"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "UmbrellaBat.HookOf(bat) == (x, y)"
+new = "true"
+
+[[break]]
+name = "a repeated ending removes a newer confirmed thread"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "number < last || number == last"
+new = "number == last"
+
+[[break]]
+name = "only the owner ignores a repeated ending"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "number < last || number == last"
+new = "player == Player && number < last || number == last"
+
+[[break]]
+name = "a repeated live packet brings a finished thread back"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = " || number == last && !threads.ContainsKey(player)"
+new = ""
+
+[[break]]
+name = "the next player with that number inherits the previous hold number"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = "confirmedHolds.Remove(gone);"
+new = ""
+
+[[break]]
+name = "Knot follows the wrong hold"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "bool isHeld = player == Player && IsHeld(number);"
+new = "bool isHeld = player == Player && !Held.IsNothing;"
+
+[[break]]
+name = "Knot returns when the button is held again"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "knot = null;\n            return null;"
+new = "return null;"
+
+[[break]]
+name = "Knot stays across a blocked line"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "&& CellCast.First(World, player.X, player.Y, point.X, point.Y, 0, false, Ground, Objects) == null"
+new = ""
+
+[[break]]
+name = "Knot extends the Shot allowance"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "opened + ThreadMoves.Lately"
+new = "opened + KnotSeconds"
+
+[[break]]
+name = "Knot accepts a cut with a grant"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "if (cut || who != Player"
+new = "if (who != Player"
+
+[[break]]
+name = "Knot stays through a dash"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "!input.Jump && !input.Dash && !input.Off"
+new = "!input.Jump && !input.Off"
+
+[[break]]
+name = "Knot returns when the Host takes it off and puts it back between steps"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = "if (asked?.Worn != null)\n                    CheckWornMoves();"
+new = ""
+
+[[break]]
+name = "Knot survives when support disappears on the last tick"
+file = "game/Assets/Lantern/Rules/UmbrellaBat.cs"
+old = "OpenedNaturally = !isLoose;"
+new = "OpenedNaturally = since >= Its.Rest - 1e-6;"
+
+[[break]]
+name = "Knot loses the opening instant to rounding"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = "now + KnotSeconds >= point.Until"
+new = "now >= point.Until - KnotSeconds"
+
+[[break]]
+name = "Boots miss the last press at the boundary"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "now > press.Value + 0.12"
+new = "now >= press.Value + 0.12"
+
+[[break]]
+name = "Boots accept a stale press"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "now > press.Value + 0.12"
+new = "now > press.Value + 0.13"
+
+[[break]]
+name = "Boots round a short fall up"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "drop >= 5"
+new = "drop >= 4.99f"
+
+[[break]]
+name = "Boots need more than five"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "drop >= 5"
+new = "drop > 5"
+
+[[break]]
+name = "Boots need only be worn on landing"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "pressedInBoots && drop >= 5"
+new = "drop >= 5"
+
+[[break]]
+name = "Boots forget they were taken off between steps"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "if (!character.Bag.IsWearing(ItemKind.BouncingBoots))\n                pressedInBoots = false;"
+new = ""
+
+[[break]]
+name = "Boots spend one press twice"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "double? press = jumpAt;\n            jumpAt = null;"
+new = "double? press = jumpAt;"
+
+[[break]]
+name = "Boots add their jump to jelly"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "return JellyCushion.JumpsHigh;"
+new = "return JellyCushion.JumpsHigh + 4;"
+
+[[break]]
+name = "Boots forget that the cushion spent a landing"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "fall.JumpsFromACushion();"
+new = ""
+
+[[break]]
+name = "Boots reuse the press that left the Knot"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "jumpAt = null;\n                return 0;"
+new = "jumpAt = now;\n                return 0;"
+
+[[break]]
+name = "Boots count the fall before a ledge"
+file = "game/Assets/Lantern/Rules/WorldGuest.Cushions.cs"
+old = "fall.Lands(player, stands, supported, out float drop)"
+new = "fall.Lands(player, stands, false, out float drop)"
+
+[[break]]
+name = "Players without gear send a redundant join update"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "(bool Silent, double Until) FeetTold;"
+new = "(bool Silent, double Until)? FeetTold;"

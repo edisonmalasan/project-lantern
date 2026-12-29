@@ -47,6 +47,7 @@ namespace Lantern.Rules
                 Weapons.StartAgain(player);
                 jars.Forget(player);
                 RemoveRollersOf(player);
+                ReturnHead(player);
                 RemoveBonesOf(player);
                 RemoveLinesOf(player);
                 RemoveConker(player);
@@ -172,6 +173,7 @@ namespace Lantern.Rules
             newest.AddRange(lamps.Of(guest.Who.Id).Where(spot => !(IsHomeFighting && home.Whole.Contains(spot))));
             Body place = Waking.Place(world, objects, newest, body.Width, body.Height);
             guest.Life.Wakes(clock);
+            KeepCoat(guest);
             Put(player, guest, place, MovedWhy.Woke);
         }
 
@@ -203,6 +205,7 @@ namespace Lantern.Rules
             Body beside = guests[friend].Seen.Value;
             Body place = GettingUp.Place(world, objects, beside, guests[friend].SafeGround ?? beside, seen.Width, seen.Height);
             ghost.Life.GetsUp(clock);
+            KeepCoat(ghost);
             Put(player, ghost, place, MovedWhy.GotUp);
             BroughtBack?.Invoke(player, friend);
         }

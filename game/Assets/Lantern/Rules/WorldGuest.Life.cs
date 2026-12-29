@@ -44,12 +44,16 @@ namespace Lantern.Rules
         {
             if (by.Of == HurtOf.Trap)
                 struckBy.Add((by.Number, by.Which));
-            if (IsIn)
-                Ask(MessageKind.BeHit, player, writer =>
-                {
-                    Messages.Write(writer, by);
-                    writer.Write(struck);
-                });
+            if (!IsIn)
+                return;
+            // A knock puts them out. What the Host says of them counts again once it has heard of this.
+            LitDrops = 0;
+            dropChange = NextNumber();
+            Ask(MessageKind.BeHit, dropChange, player, writer =>
+            {
+                Messages.Write(writer, by);
+                writer.Write(struck);
+            }, null);
         }
 
         /// <summary>This player holds Heal from now on. Whether it counts is in Lives; if not, this is said again there.</summary>
@@ -79,7 +83,11 @@ namespace Lantern.Rules
                     (int player, LifeNow life) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadLife(r)));
                     lives[player] = life;
                     if (life.State != LifeState.Stands)
+                    {
                         hands.Remove(player);
+                        if (player == Player)
+                            ResetWornMoves();
+                    }
                     if (player == Player)
                         casts.RemoveAll(one => one.Use <= life.LastCast);
                     return true;
@@ -88,13 +96,19 @@ namespace Lantern.Rules
                     int gone = Messages.ReadAll(reader, r => r.ReadInt32());
                     lives.Remove(gone);
                     hands.Remove(gone);
+                    threads.Remove(gone);
+                    confirmedHolds.Remove(gone);
                     homeSigns.Remove(gone);
                     worn.Remove(gone);
+                    feet.Remove(gone);
                     faces.Remove(gone);
                     boots.Remove(gone);
                     return true;
                 case MessageKind.Face:
                     HearOfFace(reader);
+                    return true;
+                case MessageKind.FeetAndLight:
+                    HearFeet(reader);
                     return true;
                 case MessageKind.Worn:
                     HearOfWorn(reader);

@@ -5,6 +5,9 @@ namespace Lantern.Rules
 {
     public sealed partial class WorldGuest
     {
+        // Only the unfinished dig needs to hear a gear change between hand steps.
+        internal WorldHand DiggingHand { private get; set; }
+
         internal void ShowSwing(HandMotion motion, Body player)
         {
             if (IsIn)

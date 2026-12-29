@@ -48,7 +48,7 @@ namespace Lantern.Rules
 
         // A Ghost is nobody to be cross with.
         private Body? NearestStanding(MobState it) => Players()
-            .Where(one => one.Guest.Stands && one.Guest.Seen.HasValue)
+            .Where(one => one.Guest.Stands && one.Guest.Seen is Body body && VisibleFrom(one.Guest, body, it.X, it.Y))
             .OrderBy(one => Squared(one.Guest.Seen.Value.X - it.X) + Squared(one.Guest.Seen.Value.Y - it.Y))
             .ThenBy(one => one.Player)
             .Select(one => one.Guest.Seen)

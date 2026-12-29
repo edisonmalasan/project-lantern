@@ -14,6 +14,7 @@ namespace Lantern.Rules
 
         /// <summary>What is left of it at its own Spot: ten for each Block it reaches, and ten.</summary>
         internal readonly int Strength;
+        public float Reach => (Strength - Light.Air) / (float)Light.Air;
 
         private LightSource(Spot at, int tenthsOfABlock)
         {
@@ -31,12 +32,13 @@ namespace Lantern.Rules
         /// A player's own circle, which grows with their Light: from 4 Blocks with none to 8 when full. A guess.
         /// At is the Spot their middle is in.
         /// </summary>
-        public static LightSource Spirit(Spot at, int light, int mostLight)
+        public static LightSource Spirit(Spot at, int light, int mostLight, bool fused = false)
         {
             if (mostLight < 1)
                 throw new ArgumentOutOfRangeException(nameof(mostLight), mostLight, "A Lantern Spirit holds 1 Light or more.");
             long held = Math.Max(0, Math.Min(light, mostLight));
-            return new LightSource(at, 40 + (int)(40 * held / mostLight));
+            int reach = 40 + (int)(40 * held / mostLight);
+            return new LightSource(at, fused ? 2 * reach : reach);
         }
 
         /// <summary>Anything else that shines, 0 to Light.MostReach Blocks. 0 lights its own Spot and no other.</summary>

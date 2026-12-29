@@ -24,6 +24,8 @@ namespace Lantern.Rules
         /// <summary>How this player is. Null if they are not here.</summary>
         public LifeNow? LifeOf(int player) => guests.TryGetValue(player, out Guest guest) && guest.Life != null ? NowOf(guest) : (LifeNow?)null;
 
+        private const double CoatAfterSeconds = 20;
+
         /// <summary>
         /// The Host hurts this player by itself, such as when the time in a Snare is up. False if it does nothing, because
         /// they have fallen or nothing hurts them yet. damage: before Armour.
@@ -33,9 +35,13 @@ namespace Lantern.Rules
             if (!guests.TryGetValue(player, out Guest guest) || guest.Life == null)
                 return false;
             damage = AfterArmour(guest, damage, from);
+            damage = WithCoat(guest, damage, clock);
             if (!guest.Life.Hurt(damage, clock))
                 return false;
+            if (guest.CoatSince.HasValue)
+                guest.CoatSince = clock;
             // A heal that they began before they heard of it does not count.
+            TendDrops(guest, clear: true);
             guest.HurtsByHost++;
             StopsHelping(player);
             StopWaking(player, guest);
@@ -76,10 +82,13 @@ namespace Lantern.Rules
                 : by.Of == HurtOf.Boss ? HurtFrom.Boss : HurtFrom.Mob);
             if (by.Of == HurtOf.Cactus)
                 damage = life.Health > 1 ? Math.Min(damage, life.Health - 1) : 0;
+            damage = WithCoat(asked.Guest, damage, clock);
             // Also if it takes nothing: their own PC has ended their heal.
             bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
             if (hurts)
             {
+                if (asked.Guest.CoatSince.HasValue)
+                    asked.Guest.CoatSince = clock;
                 if (by.Of == HurtOf.Trap)
                 {
                     traps.Hits(by.Number, by.Which, by.Part, asked.Guest.Who.Id, struck);
@@ -90,9 +99,13 @@ namespace Lantern.Rules
                     thrown.Decide(by.LetterShot, LetterEnd.Hurt, clock, asked.Player);
                     TellOthers(asked.Guest, ShotRemoved(by.Whole, by.LetterShot));
                 }
+                TendDrops(asked.Guest, clear: true);
                 StopsHelping(asked.Player);
                 StopWaking(asked.Player, asked.Guest);
             }
+            // Their own PC has put them out.
+            else if (asked.Guest.LitDrops > 0)
+                TellDrops(asked.Guest);
             // It is over, also if nothing hurts them yet. It stings only whom it is after, and nobody who has fallen.
             if (by.Of == HurtOf.Bee && !asked.IsTooFast && life.State == LifeState.Stands
                 && beesOut.TryGetValue(by.Number, out Bee bee) && bee.Player == asked.Player)
@@ -100,6 +113,19 @@ namespace Lantern.Rules
             TellHurt(asked.Guest, by, hurts ? damage : 0);
             FallsWithoutHealth(asked.Player, asked.Guest);
             TellLives();
+        }
+
+        private static int WithCoat(Guest guest, int damage, double now) =>
+            damage > 0 && guest.CoatSince is double since && now - since >= CoatAfterSeconds - 1e-6
+                ? (damage + 1) / 2
+                : damage;
+
+        private void KeepCoat(Guest guest)
+        {
+            if (!guest.Stands || !guest.Who.Bag.IsWearing(ItemKind.OneMoreCoat))
+                guest.CoatSince = null;
+            else if (guest.CoatSince == null)
+                guest.CoatSince = clock;
         }
 
         // What they wear now counts, not what they wore when it hit them.
@@ -114,6 +140,7 @@ namespace Lantern.Rules
         {
             if (guest.Life.Health > 0 || guest.Life.State != LifeState.Stands)
                 return;
+            guest.CoatSince = null;
             guest.Fight = guest.Seen is Body there ? FightAt(there) : null;
             guest.Life.Falls(guest.Seen is Body fallen && Falling.BecomesGhost(fallen, StandingFriendsOf(player, fallen)), clock);
             Weapons.Marks.Falls(player);
@@ -285,10 +312,20 @@ namespace Lantern.Rules
             if (!lives.TryGetValue(guest.Who.Id, out Vitals life))
                 lives.Add(guest.Who.Id, life = new Vitals(guest.Who.Finds.Health));
             guest.Life = life;
+            life.PaidHeal = () =>
+            {
+                if (guest.Who.Bag.IsWearing(ItemKind.SpareFuse))
+                    guest.FuseUntil = clock + 5;
+            };
             ShowsFace(guest);
             foreach (KeyValuePair<int, Guest> one in guests)
                 if (one.Value != guest && one.Value.Life != null)
+                {
                     guest.Send(AboutLife(one.Key, one.Value));
+                    var state = FeetAndLightOf(one.Value);
+                    if (state.Silent || state.Until > 0)
+                        guest.Send(AboutFeet(one.Key, state));
+                }
             TellLives();
             TellWornTo(guest);
             TellWorn();
@@ -296,6 +333,7 @@ namespace Lantern.Rules
 
         private void LeavesLife(int player, Guest guest)
         {
+            guest.Life.PaidHeal = null;
             guest.Life.StopHeal(clock);
             // Nobody waits for them. When they come back they wake, but not sooner than if they had stayed.
             guest.Life.GoesToItsLamp(clock);
@@ -316,6 +354,7 @@ namespace Lantern.Rules
                     continue;
                 one.Value.LifeTold = now;
                 TellEverybody(AboutLife(one.Key, one.Value));
+                TellFeet(one.Key, one.Value);
             }
         }
 

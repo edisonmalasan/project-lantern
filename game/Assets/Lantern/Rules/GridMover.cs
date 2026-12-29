@@ -53,9 +53,30 @@ namespace Lantern.Rules
         /// <summary>Whether the box is in nothing solid. To touch is not to be in. Platforms do not count.</summary>
         public bool IsFree(Body body) => !Overlaps(body, Body.Touch);
 
+        /// <summary>
+        /// The box made so wide on the same feet, in the middle of the first if that is free, otherwise as little to a side as
+        /// needed. It still covers all of the first, so that it never gets through a wall. Null without room.
+        /// </summary>
+        public Body? Widened(Body body, float width)
+        {
+            float spare = Math.Max(0f, (width - body.Width) / 2f);
+            for (int n = 0; ; n++)
+            {
+                float aside = Math.Min(n * WidenStep, spare);
+                foreach (float x in new[] { aside, -aside })
+                {
+                    var there = new Body(body.X + x, body.Y, width, body.Height);
+                    if (!Overlaps(there, Flush))
+                        return there;
+                }
+                if (aside >= spare)
+                    return null;
+            }
+        }
+
         // Up first, then to a side, then down.
         private static readonly (float X, float Y)[] Ways = { (0, 1), (-1, 0), (1, 0), (0, -1), (-1, 1), (1, 1) };
-        private const float PushStep = 0.05f, PushFarthest = 2f;
+        private const float WidenStep = 0.01f, PushStep = 0.05f, PushFarthest = 2f;
 
         /// <summary>
         /// For a box that something has come into, such as a Block that somebody else placed: the nearest free place,

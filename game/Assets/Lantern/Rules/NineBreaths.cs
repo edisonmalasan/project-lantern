@@ -63,7 +63,7 @@ namespace Lantern.Rules
                 nearest = one;
             }
             foreach (SeenPlayer player in players)
-                if (!player.HasFallen)
+                if (!player.HasFallen && !player.HoldingBreath)
                     Feel(Warm.Player(player));
             foreach (Warm lamp in lamps)
                 if (!(lamp.OfTheWorld is Spot spot && leftAlone.Contains(spot)))

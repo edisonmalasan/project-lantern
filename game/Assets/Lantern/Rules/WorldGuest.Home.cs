@@ -68,6 +68,9 @@ namespace Lantern.Rules
                 return HealUse.None;
             if (Held.To != ThreadTo.Player && !Held.IsNothing)
                 stop |= HomeStop.Thread;
+            // The thread has ended, but its player still swings.
+            if (knot is { } point && now < point.Until)
+                stop |= HomeStop.Thread;
             if (isPulled)
                 stop |= HomeStop.Pull;
             HealUse use = healPress.Read(down, now, player, life, LightLeft, HealCosts(player),

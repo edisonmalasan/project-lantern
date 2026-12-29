@@ -69,8 +69,8 @@ new = 'if (false)'
 [[break]]
 name = "the player keeps the light of an empty hand"
 file = "game/Assets/Lantern/Rules/LightPicture.cs"
-old = 'Spirit(cell, player.Light, player.MostLight)'
-new = 'Spirit(cell, 0, player.MostLight)'
+old = 'Spirit(cell, player.Light, player.MostLight, player.Fused)'
+new = 'Spirit(cell, 0, player.MostLight, player.Fused)'
 
 [[break]]
 name = "the second player gives no light"

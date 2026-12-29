@@ -236,6 +236,8 @@ namespace Lantern.Rules
             Most = most;
         }
 
+        internal Action PaidHeal { get; set; }
+
         private void Heal()
         {
             healsAt = null;
@@ -243,6 +245,7 @@ namespace Lantern.Rules
                 return;
             Light -= price;
             Health = Math.Min(Most, Health + Most / HealParts);
+            PaidHeal?.Invoke();
         }
 
         private void Become(LifeState state, double now)

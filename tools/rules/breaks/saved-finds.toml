@@ -600,8 +600,8 @@ new = 'Math.Clamp(spot.Y, 0, world.Height - 2)'
 [[break]]
 name = "a dug Block lies elsewhere"
 file = "game/Assets/Lantern/Rules/BlockHost.cs"
-old = 'loose.Add(Item.Dug(dug), spot)'
-new = 'loose.Add(Item.Dug(dug), default)'
+old = 'loose.Add(stack, spot)'
+new = 'loose.Add(stack, default)'
 
 [[break]]
 name = "an object falls elsewhere"

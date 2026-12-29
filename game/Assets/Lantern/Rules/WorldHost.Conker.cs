@@ -55,7 +55,8 @@ namespace Lantern.Rules
                     return Weapons.ContinueConker(said, asked.Bag, asked.Seen, clock, history, out accepted);
                 }
             }
-            return Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted, asked.Guest.Life.Light, history, discount);
+            return Weapons.UseWithDrops(said, asked.Bag, asked.Seen, clock, out accepted, asked.Guest.Life.Light,
+                history, discount, asked.Guest.LitDrops);
         }
 
         private void StartConker(Blow blow, bool cast)

@@ -70,6 +70,10 @@ namespace Lantern.Rules
         internal Blow Following(HitTarget target) => new Blow(Player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig,
             target.IsNobody ? null : new[] { target }, Thread, MovesX, MovesY);
 
+        /// <summary>The same with these aims.</summary>
+        internal Blow Aiming(IReadOnlyList<HitTarget> at) =>
+            new Blow(Player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig, at, Thread, MovesX, MovesY);
+
         internal Blow Towards(float dirX, float dirY) =>
             new Blow(Player, Use, Held, Weapon, X, Y, dirX, dirY, Time, Strength, Size, FacesLeft, IsBig, aims, Thread, MovesX, MovesY);
     }

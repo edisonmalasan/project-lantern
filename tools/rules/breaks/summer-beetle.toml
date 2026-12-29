@@ -154,7 +154,7 @@ new = ''
 [[break]]
 name = "a fallen player does not matter"
 file = "game/Assets/Lantern/Rules/SummerBeetle.cs"
-old = '!one.HasFallen && MobSight'
+old = 'one.VisibleFrom(body.X, body.Y) && MobSight'
 new = 'MobSight'
 
 [[break]]

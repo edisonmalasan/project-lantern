@@ -15,7 +15,7 @@ new = "if (worked < 0)"
 [[break]]
 name = "hand: the quickest of the column counts"
 file = "game/Assets/Lantern/Rules/WorldHand.cs"
-old = ": Math.Max(SwingAt(spot), Second is Spot other ? SwingAt(other) : 0);"
+old = ": Math.Max(SwingAt(spot), Second is Spot other && guest.World[other].Kind != BlockKind.None ? SwingAt(other) : 0);"
 new = ": SwingAt(spot);"
 
 [[break]]

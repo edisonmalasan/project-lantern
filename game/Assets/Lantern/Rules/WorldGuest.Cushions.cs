@@ -9,6 +9,65 @@ namespace Lantern.Rules
     {
         private readonly Dictionary<int, JellyCushion> cushions = new Dictionary<int, JellyCushion>();
 
+        private readonly SoftLanding fall = new SoftLanding();
+        private double? jumpAt;
+        private bool pressedInBoots;
+
+        private void CheckWornMoves()
+        {
+            DiggingHand?.CheckDiggingRate();
+            if (!character.Bag.IsWearing(ItemKind.SecondKnot))
+                knot = null;
+            if (!character.Bag.IsWearing(ItemKind.BouncingBoots))
+                pressedInBoots = false;
+        }
+
+        private void ResetWornMoves()
+        {
+            knot = null;
+            fall.IsMoved();
+            jumpAt = null;
+            pressedInBoots = false;
+        }
+
+        /// <summary>
+        /// Once per owner movement step, after collision. A new press only. Stands includes a Platform landed on
+        /// from above. Supported means water, ledge, forced motion or a thread (including a Knot or a hop just spent).
+        /// Returns the jump height to use once, or zero. Movement still applies its speed limit and ceiling check.
+        /// </summary>
+        public float LandingJump(Body player, double now, bool stands, bool jumpPressed, bool supported = false)
+        {
+            if (!lives.TryGetValue(Player, out LifeNow life) || life.State != LifeState.Stands)
+                return 0;
+            supported |= !Held.IsNothing || knot is { } point && now < point.Until;
+            bool soft = fall.Lands(player, stands, supported, out float drop);
+            if (supported)
+            {
+                jumpAt = null;
+                return 0;
+            }
+            if (jumpPressed)
+            {
+                jumpAt = now;
+                pressedInBoots = character.Bag.IsWearing(ItemKind.BouncingBoots);
+            }
+            if (!stands)
+                return 0;
+            if (soft)
+                LandsOnACushion(player, now);
+            double? press = jumpAt;
+            jumpAt = null;
+            if (!press.HasValue || now > press.Value + 0.12)
+                return 0;
+            CushionsPass(now);
+            if (IsOnACushion(player))
+            {
+                fall.JumpsFromACushion();
+                return JellyCushion.JumpsHigh;
+            }
+            return pressedInBoots && drop >= 5 && character.Bag.IsWearing(ItemKind.BouncingBoots) ? 4f : 3.5f;
+        }
+
         /// <summary>Those that lie there, by their player. Call CushionsPass before you look.</summary>
         public IReadOnlyDictionary<int, JellyCushion> Cushions => cushions;
 

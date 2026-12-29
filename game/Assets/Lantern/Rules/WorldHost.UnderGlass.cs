@@ -155,7 +155,7 @@ namespace Lantern.Rules
                     continue;
                 var hit = HurtAlone(target, player, Weapons.Doors.Raised(enemy, UnderGlass.BumpDamage, clock), room.X, byHelper: false, fromY: null,
                     origin: runsFrom);
-                if (!hit.NewBody && !hit.RanApart && MobsThere.Has(target.Number) && !IsCaught(target.Number)
+                if (!hit.NewBody && !hit.RanApart && MobsThere.Has(target.Number) && !IsCaught(target.Number) && !IsSprung(target.Number)
                     && WallJelly.OrdinaryPush(world, objects, MobsThere[target.Number], right, clock) is MobPush push)
                     MobPushed?.Invoke(target.Number, push);
             }

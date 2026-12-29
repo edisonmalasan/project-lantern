@@ -413,7 +413,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ThoseThatFollowNobodyAreSentTooAndMoreThanTenAreRefused()
+        public void ThoseThatFollowNobodyAreSentTooAndMoreThanTenAreCutOff()
         {
             Pc reed = Joined(1, 160.5f, Armed(ItemKind.TenDrops)), friend = Joined(2, 158.5f);
             var seen = new List<Blow>();
@@ -422,7 +422,8 @@ namespace Lantern.Tests.Rules
             HitTarget[] one = { HitTarget.Boss(5), default, HitTarget.BossPart(5) };
             Throw(new HitTarget[11]);
             Fight(1);
-            Assert.IsEmpty(seen);
+            Assert.AreEqual(10, seen.Single().Aims.Count);
+            seen.Clear();
             Throw(one);
             Fight(1);
             CollectionAssert.AreEqual(one, seen.Single().Aims);

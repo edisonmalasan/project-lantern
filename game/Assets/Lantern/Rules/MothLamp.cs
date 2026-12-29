@@ -49,7 +49,7 @@ namespace Lantern.Rules
             float healingAway = float.MaxValue, brightestAway = float.MaxValue;
             foreach (SeenPlayer player in players)
             {
-                if (player.HasFallen || !MobSight.Sees(world, moth.X, moth.Y, player.Body, far))
+                if (!player.VisibleFrom(moth.X, moth.Y) || !MobSight.Sees(world, moth.X, moth.Y, player.Body, far))
                     continue;
                 float away = Away(moth, player.Body.X, player.Body.Y);
                 if (player.IsHealing && away < healingAway)
@@ -85,7 +85,7 @@ namespace Lantern.Rules
         public static bool MayPour(World world, Body moth, IReadOnlyList<SeenPlayer> players)
         {
             foreach (SeenPlayer player in players)
-                if (!player.HasFallen && MobSight.Sees(world, moth.X, moth.Y, player.Body, Moth.AttackFar))
+                if (player.VisibleFrom(moth.X, moth.Y) && MobSight.Sees(world, moth.X, moth.Y, player.Body, Moth.AttackFar))
                     return true;
             return false;
         }

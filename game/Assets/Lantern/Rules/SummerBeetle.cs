@@ -90,7 +90,7 @@ namespace Lantern.Rules
         {
             if (Phase == BeetlePhase.Gone)
                 return false;
-            SeenPlayer[] seen = players.Where(one => !one.HasFallen && MobSight.Sees(world, body.X, body.Y, one.Body, Its.Sight)).ToArray();
+            SeenPlayer[] seen = players.Where(one => one.VisibleFrom(body.X, body.Y) && MobSight.Sees(world, body.X, body.Y, one.Body, Its.Sight)).ToArray();
             SeenPlayer[] near = seen.Where(one => Square(body, one) <= Near * Near).ToArray();
             if (hasSeen)
                 there += seconds;

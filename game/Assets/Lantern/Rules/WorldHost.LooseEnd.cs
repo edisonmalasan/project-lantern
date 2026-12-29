@@ -46,6 +46,7 @@ namespace Lantern.Rules
             EndThreadsOn(ThreadEnd.OnMob(mob));
             spunAt.Remove(mob);
             mobPulledAt.Remove(mob);
+            sprung.Remove(mob);
             jelly.Gone(mob);
             jars.Gone(HitTarget.Mob(mob));
             taken.Remove(mob);

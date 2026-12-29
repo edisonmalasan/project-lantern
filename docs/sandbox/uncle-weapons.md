@@ -135,3 +135,27 @@ If there is no room for his shape above the mouth, he is a little hill in the ho
 - **The guard** is our first Helper that draws Mobs away. If players only ever hide behind him, he gets 60 health.
 - **Six drops on one target** make the crowd weapon almost good enough against one. If nobody ever has a crowd, the number is wrong and not the idea.
 - **Taking a shape costs a swing.** If people do not bother, 45 becomes 50.
+
+## As built
+
+### Ten Drops on a thread
+
+Choose Ten Drops in the quick bar to start lighting drops on a held thread. The Host checks the bag, the thread and its own clock. Only complete 0.3 s intervals count. Letting go keeps whole drops and ends the unfinished interval. A wake, a tap on Loose End and the line left by Long Sting are not holds. Returned Post leaves this fan to its own aim.
+
+Changing away, a successful hit on the player (the knockback signal here) or a fall puts the lights out. A throw spends them all and starts a fresh interval if still hanging. The thrower uses the last confirmed count, so a light still on its way over a slow connection can miss that throw. Their own PC puts the lights out as soon as it reports a hit, and the Host says the count again if it knows of no such hit. If the Host has put lights out that the thrower still saw, it cuts the throw to 10 and what is lit, and the rest flies. Hits of the drops cut off do not count. Friends fly exactly the fan the Host accepted. A throw refused for another reason spends nothing.
+
+**Open:** friends do not see the lights circle round the hand. Only their owner is told the count. They see the extra drops when they are thrown.
+
+For the merge, Messages stays at 76 here. DropHand (206) says whether Ten Drops is in hand. LitDrops (159) gives its owner the last request number and the extra count. Use and Used take up to 15 aims.
+
+### The Big Spark of Ten Drops
+
+Use the same press, Heal and Light rules as the other Big Sparks. The extra lights go with the cast when it leaves the hand. A dry puff keeps them. Each drop follows its own aim as in the plain throw, including the six-hit limit per target. The cast gives no Light.
+
+### Pond on a Stick
+
+Springy sends a small, movable Mob straight up. The top is five Blocks above its start after the same rise time as a Helper jump. A roof limits the rise. The ground catches it on its way down without damage. What floats or flies stops at the height it was thrown up from and goes on from there by its own movement. It shares the push clock of Stay There and the stop clock of all players, with the three seconds counted from the impulse. A warning or attack already under way keeps its place. The Host moves the Mob while IsSprung is true, and nothing else does: a jar that bumps into it hurts it and does not push it. A thread's pull, landing rubble that lifts it or a mummy that winds itself up ends the spring. The pull then moves the Mob from where it is.
+
+Round rolls from the player's feet at the end of the swing's 0.16 s hit. The head is wider than the player, so it starts as little to a side as a wall at their back or a slope asks for, at most 0.1 Blocks for today's player. It never starts in a wall or behind one. Its middle travels six Blocks horizontally in 0.75 s. It follows steps down by one Block and comes back at a wall, a rise or a deeper drop. Each step checks the current floor. A Mob whose gate stops the head once is safe from the rest of that roll. The roll hits Mobs only and shares the swing's hit list and one Light, whichever report comes first. Only the swing decides whether the next head may take a shape.
+
+PondRoll (160) tells the owner and friends the player, whether the head is out and, when it is, the use, body, direction and Host time. A player joining mid-roll gets the current position. No save change.

@@ -147,6 +147,19 @@ namespace Lantern.Rules
 
         private static bool IsFresh(Jelly jelly, double now) => now <= jelly.HitAt + Sticks;
 
+        // A spring shares the sideways push clock without making a wall sticky.
+        public bool Spring(World world, int mob, MobState it, double now)
+        {
+            if (!CanBeMoved(world, it) || it.Act is MobAct.Warns or MobAct.Strikes or MobAct.Slides || Camel.IsAttack(it.Act))
+                return false;
+            if (!all.TryGetValue(mob, out Jelly jelly))
+                all.Add(mob, jelly = new Jelly());
+            if (now < jelly.PushedAt + PushEvery)
+                return false;
+            jelly.PushedAt = now;
+            return true;
+        }
+
         // Nothing moves a large one.
         private static bool CanBeMoved(World world, MobState it)
         {
