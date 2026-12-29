@@ -51,6 +51,12 @@ namespace Lantern.Rules
         private bool HasBoughtTonight(SavedCharacter who, ItemKind kind) =>
             shop.Bought(who.Id, kind, night.LastNightDay.Value) > 0;
 
+        // Purchases belong to characters. The Night tells everybody the numbers they use at present.
+        private void StallBuyerChanged(SavedCharacter who)
+        {
+            isNightTouched |= IsNightRunning && StallStock.Any(good => good.IsOnSale && HasBoughtTonight(who, good.Kind));
+        }
+
         private (int, ItemKind)[] SoldTonight() => night.Phase != NightPhase.Open ? Array.Empty<(int, ItemKind)>()
             : (from one in Players() from good in StallStock where good.IsOnSale && HasBoughtTonight(one.Guest.Who, good.Kind)
                select (one.Player, good.Kind)).ToArray();

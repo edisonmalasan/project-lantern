@@ -163,6 +163,7 @@ namespace Lantern.Rules
             }
             if (night.Phase != NightPhase.None)
             {
+                StallBuyerChanged(joining.Who);
                 joining.NightTwinsNext = clock + MobsEvery;
                 joining.Send(NightStateMessage());
             }

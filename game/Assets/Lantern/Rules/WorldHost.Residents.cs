@@ -478,7 +478,7 @@ namespace Lantern.Rules
             TellEverybody(AboutResident(now, sentHome: sentHome, unseen: unseen));
             // Whether Crumb is awake and has a room says whether the bun is there.
             if (now.Kind == ResidentKind.Crumb && residents.All.ContainsKey(ResidentKind.Peg)
-                && (IsAwake(now) != IsAwake(was) || was.Act == ResidentAct.ToRoom && now.Act == ResidentAct.Housed))
+                && (IsAwake(now) != IsAwake(was) || was.Act != ResidentAct.Housed && now.Act == ResidentAct.Housed))
                 TellQuests();
             // The cards say who is on the way, also where nothing about the room has changed.
             if (was.Door != now.Door || was.Right != now.Right)

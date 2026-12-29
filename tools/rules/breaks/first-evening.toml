@@ -28,7 +28,7 @@ new = '''if (QuestsNow().Bun is BunStage.NotYet)'''
 [[break]]
 name = "nobody hears that Crumb has moved in"
 file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
-old = ''' || was.Act == ResidentAct.ToRoom && now.Act == ResidentAct.Housed)'''
+old = ''' || was.Act != ResidentAct.Housed && now.Act == ResidentAct.Housed)'''
 new = ''')'''
 
 [[break]]
@@ -228,3 +228,21 @@ name = "every made World has the house"
 file = "game/Assets/Lantern/Rules/Advice.cs"
 old = '''NobodyHouse.Find(world, plan, isTurned: false) != null;'''
 new = '''true;'''
+
+[[break]]
+name = "a room built at Crumb's feet gives no news of the bun"
+file = "game/Assets/Lantern/Rules/WorldHost.Residents.cs"
+old = "was.Act != ResidentAct.Housed && now.Act == ResidentAct.Housed"
+new = "was.Act == ResidentAct.ToRoom && now.Act == ResidentAct.Housed"
+
+[[break]]
+name = "a buyer who leaves keeps their mark on the stall"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "StallBuyerChanged(guest.Who);"
+new = ""
+
+[[break]]
+name = "only the buyer hears of the old purchase on coming back below the peak"
+file = "game/Assets/Lantern/Rules/WorldHost.Night.cs"
+old = "StallBuyerChanged(joining.Who);"
+new = ""
