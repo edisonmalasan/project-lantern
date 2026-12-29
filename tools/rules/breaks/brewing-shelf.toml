@@ -276,10 +276,10 @@ old = '''
 new = '            Brews = null;'
 
 [[break]]
-name = "a second batch brews only as long as the first had left"
+name = "the finished batch keeps time on its clock"
 file = "game/Assets/Lantern/Rules/Shelf.cs"
-old = '            Left = Brewing.Seconds;'
-new = '            Left = Left > 0 ? Left : Brewing.Seconds;'
+old = '            Left = 0;'
+new = ''
 
 [[break]]
 name = "batches brew while nobody plays"
