@@ -22,12 +22,13 @@ Written 2026-12-23 by the Game Designer for ticket #32 (map #17). Paper only: no
 | 4 Black water | Blue copper | Hard ground of the Caverns and under the Big Green | 3 | Forge 4 | 10 bitten iron (the evil's boss), 10 cold iron bars |
 | 5 The turn | Singing nickel | Deep ground, at the bottom of the Caverns | 5 (Put Together Wrong) | Forge 5 | 10 wired bone, 10 blue copper bars |
 | 6 High wind | Thunder tin | Tight springs from the Hurry and from Humming Tops | any | Forge 6 | 10 brand iron (The Long Herd), 10 singing nickel bars |
-| 7 The Heartworks | Clock silver | Hardest ground, in the Low Fires and beside them | 7 (any of the three machines) | Forge 7 | 10 machine steel, 10 thunder tin bars, 1 pattern card, 1 type metal, 1 talking wire |
+| 7 The Heartworks | Clock silver | The Low Fires | 7 (any of the three machines) | Forge 7 | 10 machine steel, 10 thunder tin bars, 1 pattern card, 1 type metal, 1 talking wire |
 | 8 Midnight | Dawn metal | Star gears from the Black Above | any | Forge 8 | 10 patient stone (Long Patience), 10 clock silver bars |
 
 - **Which bosses** and why in this order: [the line](bosses-and-their-weapons.md#1-the-line). Both evils' bosses give bitten iron, so it does not matter which one your World has. Each of the three machines gives machine steel; the card, the type and the wire make sure that you have beaten all three.
 - **Why a boss locks a metal:** the forge step needs 10 pieces of the last main boss. **Once for each forge, not for each player.** A height, a wall or luck never locks anything.
 - **A first win gives each player 25 pieces.** That is enough alone for the forge step (10), the pick (12) and three upgrades. Later wins give 8.
+- **Where each lies in a Small World, to the row:** [ticket 3b](ticket-small-ore.md#31-which-where-how-much). There the ore itself is hard and the ground round it may be plain stone. All five mined metals are laid when the World is made.
 - **Two ore make one bar.** In a Small World each mined metal has about 350 bars in the ground. Four players who make everything of one stage need about 270 (calculated: 68 each for three pieces of Armour, two upgraded weapons, a pick and the forge step). So a small group never strips a World bare.
 - **Checked by the script, at every stage:** each recipe can really be made with what that stage offers; each material from the Mob, boss, World and events sheets has at least one use; everything works in a World with the Hush and in one with the Crumble; and without a boss's piece, no later metal can be reached. The check was tried with deliberate mistakes, and it found them.
 
@@ -848,7 +849,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Quick drop | 6 | Any Mob in the Hurry below the Sunk City, after the Turning Point; step 7. Crumb swaps 2 for 1 slow drop | Quick lamp, Hurry bottle |
 | Slow drop | 6 | The same in the Hush or the Crumble; step 7 | Slow lamp |
 | Cinderwort | 7 | Low Fires | Time potion, Cinder soup, Toffee Pear and 4 more |
-| Clock silver ore | 7 | in the Low Fires and beside them, the hardest ground | Clock silver |
+| Clock silver ore | 7 | in the Low Fires | Clock silver |
 | Grease paint | 7 | Stand-in | Two Halves boots, Stage Outfit, Two Halves brow plate, Shot |
 | Pale spring | 7 | Latecomer | Two Halves coat, Time potion, Carried Flame and 2 more |
 | Tail plate | 7 | Brass Contrary | Tail Feather |
@@ -920,7 +921,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 - **Decided by the Producer** ([decision 22](../decisions.md)): boss pieces stay out of the bundle that falls ([modes](modes-and-together.md), section 2), as gear and Quest things do: a player who lost ten bell bronze could not grow the forge.
 - **Level Designer** (now in the World sheet):
-  - Ores: cold iron in the hard ground deep under the Sunk City and more of it in the Whitewood (a third under the Sunk City and two thirds in the Whitewood, [step 3 numbers](step-3-numbers.md#3f--one-forge-grows)). Blue copper in the hard ground of the Caverns and under the Big Green; singing nickel in deep ground at the bottom of the Caverns; clock silver in the hardest ground of the Heartworks and the Low Fires.
+  - Ores: cold iron in the hard ground deep under the Sunk City and more of it in the Whitewood (a third under the Sunk City and two thirds in the Whitewood, [step 3 numbers](step-3-numbers.md#3f--one-forge-grows)). Blue copper in the hard ground of the Caverns and under the Big Green; singing nickel in deep ground at the bottom of the Caverns; clock silver in the Low Fires. [The rows and columns](ticket-small-ore.md#31-which-where-how-much).
   - Bed springs in old beds and flat stones in dry stream beds, so that the first World has them without water.
   - Spare wicks need a quota: I suggest two in a Small World, one of them in the Dark Square.
   - Hour metal is one thing now, from the Fallen Clock Hand and from the Falling Hour.
