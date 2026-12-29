@@ -171,6 +171,9 @@ namespace Lantern.Rules
         /// <summary>Schedule, phase and progress of the Night of Lost Things.</summary>
         public readonly WorldNight Night = new WorldNight();
 
+        /// <summary>The chest that a map letter has named to each character.</summary>
+        public readonly NamedChests Named = new NamedChests();
+
         public WorldResidents Residents { get; internal set; } = new WorldResidents();
 
         /// <summary>A brand new World, with all that the World maker strewed.</summary>

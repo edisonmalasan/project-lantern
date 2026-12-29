@@ -143,7 +143,7 @@ namespace Lantern.Rules
             {
                 if (IsOnScreen(world, player.Body, mob, SpareRound))
                     return false;
-                isMet |= !player.HasStoodStill && IsWithin(AppearAcross, AppearUp, player.Body, mob);
+                isMet |= Meets(player, mob);
             }
             if (!isMet)
                 return false;
@@ -156,6 +156,10 @@ namespace Lantern.Rules
                     return false;
             return !IsBeforeABuiltWall(world, mob);
         }
+
+        /// <summary>Whether this player themself is active, and near enough to meet a new Mob with this body.</summary>
+        public static bool Meets(PlayerThere player, Body mob) =>
+            !player.HasStoodStill && IsWithin(AppearAcross, AppearUp, player.Body, mob);
 
         // One Spot of it is enough. Which kind, and whether the room is finished or lit, does not matter.
         private static bool IsBeforeABuiltWall(World world, Body mob)

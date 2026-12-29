@@ -80,6 +80,8 @@ namespace Lantern.Rules
             public Body? End;
             public bool HasLetGo;
             public ThreadEnd SpitOn;
+            // Its shot follows an address, and passes everybody else.
+            public bool Follows => Blow.Aims.Count > 0 && Weapon.Find(Blow.Weapon)?.Turns == true;
             // Which piece of it has hit whom.
             public readonly HashSet<(int Piece, int Enemy)> Struck = new HashSet<(int, int)>();
             // The stuck flames it has asked to leap.
@@ -183,6 +185,8 @@ namespace Lantern.Rules
             if (style == HandStyle.Pull)
                 return HitPull(player, hit, enemy, target, world, objects, now);
             HitTarget allowance = TenDrops.CountAs(hit.Target);
+            if (made != null && made.Follows && hit.Piece == 0 && !allowance.Equals(made.Blow.Aims[0]))
+                return new HitAnswer(HitRefusal.UnknownUse);
             int landed = 0;
             if (style == HandStyle.Scatter && made.Landed.TryGetValue(allowance, out landed) && landed >= TenDrops.MostOnOne)
                 return new HitAnswer(HitRefusal.AlreadyHit);
@@ -250,11 +254,19 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.AlreadyHit);
 
             Power power = big ? weapon.Big.Power : attack.Power;
-            float distance = shot ? FromFlight(made.Blow, power, target, now) : Gap(target, made.Blow.X, made.Blow.Y);
+            bool turns = made.Follows && piece == 0;
+            float distance = shot && !turns ? FromFlight(made.Blow, power, target, now) : Gap(target, made.Blow.X, made.Blow.Y);
             float most = (shot ? power.Round : power.Reach * made.Blow.Size) + Beyond;
             // Whom it follows may have run on meanwhile.
             if (follows)
                 most = Math.Min(power.Reach, power.Speed * (float)(Math.Max(0, now - made.Blow.Time) + Ahead)) + 2 * Beyond;
+            if (turns)
+            {
+                // By the speed it left with, whatever the thread gave.
+                var start = new ShotPath(made.Blow, power);
+                double speed = Math.Sqrt((double)start.SpeedX * start.SpeedX + (double)start.SpeedY * start.SpeedY);
+                most = 2 * Beyond + (float)Math.Min(ShotWays.Farthest, speed * (Math.Max(0, now - made.Blow.Time) + Ahead));
+            }
             if (!(distance <= most))
                 return new HitAnswer(HitRefusal.TooFar);
             // A hit of a pull-out is its blow.
@@ -372,7 +384,7 @@ namespace Lantern.Rules
         internal LetterAction MeetsLetter(int player, int use, Body letter, double touched, double now, World world, WorldObjects objects)
         {
             Made made = Find(player, use);
-            if (made == null || made.Refusal != HitRefusal.None || made.Stopped || made.Arrived <= now - Keep)
+            if (made == null || made.Refusal != HitRefusal.None || made.Stopped || made.Arrived <= now - Keep || made.Follows)
                 return LetterAction.Refused;
             Blow blow = made.Blow;
             double age = touched - blow.Time;
@@ -463,9 +475,13 @@ namespace Lantern.Rules
             float size = said.Size >= 0f && said.Size <= 1f ? said.Size : 1f;
             (float wayX, float wayY) = weapon.Kind == ItemKind.OtherBoot ? OtherBoot.Way(said.DirX, said.DirY) : ShotPath.Way(said.DirX, said.DirY);
             var blow = new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size,
-                said.FacesLeft, said.IsBig, weapon.Style == HandStyle.Scatter ? said.Aims : null, said.Thread, said.MovesX, said.MovesY);
+                said.FacesLeft, said.IsBig, weapon.Turns ? AddressOf(said, time) : weapon.Style == HandStyle.Scatter ? said.Aims : null, said.Thread, said.MovesX, said.MovesY);
             return ThreadMoves.Allowed(blow, weapon.Class, thread.IsLive(said.Thread, time), thread.IsLately(said.Thread, time));
         }
+
+        // Whom its shot follows, if that one had an address then, anybody's. Null: it flies straight.
+        private IReadOnlyList<HitTarget> AddressOf(Blow said, double time) =>
+            said.Aims.Count == 1 && Marks.IsAddressed(said.Aims[0], time) ? said.Aims : null;
 
         private int Possible(Attacker attacker, int player, Weapon weapon, int strength, double time)
         {

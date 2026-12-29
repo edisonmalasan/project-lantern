@@ -14,6 +14,9 @@ namespace Lantern.Rules
                 return HitRefusal.UnknownUse;
             if (made.Refusal != HitRefusal.None)
                 return made.Refusal;
+            // It passes this too.
+            if (made.Follows)
+                return HitRefusal.UnknownUse;
             // The flame that sticks makes the one that is there burn as if new: Stick.
             if (made.Blow.Weapon == ItemKind.PocketCandle && made.Blow.Strength == 2)
                 return HitRefusal.UnknownUse;

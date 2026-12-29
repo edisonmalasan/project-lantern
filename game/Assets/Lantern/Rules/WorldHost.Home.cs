@@ -69,6 +69,8 @@ namespace Lantern.Rules
             // The load is named before anything else that keeps them here.
             if (CarriesWarmBun(player))
                 return HomeResult.Bun;
+            if (CarriesLetter(player))
+                return HomeResult.Letter;
             bool tied = !ThreadOf(player).IsNothing || HoldersOf(ThreadEnd.OnPlayer(player)).Count != 0;
             bool busy = guest.SentTo != 0 || guest.PassesAt != null || clock < guest.PulledUntil || IsSnared(player);
             HomeResult reason = HomeHold.CanBegin(guest.Life, Armour.HealCosts(guest.Who.Bag, objects, here), tied, busy);

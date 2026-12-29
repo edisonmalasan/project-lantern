@@ -73,6 +73,9 @@ namespace Lantern.Rules
                 return HitRefusal.UnknownUse;
             if (made.Refusal != HitRefusal.None)
                 return made.Refusal;
+            // It passes this too.
+            if (made.Follows)
+                return HitRefusal.UnknownUse;
             bool shot = Weapon.Find(made.Blow.Weapon).Shoots && !made.Blow.IsBig;
             if (made.SentOn.Contains(ball) || shot && (made.Struck.Count > 0 || made.Stuck))
                 return HitRefusal.AlreadyHit;

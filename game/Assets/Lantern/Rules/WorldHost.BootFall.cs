@@ -129,9 +129,10 @@ namespace Lantern.Rules
             }
         }
 
-        // Whether it is there to be hit. A boss that sleeps or waits is not woken.
+        // Whether it is there to be hit. A boss that sleeps or waits is not woken, and it ends no Postman's peace: it falls by itself.
         private bool IsUnderSole(HitTarget target) =>
-            (!target.IsBoss || BossNow(target.Number)?.Phase == BossPhase.Fighting) && BodyOf(target, NoPlayer) != null;
+            (!target.IsBoss || BossNow(target.Number)?.Phase == BossPhase.Fighting) && BodyOf(target, NoPlayer) != null
+            && !(target.On == HitOn.Mob && IsAtPeace(target.Number));
 
         // Not a weak part of one.
         private bool IsWholeBody(HitTarget target) => target.On == HitOn.Boss

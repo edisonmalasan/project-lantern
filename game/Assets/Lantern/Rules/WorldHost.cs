@@ -85,6 +85,8 @@ namespace Lantern.Rules
             public readonly Dictionary<int, MobState> Mobs = new Dictionary<int, MobState>();
             public double MobsNext;
             public double NightTwinsNext;
+            // When the Lost Postman of the Night came to them last.
+            public double MetPostman;
             // The bees and coins they know.
             public readonly HashSet<int> Bees = new HashSet<int>(), Coins = new HashSet<int>();
             // Null until they were let in. How everybody was told of it last, and which attacks hit them a moment ago.
@@ -244,6 +246,7 @@ namespace Lantern.Rules
             falls = new LooseFalls(world, objects, loose, IsKept, IsLent);
             falls.Trickle += at => TellCue(WorldCue.Trickle, at);
             falls.Lands += at => TellCue(WorldCue.Lands, at);
+            falls.Lands += LiftsLetters;
             falls.ComesThrough += ComesDownOn;
             falls.MakesRoom = MakeRoom;
             threadTuning = threads ?? new ThreadTuning();
@@ -272,6 +275,7 @@ namespace Lantern.Rules
             been = saved.Been;
             advicePlaces = AdvicePlaces.Of(saved.World, saved.Plan);
             night = saved.Night;
+            named = saved.Named;
             this.stallPlot = ValidatePlot(world, stallPlot) ?? FindStallPlot(world, plan);
             // Before anybody comes in and hears of them.
             if (this.stallPlot != null)
@@ -477,6 +481,7 @@ namespace Lantern.Rules
             if (now > clock)
                 clock = now;
             LetGoOfTheLost();
+            NightPostmanLeaves();
             StepBoots();
             foreach (Guest guest in Everybody())
                 if (guest.Seen is Body stands)
@@ -512,6 +517,7 @@ namespace Lantern.Rules
             StepBells(passed);
             StepMoths();
             StepLetters(passed);
+            StepLostLetters(passed);
             FlashLamps();
             StepLeaps();
             StepBalls();
@@ -529,6 +535,7 @@ namespace Lantern.Rules
             StepTraps(passed);
             TendAdvice();
             StepNight(passed);
+            StepNightPostman();
             TellBoots();
             TellBossesHealth();
             TellWorn();
@@ -1113,6 +1120,11 @@ namespace Lantern.Rules
                     byte mask = Messages.ReadUpTo(r, 7);
                     double touched = Messages.ReadTime(r);
                     return asked => ReturnLetter(asked, by, use, mask, touched);
+                }
+                case MessageKind.TakeLetter:
+                {
+                    int mob = r.ReadInt32();
+                    return asked => TakeLetter(asked, mob);
                 }
                 case MessageKind.StopShot:
                 {

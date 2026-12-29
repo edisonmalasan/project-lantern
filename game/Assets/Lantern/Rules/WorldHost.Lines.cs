@@ -153,7 +153,7 @@ namespace Lantern.Rules
                 foreach (int id in MobsThere.Ids)
                 {
                     MobState mob = MobsThere[id];
-                    if (id == enemy || mob.Line.IsLeftAlone || !(BodyOf(mob) is Body body))
+                    if (id == enemy || IsLeftAlone(id) || !(BodyOf(mob) is Body body))
                         continue;
                     float dx = body.X - from.X, dy = body.Y - from.Y;
                     float square = dx * dx + dy * dy;

@@ -72,6 +72,7 @@ namespace Lantern.Rules
         Quest = 59,
         Paint = 60,
         ReturnLetter = 61,
+        TakeLetter = 62,
         Sit = 63,
 
         // From the Host.
@@ -152,6 +153,8 @@ namespace Lantern.Rules
         PaintAnswer = 140,
         Painted = 141,
         LetterTurned = 142,
+        LostLetter = 143,
+        ChestNamed = 144,
         Boot = 145,
         Trap = 146,
         Left = 147,
@@ -205,7 +208,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 77;
+        public const ushort Version = 78;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -617,7 +620,7 @@ namespace Lantern.Rules
             MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
-            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Along);
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Bows);
             double since = ReadTime(reader);
             float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
             int health = reader.ReadUInt16();
@@ -1008,6 +1011,12 @@ namespace Lantern.Rules
             writer.Write((ushort)marks.Growing.Count);
             foreach (GrowingBack one in marks.Growing)
                 WriteLasting(writer, one.Player, one.Weapon, one.From, one.Until);
+            writer.Write((ushort)marks.Addresses.Count);
+            foreach (Address one in marks.Addresses)
+            {
+                writer.Write(one.Player);
+                writer.Write(one.Until);
+            }
         }
 
         public static (HitTarget Body, MarksOn Marks) ReadMarks(BinaryReader reader)
@@ -1031,6 +1040,8 @@ namespace Lantern.Rules
                 (int player, ItemKind weapon, double from, double until) = ReadLastingOf(reader);
                 marks.Growing.Add(new GrowingBack(player, weapon, from, until));
             }
+            for (int left = reader.ReadUInt16(); left > 0; left--)
+                marks.Addresses.Add(new Address(reader.ReadInt32(), ReadTime(reader)));
             return (body, marks);
         }
 

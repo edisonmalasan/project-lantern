@@ -66,6 +66,10 @@ namespace Lantern.Rules
         internal Blow On(ThreadEnd thread, float movesX, float movesY) =>
             new Blow(Player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig, aims, thread, movesX, movesY);
 
+        /// <summary>The same, whose shot follows this one. Nobody: it flies straight.</summary>
+        internal Blow Following(HitTarget target) => new Blow(Player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft, IsBig,
+            target.IsNobody ? null : new[] { target }, Thread, MovesX, MovesY);
+
         internal Blow Towards(float dirX, float dirY) =>
             new Blow(Player, Use, Held, Weapon, X, Y, dirX, dirY, Time, Strength, Size, FacesLeft, IsBig, aims, Thread, MovesX, MovesY);
     }
