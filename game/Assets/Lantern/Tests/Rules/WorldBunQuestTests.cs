@@ -172,6 +172,23 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(0, HostsBag(b).CountOf(ItemKind.Bun));
         }
 
+        [Test]
+        public void WhenTheRoomIsBuiltAtCrumbsFeetTheGuestHearsOfTheBun()
+        {
+            FreshBothByTheLamp();
+            MovesInFarAway(Carpenter);
+            Pc reed = Joined(1, 150f);
+            Assert.AreEqual(BunStage.NotYet, reed.Guest.Quests.Bun);
+            Assert.AreEqual(ResidentAct.Waiting, Walker.Act);
+            Spot feet = Walker.Feet;
+            House(feet.X - 1);
+            PlayUntil(() => Walker.Act == ResidentAct.Housed, 5);
+            Play(0.3);
+            Assert.AreEqual(feet, Walker.Feet);
+            Assert.AreEqual(ResidentAct.Housed, reed.Guest.Residents[BakerKind].Act);
+            Assert.AreEqual(BunStage.Ready, reed.Guest.Quests.Bun);
+        }
+
         // Peg was found first: that is no reason to run down there, and nothing is lost by it.
         [Test]
         public void CrumbHasTheBunOnlyOnceCrumbHasARoom()

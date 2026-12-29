@@ -36,7 +36,7 @@ namespace Lantern.Tests.Rules
 
         // ---- The Night. All come before it opens.
 
-        private void Begins()
+        private void Begins(int worldNumber = 5)
         {
             pcs.Clear();
             now = 0;
@@ -44,7 +44,7 @@ namespace Lantern.Tests.Rules
             for (int y = Ground - 3; y <= Ground; y++)
                 for (int x = 0; x < world.Width; x++)
                     world[new Spot(x, y)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
-            saved = new SavedWorld(new Guid(5, 0, 0, new byte[8]), "Old Harbour", world);
+            saved = new SavedWorld(new Guid(worldNumber, 0, 0, new byte[8]), "Old Harbour", world);
             Hosts();
             saved.Bosses.IsBeaten(Hush.Number);
         }
@@ -87,7 +87,7 @@ namespace Lantern.Tests.Rules
 
         private Pc Joined(int player, Bag bag) => Joined(player, new SavedCharacter(Guid.NewGuid(), $"Player{player}", bag));
 
-        private Pc Joined(int player, SavedCharacter who)
+        private Pc Joined(int player, SavedCharacter who, double wait = 3)
         {
             var pc = new Pc { Player = player, Body = BodyAt(15), Character = who };
             pc.ToHost = new PretendLine(100 + player, bytes => host.Hear(player, bytes));
@@ -98,7 +98,7 @@ namespace Lantern.Tests.Rules
             host.See(player, pc.Body);
             pcs.Add(pc);
             pc.Guest.Join();
-            Play(3);
+            Play(wait);
             Assert.IsTrue(pc.Guest.IsIn);
             return pc;
         }
@@ -300,6 +300,61 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(again.Guest.IsSoldOut(Sold), "it comes with the welcome");
             Assert.AreEqual(Refusal.SoldOut, again.Guest.BuyStall(Sold, again.Body));
             Assert.AreEqual(20, host.WhoIs(3).Bag.CountOf(ItemKind.ClaimTicket));
+        }
+
+        [Test]
+        public void APlayerFarAwaySeesTheBuyerLeaveAndReturnUnderAnotherNumber()
+        {
+            Begins();
+            JoinedHere(1, With(0));
+            Pc buyer = Joined(2, With(20)), far = Joined(3, With(0));
+            Goes(far, WorldNight.PlotWidth + WorldNight.SyncRange + 5);
+            Opens();
+            Assert.AreEqual(Refusal.None, Buys(buyer));
+            CollectionAssert.AreEqual(new[] { (2, Sold) }, far.Guest.Night.Sold);
+
+            SavedCharacter bought = Leaves(buyer, out _);
+            Play(0.4);
+            Assert.IsEmpty(far.Guest.Night.Sold, "the buyer left");
+            Pc newcomer = Joined(2, With(10));
+            Assert.IsFalse(newcomer.Guest.IsSoldOut(Sold));
+            Assert.IsEmpty(far.Guest.Night.Sold, "somebody else has that number");
+            host.Disconnect(2);
+            pcs.Remove(newcomer);
+
+            // No increase in the peak, and no new pair to send everybody the stall again.
+            Pc again = Joined(4, bought, wait: 0.5);
+            Assert.IsTrue(again.Guest.IsSoldOut(Sold));
+            CollectionAssert.AreEqual(new[] { (4, Sold) }, far.Guest.Night.Sold);
+        }
+
+        [Test]
+        public void OneCharacterCanBuyOnceInEachWorldAndNoMoreOnReturning()
+        {
+            Pc buyer = AtTheStall(With(30));
+            Assert.AreEqual(Refusal.None, Buys(buyer));
+            Has(buyer, 1, 20);
+            SavedCharacter traveller = Leaves(buyer, out Saves first);
+            Guid home = saved.Id;
+            first.Close(saved);
+
+            Begins(worldNumber: 6);
+            JoinedHere(1, With(0));
+            buyer = Joined(2, traveller);
+            Opens();
+            Assert.AreEqual(Refusal.None, Buys(buyer));
+            Assert.AreEqual(Refusal.SoldOut, buyer.Guest.BuyStall(Sold, buyer.Body));
+            Has(buyer, 2, 10);
+            traveller = Leaves(buyer, out _);
+
+            saved = first.OpenWorld(home).It;
+            pcs.Clear();
+            now = 0;
+            Hosts();
+            JoinedHere(1, With(0));
+            buyer = Joined(3, traveller);
+            Assert.AreEqual(Refusal.SoldOut, buyer.Guest.BuyStall(Sold, buyer.Body));
+            Has(buyer, 2, 10);
         }
 
         // The World's clock is already in the next day, and the Host has not made a step since: it is still this Night.
