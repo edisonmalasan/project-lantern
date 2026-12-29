@@ -24,12 +24,14 @@ The rules for every Mob hold: [three signs before an attack, touching does not h
 | 42 | **Pantomime Camel** | night | walk | 80 (8) | 26 | 2.4 × 1.9 | 3 | 0.7, then 0.6 | 1.6 | 12 | Noose 5 far, pulls, kicks 2 far |
 | 43 | **Loose End** | below | walk | 40 (4) | 26 | 1 × 1.9 | 4 | 0.6 | 1.4 | 10 | Arm 4 far, 1 high, in 0.2 s |
 | 44 | **Four-Hump** | rare, day | walk | none: see there | none | 5 × 3.5 | 2 | – | – | – | None |
-| 45 | **Cave Gulp** | below | **hangs**, falls, hop | 40 (4) | 26 | 1.2 × 1.4 | 2.5, in hops | 0.7 | 1.5 | 2 to each side, 12 down | Falls at 18; on the floor leaps 4 far |
-| 46 | **Nine Hundred Years** | below | falls, **climb** | 40 (4) | heavy 52 | 0.9 × 1.6 | 1.5; climbs 2 | 0.8 | 1.5, then the way back | its ring | Falls at 24, up to 16 |
+| 52 | **Cave Gulp** | below | **hangs**, falls, hop | 40 (4) | 26 | 1.2 × 1.4 | 2.5, in hops | 0.7 | 1.5 | 2 to each side, 12 down | Falls at 18; on the floor leaps 4 far |
+| 53 | **Nine Hundred Years** | below | falls, **climb** | 40 (4) | heavy 52 | 0.9 × 1.6 | 1.5; climbs 2 | 0.8 | 1.5, then the way back | its ring | Falls at 24, up to 16 |
 | 47 | **Stone Beard** | below | walk, **digs through stone** | 40 (4) | 26 | 1 × 1.7 | 1; bare 4 | 0.7 | 1.4 | 10; hears 20 | Pick, 2 far |
 | 48 | **The Lodger** | rare, below | runs away (Button Thief) | none | none | 1 × 1.9 | 7 | – | – | 3 | None |
 | 49 | **Scatter Stone** | below | fly | 40 (4) | 26 | 1.8 × 1.6 | 8, as a swarm | 0.7 | 1.5, as a rock | 5 | Closes round you, from 3 away, in 0.8 s |
 | 50 | **Geode Crab** | below | walk | 40 (4) | 26 | 1.4 × 1 | 2 | 0.7 | 1.5, open | 6; a taut thread 3 | Claps, 1.5 far |
+
+**Cave Gulp and Nine Hundred Years are 52 and 53,** for 45 and 46 became the Cross Boot and the Cross Umbrella. 51 is the Chime Mite.
 
 **Only three new ways of moving** beside hop and fly: hang and fall (small, for three of them), climb (middle, for two), dig through stone (middle, for one). None needs water, none is a worm.
 

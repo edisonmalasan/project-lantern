@@ -7,7 +7,7 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | Kind | File | Highest in `next-playtest` | Kept on open branches / reserved | **Next free** |
 |---|---|---|---|---|
 | `ItemKind` | `Item.cs` | **153** (`ClaimTicket`) | 146 (`The Other Boot`, 2S), 151 (Cold Nose), 152 (Long Sting), 154–161 (`HouseNail`, `Latchkey`, `HouseDoor`, `HouseTable`, `HouseChair`, `HouseBed`, `HouseChest`, `HouseLamp`, #93 slice 8), 162–166 (Turnip, Cone, Shade and Cave lamp, Good Pick Hand, #91 finds), 167 (Brewing Shelf, `3I.1`) | **168** |
-| `MobKind` | `Mob.cs` | **46** (`CrossUmbrella`) | — | **47** |
+| `MobKind` | `Mob.cs` | **46** (`CrossUmbrella`) | 9 (`Oiler`), 10 (`StiltWheel`), 51 (`ChimeMite`): `3c`, #103. 47–50, 52, 53: the Caverns' six | **54** |
 | `ObjectKind` | `ObjectType.cs` | 40 (`Forge3`) | 41–44 (Turnip, Cone, Shade and Cave lamp, #91 finds), 45 (Brewing Shelf, `3I.1`) | **46** |
 | Request (`MessageKind`) | `Messages.cs` | **204** (`HideWear`) | 62 (2T), 63 (`Sit`, 2L); 64 is `Welcome`; 205 (going home), 206 (`DropHand`, Ten Drops on a thread, #74), 207 (Hard Head, #91 finds), 208 (Brewing Shelf, `3I.1`) | **209** |
 | Host message (`MessageKind`) | `Messages.cs` | **154** (`ThighBone`) | 143–144 (2T), 145 (2S); 155 (`HomeAnswer`, going home), 156–157 (Long Sting), 158 (falling ground, #75 slice 3), 159 (`LitDrops`, #74), 160 (`PondRoll`, #74), 161 (silent feet and Fuse, `3H.2` slice 9) | **162** |
@@ -70,10 +70,15 @@ Split out from [STATE.md](../STATE.md) and checked directly against the C# code 
 | Enum | Range | Status | Entries |
 |---|---|---|---|
 | `MobKind` | 0–7 | Merged | `None` (0), `Trundler`, `WickSnipper`, `Downpipe`, `SiltDiver`, `MothLamp`, `ButtonThief`, `LostPostman` (7) |
-| `MobKind` | 8–26 | Gap | Unused historical gap (do not reuse) |
+| `MobKind` | 9–10 | Reserved (not in code) | `Oiler` (9), `StiltWheel` (10): `3c`, #103 |
+| `MobKind` | 8, 11–26 | Gap | 8 and 11–20 belong to the Mobs with these numbers in [the Mob sheet](../sandbox/mobs.md). Take none of the gap for anything else |
 | `MobKind` | 27–32 | Merged | Meadow: `Gulp`, `LuckyGulp`, `HillRam`, `Crowcoat`, `ChimneyMole`, `DandelionOwlet` |
 | `MobKind` | 33–38 | Merged | Whitewood: `FrostGulp`, `SevenCoats`, `StillComing`, `NineBreaths`, `UmbrellaBat`, `SummerBeetle` |
 | `MobKind` | 39–44 | Merged | Dunes: `SandGulp`, `KindShade`, `NobodysTracks`, `PantomimeCamel`, `LooseEnd`, `FourHump` |
+| `MobKind` | 45–46 | Merged | The Night: `CrossBoot`, `CrossUmbrella` |
+| `MobKind` | 47–50 | Reserved (not in code) | Caverns: Stone Beard, The Lodger, Scatter Stone, Geode Crab |
+| `MobKind` | 51 | Reserved (not in code) | `ChimeMite`: `3c`, #103 |
+| `MobKind` | 52–53 | Reserved (not in code) | Caverns: Cave Gulp, Nine Hundred Years |
 | `MobAct` | 0–25 | Merged | `Goes`..`Bare` (0–12), `Flag`..`WoundPot` (13–16), `Slides`/`Flies`/`Drops` (17–19), `Noose`..`Blind` (20–23), `InJar` (24), `Along` (25) |
 | `MobAct` | 26–27 | Reserved (not in code) | Lost Postman (2T) |
 | `MobEnd` | 1–3 | Merged | `Beaten` (1), `TakenAway` (2), `OutOfReach` (3) |
