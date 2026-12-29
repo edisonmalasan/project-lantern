@@ -11,20 +11,20 @@ Kept by the **Assistant Producer**, read by the Producer in every round. [Team s
 
 ## All roles — one line each (2026-12-29, 11:55, Asia/Manila)
 
-Working now: Producer, Lead Programmer and one helper of the Producer (the ground of the Small World). "Free" means ready, waiting for memory or a place.
+Working now: Producer, Lead Programmer, Item Programmer, Gameplay Programmer, Artist and Animator and one helper of the Producer (the ground of the Small World). "Free" means ready, waiting for memory or a place.
 
 | Role | State | Working on / next ready step 1–3 job | Waits for / reviewed by |
 |---|---|---|---|
 | **Producer** | Working | The counts of `merge/finds`, then its merge | Counts finishing |
-| **Gameplay Programmer** | Free | `feat/first-evening` passed, its count runs | Slices 1 to 3 of [#102](https://github.com/edisonmalasan/project-lantern/issues/102), third in line |
+| **Gameplay Programmer** | Working | Slices 1 to 3 of [#102](https://github.com/edisonmalasan/project-lantern/issues/102) (`feat/first-two-hours`) | A review |
 | **Level Designer** | Paused until 2027-01-03, 12:15 | The worn finds went to the Gameplay Programmer | — |
 | **Game Designer** | Free | `feat/first-evening` against *The first two hours*: does the evening still flow | It being green |
 | **Assistant Producer** | Paused until 2026-12-31, 19:00 | The Producer keeps the pages meanwhile | Producer |
 | **Art Director** | Free | The third Forge passed and is merged | The next painting to judge |
 | **Writer Designer** | Free | The ticket for the first two hours is merged (#102); proofs 7 and 8 of the Shelf reviewed | A review of slices 5 to 9 of `feat/small-ground`, when it is finished |
 | **Lead Programmer** | Working | The next two joins: `trial/finds`, then `trial/small` | — |
-| **Item Programmer** | Free | Proofs 1 to 8 of `feat/brewing-shelf` passed | Proofs 9 and 10 (`Messages 85`), first in line for memory |
-| **Artist and Animator** | Free | The third Forge passed and is merged | The next open item of the painter's queue in [later-slices.md](later-slices.md), second in line |
+| **Item Programmer** | Working | Proofs 9 and 10 of `feat/brewing-shelf` (`Messages 85`), then its join with `next-playtest` | A review |
+| **Artist and Animator** | Working | The next open item of the painter's queue in [later-slices.md](later-slices.md) | Art Director |
 | **UI/UX Designer** | Free | The pictures of the two worn finds are done and merged | The next screen that changes |
 | **Game Director** | Free | Their look at *The first two hours* is merged | The next thing that can be played |
 | **Sound Composer** | Paused (until `2026-12-30, 03:00`) | [No unfinished branch](briefs.md#paused--sound-composer-until-2026-12-30-0300); ready for [Brief 3a](briefs.md#3a-sound-composer-next-1-2026-12-30-cut-step-3-trap-and-forge-3-clips) & [Brief 3b](briefs.md#3b-sound-composer-next-2-2026-12-30-step-2-home-shop-and-boss-sounds) | Return `2026-12-30`; user's ears |
