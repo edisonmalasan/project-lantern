@@ -311,6 +311,38 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void UpgradeInOreIsOnePriceUntilTheLastWeaponIsBetter()
+        {
+            Bag bag = BagWith((1, Lamp, 1));
+            Assert.IsNull(Crafting.UpgradeInOre(bag));
+            bag.Put(2, Of(Hand, 1));
+            Assert.AreEqual((8, 16), Crafting.UpgradeInOre(bag));
+            bag.Put(3, Of(ItemKind.BrassOre, 1));
+            Assert.AreEqual((8, 16), Crafting.UpgradeInOre(bag));
+            bag.Put(3, Of(ItemKind.BrassOre, 40));
+            bag.Put(4, Of(Bar, 8));
+            bag.Put(Bag.Places - 1, Of(Bow, 1), true);
+            Assert.AreEqual((8, 16), Crafting.UpgradeInOre(bag));
+            Assert.IsTrue(Crafting.Upgrade(Upgrading, 2, Hand, bag, NoChests, Forge).Yes);
+            Assert.AreEqual((8, 16), Crafting.UpgradeInOre(bag));
+            bag.Put(4, Of(Bar, 8));
+            Assert.IsTrue(Crafting.Upgrade(Upgrading, Bag.Places - 1, Bow, bag, NoChests, Forge).Yes);
+            Assert.IsNull(Crafting.UpgradeInOre(bag));
+        }
+
+        [Test]
+        public void UpgradeInOreBuysWholeBatchesEvenWithDifferentPrices()
+        {
+            // Keep the game's numbered table untouched.
+            Recipe TestRecipe(int stage, ItemCount[] makes, params ItemCount[] needs) =>
+                (Recipe)Activator.CreateInstance(typeof(Recipe), System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance,
+                    null, new object[] { ItemKind.Forge2, 2, stage, makes, needs }, null);
+            Recipe upgrade = TestRecipe(2, Array.Empty<ItemCount>(), new ItemCount(Bar, 7));
+            Recipe smelt = TestRecipe(0, new[] { new ItemCount(Bar, 2) }, new ItemCount(ItemKind.BrassOre, 3));
+            Assert.AreEqual((7, 12), Crafting.UpgradeInOre(upgrade, smelt));
+        }
+
+        [Test]
         public void AWeaponMadeStrongerKeepsAllElseAboutIt()
         {
             var weapon = new Thing(Hand, tuning: Tuning.Airy, colour: 7, parts: new Thing[] { Hand });

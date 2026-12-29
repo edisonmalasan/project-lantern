@@ -181,6 +181,10 @@ namespace Lantern.Rules
             return answer;
         }
 
+        public static (int Bars, int Ore)? UpgradeInOre(Bag bag) => null;
+
+        public static (int Bars, int Ore) UpgradeInOre(Recipe upgrade, Recipe smelt) => default;
+
         private static bool CanUpgrade(Recipe recipe, Bag bag, int place, Thing seen) =>
             Bag.CanHold(place) && !bag[place].IsNothing && bag[place].Thing == seen
             && Item.Of(seen.Kind).Group == ItemGroup.Weapon && seen.Stage < recipe.UpgradesTo;

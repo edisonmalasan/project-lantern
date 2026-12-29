@@ -17,6 +17,15 @@ namespace Lantern.Tests.Rules
         private void Stands(ItemKind station, int column) => objects.Put(new WorldObject(station, new Spot(column, Ground)));
 
         [Test]
+        public void UpgradeInOreIsTheSameFarFromTheForgeOnBothPcs()
+        {
+            Pc wick = JoinedHere(9, 160.5f, With(new Stack(ItemKind.StrayHand, 1)));
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.StrayHand, 1)));
+            Assert.AreEqual((8, 16), Crafting.UpgradeInOre(wick.Character.Bag));
+            Assert.AreEqual((8, 16), Crafting.UpgradeInOre(reed.Character.Bag));
+        }
+
+        [Test]
         public void ARecipeShowsOnceAMaterialOfItWasHeld()
         {
             Pc reed = Joined(1), wick = Joined(2, 163.5f, With(new Stack(ItemKind.Timber, 10)));
