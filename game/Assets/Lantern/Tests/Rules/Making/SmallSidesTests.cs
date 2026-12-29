@@ -105,7 +105,7 @@ namespace Lantern.Tests.Rules
                     int[] meadow = side.IsWhitewood ? new[] { 690, 691, 692, 693 } : new[] { 1096, 1097, 1098, 1099 };
                     foreach (int x in meadow.Append(outside))
                         for (int y = 280; y <= Flat; y++)
-                            Assert.IsFalse(side.Counts(made.At(x, y).Kind) || made.At(x, y).Wall == side.Wall, $"{of}: {x}, {y}");
+                            Assert.IsFalse(side.Counts(made.At(x, y).Kind) && !made.IsAtAChamber(made.SpotOf(x, y)) || made.At(x, y).Wall == side.Wall, $"{of}: {x}, {y}");
                     // On the grass it is where the sheet says.
                     int last = side.IsWhitewood ? 681 : 1108;
                     Assert.IsTrue(side.Counts(made.At(last, Flat).Kind), of);

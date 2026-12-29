@@ -403,8 +403,8 @@ namespace Lantern.Tests.Rules
                 (new Area(560, 195, 1, 1), Air, "C67"), (new Area(562, 141, 1, 1), Air, "C67"), (new Area(710, 139, 90, 1), Air, "C67"),
                 // A Platform of the lift over the drawing, and the shaft of the lode shut.
                 (new Area(729, 200, 4, 1), Air, "S4 old_mine_lift"), (new Area(1022, 120, 4, 1), Stone, "S1 mother_lode_shaft"),
-                // One cannot go over it.
-                (new Area(20, 421, 3, 170), Stone, "S2")
+                // One cannot go over it, and no place of the Plan is there.
+                (new Area(146, 421, 3, 170), Stone, "S2")
             })
             {
                 string[] errors = With(area, block);
