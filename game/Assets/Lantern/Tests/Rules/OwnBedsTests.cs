@@ -58,7 +58,7 @@ namespace Lantern.Tests.Rules
             SavedWorld world = World();
             world.Beds.Unpack(Two());
             byte[] file = FileOf(world);
-            Assert.AreEqual(22, file[5]);
+            Assert.AreEqual(23, file[5]);
             Assert.AreEqual(FileWith(Two()).Skip(40).SkipLast(4), file.Skip(40).SkipLast(4), "It is the last part.");
 
             OwnBeds opened = Open(file).Beds;
@@ -80,7 +80,7 @@ namespace Lantern.Tests.Rules
 
             Assert.IsNull(opened.Beds.Of(First));
             Assert.AreEqual(new[] { new Spot(3, 1) }, opened.Lamps.Of(First));
-            Assert.AreEqual(22, FileOf(opened)[5]);
+            Assert.AreEqual(23, FileOf(opened)[5]);
         }
 
         [TestCase(-1, 1)]

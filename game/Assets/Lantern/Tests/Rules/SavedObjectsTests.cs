@@ -341,6 +341,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Text(saved.Objects), Text(opened.Objects));
             StringAssert.Contains($"Seed={Seed}", Fields(made.Plan));
             Assert.AreEqual(Fields(made.Plan), Fields(opened.Plan));
+            Assert.IsNull(made.Plan.Small, "only a Small World has that");
             Assert.AreEqual(made.Plan.SkyFrom, opened.World.SkyFrom);
             Assert.Throws<ArgumentNullException>(() => new SavedWorld(Id, "Old Harbour", (MadeWorld)null));
         }
@@ -361,7 +362,7 @@ namespace Lantern.Tests.Rules
                 disk.Files[Name] = Changed(file, change);
                 Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id), what).Why, what);
             }
-            IsDamaged("another way of writing a Plan", bytes => bytes[at - 1] = 3);
+            IsDamaged("another way of writing a Plan", bytes => bytes[at - 1] = 4);
             IsDamaged("a Plan where it says none", bytes => bytes[at - 1] = 0);
             IsDamaged("one column less", bytes => BitConverter.GetBytes(made.World.Width - 1).CopyTo(bytes, at + 12));
             IsDamaged("more columns than fit in the memory", bytes => BitConverter.GetBytes(int.MaxValue).CopyTo(bytes, at + 12));

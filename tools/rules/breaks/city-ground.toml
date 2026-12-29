@@ -1,5 +1,8 @@
 # Loose ground and ores of the larger World: slice 2b-2c of #73.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "the City has loose ground"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"

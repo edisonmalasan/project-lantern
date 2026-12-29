@@ -1,5 +1,8 @@
 # The drawn pieces of the Whitewood and the Singing Dunes: slices 2 and 3 of docs/sandbox/ticket-lands-places.md, #73.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = 'the pieces are set'
 file = 'game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs'

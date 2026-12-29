@@ -1,6 +1,9 @@
 # The great places, which a World has once each: docs/sandbox/ticket-great-places.md. The ice hall, the tomb, the Great Cave,
 # the Old Mine and the room of the Mother Lode.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "check C67 not asked"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"

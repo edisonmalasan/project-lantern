@@ -535,7 +535,7 @@ namespace Lantern.Tests.Rules
 
             SavedWorld saved = Open(With(entry));
             Assert.AreEqual(0, saved.Shop.Bought(owner, ItemKind.RestPotion, 0), "There was no shop yet.");
-            Assert.AreEqual(22, FileOf(saved)[5]);
+            Assert.AreEqual(23, FileOf(saved)[5]);
             var host = new WorldHost(Open(FileOf(saved)));
             var body = new Body(4.5f, 3, 1, 2);
             var wick = new SavedCharacter(owner, "Wick", Bag.ToStartWith());
@@ -569,7 +569,7 @@ namespace Lantern.Tests.Rules
             SavedWorld saved = Open(first);
             Assert.AreEqual(Pocket, saved.Residents.Crumb.Value.Feet);
             byte[] rewritten = FileOf(saved);
-            Assert.AreEqual(22, rewritten[5]);
+            Assert.AreEqual(23, rewritten[5]);
             Assert.AreEqual(NothingBought, rewritten.SkipLast(4).TakeLast(NothingBought.Length), "No personal chests and an empty shop before the check number");
             Assert.AreEqual(FileOf(Older(true)).Skip(40).SkipLast(4), FileOf(saved).Skip(40).SkipLast(4));
         }

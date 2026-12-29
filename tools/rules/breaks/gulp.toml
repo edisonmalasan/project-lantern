@@ -1,5 +1,8 @@
 # Hopping, the leap, the temper and what is in a Gulp (#69). How: the top of tools/break_rules.py.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "a hop rises as its pull says"
 file = "game/Assets/Lantern/Rules/Hop.cs"

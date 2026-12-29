@@ -1,5 +1,8 @@
 # What a larger World is asked before a player gets it: slice 2b-2e of #73.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "a larger World is asked"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"

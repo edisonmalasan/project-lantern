@@ -1,5 +1,8 @@
 # Which pieces and stretches the Long Meadow has: slice 1 of #72.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "the pond is 60 wide"
 file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"

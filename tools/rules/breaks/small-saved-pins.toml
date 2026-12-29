@@ -1,0 +1,10 @@
+# In a list of its own, for here the numbers that stand for ever are what must notice it.
+
+[[break]]
+name = "the check number of today's Worlds gets a byte more"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = '''            Plan.Small?.Write(writer);
+'''
+new = '''            writer.Write(Plan.Small != null);
+            Plan.Small?.Write(writer);
+'''

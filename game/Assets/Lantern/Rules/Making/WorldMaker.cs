@@ -157,6 +157,8 @@ namespace Lantern.Rules
             Plan.Write(writer);
             if (Plan.HasKinds)
                 Plan.WriteKinds(writer);
+            // Not a byte more for the others: their numbers stand for ever.
+            Plan.Small?.Write(writer);
             writer.Flush();
             return Seed.Mix(bytes.ToArray());
         }

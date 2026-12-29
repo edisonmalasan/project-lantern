@@ -1,6 +1,9 @@
 # The first three Mobs, the part without Unity (#48).
 # How this works: tools/break_rules.py
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "the Trundler has 30 health"
 file = "game/Assets/Lantern/Rules/Mob.cs"

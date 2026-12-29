@@ -1,7 +1,7 @@
 # The World maker (#46): the walker, the checks, and what a Platform is. How this works: tools/break_rules.py
 
 # Any change to the maker changes these numbers, so that they show nothing about a single rule.
-does_not_count = ["TheSameSeedGivesTheSameWorldForEver"]
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver", "TheSameSeedGivesTheSameLargerWorldForEver"]
 
 [[break]]
 name = "platform holds the thread"

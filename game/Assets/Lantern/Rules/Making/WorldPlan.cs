@@ -133,6 +133,10 @@ namespace Lantern.Rules
         public readonly List<Find> Finds = new List<Find>();
         /// <summary>The chests that hold Grumpy Box and the Low Note.</summary>
         public Spot GrumpyBoxChest, LowNoteChest;
+        /// <summary>
+        /// Where everything of a Small World is or will be, of the same seed and attempt. Null in every other World.
+        /// </summary>
+        public SmallPlan Small;
 
         /// <summary>Everything in the Plan, in this order.</summary>
         internal void Write(BinaryWriter writer)

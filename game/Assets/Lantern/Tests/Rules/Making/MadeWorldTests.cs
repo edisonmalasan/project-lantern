@@ -70,6 +70,19 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheCheckNumberSeesTheSmallPlan()
+        {
+            MadeWorld made = WorldMaker.Make(7, WorldRecipe.First);
+            var numbers = new List<ulong> { made.CheckNumber() };
+            foreach (bool isMirrored in new[] { false, true })
+            {
+                made.Plan.Small = Enumerable.Range(0, 20).Select(attempt => SmallPlan.Draw(7, attempt, isMirrored, out _)).First(plan => plan != null);
+                numbers.Add(made.CheckNumber());
+            }
+            Assert.AreEqual(3, numbers.Distinct().Count());
+        }
+
+        [Test]
         public void DifferentSeedsGiveDifferentWorlds()
         {
             Assert.AreEqual(10, Enumerable.Range(1, 10).Select(seed => WorldMaker.Make((ulong)seed, WorldRecipe.First).CheckNumber()).Distinct().Count());

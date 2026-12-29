@@ -1,5 +1,8 @@
 # That every land of a larger World is that land wherever one stands: docs/sandbox/ticket-lands-maker.md, slice 2b-5.
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "check C66 not asked"
 file = "game/Assets/Lantern/Rules/Making/WorldCheck.Larger.cs"

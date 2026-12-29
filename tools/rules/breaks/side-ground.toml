@@ -1,5 +1,8 @@
 # The ground of the Whitewood and the Singing Dunes (#73, slice 2b-3).
 
+# It would notice every change in a larger World.
+does_not_count = ["TheSameSeedGivesTheSameLargerWorldForEver"]
+
 [[break]]
 name = "which land lies on which side"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.SideLands.cs"
