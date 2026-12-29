@@ -426,7 +426,11 @@ Do not start these yet. All prompts below follow [style.md](style.md#what-stays-
 
 #### 6. Forge 3
 
-**For the Art Director to judge.** [Game-size comparison and close views](pictures/forge-3.png) · [First painting](art/forge-3/forge-3-1.png) · [Prompt](art/forge-3/forge-3-1.txt) · [Sheet](art/first-world/forge-3-painted.png) · [Pivots](art/first-world/forge-3-painted.json)
+**Art Director · PASS on the first painting (`566898dd`).** [Game-size comparison and close views](pictures/forge-3.png) · [First painting](art/forge-3/forge-3-1.png) · [Prompt](art/forge-3/forge-3-1.txt) · [Sheet](art/first-world/forge-3-painted.png) · [Pivots](art/first-world/forge-3-painted.json)
+
+At 77 px per Block the molten line sits 23 px higher than Forge 2’s. In the Dim and in one-third grey I can pick out the wide mouth, the two arms of the yoke and the toothed wheel even on the cold stove. The wheel tells me how someone tips that old bell to pour the metal. Keep the worn rim and the dark gap under the bell.
+
+The dark ink and broad planes of chipped stone sit well beside the Workbench and lamp. Wick’s mask and flame still catch my eye first. In all three frames the pale line rests on the lip, with a little haze rising over its middle. It picks up the fire below and reads as heat. Nothing points out towards Wick. I ran the sheet check again. Snare came closest at 8.93, above the required 8.
 
 The bell stands mouth up in its yoke. The small wheel tips it. Two brass bands on the chimney and the high, wide lip distinguish it from Forge 2 even before the fire shows. The three-slot air vent, arched opening and low grate stay where they were. I used the cold `forge-3` cut from [the drawn sheet](../sandbox/look/step-1/stands.png) as the guide, at (35, 27) on a clear 406 × 406 square. The returned painting has its own alpha and measures 1254 × 1254.
 
