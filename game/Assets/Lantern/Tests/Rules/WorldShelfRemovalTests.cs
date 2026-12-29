@@ -52,6 +52,7 @@ namespace Lantern.Tests.Rules
             Pc reed = AtTheShelf(true, ForBatches(1));
             double start = Brews(reed);
             Spot under = left ? UnderItsLeft : UnderItsRight;
+            host.SetBoss(Sleeping);
             host.BossFightsOn(Uncle.Number, new Area(under.X, under.Y, 1, 1));
             truth[under] = default(Block).Placed(BlockKind.Brick);
             TickAt(start + (isDone ? 60 : 59.99));

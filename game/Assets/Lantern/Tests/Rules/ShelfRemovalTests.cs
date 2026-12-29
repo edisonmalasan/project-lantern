@@ -167,13 +167,14 @@ namespace Lantern.Tests.Rules
         {
             Lie(LooseItems.Most, ItemKind.StrayHand);
             Brews();
+            Thing oldest = objects[Left].Shelf.Paid.First(stack => stack.Kind == ItemKind.Glass).Thing;
             Goes(Way.TakenAtTheLeft);
             CollectionAssert.AreEquivalent(WentIn, AtItsFoot());
             Assert.AreEqual(LooseItems.Most + WentIn.Length, loose.Ids.Count());
 
             // From now on they are as any other Blocks: the oldest goes first.
             Lie(1, ItemKind.StrayHand);
-            CollectionAssert.AreEquivalent(WentIn.Where(stack => stack.Thing != Clear), AtItsFoot());
+            CollectionAssert.AreEquivalent(WentIn.Where(stack => stack.Thing != oldest), AtItsFoot());
             Lie(1, ItemKind.StrayHand);
             CollectionAssert.AreEquivalent(WentIn.Where(stack => stack.Kind != ItemKind.Glass), AtItsFoot());
         }
